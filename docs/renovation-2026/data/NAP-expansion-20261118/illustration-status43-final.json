@@ -1,0 +1,445 @@
+{
+  "at_utc": "2026-11-18T17:38:14.598823+00:00",
+  "new_cards": 43,
+  "published_exact_reuse": 1,
+  "image_queue": 42,
+  "new_generation_for_new43": 0,
+  "owner_UI_receipt_sha256": "33ae5d86d64ec512c3a83a13a955e4713ff367e05e7093181610ec58c0abab79",
+  "scope": "Current image disposition of the43newcards; original creation manifest retained unchanged. Publicplaceholder is truthfully absent image, not network failure. Internal imagequeue isadministrative, not collector provenancepanel.",
+  "rows": [
+    {
+      "gap_id": "GAP-001",
+      "item_id": "995c06d0-7e71-4ade-8af3-366cac3b738d",
+      "article_number": "Н-3560.зм",
+      "title_ru": "ГАЗ-69 с тентом — зелёный матовый",
+      "title_en": "GAZ-69 with canvas top — matte green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/995c06d0-7e71-4ade-8af3-366cac3b738d",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №11/Best №19 ГАЗ-69 имеет собственную оливковую окраску/коричневый тент; фото четырёх точных NAP показывают разные зелёные/хаки кузова и зелёные/серые тенты. Автоматический reuse по слову «ГАЗ-69» не утверждён."
+    },
+    {
+      "gap_id": "GAP-002",
+      "item_id": "d970fc66-1aa2-43d1-8e26-1a130a0e0ecf",
+      "article_number": "Н-3560.з",
+      "title_ru": "ГАЗ-69 с тентом — зелёный глянцевый",
+      "title_en": "GAZ-69 with canvas top — gloss green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d970fc66-1aa2-43d1-8e26-1a130a0e0ecf",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №11/Best №19 ГАЗ-69 имеет собственную оливковую окраску/коричневый тент; фото четырёх точных NAP показывают разные зелёные/хаки кузова и зелёные/серые тенты. Автоматический reuse по слову «ГАЗ-69» не утверждён."
+    },
+    {
+      "gap_id": "GAP-003",
+      "item_id": "62121f67-f9c2-4ab2-ac2e-43a336493666",
+      "article_number": "Н-3560.тз",
+      "title_ru": "ГАЗ-69 с тентом — тёмно-зелёный",
+      "title_en": "GAZ-69 with canvas top — dark green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/62121f67-f9c2-4ab2-ac2e-43a336493666",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №11/Best №19 ГАЗ-69 имеет собственную оливковую окраску/коричневый тент; фото четырёх точных NAP показывают разные зелёные/хаки кузова и зелёные/серые тенты. Автоматический reuse по слову «ГАЗ-69» не утверждён."
+    },
+    {
+      "gap_id": "GAP-004",
+      "item_id": "215527c2-0dfa-4c58-a483-6e2372646b41",
+      "article_number": "Н-3560.х",
+      "title_ru": "ГАЗ-69 с тентом — хаки",
+      "title_en": "GAZ-69 with canvas top — khaki",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/215527c2-0dfa-4c58-a483-6e2372646b41",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №11/Best №19 ГАЗ-69 имеет собственную оливковую окраску/коричневый тент; фото четырёх точных NAP показывают разные зелёные/хаки кузова и зелёные/серые тенты. Автоматический reuse по слову «ГАЗ-69» не утверждён."
+    },
+    {
+      "gap_id": "GAP-005",
+      "item_id": "a381fe39-6fe8-4d4e-a0fc-3d63378bf430",
+      "article_number": "H3550",
+      "title_ru": "ГАЗ-69 парадный без тента — тёмно-зелёный",
+      "title_en": "GAZ-69 parade open top — dark green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/a381fe39-6fe8-4d4e-a0fc-3d63378bf430",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Парадный открытый NAP H3550 имеет поручни и белые боковины шин; осмотренные ГАЗ-69 AL №11 и служебные кузова с тентом не соответствуют."
+    },
+    {
+      "gap_id": "GAP-007",
+      "item_id": "cfc0239e-392f-4310-b54b-b8b6f0dd434d",
+      "article_number": "H353b",
+      "title_ru": "ГАЗ-69А с поднятым тентом — бежевый глянцевый",
+      "title_en": "GAZ-69A with canvas top — gloss beige",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/cfc0239e-392f-4310-b54b-b8b6f0dd434d",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-009",
+      "item_id": "31fb6bd0-52b7-4081-adf7-055dc57a156b",
+      "article_number": "H353d",
+      "title_ru": "ГАЗ-69А с поднятым тентом — сине-зелёный глянцевый",
+      "title_en": "GAZ-69A with canvas top — gloss blue-green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/31fb6bd0-52b7-4081-adf7-055dc57a156b",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-010",
+      "item_id": "81ff39f2-0615-4da6-82d6-cab1591d0797",
+      "article_number": "H354a",
+      "title_ru": "ГАЗ-69А открытый — сине-зелёный глянцевый",
+      "title_en": "GAZ-69A open top — gloss blue-green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/81ff39f2-0615-4da6-82d6-cab1591d0797",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-011",
+      "item_id": "68b4ca13-8a93-43bf-967a-1d639c14ad47",
+      "article_number": "H354b",
+      "title_ru": "ГАЗ-69А открытый — зелёный глянцевый",
+      "title_en": "GAZ-69A open top — gloss green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/68b4ca13-8a93-43bf-967a-1d639c14ad47",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-012",
+      "item_id": "e9299e42-ae0b-45ca-ac2b-e677ed9b6186",
+      "article_number": "H354c",
+      "title_ru": "ГАЗ-69А открытый — тёмно-зелёный глянцевый",
+      "title_en": "GAZ-69A open top — gloss dark green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/e9299e42-ae0b-45ca-ac2b-e677ed9b6186",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-013",
+      "item_id": "3318a745-e5a6-43ed-bbd7-36e1f211e922",
+      "article_number": "H354d",
+      "title_ru": "ГАЗ-69А открытый — бежевый глянцевый",
+      "title_en": "GAZ-69A open top — gloss beige",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/3318a745-e5a6-43ed-bbd7-36e1f211e922",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №59/Best №101 показывает оливковый ГАЗ-69А с поднятым коричневым тентом. Для новых бежевого/сине-зелёного поднятого тента цвет не совпадает; открытые H354 дополнительно отличаются сложенным верхом."
+    },
+    {
+      "gap_id": "GAP-014",
+      "item_id": "a0810bd6-9607-4864-980f-31677a1f29ab",
+      "article_number": "H351d",
+      "title_ru": "ГАЗ-64 открытый — тёмно-зелёный",
+      "title_en": "GAZ-64 open top — dark green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/a0810bd6-9607-4864-980f-31677a1f29ab",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-015",
+      "item_id": "a5f2adcc-ff1d-4251-8cfb-a5a47d041efa",
+      "article_number": null,
+      "title_ru": "ГАЗ-АА бортовой — чёрный, без хрома",
+      "title_en": "GAZ-AA flatbed — black, without chrome",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/a5f2adcc-ff1d-4251-8cfb-a5a47d041efa",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-016",
+      "item_id": "53010bc0-d792-4509-9cb5-cfb573c6225a",
+      "article_number": null,
+      "title_ru": "ГАЗ-АА бортовой — серый",
+      "title_en": "GAZ-AA flatbed — grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/53010bc0-d792-4509-9cb5-cfb573c6225a",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-017",
+      "item_id": "6d0b36e7-d735-4725-bf24-cc72ac50988c",
+      "article_number": "Н-2520.зч",
+      "title_ru": "ГАЗ-АА с тентом — зелёный/чёрный",
+      "title_en": "GAZ-AA with canvas top — green/black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/6d0b36e7-d735-4725-bf24-cc72ac50988c",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-018",
+      "item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+      "article_number": "Н-2520.х",
+      "title_ru": "ГАЗ-АА с тентом — хаки",
+      "title_en": "GAZ-AA with canvas top — khaki",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/bbc1e720-cc28-4515-94c1-51a6dc678a77",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-019",
+      "item_id": "698609ad-bdd3-4ea6-8381-a91f86351d34",
+      "article_number": "Н252.хс",
+      "title_ru": "ГАЗ-АА с тентом — хаки/серый",
+      "title_en": "GAZ-AA with canvas top — khaki/grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/698609ad-bdd3-4ea6-8381-a91f86351d34",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-020",
+      "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+      "article_number": null,
+      "title_ru": "ГАЗ-ААА бортовой — зелёный глянцевый",
+      "title_en": "GAZ-AAA flatbed — gloss green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/8102d202-8d69-4a8b-9505-3468d8837148",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-021",
+      "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "article_number": null,
+      "title_ru": "ГАЗ-ААА бортовой — зелёный матовый",
+      "title_en": "GAZ-AAA flatbed — matte green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-022",
+      "item_id": "50f58c83-d9d8-433e-b28a-49cb3ac5df4b",
+      "article_number": "Н-2540.хс",
+      "title_ru": "ГАЗ-ААА с тентом — хаки/серый",
+      "title_en": "GAZ-AAA with canvas top — khaki/grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/50f58c83-d9d8-433e-b28a-49cb3ac5df4b",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-023",
+      "item_id": "4f82cfe0-1aab-4e03-899b-1d4ffb9b6376",
+      "article_number": "Н-2540.зч",
+      "title_ru": "ГАЗ-ААА с тентом — зелёный/чёрный",
+      "title_en": "GAZ-AAA with canvas top — green/black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4f82cfe0-1aab-4e03-899b-1d4ffb9b6376",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-024",
+      "item_id": "520985a9-4712-4e43-9eff-6e810265d544",
+      "article_number": "Н-2540.х",
+      "title_ru": "ГАЗ-ААА с тентом — хаки",
+      "title_en": "GAZ-AAA with canvas top — khaki",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/520985a9-4712-4e43-9eff-6e810265d544",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-025",
+      "item_id": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+      "article_number": "P3010",
+      "title_ru": "УАЗ-469 — зелёный",
+      "title_en": "UAZ-469 — green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотрены текущие УАЗ-469Б AL №8 (оливковый с оливковым тентом) и саратовский (оливковый/светлая крыша). Точные новые NAP показывают оливковый либо слоновая кость кузов с серым тентом; совпадение топа/окраски не доказано."
+    },
+    {
+      "gap_id": "GAP-026",
+      "item_id": "ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+      "article_number": "P3011",
+      "title_ru": "УАЗ-469 — бежевый",
+      "title_en": "UAZ-469 — beige",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотрены текущие УАЗ-469Б AL №8 (оливковый с оливковым тентом) и саратовский (оливковый/светлая крыша). Точные новые NAP показывают оливковый либо слоновая кость кузов с серым тентом; совпадение топа/окраски не доказано."
+    },
+    {
+      "gap_id": "GAP-027",
+      "item_id": "108d0b87-7f29-4e95-916e-603add0b7db9",
+      "article_number": "P1120",
+      "title_ru": "Москвич-408 «Элит» — зелёный",
+      "title_en": "Moskvich-408 Elite — green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/108d0b87-7f29-4e95-916e-603add0b7db9",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL №277 подходящий четырёхфарный кузов, но синий; P1120 зелёный. AL №12 и Saratov двухфарные. Неверный цвет/фары не используются."
+    },
+    {
+      "gap_id": "GAP-028",
+      "item_id": "bbb3875e-b0f8-485f-9cb0-9461727394cc",
+      "article_number": "P1121",
+      "title_ru": "Москвич-408 «Элит» — синий",
+      "title_en": "Moskvich-408 Elite — blue",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/bbb3875e-b0f8-485f-9cb0-9461727394cc",
+      "state": "PUBLISHED_EXACT_OWN_REUSE",
+      "reason": "Осмотрено точное фото NAP P112A/P1121 и текущий публичный detail AL №277: ранний четырёхфарный седан 408 «Элит», цельный синий кузов/крыша, вертикальные задние фонари, хромированная решётка и круглые колпаки. Материальных различий кузова/типа фар/цвета не найдено. Иллюстрация прототипа, не фото технологии миниатюры; мелкая штриховка решётки не выдаётся за скан миниатюры.",
+      "media_id": "da23ad45-8375-5be3-9e76-f8dd1343b842",
+      "original_sha256": "e51f94aa2f077cffa39aa6a2da488961287705dc216d90ab5fec647cd2ea61ee",
+      "donor_item_id": "297f66a7-c61c-43bf-b34b-7b0200e8da34",
+      "donor_media_id": "26ee61ae-ba3d-5d5d-8512-b142e75f88fd"
+    },
+    {
+      "gap_id": "GAP-029",
+      "item_id": "34cd3f3a-7c76-45af-a0e1-4c63f45bd7f3",
+      "article_number": "P1110",
+      "title_ru": "ЗАЗ-968А «Запорожец» — коралловый",
+      "title_en": "ZAZ-968A Zaporozhets — coral",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/34cd3f3a-7c76-45af-a0e1-4c63f45bd7f3",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №4 оранжевый ЗАЗ-968А; новые NAP P1110 коралловый и P1111 голубой. ЗАЗ-968 без суффикса и ЗАЗ-968М — иные модификации. Точного цвета у осмотренных доноров нет."
+    },
+    {
+      "gap_id": "GAP-030",
+      "item_id": "f829ad29-fa19-4ee9-a4a6-7ac66e851e2a",
+      "article_number": "P1111",
+      "title_ru": "ЗАЗ-968А «Запорожец» — голубой",
+      "title_en": "ZAZ-968A Zaporozhets — light blue",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/f829ad29-fa19-4ee9-a4a6-7ac66e851e2a",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "AL СССР №4 оранжевый ЗАЗ-968А; новые NAP P1110 коралловый и P1111 голубой. ЗАЗ-968 без суффикса и ЗАЗ-968М — иные модификации. Точного цвета у осмотренных доноров нет."
+    },
+    {
+      "gap_id": "GAP-031",
+      "item_id": "4fc2b0a5-7425-48a4-891f-bd851e1200e4",
+      "article_number": "P1070",
+      "title_ru": "ГАЗ-12 ЗИМ — чёрный",
+      "title_en": "GAZ-12 ZIM — black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4fc2b0a5-7425-48a4-891f-bd851e1200e4",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Ближайший AL СССР №3 чёрный ЗИМ совпадает кузовом/цветом, но имеет широкие белые боковины шин и тёмные диски; точный NAP P1070 показан со светлыми дисками и чёрными боковинами. По строгому требованию значимых внешних деталей не отмечен exact reuse-ready."
+    },
+    {
+      "gap_id": "GAP-032",
+      "item_id": "b1eefca9-3308-4cb8-97e6-685f5becbff7",
+      "article_number": "P1071",
+      "title_ru": "ГАЗ-12 ЗИМ — кремовый",
+      "title_en": "GAZ-12 ZIM — cream",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/b1eefca9-3308-4cb8-97e6-685f5becbff7",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный ЗИМ продолжения №206/Best №2/128 двухцветный бордовый/кремовый, а NAP P1071 целиком кремовый. Подмена цвета недопустима."
+    },
+    {
+      "gap_id": "GAP-033",
+      "item_id": "2b9494e3-7e18-4ba2-92d4-58f4e26c1cf7",
+      "article_number": "H161BL",
+      "title_ru": "ГАЗ-14 «Чайка» — чёрный",
+      "title_en": "GAZ-14 Chaika — black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/2b9494e3-7e18-4ba2-92d4-58f4e26c1cf7",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №52/Best №85 чёрный ГАЗ-14 не имеет крупных вертикальных клыков переднего бампера точного NAP H161BL раннего выпуска. Тот же прототип/цвет не доказывает точную раннюю наружную комплектацию; exact reuse HOLD."
+    },
+    {
+      "gap_id": "GAP-035",
+      "item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "article_number": "H259-1",
+      "title_ru": "ГАЗ-53А бортовой — голубой",
+      "title_en": "GAZ-53A flatbed — light blue",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-036",
+      "item_id": "e6de7b8b-2302-46d8-9666-05760300c369",
+      "article_number": null,
+      "title_ru": "ГАЗ-53А бортовой — красный",
+      "title_en": "GAZ-53A flatbed — red",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/e6de7b8b-2302-46d8-9666-05760300c369",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-038",
+      "item_id": "3db28d8b-0546-4a18-bdcb-dc03d985c074",
+      "article_number": "P1020",
+      "title_ru": "ГАЗ-3110 «Волга» — красный",
+      "title_en": "GAZ-3110 Volga — red",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/3db28d8b-0546-4a18-bdcb-dc03d985c074",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренные продолжения №189/257 ГАЗ-3110 чёрный/зелёный; служебный №9 — такси. Новый NAP красный, поэтому точного reuse нет."
+    },
+    {
+      "gap_id": "GAP-039",
+      "item_id": "bcde5fb9-bd34-43ca-bd20-35357f0d2f42",
+      "article_number": null,
+      "title_ru": "ГАЗ-22 «Волга» — серый",
+      "title_en": "GAZ-22 Volga — grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/bcde5fb9-bd34-43ca-bd20-35357f0d2f42",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Осмотренный AL СССР №18 ГАЗ-22 зелёный, а новая NAP карточка серая; служебные ГАЗ-22Б/ОРУД имеют другую комплектацию/окраску."
+    },
+    {
+      "gap_id": "GAP-040",
+      "item_id": "d02073db-9579-4407-90fc-453e8c896da1",
+      "article_number": "Н-3570.тс",
+      "title_ru": "ГАЗ-61-40 открытый — тёмно-синий",
+      "title_en": "GAZ-61-40 open top — dark blue",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d02073db-9579-4407-90fc-453e8c896da1",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-041",
+      "item_id": "f65c3b3a-f1bb-4d7e-9fbc-8242cd308279",
+      "article_number": null,
+      "title_ru": "ГАЗ-61-40 открытый — тёмно-серый",
+      "title_en": "GAZ-61-40 open top — dark grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/f65c3b3a-f1bb-4d7e-9fbc-8242cd308279",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-042",
+      "item_id": "6404f647-d9cd-4821-aa51-3adab1887743",
+      "article_number": "H360",
+      "title_ru": "ГАЗ-61-417 с поднятым тентом — зелёный матовый",
+      "title_en": "GAZ-61-417 with canvas top — matte green",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/6404f647-d9cd-4821-aa51-3adab1887743",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-043",
+      "item_id": "ca6d81af-6055-46d2-9f1c-26d8ec79cde3",
+      "article_number": "H361b",
+      "title_ru": "ГАЗ-61-73 — чёрный глянцевый",
+      "title_en": "GAZ-61-73 — gloss black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ca6d81af-6055-46d2-9f1c-26d8ec79cde3",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-044",
+      "item_id": "abadf2a8-fa77-421c-a824-33dd85a36851",
+      "article_number": "H364g",
+      "title_ru": "ГАЗ-61-415 с тентом — зелёный/серый",
+      "title_en": "GAZ-61-415 with canvas top — green/grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/abadf2a8-fa77-421c-a824-33dd85a36851",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-046",
+      "item_id": "bd878fd0-2c2c-4e99-ab33-4343e1a6fa85",
+      "article_number": "Н-7510.б",
+      "title_ru": "ГАЗ-М1 такси — коричневый",
+      "title_en": "GAZ-M1 taxi — brown",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/bd878fd0-2c2c-4e99-ab33-4343e1a6fa85",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-053",
+      "item_id": "dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+      "article_number": null,
+      "title_ru": "ГАЗ-52-84 Автоэкспорт бортовой — серый",
+      "title_en": "GAZ-52-84 Autoexport flatbed — grey",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    },
+    {
+      "gap_id": "GAP-054",
+      "item_id": "f7c4716d-3f02-454e-86e2-ca33bb252950",
+      "article_number": "H162b",
+      "title_ru": "ГАЗ-14-05 «Чайка» фаэтон — чёрный",
+      "title_en": "GAZ-14-05 Chaika phaeton — black",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/f7c4716d-3f02-454e-86e2-ca33bb252950",
+      "state": "IMAGE_QUEUE_NO_EXACT_DONOR_APPROVED",
+      "reason": "Нет осмотренного точного опубликованного донора, совпадающего одновременно по модификации, кузову/тенту, цвету и значимым наружным деталям. Карточка может существовать без изображения; новая генерация не выполнялась."
+    }
+  ]
+}

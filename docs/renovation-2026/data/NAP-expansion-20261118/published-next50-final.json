@@ -1,0 +1,2039 @@
+{
+  "at_utc": "2026-11-18T17:50:19.304211+00:00",
+  "scope": "Fixed next50 oldNAPUUIDs; new43cards and their P1121reuse are counted separately.",
+  "source_application": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "published": 44,
+  "hold": 6,
+  "source_proofs": [
+    {
+      "path": "next50/publication-final45-actual-manifest.json",
+      "sha256": "47704d3a3b97598ad02dc51ce6c23c8a400692081289262a92b19ce7b3d54c96"
+    },
+    {
+      "path": "next50/publication45-originals-derivatives-witness.json",
+      "sha256": "af95011cc37a98b9ef4754cf0f11dfcbcdd1ec42c20975d18ab00d7b9b8b956b"
+    },
+    {
+      "path": "final-audit/final45-anonymous-verification.json",
+      "sha256": "1cc871f86b748999299cc517a628a378d3b8c1309f4c9f0465c4ff1ba94ff223"
+    },
+    {
+      "path": "final-audit/final6-HOLD-anonymous-verification.json",
+      "sha256": "fe792c5999c8b904e6c02f678b476e85bc8ab94598eb6bb71ce5151f0ea6e015"
+    },
+    {
+      "path": "production/final549-preservation-proof.json",
+      "sha256": "a861e55263fc78b991562843023d96ea75fad3ea3e2315fc536709e494435cec"
+    },
+    {
+      "path": "production/runtime-final.json",
+      "sha256": "43ced0ce188a495c3f52e12af20b17667d2cc0fbb2aece7da52f7b295eba24ca"
+    }
+  ],
+  "rows": [
+    {
+      "position_in_wave": 1,
+      "frozen_position": 51,
+      "article_number": "H210",
+      "item_id": "f977063f-bde7-4df6-ac71-9e3bdc009688",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/f977063f-bde7-4df6-ac71-9e3bdc009688",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "65937e51-0b1c-5ccf-99e7-549f998bfb53",
+      "original_sha256": "3260b6439c8d54dc5661e506c2c8d2a8229389795b363448c7c7599d18f78146",
+      "master_file": "NAP-H210-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.92,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.65,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          296,
+          1232,
+          840
+        ],
+        "subject_width_ratio": 0.6302,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1719,
+          0.2891,
+          0.1979,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 2,
+      "frozen_position": 52,
+      "article_number": "H211",
+      "item_id": "dbf38e93-dd2e-4d52-9ea8-44c93ac2ed89",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/dbf38e93-dd2e-4d52-9ea8-44c93ac2ed89",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "6989eb78-05a6-57a2-a8ee-6acada22a8c9",
+      "original_sha256": "182f13f9b22b8f8b74aed4a3c18381522756f89b0a8dec6d27548499cc3070c2",
+      "master_file": "NAP-H211-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.1,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.18,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          296,
+          1232,
+          840
+        ],
+        "subject_width_ratio": 0.6302,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1719,
+          0.2891,
+          0.1979,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 3,
+      "frozen_position": 53,
+      "article_number": "H212",
+      "item_id": "4df32132-fb17-4e92-8bbb-7a62fd0eb320",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4df32132-fb17-4e92-8bbb-7a62fd0eb320",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "7901a493-5f6b-53e8-b3db-497def114c35",
+      "original_sha256": "4ff0ebc3430db9e8d04112e0454a6bf3569ead2b197fd7825a622f67c04f1128",
+      "master_file": "NAP-H212-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.04,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.58,
+        "background_compliant": true,
+        "subject_bbox": [
+          288,
+          304,
+          1248,
+          744
+        ],
+        "subject_width_ratio": 0.625,
+        "subject_height_ratio": 0.4297,
+        "margins": [
+          0.1875,
+          0.2969,
+          0.1875,
+          0.2734
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 4,
+      "frozen_position": 54,
+      "article_number": "H213",
+      "item_id": "acf7e656-1c9a-4849-a515-657fd753954d",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/acf7e656-1c9a-4849-a515-657fd753954d",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "6eec3a3f-a85f-5028-b680-6f4d724654ac",
+      "original_sha256": "c32ea7cfc5d709f3237afdd7a8a5423f7ec6fa91ced23fe4813a96b40dacaa82",
+      "master_file": "NAP-H213-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.44,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          248,
+          1280,
+          776
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1771,
+          0.2422,
+          0.1667,
+          0.2422
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 5,
+      "frozen_position": 55,
+      "article_number": "H214",
+      "item_id": "776d24e5-14fb-4a44-9969-141b5e6d95d0",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/776d24e5-14fb-4a44-9969-141b5e6d95d0",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "8a7b4cd4-4e5a-5aa1-a6db-54d883ac49ea",
+      "original_sha256": "b94e738c3b025dab0ec9ae0f4f119c3423a3ca0ffb3cd97d5f8b1d7bb2c4b909",
+      "master_file": "NAP-H214-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.76,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.57,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          256,
+          1264,
+          792
+        ],
+        "subject_width_ratio": 0.651,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.1719,
+          0.25,
+          0.1771,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 6,
+      "frozen_position": 56,
+      "article_number": "H215",
+      "item_id": "bfc58fb7-6e98-4c56-8827-eede1770f88a",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/bfc58fb7-6e98-4c56-8827-eede1770f88a",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "ebdb1287-1f84-5138-a890-c6c3a30aca2e",
+      "original_sha256": "a92ff06db137673b1e73d8a9383e2d242b26b072af2bfec21db51b3ee88eb3c1",
+      "master_file": "NAP-H215-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.24,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.47,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          336,
+          1328,
+          752
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.151,
+          0.3281,
+          0.1354,
+          0.2656
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 7,
+      "frozen_position": 57,
+      "article_number": "H216",
+      "item_id": "0b6f5599-296c-4c33-a2ee-c2273bc6a677",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/0b6f5599-296c-4c33-a2ee-c2273bc6a677",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "0b015078-fc2b-5175-b796-221cc5a95596",
+      "original_sha256": "1ce1a0f84bb5a9e43d175860392c7914719b72f6feb0a4b512aea532bcb89cc7",
+      "master_file": "NAP-H216-editorial-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.91,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.24,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          256,
+          1280,
+          800
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1667,
+          0.25,
+          0.1667,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 8,
+      "frozen_position": 58,
+      "article_number": "H217",
+      "item_id": "2abde28a-abe4-4ceb-a06b-4c1be9b56722",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/2abde28a-abe4-4ceb-a06b-4c1be9b56722",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "44d3273d-abd9-5b34-b56f-08531e6ff386",
+      "original_sha256": "623e6c0ff3781104683e268ceb45a1c30ae81deb0b2524d4d07120e230a7d520",
+      "master_file": "NAP-H217-editorial-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.74,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          264,
+          1280,
+          776
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.1615,
+          0.2578,
+          0.1667,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 9,
+      "frozen_position": 59,
+      "article_number": "H218",
+      "item_id": "12866d12-475c-4e8f-80f7-88951408c27c",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/12866d12-475c-4e8f-80f7-88951408c27c",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "04490815-2723-5caf-8cf1-be9829e30341",
+      "original_sha256": "7d888444b58944aca028b3020566d35f03a51e29304bc71c2d75a6a6f3050bd8",
+      "master_file": "NAP-H218-v4.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.56,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.53,
+        "background_compliant": true,
+        "subject_bbox": [
+          312,
+          272,
+          1240,
+          736
+        ],
+        "subject_width_ratio": 0.6042,
+        "subject_height_ratio": 0.4531,
+        "margins": [
+          0.2031,
+          0.2656,
+          0.1927,
+          0.2812
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 10,
+      "frozen_position": 60,
+      "article_number": "H219",
+      "item_id": "55924441-97d9-42f7-894b-cd1f7ac2d8b7",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/55924441-97d9-42f7-894b-cd1f7ac2d8b7",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "42dfb75d-eff7-55f6-b885-2d7f3ebae1cb",
+      "original_sha256": "643372c2c8912e79f48b8db70ba1fc94de7262426bc89d584ce97eced4ae28cd",
+      "master_file": "NAP-H219-editorial-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.87,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.4,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          256,
+          1264,
+          808
+        ],
+        "subject_width_ratio": 0.651,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1719,
+          0.25,
+          0.1771,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 11,
+      "frozen_position": 61,
+      "article_number": "H220",
+      "item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d4318a74-78dc-4051-918b-94df86647ded",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "Exact source photo still not obtained; source names insufficient for fine geometry."
+    },
+    {
+      "position_in_wave": 12,
+      "frozen_position": 62,
+      "article_number": "H221",
+      "item_id": "d567247c-433b-4186-be88-4f995e2634e1",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d567247c-433b-4186-be88-4f995e2634e1",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "3e49bb08-282c-5e2a-9464-aa4377ca20da",
+      "original_sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+      "master_file": "NAP-H221-editorial-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.9,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          232,
+          1312,
+          816
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.151,
+          0.2266,
+          0.1458,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 13,
+      "frozen_position": 63,
+      "article_number": "H222",
+      "item_id": "ba9ad0c4-b043-4afd-8aad-ae43457fba4a",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ba9ad0c4-b043-4afd-8aad-ae43457fba4a",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "3246d20d-ae44-5d3e-b794-e211a8a79568",
+      "original_sha256": "dc0476f4905079a773fe7fdb52ad2b585782228e301a96e9aaa065ce9cf19071",
+      "master_file": "NAP-H222-editorial-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.39,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          208,
+          1312,
+          840
+        ],
+        "subject_width_ratio": 0.7292,
+        "subject_height_ratio": 0.6172,
+        "margins": [
+          0.125,
+          0.2031,
+          0.1458,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 14,
+      "frozen_position": 64,
+      "article_number": "H223",
+      "item_id": "d9906a2f-640b-491f-b772-7d623cfb73e1",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d9906a2f-640b-491f-b772-7d623cfb73e1",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "8559d622-6b68-5f4f-bc3e-eb49b361c921",
+      "original_sha256": "129f967215f75cdc4c550f8bee0c81237d2fb86d31234028491ccf73d1f8a98b",
+      "master_file": "NAP-H223-editorial-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.35,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.31,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          264,
+          1280,
+          792
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1667,
+          0.2578,
+          0.1667,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 15,
+      "frozen_position": 65,
+      "article_number": "H224",
+      "item_id": "f165b599-77b6-4815-81a2-6cadba5f5b59",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/f165b599-77b6-4815-81a2-6cadba5f5b59",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "b0c32720-db48-502e-ac43-78e86e0f8057",
+      "original_sha256": "98aabf09bab2a39566fed42afb2fbb84218f559b2fb339743d74d9412d482f2f",
+      "master_file": "NAP-H224-editorial-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.66,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          264,
+          1304,
+          808
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1562,
+          0.2578,
+          0.151,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 16,
+      "frozen_position": 66,
+      "article_number": "H225",
+      "item_id": "3b962359-c39c-4f06-9218-879c494d5273",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/3b962359-c39c-4f06-9218-879c494d5273",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "3faeb9b6-db26-51e7-876d-b01ff00a023f",
+      "original_sha256": "a4fb0101bd7288cdef9f1c907ec4544059409c5de5b0a886e895e965a3c2a948",
+      "master_file": "NAP-H225-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.47,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.39,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          264,
+          1304,
+          792
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.151,
+          0.2578,
+          0.151,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 17,
+      "frozen_position": 67,
+      "article_number": "H226",
+      "item_id": "13ea6c9c-4ed9-45f6-8ed6-6cb67131c060",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/13ea6c9c-4ed9-45f6-8ed6-6cb67131c060",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "9c7a655e-02c2-5d9c-9a8f-d9de82fb5e69",
+      "original_sha256": "8277bbbaec4198d22e8ac64e359a138dfd269ebca10e0a8ef59fd8a05a849376",
+      "master_file": "NAP-H226-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.69,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.86,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          240,
+          1296,
+          832
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5781,
+        "margins": [
+          0.151,
+          0.2344,
+          0.1562,
+          0.1875
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 18,
+      "frozen_position": 68,
+      "article_number": "H227",
+      "item_id": "354ef145-c248-4829-b3e7-fb1c6b62f3b3",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/354ef145-c248-4829-b3e7-fb1c6b62f3b3",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "2d5d142c-7882-5a21-a018-ecb46642f0b8",
+      "original_sha256": "0457999e3b56e4661bf71964cc6cab71ca257e6901addb157ef6c8c05ab2f945",
+      "master_file": "NAP-H227-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.05,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.25,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          240,
+          1312,
+          808
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.1615,
+          0.2344,
+          0.1458,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 19,
+      "frozen_position": 69,
+      "article_number": "H228",
+      "item_id": "a6b1a2ff-38e6-490b-9800-587f3b521e94",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/a6b1a2ff-38e6-490b-9800-587f3b521e94",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "57d8f451-6bc2-5a0a-a467-f6db66f99f90",
+      "original_sha256": "a3e3335162dd1a3baeff78e8c251c2525fb64fbc52699b50df0786d4c36177fe",
+      "master_file": "NAP-H228-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.12,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.66,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          280,
+          1288,
+          776
+        ],
+        "subject_width_ratio": 0.6771,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1615,
+          0.2734,
+          0.1615,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 20,
+      "frozen_position": 70,
+      "article_number": "H229",
+      "item_id": "253e8e1c-0f42-45ac-b89e-fea16fb6b641",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/253e8e1c-0f42-45ac-b89e-fea16fb6b641",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "Exact source photo still not obtained; source names insufficient for fine geometry."
+    },
+    {
+      "position_in_wave": 21,
+      "frozen_position": 71,
+      "article_number": "H230",
+      "item_id": "10627f3c-ca3a-4ce4-aa75-da93ea4a13f1",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/10627f3c-ca3a-4ce4-aa75-da93ea4a13f1",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "4136fa9e-3eb1-55e6-89e1-f9854e0bc570",
+      "original_sha256": "3600b3e8b6294afa3216a91c7ec9a2c2975528b9abfaa6543ce3a1f4feeea865",
+      "master_file": "NAP-H230-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.33,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.79,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          256,
+          1296,
+          768
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.1719,
+          0.25,
+          0.1562,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 22,
+      "frozen_position": 72,
+      "article_number": "H249",
+      "item_id": "5d1e7dc8-f7f5-4d0f-8013-04d1c2cc652e",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/5d1e7dc8-f7f5-4d0f-8013-04d1c2cc652e",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "6948f1c3-fe95-5839-9052-6cb03675905b",
+      "original_sha256": "daaf4b1fac30393508c6d35e73300dcc81a914caa42eb869c143580edd9170d5",
+      "master_file": "NAP-H249-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.7,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.25,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          256,
+          1328,
+          800
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1198,
+          0.25,
+          0.1354,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 23,
+      "frozen_position": 73,
+      "article_number": "H250",
+      "item_id": "72cfae13-0485-4eb2-94aa-1c42b25ce426",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/72cfae13-0485-4eb2-94aa-1c42b25ce426",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "8bbfdc8f-f0b6-54a5-b437-032fe70eb34a",
+      "original_sha256": "4de1c93b69927fad4e4e1c18997be9637780d11f664c991c702af7e755c6776b",
+      "master_file": "NAP-H250-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.97,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          256,
+          1328,
+          800
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1198,
+          0.25,
+          0.1354,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 24,
+      "frozen_position": 74,
+      "article_number": "H251A",
+      "item_id": "4c68778d-449d-43c0-9227-97c3e5ad97ff",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4c68778d-449d-43c0-9227-97c3e5ad97ff",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "H251A exactblack/chromebody source photo notobtained; ownpublishedAL79verifiedbodydonor paintdifferencehistoricalminorbutnotExact."
+    },
+    {
+      "position_in_wave": 25,
+      "frozen_position": 75,
+      "article_number": "H253A",
+      "item_id": "ad5321e0-bfe1-4294-841c-b30bc0a5293b",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ad5321e0-bfe1-4294-841c-b30bc0a5293b",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "2872d301-bd09-57ae-92e0-b7c52cba05c2",
+      "original_sha256": "1a849e0deb3882524d7f6bdec154b95a72568d226a493fded8dd8f8de834c9eb",
+      "master_file": "NAP-H253A-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.41,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          136,
+          200,
+          1408,
+          840
+        ],
+        "subject_width_ratio": 0.8281,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.0885,
+          0.1953,
+          0.0833,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 26,
+      "frozen_position": 76,
+      "article_number": "H253B",
+      "item_id": "280d49b1-46ff-42b3-94ba-092c1bb66230",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/280d49b1-46ff-42b3-94ba-092c1bb66230",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "865ec8eb-408f-5a20-9405-63e155965bc9",
+      "original_sha256": "8a7d9cec3df6ebd174391b65a362569eaed6728ebb9c33fef860bb52b6d6d59c",
+      "master_file": "NAP-H253B-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.4,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.51,
+        "background_compliant": true,
+        "subject_bbox": [
+          136,
+          200,
+          1408,
+          840
+        ],
+        "subject_width_ratio": 0.8281,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.0885,
+          0.1953,
+          0.0833,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 27,
+      "frozen_position": 77,
+      "article_number": "H255A",
+      "item_id": "fce0813e-c0a0-4319-823e-e9d319d0574c",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/fce0813e-c0a0-4319-823e-e9d319d0574c",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "9ebe83ca-6129-5509-ae55-4f243bc64af8",
+      "original_sha256": "0391b7762ceba1e17731f089943b6f83548b9ef2603b5b4ba4411593f9bd74c0",
+      "master_file": "NAP-H255A-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.71,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.53,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          272,
+          1320,
+          768
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1458,
+          0.2656,
+          0.1406,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 28,
+      "frozen_position": 78,
+      "article_number": "H255B",
+      "item_id": "7f1a054b-e529-4b78-b5b5-51efe7e0025d",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/7f1a054b-e529-4b78-b5b5-51efe7e0025d",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "add15f38-84b5-57b0-9b8f-06cd86bec241",
+      "original_sha256": "6bcd9a929436918116bcff60a2698ed0fc0239bc52679cdf24a0a939532b585f",
+      "master_file": "NAP-H255B-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.94,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.46,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          272,
+          1320,
+          768
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1458,
+          0.2656,
+          0.1406,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 29,
+      "frozen_position": 79,
+      "article_number": "H256A",
+      "item_id": "40cea27e-3052-4c2f-87ef-3c63b1387868",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/40cea27e-3052-4c2f-87ef-3c63b1387868",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "3f9f7098-a677-5575-8642-0468213d4149",
+      "original_sha256": "80523eb2f671ea6dd703f4ea9d6e639e4a2497ecef1f7e80ef629ac51563ee39",
+      "master_file": "NAP-H256A-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.69,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.51,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          248,
+          1336,
+          776
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.125,
+          0.2422,
+          0.1302,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 30,
+      "frozen_position": 80,
+      "article_number": "H256B",
+      "item_id": "d09a7555-11b5-4d2e-b1ab-e0f4a9f5b35d",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d09a7555-11b5-4d2e-b1ab-e0f4a9f5b35d",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "Exactbeige51Tphoto notyetobtained; linkedretailpage404. Blue51Tbodyconfirmed, beige repaintpattern notassumed."
+    },
+    {
+      "position_in_wave": 31,
+      "frozen_position": 81,
+      "article_number": "H258B",
+      "item_id": "5dcdae40-1fab-41f1-97b8-ecdede037af3",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/5dcdae40-1fab-41f1-97b8-ecdede037af3",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "b7f82b88-26c4-545b-8f48-79ce67cf67d6",
+      "original_sha256": "9e08cf38d16e5f3a6a9d50b176b294b39bc5c71aef179c12db6512f5907332ed",
+      "master_file": "NAP-H258B-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.3,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.57,
+        "background_compliant": true,
+        "subject_bbox": [
+          312,
+          312,
+          1264,
+          768
+        ],
+        "subject_width_ratio": 0.6198,
+        "subject_height_ratio": 0.4453,
+        "margins": [
+          0.2031,
+          0.3047,
+          0.1771,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 32,
+      "frozen_position": 82,
+      "article_number": "H261a",
+      "item_id": "ac8985e6-3253-44df-a9c9-3759a66a817a",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/ac8985e6-3253-44df-a9c9-3759a66a817a",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "382bd0a5-f10e-5e39-883b-64b1ccc16ef4",
+      "original_sha256": "d4c21d4a14d287480f193515cfcb62b0dcd1c9668c60c862ee1542f833c3c7ab",
+      "master_file": "NAP-H261a-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.06,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          264,
+          1304,
+          792
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1458,
+          0.2578,
+          0.151,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 33,
+      "frozen_position": 83,
+      "article_number": "H262A",
+      "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/c0bb2887-bfd2-40fa-b558-0330112100a7",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "ExactsuffixA/Bcolourmapsconflict betweenMCHandretailer; NAP63AfamilyphotohasNOwinchwhileownprototype63AhasWINCH. Do notsilentlyremoveprototype-definingequipmentorclaimexactarticlematch. Needboundedidentity/representationdecision/sourceproof."
+    },
+    {
+      "position_in_wave": 34,
+      "frozen_position": 84,
+      "article_number": "H262B",
+      "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+      "state": "HOLD_NO_PUBLIC_IMAGE",
+      "reason": "ExactsuffixA/Bcolourmapsconflict betweenMCHandretailer; NAP63AfamilyphotohasNOwinchwhileownprototype63AhasWINCH. Do notsilentlyremoveprototype-definingequipmentorclaimexactarticlematch. Needboundedidentity/representationdecision/sourceproof."
+    },
+    {
+      "position_in_wave": 35,
+      "frozen_position": 85,
+      "article_number": "H281A",
+      "item_id": "4f86d9ac-d027-4916-aaca-744e192e540b",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4f86d9ac-d027-4916-aaca-744e192e540b",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "191f2e27-8a9a-5b59-9cf6-60a2f5a8ad4f",
+      "original_sha256": "97aaad903a64bd6baa6a6721af65cafae981e345554db6a84e16d5acec862aff",
+      "master_file": "NAP-H281A-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.27,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.89,
+        "background_compliant": true,
+        "subject_bbox": [
+          312,
+          352,
+          1248,
+          824
+        ],
+        "subject_width_ratio": 0.6094,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.2031,
+          0.3438,
+          0.1875,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 36,
+      "frozen_position": 86,
+      "article_number": "H281B",
+      "item_id": "caeebd67-5276-4f5e-8186-5d3f94181b5c",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/caeebd67-5276-4f5e-8186-5d3f94181b5c",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "59d152ed-ada7-5d43-b701-1b8176d8caa4",
+      "original_sha256": "48467b3f737d8124113705ed8e0b52aea313c0db2b59386bb16921345293dcb1",
+      "master_file": "NAP-H281B-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.17,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.65,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          264,
+          1320,
+          816
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.151,
+          0.2578,
+          0.1406,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 37,
+      "frozen_position": 87,
+      "article_number": "H282A",
+      "item_id": "3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "5c2d21c3-fa3c-5d52-a526-32655b1c6c6c",
+      "original_sha256": "a4d175641da3af51579e151c4e9b0871a0760f10e11f23dc2acd21dcc557b0a2",
+      "master_file": "NAP-H282A-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.53,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [
+          288,
+          328,
+          1240,
+          768
+        ],
+        "subject_width_ratio": 0.6198,
+        "subject_height_ratio": 0.4297,
+        "margins": [
+          0.1875,
+          0.3203,
+          0.1927,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 38,
+      "frozen_position": 88,
+      "article_number": "H282B",
+      "item_id": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/82012b31-d76f-44e8-93f4-438ac9267f6a",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "ba172223-3ce6-534f-8e8d-ff08e330f6a8",
+      "original_sha256": "6a7a54e1f91b74d45a40d1a5c3486fd7bacd4de843284f6a3d03152ec02ca52d",
+      "master_file": "NAP-H282B-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.24,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.77,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          272,
+          1360,
+          816
+        ],
+        "subject_width_ratio": 0.7656,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1198,
+          0.2656,
+          0.1146,
+          0.2031
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 39,
+      "frozen_position": 89,
+      "article_number": "H288B",
+      "item_id": "98271447-a0bc-49c6-8365-daa8414672aa",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/98271447-a0bc-49c6-8365-daa8414672aa",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "7590a355-ccfc-5e1f-9d5d-88edec3ca3cb",
+      "original_sha256": "4ae78a63893a0b935a3195c2e76bfc8d47cc92eb81a852e868472053f754c371",
+      "master_file": "NAP-H288B-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.6,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          304,
+          304,
+          1216,
+          808
+        ],
+        "subject_width_ratio": 0.5938,
+        "subject_height_ratio": 0.4922,
+        "margins": [
+          0.1979,
+          0.2969,
+          0.2083,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 40,
+      "frozen_position": 90,
+      "article_number": "H288C",
+      "item_id": "62d8a79a-4eac-4b26-95f0-212abd98a048",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/62d8a79a-4eac-4b26-95f0-212abd98a048",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "b10b98f8-579f-5b38-bbad-0758fa859efe",
+      "original_sha256": "f6956c9b424eff1ea1c55639a4b5942df5667d783f18aa2ebfab1bc5e125f671",
+      "master_file": "NAP-H288C-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.72,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.39,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          224,
+          1328,
+          840
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1302,
+          0.2188,
+          0.1354,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 41,
+      "frozen_position": 91,
+      "article_number": "H289B",
+      "item_id": "1f993829-e87e-4a38-a4c6-4b02edbf8889",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/1f993829-e87e-4a38-a4c6-4b02edbf8889",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "300829a0-c5d0-5ea4-bd6a-a2c966f2168e",
+      "original_sha256": "6524196a980b5784a006ace01e3b98be1b93a66436e36907ed8cf820749d8dec",
+      "master_file": "NAP-H289B-readiness-v4.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.19,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.63,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          264,
+          1320,
+          824
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.125,
+          0.2578,
+          0.1406,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 42,
+      "frozen_position": 92,
+      "article_number": "H289C",
+      "item_id": "9cbe976e-e09f-4b44-96fe-8bbabd467318",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/9cbe976e-e09f-4b44-96fe-8bbabd467318",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "4fa53b9d-606b-5998-91c9-8fd7e88886d9",
+      "original_sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81",
+      "master_file": "NAP-H289C-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.74,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.52,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          256,
+          1320,
+          824
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.125,
+          0.25,
+          0.1406,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 43,
+      "frozen_position": 93,
+      "article_number": "H290A",
+      "item_id": "b92249d9-b234-4840-b6ba-29351c4a70a0",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/b92249d9-b234-4840-b6ba-29351c4a70a0",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "e36e803e-8676-5864-87f9-2c82f5319a34",
+      "original_sha256": "5c43c8827ded4477f984e3f1b12b25f54f1260f7ff29b09e1002bd4c77af5f7d",
+      "master_file": "NAP-H290A-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.97,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.66,
+        "background_compliant": true,
+        "subject_bbox": [
+          296,
+          312,
+          1224,
+          816
+        ],
+        "subject_width_ratio": 0.6042,
+        "subject_height_ratio": 0.4922,
+        "margins": [
+          0.1927,
+          0.3047,
+          0.2031,
+          0.2031
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 44,
+      "frozen_position": 94,
+      "article_number": "H290B",
+      "item_id": "d3b4fc55-5161-49e5-a3de-0d3f7ffbaf5e",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/d3b4fc55-5161-49e5-a3de-0d3f7ffbaf5e",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "406ca7bf-de2b-5f73-894b-d4bcd43c9f8d",
+      "original_sha256": "2693e408de886f50e40c25ae885ae051cd9ca07f6ec3317573f2bfcfa76caa8b",
+      "master_file": "NAP-H290B-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.23,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.51,
+        "background_compliant": true,
+        "subject_bbox": [
+          144,
+          208,
+          1336,
+          848
+        ],
+        "subject_width_ratio": 0.776,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.0938,
+          0.2031,
+          0.1302,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 45,
+      "frozen_position": 95,
+      "article_number": "H291B",
+      "item_id": "22f5e110-c8ca-45bb-a06f-3a0795be59ff",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/22f5e110-c8ca-45bb-a06f-3a0795be59ff",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "47356743-8d50-5255-8c88-443f6bc0205b",
+      "original_sha256": "e90bc213bfc8c97e1d53ef15d9e50ccf299a7580ad550ea1496b3edf6143e9a7",
+      "master_file": "NAP-H291B-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.38,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.59,
+        "background_compliant": true,
+        "subject_bbox": [
+          168,
+          208,
+          1344,
+          848
+        ],
+        "subject_width_ratio": 0.7656,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1094,
+          0.2031,
+          0.125,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 46,
+      "frozen_position": 96,
+      "article_number": "H294",
+      "item_id": "267bb1ce-e9ed-4230-8dfd-01f4eb445d99",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/267bb1ce-e9ed-4230-8dfd-01f4eb445d99",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "c6ae61b9-6788-59b6-b7d9-430b44ce0b9a",
+      "original_sha256": "a8fe774acf4c23375c45de0e5450c6d8f1d227a296c3318f1d85c423fcb2abe4",
+      "master_file": "NAP-H294-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.09,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.45,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          232,
+          1320,
+          816
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1354,
+          0.2266,
+          0.1406,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 47,
+      "frozen_position": 97,
+      "article_number": "H295",
+      "item_id": "2587c747-aaa7-4afb-9d29-63d8234982f1",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/2587c747-aaa7-4afb-9d29-63d8234982f1",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "56c0ef51-73ad-5744-a518-1cfed3864826",
+      "original_sha256": "af768c67fa20dc73c0635935b90f234d4aa774f6a19a376ffe00dcd55c0b70fa",
+      "master_file": "NAP-H295-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.6,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          216,
+          1304,
+          784
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.1406,
+          0.2109,
+          0.151,
+          0.2344
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "position_in_wave": 48,
+      "frozen_position": 98,
+      "article_number": "H351A",
+      "item_id": "4ba849cb-e389-4c80-9beb-d21f64a2a968",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/4ba849cb-e389-4c80-9beb-d21f64a2a968",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "95249ea4-6d4e-5f2e-8f3c-587c1ed680a7",
+      "original_sha256": "8e1bfdc5a37197e55aa1c3c65bb1acb3829abe5fcf77d6d1b04161ef7b449173",
+      "master_file": "NAP-H351A-readiness-v2.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.52,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.95,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          256,
+          1344,
+          872
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1354,
+          0.25,
+          0.125,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 49,
+      "frozen_position": 99,
+      "article_number": "H351B",
+      "item_id": "284ffb65-c495-4e35-b3d8-4e911f8d84ed",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/284ffb65-c495-4e35-b3d8-4e911f8d84ed",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "f1a42d87-da64-5f6c-a1de-22e0d14537e2",
+      "original_sha256": "17946a08481b73397b103b87d06b7e4ecb2c7c8810dd777f775fa9c28a79d815",
+      "master_file": "NAP-H351B-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.51,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.91,
+        "background_compliant": true,
+        "subject_bbox": [
+          296,
+          304,
+          1256,
+          832
+        ],
+        "subject_width_ratio": 0.625,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1927,
+          0.2969,
+          0.1823,
+          0.1875
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "position_in_wave": 50,
+      "frozen_position": 100,
+      "article_number": "H351C",
+      "item_id": "995a218d-c4cc-4138-af7c-4e0b0e39eceb",
+      "public_url_ru": "https://omaverstas.com/ru/catalogue/items/995a218d-c4cc-4138-af7c-4e0b0e39eceb",
+      "state": "PUBLISHED_VERIFIED",
+      "media_id": "c72230e0-86c2-5595-a6df-1f02cb964d11",
+      "original_sha256": "20917d3eb778c5f684a403f91875ec6904717324a92203229e0be0cdd5a12441",
+      "master_file": "NAP-H351C-readiness-v3.png",
+      "original_resolution": [
+        1536,
+        1024
+      ],
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.06,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.84,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          240,
+          1312,
+          824
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1562,
+          0.2344,
+          0.1458,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    }
+  ]
+}

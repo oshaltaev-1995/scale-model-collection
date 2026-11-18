@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 RUNNER = Path(__file__).resolve().parents[3] / "scripts/nap_expansion_local_staging.py"
-LOCAL = "postgresql+psycopg://smc_test:disposable@127.0.0.1:25436/smc_nap_expansion_20261118_test"
+# These destination-only checks never connect; they need no password in source or test IDs.
+LOCAL = "postgresql+psycopg://smc_test@127.0.0.1:25436/smc_nap_expansion_20261118_test"
 
 
 @pytest.mark.parametrize(

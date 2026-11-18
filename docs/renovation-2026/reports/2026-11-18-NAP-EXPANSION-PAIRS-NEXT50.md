@@ -221,3 +221,15 @@ Raw/direct evidence: `production/final549-preservation-proof.json`, `production/
 Ограничения: 12 identity conflicts новых кандидатов, 8 недоказанных duplicate bridges, 6 image-reference HOLD и 42 новые карточки в image queue. Для H253A/B framing82.81% принят после ручного просмотра как advisory с целой машиной и естественными пропорциями; чёрная вставка крыши типологически допустима, но низкий ракурс товарного фото не аттестует её отдельно. Точная колориметрия источников не заявляется. В одном сохранённом H253B UI отдельно наблюдался request error Exchange-блока; причина и исправление приложения вне этой data-only операции, изображение независимо проверено успешно. Деплой/сборки/fullrelease gate/devices не выполнялись.
 
 Три санитарные копии для распространяемого ZIP явно связаны с raw SHA: удалены2локальных подписанных URL и userinfo из старых synthetic test IDs; source/raw не перезаписаны. Original masters действительно просмотрены в native1536×1024; fitted UI previews отдельно называются previews. Исторические bytes ledger18888… сохранены byte-exact, текущая точностьe5b1… и errata — отдельные файлы. Production application не выкладывается; новые данные и медиа намеренно сохранены.
+
+
+## Evidence archive binding
+
+- Exact snapshot/test-support SHA: `32b14c8c2e9c8f512c80d633d68e105a4becaf3b`.
+- [Sanitized evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/evidence-build-control/NAP-EXPANSION-PAIRS-NEXT50-20261118/NAP-EXPANSION-PAIRS-NEXT50-20261118-evidence.zip).
+- ZIP SHA-256: `e8f7c4d3a4d034d0d41a4f3e99426a2609a47fa48899c4eae2af5c9c119b963c`; bytes `203684456`.
+- Separate extraction: **1012/1012 payload hashes PASS**, manifest/inventory bijection PASS; **11/11 Git snapshot files** byte-equal to blobs.
+- [External verification](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/evidence-build-control/NAP-EXPANSION-PAIRS-NEXT50-20261118/external-verification.json), SHA-256 `0a4f77466be3d00fcf58a23cd17fba57555a042b78d211c0ee91f44772c8f66b`.
+- ZIP contains snapshot32b, not this later archive-binding documentation delta. The final documentation commit is identified by `git rev-parse HEAD` and external delivery receipt, avoiding a self-referential hash.
+- Preservation claims concern the exact fields captured by the scoped SQL snapshots; they are not an assertion that every unselected column of every table was separately audited.
+- Final source changes after snapshot: documentation only. Application/backend/frontend/schema/dependencies unchanged; no deployment.

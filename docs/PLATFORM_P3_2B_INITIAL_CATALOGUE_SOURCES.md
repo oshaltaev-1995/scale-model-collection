@@ -174,3 +174,24 @@ and explicitly reviewed.
 - Source availability and layouts can change. Normal CI uses only minimal fixtures; explicit live
   verification is an operator action.
 - This package does not match or link private CollectionItems. That remains P3.3.
+
+## Reviewed NAP addition — 2026-11-18
+
+The original 505 MCH source rows remain the historical import population, not
+proof of 505 distinct factory-certified editions. The subsequent nine-pair
+investigation established one distinct pair and eight unresolved bridges;
+it did not justify any merge.
+
+Following the Owner's explicit production-data authorization, 43 sufficiently
+confirmed missing NAP editions were added through the existing reviewed
+ingestion services. The public population became 548. Two of the 57 candidates
+already existed; 12 specific identity/colour/code conflicts remain HOLD. The
+original 505 UUIDs, factual fields, provenance and personal links were retained.
+The separate archived synthetic UAT record is excluded from both public counts.
+
+The new source is `nap.curated-expansion-20261118`, with immutable per-record
+identity and explicit review of all 43 creates, including eight NULL articles.
+The 35 recorded codes are source-observed, not declared factory certification.
+Production UUIDs, source observations and the bounded no-deployment contract are
+retained in [the NAP expansion package](renovation-2026/packages/NAP-expansion-pairs-next50-20261118.md)
+and [its factual data](renovation-2026/data/NAP-expansion-20261118/production-created43.json).

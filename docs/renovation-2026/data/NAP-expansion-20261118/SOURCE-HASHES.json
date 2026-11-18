@@ -1,0 +1,20 @@
+{
+  "scope": "Reviewed factual source data and actual new production UUIDs only; no secrets, personal data, media objects or application changes. Original historical staging purpose preserved in upstream manifest; direct Owner override is explicit in production-created43.json.",
+  "files": [
+    {
+      "name": "pairs9-research.json",
+      "sha256": "10bcbb76d319c4dc7840955a40f69e0b8417c8b755d6749cb927e524abb9890c",
+      "bytes": 19709
+    },
+    {
+      "name": "production-created43.json",
+      "sha256": "36c1bd3130be7b4caeda40136c14f2e5a97f70c1dcd278eedbb60ed6009d86e7",
+      "bytes": 92343
+    },
+    {
+      "name": "verdicts57.json",
+      "sha256": "363b7e479a754ee5ce6b061299a3b63b00932f77dac2a989dbb8a396ff1e7eb1",
+      "bytes": 110690
+    }
+  ]
+}

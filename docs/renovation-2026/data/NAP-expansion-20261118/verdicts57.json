@@ -1,0 +1,2151 @@
+{
+  "generated_at_utc": "2026-11-18T15:29:25.080640+00:00",
+  "scope": "READ_ONLY readiness reconciliation; no production authorization, no catalogue writes, no merges, no image operations",
+  "schema": "20261117_0080",
+  "snapshot_checked_at_utc": "2026-11-18T15:17:20.298464+00:00",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Desktop/Новая папка/REGISTER-562.csv",
+      "sha256": "62a9afc8421e4fa658fcc3b20ea7c3fd4e2463a1ee1dc59a49f20653922617ae"
+    },
+    {
+      "path": "/Users/olegshaltaev/Desktop/Новая папка/VERDICTS-GAPS-57.md",
+      "sha256": "e15e96efeb8af9d2247954b33b36e05ec981d216a18500f96102a6bc31a32deb"
+    },
+    {
+      "path": "/Users/olegshaltaev/Desktop/Новая папка/CATALOG-DECISION-FOR-CODEX.md",
+      "sha256": "f28a31a9d5c3257c5d416dc55e09dfad1ef3bede3a0881be457c1d2d56a0d1f5"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/live-inventory-before.json",
+      "sha256": "5514af00b6930d1ab1ece30219c72744dc383f5e19b7c224bb91676665749ada"
+    }
+  ],
+  "population": {
+    "source_register": 562,
+    "imported_source_rows": 505,
+    "total_manufacturer_rows": 506,
+    "extra_archived_row_untouched": 1
+  },
+  "verdict_counts": {
+    "NEW_READY": 43,
+    "CONFLICT_HOLD": 12,
+    "EXISTS": 2
+  },
+  "proposed_total_if_all_NEW_READY_added": 548,
+  "semantic_notes": [
+    "NEW_READY means sufficiently supported factual catalogue identity, not an image approval or production publication authorization.",
+    "Source codes are preserved verbatim and never silently promoted to factory-certified SKUs.",
+    "No variant is rejected merely for lack of a box photograph.",
+    "Bodies, raised/folded tops, exact miniature colours and significant trim remain separate.",
+    "No discovered alias is written automatically. H158/H159/H754 case collisions stay held.",
+    "Existing UUIDs/media/personal links/source records remain unchanged."
+  ],
+  "rows": [
+    {
+      "gap_id": "GAP-001",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-3560.зм",
+      "title_ru": "ГАЗ-69 с тентом — тёмно-зелёный матовый",
+      "family": "ГАЗ-69 с тентом",
+      "variant": "тёмно-зелёный матовый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Архивная карточка Н-3560.зм и фото серийных ГАЗ-69 с тентом подтверждают вариант; среди 505 семейство ГАЗ-69 отсутствует. Считать код обозначением источника, не доказанным заводским SKU.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-3560.зм"
+    },
+    {
+      "gap_id": "GAP-002",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-3560.з",
+      "title_ru": "ГАЗ-69 с тентом — зелёный глянцевый",
+      "family": "ГАЗ-69 с тентом",
+      "variant": "зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Отдельное архивное предложение Н-3560.з с фотографией; ГАЗ-69 с поднятым тентом, глянцевое зелёное исполнение. Не приравнивать автоматически к H356b.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-3560.з"
+    },
+    {
+      "gap_id": "GAP-003",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-3560.тз",
+      "title_ru": "ГАЗ-69 с тентом — тёмно-зелёный (архив магазина)",
+      "family": "ГАЗ-69 с тентом",
+      "variant": "тёмно-зелёный (архив магазина)",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Отдельная архивная карточка Н-3560.тз, тёмно-зелёный кузов с тентом. Не сводить к Н-3560.з по похожему слову «зелёный».",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-3560.тз"
+    },
+    {
+      "gap_id": "GAP-004",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-3560.х",
+      "title_ru": "ГАЗ-69 с тентом — хаки",
+      "family": "ГАЗ-69 с тентом",
+      "variant": "хаки",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Архивное предложение Н-3560.х и физические фото хаки ГАЗ-69 с тентом. Отдельное исполнение; не выбирать без доказательства между H356c/d как альтернативными кодами.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-3560.х"
+    },
+    {
+      "gap_id": "GAP-005",
+      "status": "NEW_READY",
+      "candidate_source_code": "H3550",
+      "title_ru": "ГАЗ-69 без тента — парадный, тёмно-зелёный",
+      "family": "ГАЗ-69 без тента",
+      "variant": "парадный, тёмно-зелёный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "На фото реальный открытый парадный ГАЗ-69: без поднятого тента, тёмно-зелёный, белые боковины шин и парадные поручни; не подменять обычным ГАЗ-69А.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H3550"
+    },
+    {
+      "gap_id": "GAP-006",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H353a",
+      "title_ru": "ГАЗ-69А с поднятым тентом — зелёный матовый",
+      "family": "ГАЗ-69А с поднятым тентом",
+      "variant": "зелёный матовый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Повторяющаяся подпись «зелёный матовый» у H353a/H353c; разные фотографии показывают разные оттенки, но не установлена надёжная привязка именно буквенного кода к каждому исполнению.",
+      "missing_specific_proof": [
+        "Привязать тёмный/светлый матовый экземпляр к H353a или H353c по точной товарной карточке либо иной независимой подписи; коробка не обязательна."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192",
+        "https://prom.ua/p3212097473-kollektsionnaya-model-gaz.html"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-007",
+      "status": "NEW_READY",
+      "candidate_source_code": "H353b",
+      "title_ru": "ГАЗ-69А с поднятым тентом — бежевый глянцевый",
+      "family": "ГАЗ-69А с поднятым тентом",
+      "variant": "бежевый глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Физическое фото бежевого глянцевого ГАЗ-69А с поднятым тентом и подпись H353b; среди 505 такого семейства нет.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192",
+        "https://prom.ua/p3212097473-kollektsionnaya-model-gaz.html"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H353b"
+    },
+    {
+      "gap_id": "GAP-008",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H353c",
+      "title_ru": "ГАЗ-69А с поднятым тентом — зелёный матовый (второе обозначение)",
+      "family": "ГАЗ-69А с поднятым тентом",
+      "variant": "зелёный матовый (второе обозначение)",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Та же коллизия H353a/H353c; два фото не доказывают два отдельных артикула с одинаковым названием цвета.",
+      "missing_specific_proof": [
+        "Независимая подпись экземпляра/торговое предложение, связывающее код H353c с конкретным оттенком; не создавать два одинаково названных исполнения."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192",
+        "https://prom.ua/p3212097473-kollektsionnaya-model-gaz.html"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-009",
+      "status": "NEW_READY",
+      "candidate_source_code": "H353d",
+      "title_ru": "ГАЗ-69А с поднятым тентом — сине-зелёный глянцевый",
+      "family": "ГАЗ-69А с поднятым тентом",
+      "variant": "сине-зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Физическое фото сине-зелёного ГАЗ-69А с поднятым тентом и подпись H353d; кузов/тент отличимы от открытого H354.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H353d"
+    },
+    {
+      "gap_id": "GAP-010",
+      "status": "NEW_READY",
+      "candidate_source_code": "H354a",
+      "title_ru": "ГАЗ-69А открытый — сине-зелёный глянцевый",
+      "family": "ГАЗ-69А открытый",
+      "variant": "сине-зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Изображение H354a явно показывает открытый четырёхдверный ГАЗ-69А и сложенный задний тент; ошибочная подпись Soft Top не переопределяет видимый кузов.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H354a"
+    },
+    {
+      "gap_id": "GAP-011",
+      "status": "NEW_READY",
+      "candidate_source_code": "H354b",
+      "title_ru": "ГАЗ-69А открытый — зелёный глянцевый",
+      "family": "ГАЗ-69А открытый",
+      "variant": "зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Открытый зелёный ГАЗ-69А подтверждён фото H354b. В исходном разделе Open Top; ошибочная повторная подпись про поднятый верх исправляется по фото.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H354b"
+    },
+    {
+      "gap_id": "GAP-012",
+      "status": "NEW_READY",
+      "candidate_source_code": "H354c",
+      "title_ru": "ГАЗ-69А открытый — тёмно-зелёный глянцевый",
+      "family": "ГАЗ-69А открытый",
+      "variant": "тёмно-зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Тёмно-зелёный открытый ГАЗ-69А подтверждён фото H354c; не использовать поднятый тент H353.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H354c"
+    },
+    {
+      "gap_id": "GAP-013",
+      "status": "NEW_READY",
+      "candidate_source_code": "H354d",
+      "title_ru": "ГАЗ-69А открытый — бежевый глянцевый",
+      "family": "ГАЗ-69А открытый",
+      "variant": "бежевый глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фото H354d показывает бежевый открытый ГАЗ-69А; подпись о поднятом тенте противоречит фотографии и заголовку Open Top.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H354d"
+    },
+    {
+      "gap_id": "GAP-014",
+      "status": "NEW_READY",
+      "candidate_source_code": "H351d",
+      "title_ru": "ГАЗ-64 открытый — тёмно-зелёный",
+      "family": "ГАЗ-64 открытый",
+      "variant": "тёмно-зелёный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "4ba849cb-e389-4c80-9beb-d21f64a2a968",
+          "article_number": "H351A",
+          "title_ru": "ГАЗ-64, бежевый",
+          "canonical_source_title": "64, бежевый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "284ffb65-c495-4e35-b3d8-4e911f8d84ed",
+          "article_number": "H351B",
+          "title_ru": "ГАЗ-64, светло-желтый",
+          "canonical_source_title": "64, светло-желтый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "995a218d-c4cc-4138-af7c-4e0b0e39eceb",
+          "article_number": "H351C",
+          "title_ru": "ГАЗ-64, болотный",
+          "canonical_source_title": "64, болотный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Тёмно-зелёный открытый H351d отдельно перечислен Mini-Koleso и показан на фото Cararama; среди 505 только бежевый/светло-жёлтый/болотный H351A/B/C. Не добавлять алиасы к старым кодам: межмагазинные a/b/c цвета расходятся.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-192"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H351d"
+    },
+    {
+      "gap_id": "GAP-015",
+      "status": "NEW_READY",
+      "candidate_source_code": "H251 (цветовой суффикс не установлен)",
+      "title_ru": "ГАЗ-АА без тента — чёрный без хрома",
+      "family": "ГАЗ-АА без тента",
+      "variant": "чёрный без хрома",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "4c68778d-449d-43c0-9227-97c3e5ad97ff",
+          "article_number": "H251A",
+          "title_ru": "ГАЗ-AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+          "canonical_source_title": "Модель AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Авторская статья ГП 07-2011 различает три выпуска Н251: серый, полностью чёрный, чёрный с хромом. В 505 есть только чёрный с хромом H251A; чёрный без хрома самостоятельный вариант.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://katanatoys.com/firma-nash_avtoprom/",
+        "https://www.gruzovikpress.ru/article/17487-masshtabnaya-model-gaz-aa-iz-serii-nash-avtoprom-vtoraya-reinkarnatsiya-polutorki/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-016",
+      "status": "NEW_READY",
+      "candidate_source_code": "H251 (цветовой суффикс не установлен)",
+      "title_ru": "ГАЗ-АА без тента — серый",
+      "family": "ГАЗ-АА без тента",
+      "variant": "серый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "4c68778d-449d-43c0-9227-97c3e5ad97ff",
+          "article_number": "H251A",
+          "title_ru": "ГАЗ-AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+          "canonical_source_title": "Модель AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Серый Н251 показан и описан автором фото в ГП 07-2011 и датированном коллекционном обзоре 14.04.2011; это ГАЗ-АА, не послевоенный ММ H253.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://katanatoys.com/firma-nash_avtoprom/",
+        "https://www.gruzovikpress.ru/article/17487-masshtabnaya-model-gaz-aa-iz-serii-nash-avtoprom-vtoraya-reinkarnatsiya-polutorki/",
+        "https://rudiecast.blogspot.com/2011/04/blog-post_14.html?m=0",
+        "https://www.modeli.com.ua/product_info.php?products_id=9482"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-017",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-2520.зч",
+      "title_ru": "ГАЗ-АА с тентом — зелёный/чёрный тент",
+      "family": "ГАЗ-АА с тентом",
+      "variant": "зелёный/чёрный тент",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точный код/окраска/тент и физическая фотография архивного магазина: зелёный кузов, чёрный поднятый тент. Среди 505 H252 нет.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://ritmonexx.ru/product/gaz-aa-s-tentom-hakiseryy-9116"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-2520.зч"
+    },
+    {
+      "gap_id": "GAP-018",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-2520.х",
+      "title_ru": "ГАЗ-АА с тентом — хаки",
+      "family": "ГАЗ-АА с тентом",
+      "variant": "хаки",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Архивная карточка Н-2520.х и отдельное фото хаки ГАЗ-АА с тентом; не подменять серым тентом Н252.хс.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://ritmonexx.ru/product/gaz-aa-s-tentom-hakiseryy-9116"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-2520.х"
+    },
+    {
+      "gap_id": "GAP-019",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н252.хс",
+      "title_ru": "ГАЗ-АА с тентом — хаки/серый тент",
+      "family": "ГАЗ-АА с тентом",
+      "variant": "хаки/серый тент",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Предметная карточка Н252.хс с несколькими фотографиями, 1:43 и историческими свидетельствами покупки. Хаки кузов/серый поднятый тент.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/product/gaz-aa-s-tentom-hakiseryy-9116"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н252.хс"
+    },
+    {
+      "gap_id": "GAP-020",
+      "status": "NEW_READY",
+      "candidate_source_code": "H254 (цветовой суффикс не установлен)",
+      "title_ru": "ГАЗ-ААА без тента — зелёный глянцевый",
+      "family": "ГАЗ-ААА без тента",
+      "variant": "зелёный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+          "article_number": "H282A",
+          "title_ru": "ААА - 1943 - песочный",
+          "canonical_source_title": "ААА - 1943 - песочный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+          "article_number": "H282B",
+          "title_ru": "ААА - 1943 - зеленый",
+          "canonical_source_title": "ААА - 1943 - зеленый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Обычная продажная запись отдельно различает глянцевый Н254 и матовый Н254. Довоенный ГАЗ-ААА с обычными крыльями, не ГАЗ-ААА 1943 H282.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://mm93.ru/nash-avtoprom.html",
+        "https://katanatoys.com/firma-nash_avtoprom/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-021",
+      "status": "NEW_READY",
+      "candidate_source_code": "H254 (цветовой суффикс не установлен)",
+      "title_ru": "ГАЗ-ААА без тента — зелёный матовый",
+      "family": "ГАЗ-ААА без тента",
+      "variant": "зелёный матовый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+          "article_number": "H282A",
+          "title_ru": "ААА - 1943 - песочный",
+          "canonical_source_title": "ААА - 1943 - песочный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+          "article_number": "H282B",
+          "title_ru": "ААА - 1943 - зеленый",
+          "canonical_source_title": "ААА - 1943 - зеленый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Матовый Н254 отдельно предложен магазином и описан в фото-каталоге; не отождествлять с глянцевым или военным ГАЗ-ААА 1943 H282.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://mm93.ru/nash-avtoprom.html",
+        "https://katanatoys.com/firma-nash_avtoprom/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-022",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-2540.хс",
+      "title_ru": "ГАЗ-ААА с тентом — хаки-серый тент",
+      "family": "ГАЗ-ААА с тентом",
+      "variant": "хаки-серый тент",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Архивный магазин показывает Н-2540.хс — трёхосный ГАЗ-ААА с тентом, хаки кузов/серый верх. Существующих H254 среди 505 нет.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-2540.хс"
+    },
+    {
+      "gap_id": "GAP-023",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-2540.зч",
+      "title_ru": "ГАЗ-ААА с тентом — зелёный/чёрный тент",
+      "family": "ГАЗ-ААА с тентом",
+      "variant": "зелёный/чёрный тент",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точный архивный код Н-2540.зч, трёхосный ГАЗ-ААА и зелёный кузов/чёрный тент; отдельная карточка и фото.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-2540.зч"
+    },
+    {
+      "gap_id": "GAP-024",
+      "status": "NEW_READY",
+      "candidate_source_code": "Н-2540.х",
+      "title_ru": "ГАЗ-ААА с тентом — хаки",
+      "family": "ГАЗ-ААА с тентом",
+      "variant": "хаки",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точный архивный код Н-2540.х и физическое фото ГАЗ-ААА с тентом в хаки; не подменять хаки/серым исполнением.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "Н-2540.х"
+    },
+    {
+      "gap_id": "GAP-025",
+      "status": "NEW_READY",
+      "candidate_source_code": "P3010",
+      "title_ru": "УАЗ-469 — зелёный",
+      "family": "УАЗ-469",
+      "variant": "зелёный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/news/148/",
+        "https://www.mini-koleso.ru/catalog/33/19/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "DATED_COMMERCIAL_OFFERING_CANDIDATE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-025",
+        "status": "NEW_READY",
+        "candidate_code": "P3010",
+        "title_ru": "УАЗ-469 — зелёный",
+        "title_en": "UAZ-469 — green",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "УАЗ",
+        "prototype": "УАЗ-469",
+        "colour": "зелёный",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1972,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/news/148/",
+          "https://www.mini-koleso.ru/catalog/33/19/"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "Исходный код указан в датированной торговой записи.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P3010"
+    },
+    {
+      "gap_id": "GAP-026",
+      "status": "NEW_READY",
+      "candidate_source_code": "P3011",
+      "title_ru": "УАЗ-469 — бежевый",
+      "family": "УАЗ-469",
+      "variant": "бежевый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/news/148/",
+        "https://www.mini-koleso.ru/catalog/33/19/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "DATED_COMMERCIAL_OFFERING_CANDIDATE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-026",
+        "status": "NEW_READY",
+        "candidate_code": "P3011",
+        "title_ru": "УАЗ-469 — бежевый",
+        "title_en": "UAZ-469 — beige",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "УАЗ",
+        "prototype": "УАЗ-469",
+        "colour": "бежевый",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1972,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/news/148/",
+          "https://www.mini-koleso.ru/catalog/33/19/"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "Исходный код указан в датированной торговой записи.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P3011"
+    },
+    {
+      "gap_id": "GAP-027",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1120",
+      "title_ru": "Москвич-408 «Элит» — зелёный",
+      "family": "Москвич-408 «Элит»",
+      "variant": "зелёный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/news/148/",
+        "https://www.mini-koleso.ru/catalog/33/19/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "DATED_COMMERCIAL_OFFERING_CANDIDATE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-027",
+        "status": "NEW_READY",
+        "candidate_code": "P1120",
+        "title_ru": "Москвич-408 «Элит» — зелёный",
+        "title_en": "Moskvich-408 Elite — green",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "Москвич",
+        "prototype": "Москвич-408 «Элит»",
+        "colour": "зелёный",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1964,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/news/148/",
+          "https://www.mini-koleso.ru/catalog/33/19/"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "Исходный код указан в датированной торговой записи.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1120"
+    },
+    {
+      "gap_id": "GAP-028",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1121",
+      "title_ru": "Москвич-408 «Элит» — синий",
+      "family": "Москвич-408 «Элит»",
+      "variant": "синий",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/news/148/",
+        "https://www.mini-koleso.ru/catalog/33/19/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "DATED_COMMERCIAL_OFFERING_CANDIDATE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-028",
+        "status": "NEW_READY",
+        "candidate_code": "P1121",
+        "title_ru": "Москвич-408 «Элит» — синий",
+        "title_en": "Moskvich-408 Elite — blue",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "Москвич",
+        "prototype": "Москвич-408 «Элит»",
+        "colour": "синий",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1964,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/news/148/",
+          "https://www.mini-koleso.ru/catalog/33/19/"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "Исходный код указан в датированной торговой записи.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1121"
+    },
+    {
+      "gap_id": "GAP-029",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1110",
+      "title_ru": "ЗАЗ-968А — красный",
+      "family": "ЗАЗ-968А",
+      "variant": "красный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/catalog/33/19/",
+        "https://unomag.ru/index.php?category_id%5B%5D=2218&manufacturer_id=25&order=asc&page=6&route=product%2Fsearch&sort=name",
+        "https://unomag.ru/p1110-x1-zaz-968a-zaporozhec-korallovyy"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHYSICAL_MODEL_EVIDENCE_BUT_CODE_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-029",
+        "status": "NEW_READY",
+        "candidate_code": "P1110",
+        "title_ru": "ЗАЗ-968А «Запорожец» — коралловый",
+        "title_en": "ZAZ-968A Zaporozhets — coral",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "ЗАЗ",
+        "prototype": "ЗАЗ-968А",
+        "colour": "коралловый",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1973,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/catalog/33/19/",
+          "https://unomag.ru/index.php?category_id%5B%5D=2218&manufacturer_id=25&order=asc&page=6&route=product%2Fsearch&sort=name",
+          "https://unomag.ru/p1110-x1-zaz-968a-zaporozhec-korallovyy"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "-X1 является суффиксом состояния продавца; в артикул НАП не включать.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1110"
+    },
+    {
+      "gap_id": "GAP-030",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1111",
+      "title_ru": "ЗАЗ-968А — синий",
+      "family": "ЗАЗ-968А",
+      "variant": "синий",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/catalog/33/19/",
+        "https://unomag.ru/index.php?category_id%5B%5D=2218&manufacturer_id=25&order=asc&page=6&route=product%2Fsearch&sort=name",
+        "https://unomag.ru/p1111-x1-zaz-968a-zaporozhec-goluboy"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHYSICAL_MODEL_EVIDENCE_BUT_CODE_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "ready_card_fields": {
+        "gap_id": "GAP-030",
+        "status": "NEW_READY",
+        "candidate_code": "P1111",
+        "title_ru": "ЗАЗ-968А «Запорожец» — голубой",
+        "title_en": "ZAZ-968A Zaporozhets — light blue",
+        "manufacturer": "Наш Автопром",
+        "scale": "1:43",
+        "brand": "ЗАЗ",
+        "prototype": "ЗАЗ-968А",
+        "colour": "голубой",
+        "release_date": null,
+        "prototype_year_not_model_release_year": 1973,
+        "existing_exact_code_matches": [],
+        "existing_prototype_family_matches": [],
+        "existing_uuid": null,
+        "sources": [
+          "https://www.mini-koleso.ru/catalog/33/19/",
+          "https://unomag.ru/index.php?category_id%5B%5D=2218&manufacturer_id=25&order=asc&page=6&route=product%2Fsearch&sort=name",
+          "https://unomag.ru/p1111-x1-zaz-968a-zaporozhec-goluboy"
+        ],
+        "reason": "Фактическая продажа и отдельное цветовое исполнение подтверждены; в полном текущем наборе НАП нет совпадающего кода или прототипа.",
+        "article_note": "-X1 является суффиксом состояния продавца; в артикул НАП не включать.",
+        "image_status": "PENDING_EXACT_DONOR_BODY_TOP_COLOUR_QA",
+        "missing_specific_proof": []
+      },
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1111"
+    },
+    {
+      "gap_id": "GAP-031",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1070",
+      "title_ru": "ГАЗ-12 ЗИМ — чёрный",
+      "family": "ГАЗ-12 ЗИМ",
+      "variant": "чёрный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Реальное архивное предложение Р-1070 с фото и датированными отзывами покупки чёрного ГАЗ-12 ЗИМ; в 505 ГАЗ-12 нет. Более позднее такси на том же коде не считать исходной комплектацией.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://ritmonexx.ru/product/gaz-12-zim-chyornyy-5750"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1070"
+    },
+    {
+      "gap_id": "GAP-032",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1071",
+      "title_ru": "ГАЗ-12 ЗИМ — кремовый/светлый",
+      "family": "ГАЗ-12 ЗИМ",
+      "variant": "кремовый/светлый",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Реальное архивное предложение Р-1071 с фото и датированными отзывами 2010/2011 года кремового ГАЗ-12; в 505 отсутствует.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1",
+        "https://ritmonexx.ru/product/gaz-12-zim-kremovyy-5751"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1071"
+    },
+    {
+      "gap_id": "GAP-033",
+      "status": "NEW_READY",
+      "candidate_source_code": "H161BL",
+      "title_ru": "ГАЗ-14 «Чайка» — чёрный",
+      "family": "ГАЗ-14 «Чайка»",
+      "variant": "чёрный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+          "article_number": "H164",
+          "title_ru": "ГАЗ 1401 \"Чайка\" - Бордовый",
+          "canonical_source_title": "ГАЗ 1401 \"Чайка\" - Бордовый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "H161BL чёрный обычный закрытый ГАЗ-14 подтверждён магазином и фото-каталогом со сведениями о продажах 2012 года; единственная существующая закрытая Чайка бордовая H164 и не является чёрным исполнением.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://mm93.ru/nash-avtoprom.html?page=4",
+        "https://cararama.ucoz.ru/index/gaz/0-197",
+        "https://copymodel.ru/magazin/product/gaz-14-chajka-chernyjh161bl"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H161BL"
+    },
+    {
+      "gap_id": "GAP-034",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H161CHR",
+      "title_ru": "ГАЗ-14 «Чайка» — вишнёвый",
+      "family": "ГАЗ-14 «Чайка»",
+      "variant": "вишнёвый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+          "article_number": "H164",
+          "title_ru": "ГАЗ 1401 \"Чайка\" - Бордовый",
+          "canonical_source_title": "ГАЗ 1401 \"Чайка\" - Бордовый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Вишнёвый H161CHR подтверждён, но уже существует бордовая «ГАЗ 1401 Чайка» H164; исходный код/название H164 не раскрывает, самостоятельная ли это модификация либо ошибка прежнего источника.",
+      "missing_specific_proof": [
+        "Сопоставить фактический H164 с обычным вишнёвым H161: решётка, кузов, подиум/упаковочная или точная торговая подпись. Не создавать дубль до решения этой конкретной коллизии."
+      ],
+      "source_urls": [
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://modeli.com.ua/product_info.php?products_id=11689",
+        "https://cararama.ucoz.ru/index/gaz/0-197",
+        "https://copymodel.ru/magazin/product/gaz-14-chajka-vishnevyjh161chr",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-035",
+      "status": "NEW_READY",
+      "candidate_source_code": "H259-1",
+      "title_ru": "ГАЗ-53А — голубой",
+      "family": "ГАЗ-53А",
+      "variant": "голубой",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точная магазинная карточка NA-H259-1: ГАЗ-53А голубой, НАП, 1:43 и фото. Префикс NA — магазинный; в 505 нет ГАЗ-53А/H259.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.modeli.com.ua/product/kollekcionnaya-model-avtomobilya-gaz-53a-goluboj-nash-avtoprom-H259-1.html"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H259-1"
+    },
+    {
+      "gap_id": "GAP-036",
+      "status": "NEW_READY",
+      "candidate_source_code": "H259 (суффикс не установлен)",
+      "title_ru": "ГАЗ-53А — красный",
+      "family": "ГАЗ-53А",
+      "variant": "красный",
+      "existing_uuid": null,
+      "related_current_records": [],
+      "exact_normalized_code_collisions": [],
+      "reason": "Красный ГАЗ-53А НАП H259 подтверждён фото-каталогом, предметной торговой записью Modellux и комплектом двухцветных выпусков. Полный цветовой суффикс не установлен; не придумывать его.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://ftp.uraligrushka.ru/manufacturer/nash-avtoprom-nap/kollektsionnye-modeli/results%2C97-144",
+        "https://model-car.ru/catalog/builders/nash_autoprom/gas_53a_blue/",
+        "https://modellux.kiev.ua/catalog/all/?limit=96&page=86&sort=rating",
+        "https://ritmonexx.ru/product/nabor-8-modeley-gaz-52-04-gaz-52-84-gaz-53a-gaz-53-12-v-dvuh-cvetah-13501"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-037",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "P-1010",
+      "title_ru": "ГАЗ-21И — бежевый",
+      "family": "ГАЗ-21И",
+      "variant": "бежевый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+          "article_number": "P101B",
+          "title_ru": "ГАЗ-21И - светло-зелёный",
+          "canonical_source_title": "Модель 21И - светло-зелёный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "P1010 у Bechet связан с салатовым цветом, тогда как Ritmonexx продаёт под Р-1010 бежевый. В каталоге уже есть светло-зелёный P101B.",
+      "missing_specific_proof": [
+        "Разделить P1010 как торговое обозначение и реальные цветовые исполнения; установить код/внешний вид бежевого экземпляра относительно P101B без переименования старого кода."
+      ],
+      "source_urls": [
+        "https://bechet.su/nash_avtoprom_nap/",
+        "https://ritmonexx.ru/product/gorkiy-21i-volga-bezhevyy-1958-g-5062"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "CONFLICT_COLOUR_CODE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-038",
+      "status": "NEW_READY",
+      "candidate_source_code": "P1020",
+      "title_ru": "ГАЗ-3110 «Волга» — красный",
+      "family": "ГАЗ-3110 «Волга»",
+      "variant": "красный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ad31e260-3a6d-4f85-9a79-34dd2197863b",
+          "article_number": "P102B",
+          "title_ru": "ГАЗ 3110 \"Волга\" - синий",
+          "canonical_source_title": "ГАЗ 3110 \"Волга\" - синий",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Красный ГАЗ-3110 P1020 подтверждён архивом Mini-Koleso и отдельным магазином; в 505 P102B синий. Иной цвет не является дублем синей карточки.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.mini-koleso.ru/catalog/33/19/",
+        "https://katanatoys.com/firma-nash_avtoprom/",
+        "https://copymodel.ru/magazin/product/volga-gaz-3110krasnaya-p3110"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "P1020"
+    },
+    {
+      "gap_id": "GAP-039",
+      "status": "NEW_READY",
+      "candidate_source_code": "P103 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-22 «Волга» — серый",
+      "family": "ГАЗ-22 «Волга»",
+      "variant": "серый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "843a9ef6-100d-489a-abe8-af37a93bcfa8",
+          "article_number": "P103A",
+          "title_ru": "ГАЗ-22 - слоновая кость",
+          "canonical_source_title": "Модель 22 - слоновая кость",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Физический серый ГАЗ-22 НАП показан в авторском обзоре 20.05.2010 и подтверждён позднейшим обсуждением собственных двух моделей; существующая P103A слоновая кость. Полный цветовой суффикс не придумывать.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://rudiecast.wordpress.com/2010/05/20/gaz-22-nashap-light/",
+        "https://katanatoys.com/firma-nash_avtoprom/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHYSICAL_MODEL_EVIDENCE_BUT_CODE_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-040",
+      "status": "NEW_READY",
+      "candidate_source_code": "H357 (синий вариант)",
+      "title_ru": "ГАЗ-61-40 открытый — сложенный тент, тёмно-синий",
+      "family": "ГАЗ-61-40 открытый",
+      "variant": "сложенный тент, тёмно-синий",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "5c104c05-c240-47ca-9c90-4e0d76842d08",
+          "article_number": "H358A",
+          "title_ru": "ГАЗ-61-40 с тентом, св.зеленый",
+          "canonical_source_title": "61-40 с тентом, св.зеленый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "67e1c199-8497-4b6b-8c6a-1f75516cedf7",
+          "article_number": "H358B",
+          "title_ru": "ГАЗ-61-40 с тентом, темно - зеленый",
+          "canonical_source_title": "61-40 с тентом, темно - зеленый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Архивное предложение Н-3570.тс и исторический фото-каталог подтверждают тёмно-синий открытый ГАЗ-61-40 со сложенным тентом. Текущие H358A/B имеют поднятый тент.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196",
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-041",
+      "status": "NEW_READY",
+      "candidate_source_code": "H357 (серый вариант)",
+      "title_ru": "ГАЗ-61-40 открытый — сложенный тент, тёмно-серый",
+      "family": "ГАЗ-61-40 открытый",
+      "variant": "сложенный тент, тёмно-серый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "5c104c05-c240-47ca-9c90-4e0d76842d08",
+          "article_number": "H358A",
+          "title_ru": "ГАЗ-61-40 с тентом, св.зеленый",
+          "canonical_source_title": "61-40 с тентом, св.зеленый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "67e1c199-8497-4b6b-8c6a-1f75516cedf7",
+          "article_number": "H358B",
+          "title_ru": "ГАЗ-61-40 с тентом, темно - зеленый",
+          "canonical_source_title": "61-40 с тентом, темно - зеленый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Фото реального серого открытого ГАЗ-61-40 и сведения о продаже серии 2012 года; текущие H358A/B с поднятым тентом не совпадают. Точный цветовой суффикс не установлен.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-042",
+      "status": "NEW_READY",
+      "candidate_source_code": "H360",
+      "title_ru": "ГАЗ-61-417 — с поднятым тентом, матовый зелёный",
+      "family": "ГАЗ-61-417",
+      "variant": "с поднятым тентом, матовый зелёный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "92b09abe-203d-4d76-a232-7517889849d7",
+          "article_number": "H359",
+          "title_ru": "ГАЗ-61-417 без тента, болотный",
+          "canonical_source_title": "61-417 без тента, болотный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точное архивное предложение Н360 и несколько физических фото ГАЗ-61-417 с поднятым тентом; существующий H359 без тента — другой вариант.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196",
+        "https://ritmonexx.ru/catalog/archive-items?catalog_category_id=410&manufacturer_id%5B%5D=94&page=1"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H360"
+    },
+    {
+      "gap_id": "GAP-043",
+      "status": "NEW_READY",
+      "candidate_source_code": "H361 (чёрный вариант)",
+      "title_ru": "ГАЗ-61-73 — чёрный глянцевый",
+      "family": "ГАЗ-61-73",
+      "variant": "чёрный глянцевый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "a8dcef16-ce19-421c-867a-a6c6c694eb29",
+          "article_number": "H361a",
+          "title_ru": "ГАЗ-61-73 - зелёный",
+          "canonical_source_title": "Модель 61-73 - зелёный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Магазинные предложения чёрного H361b и фото-каталог подтверждают чёрный ГАЗ-61-73; существующий H361a зелёный не дублирует этот цвет.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196",
+        "https://www.model43.ru/index.php?ukey=pricelist"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "FAMILY_ALREADY_COVERED_VARIANT_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-044",
+      "status": "NEW_READY",
+      "candidate_source_code": "H364g",
+      "title_ru": "ГАЗ-61-415 — зелёный",
+      "family": "ГАЗ-61-415",
+      "variant": "зелёный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "b1c6105c-9473-45c6-9d11-4aa2dc2b5b57",
+          "article_number": "H364b",
+          "title_ru": "ГАЗ-61-415 - чёрный",
+          "canonical_source_title": "Модель 61-415 - чёрный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Точный торговый код H364g, зелёный кузов/серый поднятый тент. Существующий H364b чёрный — иной цвет, семейство само по себе не делает нового исполнения дублем.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196",
+        "https://mm93.ru/nash-avtoprom.html",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "FAMILY_ALREADY_COVERED_VARIANT_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H364g"
+    },
+    {
+      "gap_id": "GAP-045",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H363 (цветовой вариант)",
+      "title_ru": "ГАЗ-61 (4×4) — защитный, сложенный тент",
+      "family": "ГАЗ-61 (4×4)",
+      "variant": "защитный, сложенный тент",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "85c91597-e15d-4b99-abc8-bac2c568a27a",
+          "article_number": "H363A",
+          "title_ru": "ГАЗ-61 (фаэтон) - чёрный",
+          "canonical_source_title": "Модель 61 (фаэтон) - чёрный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "c014be7c-73bd-44ac-88dd-04d384b089fc",
+          "article_number": "H363B",
+          "title_ru": "ГАЗ-61 (фаэтон) - синий",
+          "canonical_source_title": "Модель 61 (фаэтон) - синий",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "71b6f395-5bb3-472d-9027-6d42d2521939",
+          "article_number": "H365",
+          "title_ru": "ГАЗ-61 (4х4), зеленый",
+          "canonical_source_title": "61 (4х4), зеленый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Источник повторно использует H363 для защитного открытого ГАЗ-61, одновременно перечисляя H363/H365 иначе. В текущих 505 есть H363A/B и зелёный H365, но их тент/кузов в данных не разложены.",
+      "missing_specific_proof": [
+        "Фото точного защитного открытого экземпляра и сопоставление с существующим H365/H363A/B по кузову и сложенному/поднятому тенту. Одного слова «зелёный» недостаточно."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-196"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "FAMILY_ALREADY_COVERED_VARIANT_UNRESOLVED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-046",
+      "status": "NEW_READY",
+      "candidate_source_code": "H751 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-М1 Такси — коричневый",
+      "family": "ГАЗ-М1 Такси",
+      "variant": "коричневый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ba5e2eb1-573d-41b7-89c8-3193a7677079",
+          "article_number": "H751A",
+          "title_ru": "ГАЗ-M1 Такси - чёрный",
+          "canonical_source_title": "Модель M1 Такси - чёрный",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Реальная карточка Н-7510.б с фотографиями и свидетельствами покупок 2011 года показывает коричневое/бордовое М1 такси; имеющийся H751A чёрный. Новое имя не называть точным цветом RAL.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-195",
+        "https://ritmonexx.ru/product/gaz-m1-taksi-bordovyy-8472"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-047",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H751 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-М1 Такси — коричнево-бежевый",
+      "family": "ГАЗ-М1 Такси",
+      "variant": "коричнево-бежевый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ba5e2eb1-573d-41b7-89c8-3193a7677079",
+          "article_number": "H751A",
+          "title_ru": "ГАЗ-M1 Такси - чёрный",
+          "canonical_source_title": "Модель M1 Такси - чёрный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "26869fc1-8639-47a0-b001-276a9938aea2",
+          "article_number": "H752A",
+          "title_ru": "ГАЗ-3 (6) Такси - Черный/Бежевый",
+          "canonical_source_title": "Модель 3 (6) Такси - Черный/Бежевый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Двухцветное «коричнево-бежевое М1 такси» перечислено общим текстом, но нет просмотренного точного экземпляра; уже есть ГАЗ-3(6) такси чёрный/бежевый H752A с другим кузовом.",
+      "missing_specific_proof": [
+        "Фото именно двухцветного М1/H751, позволяющее отделить его от ГАЗ-3(6)/H752A; точная торговая карточка предпочтительна. Не подменять кузов шестиместным такси."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-195",
+        "https://acmodel.kollektion.ru/best-sales"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-048",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H751 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-М1 Такси — чёрно-серый",
+      "family": "ГАЗ-М1 Такси",
+      "variant": "чёрно-серый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ba5e2eb1-573d-41b7-89c8-3193a7677079",
+          "article_number": "H751A",
+          "title_ru": "ГАЗ-M1 Такси - чёрный",
+          "canonical_source_title": "Модель M1 Такси - чёрный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "acf59c30-015a-4852-a18a-ca5cf7135069",
+          "article_number": "H752B",
+          "title_ru": "ГАЗ-3 (6) Такси - Черный/Серый",
+          "canonical_source_title": "Модель 3 (6) Такси - Черный/Серый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Чёрно-серое М1 такси перечислено общим текстом, но текущий чёрно-серый такси H752B относится к ГАЗ-3(6), а не М1.",
+      "missing_specific_proof": [
+        "Фото/точная карточка чёрно-серого М1/H751, отличающая его кузов от имеющегося H752B."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-195",
+        "https://acmodel.kollektion.ru/best-sales"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-049",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H158b",
+      "title_ru": "ГАЗ-М1 фаэтон — поднятый тент, чёрный",
+      "family": "ГАЗ-М1 фаэтон",
+      "variant": "поднятый тент, чёрный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "da8b53b2-5a30-4c62-94cc-f66b621504f9",
+          "article_number": "H158B",
+          "title_ru": "ГАЗ-М1 Фаэтон (тент) - серо-голубой",
+          "canonical_source_title": "Модель М1 Фаэтон (тент) - серо-голубой",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [
+        {
+          "uuid": "da8b53b2-5a30-4c62-94cc-f66b621504f9",
+          "article_number": "H158B",
+          "title_ru": "ГАЗ-М1 Фаэтон (тент) - серо-голубой"
+        }
+      ],
+      "reason": "H158b/H158B совпадают без учёта регистра: свежие торговые источники называют чёрный, а прежняя строка H158B серо-голубая.",
+      "missing_specific_proof": [
+        "Развести источник-коды/цвета чёрного и серо-голубого H158 без изменения UUID и без предположения, что регистр буквы доказывает новый выпуск."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-195",
+        "https://www.mini-koleso.ru/catalog/33/16/",
+        "https://copymodel.ru/magazin/folder/nash-avtoprom"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "CODE_COLLISION_CONFLICT",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-050",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H159b",
+      "title_ru": "ГАЗ-11-40 — открытый, чёрный",
+      "family": "ГАЗ-11-40",
+      "variant": "открытый, чёрный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ff1ca49b-7e62-4c72-8efb-5a182080a21e",
+          "article_number": "H159B",
+          "title_ru": "ГАЗ-11-40 - серо-голубой",
+          "canonical_source_title": "Модель 11-40 - серо-голубой",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "9304e03e-4eca-4384-9032-91c4f84b1890",
+          "article_number": "H1591",
+          "title_ru": "ГАЗ-11-40 открытый, белый",
+          "canonical_source_title": "11-40 открытый, белый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [
+        {
+          "uuid": "ff1ca49b-7e62-4c72-8efb-5a182080a21e",
+          "article_number": "H159B",
+          "title_ru": "ГАЗ-11-40 - серо-голубой"
+        }
+      ],
+      "reason": "H159b/H159B совпадают без учёта регистра, но чёрный кандидат конфликтует с серо-голубым H159B; белый H1591 не является нужным чёрным исполнением.",
+      "missing_specific_proof": [
+        "Установить безопасный source-code crosswalk чёрного/серого H159; не перезаписывать прежнюю строку и не считать белый H1591 совпадением."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-195",
+        "https://www.mini-koleso.ru/catalog/33/16/",
+        "https://copymodel.ru/magazin/folder/nash-avtoprom"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "CODE_COLLISION_CONFLICT",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-051",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H6511 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-03-30 — военный, тёмно-зелёный",
+      "family": "ГАЗ-03-30",
+      "variant": "военный, тёмно-зелёный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "d7a4712a-3d97-44c4-9cfd-dc5ca41c2453",
+          "article_number": "H6511d",
+          "title_ru": "ГАЗ-03-30 военный, болотный",
+          "canonical_source_title": "Модель 03-30 военный, болотный",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "8b46e5ed-4692-4fd5-84fb-c3daea508143",
+          "article_number": "H6511e",
+          "title_ru": "ГАЗ-03-30 / хаки",
+          "canonical_source_title": "Модель 03-30 / хаки",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Тёмно-зелёный военный автобус существует, но код суффикса неизвестен, а среди 505 уже есть болотный H6511d и хаки H6511e.",
+      "missing_specific_proof": [
+        "Сопоставить точный тёмно-зелёный физический экземпляр с d/e по кузову и оттенку/глянцу; новая карточка лишь если это действительно третье исполнение."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-120",
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://cararama.ucoz.ru/index/gaz/0-194",
+        "https://scalebay.ru/listing/1967886"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-052",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H261 (суффикс неизвестен)",
+      "title_ru": "ГАЗ-63 — тёмно-зелёный",
+      "family": "ГАЗ-63",
+      "variant": "тёмно-зелёный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "ac8985e6-3253-44df-a9c9-3759a66a817a",
+          "article_number": "H261a",
+          "title_ru": "ГАЗ-63 - бортовой, бежевый",
+          "canonical_source_title": "Модель 63 - бортовой, бежевый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+          "article_number": "H262A",
+          "title_ru": "ГАЗ-63A - Темно-зеленый",
+          "canonical_source_title": "Модель 63A - Темно-зеленый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+          "article_number": "H262B",
+          "title_ru": "ГАЗ-63A - Зеленый",
+          "canonical_source_title": "Модель 63A - Зеленый",
+          "same_release_proven": false
+        },
+        {
+          "uuid": "ed115fb6-6f5f-419c-b93c-318eef2a3ebc",
+          "article_number": "H2621",
+          "title_ru": "ГАЗ-63А высокий борт, хаки, матовый",
+          "canonical_source_title": "63А высокий борт, хаки, матовый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Приведённый торговый источник фактически описывает ГАЗ-63А с высоким бортом, уже имеющийся как тёмно-зелёный H262A. Самостоятельный тёмно-зелёный низкобортный H261 этим не доказан.",
+      "missing_specific_proof": [
+        "Фото/товарная карточка тёмно-зелёного именно H261 с низким бортом, а не H262A/63А. Код семейства и сходный цвет не основание для дублирования."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-120",
+        "https://smtp.uraligrushka.ru/clen/manufacturer/nash-avtoprom-nap/by%2Cproduct_in_stock/results%2C1-200",
+        "https://uraligrushka.ru/kollektsionnye-modeli/kollektsionnaya-masshtabnaya-model-1-43-gruzovoj-avtomobil-gaz-63-zelenyj-nash-avtoprom-detail"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-053",
+      "status": "NEW_READY",
+      "candidate_source_code": "H258 (серый вариант)",
+      "title_ru": "ГАЗ-52-84 — серый",
+      "family": "ГАЗ-52-84",
+      "variant": "серый",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "5dcdae40-1fab-41f1-97b8-ecdede037af3",
+          "article_number": "H258B",
+          "title_ru": "ГАЗ-52-84 Автоэкспорт бортовой, желтый",
+          "canonical_source_title": "52-84 Автоэкспорт бортовой, желтый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Серый ГАЗ-52-84 показан фото-каталогом и продажным комплектом двух цветов; в 505 только жёлтый H258B. Точный цветовой суффикс не установлен.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-120",
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://ritmonexx.ru/product/nabor-8-modeley-gaz-52-04-gaz-52-84-gaz-53a-gaz-53-12-v-dvuh-cvetah-13501"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "PHOTO_CATALOG_CANDIDATE_NOT_RELEASE_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": null
+    },
+    {
+      "gap_id": "GAP-054",
+      "status": "NEW_READY",
+      "candidate_source_code": "H162b",
+      "title_ru": "ГАЗ-14 «Чайка» фаэтон — чёрный",
+      "family": "ГАЗ-14 «Чайка» фаэтон",
+      "variant": "чёрный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "f7ca0a21-7c4d-43f1-bb33-69812c56c62b",
+          "article_number": "H1620",
+          "title_ru": "ГАЗ 1405 \"Чайка\" Фаэтон - Серый",
+          "canonical_source_title": "ГАЗ 1405 \"Чайка\" Фаэтон - Серый",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "Чёрный H162b — реальное торговое предложение ГАЗ-14-05 фаэтона и фото-каталог; существующий H1620 серый. Цвет миниатюры чёрный, даже если реальный прототип так не окрашивался.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://copymodel.ru/magazin/folder/nash-avtoprom",
+        "https://mm93.ru/nash-avtoprom.html?page=4",
+        "https://cararama.ucoz.ru/index/gaz/0-197",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "RETAIL_LISTING_CANDIDATE_NOT_FACTORY_VERIFIED",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia.",
+      "code_scope": "source_label; not all source labels are verified manufacturer SKUs",
+      "factory_sku_certified": false,
+      "manufacturer": "Наш Автопром",
+      "scale": "1:43",
+      "miniature_release_date": null,
+      "source_article_for_new_card": "H162b"
+    },
+    {
+      "gap_id": "GAP-055",
+      "status": "CONFLICT_HOLD",
+      "candidate_source_code": "H754b",
+      "title_ru": "РАФ-3920 санитарный — чёрный",
+      "family": "РАФ-3920 санитарный",
+      "variant": "чёрный",
+      "existing_uuid": null,
+      "related_current_records": [
+        {
+          "uuid": "309d1f4a-14ce-4bab-9b7e-75c587009248",
+          "article_number": "H754B",
+          "title_ru": "РАФ-3920 санитарный - белый (вариант для Кубы - Фидель Кастро)",
+          "canonical_source_title": "РАФ-3920 санитарный - белый (вариант для Кубы - Фидель Кастро)",
+          "same_release_proven": false
+        }
+      ],
+      "exact_normalized_code_collisions": [
+        {
+          "uuid": "309d1f4a-14ce-4bab-9b7e-75c587009248",
+          "article_number": "H754B",
+          "title_ru": "РАФ-3920 санитарный - белый (вариант для Кубы - Фидель Кастро)"
+        }
+      ],
+      "reason": "Чёрный H754b и белый H754B совпадают без учёта регистра. Оба цвета реально существовали, но механический перенос кода испортит идентичность белой карточки.",
+      "missing_specific_proof": [
+        "Независимый кодовый crosswalk чёрного/белого H754; сохранить белый UUID и не интерпретировать регистр B/b как доказанную заводскую границу."
+      ],
+      "source_urls": [
+        "https://cararama.ucoz.ru/index/gaz/0-197",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "CODE_COLLISION_CONFLICT",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-056",
+      "status": "EXISTS",
+      "candidate_source_code": "нет точного кода",
+      "title_ru": "ГАЗ-6 — чёрный",
+      "family": "ГАЗ-6",
+      "variant": "чёрный",
+      "existing_uuid": "0e050240-3ef5-4422-9857-5089112fc270",
+      "related_current_records": [
+        {
+          "uuid": "0e050240-3ef5-4422-9857-5089112fc270",
+          "article_number": "H156B",
+          "title_ru": "ГАЗ-6 - чёрный",
+          "canonical_source_title": "Модель 6 - чёрный",
+          "same_release_proven": true
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "В 505 уже есть точно такой ГАЗ-6, чёрный H156B; отдельная карточка из-за отсутствия кода в одном внешнем списке не нужна.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.modelcarsheritage.ru/model/nash-avtoprom.php",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "INSUFFICIENT_EVIDENCE_NO_ARTICLE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    },
+    {
+      "gap_id": "GAP-057",
+      "status": "EXISTS",
+      "candidate_source_code": "нет точного кода",
+      "title_ru": "ГАЗ-6 — красный",
+      "family": "ГАЗ-6",
+      "variant": "красный",
+      "existing_uuid": "80d18056-b43b-4110-ae08-86e44d4e96c3",
+      "related_current_records": [
+        {
+          "uuid": "80d18056-b43b-4110-ae08-86e44d4e96c3",
+          "article_number": "H156A",
+          "title_ru": "ГАЗ-6 - красный",
+          "canonical_source_title": "Модель 6 - красный",
+          "same_release_proven": true
+        }
+      ],
+      "exact_normalized_code_collisions": [],
+      "reason": "В 505 уже есть точно такой ГАЗ-6, красный H156A; Mini-Koleso дополнительно продаёт красный H156r. Это связь обозначений источников, а не повод создавать второй красный ГАЗ-6.",
+      "missing_specific_proof": [],
+      "source_urls": [
+        "https://www.modelcarsheritage.ru/model/nash-avtoprom.php",
+        "https://www.mini-koleso.ru/catalog/33/16/"
+      ],
+      "raw_source_fact": {
+        "historical_verdict": "INSUFFICIENT_EVIDENCE_NO_ARTICLE",
+        "original_registry_preserved": true
+      },
+      "image_status": "NO_NEW_IMAGE_WAVE; exact donor QA required before any media use",
+      "rights_note": "Reference evidence does not grant rights to copy retailer photos into CatalogueMedia."
+    }
+  ]
+}

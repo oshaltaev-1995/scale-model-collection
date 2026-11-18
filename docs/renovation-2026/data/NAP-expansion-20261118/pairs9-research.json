@@ -1,0 +1,285 @@
+{
+  "created_at_utc": "2026-11-18T15:29:54.772726+00:00",
+  "status": "READ_ONLY_RESEARCH_COMPLETE",
+  "target_pairs": 9,
+  "targets": 18,
+  "new_proven_duplicate_pairs": 0,
+  "new_confirmed_distinct_pairs": 1,
+  "possible_duplicate_pairs_remaining": 8,
+  "merges_executed": 0,
+  "production_mutations": 0,
+  "application_Git_mutations": 0,
+  "not_a_blanket_hold": "Each unresolved pair specifies an exact missing source-code/physical-release bridge; normal existing publication is not revoked or blanket-held.",
+  "input_inventory": {
+    "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117/live-inventory-after-final.json",
+    "sha256": "bac32de9ce80cd6f8d4f6ccd9f0a4427f65d58fe74413228adf62303be38dc68",
+    "fresh_production_preflight_required_for_any_future_operation": true
+  },
+  "no_automatic_character_or_suffix_normalization": true,
+  "rows": [
+    {
+      "pair": "500A.02 / H2841",
+      "left": {
+        "uuid": "afc6b67e-d966-40f5-bdf2-37bf32b272b6",
+        "source_code_literal": "500A.02",
+        "original_name": "500А бортовой АвтоЭкспорт - жёлтый/голубой",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой АвтоЭкспорт - жёлтый/голубой",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-avtoeksport-zhyoltyy-goluboy-500a-02.php",
+        "source_record_id": "30c383e2-2e4a-4df2-a2d6-17e041fa4cdc",
+        "source_raw_sha256": "67501d812aa1c68381ac60588d2c4da055f5845b61f0ec0be64c4302172da15b"
+      },
+      "right": {
+        "uuid": "66d79a86-75c3-4aa9-89d9-6a5c426321d0",
+        "source_code_literal": "H2841",
+        "original_name": "500А бортовой Автоэкспорт, желтый с голубым",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой Автоэкспорт, желтый с голубым",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-avtoeksport-zheltyy-s-golubym-h2841.php",
+        "source_record_id": "590b0039-fbb5-4dee-a7d2-2955ec25d17e",
+        "source_raw_sha256": "6c4e43232bda5f1e4a54acd30d3f20d9bdf980aaede4049a518d4d30ab64659c"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Both retained import descriptions identify yellow/blue export MAZ-500A. New retailer indexing identifies H2841; the first-person 2014 collector review identifies only generic H284 and shows packaging, not the source code 500A.02.",
+      "specific_missing_link_or_remaining_limit": "An exact old-code 500A.02 photo with box/factory label or an explicit issuer/retailer mapping 500A.02 to H2841; generic H284/H284B/H284-1 is not that mapping.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "500A.03 / H2850",
+      "left": {
+        "uuid": "5fca7b02-5a00-4e2c-870f-5b51a64d8cc1",
+        "source_code_literal": "500A.03",
+        "original_name": "500А бортовой - бежевый",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой - бежевый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-bezhevyy-500a-03.php",
+        "source_record_id": "453f99dc-fdeb-4683-b091-071d6afb2a21",
+        "source_raw_sha256": "72eae0df665475baa6d4f3cce4c923e8116e68a5b8487e2ce7b328de81491c35"
+      },
+      "right": {
+        "uuid": "ab30e11d-5d22-4899-b792-9efe46875e57",
+        "source_code_literal": "H2850",
+        "original_name": "500А бортовой, песочный",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой, песочный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-pesochnyy-h2850.php",
+        "source_record_id": "28576a68-c678-4d75-b89b-0ba527fb1e40",
+        "source_raw_sha256": "46312bf58028cc4c483ee01bfbc5f8d635b2cfa03cf1931c37a07185b15af1ff"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Old source says beige; exact current H2850 retailer says sand and the previously inspected photo has a metal platform. These labels do not establish identical paint/body/production batch.",
+      "specific_missing_link_or_remaining_limit": "An exact 500A.03 miniature and box label, showing same metal platform, paint and factory code/release as H2850, or a direct documented old-to-new code crosswalk.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "500A.04 / H2851",
+      "left": {
+        "uuid": "a081f50c-6326-4d6f-be44-9c1312917913",
+        "source_code_literal": "500A.04",
+        "original_name": "500А бортовой - красный",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой - красный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-krasnyy-500a-04.php",
+        "source_record_id": "fd008e17-2389-4f4a-bd9d-fd2cef556cc0",
+        "source_raw_sha256": "4a3a3e423f0ef0beb45a317f8218d93cdb69574c298e76c6e8cd4299be38d6c3"
+      },
+      "right": {
+        "uuid": "49ac1a71-ba12-4996-9dab-d7a678191d5a",
+        "source_code_literal": "H2851",
+        "original_name": "500А бортовой, красный",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500А бортовой, красный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500a-bortovoy-krasnyy-h2851.php",
+        "source_record_id": "bd88c6b7-76b0-4541-a146-0d8ab6ce3df4",
+        "source_raw_sha256": "0aecaacf5989c89c3df616942b7f11263e7b7c906cc6350855a6cfab006936bd"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Old and current descriptions both say red MAZ-500A; exact H2851 retailer/photo show metal platform. No independently identified 500A.04 image or label was recovered.",
+      "specific_missing_link_or_remaining_limit": "A 500A.04-labelled original/box or direct issuer crosswalk to H2851; a red truck or reused mould alone cannot rule out a different release.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "500A.06 / H2830",
+      "left": {
+        "uuid": "8036c7d5-2153-47a9-861d-9b1f657c0da3",
+        "source_code_literal": "500A.06",
+        "original_name": "500 бортовой - светло-зелёный",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500 бортовой - светло-зелёный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500-bortovoy-svetlo-zelyonyy-500a-06.php",
+        "source_record_id": "43d0a0df-9a31-4de2-b43c-b3e94f16456f",
+        "source_raw_sha256": "ef89067aed78ef3ab8b756af562f6480e0514655896cbaf29e7957f958e807e2"
+      },
+      "right": {
+        "uuid": "fe211155-2d10-42d7-aa56-426b1420a0dd",
+        "source_code_literal": "H2830",
+        "original_name": "500 бортовой, светло-зеленый",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500 бортовой, светло-зеленый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500-bortovoy-svetlo-zelenyy-h2830.php",
+        "source_record_id": "5ffc8881-4480-47c2-88a6-0e9f69e1bdfc",
+        "source_raw_sha256": "0abf7b2e00384bd3d4101fa91db650b224aa4c430d4ea7560236eee6fe5fc345"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Both old import and current exact retail identify early MAZ-500 light-green, and H2830 has early radiator and wooden platform. The A in source code must not be applied to the prototype name.",
+      "specific_missing_link_or_remaining_limit": "A code-labelled 500A.06 specimen/box matching H2830 or explicit manufacturer/issuer equivalence. Prototype coincidence and early radiator do not prove the same miniature issue.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "5335.01 / H2860",
+      "left": {
+        "uuid": "a3cc8d8e-3a57-42eb-b3ce-e6abb70b410d",
+        "source_code_literal": "5335.01",
+        "original_name": "5335 бортовой Автоэкспорт - синий",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-5335 бортовой Автоэкспорт - синий",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/5335-bortovoy-avtoeksport-siniy-5335-01.php",
+        "source_record_id": "9f4dcb9c-f282-4447-a6cc-35b958ef21a3",
+        "source_raw_sha256": "fbda6539ec30ffb65098f1cf8bfce10dc1c1459e890711618386a2692c560073"
+      },
+      "right": {
+        "uuid": "d9f05b83-0c7a-484c-801a-d3a782fe5a7b",
+        "source_code_literal": "H2860",
+        "original_name": "5335 бортовой Автоэкспорт, синий",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-5335 бортовой Автоэкспорт, синий",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/5335-bortovoy-avtoeksport-siniy-h2860.php",
+        "source_record_id": "14400bf6-1e11-4559-bc11-8026f0b60b38",
+        "source_raw_sha256": "6f57742dd3c252e69f9d64653feabba22fada3824bb1b30edcd20ceaa4289444"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Old source says blue export MAZ-5335; H2860 is independently indexed by current retailers. Earlier original/box reference is H286a, not exact H2860. Collector review generic H286 does not bridge either code.",
+      "specific_missing_link_or_remaining_limit": "Exact 5335.01 and H2860 labels/packaging or a direct alternative-code statement. Do not silently equate H286a, H286, H2860 or source code 5335.01.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "500A.05 / H2831",
+      "left": {
+        "uuid": "28550d8e-740e-430f-aeb1-35d72aefd348",
+        "source_code_literal": "500A.05",
+        "original_name": "500 бортовой - зелёный",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500 бортовой - зелёный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500-bortovoy-zelyonyy-500a-05.php",
+        "source_record_id": "cee44984-8e52-4cd3-aa0e-0e159f0949ef",
+        "source_raw_sha256": "72b8672dc20424e8000678d1a53f865b2d64646ca3c520fbefc6535a6ea1fdf5"
+      },
+      "right": {
+        "uuid": "c1396c57-9b86-4007-a740-7d5070854faf",
+        "source_code_literal": "H2831",
+        "original_name": "500 бортовой, темно-зеленый",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-500 бортовой, темно-зеленый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/500-bortovoy-temno-zelenyy-h2831.php",
+        "source_record_id": "e8ad9499-ff67-4632-8e8f-9f56854e2ba3",
+        "source_raw_sha256": "2710369d2c49042c1ea18f0efa9c84d1761f9d7f6e03d354afba47bd27d58cb0"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Old source says green early MAZ-500; current H2831 retail says dark-green with early radiator/wooden platform. Exact photos of the old-coded item are absent.",
+      "specific_missing_link_or_remaining_limit": "A 500A.05-coded specimen/box or explicit mapping to H2831, including evidence whether green is generic wording or a separate paint/reissue. Do not infer manufacture date from code ordering.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "5335.02 / H2861",
+      "left": {
+        "uuid": "89f6a85d-e913-4083-b71a-db1ed343e9c8",
+        "source_code_literal": "5335.02",
+        "original_name": "5335 бортовой - красный/синий",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-5335 бортовой - красный/синий",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/5335-bortovoy-krasnyy-siniy-5335-02.php",
+        "source_record_id": "3dc05de5-d8d5-463e-8dd9-b84403aa3300",
+        "source_raw_sha256": "d458fcf2e1ea68e985a76f7bbed6e515fce45abd3bd75b085647094b01d524fd"
+      },
+      "right": {
+        "uuid": "a7749cd0-71a3-4059-9aa5-3218124b9efb",
+        "source_code_literal": "H2861",
+        "original_name": "5335 бортовой, красный с голубым",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-5335 бортовой, красный с голубым",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/5335-bortovoy-krasnyy-s-golubym-h2861.php",
+        "source_record_id": "6adda377-c885-4570-a736-09fd4c5cd954",
+        "source_raw_sha256": "44fc3a8605a89507dd5e27223ed9813adef7191fb52c697b930e37562129ef2a"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Old source says red/blue; current H2861 retailer/photo shows red/light-blue MAZ-5335 with later fascia and metal platform. No labelled old-source specimen or release continuity proof was recovered.",
+      "specific_missing_link_or_remaining_limit": "Exact 5335.02 packaging/specimen, or an explicit factory/retailer code relation proving same palette and release as H2861. Blue versus light-blue alone is neither equality nor proof of distinctness.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "H717 / H717-DIS",
+      "left": {
+        "uuid": "185c41c3-d434-4738-a3e3-025eaa83c1e4",
+        "source_code_literal": "H717",
+        "original_name": "Модель 508В седельный тягач - зеленый",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-508В седельный тягач - зеленый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/modeli-508v-sedelinyy-tyagach-zelenyy-h717.php",
+        "source_record_id": "a540f01c-1b5d-4f3a-ba2d-d6579ccf3c07",
+        "source_raw_sha256": "d22e0096a7abf81e05b522e0983d0a9c47d7b069f020684686027f89c5440757"
+      },
+      "right": {
+        "uuid": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+        "source_code_literal": "H717-DIS",
+        "original_name": "Модель 508В седельный тягач - зеленый",
+        "display_name_ru_as_2026_11_17_final": "МАЗ-508В седельный тягач - зеленый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/modeli-508v-sedelinyy-tyagach-zelenyy-h717-dis.php",
+        "source_record_id": "c8654129-521e-42d6-92ea-9d3afedb9e2d",
+        "source_raw_sha256": "159b30fa2b0e894a87e08f6fba45f7477df475482a0d547542d4b1bf4ffedd73"
+      },
+      "classification": "possible_duplicate",
+      "merge_ready": false,
+      "evidence_finding": "Exact H717 retail identifies a green 1962 MAZ-508V. MCH uses DIS for multiple contexts: some explicit defects/nonconforming stock, some incomplete chassis and discount listings. Exact H717-DIS page is still inaccessible (403).",
+      "specific_missing_link_or_remaining_limit": "The exact H717-DIS original note and label/packaging (or an explicit statement by its issuer tying it to H717 and identifying what DIS means for THIS listing). Context from another product cannot establish identity.",
+      "action": "RETAIN_BOTH_UNTIL_EXACT_CODE_BRIDGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    },
+    {
+      "pair": "H227 / H2660",
+      "left": {
+        "uuid": "354ef145-c248-4829-b3e7-fb1c6b62f3b3",
+        "source_code_literal": "H227",
+        "original_name": "ЗиС-5В бортовой - зеленый",
+        "display_name_ru_as_2026_11_17_final": "ЗиС-5В бортовой - зеленый",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/zis-5v-bortovoy-zelenyy-h227.php",
+        "source_record_id": "2b97c1ea-7cda-41a3-898e-c689b533a6bb",
+        "source_raw_sha256": "fd8842408bcd199a82e4504767383f736a807d046d91b5e944d605aee083c54a"
+      },
+      "right": {
+        "uuid": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+        "source_code_literal": "H2660",
+        "original_name": "ЗиС-5В бортовой - зелёный",
+        "display_name_ru_as_2026_11_17_final": "ЗиС-5В бортовой - зелёный",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "source_url": "https://www.modelcarsheritage.ru/model/nap/zis-5v-bortovoy-zelyonyy-h2660.php",
+        "source_record_id": "d110a639-26c9-4af6-9c33-704cfb327c53",
+        "source_raw_sha256": "97fbf11f0409e972f1e728019f564cccc06f29f22d34512c16bfaa54aa74977d"
+      },
+      "classification": "confirmed_distinct",
+      "merge_ready": false,
+      "evidence_finding": "New independent collector PDF page10 explicitly identifies H227 as simplified 1942 model (December2018) and shows a single headlamp from five views. Exact H227 retail matches. Exact H2660 retail shows two lamps and a different fitted front configuration. The PDF page12 uses H266g for a different dark-green2013 specimen; no H266g→H2660 equivalence is inferred.",
+      "specific_missing_link_or_remaining_limit": "None required to reject this merge: intentional simplified H227 configuration plus exact-code H2660 two-lamp original are materially different. Exact miniature manufacturing date/issuer identity of H2660 remains unverified; no title/date edit proposed.",
+      "action": "KEEP_SEPARATE_NO_MERGE",
+      "scope": "Identity decision only; no naming, alias, UUID, catalogue or media changes"
+    }
+  ],
+  "rights": "External reference material is verification-only, never a generation input or publication candidate; source PDF and page renders should not be redistributed as project-owned material.",
+  "technical_basis": "normal-merge-safety-checklist.md and merge-source-read-receipt.json; static read, tests not newly executed",
+  "new_packaging_observations": "gallery-packaging-observations.json"
+}

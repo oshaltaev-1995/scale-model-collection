@@ -27,7 +27,18 @@ Runtime: `2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`.
 | `final47-readonly-closeout-summary.json`                       | Итог всех финальных read-only проверок, primary exits 0                                               |
 | `PAUSE-CHECKPOINT*`                                            | Историческая безопасная пауза, не итоговый статус                                                     |
 
-Новый архив запечатывается после всех проверок. Payload SHA-256 manifest,
-file inventory, внешний ZIP hash и отдельная распаковка имеют разные функции;
-круговых хэшей нет. Итоговая ссылка и точный snapshot SHA добавляются последним
-documentation-only commit.
+Evidence snapshot: `05aca071809cea336f0e56d8e31bd6a7cae2d34c`.
+
+[Скачать evidence ZIP на Mac](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-ILLUSTRATIONS-101-150-20261118/NAP-ILLUSTRATIONS-101-150-20261118-evidence.zip)
+— 61 401 993 байта.
+
+ZIP SHA-256: `8107773261562ebee1d7fb272955f2c08842bf4e3ab22fa1a28a60cdc54d9ed7`.
+После отдельной распаковки: 790/790 payload hashes, 4/4 exact Git blobs,
+47/47 native masters PASS. Включены 787 исходных файлов и три control files;
+отдельный manifest не хэширует сам себя. File inventory не подменяет SHA manifest.
+321 omission с хэшами/причинами сохранён в `EVIDENCE-DISPOSITION.json`.
+
+Внешняя квитанция: `evidence-build-control/NAP-ILLUSTRATIONS-101-150-20261118/seal-verification-v1.json`,
+SHA `138abe4aa7eedac1ee8c02a4ea5d970d292aaca69cdfa0a5e86bddf210790026`.
+Последний documentation-only commit и remote equality фиксируются отдельно;
+круговых хэшей нет. Исходные historical archives не переписаны.

@@ -137,6 +137,20 @@ ZIP содержит финальные собственные мастера, �
 их omission inventory и checksums включены. ZIP не объявляется полным backup
 всех неудачных попыток.
 
-Точные snapshot SHA, ZIP SHA-256, payload count и результаты отдельной
-распаковки фиксируются завершающим documentation-only commit и evidence index.
-Main, приложение и deployment этим пакетом не меняются.
+Evidence snapshot: `05aca071809cea336f0e56d8e31bd6a7cae2d34c`.
+[Скачать ZIP на Mac](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-ILLUSTRATIONS-101-150-20261118/NAP-ILLUSTRATIONS-101-150-20261118-evidence.zip).
+SHA-256: `8107773261562ebee1d7fb272955f2c08842bf4e3ab22fa1a28a60cdc54d9ed7`.
+Размер 61 401 993 байта. После отдельной распаковки **790/790 payload hashes**
+и **4/4 Git blobs** точного snapshot совпали. В ZIP 791 уникальная запись:
+790 payload/control files и сам content-hash manifest. 47 финальных мастеров
+сохранились побайтно. 321 исключённый файл отражён в disposition inventory.
+
+Git-копия JSON отформатирована; она семантически равна исходному собранному
+реестру, но не объявляется побайтно одинаковой с ним. Фактические вложенные
+Git snapshots побайтно совпадают с Git blobs.
+
+Последующий documentation-only commit добавляет только фактические snapshot
+и archive сведения. Его полный SHA и remote equality записаны внешним
+delivery receipt, без кругового хэширования архива. Main, приложение и
+deployment этим пакетом не меняются. Независимая оценка опубликованных
+изображений не подменяется локальным PASS.

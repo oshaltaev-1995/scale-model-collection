@@ -51,7 +51,8 @@ Totals: 82 disjoint exact item/media/master bindings,164 DTOs,82 actual WebP GET
 | 7 | `final-preservation100-draft/run-after100-root-reviewed-v3-H2892-resume.py` | `34d95c0bf0abd8e02e0dd608feb3115124e255a8b3332cbbae4db140b01473be` |
 | 8 | `ledger100-draft/assemble-ledger100-v4-H2892-resume.py` | `964d896843e46b5845568f77614d6d85146e383e3644b90505fd4b7a37bb668b` |
 | 9 | `closure100-draft/build-evidence100-root-v3-H2892-resume-own-annex.py` | `c0159843ac10edba0f817836711fc049875d9bac28036d2b5cbe97277db62cfb` |
-| Current archive v4 exact omissions | `closure100-draft/build-evidence100-root-v4-exact-test-omissions-own-annex.py` | `c7061356267d74521f5e9a69da1dce706088e151c7c502a6037bd58d0262d15b` |
+| Preserved archive v4 exact omissions | `closure100-draft/build-evidence100-root-v4-exact-test-omissions-own-annex.py` | `c7061356267d74521f5e9a69da1dce706088e151c7c502a6037bd58d0262d15b` |
+| Current archive v5 owned screenshots | `closure100-draft/build-evidence100-root-v5-owned-public-screenshots.py` | `3c602d6d89e284c61e98b1babaaac73e8c9f7377ea70f92e684221166eb5a118` |
 | Unchanged exact-key reader | `final-preservation100-draft/exact-key-after100-remote-v1.py` | `d458a90c21aa4e91041ca88d08c7838008b098fd469891b9ce1dc40f019a346a` |
 | Unchanged privacy scanner | `closure100-draft/archive_safety100_v1.py` | `6cff59b09a587a68fbd08546f817b833aaa0f57ade56fe3a77047c9d7529162a` |
 | Unchanged own-annex validator | `closure100-draft/own_annex100_v1.py` | `bfa6b3ee9822d974295f0b582e0e5cda2fe3940473985ad24e02d5d996a76bf1` |
@@ -81,6 +82,13 @@ Working branch: `codex/nap-illustrations-301-400-20261119`; base: `d50b626d92c41
 Only these three documentation files change in Git. Production catalogue media changed; no application/schema/dependency/deployment change or release gate. Backend/Angular/build campaigns were not rerun for a data-only task. Recovery validation:18 independent Python methods and20 mocked-browser cases; archive v2 retained28 boundary tests, with6 additional exact-omission tests for v4. These are operator/evidence tests, not application-suite totals. Actual Owner UI and protected/public observations are separately recorded above.
 
 Previous150 proof is inherited from the base documentation and ZIP `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`; this is not a repeated705-object/global-media campaign. No package containers or test databases were started; local native/provenance artifacts are intentionally retained. No production object deletion/cleanup was performed. The unrelated Exchange load-error text was visible below the final public card; it was not diagnosed or corrected by this media task.
+
+
+## Original public-card screenshots in the final seal
+
+Archive v5 adds only the three exact root-approved browser captures in `closure100-draft/root-reviewed-public-card-screenshots3-v1.json` (SHA `7efb68210e161b15b07f0d92a11339f6cfb229a43297a8057f9e4d3ab67141a6`). Root inspected all three originals: public Catalogue cards, no account identifiers or private item data. Each is original JPEG/RGB/EXIF0. H2790T has a historical `.png` filename but contains JPEG1440×756 bytes; H2571/H2902 are JPEG919×604. No recoding or pixel edits occurred. The exact path/hash/dimension checks add three owned screenshot aliases, not NAP native attempts or publication events. The expected own-raster set becomes192 (189 earlier +3 captures); actual final membership is recorded after sealing.
+
+The first v4 trial ZIP remains preserved at `seal-final082-v1`, SHA `044c7347415d1d8efe93abf0e48495826cf394db7dae538bac2fb79b170af3e0`, snapshot `544c5c893b3d3ab2b781817fd5fb1ec3cfc8715d`, with3081 verified payloads. Its payload hashes were valid, but the three owned screenshots were omitted; it is superseded for delivery by the separate v5 seal, not overwritten. V5 preserves the strict privacy scanner and the two exact synthetic-test-source omissions.
 
 <!-- EXTERNAL-SEAL -->
 Pre-archive snapshot: ZIP/checksum, separate extraction and final push proof are written after sealing in the subsequent external documentation commit. No archive self-checksum is included.

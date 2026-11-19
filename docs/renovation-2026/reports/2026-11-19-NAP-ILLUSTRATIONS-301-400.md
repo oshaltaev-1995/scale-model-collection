@@ -66,6 +66,13 @@ Only these three documentation files change in Git. Production catalogue media c
 
 Previous150 proof is inherited from the base documentation and ZIP `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`; this is not a repeated705-object/global-media campaign. No package containers or test databases were started; local native/provenance artifacts are intentionally retained. No production object deletion/cleanup was performed. The unrelated Exchange load-error text was visible below the final public card; it was not diagnosed or corrected by this media task.
 
+
+## Original public-card screenshots in the final seal
+
+Archive v5 adds only the three exact root-approved browser captures in `closure100-draft/root-reviewed-public-card-screenshots3-v1.json` (SHA `7efb68210e161b15b07f0d92a11339f6cfb229a43297a8057f9e4d3ab67141a6`). Root inspected all three originals: public Catalogue cards, no account identifiers or private item data. Each is original JPEG/RGB/EXIF0. H2790T has a historical `.png` filename but contains JPEG1440×756 bytes; H2571/H2902 are JPEG919×604. No recoding or pixel edits occurred. The exact path/hash/dimension checks add three owned screenshot aliases, not NAP native attempts or publication events. The expected own-raster set becomes192 (189 earlier +3 captures); actual final membership is recorded after sealing.
+
+The first v4 trial ZIP remains preserved at `seal-final082-v1`, SHA `044c7347415d1d8efe93abf0e48495826cf394db7dae538bac2fb79b170af3e0`, snapshot `544c5c893b3d3ab2b781817fd5fb1ec3cfc8715d`, with3081 verified payloads. Its payload hashes were valid, but the three owned screenshots were omitted; it is superseded for delivery by the separate v5 seal, not overwritten. V5 preserves the strict privacy scanner and the two exact synthetic-test-source omissions.
+
 <!-- EXTERNAL-SEAL -->
 Pre-archive snapshot: ZIP/checksum, separate extraction and final push proof are written after sealing in the subsequent external documentation commit. No archive self-checksum is included.
 <!-- END-EXTERNAL-SEAL -->

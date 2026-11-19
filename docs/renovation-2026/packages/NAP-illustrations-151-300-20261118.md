@@ -73,8 +73,8 @@ Asset modes: 143 new_native и 1 retain_current H708; whole-asset reuse — 0.
 Итоги и HOLD приведены в [отчёте](../reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md),
 доказательства — в [evidence index](../evidence/NAP-ILLUSTRATIONS-151-300-20261118-evidence-index.md).
 Гостевые RU/EN и actual WebP проверки прошли; root подтвердил сохранность всех
-549 строк и 705 exact-key GET. Evidence ZIP и documentation Git snapshot ещё
-подлежат финальной фиксации.
+549 строк и 705 exact-key GET. Evidence ZIP проверен после отдельной распаковки: 3466/3466
+payload hashes; три документа совпадают с Git snapshot 68653fc90518e302f54cc9ca7af7e2566220ead3.
 
 STOP Owner от 2026-11-19 и его checkpoint сохранены как история; последующее
 разрешение возобновило только текущие 150. Следующие 100 не начинаются до
@@ -85,6 +85,6 @@ Owner UI revisions: прежние файлы, решения, публикац�
 
 Сохранены 355 уникальных native payload files; это не независимо доказанный
 итог всех image_gen calls. Исторические QA/input-receipt gaps и две retired
-noncanonical попытки раскрыты в отчёте. Sanitized ZIP, отдельная распаковка и
-Git lineage подлежат завершающей проверке root. Этот этап документации не
-выполняет commit/push. Application deployment отсутствует.
+noncanonical попытки раскрыты в отчёте. Sanitized ZIP и отдельная распаковка завершены. Snapshot и archive SHA указаны
+в отчёте; финальная normal-push Git state проверяется отдельно после commit.
+Application deployment отсутствует.

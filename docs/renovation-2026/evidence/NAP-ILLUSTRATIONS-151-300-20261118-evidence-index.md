@@ -6,7 +6,7 @@
 Evidence root: `artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118`.
 Фактический итог: 144 уникальных опубликованных item, 147 events с тремя
 revisions, 6 HOLD. Public и protected preservation checks завершены. Archive
-seal, отдельная распаковка и Git snapshot пока PENDING.
+seal, отдельная распаковка и Git snapshot завершены.
 
 | Evidence в root | Что подтверждает |
 | --- | --- |
@@ -45,8 +45,31 @@ seal, отдельная распаковка и Git snapshot пока PENDING.
 - Protected exact-key results: `6906ed06dbf5dd7298a1556fb1cda49848cc777c4918ab3cab711b757f8f633c`.
 - Payload inventory v002: `fd4633acddc61eb2ab0fad5d9a35cc252723532966a8521f79ac6e95c6ea18d3`.
 
-Final evidence ZIP, content-hash manifest, omission/alias dispositions,
-independent extraction verification и documentation Git lineage: **PENDING**.
-355 означает retained unique payload files, не доказанный total provider calls;
-две retired noncanonical попытки и исторические receipt gaps раскрыты в отчёте.
-Архивы предыдущих пакетов не перезаписываются. Application deployment отсутствует.
+## Архив и Git lineage
+
+[Sanitized evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-ILLUSTRATIONS-151-300-20261118/NAP-ILLUSTRATIONS-151-300-20261118-evidence.zip) — 719 070 679 bytes.
+SHA-256: `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`.
+Отдельная распаковка: **3466/3466 payload hashes PASS**, три документа
+побайтно совпадают с Git blobs snapshot
+`68653fc90518e302f54cc9ca7af7e2566220ead3`.
+
+`EVIDENCE-DISPOSITION.json` фиксирует 4196 исходных путей: 678 явных
+пропусков, 494 raster aliases к 435 уникальным byte-identical blobs
+(433 own inputs/outputs/current-master SHA плюс два original UI screenshots).
+Все 355 наблюдаемых own attempt payloads сохранены. Foreign reference
+rasters/HTML, caches и неиспользованные старые originals остаются локально;
+их hashes/источники/причины исключения доступны в disposition/QA.
+Один scanner false positive — только exact-SHA поле `/authorization` с
+редакционным GO9 description — проверен отдельно; credentials не включены.
+
+`PAYLOAD-SHA256SUMS` не хеширует себя. ZIP checksum и extraction receipt
+хранятся снаружи ZIP, поэтому circular hashes отсутствуют. Snapshot содержит
+документы перед archive seal; следующий документационный commit меняет только
+эти три документа, записывая фактические snapshot/ZIP значения. Финальные
+local/upstream/remote SHA, divergence и чистота фиксируются после обычного push
+в `evidence-build-control/NAP-ILLUSTRATIONS-151-300-20261118/delivery-git-state.json`.
+
+**Итог: текущие 150 обработаны — 144 опубликованы, 6 final HOLD.**
+Независимая приёмка пакета не заявлена. Production media изменены разрешёнными
+Owner действиями; application/runtime/schema/main не менялись, deployment нет.
+Следующие 100 отдельно разрешены Owner и начинаются после этого closeout.

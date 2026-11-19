@@ -1,8 +1,8 @@
 # НАП 151–300 — результат выполнения
 
 **Опубликованы 144 из 150 позиций, 6 сохранены в HOLD.** Owner UI, public
-verification и bounded preservation witness завершены. Sanitized ZIP,
-отдельная распаковка и documentation Git snapshot ещё PENDING.
+verification и bounded preservation witness завершены. Sanitized ZIP и
+отдельная распаковка проверены; Git snapshot зафиксирован.
 
 [Пакет](../packages/NAP-illustrations-151-300-20261118.md) ·
 [Evidence index](../evidence/NAP-ILLUSTRATIONS-151-300-20261118-evidence-index.md).
@@ -37,7 +37,7 @@ Application/schema/dependency changes и deployment не выполняются.
 | Все 549 metadata/history | 144 разрешённых target, 147 package events, 405 untouched rows, включая 6 HOLD | PASS |
 | Protected originals/derivatives | 705 exact-key GET, 457 232 824 bytes; max derivative EXIF entries = 0 | PASS |
 | Реестр 150 | final ledger v009, 144 current publication/root bindings | готов |
-| Sanitized evidence ZIP и Git snapshot | финальная упаковка и отдельная распаковка | PENDING |
+| Sanitized evidence ZIP и Git snapshot | 3466/3466 hashes после отдельной распаковки; 3 exact Git blobs | PASS |
 
 Финальный progress v147 содержит 144 уникальных item и три дополнительные
 публикации H920/H925/H945. Asset modes: 143 new_native + 1 retain_current H708,
@@ -117,10 +117,31 @@ Root визуально проверил `screenshots/H991-final-public-card.jpg
 region-request error; он не связан с изображением и не исправлялся в этом
 data-only пакете.
 
-## Остаётся перед архивным закрытием
+## Архив и Git lineage
 
-Собрать sanitized ZIP с hash-bound dispositions и alias manifest, сохранить
-все 355 own payloads и metadata/receipts, явно исключить foreign reference
-pixels и credentials, затем проверить отдельную распаковку. Snapshot commit,
-ZIP bytes/SHA, extraction receipt и Git lineage ещё PENDING. Application
-deployment отсутствует; commit/push на этом этапе подготовки не выполнялись.
+[Sanitized evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-ILLUSTRATIONS-151-300-20261118/NAP-ILLUSTRATIONS-151-300-20261118-evidence.zip) — 719 070 679 bytes.
+SHA-256: `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`.
+Отдельная распаковка: **3466/3466 payload hashes PASS**, три документа
+побайтно совпадают с Git blobs snapshot
+`68653fc90518e302f54cc9ca7af7e2566220ead3`.
+
+`EVIDENCE-DISPOSITION.json` фиксирует 4196 исходных путей: 678 явных
+пропусков, 494 raster aliases к 435 уникальным byte-identical blobs
+(433 own inputs/outputs/current-master SHA плюс два original UI screenshots).
+Все 355 наблюдаемых own attempt payloads сохранены. Foreign reference
+rasters/HTML, caches и неиспользованные старые originals остаются локально;
+их hashes/источники/причины исключения доступны в disposition/QA.
+Один scanner false positive — только exact-SHA поле `/authorization` с
+редакционным GO9 description — проверен отдельно; credentials не включены.
+
+`PAYLOAD-SHA256SUMS` не хеширует себя. ZIP checksum и extraction receipt
+хранятся снаружи ZIP, поэтому circular hashes отсутствуют. Snapshot содержит
+документы перед archive seal; следующий документационный commit меняет только
+эти три документа, записывая фактические snapshot/ZIP значения. Финальные
+local/upstream/remote SHA, divergence и чистота фиксируются после обычного push
+в `evidence-build-control/NAP-ILLUSTRATIONS-151-300-20261118/delivery-git-state.json`.
+
+**Итог: текущие 150 обработаны — 144 опубликованы, 6 final HOLD.**
+Независимая приёмка пакета не заявлена. Production media изменены разрешёнными
+Owner действиями; application/runtime/schema/main не менялись, deployment нет.
+Следующие 100 отдельно разрешены Owner и начинаются после этого closeout.

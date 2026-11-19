@@ -1,0 +1,37 @@
+# NAP301–400 — package specification
+
+**Actual accounting: 82 published /0 retained-no-change /18 source HOLD, exactly 100 frozen subjects.** Protected and anonymous checks passed against `publication-progress-v082.json` (`b14840601ad420a1ef4b3aafc6125af5640a496b35a2fa442ea1d65349c1de21`). Root closeout is `closure100-draft/root-closeout100-final082-v1.json` / `fe6fae22284016cae7d68904c51a61ccd88b6a939b7552705c27f6491e6824f5`; ROOT_FINAL_100_RECONCILED (82/0/18); archive/Git delivery is not yet complete. Earlier drafts remain historical.
+
+## Authority and image contract
+
+Exact frozen UUIDs correspond to reconstructed505 positions301–400. Preserve all 549 baseline subjects/history, raw nullable identities/source bindings and64 selected-before unique originals in their actual byte formats/dimensions. Production media changed only through root's normal Owner flow; no application code/schema/deployment change, catalogue rename/merge, direct SQL/object-store mutation outside the normal Owner flow, bucket listing or QuickPublish.
+
+New natives are opaque RGB PNG1536×1024, warm #F3EAD8, complete vehicle, nose left, moderate front-left view near lamp height, natural proportions and balanced margins. Passenger-car69%/56% guidance is advisory for trucks. Essential model/execution/equipment follows qualified sources. Foreign photographs supply facts only. Retain byte-exact returns and actual prompt/input/pre-call lineage; preserve raw-dispatch limitations. Three ordinary attempts maximum, separately reasoned focused fourth permitted, no fifth.
+
+## Completed checks and current pipeline
+
+Root recorded 82 normal Owner publications, each matching its approved master hash. Full549 preservation reconciles all baseline history and the18 untouched cohort subjects. Exact-key PASS covers64 old originals +82×(original/detail/gallery/thumbnail)=392 GETs, with actual WebP/EXIF checks. Six disjoint public receipts cover164 RU/EN DTOs and82 delivered WebP responses with0 failures; raw DTO bodies were not persisted.
+
+H2892 used one original attempt and one same-intent resumed submit, two transport attempts/one candidate/one publication. Original start and failed-registration evidence remain. Generic UI failure did not prove a network stage or absence of quarantine bytes. The DOM facade did not expose native FileList; only filename/preview/declarations and untouched-form attestation were available. A fresh exact awaiting-intent full549 guard preceded recovery; final post-effect392-key PASS is separate. H2791T continuation remains distinct.
+
+Wave1 uses current33/17 bindings and57-payload closure v2; wave2 uses49/v27 and73-payload closure v4.130 returned NAP native payloads across131 observed slots are retained;1 slot is prepared without a return. This is not total provider calls. Final corrections include H2352v2, H2451/H2452v2, H2902v4, H2960v4, H2911v3 and five MAZv2 masters.
+
+The reviewed H2892-aware normal/preservation pipeline consists of nine additive copies pinned in `publication-operator100-draft/h2892-adapter-copies-v1/source-copy-review-packet.json`; the evidence index lists actual source hashes. Ledger uses v4, normal reader/writer v3, prepare v3/record v4, preservation trio v3. Canonical and prior continuation sources remain unchanged. Current archive source is `closure100-draft/build-evidence100-root-v4-exact-test-omissions-own-annex.py` (SHA `c7061356267d74521f5e9a69da1dce706088e151c7c502a6037bd58d0262d15b`). The prearchive inventory recorded189 qualified own SHA bindings/130 NAP native payloads with AL4 separate; the final seal is recorded separately below. The archive's later v4 exact-test-omissions adapter preserves this pipeline and rejects either of its two exact test-source omissions if the expected hash changes; it grants no credential-pattern waiver.
+
+## Archive seal sequence
+
+1. Root has bound the actual82/0/18 editorial partition and18 saved exact reasons in `closure100-draft/root-closeout100-final082-v1.json` / `fe6fae22284016cae7d68904c51a61ccd88b6a939b7552705c27f6491e6824f5`; ROOT_FINAL_100_RECONCILED (82/0/18); ledger evidence alone is not root final approval.
+2. Freeze these three final documentation files at exact `External seal field: written after archive creation in the subsequent documentation commit`. Inspect/pin actual archive v4, safety/own-annex helpers and privacy/inventory results. Retain own native/conditioning/rejected/provenance bytes once per SHA with aliases; exclude foreign photos/HTML with explicit hashes/reasons. Optional paired own-annex path/SHA may add the four root-approved AL masters and provenance; adds0 NAP subjects/publications/payloads. AL4 has0 publications and AL13 remains open.
+3. Record external `External seal field: written after archive creation in the subsequent documentation commit` and `External seal field: written after archive creation in the subsequent documentation commit`; verify exact membership, aliases, payload hashes and docs snapshot. Record the archive SHA in a later external documentation commit, then `External seal field: written after archive creation in the subsequent documentation commit`. No archive self-checksum circularity.
+
+## Git, runtime and validation boundary
+
+Working branch: `codex/nap-illustrations-301-400-20261119`; base: `d50b626d92c41cbd737efa0a7af22a8373f944b9`. Runtime application/main remains `2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`. Backend/worker digest: `sha256:d88af148b79df91f48630b5fbb5f9b73c4bf2a97320262cd55298358fdb5c9e8`; edge digest: `sha256:4b912a47b71494aef32b9358bc84e37d52f7a9d6251542f4bde6b3a07183b397`. Protected runtime guards verified the unchanged release/configuration boundary.
+
+Only these three documentation files change in Git. Production catalogue media changed; no application/schema/dependency/deployment change or release gate. Backend/Angular/build campaigns were not rerun for a data-only task. Recovery validation:18 independent Python methods and20 mocked-browser cases; archive v2 retained28 boundary tests, with6 additional exact-omission tests for v4. These are operator/evidence tests, not application-suite totals. Actual Owner UI and protected/public observations are separately recorded above.
+
+Previous150 proof is inherited from the base documentation and ZIP `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`; this is not a repeated705-object/global-media campaign. No package containers or test databases were started; local native/provenance artifacts are intentionally retained. No production object deletion/cleanup was performed. The unrelated Exchange load-error text was visible below the final public card; it was not diagnosed or corrected by this media task.
+
+<!-- EXTERNAL-SEAL -->
+Pre-archive snapshot: ZIP/checksum, separate extraction and final push proof are written after sealing in the subsequent external documentation commit. No archive self-checksum is included.
+<!-- END-EXTERNAL-SEAL -->

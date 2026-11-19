@@ -1,6 +1,6 @@
 # NAP301–400 — evidence index
 
-All paths are relative to `NAP-ILLUSTRATIONS-301-400-20261119`; SHA values are computed from actual local bytes. Actual partition: 82 published/0 retained/18 source HOLD. Protected and public PASS are bounded evidence; root editorial closeout is `closure100-draft/root-closeout100-final082-v1.json` / `fe6fae22284016cae7d68904c51a61ccd88b6a939b7552705c27f6491e6824f5`; ROOT_FINAL_100_RECONCILED (82/0/18). Archive and Git delivery fields remain pending.
+All paths are relative to `NAP-ILLUSTRATIONS-301-400-20261119`; SHA values are computed from actual local bytes. Actual partition: 82 published/0 retained/18 source HOLD. Protected and public PASS are bounded evidence; root editorial closeout is `closure100-draft/root-closeout100-final082-v1.json` / `fe6fae22284016cae7d68904c51a61ccd88b6a939b7552705c27f6491e6824f5`; ROOT_FINAL_100_RECONCILED (82/0/18). Archive delivery is verified below; the final normal-push proof is recorded externally beside the ZIP.
 
 | Evidence | File | SHA-256 |
 |---|---|---|
@@ -66,12 +66,12 @@ Archive v4 review packet: `closure100-draft/ROOT-REVIEW-PACKET-archive100-v4-exa
 | `closure100-draft/test_archive100_v1.py` | `e1551aa726fad26281f75b0caa19a5da4df943704ff849db0efa94c96f2ae552` |
 | `closure100-draft/test_archive100_v2_own_annex.py` | `bba171b2100926e4c33e12c69fb5e4cb1752ce7f38cd4289272e814ebd62f8e9` |
 
-## Delivery fields still external
+## External delivery bindings
 
 - Root closeout: `closure100-draft/root-closeout100-final082-v1.json` / `fe6fae22284016cae7d68904c51a61ccd88b6a939b7552705c27f6491e6824f5`; ROOT_FINAL_100_RECONCILED (82/0/18).
-- Exact three-doc Git snapshot: `External seal field: written after archive creation in the subsequent documentation commit`.
-- Archive own/excluded inventory and privacy result, external ZIP path/SHA and separate extraction receipt: `External seal field: written after archive creation in the subsequent documentation commit`.
-- Later external checksum documentation commit and push proof: `External seal field: written after archive creation in the subsequent documentation commit`.
+- Exact three-doc Git snapshot: `See the verified external seal below`.
+- Archive own/excluded inventory and privacy result, external ZIP path/SHA and separate extraction receipt: `See the verified external seal below`.
+- Later external checksum documentation commit and push proof: `See the verified external seal below`.
 
 130 NAP returned native payloads are not a total call count; keep all historical prompt-dispatch limitations/rejected attempts. AL4 remains a separate optional own annex,0 AL publications, AL13 not closed. Foreign covers/photos/HTML remain factual exclusions. The ZIP checksum belongs outside its payload; no circular hash is required.
 
@@ -79,17 +79,26 @@ Archive v4 review packet: `closure100-draft/ROOT-REVIEW-PACKET-archive100-v4-exa
 
 Working branch: `codex/nap-illustrations-301-400-20261119`; base: `d50b626d92c41cbd737efa0a7af22a8373f944b9`. Runtime application/main remains `2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`. Backend/worker digest: `sha256:d88af148b79df91f48630b5fbb5f9b73c4bf2a97320262cd55298358fdb5c9e8`; edge digest: `sha256:4b912a47b71494aef32b9358bc84e37d52f7a9d6251542f4bde6b3a07183b397`. Protected runtime guards verified the unchanged release/configuration boundary.
 
-Only these three documentation files change in Git. Production catalogue media changed; no application/schema/dependency/deployment change or release gate. Backend/Angular/build campaigns were not rerun for a data-only task. Recovery validation:18 independent Python methods and20 mocked-browser cases; archive v2 retained28 boundary tests, with6 additional exact-omission tests for v4. These are operator/evidence tests, not application-suite totals. Actual Owner UI and protected/public observations are separately recorded above.
+Only these three documentation files change in Git. Production catalogue media changed; no application/schema/dependency/deployment change or release gate. Backend/Angular/build campaigns were not rerun for a data-only task. Recovery validation:18 independent Python methods and20 mocked-browser cases; archive v2 retained28 boundary tests, with6 additional exact-omission tests for v4 and6 bounded owned-screenshot tests for v5. These are operator/evidence tests, not application-suite totals. Actual Owner UI and protected/public observations are separately recorded above.
 
 Previous150 proof is inherited from the base documentation and ZIP `a9da219cdba96af89a8c6c2e9eac2704fd7195da1c0d4bd05bab0d332b727097`; this is not a repeated705-object/global-media campaign. No package containers or test databases were started; local native/provenance artifacts are intentionally retained. No production object deletion/cleanup was performed. The unrelated Exchange load-error text was visible below the final public card; it was not diagnosed or corrected by this media task.
 
 
 ## Original public-card screenshots in the final seal
 
-Archive v5 adds only the three exact root-approved browser captures in `closure100-draft/root-reviewed-public-card-screenshots3-v1.json` (SHA `7efb68210e161b15b07f0d92a11339f6cfb229a43297a8057f9e4d3ab67141a6`). Root inspected all three originals: public Catalogue cards, no account identifiers or private item data. Each is original JPEG/RGB/EXIF0. H2790T has a historical `.png` filename but contains JPEG1440×756 bytes; H2571/H2902 are JPEG919×604. No recoding or pixel edits occurred. The exact path/hash/dimension checks add three owned screenshot aliases, not NAP native attempts or publication events. The expected own-raster set becomes192 (189 earlier +3 captures); actual final membership is recorded after sealing.
+Archive v5 adds only the three exact root-approved browser captures in `closure100-draft/root-reviewed-public-card-screenshots3-v1.json` (SHA `7efb68210e161b15b07f0d92a11339f6cfb229a43297a8057f9e4d3ab67141a6`). Root inspected all three originals: public Catalogue cards, no account identifiers or private item data. Each is original JPEG/RGB/EXIF0. H2790T has a historical `.png` filename but contains JPEG1440×756 bytes; H2571/H2902 are JPEG919×604. No recoding or pixel edits occurred. The exact path/hash/dimension checks add three owned screenshot aliases, not NAP native attempts or publication events. The executed final own-raster set is192 (189 earlier +3 captures); separate extraction and exact membership passed.
 
 The first v4 trial ZIP remains preserved at `seal-final082-v1`, SHA `044c7347415d1d8efe93abf0e48495826cf394db7dae538bac2fb79b170af3e0`, snapshot `544c5c893b3d3ab2b781817fd5fb1ec3cfc8715d`, with3081 verified payloads. Its payload hashes were valid, but the three owned screenshots were omitted; it is superseded for delivery by the separate v5 seal, not overwritten. V5 preserves the strict privacy scanner and the two exact synthetic-test-source omissions.
 
 <!-- EXTERNAL-SEAL -->
-Pre-archive snapshot: ZIP/checksum, separate extraction and final push proof are written after sealing in the subsequent external documentation commit. No archive self-checksum is included.
+Final delivery uses the v5 ZIP at [NAP-ILLUSTRATIONS-301-400-20261119-evidence.zip](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-ILLUSTRATIONS-301-400-20261119/seal-final082-v2/NAP-ILLUSTRATIONS-301-400-20261119-evidence.zip).
+
+- ZIP SHA-256: `c194af56e788434655e3c58179b06fff572786c2b38de4aebcc2dbf72d4537ba`; bytes: 345472483.
+- Separate extraction: **3095/3095 PASS**; exact three Git documentation blobs from snapshot `b397da20937d41529bcee60c5461a2a46e2ab670`.
+- Actual own-raster membership: 192 unique SHA blobs, including all130 NAP native returns, the separate four AL masters and three original public-card screenshots. 3868 original paths inventoried;618 explicit omissions.
+- Verification receipt: `seal-final082-v2/verification-receipt.json`, SHA `4ad0d4da0778cdceb15fcadb4d7504f48b5f841bc3a733f3f1ddd3e8940f8ded`.
+- Independent ZIP SHA and critical membership check: `seal-final082-v2/critical-membership-root-check.json`, SHA `892b791e709ffdf364901f1f76e20e33f9deae3f322271fca63c7ef72418536f`; all130 native blobs,4 AL masters,3 screenshots and root closeout checked. The two synthetic-test-source omissions remain explicit.
+- Base `d50b626d92c41cbd737efa0a7af22a8373f944b9` → first documentation snapshot `544c5c893b3d3ab2b781817fd5fb1ec3cfc8715d` → final ZIP snapshot `b397da20937d41529bcee60c5461a2a46e2ab670` → later external-seal documentation commit. The final commit identity and normal push/upstream/remote equality are recorded externally in `seal-final082-v2/post-push-git-state.json`; no self-referential commit or ZIP checksum is required inside the payload.
+
+Production media are updated; application, schema, main and deployment remain unchanged. No production objects were deleted. No package stack or temporary database was created. The82/0/18 media outcome and four prepared/not-published AL masters remain as recorded above.
 <!-- END-EXTERNAL-SEAL -->

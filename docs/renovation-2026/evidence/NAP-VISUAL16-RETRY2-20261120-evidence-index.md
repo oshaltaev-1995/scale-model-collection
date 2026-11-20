@@ -17,3 +17,14 @@ Scope authorization SHA `a28d381683605ca7e8a7ed6124d4c93b49d7d8637513e5ebf3f49b4
 В архив войдут все23 native результатов, prompts/precall/input hashes, точные referenced источники/собственные inputs, rejected QA, final reviews,15 Owner receipts, публичные/thumbnail witnesses, before/after сохранность, исходные guest screenshots и точные Git snapshots документов. `source-inventory.json` разделяет source SHA и sanitized payload SHA; URL query/секреты/private account данные исключаются. SHA256SUMS проверяется по отдельной файловой распаковке, screenshots остаются исходными JPEG.
 
 Snapshot/ZIP seal добавляется после коммита: полный SHA берётся из Git, не вводится заранее. Final documentation SHA будет последующим seal и передаётся отдельно от содержимого ZIP.
+
+## Фактический seal
+
+- База: `c2677fe3cb828394b08ba5590b542b9fb2aa1c38`.
+- [Git snapshot](https://github.com/oshaltaev-1995/scale-model-collection/commit/1cf38845c6ad12c865710176133a1fc58f40c9fb): `1cf38845c6ad12c865710176133a1fc58f40c9fb`; parent совпал с базой.
+- [Скачать evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-VISUAL16-RETRY2-20261120/seal-v1/NAP-VISUAL16-RETRY2-1cf38845c6ad-evidence.zip) — 172282730 bytes.
+- SHA-256 ZIP: `93443bf88cf5a8457e50f809cc81c0a07bb6f68c7120bb29d3d456f64873bfd7`.
+- Отдельная распаковка: **1069/1069 payload-хэшей PASS**, **6/6 Git blobs PASS**, **23/23 native masters PASS**, 11 исходных публичных screenshots.
+- [Проверка архива и Git blobs](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-VISUAL16-RETRY2-20261120/seal-v1/root-post-extraction-verification-v1.json); [квитанция удаления только временной распаковки](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-VISUAL16-RETRY2-20261120/seal-v1/extraction-cleanup-v1.json).
+
+Архив содержит снимки шести документов именно snapshot-коммита. Последующий final docs-only commit добавляет только фактический seal в index/report. Его собственный SHA передаётся отдельно после commit/push и не выдаётся за содержимое ZIP. Исторический NAP-FINAL ZIP заново проверен: `56dd7cdc749a766b47b82fa1c6ee7002cde776464b80664da0087f17463cad7c`; он не перезаписан.

@@ -1,0 +1,3168 @@
+{
+  "schema": "nap-final48-compact-content-ledger-v1",
+  "created_at_utc": "2026-11-20T16:59:37.028358+00:00",
+  "authority": "Exact root-adopted HOLD decisions plus actual Owner publication/revocation receipts; research recommendations alone are insufficient",
+  "counts": {
+    "scope_UUIDs": 48,
+    "PUBLISHED": 12,
+    "HOLD": 36,
+    "ALREADY_DONE": 0,
+    "PENDING": 0,
+    "source_HOLD": 20,
+    "visual_HOLD": 16,
+    "publication_events": 13,
+    "revocations": 1
+  },
+  "root_review_note": "Reviewed all36 exact UUID/article/category/reason/next-needed and evidence hashes. Adopt HOLD only:20 source gaps and16 independently observable visual/composition defects. H1571/H2621 source cleared. All16 visual HOLD have exhausted2 new native results; no third render. This is no Owner policy decision or publication approval. H2332/H2431TO/H2432To/H2442T root review is now completed: further separately authorized native correction is needed, not another factual reference. H730 display identity64371 has already been corrected. H162b-final2 publication is recorded separately; no HOLD applies to it.",
+  "exact_final_protected_snapshot": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-history-before.json",
+    "sha256": "3de51b12cffcc10f41d315fa9fd9bc63c8149d009c14a3f0c0ed8f77e3bd1bb1"
+  },
+  "protected_rows": 549,
+  "exact_current_publication_pin": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/current-publications-final-v1.json",
+    "sha256": "b31daddb5fbf6e68eac9ddb7cb189c75eaf64ff8974ba3e8bc9720d04177d84c"
+  },
+  "registered_thumbnail_scope": {
+    "evidence": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+      "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+    },
+    "count": 12,
+    "dimensions": [
+      320,
+      213
+    ],
+    "not_anonymous_DTO_thumbnail_claim": true
+  },
+  "actual_native_results": {
+    "evidence": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/ACTUAL51-NATIVE-RECEIPTS-v1.json",
+      "sha256": "09ca25718982ff5b7259a082140b2ff07168a427d95678faf8b276bd2a2d1cb9"
+    },
+    "results": 51,
+    "UUIDs": 29,
+    "byte_exact_native_matches": 51,
+    "maximum_results_per_UUID": 2
+  },
+  "scope_limits": [
+    "Derived solely from exact local evidence; no new remote request by this builder.",
+    "No final Git, ZIP, release, deployment or overall completion claim is made by this ledger.",
+    "Protected549 rows include the known inactive/UAT row; this is not549 public cards.",
+    "H162b Owner folder final3 identifies its workflow/publication history; the raster is native attempt2, not a third generated result."
+  ],
+  "rows": [
+    {
+      "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+      "code": "H0121",
+      "article_literal": "H0121",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "БелАЗ-7527 (углевоз) - синий",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "1d7e2503-58be-532b-8690-7a03f5ecd636",
+      "final_protected_selected_sha256": "ceb5c3403dd0ba9863a50533395d32d70e8fd9342f81d7c8357badc35fda527a",
+      "latest_ready_candidate": null,
+      "current_reason": "Official producer announcement confirms BLUE CAB only. Grey unpainted model photo proves coal-hauler geometry, not coal-body paint.",
+      "next_needed": "Need linked exact Н0121 physical-photo evidence for both cab and coal body; no automatic symmetric recolor.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "analysis/baseline-evidence-nap/nap/HOLD-unchanged.json",
+        "evidence_zip_sha256": "3cb8ac9e8f5446015baec3cbd16b5ebb48d0fa192a3989054e6dc57c1d2f05e3",
+        "name": "НАП первые50, 2026-11-17"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need linked exact Н0121 physical-photo evidence for both cab and coal body; no automatic symmetric recolor.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H0121]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "code": "H0122",
+      "article_literal": "H0122",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "БелАЗ-7527 (углевоз) - желтый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "1d7e2503-58be-532b-8690-7a03f5ecd636",
+      "final_protected_selected_sha256": "ceb5c3403dd0ba9863a50533395d32d70e8fd9342f81d7c8357badc35fda527a",
+      "latest_ready_candidate": null,
+      "current_reason": "Official producer confirms YELLOW CAB only. Yellow/blue Kaspi and miniavto model photos are not linked to exact Н0122.",
+      "next_needed": "Need literal Н0122 binding to both cab/body colors; not a proof of non-existence.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "analysis/baseline-evidence-nap/nap/HOLD-unchanged.json",
+        "evidence_zip_sha256": "3cb8ac9e8f5446015baec3cbd16b5ebb48d0fa192a3989054e6dc57c1d2f05e3",
+        "name": "НАП первые50, 2026-11-17"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need literal Н0122 binding to both cab/body colors; not a proof of non-existence.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H0122]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+      "code": "H164",
+      "article_literal": "H164",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ 1401 \"Чайка\" - Бордовый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "ae706091-77c6-5243-9234-2f2b6cd37520",
+      "final_protected_selected_sha256": "cc37c14eeedea8bcaa3a70a35192b8d6defec75ee2bf770f44e326b97a5f99b6",
+      "latest_ready_candidate": null,
+      "current_reason": "Exact H164 meaning1401 and burgundy execution remain unresolved; ordinary H161CHR/AL52 GAZ14 cannot substitute. Old raster is wrong canvas.",
+      "next_needed": "Need exact H164 source resolving1401/body/finish.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "analysis/baseline-evidence-nap/nap/HOLD-unchanged.json",
+        "evidence_zip_sha256": "3cb8ac9e8f5446015baec3cbd16b5ebb48d0fa192a3989054e6dc57c1d2f05e3",
+        "name": "НАП первые50, 2026-11-17"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need exact H164 source resolving1401/body/finish.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H164]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+      "code": "H220",
+      "article_literal": "H220",
+      "historical_category": "source_evidence",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "ЗиС-5А (бортовой тент)",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+      "accepted_native_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "final_protected_selected_media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+      "final_protected_selected_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+        "native_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H220-final-attempt1.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H220/actual-ui.json",
+          "sha256": "58e7bdfa64ccd04ec5466654201d095cfc16e31ea256941ff413a455a10cd2ae",
+          "bytes": 2467,
+          "mtime_ns": 1795191074726369390
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H220/actual-ui.json",
+        "sha256": "58e7bdfa64ccd04ec5466654201d095cfc16e31ea256941ff413a455a10cd2ae",
+        "bytes": 2467,
+        "mtime_ns": 1795191074726369390
+      },
+      "published_at_utc": "2026-11-20T16:11:14.711Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/d4318a74-78dc-4051-918b-94df86647ded/220693bd-98bf-5a76-84bd-a9bf30c063fa/receipt.json",
+          "sha256": "bb37edfc60af7ff7e66892f2e7c97329ec520d19d68470f6cb70a407c0e2ed2d"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:12:42.415662+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "ЗиС-5А (бортовой тент)",
+          "en": "ЗиС-5А (бортовой тент)"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "cc0bad70e3b86f9fdf929ecabde8888c1d155f26edb4039d9162561ca1713795"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "4ab0663186d1d7401e579cee191cd53109e184912cfcea8fcab04c33ead6e778"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "11492332ae753ec93a2351e6e66270c998995f9fdec819895208c6a3d2b06000",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "253e8e1c-0f42-45ac-b89e-fea16fb6b641",
+      "code": "H229",
+      "article_literal": "H229",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "УралЗИС-5М бортовой — зелёный",
+      "final_name_en": "UralZIS-5M flatbed — green",
+      "prototype_model": "УралЗИС-5М",
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "599b7ce0-906d-5c83-9baf-847e7d7d65be",
+      "final_protected_selected_sha256": "61126f01d0742ce87a4d8a21a0026013a547617d1ee2cf4c1d1ac4872c063f5c",
+      "latest_ready_candidate": null,
+      "current_reason": "Exact manufacturer229 collage resolves UralZIS5M green open-bed identity. New1~92%too large;new2~57%too small for the ordinary2axle truck frame. Two new results exhausted; no third permitted.",
+      "next_needed": "Separately authorized further native composition correction, not additional identity evidence.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H229-final-attempt2.png",
+        "sha256": "425f10bfbce75240a615988549622496617bf65cb8be8ad66bc3656b83aebf46"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H229]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H229-final-composition-HOLD-v1.json",
+          "sha256": "99405736f20c1628c9764b2c661890608b024e0c29010e239e1a031c8b0b0042"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "4c68778d-449d-43c0-9227-97c3e5ad97ff",
+      "code": "H251A",
+      "article_literal": "H251A",
+      "historical_category": "source_evidence",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "ГАЗ-AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "21fc0cf5-aa48-5a85-89dd-99823c426144",
+      "accepted_native_sha256": "e35ec2b92b94c43720dfc30130cee6bc5276c9ffa3c7143fae8952fc573df3d2",
+      "final_protected_selected_media_id": "21fc0cf5-aa48-5a85-89dd-99823c426144",
+      "final_protected_selected_sha256": "e35ec2b92b94c43720dfc30130cee6bc5276c9ffa3c7143fae8952fc573df3d2",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "21fc0cf5-aa48-5a85-89dd-99823c426144",
+        "native_sha256": "e35ec2b92b94c43720dfc30130cee6bc5276c9ffa3c7143fae8952fc573df3d2",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H251A-final-attempt2.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H251A/actual-ui.json",
+          "sha256": "ce3505bbb49af6eb4427735efc70f6f84907e7430cebfa6041e9f42603018c6a",
+          "bytes": 2760,
+          "mtime_ns": 1795191104015504273
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H251A/actual-ui.json",
+        "sha256": "ce3505bbb49af6eb4427735efc70f6f84907e7430cebfa6041e9f42603018c6a",
+        "bytes": 2760,
+        "mtime_ns": 1795191104015504273
+      },
+      "published_at_utc": "2026-11-20T16:11:44.002Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/4c68778d-449d-43c0-9227-97c3e5ad97ff/21fc0cf5-aa48-5a85-89dd-99823c426144/receipt.json",
+          "sha256": "0f847a4e6b3b198d48f2bc6646d0572a023ab28a55773557ef4644a948105f90"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:12:44.412918+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "ГАЗ-AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ",
+          "en": "Модель AA (ХРОМ ОБЛИЦОВКА РАДИАТОРА) - ЧЕРНЫЙ"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "6b18097ad1153224e0b1e8c27ce8784592301eac82c3e8fd33f6b567ac5d51b1"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "95c787781170db27e024f33b36fdf92e2b4353cec540773ee4920b0a3c9b66d6"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "21fc0cf5-aa48-5a85-89dd-99823c426144",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "20e56c5d27ca56c2fb33e10fe9d81aa94674d0185ce9ab5a6e8143cdcf047e69",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "d09a7555-11b5-4d2e-b1ab-e0f4a9f5b35d",
+      "code": "H256B",
+      "article_literal": "H256B",
+      "historical_category": "source_evidence",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "ГАЗ-51Т - Бежевый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef",
+      "accepted_native_sha256": "b2185f24fad3394c6f3d9417358112a80cfc815b5612e40f68b65b397dbd0143",
+      "final_protected_selected_media_id": "7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef",
+      "final_protected_selected_sha256": "b2185f24fad3394c6f3d9417358112a80cfc815b5612e40f68b65b397dbd0143",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef",
+        "native_sha256": "b2185f24fad3394c6f3d9417358112a80cfc815b5612e40f68b65b397dbd0143",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H256B-final-attempt1.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H256B/actual-ui.json",
+          "sha256": "f2132ff2883510427f3b9e7e90677f58d9e14d13f0d5ce721e8cd5c54f8ee9fa",
+          "bytes": 2594,
+          "mtime_ns": 1795191126432473851
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H256B/actual-ui.json",
+        "sha256": "f2132ff2883510427f3b9e7e90677f58d9e14d13f0d5ce721e8cd5c54f8ee9fa",
+        "bytes": 2594,
+        "mtime_ns": 1795191126432473851
+      },
+      "published_at_utc": "2026-11-20T16:12:06.415Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/d09a7555-11b5-4d2e-b1ab-e0f4a9f5b35d/7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef/receipt.json",
+          "sha256": "6cb587486fdbd2d93b82b16f74fb6aefa79de82a34d46f252623657c64fcaaa1"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:12:46.577234+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "ГАЗ-51Т - Бежевый",
+          "en": "Модель 51Т - Бежевый"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "28754efb2b805d27e0da7eb2da40945a5cbb23f5d5aa8b62f5df1f277b52ac3e"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "9a9f1f2b12ad94b8ab4b31b918716e2ee59057583fbd05415d4cdfae2a58cc86"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "3b2199c5125b6279bb2930e661a439c6a07e8d9e02468e76c8b7347d3fd2a63d",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+      "code": "H262A",
+      "article_literal": "H262A",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-63A - Темно-зеленый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "12d33b43-4e36-5efc-819b-19e49c67e9c9",
+      "final_protected_selected_sha256": "b436d3be2038d2e786f52eeb7b93d1eab0ac76a3a439b903d08294666a389306",
+      "latest_ready_candidate": null,
+      "current_reason": "Fresh Model-car exactH262a LIGHT green and H262b DARK green conflicts frozenA dark/B green and dark-looking Model43H262a photos. Root also found exposed winch drum in render not proven by photos.",
+      "next_needed": "Source suffix/color/winch unresolved; root rejected.2/2 new results consumed. No relabel toB or third render.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Source suffix/color/winch unresolved; root rejected.2/2 new results consumed. No relabel toB or third render.",
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H262A]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H262A-root-final-HOLD-v1.json",
+          "sha256": "1814e511e67fe59d56b2097525ab04f7e26c2602c6c0b915506aebf8857ce132"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+      "code": "H262B",
+      "article_literal": "H262B",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-63A - Зеленый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "12d33b43-4e36-5efc-819b-19e49c67e9c9",
+      "final_protected_selected_sha256": "b436d3be2038d2e786f52eeb7b93d1eab0ac76a3a439b903d08294666a389306",
+      "latest_ready_candidate": null,
+      "current_reason": "Fresh exact Model-carH262b page/photo establish dark-green high-board63A, but frozenA/B mapping conflicts. No qualified independentB final raster.",
+      "next_needed": "Resolve frozen suffix/colors; root forbids relabeling rejectedA master asB.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-EXPANSION-PAIRS-NEXT50.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "ee0b5c48188f1488f7bb82ba9aeeb5a927070f02",
+        "data_path": "docs/renovation-2026/data/NAP-expansion-20261118/published-next50-final.json"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Resolve frozen suffix/colors; root forbids relabeling rejectedA master asB.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H262B]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "45898191-4445-434c-8cee-23b7ac17d133",
+      "code": "H451A",
+      "article_literal": "H451A",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ЗиС-101А Спорт (тент)",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "4cba9158-d06a-50e9-a5dd-4593fa5f0d53",
+      "final_protected_selected_sha256": "34d4412be36f79253df715d0b76f9128ff4684c9980128391c73acb0830ae245",
+      "latest_ready_candidate": null,
+      "current_reason": "Actual physical H451a has four grille sections divided horizontally; newv2 lacks the horizontal division and adds unsupported upper black vents.",
+      "next_needed": "New native exact front correction under separate attempt authorization; sources now sufficient.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-ILLUSTRATIONS-101-150.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "648580e12c908114290df87e0b4269f7c2a2880f",
+        "data_path": "docs/renovation-2026/data/NAP-illustrations-101-150-20261118/final-wave50-review.json"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H451A-final-v2.png",
+        "sha256": "5fec5693f8b93aa07baafd1668819d2f3748a06d153e36ca6d1f14ae8840fcaf"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H451A]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H451A-root-final-HOLD-v1.json",
+          "sha256": "3c0c26fec854856d702cde288a2db4fc286a474d6800f02684bdcfc0f0fa28e9"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+      "code": "H553B",
+      "article_literal": "H553B",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-4 Пикап - коричневый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "c00d298d-081d-5ec2-a549-72e457ee1f56",
+      "final_protected_selected_sha256": "f958f89ddd1d2cba7eddea6b271cea4e8c951a63d792da1a2dbdf09acd340a64",
+      "latest_ready_candidate": null,
+      "current_reason": "Brown open GAZ-4 not proven. Period expert documents green covered, black open chrome and mustard open chrome; actual black H5530 and sand H553a retail evidence does not prove brown. Need actual brown NAP photo or reliable brown-vs-mustard release clarification; no rename to sand.",
+      "next_needed": "Brown open GAZ-4 not proven. Period expert documents green covered, black open chrome and mustard open chrome; actual black H5530 and sand H553a retail evidence does not prove brown. Need actual brown NAP photo or reliable brown-vs-mustard release clarification; no rename to sand.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-ILLUSTRATIONS-101-150.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "648580e12c908114290df87e0b4269f7c2a2880f",
+        "data_path": "docs/renovation-2026/data/NAP-illustrations-101-150-20261118/final-wave50-review.json"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Brown open GAZ-4 not proven. Period expert documents green covered, black open chrome and mustard open chrome; actual black H5530 and sand H553a retail evidence does not prove brown. Need actual brown NAP photo or reliable brown-vs-mustard release clarification; no rename to sand.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H553B]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "3c86add2-eb44-4ce1-86b5-a6f39616fe5c",
+      "code": "H601-2-3",
+      "article_literal": "H601-2-3",
+      "historical_category": "set_composition",
+      "disposition": "HOLD",
+      "final_name_ru": "ЗиС-42 АЦ-ММПО / ЗиС-5 ПМЗ-2 / ЗиС-5В ПМЗ-7 (набор пожарных машин)",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "65563534-22a0-5c94-9969-99184e99d2c1",
+      "final_protected_selected_sha256": "2707e212f299546fb3200fd5e92c33331f05151c4ede1ca2b87b2674063800e2",
+      "latest_ready_candidate": null,
+      "current_reason": "All3 exact component architectures are present and independently checked against3physical references. New1 tight94%x90%, bottomcab too large. New2 margins safe but bottom halftrack cab roughly70-75%height of the two uppercabs; real cabs should be similar scale. Whole-set relative physical scale is not proven correct.",
+      "next_needed": "Separately authorized further native full-set scale correction; all3 own qualified component donors already exist.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-18-NAP-ILLUSTRATIONS-101-150.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "648580e12c908114290df87e0b4269f7c2a2880f",
+        "data_path": "docs/renovation-2026/data/NAP-illustrations-101-150-20261118/final-wave50-review.json"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/fire-set-H601-2-3/masters/NAP-H601-2-3-new2.png",
+        "sha256": "3a9e699cf0b47a55ac2ba037cf240e4222aaa2d830f1e5c84c79c8e75050909f"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H601-2-3-final-scale-HOLD-v1.json",
+          "sha256": "4af57eeca10a216500784ada1ea84b3cccab093e2bf4aede09e2f0e34c0bf11f"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/fire-set-H601-2-3/qa/H601-2-3-new2-native-receipt.json",
+          "sha256": "77eab9be2ab8d9d9b5171f31b3a1268983093fe659ed4dcab9eedf3f0443b6b0"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+      "code": "H717-DIS",
+      "article_literal": "H717-DIS",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "МАЗ-508В седельный тягач - зеленый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "cd35a113-d737-5102-8426-5caba23d1b6d",
+      "final_protected_selected_sha256": "b1e47e094c7a46351e2744d5478b4db3a14d5079a665b784d922ca47dcd993ad",
+      "latest_ready_candidate": null,
+      "current_reason": "MAZ508V ordinaryH717 and H717-DIS retain distinct frozen source keys. MeaningDIS and any physical difference unproved.",
+      "next_needed": "Need maker/distributor explanationDIS and execution; no merge/shared-old-candidate assumption.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need maker/distributor explanationDIS and execution; no merge/shared-old-candidate assumption.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H717-DIS]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "7d7ac679-2dab-45f5-9c22-80b7252ccb49",
+      "code": "H730",
+      "article_literal": "H730",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "КрАЗ-64371 лесовоз с роспуском — жёлтый/чёрный",
+      "final_name_en": "KrAZ-64371 logging truck with dolly — yellow/black",
+      "prototype_model": "КрАЗ-64371",
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "7160784f-ff02-5a83-89d9-3100e525448c",
+      "final_protected_selected_sha256": "91ff17165f4061a3a496b07c0d342f32d1483f7051205ff2eca092662702ab40",
+      "latest_ready_candidate": null,
+      "current_reason": "Nativev2 omits the prominent green/white/blue bird and KrAZ door livery visible in exact H730 photos; framing61.46%width also below normal target.",
+      "next_needed": "Displayed identity64371 has already been corrected. Remaining work is a separately authorized native correction of exact door livery and framing;2/2 new results are exhausted.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H730-final-v2.png",
+        "sha256": "c80929fa189e22c6f407d48917c815f9e12fd1c0db25d373e6453451c8615494"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H730]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H730-root-final-HOLD-v1.json",
+          "sha256": "14a99ad82d829384ef9817ebdbf1f9ddd8a0b30fe190f79049ab03c1222c20e1"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+      "code": "H745",
+      "article_literal": "H745",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "КрАЗ-260 экскаватор ЭО-4421А",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "0ed52330-b1ad-514d-b2ac-ce843e35a9ae",
+      "final_protected_selected_sha256": "2763e0dbb5f23869744925fa64cc2a86d4009bcb003b9ca4c8ed49ce77c41e12",
+      "latest_ready_candidate": null,
+      "current_reason": "ExactH745 sources split260 (Ural/modelavto) vs6322 (Unomag/model-car); olivecab/beigeEO4421A photos do not resolve chassis label.",
+      "next_needed": "Need packaging/manufacturer chassis discriminator, not retailer majority vote.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need packaging/manufacturer chassis discriminator, not retailer majority vote.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H745]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "b5ba997b-7f4f-4a49-94c1-7570751678af",
+      "code": "H783+H855",
+      "article_literal": "H783+H855",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "504В + п/прицеп 5205 (набор) - синий",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "b5e9c8ac-cf2a-5a77-b969-94c0da107969",
+      "accepted_native_sha256": "1b5c4bd76b62de6293da6370c208669c7bcc50833f8cbbb9a5a8e441672590df",
+      "final_protected_selected_media_id": "b5e9c8ac-cf2a-5a77-b969-94c0da107969",
+      "final_protected_selected_sha256": "1b5c4bd76b62de6293da6370c208669c7bcc50833f8cbbb9a5a8e441672590df",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "b5e9c8ac-cf2a-5a77-b969-94c0da107969",
+        "native_sha256": "1b5c4bd76b62de6293da6370c208669c7bcc50833f8cbbb9a5a8e441672590df",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H783+H855-v5.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H783+H855-fresh2/actual-ui.json",
+          "sha256": "f0b2854d1bc1f4fb39324c31c1c413b079b1c549167ca6a388b20b089a8b4584",
+          "bytes": 2629,
+          "mtime_ns": 1795190135558247507
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H783+H855-fresh2/actual-ui.json",
+        "sha256": "f0b2854d1bc1f4fb39324c31c1c413b079b1c549167ca6a388b20b089a8b4584",
+        "bytes": 2629,
+        "mtime_ns": 1795190135558247507
+      },
+      "published_at_utc": "2026-11-20T15:55:35.542Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/b5ba997b-7f4f-4a49-94c1-7570751678af/b5e9c8ac-cf2a-5a77-b969-94c0da107969/receipt.json",
+          "sha256": "9b8c9881f896e90db6272b11fb7c5ecf690468fe780d66559ef8c5a19be37dfe"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:31.618717+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "504В + п/прицеп 5205 (набор) - синий",
+          "en": "504В + п/прицеп 5205 (набор) - синий"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "313fc21d7835aa73fb6a0e0fc629e3becff8565fcccabcc441e7ee4608446382"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "0eb63aeaf4c363b6ee70d20e255357894bfa53c5372ff5a7f6fda30790ac7aa3"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "b5e9c8ac-cf2a-5a77-b969-94c0da107969",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "208449c3106768ac1267b73060065f9238dbfdd2a3f9e4aa1720b8f22140a1c0",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "19282eeb-e689-46fd-86a1-19c83863d97f",
+      "code": "H919",
+      "article_literal": "H919",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "ЗиС-5В БЗ-39, белый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "a684e7a1-4916-559a-b8b7-9a267dc664b8",
+      "accepted_native_sha256": "12c33f3070d9b59e2363559695673ab919193b6546f66e0e6fffb559abb43f5a",
+      "final_protected_selected_media_id": "a684e7a1-4916-559a-b8b7-9a267dc664b8",
+      "final_protected_selected_sha256": "12c33f3070d9b59e2363559695673ab919193b6546f66e0e6fffb559abb43f5a",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "a684e7a1-4916-559a-b8b7-9a267dc664b8",
+        "native_sha256": "12c33f3070d9b59e2363559695673ab919193b6546f66e0e6fffb559abb43f5a",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H919-v6.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H919/actual-ui.json",
+          "sha256": "415c761c980d836127984fa56319b90549b107a64f8c95cc83a6604b16702e60",
+          "bytes": 2511,
+          "mtime_ns": 1795190584157614980
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H919/actual-ui.json",
+        "sha256": "415c761c980d836127984fa56319b90549b107a64f8c95cc83a6604b16702e60",
+        "bytes": 2511,
+        "mtime_ns": 1795190584157614980
+      },
+      "published_at_utc": "2026-11-20T16:03:04.146Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/19282eeb-e689-46fd-86a1-19c83863d97f/a684e7a1-4916-559a-b8b7-9a267dc664b8/receipt.json",
+          "sha256": "15c5009390c92f9a3f50a54ed49cb3ca0e9c98e8ee3ece1ab4e4f22013c763c2"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:33.702194+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "ЗиС-5В БЗ-39, белый",
+          "en": "ЗиС-5В БЗ-39, белый"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "5e647a23b8119acb2714e7a47ad2517cf9fbe8c0052ed6fcd3142b618bfaf686"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "33c23e78af8ade06d91fea66fd78e99cce1acc4550d7ba629f67686da039f286"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "a684e7a1-4916-559a-b8b7-9a267dc664b8",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "846af770dc4a8abb5db914608a10dc74cc0efa1bbca13070e0aaefa2eca7edba",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+      "code": "H921",
+      "article_literal": "H921",
+      "historical_category": "visual_defect",
+      "disposition": "HOLD",
+      "final_name_ru": "ЗиС-5 БЗ-42М \"Огнеопасно\" - темно-зеленый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "22aafb8b-5347-53d7-a9bd-9babe6e76e06",
+      "final_protected_selected_sha256": "caa83c9cb0002d30db41fbf3e13ad2fab5cac52bde750a1bccd0957b992c3c76",
+      "latest_ready_candidate": null,
+      "current_reason": "v5 subject57.81%width40.62%height is underfilled; finalv6 overshot to84.90%width59.38%height. Neither meets the balanced calibrated frame for this ordinary2axle tanker.",
+      "next_needed": "A separately authorized further native framing correction; no factual reference missing.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-151-300.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "7524c31f74bf1bb0e2f677c0f4ca764a3fd56ddc"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H921-v6.png",
+        "sha256": "6ee96b489715702ff6476f72cf66abc4bceb1be882cc5badf6c06c8358e34fdf"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H921-final-composition-HOLD-v1.json",
+          "sha256": "ffacdb5591566fa9afd54db5c2274a61ed407a96ef0dd4fb26731c2779c4b9b4"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/qa/H921-v6-native-receipt.json",
+          "sha256": "79bfa69a4eb7c75a2909a2335468785bccc8c4200b11dbdf918915a51ace2c79"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "dc12610f-ffc1-4975-93a1-b9ebc1072f13",
+      "code": "H1571",
+      "article_literal": "H1571",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "М1 Фаэтон открытый, черный",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "3f6120a3-cc70-5d6b-ba80-57b2d7170aae",
+      "final_protected_selected_sha256": "3d513830def1ea23a61b93c4045c965ee8f09ed8761c8bf5c12687db3b7ad986",
+      "latest_ready_candidate": null,
+      "current_reason": "Native hood side has about six LONG HORIZONTAL ventilation strips. Exact black MM93 source shows a dense field of NARROW VERTICAL louvres; larger actual H157 family photo makes that tooling orientation unambiguous. Native tall radiator uses many thin horizontal bars crossing each half; actual source uses narrow vertical-cell grille with broader spaced horizontal cross-members. This is a conspicuous front execution change, not a minute hidden feature.",
+      "next_needed": "Sources CLEARED by aggregate rule; exact-source visual HOLD: vertical hood louvres and proper vertical-cell grille/cross-members.2/2 new results exhausted.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/reconsidered-prepared/masters/NAP-H1571-new2.png",
+        "sha256": "8f4c4be71ecbca0afa7363533d79dc9388ad1b6dc77baef585c689d8687e61bc"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H1571]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/cross-review/H1571-new2-independent-review-sources19-v1.json",
+          "sha256": "94bea731ad439709d966201854911a4efe00e4cb1ee854b546541aa71fd6237e"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/reconsidered-prepared/HANDOFF-RESULTS-v1.json",
+          "sha256": "c7a7a2c360a7e04672deef3121becac36eb1e4e48da610498e54232ab5552ff1"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/reconsideration-H2621-H1571/H1571-named-execution-reconsideration-v1.json",
+          "sha256": "c40ddb0521fb437a2263d3ca591a159bc86d50cb00896c8c8727799f7f1597f6"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "f7ca0a21-7c4d-43f1-bb33-69812c56c62b",
+      "code": "H1620",
+      "article_literal": "H1620",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ 1405 \"Чайка\" Фаэтон - Серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "1ff8cb16-7cb9-5e07-b6bf-d8fb137e4d80",
+      "final_protected_selected_sha256": "d4bd6786ab9e6a74c451e247114e8c783635fa1c58da8b65b0e9b0df16a23670",
+      "latest_ready_candidate": null,
+      "current_reason": "Grey-blue physical phaeton has cream folded rear top cover; natives expose a black folded stack. V1width82.29%oversized;v2height39.06%underfilled.",
+      "next_needed": "Exact rear cover and composition correction under separate attempt authorization; no black variant substitution.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H1620-final-v2.png",
+        "sha256": "89431f2a41dd7fe98a4fea0efc67fe53dafe82369c345cee3c4bc38c865d809f"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H1620]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H1620-root-final-HOLD-v1.json",
+          "sha256": "c580fd01f745b3c8a5607b3ac50dfb3f0f4da4d64d737890770a0c15badd6e16"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "57908c83-7e7c-4942-8aad-2bc3cc032359",
+      "code": "H2331",
+      "article_literal": "H2331",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C41R31 бортовой с тентом, зеленый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "35fcd94d-08c7-5752-b056-7d52bd261dbe",
+      "final_protected_selected_sha256": "bc33fd280ef56b5747e480b4d51402c0f4b64cdc8b47033aa3f95c28ebec0714",
+      "latest_ready_candidate": null,
+      "current_reason": "Grille has a thick central vertical divider and oversized open horizontal bars. Exact maker photo shows compact dark horizontal cell grille with no full-height central rib; small central badge only. Native bed has two broad visible side panels; source has multiple shorter panel sections. Yellow hood accent absent/repositioned: actual maker shows short hood-side stripe plus door marking; native mostly has a broad waist stripe.",
+      "next_needed": "Separately authorized further native correction of the exact listed visible defects; qualified sources are already available.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H2331-final-v2.png",
+        "sha256": "013f470814e246c611f7c363379e7c0ae810de21bcdd7a7d4a9a396a1450c8fb"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2331]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H2331-root-accepted-independent-HOLD-v1.json",
+          "sha256": "23320afbb81ee8accf4a53340b37b50d40abb51bfad4b317b1cd944621420c2f"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "3fcc9d14-2783-4dc5-b449-b446bb5df2b9",
+      "code": "H2332",
+      "article_literal": "H2332",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C41R31 бортовой с тентом, красный / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "35fcd94d-08c7-5752-b056-7d52bd261dbe",
+      "final_protected_selected_sha256": "bc33fd280ef56b5747e480b4d51402c0f4b64cdc8b47033aa3f95c28ebec0714",
+      "latest_ready_candidate": null,
+      "current_reason": "grille/front fascia: Dense fine rectangular mesh without the source central badge/segmented bars; simplified deep bumper with different opening layout. Source: Large manufacturer red C41R31 photograph clearly has several thick horizontal segmented grille bars, a central badge and bright outer border; bumper has repeated rectangular openings in its thin upper rail. cargo sideboards: Only three long sections are rendered. Source: Long C41R31 sideboard is divided into four short repeated stamped sections in the large actual model photo.",
+      "next_needed": "Root exact-source review is completed. A separately authorized further native correction of the recorded visual defects is required; no additional factual reference is the blocker.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H2332-final-attempt2.png",
+        "sha256": "2bd5134fa2d6e71d1d4bdec1507a1db38e9c81e70d8ea9b5acc85f7967d321f2"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2332]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/independent-reviews/H2332-independent-visual-review-v1.json",
+          "sha256": "6971d83cacbdf152f49edf6ac856d901f9319f254ebffcfc98f2f74260f094ae"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "026aa6b9-b224-48e8-97f1-99a837ccab00",
+      "code": "H2341",
+      "article_literal": "H2341",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "C41A21 бортовой с тентом, хаки / бежевый тент",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "2014afda-9709-5839-be00-bac9fdc28ec4",
+      "final_protected_selected_sha256": "3272fd631feda785b3ceb266d67cb4c709d4fc79c0bf4c5e98f5ed5b71d9b988",
+      "latest_ready_candidate": null,
+      "current_reason": "Native grille is a set of bright broad chrome horizontal strips; exact maker photo has smaller dense dark/grey rectangular cell grille. Native front bumper is a straight light-grey slab; exact maker photo shows a shaped dark bumper with raised central block and end geometry. Canopy slots are long framed windows; source has smaller plain openings. Bed side panel segmentation is simplified.",
+      "next_needed": "Separately authorized further native correction of the exact listed visible defects; qualified sources are already available.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H2341-final-v2.png",
+        "sha256": "aed9b3ae448c7649799b29f355af4f47ee1b08519663f6b123fed1a675fa0feb"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2341]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H2341-root-accepted-independent-HOLD-v1.json",
+          "sha256": "ba76063a0f072e59d08e0b392d3b54f0813a6b124e14fe2179c377979c75e6e5"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "e51a8654-ce35-499a-89a9-a4e5b0aa11ae",
+      "code": "H2342",
+      "article_literal": "H2342",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "C41A21 бортовой с тентом, темно-красный / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "2014afda-9709-5839-be00-bac9fdc28ec4",
+      "final_protected_selected_sha256": "3272fd631feda785b3ceb266d67cb4c709d4fc79c0bf4c5e98f5ed5b71d9b988",
+      "latest_ready_candidate": null,
+      "current_reason": "Native front bumper is a straight light-grey slab; source has a visibly shaped dark bumper with central protruding block. Native has long black-framed canopy slots versus smaller plain source apertures. Native visible bed side has two large panels versus source multiple short panels. Dark grille is closer than H2341 but does not remove bumper/body discrepancy.",
+      "next_needed": "Separately authorized further native correction of the exact listed visible defects; qualified sources are already available.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/prepared/masters/NAP-H2342-final-v2.png",
+        "sha256": "37b5ce573778c00cf796796b87a13eec9f041d43a826f91efed8009b534c5114"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2342]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/root-independent-review/H2342-root-accepted-independent-HOLD-v1.json",
+          "sha256": "7022f66a14698dbb2fcfc14f740a0b848d306d94dd1a692f03dfef2cdebf772e"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7",
+      "code": "H2411T",
+      "article_literal": "H2411T",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C42R33 бортовой (с тентом), белый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "533b5935-7fba-5735-b2bb-36475f955c1a",
+      "final_protected_selected_sha256": "da69b11a0c7f1786cb1337de204fdda424b4d77aec1fa922db141096c0c5314a",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual WHITE C42R33 double-row cab WITH GREY CANOPY assembly/height. H2411 open base plus compatible cover accessory is insufficient. No palette/base transfer from another assembled truck.",
+      "next_needed": "Need actual WHITE C42R33 double-row cab WITH GREY CANOPY assembly/height. H2411 open base plus compatible cover accessory is insufficient. No palette/base transfer from another assembled truck.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual WHITE C42R33 double-row cab WITH GREY CANOPY assembly/height. H2411 open base plus compatible cover accessory is insufficient. No palette/base transfer from another assembled truck.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2411T]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+      "code": "H2412T",
+      "article_literal": "H2412T",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C42R31 бортовой (с тентом), тёмно-серый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "e5e2e76e-a3db-50c1-a626-626f7e81f86a",
+      "final_protected_selected_sha256": "18bbb377366d2251522572d27d7b91b34230bf6981ce467dbcec82a90244bc9d",
+      "latest_ready_candidate": null,
+      "current_reason": "FrozenC42R31 canopy vs relatedH2412 openC42R33. ProducerН231.2 C42R31 canopy is different articlefamily. Loose accessory cover does not proveH2412T kit.",
+      "next_needed": "Need exact assembledH2412T evidence tying cab/base/body/canopy.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need exact assembledH2412T evidence tying cab/base/body/canopy.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2412T]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+      "code": "H2421To",
+      "article_literal": "H2421To",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C41R13 бортовой (с тентом и обтекателем), бордовый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "60a70785-da38-5c13-bd63-207e6ac66ed6",
+      "final_protected_selected_sha256": "65598ae43675df61a86015391b54c5fc48a41a558e6ca1f825d615a9da128325",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual BURGUNDY C41R13 short-base canopy AND deflector assembled view. Open H2421 and compatible accessories do not settle cover height/deflector. Long C41R33 assembly cannot be copied.",
+      "next_needed": "Need actual BURGUNDY C41R13 short-base canopy AND deflector assembled view. Open H2421 and compatible accessories do not settle cover height/deflector. Long C41R33 assembly cannot be copied.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual BURGUNDY C41R13 short-base canopy AND deflector assembled view. Open H2421 and compatible accessories do not settle cover height/deflector. Long C41R33 assembly cannot be copied.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2421To]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+      "code": "H2422TO",
+      "article_literal": "H2422TO",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C41R13 бортовой (с тентом и обтекателем), зеленый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "60a70785-da38-5c13-bd63-207e6ac66ed6",
+      "final_protected_selected_sha256": "65598ae43675df61a86015391b54c5fc48a41a558e6ca1f825d615a9da128325",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual GREEN C41R13 short-base canopy AND deflector assembled view. Open H2422 and accessories do not settle exact assembly. Do not transfer long C41R33 cover/deflector by colour.",
+      "next_needed": "Need actual GREEN C41R13 short-base canopy AND deflector assembled view. Open H2422 and accessories do not settle exact assembly. Do not transfer long C41R33 cover/deflector by colour.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual GREEN C41R13 short-base canopy AND deflector assembled view. Open H2422 and accessories do not settle exact assembly. Do not transfer long C41R33 cover/deflector by colour.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2422TO]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "e6c84d41-2a63-4f63-b457-de4066061d39",
+      "code": "H2431TO",
+      "article_literal": "H2431TO",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C41R33 бортовой (с тентом и обтекателем), зеленый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "7efd6fdf-bcdf-598e-883a-d24be5f105cb",
+      "final_protected_selected_sha256": "0041b1c8bff696827b41c85a9048cc013067fb5044d96f3f3557746b5c4f2ae4",
+      "latest_ready_candidate": null,
+      "current_reason": "sideboard tooling: Two broad nearly unsegmented long panels. Source: Open-cover exact photo1 shows multiple short stamped rectangular sideboard modules (about six), and photo3/5 retains the same many-upright sideboard under the assembled cover. front bumper/grille: Dense generic lattice without the same badge and a deeper modern sculpted bumper with prominent circular fog-light pockets. Source: Photo5 shows early NEXT horizontal segmented grille with small central badge and thin rectangular-slot bumper. roof deflector: Very flat low roof plate/wedge; front face and wing geometry are not reproduced. Source: Photo2 detached part and photo5 assembled view show an angled front face with substantial side wings.",
+      "next_needed": "Root exact-source review is completed. A separately authorized further native correction of the recorded visual defects is required; no additional factual reference is the blocker.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H2431TO-final-attempt2.png",
+        "sha256": "c729ec3497d589cd0f32078399305eaf2113e90e323d2dce8a5749e48d0a5574"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2431TO]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/independent-reviews/H2431TO-independent-visual-review-v1.json",
+          "sha256": "81ce109fb5d3ef89888b1ca97e9b944b3650a677efeb6c7ee4c2d2c76cc393d4"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "7cc77f10-81bd-4273-92bc-c2a93713210d",
+      "code": "H2432To",
+      "article_literal": "H2432To",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-C41R33 бортовой (с тентом и обтекателем), голубой / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "7efd6fdf-bcdf-598e-883a-d24be5f105cb",
+      "final_protected_selected_sha256": "0041b1c8bff696827b41c85a9048cc013067fb5044d96f3f3557746b5c4f2ae4",
+      "latest_ready_candidate": null,
+      "current_reason": "cargo sideboards: Only two long sections. Source: Blue photo5 with canopy removed shows repeated short stamped modules and several uprights (about six modules), corroborated by assembled photo1. grille/bumper: Fine generic rectangular mesh with absent source badge; newer deep fog-light bumper/fascia. Source: Blue assembly photo1 has horizontal-bar grille with central badge and a thin slotted bumper. deflector: Flatter low wedge/plate. Source: Blue actual photo1 and removed part in photo5 show a steep projecting face and side wings.",
+      "next_needed": "Root exact-source review is completed. A separately authorized further native correction of the recorded visual defects is required; no additional factual reference is the blocker.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H2432To-final-attempt2.png",
+        "sha256": "3c20b4f5872fbb5e021bf262f23cb8a6b99112c5770a976bc201668d93f70a92"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2432To]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/independent-reviews/H2432To-independent-visual-review-v1.json",
+          "sha256": "6f5466fef644d7037685c56d33dd5b3d46f4ea94edba2466eaadbbd8c7e93de4"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+      "code": "H2441T",
+      "article_literal": "H2441T",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C41A23 бортовой (с тентом), красно-коричневый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "627abe0b-f0ca-53e8-b569-fc8b22e41f6a",
+      "final_protected_selected_sha256": "2130f702793f726545d90d64ea7336b3d28cab509b77fe36da280299e1d5fa3d",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual RED-BROWN C41A23 WITH GREY CANOPY assembly. Indexed old H2441t title corroborates name but old COM endpoint fails DNS/502; current accessible RU source shows only open H2441-KNF. Khaki beige-vented cover does not prove red-brown grey execution.",
+      "next_needed": "Need actual RED-BROWN C41A23 WITH GREY CANOPY assembly. Indexed old H2441t title corroborates name but old COM endpoint fails DNS/502; current accessible RU source shows only open H2441-KNF. Khaki beige-vented cover does not prove red-brown grey execution.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual RED-BROWN C41A23 WITH GREY CANOPY assembly. Indexed old H2441t title corroborates name but old COM endpoint fails DNS/502; current accessible RU source shows only open H2441-KNF. Khaki beige-vented cover does not prove red-brown grey execution.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2441T]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "3dc89c22-25ec-495c-b55e-a8b1dcd1ee02",
+      "code": "H2442T",
+      "article_literal": "H2442T",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C41A23 бортовой (с тентом), хаки",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "627abe0b-f0ca-53e8-b569-fc8b22e41f6a",
+      "final_protected_selected_sha256": "2130f702793f726545d90d64ea7336b3d28cab509b77fe36da280299e1d5fa3d",
+      "latest_ready_candidate": null,
+      "current_reason": "sideboard segmentation: Two broad panels. Source: Open-cover photo5 and rear-quarter photos3/4 show three main stamped sideboard sections with their upright spacing. front: Dense larger grille, enlarged/high headlamp housings and a broad bumper with added rectangular fog-light units. Source: Actual photos1/2 show the compact early segmented NEXT grille, lower angular lamps and simple projecting grey bumper.",
+      "next_needed": "Root exact-source review is completed. A separately authorized further native correction of the recorded visual defects is required; no additional factual reference is the blocker.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H2442T-final-attempt2.png",
+        "sha256": "b554cc80889fed65aa26792cbae92171c73f6d5be10fbeb6233f06b4d7980f82"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2442T]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/independent-reviews/H2442T-independent-visual-review-v1.json",
+          "sha256": "e82ce238ee66c6783fd1e94a10b2b8c0be3d5691157703c187c75bc9c4b09980"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+      "code": "H2451T",
+      "article_literal": "H2451T",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C42A33 бортовой (с тентом), черный / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "6c4d6979-29da-5c29-81dd-4aa44a042f38",
+      "final_protected_selected_sha256": "b15e346b4879f403cdd3dc697390374c734bed7a723aa0558662074dc1fe60e6",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual BLACK C42A33 double-row 4x4 WITH GREY CANOPY. Open H2451 exists; Ural canopy listing is white/yellow with conflicting C42A31 label, not black target. No recolour/family substitution.",
+      "next_needed": "Need actual BLACK C42A33 double-row 4x4 WITH GREY CANOPY. Open H2451 exists; Ural canopy listing is white/yellow with conflicting C42A31 label, not black target. No recolour/family substitution.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual BLACK C42A33 double-row 4x4 WITH GREY CANOPY. Open H2451 exists; Ural canopy listing is white/yellow with conflicting C42A31 label, not black target. No recolour/family substitution.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2451T]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+      "code": "H2452t",
+      "article_literal": "H2452t",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "C42A33 бортовой (с тентом), серебристый / серый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "6c4d6979-29da-5c29-81dd-4aa44a042f38",
+      "final_protected_selected_sha256": "b15e346b4879f403cdd3dc697390374c734bed7a723aa0558662074dc1fe60e6",
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual SILVER C42A33 double-row 4x4 WITH GREY CANOPY. Open H2452 and compatible accessory do not settle actual assembly/height. White/yellow Ural listing is wrong palette and conflicting base.",
+      "next_needed": "Need actual SILVER C42A33 double-row 4x4 WITH GREY CANOPY. Open H2452 and compatible accessory do not settle actual assembly/height. White/yellow Ural listing is wrong palette and conflicting base.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual SILVER C42A33 double-row 4x4 WITH GREY CANOPY. Open H2452 and compatible accessory do not settle actual assembly/height. White/yellow Ural listing is wrong palette and conflicting base.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=H2452t]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809",
+      "code": "H2561",
+      "article_literal": "H2561",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-51Т высокий борт, зеленый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "8eb1b089-a10f-56f9-8156-579e9f1ca4b8",
+      "final_protected_selected_sha256": "41857d854d535332f9e86e64077242325197c0e1ae2c7a76ea7b56f85b253afd",
+      "latest_ready_candidate": null,
+      "current_reason": "FrozenH2561 green51T high-board vs exact modelavtoH2561 BLUE; greenH256 separate, no proven alias.",
+      "next_needed": "Need exactcode/color binding or qualified source correction; noH256 substitution.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need exactcode/color binding or qualified source correction; noH256 substitution.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2561]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "ed115fb6-6f5f-419c-b93c-318eef2a3ebc",
+      "code": "H2621",
+      "article_literal": "H2621",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-63А высокий борт, хаки, матовый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "12d33b43-4e36-5efc-819b-19e49c67e9c9",
+      "final_protected_selected_sha256": "b436d3be2038d2e786f52eeb7b93d1eab0ac76a3a439b903d08294666a389306",
+      "latest_ready_candidate": null,
+      "current_reason": "Both small white parking lamps/fittings outboard of the main round headlights on the front of each fender are visible in exact source photo1; native2 omits both fittings. These are source-observable, not hypothetical hidden tooling. Native lower bed side panels have pressed/embossed metal-style raised ribs; exact source shows stacked plank rows and their joints. Named high-board identity does not justify this material/detail substitution.",
+      "next_needed": "Sources CLEARED by aggregate rule; exact-source visual HOLD: add two source-visible small parking lamps and reproduce wooden/planked lower sideboards, without exposed winch.2/2 new results exhausted.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-19-NAP-ILLUSTRATIONS-301-400.md",
+        "ref": "303e3a274ef53ad3bf6982124900bf16643946ab",
+        "blob_sha": "f678376a2e71c46193b3fe7bdf6e135a7ac1c367",
+        "external_exact_reason_path": "closure100-draft/docs-drafts/source-HOLD18-exact-reasons-DRAFT-v1.json",
+        "external_exact_reason_sha256": "3ff1c20c7a85c30cb2fb8cc307c3536906353c745ab3d5e865f255d2e892a1a5"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/reconsidered-prepared/masters/NAP-H2621-new2.png",
+        "sha256": "4da2e0a78672413a3f698ef57e132f38b16a7955bd86a136d40632f4b208511a"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=H2621]"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/cross-review/H2621-new2-independent-review-sources19-v1.json",
+          "sha256": "75f4a6cee3654752ff4d1c102182c7c5a4e041db7ddf3aaa0c2cf8ccf7b06f60"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/reconsidered-prepared/HANDOFF-RESULTS-v1.json",
+          "sha256": "c7a7a2c360a7e04672deef3121becac36eb1e4e48da610498e54232ab5552ff1"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/reconsideration-H2621-H1571/H2621-named-execution-reconsideration-v1.json",
+          "sha256": "b173ff41dc5eac2405d1fd89be3f0f669f8a2cc58d3471542a6d1449aa033acb"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "4b2a52c8-f2bb-4e22-800f-e693301c3f02",
+      "code": "H7020",
+      "article_literal": "H7020",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "МАЗ-515Б седельный тягач — бежевый",
+      "final_name_en": "MAZ-515B tractor unit — beige",
+      "prototype_model": "МАЗ-515Б",
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "6d48416f-be64-56bf-8735-2989cc62addc",
+      "final_protected_selected_sha256": "a6f2879707b6e6a87b2ed865b443723d40652a17592ae38dfb236b3b41a54ea0",
+      "latest_ready_candidate": null,
+      "current_reason": "windscreen wipers: Only two low parked wipers across two broad front glazing areas. Mandatory third wiper not represented. visible left fuel tank: round-ended cylindrical/barrel tank with broad rounded profile rear wheel guards: tall continuous semicircular rear arches cover each axle",
+      "next_needed": "Separately authorized further native correction of the exact listed visible defects; qualified sources are already available.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "hold_category": "visual",
+      "source_status": "CLEARED_NAMED_EXECUTION",
+      "new_native_results_this_pass": 2,
+      "latest_rejected_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/priority-H7020-H7021/NAP-H7020-final-pass-attempt2.png",
+        "sha256": "0a3adb6252b632a735affd6845c8504c122a1aa748c64e7988b51aaae88035d2"
+      },
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": null,
+        "new_permission_for_more_generation_needed": true,
+        "reason": "Current per-UUID ceiling of two additional native results is exhausted."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/priority-H7020-H7021/H7020-attempt2-independent-review-sources19-v1.json",
+          "sha256": "49a42def692ec41bd0c4181a61fc3bbd1439c2cc6a6f6c4de473294717e628c0"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "5864990a-a4d5-4e00-8fd9-dc0f7efbd7d7",
+      "code": "H7021",
+      "article_literal": "H7021",
+      "historical_category": "source_identity",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "МАЗ-515Б (1977) седельный тягач — светло-серый",
+      "final_name_en": "MAZ-515B (1977) tractor unit — light grey",
+      "prototype_model": "МАЗ-515Б",
+      "baseline_primary_image_present": false,
+      "public_media_id": "7cdedeb8-9a13-509f-ae68-2c4db52bf9d4",
+      "accepted_native_sha256": "3eb459e46f31632ebdd77bb0a7d77d2738f87f5dc179ae9ce3e9d829d8387ae9",
+      "final_protected_selected_media_id": "7cdedeb8-9a13-509f-ae68-2c4db52bf9d4",
+      "final_protected_selected_sha256": "3eb459e46f31632ebdd77bb0a7d77d2738f87f5dc179ae9ce3e9d829d8387ae9",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "7cdedeb8-9a13-509f-ae68-2c4db52bf9d4",
+        "native_sha256": "3eb459e46f31632ebdd77bb0a7d77d2738f87f5dc179ae9ce3e9d829d8387ae9",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/priority-H7020-H7021/NAP-H7021-final-pass-attempt2.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7021-fresh2/actual-ui.json",
+          "sha256": "51d31af4355508e81d4e04fdb3004fd0d313d6c760eaa373a42f436bd108af6e",
+          "bytes": 2644,
+          "mtime_ns": 1795190248538672710
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7021-fresh2/actual-ui.json",
+        "sha256": "51d31af4355508e81d4e04fdb3004fd0d313d6c760eaa373a42f436bd108af6e",
+        "bytes": 2644,
+        "mtime_ns": 1795190248538672710
+      },
+      "published_at_utc": "2026-11-20T15:57:28.524Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/5864990a-a4d5-4e00-8fd9-dc0f7efbd7d7/7cdedeb8-9a13-509f-ae68-2c4db52bf9d4/receipt.json",
+          "sha256": "03db019cf4f1969c2e71991315eadef4a9bebe09133d06fd1fa5fc8a7dfb0620"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:19.546168+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "МАЗ-515Б (1977) седельный тягач — светло-серый",
+          "en": "MAZ-515B (1977) tractor unit — light grey"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "1a566589b51b74ec83ea06b02f14333a5c83ae39378eeebacee0dcac043b1839"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "404b63b69504b3c3bad2205a64a0705022c31092b27b4be272182a1abd3d2a6c"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "7cdedeb8-9a13-509f-ae68-2c4db52bf9d4",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "ff67cb7e85d271afcfcdce6cbf47fceecc57c7f868c984093a552705b331cdbc",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+      "code": "H7040",
+      "article_literal": "H7040",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "МАЗ-5551 самосвал - серый/жёлтый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+      "accepted_native_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+      "final_protected_selected_media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+      "final_protected_selected_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+        "native_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7040-fresh2/actual-ui.json",
+          "sha256": "a5c38fb5e323378d65480d66fe61c2eb8683805ca15f6510506299231d644b32",
+          "bytes": 2580,
+          "mtime_ns": 1795190192549472941
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7040-fresh2/actual-ui.json",
+        "sha256": "a5c38fb5e323378d65480d66fe61c2eb8683805ca15f6510506299231d644b32",
+        "bytes": 2580,
+        "mtime_ns": 1795190192549472941
+      },
+      "published_at_utc": "2026-11-20T15:56:32.534Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/30ac75ba-2095-4310-98b2-0d72b0c0326d/88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40/receipt.json",
+          "sha256": "c41fed5f1a7c35769edac15ff35758e1a07e50cb586422091fc88756d378865c"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:21.219502+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "МАЗ-5551 самосвал - серый/жёлтый",
+          "en": "5551 самосвал - серый/жёлтый"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "af785fd96554ce682f4d5b7d405531a270b681ffe2c0bd3d03230786fdb6eaa5"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "e0e571190dd452e6f1169f293f008603f750d23b12dc55c98ee8ac4428934544"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "6526be5995e042ce181cc48a7fb576b2e7d6a13b1b98a5b8f2e7f7b37e303062",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "dc748f91-efd9-40c7-a735-acfe9b70c831",
+      "code": "H7751",
+      "article_literal": "H7751",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "КрАЗ-6510 самосвал - бежевый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "d1657878-1e68-5c4e-b610-dce6313cf4a9",
+      "accepted_native_sha256": "45f28ff3a601a50ca083f0ca71df866392e1c452e278f9ed04ab7f79ff98396b",
+      "final_protected_selected_media_id": "d1657878-1e68-5c4e-b610-dce6313cf4a9",
+      "final_protected_selected_sha256": "45f28ff3a601a50ca083f0ca71df866392e1c452e278f9ed04ab7f79ff98396b",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "d1657878-1e68-5c4e-b610-dce6313cf4a9",
+        "native_sha256": "45f28ff3a601a50ca083f0ca71df866392e1c452e278f9ed04ab7f79ff98396b",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7751-v5.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7751-fresh2/actual-ui.json",
+          "sha256": "e50f4f61d3709abd780b777dd104416d30e906b4790cd3f59343b029c6db1c63",
+          "bytes": 2518,
+          "mtime_ns": 1795190222699332297
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7751-fresh2/actual-ui.json",
+        "sha256": "e50f4f61d3709abd780b777dd104416d30e906b4790cd3f59343b029c6db1c63",
+        "bytes": 2518,
+        "mtime_ns": 1795190222699332297
+      },
+      "published_at_utc": "2026-11-20T15:57:02.683Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/dc748f91-efd9-40c7-a735-acfe9b70c831/d1657878-1e68-5c4e-b610-dce6313cf4a9/receipt.json",
+          "sha256": "2b85901752fa370088906124c7631e772d8cc9c4466a54f2c74f83dfc4858d51"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:23.291980+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "КрАЗ-6510 самосвал - бежевый",
+          "en": "КрАЗ-6510 самосвал - бежевый"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "b533817256ff609e573e787f9abbf5d07c9c6ce6ded1f1fb559f7b57a5cc4737"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "a12a34188b8c66abd050bed8e2ce6356a4d52cfce88ee0846da72d72670e0353"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "d1657878-1e68-5c4e-b610-dce6313cf4a9",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "974f65cc4ede41fcc7b51330a6210e84e40d718e3a6b625133ac531f2848e1c0",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "ccc4c76a-fc62-4177-be72-38b3bb1251d8",
+      "code": "H7771",
+      "article_literal": "H7771",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "КрАЗ-258Б седельный тягач - жёлтый",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "931e691e-0365-53d2-ab1b-4ee392399695",
+      "accepted_native_sha256": "dd43b8ca1f8fea165fda81f00b2f4d04d7271f908fdb43014a3d01171f4545c3",
+      "final_protected_selected_media_id": "931e691e-0365-53d2-ab1b-4ee392399695",
+      "final_protected_selected_sha256": "dd43b8ca1f8fea165fda81f00b2f4d04d7271f908fdb43014a3d01171f4545c3",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "931e691e-0365-53d2-ab1b-4ee392399695",
+        "native_sha256": "dd43b8ca1f8fea165fda81f00b2f4d04d7271f908fdb43014a3d01171f4545c3",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7771-v6.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7771/actual-ui.json",
+          "sha256": "a9f1044d6eba5d4d803800fcb453e66c154001924cf959acbe1b11f74b5a2df4",
+          "bytes": 2733,
+          "mtime_ns": 1795190628980217271
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7771/actual-ui.json",
+        "sha256": "a9f1044d6eba5d4d803800fcb453e66c154001924cf959acbe1b11f74b5a2df4",
+        "bytes": 2733,
+        "mtime_ns": 1795190628980217271
+      },
+      "published_at_utc": "2026-11-20T16:03:48.965Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/ccc4c76a-fc62-4177-be72-38b3bb1251d8/931e691e-0365-53d2-ab1b-4ee392399695/receipt.json",
+          "sha256": "91456ee8d485b135e31a39b9cb118b5d248f8c7b05ab5a14376890a955e9b3dc"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:25.095384+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "КрАЗ-258Б седельный тягач - жёлтый",
+          "en": "КрАЗ-258Б седельный тягач - жёлтый"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "754b4781383ec20859ced066b08c89de63e05281a0ef8581baefb3024d274e46"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "dc95d4f10588527ae7e5e31159849bb3302a49b2fc382b0d5af5b53e62f0f55e"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "931e691e-0365-53d2-ab1b-4ee392399695",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "ccab3ad2d46119d8a75f0ae498c2ad176e30698239b37edd2457095a92c8cd72",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "f2ac98a9-8a34-4dfd-9cbc-ea7384b869c5",
+      "code": "H7801",
+      "article_literal": "H7801",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "КрАЗ-6444 седельный тягач - синий",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "9b8104b3-aa27-5ec4-a308-b7bd08a90213",
+      "accepted_native_sha256": "6b9edfe6965511d6f612a318271f034927ddd7e5588a6a97cbe099645a46d804",
+      "final_protected_selected_media_id": "9b8104b3-aa27-5ec4-a308-b7bd08a90213",
+      "final_protected_selected_sha256": "6b9edfe6965511d6f612a318271f034927ddd7e5588a6a97cbe099645a46d804",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "9b8104b3-aa27-5ec4-a308-b7bd08a90213",
+        "native_sha256": "6b9edfe6965511d6f612a318271f034927ddd7e5588a6a97cbe099645a46d804",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7801-v5.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7801/actual-ui.json",
+          "sha256": "fa8efedc9180818e4e9e38db3fce985169cca86a57611f8adb3c1a0970e6d7a3",
+          "bytes": 2502,
+          "mtime_ns": 1795190667318814267
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7801/actual-ui.json",
+        "sha256": "fa8efedc9180818e4e9e38db3fce985169cca86a57611f8adb3c1a0970e6d7a3",
+        "bytes": 2502,
+        "mtime_ns": 1795190667318814267
+      },
+      "published_at_utc": "2026-11-20T16:04:27.301Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/f2ac98a9-8a34-4dfd-9cbc-ea7384b869c5/9b8104b3-aa27-5ec4-a308-b7bd08a90213/receipt.json",
+          "sha256": "315046f246cdaff4987188f7a9c7ea6cb7b5c6235db9e30691626d4a2deb76e6"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:26.756559+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "КрАЗ-6444 седельный тягач - синий",
+          "en": "КрАЗ-6444 седельный тягач - синий"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "2efb8ffed43f6a0dd998c58f1d15e005cd71e9dad47a2d1b7b874030dbe72df9"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "225dd4850abe2045061ab097ec4e3e4bfbe6fbfebc9dc2dd694fe8c7def3322b"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "9b8104b3-aa27-5ec4-a308-b7bd08a90213",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "e4c0dad1bbf73ea08edb584328fc33b6461937da5ed6e06a0bcd18700763c96d",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "6f25a100-f35e-40c8-9538-740aa4700a86",
+      "code": "H7820",
+      "article_literal": "H7820",
+      "historical_category": "visual_defect",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "КрАЗ-251 самосвал, выставочный",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": "607cc279-6e42-5fbc-8eaf-801b5bfa7762",
+      "accepted_native_sha256": "b6f8c463ce90f193543abf55498e38a8c9e8e0d53a7fda0d1c8f4e29c41f1f48",
+      "final_protected_selected_media_id": "607cc279-6e42-5fbc-8eaf-801b5bfa7762",
+      "final_protected_selected_sha256": "b6f8c463ce90f193543abf55498e38a8c9e8e0d53a7fda0d1c8f4e29c41f1f48",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "607cc279-6e42-5fbc-8eaf-801b5bfa7762",
+        "native_sha256": "b6f8c463ce90f193543abf55498e38a8c9e8e0d53a7fda0d1c8f4e29c41f1f48",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7820-v5.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7820/actual-ui.json",
+          "sha256": "058006bd7ff85949b8a6b84d089431d0fa80cf2b7ae173ce1a5e099a35bd6344",
+          "bytes": 2575,
+          "mtime_ns": 1795190687895803862
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 1,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H7820/actual-ui.json",
+        "sha256": "058006bd7ff85949b8a6b84d089431d0fa80cf2b7ae173ce1a5e099a35bd6344",
+        "bytes": 2575,
+        "mtime_ns": 1795190687895803862
+      },
+      "published_at_utc": "2026-11-20T16:04:47.882Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/6f25a100-f35e-40c8-9538-740aa4700a86/607cc279-6e42-5fbc-8eaf-801b5bfa7762/receipt.json",
+          "sha256": "00f889a4e3bf42eed1efb09ec7b67e9b2ae8d579bd488da9a23d85cc88fd3b46"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:11:29.995896+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "КрАЗ-251 самосвал, выставочный",
+          "en": "КрАЗ-251 самосвал, выставочный"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "c89b62d04035e864903cacc5e588e4d4858c78bdb41740aeb95d226924c206fb"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "8db1b9a709c479256e176893ed24988e842b1d53825c530654ba2600447df7e8"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "607cc279-6e42-5fbc-8eaf-801b5bfa7762",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "cc0b45136967229fcb91d7b4342d5e41faf6e1bfa328bc800b0b77a435a6c9c1",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    },
+    {
+      "item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+      "code": "P101B",
+      "article_literal": "P101B",
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-21И - светло-зелёный",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "afd3743f-1901-5771-85cc-ebe3c4c7d6e0",
+      "final_protected_selected_sha256": "a6477531c1446ca9859f13059476629ff9f52246012c3d5742723894097f07a0",
+      "latest_ready_candidate": null,
+      "current_reason": "Need exact LIGHT-GREEN NAP Volga-21I FRONT or authoritative common-front tooling proof. Retained exact Bechet views are side/rear; new Model-Car pistachio-titled photo actually turquoise P101a-Y1. Official beige/turquoise front proves those variants only; no established linkage to target light-green front.",
+      "next_needed": "Need exact LIGHT-GREEN NAP Volga-21I FRONT or authoritative common-front tooling proof. Retained exact Bechet views are side/rear; new Model-Car pistachio-titled photo actually turquoise P101a-Y1. Official beige/turquoise front proves those variants only; no established linkage to target light-green front.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need exact LIGHT-GREEN NAP Volga-21I FRONT or authoritative common-front tooling proof. Retained exact Bechet views are side/rear; new Model-Car pistachio-titled photo actually turquoise P101a-Y1. Official beige/turquoise front proves those variants only; no established linkage to target light-green front.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=P101B]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408",
+      "code": "Н-2681",
+      "article_literal": "Н-2681",
+      "historical_category": "source_identity",
+      "disposition": "HOLD",
+      "final_name_ru": "ЗиС-6 бортовой - тёмно-зелёный",
+      "final_name_en": null,
+      "prototype_model": null,
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": "eefbde04-1cce-5d5c-8e09-6bdbf112f54c",
+      "final_protected_selected_sha256": "75863ca22376b6d74282d03e6871aa61d414a1f382154131ffab479a94841ec6",
+      "latest_ready_candidate": null,
+      "current_reason": "Literal CyrillicН-hyphen2681 darkgreen conflicts LatinH2681 blue. GreenH2680 is separate; no exact mapping.",
+      "next_needed": "Need literal Н-2681 physical/source evidence or proven displayedfact error. No character normalization.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need literal Н-2681 physical/source evidence or proven displayedfact error. No character normalization.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/identity18-research/identity18-final-source-index-v2.json",
+          "sha256": "498427f8ad7bcf6a59771f25096de33fde29bc40b728ce2c1880909a5627d440",
+          "location_key": "rows[article_number=Н-2681]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+      "code": "GAP020",
+      "article_literal": null,
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-ААА бортовой — зелёный глянцевый",
+      "final_name_en": "GAZ-AAA flatbed — gloss green",
+      "prototype_model": "ГАЗ-ААА",
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": null,
+      "final_protected_selected_sha256": null,
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual OPEN PREWAR GAZ-AAA GLOSS-GREEN miniature or supplied-open assembly proof. New large Index43 and family pictures are COVERED H254; 1943 H282 has different cab/body. Do not silently remove a cover. Article remains NULL.",
+      "next_needed": "Need actual OPEN PREWAR GAZ-AAA GLOSS-GREEN miniature or supplied-open assembly proof. New large Index43 and family pictures are COVERED H254; 1943 H282 has different cab/body. Do not silently remove a cover. Article remains NULL.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual OPEN PREWAR GAZ-AAA GLOSS-GREEN miniature or supplied-open assembly proof. New large Index43 and family pictures are COVERED H254; 1943 H282 has different cab/body. Do not silently remove a cover. Article remains NULL.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=GAP020]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "code": "GAP021",
+      "article_literal": null,
+      "historical_category": "source_evidence",
+      "disposition": "HOLD",
+      "final_name_ru": "ГАЗ-ААА бортовой — зелёный матовый",
+      "final_name_en": "GAZ-AAA flatbed — matte green",
+      "prototype_model": "ГАЗ-ААА",
+      "baseline_primary_image_present": false,
+      "public_media_id": null,
+      "accepted_native_sha256": null,
+      "final_protected_selected_media_id": null,
+      "final_protected_selected_sha256": null,
+      "latest_ready_candidate": null,
+      "current_reason": "Need actual OPEN PREWAR GAZ-AAA MATTE-GREEN miniature or supplied-open assembly proof. Larger family photos remain covered H254; later 1943 H282 or another finish is not exact donor. Article remains NULL.",
+      "next_needed": "Need actual OPEN PREWAR GAZ-AAA MATTE-GREEN miniature or supplied-open assembly proof. Larger family photos remain covered H254; later 1943 H282 or another finish is not exact donor. Article remains NULL.",
+      "application_blocker_established": false,
+      "publication_event_count": 0,
+      "revocation_event_count": 0,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "hold_category": "source",
+      "source_status": "UNRESOLVED_SPECIFIC_FACTS",
+      "new_native_results_this_pass": 0,
+      "latest_rejected_native": null,
+      "Owner_fact_or_reference": {
+        "specific_reference_helpful": "Need actual OPEN PREWAR GAZ-AAA MATTE-GREEN miniature or supplied-open assembly proof. Larger family photos remain covered H254; later 1943 H282 or another finish is not exact donor. Article remains NULL.",
+        "new_permission_for_more_generation_needed": false,
+        "reason": "No new permission is implied; resolve exact source evidence first."
+      },
+      "hold_evidence": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/nap-remaining-48-2026-11-20.json",
+          "sha256": "ea9efe9c3f9b21734ef7b62097aa4f17c9ff939aef43ef677f7a911b417d6505"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/SOURCE19-FINAL-DISPOSITION-v2.json",
+          "sha256": "e9a1145bc936697dcb71fb888a0acedda02eb30ff2253a68cd5a97778dafe847",
+          "location_key": "rows[code=GAP021]"
+        }
+      ],
+      "root_adoption": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+        "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+      }
+    },
+    {
+      "item_id": "f7c4716d-3f02-454e-86e2-ca33bb252950",
+      "code": "H162b",
+      "article_literal": "H162b",
+      "historical_category": "source_evidence",
+      "disposition": "PUBLISHED",
+      "final_name_ru": "ГАЗ-14-05 «Чайка» фаэтон — чёрный",
+      "final_name_en": "GAZ-14-05 Chaika phaeton — black",
+      "prototype_model": "ГАЗ-14-05 «Чайка»",
+      "baseline_primary_image_present": false,
+      "public_media_id": "e5911fe0-ad77-5e3e-9adc-bb649ca7eadd",
+      "accepted_native_sha256": "d942f668ac4bc36cb980192a50d6ce7dae0c77790c4e666d91c284acfcfa4816",
+      "final_protected_selected_media_id": "e5911fe0-ad77-5e3e-9adc-bb649ca7eadd",
+      "final_protected_selected_sha256": "d942f668ac4bc36cb980192a50d6ce7dae0c77790c4e666d91c284acfcfa4816",
+      "latest_ready_candidate": {
+        "scope": "Owner workflow completed at recorded publication time; not a fresh readiness poll",
+        "media_id": "e5911fe0-ad77-5e3e-9adc-bb649ca7eadd",
+        "native_sha256": "d942f668ac4bc36cb980192a50d6ce7dae0c77790c4e666d91c284acfcfa4816",
+        "master_file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H162b-final-attempt2.png",
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H162b-final3/actual-ui.json",
+          "sha256": "1ebdd24fd540bd26838e157daac6af39ca98829c73247eda9da7de325c02f541",
+          "bytes": 2736,
+          "mtime_ns": 1795193145715545564
+        }
+      },
+      "current_reason": "Normal Owner publication, exact final protected selection/suitability and current12 pin match. Anonymous RU/EN/detail/gallery and exact registered thumbnail witnesses pass.",
+      "next_needed": "No per-card publication action remains; global preserved-media reconciliation and overall closeout remain root work.",
+      "application_blocker_established": null,
+      "publication_event_count": 2,
+      "revocation_event_count": 1,
+      "historical_reason_ref": {
+        "path": "docs/renovation-2026/reports/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md",
+        "ref": "38ee8e650c063872b6267f0df62ab5d9ca67c9ed",
+        "blob_sha": "242ee7d7d518bdd5491f51ccfd3868c9244f158d",
+        "local_supplied": "upload/2026-11-20-AL-CLOSEOUT-NAP-REMAINDER.md"
+      },
+      "Owner_receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/owner-ui/NAP-H162b-final3/actual-ui.json",
+        "sha256": "1ebdd24fd540bd26838e157daac6af39ca98829c73247eda9da7de325c02f541",
+        "bytes": 2736,
+        "mtime_ns": 1795193145715545564
+      },
+      "published_at_utc": "2026-11-20T16:45:45.595Z",
+      "anonymous_delivery": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/f7c4716d-3f02-454e-86e2-ca33bb252950/e5911fe0-ad77-5e3e-9adc-bb649ca7eadd/receipt.json",
+          "sha256": "5c3e22f1b50db320b1a95364eec72263afb339a7773d0116fc474fca3e62e2c0"
+        },
+        "status": "PASS",
+        "checked_at_utc": "2026-11-20T16:46:36.702717+00:00",
+        "RU_EN": "PASS",
+        "local_gallery_detail_body_hashes_rechecked": true,
+        "names": {
+          "ru": "ГАЗ-14-05 «Чайка» фаэтон — чёрный",
+          "en": "GAZ-14-05 Chaika phaeton — black"
+        },
+        "gallery": {
+          "dimensions": [
+            960,
+            640
+          ],
+          "sha256": "cffc9c6227c90c6a85504772542adb9552a868a1d80d140d364f9f5dc707685f"
+        },
+        "detail": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "sha256": "d60863e23c2e64a0618e476473a3f144c81a6e16cfd7fbfb715482facab7172d"
+        }
+      },
+      "registered_thumbnail_witness": {
+        "evidence": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+          "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+        },
+        "media_id": "e5911fe0-ad77-5e3e-9adc-bb649ca7eadd",
+        "dimensions": [
+          320,
+          213
+        ],
+        "sha256": "6c4dbb7b52021f263d2130a2690b3844e187602aefeaa3ece6b4b9d956663c6a",
+        "scope": "Exact registered storage GET witness, separate from anonymous DTO delivery"
+      },
+      "hold_category": null,
+      "source_status": "ACCEPTED_FOR_THIS_NAMED_EXECUTION"
+    }
+  ],
+  "evidence_manifest": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/ALL48-FINAL-REGISTRY-v1.json",
+      "sha256": "42893a7ace0720a32393203b5c2e10453af615c09e6f8511d8f5106da105f189"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-dispositions-v1.json",
+      "sha256": "7d8ea0de4130a61ac09acfe4feec4c2708e87c27a2e025bfd1d20addd34b2252"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/final-root-adoption-proposal-v1.json",
+      "sha256": "57646d34bb364704e1b4d78c621bebcf3644ce67551495e537e64cdc002e3218"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-history-before.json",
+      "sha256": "3de51b12cffcc10f41d315fa9fd9bc63c8149d009c14a3f0c0ed8f77e3bd1bb1"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/result-receipt.json",
+      "sha256": "1f6942f9ca86b80f0c6c281b25b7f8b3b95093659d334694705aa6ee08e71a7b"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/current-publications-final-v1.json",
+      "sha256": "b31daddb5fbf6e68eac9ddb7cb189c75eaf64ff8974ba3e8bc9720d04177d84c"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/receipt.json",
+      "sha256": "43e703e0517f0420f511ad4251a5a805a01549bc081e4678a2efddaa3cee363b"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/current12-final-pin-plan-v1/execution/primary.stdout.json",
+      "sha256": "d297d392b49bc442ce9e3b1fca39d8c1c0837943aa0afb6f551f9457534f837c"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/newA/closure-draft/ACTUAL51-NATIVE-RECEIPTS-v1.json",
+      "sha256": "09ca25718982ff5b7259a082140b2ff07168a427d95678faf8b276bd2a2d1cb9"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/d4318a74-78dc-4051-918b-94df86647ded/220693bd-98bf-5a76-84bd-a9bf30c063fa/receipt.json",
+      "sha256": "bb37edfc60af7ff7e66892f2e7c97329ec520d19d68470f6cb70a407c0e2ed2d"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/4c68778d-449d-43c0-9227-97c3e5ad97ff/21fc0cf5-aa48-5a85-89dd-99823c426144/receipt.json",
+      "sha256": "0f847a4e6b3b198d48f2bc6646d0572a023ab28a55773557ef4644a948105f90"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/d09a7555-11b5-4d2e-b1ab-e0f4a9f5b35d/7a9e0ede-e2fe-5df9-8972-e12e34e9c5ef/receipt.json",
+      "sha256": "6cb587486fdbd2d93b82b16f74fb6aefa79de82a34d46f252623657c64fcaaa1"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/b5ba997b-7f4f-4a49-94c1-7570751678af/b5e9c8ac-cf2a-5a77-b969-94c0da107969/receipt.json",
+      "sha256": "9b8c9881f896e90db6272b11fb7c5ecf690468fe780d66559ef8c5a19be37dfe"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/19282eeb-e689-46fd-86a1-19c83863d97f/a684e7a1-4916-559a-b8b7-9a267dc664b8/receipt.json",
+      "sha256": "15c5009390c92f9a3f50a54ed49cb3ca0e9c98e8ee3ece1ab4e4f22013c763c2"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/5864990a-a4d5-4e00-8fd9-dc0f7efbd7d7/7cdedeb8-9a13-509f-ae68-2c4db52bf9d4/receipt.json",
+      "sha256": "03db019cf4f1969c2e71991315eadef4a9bebe09133d06fd1fa5fc8a7dfb0620"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/30ac75ba-2095-4310-98b2-0d72b0c0326d/88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40/receipt.json",
+      "sha256": "c41fed5f1a7c35769edac15ff35758e1a07e50cb586422091fc88756d378865c"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/dc748f91-efd9-40c7-a735-acfe9b70c831/d1657878-1e68-5c4e-b610-dce6313cf4a9/receipt.json",
+      "sha256": "2b85901752fa370088906124c7631e772d8cc9c4466a54f2c74f83dfc4858d51"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/ccc4c76a-fc62-4177-be72-38b3bb1251d8/931e691e-0365-53d2-ab1b-4ee392399695/receipt.json",
+      "sha256": "91456ee8d485b135e31a39b9cb118b5d248f8c7b05ab5a14376890a955e9b3dc"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/f2ac98a9-8a34-4dfd-9cbc-ea7384b869c5/9b8104b3-aa27-5ec4-a308-b7bd08a90213/receipt.json",
+      "sha256": "315046f246cdaff4987188f7a9c7ea6cb7b5c6235db9e30691626d4a2deb76e6"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/6f25a100-f35e-40c8-9538-740aa4700a86/607cc279-6e42-5fbc-8eaf-801b5bfa7762/receipt.json",
+      "sha256": "00f889a4e3bf42eed1efb09ec7b67e9b2ae8d579bd488da9a23d85cc88fd3b46"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/targets/f7c4716d-3f02-454e-86e2-ca33bb252950/e5911fe0-ad77-5e3e-9adc-bb649ca7eadd/receipt.json",
+      "sha256": "5c3e22f1b50db320b1a95364eec72263afb339a7773d0116fc474fca3e62e2c0"
+    }
+  ]
+}

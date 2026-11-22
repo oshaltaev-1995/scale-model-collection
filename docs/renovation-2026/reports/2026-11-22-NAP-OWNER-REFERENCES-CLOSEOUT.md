@@ -37,3 +37,14 @@
 База материалов `13afb4354887f936b06aa2a4c650a7d1b97b313c`; ветка `codex/nap-final-closeout-20261120`. Production application/main `2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`; backend/worker `sha256:d88af148b79df91f48630b5fbb5f9b73c4bf2a97320262cd55298358fdb5c9e8`; edge `sha256:4b912a47b71494aef32b9358bc84e37d52f7a9d6251542f4bde6b3a07183b397`. Protected recordSHA `77bc429d49522c804f65afa03e5db8eb4faf4b7cda204155398cbb915f148f2a` и exact clean checkout/healthy services сверены read-only guards. Main/config/schema/приложение не менялись; **DEPLOY НЕ ВЫПОЛНЯЛСЯ**.
 
 [Evidence index](../evidence/NAP-OWNER-REFERENCES-CLOSEOUT-20261122-evidence-index.md) будет дополнен фактическим snapshot/ZIP seal после snapshot commit. Final docs-only SHA передаётся отдельно; круговой self-hash не заявляется. Новая волна не начата.
+
+## Фактический snapshot / ZIP seal
+
+- База: `13afb4354887f936b06aa2a4c650a7d1b97b313c`.
+- [Git snapshot](https://github.com/oshaltaev-1995/scale-model-collection/commit/54d6cc23c0f27f2736aee793142b43c29b5388be): `54d6cc23c0f27f2736aee793142b43c29b5388be`, фактический parent равен базе.
+- [Скачать evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/seal-v1/NAP-OWNER-REFERENCES-CLOSEOUT-54d6cc23c0f2-evidence.zip) — 90 538 500 bytes.
+- SHA-256: `486b3dbafbc4b8b8d8fac093c79b2a69974aa7f680c7d3b6d44674dd9f470039`.
+- Отдельная root-распаковка: **903/903 payload-хэшей PASS**, **6/6 документов побайтно равны actual Git blobs**, **41/41 native-пар PASS**.
+- [Root-проверка после распаковки](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/seal-v1/root-post-extraction-verification-v1.json) · [точная уборка временного payload](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/evidence-build-control/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/seal-v1/temporary-stage-cleanup-v1.json).
+
+Архив содержит снимки шести документов именно snapshot-коммита. Последующий final documentation commit добавляет только этот фактический seal в report/index; его SHA передаётся отдельно после commit/push. Старые ZIP, исходные41 результата, Owner-референсы и production media/history сохранены. Main/application/schema не менялись.

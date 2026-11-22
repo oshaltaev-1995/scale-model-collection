@@ -1,0 +1,1155 @@
+{
+  "schema": "NAP_OWNER_REFERENCES_CLOSEOUT_REGISTER_V1",
+  "at_utc": "2026-11-22T11:35:33.263303+00:00",
+  "base_documentation": "13afb4354887f936b06aa2a4c650a7d1b97b313c",
+  "runtime_application": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "alembic": "20261117_0080",
+  "public_before": 527,
+  "public_after": 548,
+  "public_denominator": 548,
+  "new_publications": 21,
+  "visual_or_source_HOLD_remaining_this_scope": 0,
+  "native_outputs": 41,
+  "new_rows": 0,
+  "deployment": false,
+  "ledger_source": {
+    "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/validation-tools/final-owner21-ledger-v1.json",
+    "sha256": "e849e882d5727949761f15e2d3920093bae81534ffe606e30aed7f582584e70a"
+  },
+  "rows": [
+    {
+      "code": "H0121",
+      "article_literal": "H0121",
+      "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+      "name_ru": "БелАЗ-7527 (углевоз) - синий",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+        "media_id": "ddca7f5c-3a74-5230-a409-5daa44b09548",
+        "master_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H0121-final2-v1/actual-ui.json",
+        "sha256": "4bebb437b30365cedc91f4f16e7f3c41c92e4830835f736db8fc397bd0cf2cb8"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H0121-final-PASS.json",
+          "sha256": "0fbc137190da0eed6059573afa786f8ce909879a3a35fd4c1114da46fd47054c"
+        },
+        "master_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H0121",
+        "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+        "reason": "БелАЗ-7527 углевоз, H0121. Голубые кабина, капот, углевозный кузов и ступицы; передняя решётка6секций3×2, оптика и козырёк по Ownerref10 и изготовителю. Полная машина, естественная высокая компоновка углевоза.64.58%ширины/50%высоты приняты по типу, безопасные поля; фон/канвас/opaque/clipping PASS. Без подстановки другого цвета.",
+        "time": "2026-11-22T10:54:59.388286+00:00",
+        "resolved_item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H0121-final-PASS.json",
+          "sha256": "0fbc137190da0eed6059573afa786f8ce909879a3a35fd4c1114da46fd47054c"
+        },
+        "master_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H0121",
+        "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+        "reason": "БелАЗ-7527 углевоз, H0121. Голубые кабина, капот, углевозный кузов и ступицы; передняя решётка6секций3×2, оптика и козырёк по Ownerref10 и изготовителю. Полная машина, естественная высокая компоновка углевоза.64.58%ширины/50%высоты приняты по типу, безопасные поля; фон/канвас/opaque/clipping PASS. Без подстановки другого цвета.",
+        "time": "2026-11-22T10:54:59.388286+00:00",
+        "resolved_item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe/ddca7f5c-3a74-5230-a409-5daa44b09548/836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8/receipt.json",
+        "sha256": "592e62056a16aba219356491f1c0ad8900a4bef8c0375862fcab62f9f90eee48"
+      }
+    },
+    {
+      "code": "H0122",
+      "article_literal": "H0122",
+      "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "name_ru": "БелАЗ-7527 (углевоз) - желтый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+        "master_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H0122-accepted-v1/actual-ui.json",
+        "sha256": "11ce1e7f7e8270f5906b354772930dc397559925a09352985a5488769459dcc6"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H0122-final-PASS.json",
+          "sha256": "dae4e16aba3069af6d07af8b055799c2608fda2b42c464ea30c6e43aa05fa7af"
+        },
+        "master_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H0122",
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "reason": "БелАЗ-7527 углевоз: жёлтые кабина/капот, голубой кузов, чёрные ступицы. По точному Ownerref09 восстановлены чёрные вертикальные панели по краям решётки и БЕЛАЗ на поперечине;6секций решётки.64.58%×50% — естественная высокая компоновка углевоза. Не принят ранний результат с неверными жёлтыми панелями. Нос влево, умеренный3/4, точный непрозрачный1536×1024, фон/clipping PASS.",
+        "time": "2026-11-22T11:05:52.930926+00:00",
+        "resolved_item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H0122-final-PASS.json",
+          "sha256": "dae4e16aba3069af6d07af8b055799c2608fda2b42c464ea30c6e43aa05fa7af"
+        },
+        "master_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H0122",
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "reason": "БелАЗ-7527 углевоз: жёлтые кабина/капот, голубой кузов, чёрные ступицы. По точному Ownerref09 восстановлены чёрные вертикальные панели по краям решётки и БЕЛАЗ на поперечине;6секций решётки.64.58%×50% — естественная высокая компоновка углевоза. Не принят ранний результат с неверными жёлтыми панелями. Нос влево, умеренный3/4, точный непрозрачный1536×1024, фон/clipping PASS.",
+        "time": "2026-11-22T11:05:52.930926+00:00",
+        "resolved_item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/289d9d78-6b47-4e22-a39c-79f93ad37fc1/7493b24b-59a4-53f1-b150-ae5b4c4e1ebc/c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d/receipt.json",
+        "sha256": "898d5e2b720835c8b2ee0a758badf86b1372dc7d6210403d665dedc8dc5c9dc0"
+      }
+    },
+    {
+      "code": "H164",
+      "article_literal": "H164",
+      "item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+      "name_ru": "ГАЗ 1401 \"Чайка\" - Бордовый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+        "media_id": "708ce536-87aa-5748-85f4-03197a5e9179",
+        "master_sha256": "29dd3bd061d1740ad1372c23ffdc9324eeaae3f58f3c9be3ade09166f00f188a"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/2133019f-a9f5-412e-bd5f-2019b91d74b4",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H164-final2-v3/actual-ui.json",
+        "sha256": "395180f3410d8bff370a832f595ca68b179d8d01c07fca007d095b24f4c83262"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H164-final2-PASS.json",
+          "sha256": "92d855a8a9ef9064703ec2bbcddba92eb8ba1efd0c5714b30e13238d1af04863"
+        },
+        "master_sha256": "29dd3bd061d1740ad1372c23ffdc9324eeaae3f58f3c9be3ade09166f00f188a",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H164",
+        "item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+        "reason": "75% естественная длина лимузина; три хромированные вставки C-стойки горизонтально. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.659021+00:00",
+        "resolved_item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H164-final2-PASS.json",
+          "sha256": "92d855a8a9ef9064703ec2bbcddba92eb8ba1efd0c5714b30e13238d1af04863"
+        },
+        "master_sha256": "29dd3bd061d1740ad1372c23ffdc9324eeaae3f58f3c9be3ade09166f00f188a",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H164",
+        "item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4",
+        "reason": "75% естественная длина лимузина; три хромированные вставки C-стойки горизонтально. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.659021+00:00",
+        "resolved_item_id": "2133019f-a9f5-412e-bd5f-2019b91d74b4"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/2133019f-a9f5-412e-bd5f-2019b91d74b4/708ce536-87aa-5748-85f4-03197a5e9179/29dd3bd061d1740ad1372c23ffdc9324eeaae3f58f3c9be3ade09166f00f188a/receipt.json",
+        "sha256": "cf917ff1369cd86fdf1e9bcee3eade10bad853dbbde388f1efd186e539f8103e"
+      }
+    },
+    {
+      "code": "H262A",
+      "article_literal": "H262A",
+      "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+      "name_ru": "ГАЗ-63A - Темно-зеленый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+        "media_id": "586bfebf-6d55-5f43-b633-526fad40e726",
+        "master_sha256": "8178debe8dcf53cb2d89b802941de5c23a1d527b3ee56ec45f9b0f3d78083083"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/c0bb2887-bfd2-40fa-b558-0330112100a7",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H262A-final2-v3/actual-ui.json",
+        "sha256": "5c40828221ead6af33886f87ae6a614234a1229ab05472279e51bb40cd02f218"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H262A-final2-PASS.json",
+          "sha256": "3d6900b7a6936e4eccdcd445cd98db7943c9da3266b54488fc4acc1687f90398"
+        },
+        "master_sha256": "8178debe8dcf53cb2d89b802941de5c23a1d527b3ee56ec45f9b0f3d78083083",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H262A",
+        "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+        "reason": "Owner assigned светло-оливковое исполнение и primary lightgreen приняты для изображения; исходное darkgreen-название не менялось, оттеночная коллизия не объявлена разрешённой. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.663744+00:00",
+        "resolved_item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H262A-final2-PASS.json",
+          "sha256": "3d6900b7a6936e4eccdcd445cd98db7943c9da3266b54488fc4acc1687f90398"
+        },
+        "master_sha256": "8178debe8dcf53cb2d89b802941de5c23a1d527b3ee56ec45f9b0f3d78083083",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H262A",
+        "item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+        "reason": "Owner assigned светло-оливковое исполнение и primary lightgreen приняты для изображения; исходное darkgreen-название не менялось, оттеночная коллизия не объявлена разрешённой. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.663744+00:00",
+        "resolved_item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/c0bb2887-bfd2-40fa-b558-0330112100a7/586bfebf-6d55-5f43-b633-526fad40e726/8178debe8dcf53cb2d89b802941de5c23a1d527b3ee56ec45f9b0f3d78083083/receipt.json",
+        "sha256": "28ee7efd21246128f9a2f370be4e272fd21dcfaceaf718762ad005d9f9741dca"
+      }
+    },
+    {
+      "code": "H262B",
+      "article_literal": "H262B",
+      "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+      "name_ru": "ГАЗ-63A - Зеленый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+        "media_id": "f2a65ef8-1cc4-5526-a83b-2cdd28d76834",
+        "master_sha256": "222e5cdd6e32966b49ac0440d5ab53caad7863fde4f9f36719310d5e5c8eace8"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H262B-final2-v3/actual-ui.json",
+        "sha256": "4df6de053f67bd64f21326f8e9f79ace0a562c11bfdbed6b245f93785c9bfc31"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H262B-final2-PASS.json",
+          "sha256": "1820981a320dc7062ab537d85b9cbd0c3b8e74f9bcfd5e65f6966ccd5ea42e48"
+        },
+        "master_sha256": "222e5cdd6e32966b49ac0440d5ab53caad7863fde4f9f36719310d5e5c8eace8",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H262B",
+        "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+        "reason": "Отдельная тёмно-зелёная физическая версия по точному ref25; A/B UUID не меняются и не объединяются. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.667705+00:00",
+        "resolved_item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H262B-final2-PASS.json",
+          "sha256": "1820981a320dc7062ab537d85b9cbd0c3b8e74f9bcfd5e65f6966ccd5ea42e48"
+        },
+        "master_sha256": "222e5cdd6e32966b49ac0440d5ab53caad7863fde4f9f36719310d5e5c8eace8",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H262B",
+        "item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+        "reason": "Отдельная тёмно-зелёная физическая версия по точному ref25; A/B UUID не меняются и не объединяются. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.667705+00:00",
+        "resolved_item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/0e0dbe1f-6c17-4e20-94ce-55fe59e9c078/f2a65ef8-1cc4-5526-a83b-2cdd28d76834/222e5cdd6e32966b49ac0440d5ab53caad7863fde4f9f36719310d5e5c8eace8/receipt.json",
+        "sha256": "6fb7b748940a5f29b639a564874afbf8a3e06291c2dc8b4c44658385bddd6b49"
+      }
+    },
+    {
+      "code": "H553B",
+      "article_literal": "H553B",
+      "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+      "name_ru": "ГАЗ-4 Пикап - коричневый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+        "media_id": "4adc36c1-ce4d-5ace-b8eb-c3d9938a5219",
+        "master_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/25a2efaa-b218-457e-a5e6-80e10c346acf",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H553B-final2-v3/actual-ui.json",
+        "sha256": "8ab6de3147bc547ab43e15f6ebe7abc598b761d4d93f8f7d4fdef8fe05b31845"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H553B-final2-PASS.json",
+          "sha256": "2054b59bc79f733fc13c214e81c77abe87e2957dcb03f42b6c52a443d15f7853"
+        },
+        "master_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H553B",
+        "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+        "reason": "Тонкая горизонтальная хромированная перекладина радиатора восстановлена по ref13; охристо-коричневые кабина и открытый кузов, чёрные крыша/крылья, хромированные спицы, дуги и сигналы сохранены. Оттеночная терминология brown/mustard остаётся оговоркой, каталожные поля не менялись. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.641135+00:00",
+        "resolved_item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H553B-final2-PASS.json",
+          "sha256": "2054b59bc79f733fc13c214e81c77abe87e2957dcb03f42b6c52a443d15f7853"
+        },
+        "master_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H553B",
+        "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+        "reason": "Тонкая горизонтальная хромированная перекладина радиатора восстановлена по ref13; охристо-коричневые кабина и открытый кузов, чёрные крыша/крылья, хромированные спицы, дуги и сигналы сохранены. Оттеночная терминология brown/mustard остаётся оговоркой, каталожные поля не менялись. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.641135+00:00",
+        "resolved_item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/25a2efaa-b218-457e-a5e6-80e10c346acf/4adc36c1-ce4d-5ace-b8eb-c3d9938a5219/da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230/receipt.json",
+        "sha256": "f1f05349fd92e80fee403703fa7f8f7dd7f04182b4fbaa966ef63924d0917836"
+      }
+    },
+    {
+      "code": "H717-DIS",
+      "article_literal": "H717-DIS",
+      "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+      "name_ru": "МАЗ-508В седельный тягач - зеленый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+        "media_id": "8edd6bcf-4751-561a-9028-34ee4b7dbd49",
+        "master_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/d427db8f-80ac-4594-9565-f47eb2b4ead0",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H717-DIS-final2-v3/actual-ui.json",
+        "sha256": "daa413bf55e149a1ec3aae3c63ec661200ed372ce35aee98e0aee551515d5000"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H717-DIS-final2-PASS.json",
+          "sha256": "0710e79272189082aeb5483a4c0585d4d56e0fc5bf13250000836e6dc919a735"
+        },
+        "master_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H717-DIS",
+        "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+        "reason": "Плотная узкая серебристая ребристая прямоугольная решётка, малый передний знак МАЗ, два белых угловых фонаря, верхние дворники и прямоугольное зеркало сверены с ref16. Зелёный тягач ГЕОЛОГИЯ. Значение DIS не установлено; это визуальная привязка Owner, не объединение записей. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.643922+00:00",
+        "resolved_item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H717-DIS-final2-PASS.json",
+          "sha256": "0710e79272189082aeb5483a4c0585d4d56e0fc5bf13250000836e6dc919a735"
+        },
+        "master_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H717-DIS",
+        "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+        "reason": "Плотная узкая серебристая ребристая прямоугольная решётка, малый передний знак МАЗ, два белых угловых фонаря, верхние дворники и прямоугольное зеркало сверены с ref16. Зелёный тягач ГЕОЛОГИЯ. Значение DIS не установлено; это визуальная привязка Owner, не объединение записей. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.643922+00:00",
+        "resolved_item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/d427db8f-80ac-4594-9565-f47eb2b4ead0/8edd6bcf-4751-561a-9028-34ee4b7dbd49/97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac/receipt.json",
+        "sha256": "daf546640a9b4f008406306fcc43287b32bd3ea41e1abeeebefa7f573a8f4f16"
+      }
+    },
+    {
+      "code": "H745",
+      "article_literal": "H745",
+      "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+      "name_ru": "КрАЗ-260 экскаватор ЭО-4421А",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 3,
+      "current_binding": {
+        "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+        "media_id": "c394c4f4-3246-5a8e-8d8c-a172a0132284",
+        "master_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/1291529d-2dbf-478f-aa81-e5dc450d249d",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H745-final3-v3/actual-ui.json",
+        "sha256": "bb35a68cb991af81892745d6266402e59ae95137a5b716594daf0bf90f0ca8d8"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H745-final3-PASS.json",
+          "sha256": "e408e5271fe2711ea3ab378eccf8839d48fd876efd6a70d9fef3279429c115bd"
+        },
+        "master_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H745",
+        "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+        "reason": "Три вертикальные секции жалюзи решётки, бежевый ЭО-4421А на оливковом трёхосном КрАЗ-260, две транспортные тяги, четыре фонаря бампера; ковш поднят и свёрнут в транспортное положение зубьями наверх, как ref01. Полное оборудование видно; 72.4% ширины и 67.97% высоты естественного высокого агрегата. Retailer6322 labels остаются документированной исходной коллизией. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.645969+00:00",
+        "resolved_item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H745-final3-PASS.json",
+          "sha256": "e408e5271fe2711ea3ab378eccf8839d48fd876efd6a70d9fef3279429c115bd"
+        },
+        "master_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H745",
+        "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+        "reason": "Три вертикальные секции жалюзи решётки, бежевый ЭО-4421А на оливковом трёхосном КрАЗ-260, две транспортные тяги, четыре фонаря бампера; ковш поднят и свёрнут в транспортное положение зубьями наверх, как ref01. Полное оборудование видно; 72.4% ширины и 67.97% высоты естественного высокого агрегата. Retailer6322 labels остаются документированной исходной коллизией. Нос влево, умеренный3/4; точный native1536×1024, opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:19:56.645969+00:00",
+        "resolved_item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/1291529d-2dbf-478f-aa81-e5dc450d249d/c394c4f4-3246-5a8e-8d8c-a172a0132284/08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158/receipt.json",
+        "sha256": "c3f277c7b07ae0bb436e17dc0ad3ebff57a2af83cf0a32228e4bce28a2b2aabc"
+      }
+    },
+    {
+      "code": "H2411T",
+      "article_literal": "H2411T",
+      "item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7",
+      "name_ru": "ГАЗ-C42R33 бортовой (с тентом), белый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 3,
+      "current_binding": {
+        "item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7",
+        "media_id": "7925730a-4418-5714-8f0b-e8b11ac034b8",
+        "master_sha256": "36fa5a76bf3a1bc410d967f3292c795a73158f12ba1a87c9f8e67acd4c2063ee"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/4e97104d-a145-4285-bdf2-ffd33b3744b7",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2411T-accepted-v2/actual-ui.json",
+        "sha256": "050632ff1615f97944d0e6949e6a06fa34a96abf768b6bea8cf9c733610fd079"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2411T-final-PASS.json",
+          "sha256": "324cc65f0030dbe01d3666b675073672846ed90e479de2031635d1cfffd5e644"
+        },
+        "master_sha256": "36fa5a76bf3a1bc410d967f3292c795a73158f12ba1a87c9f8e67acd4c2063ee",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2411T",
+        "item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7",
+        "reason": "Белая двухрядная дорожная C42R33, светлый цельный тент,3секции борта, светлые диски. Тонкая закрытая панель люка, ранний передок;66.67%ширины,53.12%высоты. Предыдущие85.94%/58.33% варианты отклонены до upload. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.135422+00:00",
+        "resolved_item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2411T-final-PASS.json",
+          "sha256": "324cc65f0030dbe01d3666b675073672846ed90e479de2031635d1cfffd5e644"
+        },
+        "master_sha256": "36fa5a76bf3a1bc410d967f3292c795a73158f12ba1a87c9f8e67acd4c2063ee",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2411T",
+        "item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7",
+        "reason": "Белая двухрядная дорожная C42R33, светлый цельный тент,3секции борта, светлые диски. Тонкая закрытая панель люка, ранний передок;66.67%ширины,53.12%высоты. Предыдущие85.94%/58.33% варианты отклонены до upload. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.135422+00:00",
+        "resolved_item_id": "4e97104d-a145-4285-bdf2-ffd33b3744b7"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/4e97104d-a145-4285-bdf2-ffd33b3744b7/7925730a-4418-5714-8f0b-e8b11ac034b8/36fa5a76bf3a1bc410d967f3292c795a73158f12ba1a87c9f8e67acd4c2063ee/receipt.json",
+        "sha256": "6281e9f773e046f1c7cdd60261cc6dc611370c14c98c4675bde9a4b2f321ff94"
+      }
+    },
+    {
+      "code": "H2412T",
+      "article_literal": "H2412T",
+      "item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+      "name_ru": "ГАЗ-C42R31 бортовой (с тентом), тёмно-серый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+        "media_id": "b0558d5e-c7f4-5f03-9797-346e412e4f67",
+        "master_sha256": "9daca7bb2a9e2e4f64499936da8905725e438daac4547e9c733be6e3d067fd63"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2412T-accepted-v2/actual-ui.json",
+        "sha256": "bc1f6e47ac6b64f4c3b5f70a596daeef712fd4993b2584dd47ef53076bee42e2"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2412T-final-PASS.json",
+          "sha256": "bfc0387205076a285c07f21aab161c059c8f8e61f42b0d4bc73f5377efa5ab33"
+        },
+        "master_sha256": "9daca7bb2a9e2e4f64499936da8905725e438daac4547e9c733be6e3d067fd63",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2412T",
+        "item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+        "reason": "Тёмно-серая дорожная двухрядная кабина без жёлтых полос, светлый цельный тент,3секции борта, светлые диски, плоская закрытая панель люка.67.19%ширины. Использован только Ownerref15; вариантref22 с другой окраской исключён; противоречивые коды магазинов не превращены в алиасы. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.137501+00:00",
+        "resolved_item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2412T-final-PASS.json",
+          "sha256": "bfc0387205076a285c07f21aab161c059c8f8e61f42b0d4bc73f5377efa5ab33"
+        },
+        "master_sha256": "9daca7bb2a9e2e4f64499936da8905725e438daac4547e9c733be6e3d067fd63",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2412T",
+        "item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42",
+        "reason": "Тёмно-серая дорожная двухрядная кабина без жёлтых полос, светлый цельный тент,3секции борта, светлые диски, плоская закрытая панель люка.67.19%ширины. Использован только Ownerref15; вариантref22 с другой окраской исключён; противоречивые коды магазинов не превращены в алиасы. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.137501+00:00",
+        "resolved_item_id": "b4dce91d-ca52-432b-8b4a-5a3c19030e42"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/b4dce91d-ca52-432b-8b4a-5a3c19030e42/b0558d5e-c7f4-5f03-9797-346e412e4f67/9daca7bb2a9e2e4f64499936da8905725e438daac4547e9c733be6e3d067fd63/receipt.json",
+        "sha256": "787c8909ff2c9847d222ea0cf481734147e6bc8f6b9181c5854ba203dfda4864"
+      }
+    },
+    {
+      "code": "H2421To",
+      "article_literal": "H2421To",
+      "item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+      "name_ru": "C41R13 бортовой (с тентом и обтекателем), бордовый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 1,
+      "current_binding": {
+        "item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+        "media_id": "92aaa01c-32b8-5120-9efe-841d28b0642c",
+        "master_sha256": "6b3ae7a10886718c9e0134d06f0bb987bf650ad600e4890a1269744f6ab10c90"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2421To-final5-v1/actual-ui.json",
+        "sha256": "f9903338e5e88146152ebfb598967a18b19eeec85027fe43b9d668f382cd5154"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2421To-final-PASS.json",
+          "sha256": "0c29280a72bbbef726241e997daf05f19536362f83451678a17951dec47965d6"
+        },
+        "master_sha256": "6b3ae7a10886718c9e0134d06f0bb987bf650ad600e4890a1269744f6ab10c90",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2421To",
+        "item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+        "reason": "Бордовая короткая C41R13, серебристый трёхсекционный борт, светлый закрытый тент, штатный обтекатель. Ранний передок, чёрный бампер, светлые диски;69.79%ширины. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.733510+00:00",
+        "resolved_item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2421To-final-PASS.json",
+          "sha256": "0c29280a72bbbef726241e997daf05f19536362f83451678a17951dec47965d6"
+        },
+        "master_sha256": "6b3ae7a10886718c9e0134d06f0bb987bf650ad600e4890a1269744f6ab10c90",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2421To",
+        "item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+        "reason": "Бордовая короткая C41R13, серебристый трёхсекционный борт, светлый закрытый тент, штатный обтекатель. Ранний передок, чёрный бампер, светлые диски;69.79%ширины. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.733510+00:00",
+        "resolved_item_id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/584f6e4f-7547-49f6-9bc2-91dab2f163b3/92aaa01c-32b8-5120-9efe-841d28b0642c/6b3ae7a10886718c9e0134d06f0bb987bf650ad600e4890a1269744f6ab10c90/receipt.json",
+        "sha256": "2deb2d5fa2047d0eb5b3e6306a641e035d878baad6b9b7fb533b1d3f7c5a3a3e"
+      }
+    },
+    {
+      "code": "H2422TO",
+      "article_literal": "H2422TO",
+      "item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+      "name_ru": "C41R13 бортовой (с тентом и обтекателем), зеленый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 1,
+      "current_binding": {
+        "item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+        "media_id": "7d6a620d-335e-5d95-b27f-95bef4ae6e75",
+        "master_sha256": "f02d4185067b9a32a5ec6e1a6177e09770041dc8580ac8fea99ddf20f4998f72"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/698451aa-cc24-4f57-a9e7-3ef0dd760116",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2422TO-final5-v1/actual-ui.json",
+        "sha256": "097b1b8c200099e5446b453a702e030c350e953000cf5d67c2bea92b811d9df0"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2422TO-final-PASS.json",
+          "sha256": "ca1814f7276dd945f09f7bc011e2a63e05fa689fe6183effc5de80b8a9a91544"
+        },
+        "master_sha256": "f02d4185067b9a32a5ec6e1a6177e09770041dc8580ac8fea99ddf20f4998f72",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2422TO",
+        "item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+        "reason": "Зелёная короткая C41R13, серебристый трёхсекционный борт, светлый закрытый тент и зелёный обтекатель. Передок и оборудование сверены;72.92%ширины. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.735535+00:00",
+        "resolved_item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2422TO-final-PASS.json",
+          "sha256": "ca1814f7276dd945f09f7bc011e2a63e05fa689fe6183effc5de80b8a9a91544"
+        },
+        "master_sha256": "f02d4185067b9a32a5ec6e1a6177e09770041dc8580ac8fea99ddf20f4998f72",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2422TO",
+        "item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+        "reason": "Зелёная короткая C41R13, серебристый трёхсекционный борт, светлый закрытый тент и зелёный обтекатель. Передок и оборудование сверены;72.92%ширины. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.735535+00:00",
+        "resolved_item_id": "698451aa-cc24-4f57-a9e7-3ef0dd760116"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/698451aa-cc24-4f57-a9e7-3ef0dd760116/7d6a620d-335e-5d95-b27f-95bef4ae6e75/f02d4185067b9a32a5ec6e1a6177e09770041dc8580ac8fea99ddf20f4998f72/receipt.json",
+        "sha256": "864b34d7b0cdf81958db3ecbcd2bb6f570896b7041a29eb2fbf32d17f5cd4670"
+      }
+    },
+    {
+      "code": "H2441T",
+      "article_literal": "H2441T",
+      "item_id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+      "name_ru": "C41A23 бортовой (с тентом), красно-коричневый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 1,
+      "current_binding": {
+        "item_id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+        "media_id": "e574515d-bef7-57a4-b8e1-94dd8d44a6fe",
+        "master_sha256": "4d95ccccf34fda32e8dff0aa94ac5ea5f7d6bcf55d2c31e328525ec14146043c"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/49e2e5b8-edea-4384-8728-89443b340ba2",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2441T-final5-v1/actual-ui.json",
+        "sha256": "b14b857723bde105a2e0a29ebc2cc2c008dcfb902a4d60bd5ec4d48c902d2e6c"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2441T-final-PASS.json",
+          "sha256": "61acdaaad07025c0d614f636b0d0a28f31871e1089ed0bbc5a22a73905304d88"
+        },
+        "master_sha256": "4d95ccccf34fda32e8dff0aa94ac5ea5f7d6bcf55d2c31e328525ec14146043c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2441T",
+        "item_id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+        "reason": "Красно-коричневая короткая C41A23 4×4, чёрные колёса/бампер, серебристый трёхсекционный борт, светлый хаки тент с двумя прорезями по точному Ownerref06.73.96%ширины допустимы для естественной высокой4×4компоновки. Называние цвета старой записи не менялось. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.737438+00:00",
+        "resolved_item_id": "49e2e5b8-edea-4384-8728-89443b340ba2"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2441T-final-PASS.json",
+          "sha256": "61acdaaad07025c0d614f636b0d0a28f31871e1089ed0bbc5a22a73905304d88"
+        },
+        "master_sha256": "4d95ccccf34fda32e8dff0aa94ac5ea5f7d6bcf55d2c31e328525ec14146043c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2441T",
+        "item_id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+        "reason": "Красно-коричневая короткая C41A23 4×4, чёрные колёса/бампер, серебристый трёхсекционный борт, светлый хаки тент с двумя прорезями по точному Ownerref06.73.96%ширины допустимы для естественной высокой4×4компоновки. Называние цвета старой записи не менялось. Вся машина носом влево, умеренный передний3/4, точный непрозрачный1536×1024, фон и отсутствие clipping проверены.",
+        "time": "2026-11-22T10:56:37.737438+00:00",
+        "resolved_item_id": "49e2e5b8-edea-4384-8728-89443b340ba2"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/49e2e5b8-edea-4384-8728-89443b340ba2/e574515d-bef7-57a4-b8e1-94dd8d44a6fe/4d95ccccf34fda32e8dff0aa94ac5ea5f7d6bcf55d2c31e328525ec14146043c/receipt.json",
+        "sha256": "78c8d1c2bf28468edeeb9bf1e1020df5726ae60e7664e225c17673ac13edfe20"
+      }
+    },
+    {
+      "code": "H2451T",
+      "article_literal": "H2451T",
+      "item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+      "name_ru": "C42A33 бортовой (с тентом), черный / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 1,
+      "current_binding": {
+        "item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+        "media_id": "38927391-52a6-566d-8e7d-47626655f98e",
+        "master_sha256": "08b4e24ceeeef2e1f74a46f19eb0e34e5b7ceb847be8b57d976133056fedd276"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2451T-accepted-v2/actual-ui.json",
+        "sha256": "4792410450f0ac8d54a4064e7eef0dff29ef5d85101dc0b998515d01e20bf8ce"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2451T-final-PASS.json",
+          "sha256": "b4838537d34529068d222711be0fc11afabc46b7aef606bccef49a9492579817"
+        },
+        "master_sha256": "08b4e24ceeeef2e1f74a46f19eb0e34e5b7ceb847be8b57d976133056fedd276",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2451T",
+        "item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+        "reason": "Чёрная двухрядная C42A33 4×4, чёрные колёса/бампер, серебристый кузов и цельный светлый серый тент; плоская закрытая панель люка. Агрегатная сверка: чёрный открытый C42A33 ref08, серебристый собранный C42A33 ref23 и подтверждённая совместимость тента C42A33. Это геометрия+окраска, не утверждение о единственной фотографии чёрного комплекта.71.88%×58.59%. Нос влево, умеренный3/4, точный непрозрачный1536×1024, фон/clipping PASS.",
+        "time": "2026-11-22T11:05:52.937254+00:00",
+        "resolved_item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2451T-final-PASS.json",
+          "sha256": "b4838537d34529068d222711be0fc11afabc46b7aef606bccef49a9492579817"
+        },
+        "master_sha256": "08b4e24ceeeef2e1f74a46f19eb0e34e5b7ceb847be8b57d976133056fedd276",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2451T",
+        "item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+        "reason": "Чёрная двухрядная C42A33 4×4, чёрные колёса/бампер, серебристый кузов и цельный светлый серый тент; плоская закрытая панель люка. Агрегатная сверка: чёрный открытый C42A33 ref08, серебристый собранный C42A33 ref23 и подтверждённая совместимость тента C42A33. Это геометрия+окраска, не утверждение о единственной фотографии чёрного комплекта.71.88%×58.59%. Нос влево, умеренный3/4, точный непрозрачный1536×1024, фон/clipping PASS.",
+        "time": "2026-11-22T11:05:52.937254+00:00",
+        "resolved_item_id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/a702fdc0-b977-45f5-b4c4-0f097552c8ff/38927391-52a6-566d-8e7d-47626655f98e/08b4e24ceeeef2e1f74a46f19eb0e34e5b7ceb847be8b57d976133056fedd276/receipt.json",
+        "sha256": "873369d11974425d65e6564b30ac2bb889ca9fbe32ef8fd05836baf82f7cd44b"
+      }
+    },
+    {
+      "code": "H2452t",
+      "article_literal": "H2452t",
+      "item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+      "name_ru": "C42A33 бортовой (с тентом), серебристый / серый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+        "media_id": "258e92fb-cd4f-5dcd-88ed-49ad01747315",
+        "master_sha256": "a9b936b0c27082023e5c4f45d2373b0c6081d8d2cfa2f4f329105acd3b2c0be3"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2452t-accepted-v2/actual-ui.json",
+        "sha256": "4553ad35c56e15a7f077a0358a65ae03527d3e6ec91a91d4028ff26e19c707aa"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2452t-final-PASS.json",
+          "sha256": "8bbc48a2fc0956fb202a08a7438789a4eeae36aca8b06bff1587a7497942474b"
+        },
+        "master_sha256": "a9b936b0c27082023e5c4f45d2373b0c6081d8d2cfa2f4f329105acd3b2c0be3",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2452t",
+        "item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+        "reason": "Серебристая двухрядная C42A33 4×4, чёрные колёса и бампер, серый цельный тент,3видимых секции борта, тонкая закрытая панель люка;71.88%ширины. Точные кузов и оснащение сверены с Ownerref23. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.139203+00:00",
+        "resolved_item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2452t-final-PASS.json",
+          "sha256": "8bbc48a2fc0956fb202a08a7438789a4eeae36aca8b06bff1587a7497942474b"
+        },
+        "master_sha256": "a9b936b0c27082023e5c4f45d2373b0c6081d8d2cfa2f4f329105acd3b2c0be3",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2452t",
+        "item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+        "reason": "Серебристая двухрядная C42A33 4×4, чёрные колёса и бампер, серый цельный тент,3видимых секции борта, тонкая закрытая панель люка;71.88%ширины. Точные кузов и оснащение сверены с Ownerref23. Полная машина носом влево, умеренный передний3/4; канвас, opacity, фон и отсутствие clipping PASS.",
+        "time": "2026-11-22T11:03:19.139203+00:00",
+        "resolved_item_id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/f7a2cf7d-da1a-416d-ae6f-40859b377dbe/258e92fb-cd4f-5dcd-88ed-49ad01747315/a9b936b0c27082023e5c4f45d2373b0c6081d8d2cfa2f4f329105acd3b2c0be3/receipt.json",
+        "sha256": "cc9ed5e2ed8e6c9cc9196b750ad172d1a433150e09b12f3a61ba1946fe299fdf"
+      }
+    },
+    {
+      "code": "H2561",
+      "article_literal": "H2561",
+      "item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809",
+      "name_ru": "ГАЗ-51Т высокий борт, зеленый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809",
+        "media_id": "d530b1c8-8173-57d6-884d-037812baf789",
+        "master_sha256": "71a41f029b66e38c9129698f9ab96be9aaf16fc0752ea8d323af358107a5d028"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/bfa63233-83fd-4e6e-9fa8-ebc829435809",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H2561-final2-v3/actual-ui.json",
+        "sha256": "ad2ca8ac080c4f0fc867d35b68b686a0e4ebde319fd9ae4b4595a97ab0a870d7"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2561-final2-PASS.json",
+          "sha256": "cb5780926902f1bbd4f0e0aa417b663135d74d099d35d6e0dc7bcf6d15d9aabc"
+        },
+        "master_sha256": "71a41f029b66e38c9129698f9ab96be9aaf16fc0752ea8d323af358107a5d028",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2561",
+        "item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809",
+        "reason": "Owner ref11 + frozen green + exact H2561 green источники; retailer blue-label остаётся оговоркой, поля/артикул не меняются. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.671001+00:00",
+        "resolved_item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H2561-final2-PASS.json",
+          "sha256": "cb5780926902f1bbd4f0e0aa417b663135d74d099d35d6e0dc7bcf6d15d9aabc"
+        },
+        "master_sha256": "71a41f029b66e38c9129698f9ab96be9aaf16fc0752ea8d323af358107a5d028",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "H2561",
+        "item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809",
+        "reason": "Owner ref11 + frozen green + exact H2561 green источники; retailer blue-label остаётся оговоркой, поля/артикул не меняются. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.671001+00:00",
+        "resolved_item_id": "bfa63233-83fd-4e6e-9fa8-ebc829435809"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/bfa63233-83fd-4e6e-9fa8-ebc829435809/d530b1c8-8173-57d6-884d-037812baf789/71a41f029b66e38c9129698f9ab96be9aaf16fc0752ea8d323af358107a5d028/receipt.json",
+        "sha256": "6f00e7c724992d10f88f094a1e33286c10e6c1c7ffc578bb5feb462c27067488"
+      }
+    },
+    {
+      "code": "P101B",
+      "article_literal": "P101B",
+      "item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+      "name_ru": "ГАЗ-21И - светло-зелёный",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+        "media_id": "91cd5eef-151e-5fd8-86c7-cac778fb3054",
+        "master_sha256": "e3f259ae187587bd21f21ac4e2da31f3ba7d3e9c3922c844cf4e0f9e2797b09c"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/bd9a1fac-fe96-425e-957c-c86390dc5672",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-P101B-final2-v3/actual-ui.json",
+        "sha256": "db6059a5296a1ad40bc975ce8dfc1cd36537d794d9f2a2fcbc6975c04496324d"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/P101B-final2-PASS.json",
+          "sha256": "5c4de928b3919b1aebc1d0e412f1e5caf6bf1f26a167ffac275728ff8747e8bc"
+        },
+        "master_sha256": "e3f259ae187587bd21f21ac4e2da31f3ba7d3e9c3922c844cf4e0f9e2797b09c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "P101B",
+        "item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+        "reason": "Мятный кузов, бело-кремовые кольца шин, передок второй серии сверены с физическими фото; Gemini не источник полномочий. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.674457+00:00",
+        "resolved_item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/P101B-final2-PASS.json",
+          "sha256": "5c4de928b3919b1aebc1d0e412f1e5caf6bf1f26a167ffac275728ff8747e8bc"
+        },
+        "master_sha256": "e3f259ae187587bd21f21ac4e2da31f3ba7d3e9c3922c844cf4e0f9e2797b09c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "P101B",
+        "item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672",
+        "reason": "Мятный кузов, бело-кремовые кольца шин, передок второй серии сверены с физическими фото; Gemini не источник полномочий. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.674457+00:00",
+        "resolved_item_id": "bd9a1fac-fe96-425e-957c-c86390dc5672"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/bd9a1fac-fe96-425e-957c-c86390dc5672/91cd5eef-151e-5fd8-86c7-cac778fb3054/e3f259ae187587bd21f21ac4e2da31f3ba7d3e9c3922c844cf4e0f9e2797b09c/receipt.json",
+        "sha256": "69ad05701bf05073fd3a40e8b377d286f60a1d3b85864b98840ea0a27d50ae09"
+      }
+    },
+    {
+      "code": "Н-2681",
+      "article_literal": "Н-2681",
+      "item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408",
+      "name_ru": "ЗиС-6 бортовой - тёмно-зелёный",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 3,
+      "current_binding": {
+        "item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408",
+        "media_id": "36adca2d-4c79-58c3-99cb-519ad6d9c1cd",
+        "master_sha256": "628c9bd52beb85c33362d814be1dfaf6f244214f79845b88749eedfd56239bec"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/5fb1cafb-e448-45e5-b503-28b1f02dd408",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-Н-2681-final3-v3/actual-ui.json",
+        "sha256": "d7a31a6b2e124a355bb0c12490055bbc4a48aee32a012461434efedd81095c8a"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/CYRILLIC-N-2681-final3-PASS.json",
+          "sha256": "f0d743948e8daff11dc3ab95853356c7503b8485ff4fdd78abbae1fc4fca51e7"
+        },
+        "master_sha256": "628c9bd52beb85c33362d814be1dfaf6f244214f79845b88749eedfd56239bec",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "Н-2681",
+        "item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408",
+        "reason": "Зелёный трёхосный ЗИС-6: горизонтальная резиновая запаска над рамой за кабиной сверена с ref07; рессорный пакет ниже сохранён отдельно. Буквальный кириллический код сохранён, не объявлен алиасом латинского H2681, исходное кодовое противоречие остаётся. Нос влево, умеренный3/4; native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:25:54.128680+00:00",
+        "resolved_item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/CYRILLIC-N-2681-final3-PASS.json",
+          "sha256": "f0d743948e8daff11dc3ab95853356c7503b8485ff4fdd78abbae1fc4fca51e7"
+        },
+        "master_sha256": "628c9bd52beb85c33362d814be1dfaf6f244214f79845b88749eedfd56239bec",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "Н-2681",
+        "item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408",
+        "reason": "Зелёный трёхосный ЗИС-6: горизонтальная резиновая запаска над рамой за кабиной сверена с ref07; рессорный пакет ниже сохранён отдельно. Буквальный кириллический код сохранён, не объявлен алиасом латинского H2681, исходное кодовое противоречие остаётся. Нос влево, умеренный3/4; native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:25:54.128680+00:00",
+        "resolved_item_id": "5fb1cafb-e448-45e5-b503-28b1f02dd408"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/5fb1cafb-e448-45e5-b503-28b1f02dd408/36adca2d-4c79-58c3-99cb-519ad6d9c1cd/628c9bd52beb85c33362d814be1dfaf6f244214f79845b88749eedfd56239bec/receipt.json",
+        "sha256": "29c9d67bb60c282023f7590e08799cf3b0eee03cf7d3d15f3b43cf05aea590ee"
+      }
+    },
+    {
+      "code": "GAP020",
+      "article_literal": null,
+      "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+      "name_ru": "ГАЗ-ААА бортовой — зелёный глянцевый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 2,
+      "current_binding": {
+        "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+        "media_id": "a809d562-e17d-551a-831b-befa484074f5",
+        "master_sha256": "e8632f20f3f94090aa5953380c95ced36491413032aaca2eef3299d880e6e81c"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/8102d202-8d69-4a8b-9505-3468d8837148",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-GAP020-final2-v3/actual-ui.json",
+        "sha256": "f4a7641a52a25bf22c2af819ba9593f927dfe66767c087d99120d22355603e9a"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/GAP020-final2-PASS.json",
+          "sha256": "0db23db2809af92a20ec1a5fb56896dd1e39ee2aee173a6ac598381015e353fe"
+        },
+        "master_sha256": "e8632f20f3f94090aa5953380c95ced36491413032aaca2eef3299d880e6e81c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "GAP020",
+        "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+        "reason": "Довоенная зелёная кабина и открытый кузов, чёрные полные крылья/подножки/рама; первичный обзор подтверждает съёмный тент. GAP020 — только внутренний маркер очереди, article_number остаётся NULL, wartime H282 ref02/05 не источник довоенной геометрии. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.677441+00:00",
+        "resolved_item_id": "8102d202-8d69-4a8b-9505-3468d8837148"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/GAP020-final2-PASS.json",
+          "sha256": "0db23db2809af92a20ec1a5fb56896dd1e39ee2aee173a6ac598381015e353fe"
+        },
+        "master_sha256": "e8632f20f3f94090aa5953380c95ced36491413032aaca2eef3299d880e6e81c",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "GAP020",
+        "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+        "reason": "Довоенная зелёная кабина и открытый кузов, чёрные полные крылья/подножки/рама; первичный обзор подтверждает съёмный тент. GAP020 — только внутренний маркер очереди, article_number остаётся NULL, wartime H282 ref02/05 не источник довоенной геометрии. Нос влево, умеренный3/4, native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:22:30.677441+00:00",
+        "resolved_item_id": "8102d202-8d69-4a8b-9505-3468d8837148"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/8102d202-8d69-4a8b-9505-3468d8837148/a809d562-e17d-551a-831b-befa484074f5/e8632f20f3f94090aa5953380c95ced36491413032aaca2eef3299d880e6e81c/receipt.json",
+        "sha256": "796dbe86d52909a262feb68de72a29ca78a36e1c21d58c2957b1fbacf349a953"
+      }
+    },
+    {
+      "code": "GAP021",
+      "article_literal": null,
+      "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "name_ru": "ГАЗ-ААА бортовой — зелёный матовый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 3,
+      "current_binding": {
+        "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+        "media_id": "3353038c-b93c-53e4-8c10-309c68bb30b8",
+        "master_sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-GAP021-final3-v3/actual-ui.json",
+        "sha256": "7cc237ab18140cf6917e9a75773f8d7f0a7e35d59c2fd362871c2f31ee153389"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/GAP021-final3-PASS.json",
+          "sha256": "35571beb6c8d18f898df32e3fce030d3afeaa9738d6f99bb383a253a2d98e5c9"
+        },
+        "master_sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "GAP021",
+        "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+        "reason": "Довоенный матовый монохромный оливковый открытый ГАЗ-ААА: обе неподтверждённые боковые запаски удалены, гладкая металлическая кабина и полные крылья сохранены. Proper prewar фото00/maker254 и текст первичного обзора; военные ref02/05 не обосновывают довоенную комплектацию. GAP021 — только внутренний маркер, article_number остаётся NULL. Нос влево, умеренный3/4; native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:25:54.130869+00:00",
+        "resolved_item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/GAP021-final3-PASS.json",
+          "sha256": "35571beb6c8d18f898df32e3fce030d3afeaa9738d6f99bb383a253a2d98e5c9"
+        },
+        "master_sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+        "status": "ROOT_EXACT_SOURCE_VISUAL_PROVENANCE_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root",
+        "article": "GAP021",
+        "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+        "reason": "Довоенный матовый монохромный оливковый открытый ГАЗ-ААА: обе неподтверждённые боковые запаски удалены, гладкая металлическая кабина и полные крылья сохранены. Proper prewar фото00/maker254 и текст первичного обзора; военные ref02/05 не обосновывают довоенную комплектацию. GAP021 — только внутренний маркер, article_number остаётся NULL. Нос влево, умеренный3/4; native1536×1024 opaque, фон/clipping PASS.",
+        "time": "2026-11-22T11:25:54.130869+00:00",
+        "resolved_item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/ab7eb349-90f1-499e-bbb7-7b1aeea2766a/3353038c-b93c-53e4-8c10-309c68bb30b8/94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a/receipt.json",
+        "sha256": "e693dd7bbd88497af56a32eedb25a1ddf036dd7258272ea69e5abae8bd8f7195"
+      }
+    },
+    {
+      "code": "H921",
+      "article_literal": "H921",
+      "item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+      "name_ru": "ЗиС-5 БЗ-42М \"Огнеопасно\" - темно-зеленый",
+      "disposition": "PUBLISHED",
+      "attempts_this_round": 1,
+      "current_binding": {
+        "item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+        "media_id": "49950aac-c427-5474-9d1d-af7c55c44cf8",
+        "master_sha256": "1dace7060401eef1a5300fc769a2aa6e3393318cbcea1bfe475ddccc3e6fc08d"
+      },
+      "public_URL": "https://omaverstas.com/ru/catalogue/items/e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+      "Owner_actual_ui": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-ui/NAP-H921-final5-v2/actual-ui.json",
+        "sha256": "2c08f4a1a2024e2fea24bc0a95d95e0800ca4a1bafb78149a158566d3eae7c2e"
+      },
+      "root_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H921-final-PASS.json",
+          "sha256": "cb716967aea38580a2228501fcf930584014d47db7315255467af3fd98589b68"
+        },
+        "master_sha256": "1dace7060401eef1a5300fc769a2aa6e3393318cbcea1bfe475ddccc3e6fc08d",
+        "status": "ROOT_ACCEPTED_INDEPENDENT_REVIEW_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root/nap22_mechanical5",
+        "article": "H921",
+        "item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+        "reason": "ЗиС-5 БЗ-42М, оливковая цистерна ОГНЕОПАСНО. Встроенный боковой ящик укорочен и заканчивается перед центром задней оси; сохранены насос, запаска, короткие задние лестницы, кабина и оснащение. Сверено с двумя точными фото НАП H921. Естественные пропорции цистерны:68.75% ширины/48.44% высоты, без обрезания.",
+        "time": "2026-11-22T10:47:22.074357+00:00",
+        "resolved_item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7"
+      },
+      "independent_review": {
+        "receipt": {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/root-independent-review/H921-final-PASS.json",
+          "sha256": "cb716967aea38580a2228501fcf930584014d47db7315255467af3fd98589b68"
+        },
+        "master_sha256": "1dace7060401eef1a5300fc769a2aa6e3393318cbcea1bfe475ddccc3e6fc08d",
+        "status": "ROOT_ACCEPTED_INDEPENDENT_REVIEW_PASS",
+        "root": true,
+        "independent": true,
+        "reviewer": "/root/nap22_mechanical5",
+        "article": "H921",
+        "item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7",
+        "reason": "ЗиС-5 БЗ-42М, оливковая цистерна ОГНЕОПАСНО. Встроенный боковой ящик укорочен и заканчивается перед центром задней оси; сохранены насос, запаска, короткие задние лестницы, кабина и оснащение. Сверено с двумя точными фото НАП H921. Естественные пропорции цистерны:68.75% ширины/48.44% высоты, без обрезания.",
+        "time": "2026-11-22T10:47:22.074357+00:00",
+        "resolved_item_id": "e0b98697-ad3f-4801-81c0-0cef7b3388c7"
+      },
+      "anonymous": {
+        "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/anonymous-delivery/targets/e0b98697-ad3f-4801-81c0-0cef7b3388c7/49950aac-c427-5474-9d1d-af7c55c44cf8/1dace7060401eef1a5300fc769a2aa6e3393318cbcea1bfe475ddccc3e6fc08d/receipt.json",
+        "sha256": "67655dcd31e04971a55d101abba2135da72765ad0c66d83052d0acdb86d13ffe"
+      }
+    }
+  ]
+}

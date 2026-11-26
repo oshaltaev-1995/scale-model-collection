@@ -2,12 +2,12 @@
 
 **CONFIRMED 26 November 2026, 13:54:15 EET / 11:54:15 UTC**, using the existing authorized migration role in PostgreSQL **REPEATABLE READ / READ ONLY**, schema `20261117_0080`. No job, image, queue, state, worker or visibility was changed.
 
-| Observed scope                                      | Current observation                                                                                     |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Illustration generation/render queued/running/retry | 0 active                                                                                                |
-| CatalogueMedia upload/quarantine/processing         | 0 active                                                                                                |
-| Related worker queued/running/retry jobs            | 0 active                                                                                                |
-| R7 nonterminal jobs/handoffs                        | 0                                                                                                       |
+| Observed scope                                      | Current observation                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Illustration generation/render queued/running/retry | 0 active                                                                                                  |
+| CatalogueMedia upload/quarantine/processing         | 0 active                                                                                                  |
+| Related worker queued/running/retry jobs            | 0 active                                                                                                  |
+| R7 nonterminal jobs/handoffs                        | 0                                                                                                         |
 | QuickPublish intents still labelled awaiting_upload | 26 historical intents; every associated CatalogueMedia is failed and its upload expiry was 16–18 November |
 
 The 26 intents are **not 26 live byte uploads**, new missing images or permission to resume a batch. Exact intent/item/media UUIDs, states and expiry boundaries are retained privately in `staging/factory-active-work-readback.json`, SHA-256 `a588f851521be151fd169e36d9ace5cf811e74b271b15b11fa6a68803edde15d`.

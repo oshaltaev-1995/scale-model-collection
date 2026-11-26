@@ -1,0 +1,72 @@
+{
+  "schema": "DVIGATEL_GAZ60_INDEPENDENT_FACTUAL_QA_V1",
+  "reviewed_at_utc": "2026-11-26T19:30:38.600113+00:00",
+  "reviewer": "/root/cache_space_audit",
+  "independent_from_producer": true,
+  "status": "REVIEW",
+  "candidate_id": "DVG-C0004",
+  "attempt": "a1",
+  "image": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a1-native.png",
+    "sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "source_file_modified": false
+  },
+  "references": [
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "sha256": "332c0c92b681ca96a4920164f1cb260530d8049484aa7a8258982c0e7949268b",
+      "role": "Period-photo factual QA only; not a pixel-conditioning source"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "sha256": "634a6f76fa25b59bc3da3696b2096eb9151cd930bc795527b66f49094380393a",
+      "role": "Period-photo factual QA only; not a pixel-conditioning source"
+    }
+  ],
+  "reference_page": "https://www.kolesa.ru/article/geroicheskaya-doroga-v-nikuda-sekretnye-dovoennye-polugusenichnye-avtomobili",
+  "own_camera_anchor": {
+    "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/working-context/working/quality-anchors/01-KATYUSHA-APPROVED-ANGLE.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "role": "camera/light/framing only, not GAZ-60 mechanical identity"
+  },
+  "inspection": "Viewed the full native PNG and both complete period photographs; additionally inspected read-only pixel-region copies of the track guards. The native SHA remained unchanged.",
+  "matching_visible_facts": [
+    "Recognisable conventional-bonnet GAZ-AA-family closed prewar cab, narrow upright radiator and vented bonnet.",
+    "Paired round headlamps, full curved raised front fenders and ordinary front steering axle.",
+    "Plain empty open timber-sided cargo body with no canopy, weapon, service graphics or personnel.",
+    "Compact rear track unit on each side, with large pneumatic end wheels and a ribbed metal side guard; not a fully tracked tank hull.",
+    "No visible GAZ-65 wheel-overtrack conversion or GAZ-60P exposed toothed front drive drum.",
+    "Complete vehicle points nose-left in moderate front three-quarter on plain warm-ivory studio background, with soft contact shadow."
+  ],
+  "reference_gap": [
+    {
+      "id": "GAZ60-A1-OUTER-CHAIN-CASE",
+      "severity": "FACTUAL_REVIEW_REQUIRED",
+      "native_observation": "The visible outer chain/drive-case face is a single simple rectangular plate. Its horizontal ribs run uninterrupted across the middle. A small upper bracket/mount can be seen behind and above the plate.",
+      "period_reference_observation": "The clear NATI period photo shows a prominent raised round/oval central upper drive-case boss interrupting the upper middle of the ribbed OUTER plate. The side plate also extends farther across the end-wheel hub region than the generated middle rectangle.",
+      "precise_limit": "The small mount behind the generated plate is not the same visible outer-face geometry as the reference central boss. This is not a claim that all central drive components are missing: some may be hidden.",
+      "conclusion": "Overall GAZ-60 subject identity is supported, but the exact visible drive/chain-case face is not yet a factual PASS against the inspected references."
+    }
+  ],
+  "not_invented_or_used_as_blockers": [
+    "No exact count of obscured lower support rollers is assumed.",
+    "Black-and-white photographs do not establish an exact paint shade.",
+    "No unverified assertion that the rendering is definitely GAZ-60P or GAZ-65.",
+    "No speculative additional defects assigned to roof material, registration plate or front bumper."
+  ],
+  "style_scope": "Orientation/background/completeness fit the general factory scene. This factual review does not approve root framing measurements or authorise publication.",
+  "root_disposition_context": "Root separately placed attempta1 on HOLD for framing and requested one bounded a2 correction. Attempta1 has not been uploaded according to root.",
+  "authority": "Independent review is evidence for root. Producer PASS is not root acceptance, target suitability or permission to publish.",
+  "effects": {
+    "native_altered": false,
+    "regeneration_performed": false,
+    "upload_performed": false,
+    "production_write_performed": false
+  }
+}

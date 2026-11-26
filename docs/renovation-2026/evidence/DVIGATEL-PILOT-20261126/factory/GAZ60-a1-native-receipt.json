@@ -1,0 +1,52 @@
+{
+  "schema": "OMA_DVIGATEL_GAZ60_A1_NATIVE_RECEIPT_V1",
+  "at_utc": "2026-11-26T19:26:12.783641+00:00",
+  "attempt": "GAZ60-a1",
+  "target_catalogue_item_uuid": "d4313250-192d-4885-a831-b64481f09374",
+  "research_candidate_id": "DVG-C0004",
+  "status": "PRODUCED_NATIVE_PENDING_INDEPENDENT_QA",
+  "producer_is_not_acceptance_authority": true,
+  "imagegen_calls_used": 1,
+  "budget_max_calls": 1,
+  "automatic_retries": 0,
+  "generator_tool": "image_gen.imagegen",
+  "actual_tool_arguments": {
+    "prompt": "Use case: product-mockup. Asset: OMA VERSTAS premium museum catalogue illustration of ONE FULL-SIZE HISTORICAL VEHICLE, not a scale toy.\n\nINPUT IMAGE 1 IS AN OWN APPROVED STYLE ANCHOR ONLY. Borrow ONLY its headlamp-height camera, moderate front three-quarter composition, restrained archival studio illumination, contact-shadow treatment, crisp realistic materials, and balanced framing. Completely replace its subject with the GAZ-60 described below. Do not inherit any ZIS-151 body, broad grille, postwar cab, launcher, rear tandem axles, wheel count, military badge, star or markings. No other image inputs are supplied; reconstruct the subject from this factual text.\n\nSubject identity: ordinary prewar GAZ-60 HALF-TRACK CARGO TRUCK, late-1930s GAZ-AA family, unarmoured. It has a conventional long narrow vented bonnet, an upright narrow rounded-shoulder radiator grille, TWO separate round headlights, a closed compact prewar cab with a flat upright windscreen, full high curved front wings, and a plain empty OPEN WOODEN PLANK-SIDED FLATBED behind the cab. Authentic full-size truck proportions; the flatbed is a simple working cargo bed, no canopy or equipment.\n\nCritical running gear: one normal front steering axle with TWO PNEUMATIC FRONT TYRES. At the REAR there is ONE SHORT COMPACT RUBBER TRACK LOOP ON EACH SIDE, under the cargo bed, beginning behind the cab. The near-side rear track unit must be clearly visible. Each loop wraps around LARGE PNEUMATIC FRICTION WHEELS AT ITS FRONT AND REAR ENDS. A broad LONG RECTANGULAR RIBBED METAL CHAIN-DRIVE GUARD runs inside the loop and obscures the smaller lower support rollers; keep that distinctive shield, compact oval loop silhouette and tyre-ended construction. Do not invent or emphasize a count of hidden support rollers. The far-side loop should be visible only to the extent physically appropriate through the perspective. The rear support is NOT an exposed tank-road-wheel row, NOT a solid toy slab, NOT a modern tank tread, and NOT rear tandem road wheels under an add-on belt. Do not extend the rear tracks under the bonnet or front axle.\n\nFinish: restrained unmarked olive-green representative historical-prototype illustration; lightly matte painted steel cab and bonnet, visibly constructed plank-sided wooden flatbed, natural dark rubber tyres and track belts, mechanically plausible restrained metal detail. This is a representative prototype palette, not a claim to an authenticated Dvigatel miniature factory colour. Clean preserved museum condition, no mud, artificial distressing, extreme gloss or toy-like moulded simplification. No people, cargo, tools, props, weapons or service graphics; no legible plates, registration numbers, text, insignia, stars or watermarks.\n\nComposition and canvas: exactly 1536 x 1024 pixels, opaque PNG, 3:2 landscape. Front/nose on canvas LEFT and tail on RIGHT, driver's longitudinal side visible, moderate front three-quarter at approximately headlamp height, natural perspective without wide-angle distortion. One complete vehicle visually centred; keep every bumper, tyre, track, cargo-bed corner and cab roof entirely inside the canvas with breathing room. The nominal framing calibration is about 69 percent canvas width and 56 percent height; authentic GAZ-60 geometry and complete silhouette take priority over forcing these advisory numbers. Do not copy the tracked truck's subject geometry from the style image, only its camera/light/framing language.\n\nBackground and light: visually UNIFORM flat warm museum ivory HEX #F3EAD8 throughout the entire background. One restrained soft realistic contact shadow directly below the vehicle. No floor plane, floor texture, horizon, scenery, road, gradient, vignette or coloured background variation. Neutral restrained archival studio lighting, premium precise realistic museum catalogue rendering; no cinematic contrast, HDR, dramatic reflections or filters.\n\nHard exclusions: GAZ-60P toothed positive-drive front drums; GAZ-65 wheel-over-track conversion; experimental open passenger tub; ZIS-22/ZIS-42 chassis; ZIS-151/postwar truck; tank armour/turret; front skis; machine gun; Katyusha launcher; six road wheels/tandem rear road axles; toy/diecast appearance. Produce ONE image only. Do not mirror, crop, pad, recolour or resize an existing raster: generate this orientation and exact native canvas directly.",
+    "referenced_image_paths": [
+      "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+    ],
+    "transparent_background": false
+  },
+  "sealed_inputs_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/sealed/GAZ60-a1-inputs.json",
+  "sealed_prompt_sha256": "e515dd190cd6942d6c77d380a8e7aaf4bd00f4de35c116447e9417741be137d9",
+  "native_original_path": "/Users/olegshaltaev/.codex/generated_images/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-fa96ad97-7872-4b74-8c22-3974e9904384.png",
+  "native_original_sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+  "native_original_bytes": 1621117,
+  "project_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a1-native.png",
+  "project_master_sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+  "project_master_bytes": 1621117,
+  "native_original_preserved": true,
+  "copy_was_byte_identical": true,
+  "transforms": [],
+  "foreign_pixel_inputs": 0,
+  "style_anchor_sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+  "factual_dossier_sha256": "6e474ac2b9e0e9319b81050ea58c91cb52a7cdfe11aa88a8e04b41aa4fd2202c",
+  "technical_metadata": {
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 1536,
+    "height": 1024,
+    "bands": [
+      "R",
+      "G",
+      "B"
+    ],
+    "opaque": true,
+    "native_canvas_matches_request": true
+  },
+  "canvas_policy": "If native dimensions fail1536x1024, HOLD unchanged; no resize/crop/pad/mirror/recolour.",
+  "publication_or_upload_performed": false,
+  "root_and_independent_review_required": true,
+  "model_or_quality_control_exposed_by_tool": false,
+  "finish_colour_is_illustrative_prototype_not_verified_dvigatel_miniature_variant": true
+}

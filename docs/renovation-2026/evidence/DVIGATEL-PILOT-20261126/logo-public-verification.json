@@ -1,0 +1,103 @@
+{
+  "schema": "dvigatel-anonymous-public-logo-verification-v1",
+  "at_utc": "2026-11-26T19:41:38.241863+00:00",
+  "status": "PASS",
+  "method": "Anonymous GET with X-OMA-Locale ru/en and in-memory public logo WebP decoding",
+  "target_manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+  "expected_owner_ui_logo_id": "2220ddff-717a-4207-a3df-d16772377ee0",
+  "public_api_logo_id_field_present": false,
+  "owner_ui_operation_reference": "68990234-34c3-466f-bd0e-1551a4f29c7c",
+  "server_logo_activation_identity_is_owner_ui_evidence_not_anonymous_id_field": true,
+  "same_logo_bytes_in_ru_en": true,
+  "locales": {
+    "ru": {
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name": "Двигатель",
+      "item_count": 3,
+      "logo": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "bytes": 57696,
+        "sha256": "d1de46b96b7ab0e2dbb7777845ecb483b8edcf9cc51c8b6a625cff3675f8d277",
+        "at_utc": "2026-11-26T19:41:37.243962+00:00",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          616
+        ],
+        "mode": "RGBA",
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "decoded": true,
+        "signed_url_persisted": false
+      }
+    },
+    "en": {
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name": "Dvigatel",
+      "item_count": 3,
+      "logo": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "bytes": 57696,
+        "sha256": "d1de46b96b7ab0e2dbb7777845ecb483b8edcf9cc51c8b6a625cff3675f8d277",
+        "at_utc": "2026-11-26T19:41:38.230828+00:00",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          616
+        ],
+        "mode": "RGBA",
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "decoded": true,
+        "signed_url_persisted": false
+      }
+    }
+  },
+  "request_receipts": [
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 946,
+      "sha256": "3f122a69e1cf9fe6cc901fa4620b38b097f3e37c1d8b839351d3884a08d5b0cf",
+      "at_utc": "2026-11-26T19:41:36.339575+00:00",
+      "api_path": "/manufacturers/4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 855,
+      "sha256": "c51e489848aaf0f86f5634497fc6bb21d6f2c05628996113f6efb020b952b57f",
+      "at_utc": "2026-11-26T19:41:37.611154+00:00",
+      "api_path": "/manufacturers/4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_header": "en",
+      "authenticated": false
+    }
+  ],
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "source_png_not_modified": true
+}

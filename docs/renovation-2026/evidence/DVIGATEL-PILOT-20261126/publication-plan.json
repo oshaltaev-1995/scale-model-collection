@@ -1,0 +1,364 @@
+{
+  "schema": "oma-dvigatel-publication-field-plan-v1",
+  "prepared_at_utc": "2026-11-26T19:19:20.072416+00:00",
+  "mode": "PROPOSAL_ONLY_NO_PRODUCTION_MUTATIONS",
+  "current_user_authorized_production_publication": true,
+  "source_archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+  "source_assignment_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/CODEX_TASK.md",
+  "language_values_are_proposed_translations": true,
+  "canonical_identifiers_must_be_resolved_against_live_database": true,
+  "manufacturer": {
+    "plan_ref": "dvigatel-leningrad",
+    "operation_intent": "Reuse a matching existing manufacturer and UUID; create only if actually absent.",
+    "catalogue_fields": {
+      "name": "Двигатель (Ленинград)",
+      "name_ru": "Двигатель (Ленинград)",
+      "name_en": "Dvigatel (Leningrad)",
+      "display_name_ru": "Двигатель",
+      "display_name_en": "Dvigatel",
+      "description_ru": "Ленинградский завод «Двигатель» выпускал модели автомобилей РАФ и ГАЗ в масштабе 1:43.",
+      "description_en": "The Dvigatel factory in Leningrad produced 1:43 scale models of RAF and GAZ vehicles."
+    },
+    "evidence_references": [
+      {
+        "source_id": "LMCC",
+        "url": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323",
+        "title": "Львовский клуб коллекционеров: завод Двигатель, четыре семейства и изменения",
+        "source_type": "COLLECTOR_FORUM",
+        "independence_group": "LMCC_COLLECTORS",
+        "access_level": "SEARCH_INDEX"
+      },
+      {
+        "source_id": "ANTITREND",
+        "url": "https://antitrend143.wixsite.com/automodels/blank-gfr5w",
+        "title": "Антитренд-коллекция: Двигатель, 4 модели, фотографии экземпляров",
+        "source_type": "COLLECTOR_PHOTO_ALBUM",
+        "independence_group": "ANTITREND",
+        "access_level": "FULL_TEXT"
+      },
+      {
+        "source_id": "DRIVER",
+        "url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+        "title": "43Форум: список DRIVER, производственная хронология и особенности",
+        "source_type": "COLLECTOR_REFERENCE",
+        "independence_group": "DRIVER_RESEARCH",
+        "access_level": "SEARCH_INDEX"
+      }
+    ],
+    "logo": {
+      "source_path": "/Users/olegshaltaev/Desktop/Каталог/Новые датасеты с лого/Лого/двигатель.png",
+      "source_sha256": "708a4247236eeb061d38baae13b47ee6db4113602d0c95553d584a21cbb3d7f3",
+      "declared_media_type": "image/png",
+      "user_supplied": true,
+      "original_must_remain_unchanged": true,
+      "publication_via_existing_logo_pipeline": true
+    },
+    "source_certainty_internal": "Derived from the supplied collector-research dataset; no exact factory opening/closure dates asserted."
+  },
+  "items": [
+    {
+      "research_candidate_id": "DVG-C0001",
+      "operation_intent": "Publish this base family only if no same-manufacturer/prototype/modification card already exists; preserve any existing UUID.",
+      "catalogue_fields": {
+        "manufacturer_ref": "dvigatel-leningrad",
+        "brand_lookup": {
+          "name_ru": "РАФ",
+          "name_en": "RAF"
+        },
+        "name_ru": "РАФ-977ДМ «Латвия»",
+        "name_en": "RAF-977DM “Latvija”",
+        "description_ru": "Модель пассажирского микроавтобуса РАФ-977ДМ «Латвия» в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+        "description_en": "A 1:43 scale model of the RAF-977DM “Latvija” passenger minibus, produced by the Dvigatel factory in Leningrad.",
+        "scale_lookup": {
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "colour_name": null
+      },
+      "body_classification": {
+        "ru": "пассажирский микроавтобус",
+        "en": "passenger minibus"
+      },
+      "source_research_status": "REVIEW",
+      "source_release_status": "SERIES_PRODUCED",
+      "evidence_references": [
+        {
+          "source_id": "LMCC",
+          "url": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323",
+          "title": "Львовский клуб коллекционеров: завод Двигатель, четыре семейства и изменения",
+          "source_type": "COLLECTOR_FORUM",
+          "independence_group": "LMCC_COLLECTORS",
+          "access_level": "SEARCH_INDEX"
+        },
+        {
+          "source_id": "ANTITREND",
+          "url": "https://antitrend143.wixsite.com/automodels/blank-gfr5w",
+          "title": "Антитренд-коллекция: Двигатель, 4 модели, фотографии экземпляров",
+          "source_type": "COLLECTOR_PHOTO_ALBUM",
+          "independence_group": "ANTITREND",
+          "access_level": "FULL_TEXT"
+        },
+        {
+          "source_id": "DRIVER",
+          "url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+          "title": "43Форум: список DRIVER, производственная хронология и особенности",
+          "source_type": "COLLECTOR_REFERENCE",
+          "independence_group": "DRIVER_RESEARCH",
+          "access_level": "SEARCH_INDEX"
+        }
+      ],
+      "observation_ids": [
+        "DVG-O0001",
+        "DVG-O0002",
+        "DVG-O0003"
+      ],
+      "source_note_ru": "Сведения о модели основаны на коллекционерских справочниках и описаниях сохранившихся экземпляров.",
+      "source_note_en": "Model information is based on collector references and descriptions of surviving examples.",
+      "source_certainty_internal": "Base-family manufacture is supported across collector references and photographed specimens. No original factory document or factory-article authentication was supplied.",
+      "reported_article_claim_for_provenance_only": null,
+      "article_claim_status": "NO_VERIFIED_FACTORY_ARTICLE",
+      "paint_or_packaging_edition_asserted": false,
+      "historical_miniature_year_claim_for_provenance_only": "~1978–1996; отдельные сообщения 1977–1978",
+      "media_requirement": "Use only a visually compatible approved prototype illustration; compare exact modification/body configuration. Do not merge catalogue-item identities across miniature manufacturers."
+    },
+    {
+      "research_candidate_id": "DVG-C0002",
+      "operation_intent": "Publish this base family only if no same-manufacturer/prototype/modification card already exists; preserve any existing UUID.",
+      "catalogue_fields": {
+        "manufacturer_ref": "dvigatel-leningrad",
+        "brand_lookup": {
+          "name_ru": "ГАЗ",
+          "name_en": "GAZ"
+        },
+        "name_ru": "ГАЗ-АА «Полуторка»",
+        "name_en": "GAZ-AA “Polutorka”",
+        "description_ru": "Модель двухосного бортового грузовика ГАЗ-АА «Полуторка» в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+        "description_en": "A 1:43 scale model of the GAZ-AA “Polutorka” two-axle flatbed truck, produced by the Dvigatel factory in Leningrad.",
+        "scale_lookup": {
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "colour_name": null
+      },
+      "body_classification": {
+        "ru": "бортовой двухосный грузовик",
+        "en": "two-axle flatbed truck"
+      },
+      "source_research_status": "REVIEW",
+      "source_release_status": "SERIES_PRODUCED",
+      "evidence_references": [
+        {
+          "source_id": "LMCC",
+          "url": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323",
+          "title": "Львовский клуб коллекционеров: завод Двигатель, четыре семейства и изменения",
+          "source_type": "COLLECTOR_FORUM",
+          "independence_group": "LMCC_COLLECTORS",
+          "access_level": "SEARCH_INDEX"
+        },
+        {
+          "source_id": "ANTITREND",
+          "url": "https://antitrend143.wixsite.com/automodels/blank-gfr5w",
+          "title": "Антитренд-коллекция: Двигатель, 4 модели, фотографии экземпляров",
+          "source_type": "COLLECTOR_PHOTO_ALBUM",
+          "independence_group": "ANTITREND",
+          "access_level": "FULL_TEXT"
+        },
+        {
+          "source_id": "DRIVER",
+          "url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+          "title": "43Форум: список DRIVER, производственная хронология и особенности",
+          "source_type": "COLLECTOR_REFERENCE",
+          "independence_group": "DRIVER_RESEARCH",
+          "access_level": "SEARCH_INDEX"
+        }
+      ],
+      "observation_ids": [
+        "DVG-O0004",
+        "DVG-O0005",
+        "DVG-O0006"
+      ],
+      "source_note_ru": "Сведения о модели основаны на коллекционерских справочниках и описаниях сохранившихся экземпляров.",
+      "source_note_en": "Model information is based on collector references and descriptions of surviving examples.",
+      "source_certainty_internal": "Base-family manufacture is supported across collector references and photographed specimens. No original factory document or factory-article authentication was supplied.",
+      "reported_article_claim_for_provenance_only": "ЛГ-085-01-9676",
+      "article_claim_status": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "paint_or_packaging_edition_asserted": false,
+      "historical_miniature_year_claim_for_provenance_only": "1981–1996 либо ~1982–1996 по разным источникам",
+      "media_requirement": "Use only a visually compatible approved prototype illustration; compare exact modification/body configuration. Do not merge catalogue-item identities across miniature manufacturers."
+    },
+    {
+      "research_candidate_id": "DVG-C0003",
+      "operation_intent": "Publish this base family only if no same-manufacturer/prototype/modification card already exists; preserve any existing UUID.",
+      "catalogue_fields": {
+        "manufacturer_ref": "dvigatel-leningrad",
+        "brand_lookup": {
+          "name_ru": "ГАЗ",
+          "name_en": "GAZ"
+        },
+        "name_ru": "ГАЗ-ААА",
+        "name_en": "GAZ-AAA",
+        "description_ru": "Модель трёхосного бортового грузовика ГАЗ-ААА в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+        "description_en": "A 1:43 scale model of the GAZ-AAA three-axle flatbed truck, produced by the Dvigatel factory in Leningrad.",
+        "scale_lookup": {
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "colour_name": null
+      },
+      "body_classification": {
+        "ru": "бортовой трёхосный грузовик",
+        "en": "three-axle flatbed truck"
+      },
+      "source_research_status": "REVIEW",
+      "source_release_status": "SERIES_PRODUCED",
+      "evidence_references": [
+        {
+          "source_id": "LMCC",
+          "url": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323",
+          "title": "Львовский клуб коллекционеров: завод Двигатель, четыре семейства и изменения",
+          "source_type": "COLLECTOR_FORUM",
+          "independence_group": "LMCC_COLLECTORS",
+          "access_level": "SEARCH_INDEX"
+        },
+        {
+          "source_id": "ANTITREND",
+          "url": "https://antitrend143.wixsite.com/automodels/blank-gfr5w",
+          "title": "Антитренд-коллекция: Двигатель, 4 модели, фотографии экземпляров",
+          "source_type": "COLLECTOR_PHOTO_ALBUM",
+          "independence_group": "ANTITREND",
+          "access_level": "FULL_TEXT"
+        },
+        {
+          "source_id": "DRIVER",
+          "url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+          "title": "43Форум: список DRIVER, производственная хронология и особенности",
+          "source_type": "COLLECTOR_REFERENCE",
+          "independence_group": "DRIVER_RESEARCH",
+          "access_level": "SEARCH_INDEX"
+        }
+      ],
+      "observation_ids": [
+        "DVG-O0007",
+        "DVG-O0008",
+        "DVG-O0009"
+      ],
+      "source_note_ru": "Сведения о модели основаны на коллекционерских справочниках и описаниях сохранившихся экземпляров.",
+      "source_note_en": "Model information is based on collector references and descriptions of surviving examples.",
+      "source_certainty_internal": "Base-family manufacture is supported across collector references and photographed specimens. No original factory document or factory-article authentication was supplied.",
+      "reported_article_claim_for_provenance_only": "ЛГ-085-01-9920",
+      "article_claim_status": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "paint_or_packaging_edition_asserted": false,
+      "historical_miniature_year_claim_for_provenance_only": "~1984–1996",
+      "media_requirement": "Use only a visually compatible approved prototype illustration; compare exact modification/body configuration. Do not merge catalogue-item identities across miniature manufacturers."
+    },
+    {
+      "research_candidate_id": "DVG-C0004",
+      "operation_intent": "Publish this base family only if no same-manufacturer/prototype/modification card already exists; preserve any existing UUID.",
+      "catalogue_fields": {
+        "manufacturer_ref": "dvigatel-leningrad",
+        "brand_lookup": {
+          "name_ru": "ГАЗ",
+          "name_en": "GAZ"
+        },
+        "name_ru": "ГАЗ-60",
+        "name_en": "GAZ-60",
+        "description_ru": "Модель полугусеничного грузовика ГАЗ-60 в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+        "description_en": "A 1:43 scale model of the GAZ-60 half-track truck, produced by the Dvigatel factory in Leningrad.",
+        "scale_lookup": {
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "colour_name": null
+      },
+      "body_classification": {
+        "ru": "полугусеничный грузовик",
+        "en": "half-track truck"
+      },
+      "source_research_status": "REVIEW",
+      "source_release_status": "SERIES_PRODUCED",
+      "evidence_references": [
+        {
+          "source_id": "LMCC",
+          "url": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323",
+          "title": "Львовский клуб коллекционеров: завод Двигатель, четыре семейства и изменения",
+          "source_type": "COLLECTOR_FORUM",
+          "independence_group": "LMCC_COLLECTORS",
+          "access_level": "SEARCH_INDEX"
+        },
+        {
+          "source_id": "ANTITREND",
+          "url": "https://antitrend143.wixsite.com/automodels/blank-gfr5w",
+          "title": "Антитренд-коллекция: Двигатель, 4 модели, фотографии экземпляров",
+          "source_type": "COLLECTOR_PHOTO_ALBUM",
+          "independence_group": "ANTITREND",
+          "access_level": "FULL_TEXT"
+        },
+        {
+          "source_id": "DRIVER",
+          "url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+          "title": "43Форум: список DRIVER, производственная хронология и особенности",
+          "source_type": "COLLECTOR_REFERENCE",
+          "independence_group": "DRIVER_RESEARCH",
+          "access_level": "SEARCH_INDEX"
+        }
+      ],
+      "observation_ids": [
+        "DVG-O0010",
+        "DVG-O0011",
+        "DVG-O0012"
+      ],
+      "source_note_ru": "Сведения о модели основаны на коллекционерских справочниках и описаниях сохранившихся экземпляров.",
+      "source_note_en": "Model information is based on collector references and descriptions of surviving examples.",
+      "source_certainty_internal": "Base-family manufacture is supported across collector references and photographed specimens. No original factory document or factory-article authentication was supplied.",
+      "reported_article_claim_for_provenance_only": "ЛГ-085-01-9919",
+      "article_claim_status": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "paint_or_packaging_edition_asserted": false,
+      "historical_miniature_year_claim_for_provenance_only": "~1983–1996",
+      "media_requirement": "Use only a visually compatible approved prototype illustration; compare exact modification/body configuration. Do not merge catalogue-item identities across miniature manufacturers."
+    }
+  ],
+  "excluded_from_publication": [
+    {
+      "candidate_id": "DVG-C0005",
+      "reason": "HOLD: 40 years of Victory packaging does not establish a distinct factory miniature edition."
+    },
+    {
+      "candidate_id": "DVG-C0006",
+      "reason": "HOLD: white Road of Life edition has only one collector-video description, no authenticated original."
+    },
+    {
+      "plan_id": "DVG-PL001",
+      "reason": "RAF-977EM announced; serial model release not established."
+    },
+    {
+      "plan_id": "DVG-PL002",
+      "reason": "RAF-977IM announced; micro-batch speculation is not confirmed production."
+    }
+  ],
+  "never_promote_to_additional_cards": [
+    "31 technical features",
+    "16 packaging records",
+    "Cross-brand conversions or finished LOMO-AVM/NONO/RAZUM models"
+  ],
+  "provenance_fields_are_internal_and_not_public_copy": true
+}

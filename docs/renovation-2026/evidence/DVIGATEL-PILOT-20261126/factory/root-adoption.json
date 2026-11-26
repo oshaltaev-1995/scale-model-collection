@@ -1,0 +1,86 @@
+{
+  "at_utc": "2026-11-26T19:30:39.675231+00:00",
+  "target_item_id": "d4313250-192d-4885-a831-b64481f09374",
+  "decisions": [
+    {
+      "candidate": "GAZ60-a1-native.png",
+      "sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+      "root_decision": "HOLD_DO_NOT_PUBLISH",
+      "technical_hard_gates": "PASS",
+      "reasons": [
+        "Foreground width82.29% is materially larger than accepted camera/frame anchor66.67%; root requests69–72%width with real truck geometry preserved.",
+        "Visible ribbed side-chain guard should show raised central drive-case boss interrupting side ribs as in the two reviewed period photos; a1 outer guard face does not represent that visible feature clearly."
+      ],
+      "authorized_correction_calls": 1,
+      "source_file_immutable": true,
+      "image_uploaded_to_production": false
+    },
+    {
+      "candidate": "GAZ60-a2-native.png",
+      "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "root_decision": "HOLD_FRAMING_ONLY",
+      "factual_qa": "PASS outer drive cover corrected",
+      "technical_hard_gates": "PASS",
+      "reason": "Exact sourcebbox960x480=62.50%width/46.88%height; requestonefinalnativeframingcorrection +12%linearvehiclerendering to~70.0%/52.5% while preservingtruegeometry.",
+      "authorized_correction_calls": 1,
+      "source_file_immutable": true,
+      "image_uploaded_to_production": false
+    },
+    {
+      "at_utc": "2026-11-26T19:48:14.083863+00:00",
+      "candidate": "GAZ60-a3-native.png",
+      "sha256": "fcb835ec721204b161a3c9014585e59832084a3347da09c06cc5c13cafb108a8",
+      "root_decision": "NOT_SELECTED_FRAMING_ADVISORY",
+      "actual_foreground_percent": [
+        79.17,
+        57.81
+      ],
+      "technical_factual_camera": "PASS",
+      "reason": "A3 overshot requested linear enlargement; width farther from accepted camera anchor. Native retained unchanged, not uploaded."
+    },
+    {
+      "at_utc": "2026-11-26T19:48:14.084357+00:00",
+      "candidate": "GAZ60-a2-native.png",
+      "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "root_decision": "ADOPTED_WITH_DOCUMENTED_VEHICLE_FRAMING_EXCEPTION",
+      "supersedes": "A2 temporary framing-only HOLD; the factual correction already passed. Explicit fresh root selection resolves that advisory hold, rather than relying on an older PASS.",
+      "actual_foreground_bbox": [
+        296,
+        288,
+        1256,
+        768
+      ],
+      "actual_foreground_percent": [
+        62.5,
+        46.88
+      ],
+      "numerical_target_pass": false,
+      "hard_technical_gates": "PASS",
+      "independent_factual_qa": "PASS",
+      "manual_camera_scene_qa": "PASS",
+      "reason": "Select A2 as the closest native composition to the accepted Katyusha camera/width after three bounded native attempts. Its long low half-track truck remains complete and centred with generous balanced margins; actual foreground62.50%width/46.88%height is below the requested69–72%/50–54%. Canonical v2 numeric framing bands are advisory for ordinary passenger cars and permit explicit vehicle-type/manual review. This is a documented editorial framing exception, NOT a numeric-target PASS. Facts, canvas, opacity, background, camera, complete silhouette and no-clipping gates passed independent reviews. No raster normalization or further generation is used.",
+      "publication_granularity": "base_vehicle",
+      "transforms": [],
+      "image_uploaded_to_production": false
+    }
+  ],
+  "blocked_publication_sha256": [
+    "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4"
+  ],
+  "temporary_block_resolution": {
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "resolved_by": "Explicit root editorial selection under canonical v2 advisory/vehicle-type rule",
+    "hard_identity_rejection_reversed": false
+  },
+  "selected_master": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "target_item_id": "d4313250-192d-4885-a831-b64481f09374",
+    "status": "PUBLISHED_EXACT_NATIVE_A2_WITH_FRAMING_EXCEPTION",
+    "calls_total": 3,
+    "new_calls_authorized": 0,
+    "media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+    "image_uploaded_to_production": true,
+    "published_at_observed_utc": "2026-11-26T19:52:50.356392+00:00"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "DVIGATEL_PUBLIC_PROTOTYPE_DONOR_VISUAL_AUDIT_V1",
+  "at_utc": "2026-11-26T19:15:33.898892+00:00",
+  "scope": "Read-only existing public prototype image audit for four Dvigatel BASE_MODEL records. No generation, upload, registration, reuse, suitability, publication or production write performed.",
+  "contract": {
+    "id": "catalogue-illustration-visual-standard-v2",
+    "checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+    "native_canvas": [
+      1536,
+      1024
+    ],
+    "native_format": "opaque PNG",
+    "background": "#F3EAD8",
+    "orientation": "nose LEFT, rear RIGHT, moderate front three-quarter at approximately headlamp height",
+    "camera_anchor_inspected": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/working-context/working/quality-anchors/01-KATYUSHA-APPROVED-ANGLE.png",
+    "camera_anchor_sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "do_not_invent": "No universal numeric camera angle or vehicle scale percentages beyond established advisory calibration."
+  },
+  "cohort": [
+    {
+      "candidate_id": "DVG-C0001",
+      "prototype": "РАФ-977ДМ «Латвия» passenger minibus",
+      "recommendation": "REUSE_CANDIDATE_PENDING_NATIVE_RIGHTS_AND_TARGET_SUITABILITY",
+      "donors": [
+        {
+          "item_id": "036c8e10-f92b-4018-b990-2cd49c823211",
+          "media_id": "a69b48e1-7340-52f9-9249-c1b0c8a43199",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/036c8e10-f92b-4018-b990-2cd49c823211.webp",
+          "bytes": 24508,
+          "sha256": "6a0cfc517b1e00b37ea137c5e04cfaa6b6d7b13180c0b13e025cfacf81b5afee",
+          "name": "RAF-977DM «Latvija»",
+          "maker": "DeAgostini",
+          "series": "Auto Legends of the USSR",
+          "issue": "47",
+          "article": null,
+          "prototype": null,
+          "colour": null,
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/036c8e10-f92b-4018-b990-2cd49c823211"
+        },
+        {
+          "item_id": "3f612dbc-3ee5-5102-be47-a304e9a86a20",
+          "media_id": "73cd0a32-e4e2-5e8b-a1fe-c40fa3df3a10",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/3f612dbc-3ee5-5102-be47-a304e9a86a20.webp",
+          "bytes": 24508,
+          "sha256": "6a0cfc517b1e00b37ea137c5e04cfaa6b6d7b13180c0b13e025cfacf81b5afee",
+          "name": "РАФ-977ДМ «Латвия»",
+          "maker": "DeAgostini",
+          "series": "The Best of Auto Legends of the USSR",
+          "issue": "98",
+          "article": null,
+          "prototype": "РАФ-977ДМ «Латвия»",
+          "colour": null,
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/3f612dbc-3ee5-5102-be47-a304e9a86a20"
+        }
+      ],
+      "visual_review": "Full passenger minibus, three large passenger-side window sections on the visible long side, front passenger-cab geometry consistent with DM donor identity, no ambulance cross, police/taxi lamps or service graphics; teal body and cream roof. Complete nose-left vehicle, restrained ivory studio, moderate front three-quarter. Both public donor rasters are byte-identical.",
+      "variant_limit": "Base prototype illustration only. Dataset has multiple unenumerated factory colours; this does not authenticate a teal/cream miniature factory edition. RAF-977D, V, EM, IM and route-taxi donors are not interchangeable."
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "prototype": "ГАЗ-АА two-axle open flatbed",
+      "recommendation": "REUSE_CANDIDATE_PENDING_NATIVE_RIGHTS_AND_TARGET_SUITABILITY",
+      "donors": [
+        {
+          "item_id": "592949e9-bf89-4089-9ea1-bf21134d9a58",
+          "media_id": "8a9b4ad8-7496-59c8-a6bd-785e42798ff7",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/592949e9-bf89-4089-9ea1-bf21134d9a58.webp",
+          "bytes": 29346,
+          "sha256": "3da7ad80898822cd2f2712abaf4dd4e1232989834acb47c33ffa2f6a6df8fe14",
+          "name": "GAZ-AA",
+          "maker": "DeAgostini",
+          "series": "Auto Legends of the USSR",
+          "issue": "79",
+          "article": null,
+          "prototype": null,
+          "colour": null,
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/592949e9-bf89-4089-9ea1-bf21134d9a58"
+        },
+        {
+          "item_id": "33dcea6c-2e19-5147-af66-0cc12dbbcdbc",
+          "media_id": "4101ff92-02c3-5225-8e35-a1be9daafce9",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/33dcea6c-2e19-5147-af66-0cc12dbbcdbc.webp",
+          "bytes": 29346,
+          "sha256": "3da7ad80898822cd2f2712abaf4dd4e1232989834acb47c33ffa2f6a6df8fe14",
+          "name": "GAZ-AA",
+          "maker": "DeAgostini",
+          "series": "The Best of Auto Legends of the USSR",
+          "issue": "58",
+          "article": null,
+          "prototype": "ГАЗ-АА",
+          "colour": null,
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/33dcea6c-2e19-5147-af66-0cc12dbbcdbc"
+        }
+      ],
+      "visual_review": "Two-axle open flatbed, full rounded front fenders, paired round headlamps, closed classic cab, no cargo canopy or specialist equipment; green cab/bed and black fenders. Complete nose-left vehicle, ivory studio and moderate front three-quarter. AL79 and Best58 public donor rasters are byte-identical.",
+      "variant_limit": "Do not use bread van, fire engine, canvas-top truck, commemorative edition, third rear axle or white Road-of-Life edition. Base prototype illustration does not authenticate miniature colour/artwork."
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "prototype": "ГАЗ-ААА three-axle open flatbed",
+      "recommendation": "REUSE_CANDIDATE_PENDING_NATIVE_RIGHTS_AND_TARGET_SUITABILITY",
+      "donors": [
+        {
+          "item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+          "media_id": "3353038c-b93c-53e4-8c10-309c68bb30b8",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/ab7eb349-90f1-499e-bbb7-7b1aeea2766a.webp",
+          "bytes": 23644,
+          "sha256": "43b6e2aefc55e5771ccb7931fbfb46bd9408af4ba52fd35d0c2c08ce0702ad4c",
+          "name": "GAZ-AAA flatbed — matte green",
+          "maker": "Nash Avtoprom (NAP)",
+          "series": null,
+          "issue": null,
+          "article": null,
+          "prototype": "ГАЗ-ААА",
+          "colour": "зелёный матовый",
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/ab7eb349-90f1-499e-bbb7-7b1aeea2766a"
+        },
+        {
+          "item_id": "8102d202-8d69-4a8b-9505-3468d8837148",
+          "media_id": "a809d562-e17d-551a-831b-befa484074f5",
+          "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/8102d202-8d69-4a8b-9505-3468d8837148.webp",
+          "bytes": 29756,
+          "sha256": "7391664ead3fdc9010402c67498c39b2d3cd520d7759afa0eb52d72a0e85c2d8",
+          "name": "GAZ-AAA flatbed — gloss green",
+          "maker": "Nash Avtoprom (NAP)",
+          "series": null,
+          "issue": null,
+          "article": null,
+          "prototype": "ГАЗ-ААА",
+          "colour": "зелёный глянцевый",
+          "public_media_type": "prototype_illustration",
+          "granularity": "exact_modification",
+          "public_item_read_url": "https://omaverstas.com/api/v1/catalogue/items/8102d202-8d69-4a8b-9505-3468d8837148"
+        }
+      ],
+      "preferred_subject": "Ordinary green open-flatbed subject; matte-green donor is a neutral base-prototype option, gloss-green is a valid alternative pending root choice. Neither has canopy or hood-side spare-wheel racks.",
+      "visual_review": "Both show front axle plus rear tandem, open timber bed, closed cab, paired round headlights and rounded full front fenders. Nose-left complete vehicle, plain ivory studio and natural catalogue light.",
+      "rejected_donor": {
+        "item_id": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+        "media_id": "ba172223-3ce6-534f-8e8d-ff08e330f6a8",
+        "name": "GAZ-ААА - 1943 - green (NAP H282B)",
+        "reason": "Visible angular/simplified front wings, wooden/soft-top wartime cab treatment and two large spare wheels flanking the hood differ from the ordinary Dvigatel flatbed subject. Matching GAZ-AAA family name alone is insufficient."
+      }
+    },
+    {
+      "candidate_id": "DVG-C0004",
+      "prototype": "ГАЗ-60 half-track truck",
+      "recommendation": "FACTORY_NEEDED_IF_OWNER_NATIVE_LIBRARY_HAS_NO_UNPUBLISHED_EXACT_DONOR",
+      "donors": [],
+      "reason": "No GAZ-60 public donor found. A wheeled GAZ-AA/AAA cannot substitute for the rear tracked undercarriage. Vehicle is a truck, not a tank.",
+      "factual_generation_boundary": "Confirm actual full-size GAZ-60 undercarriage from primary visual references before text reconstruction. The Dvigatel miniature photograph shows a simplified model mechanism and must not dictate toy-like full-size track geometry."
+    }
+  ],
+  "additional_gaz60_query_results": [
+    {
+      "q": "GAZ-60",
+      "url": "https://omaverstas.com/api/v1/catalogue/items?q=GAZ-60&page_size=100",
+      "total": 0,
+      "matching_items": []
+    },
+    {
+      "q": "ГАЗ 60",
+      "url": "https://omaverstas.com/api/v1/catalogue/items?q=%D0%93%D0%90%D0%97+60&page_size=100",
+      "total": 0,
+      "matching_items": []
+    },
+    {
+      "q": "GAZ60",
+      "url": "https://omaverstas.com/api/v1/catalogue/items?q=GAZ60&page_size=100",
+      "total": 0,
+      "matching_items": []
+    }
+  ],
+  "evidence": {
+    "public_query_summary": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/candidate-query-summary.json",
+    "public_gallery_receipt": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/downloaded-public-donor-images.json",
+    "factual_photo_receipt": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/reference-images-facts-only.json",
+    "facts_source_page": "https://www.gamas43.com/Dvigatel/Dvigatel.htm",
+    "facts_photo_credits": "Photographs displayed on source page carry VITBER credit. Used only for internal visual facts/QA, not as authorised image-generation input."
+  },
+  "critical_limits": [
+    "Only public registered WebP gallery derivatives were downloaded and visually inspected (960x640); original opaque native PNG canvas, original SHA, source rights/lineage and blocked-SHA status require the supported Owner/native-media inspection before reuse.",
+    "Do not upload these 960px gallery files as new 1536px native masters or invent native provenance. Use supported existing-source reuse or obtain its exact own native original.",
+    "Each Dvigatel target needs its own explicit selection/suitability/publication checkpoint and current lock checks; existing donor publication is not target publication.",
+    "Unknown miniature paint details remain unknown. A prototype illustration must not claim to be an exact photograph of Dvigatel miniature paint/packaging.",
+    "DVG-C0005 and DVG-C0006 commemorative hypotheses are excluded.",
+    "Foreign reference photographs are FACTS/QA ONLY, with zero conditioning permission inferred."
+  ]
+}

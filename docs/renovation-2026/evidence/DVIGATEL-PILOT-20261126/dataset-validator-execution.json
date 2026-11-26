@@ -1,0 +1,11 @@
+{
+  "schema": "dvigatel-provided-validator-execution-v1",
+  "at_utc": "2026-11-26T19:54:30.390392+00:00",
+  "script_sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+  "static_review": "dataset-validator-static-review.json",
+  "exit_code": 0,
+  "stdout": "PASS: 6 candidates, 56 observations, 31 features, 22 sources, 2 unreleased; SHA256 verified\n",
+  "stderr": "",
+  "status": "PASS",
+  "rerun_purpose": "Persist exact successful validator output for final evidence after prior execution; no production mutation."
+}

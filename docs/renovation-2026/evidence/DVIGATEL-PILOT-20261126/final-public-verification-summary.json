@@ -1,0 +1,885 @@
+{
+  "schema": "dvigatel-anonymous-public-verification-v1",
+  "started_at_utc": "2026-11-26T19:52:50.613724+00:00",
+  "mode": "final",
+  "method": "HTTPS GET with X-OMA-Locale ru/en; no cookies or Authorization",
+  "direct_db_access": false,
+  "production_mutations": false,
+  "signed_urls_persisted": false,
+  "public_baseline_sha256": "52c9026ea2546c76b3bfde7968211b355c401a1ca142ede0e19d5e19e78fed90",
+  "input_receipt_sha256": {
+    "ledger": "446ab6fa2d1f7f83bd7274587866c5e80f2113653b2710daf898aaf08f10d623",
+    "plan": "8e3ca9732f3132b97bdb61e2393240fec63fae05185dbfa045bb9692674d376e",
+    "research_audit": "fef7cc739ea2b12ae1395effe6052b206c2154a49ab90fdb83aa02b13e220412",
+    "donors": "3e143d793be5f1aebbb7cef967f37585ef7da88d9480df19cf448cb20c8062f8"
+  },
+  "source_archive_preservation": {
+    "archive_path": "/Users/olegshaltaev/Desktop/Каталог/Новые датасеты с лого/Датасеты по производителям/DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.zip",
+    "archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+    "validator_archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATE_DATASET.py",
+    "validator_sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+    "extracted_validator_sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+    "unchanged": true,
+    "validator_executed_by_this_verifier": false
+  },
+  "coverage_limits": [
+    "Public CatalogueItemResponse exposes localized item name but no item description fields. Item RU/EN descriptions require separate actual Owner UI evidence.",
+    "Public /catalogue/items exposes gallery derivatives; item detail exposes detail derivatives. Thumbnail grants are only exposed through authenticated routes; this anonymous script does not invent a thumbnail URL or claim to decode it.",
+    "Original-media SHA is recorded from actual Owner UI in the mutation ledger; this script independently checks exact local PNG bytes and public derivative bodies, not an anonymous original-media endpoint.",
+    "The public generic manufacturer list excludes grouped makers; twelve known baseline maker UUIDs plus the new UUID are thirteen observed entities, not an exhaustive private-database count."
+  ],
+  "item_descriptions": {
+    "status": "NOT_EXPOSED_PUBLIC_API",
+    "requires_actual_owner_ui_witness": true
+  },
+  "thumbnail_derivatives": {
+    "status": "NOT_EXPOSED_ANONYMOUS_CATALOGUE_API",
+    "expected_worker_dimensions": [
+      320,
+      213
+    ],
+    "bodies_decoded_by_this_script": false
+  },
+  "items": [
+    {
+      "candidate_id": "DVG-C0001",
+      "item_id": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "expected_media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+      "ledger_owner_ui_recorded_original_sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+      "exact_local_master": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-47-v2.png",
+        "sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+        "comparison_scope": "Exact local PNG against Owner-UI-recorded original SHA in ledger; anonymous API does not expose stored original SHA."
+      },
+      "locales": {
+        "ru": {
+          "title": "РАФ-977ДМ «Латвия»",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "00b0f2e8-4366-4ba8-a8fe-790b2fcbd43c",
+          "brand_canonical_name": "РАФ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        },
+        "en": {
+          "title": "RAF-977DM “Latvija”",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "00b0f2e8-4366-4ba8-a8fe-790b2fcbd43c",
+          "brand_canonical_name": "РАФ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        }
+      },
+      "public_derivatives": {
+        "gallery": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 24508,
+          "sha256": "6a0cfc517b1e00b37ea137c5e04cfaa6b6d7b13180c0b13e025cfacf81b5afee",
+          "at_utc": "2026-11-26T19:52:53.046871+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        },
+        "detail": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 47816,
+          "sha256": "63272996b90560f9718c247f02c7197483701bb19655f3e0d176583b26b38847",
+          "at_utc": "2026-11-26T19:52:53.693308+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        }
+      },
+      "PNG_to_WebP_hash_equality_tested": false,
+      "status": "PASS_AVAILABLE_PUBLIC_FIELDS_AND_DERIVATIVE_BODIES"
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "item_id": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "expected_media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+      "ledger_owner_ui_recorded_original_sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+      "exact_local_master": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/masters/normalized-79-8aa6d0f2840a-canvas1.png",
+        "sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+        "comparison_scope": "Exact local PNG against Owner-UI-recorded original SHA in ledger; anonymous API does not expose stored original SHA."
+      },
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-АА «Полуторка»",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        },
+        "en": {
+          "title": "GAZ-AA “Polutorka”",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        }
+      },
+      "public_derivatives": {
+        "gallery": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 29346,
+          "sha256": "3da7ad80898822cd2f2712abaf4dd4e1232989834acb47c33ffa2f6a6df8fe14",
+          "at_utc": "2026-11-26T19:52:54.790617+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        },
+        "detail": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 67444,
+          "sha256": "8af72db77c8109844f0a7e70dd1ca142ea6e31d6b48755135119b6925f9e4d03",
+          "at_utc": "2026-11-26T19:52:55.590058+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        }
+      },
+      "PNG_to_WebP_hash_equality_tested": false,
+      "status": "PASS_AVAILABLE_PUBLIC_FIELDS_AND_DERIVATIVE_BODIES"
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "item_id": "feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "expected_media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+      "ledger_owner_ui_recorded_original_sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+      "exact_local_master": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/identity8/GAP021-nov22-a3-native.png",
+        "sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+        "comparison_scope": "Exact local PNG against Owner-UI-recorded original SHA in ledger; anonymous API does not expose stored original SHA."
+      },
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-ААА",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        },
+        "en": {
+          "title": "GAZ-AAA",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        }
+      },
+      "public_derivatives": {
+        "gallery": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 23644,
+          "sha256": "43b6e2aefc55e5771ccb7931fbfb46bd9408af4ba52fd35d0c2c08ce0702ad4c",
+          "at_utc": "2026-11-26T19:52:56.795706+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        },
+        "detail": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 50974,
+          "sha256": "6c5b616af210165cc3576f6ae4dd8cef5376a6e0035cd2114dcc8f453fdaa190",
+          "at_utc": "2026-11-26T19:52:57.373623+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        }
+      },
+      "PNG_to_WebP_hash_equality_tested": false,
+      "status": "PASS_AVAILABLE_PUBLIC_FIELDS_AND_DERIVATIVE_BODIES"
+    },
+    {
+      "candidate_id": "DVG-C0004",
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "expected_media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+      "ledger_owner_ui_recorded_original_sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "exact_local_master": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+        "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+        "comparison_scope": "Exact local PNG against Owner-UI-recorded original SHA in ledger; anonymous API does not expose stored original SHA."
+      },
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-60",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        },
+        "en": {
+          "title": "GAZ-60",
+          "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+          "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "brand_canonical_name": "ГАЗ",
+          "scale_denominator": 43,
+          "asserted_null_fields": [
+            "series",
+            "article_number",
+            "issue_number",
+            "colour_name",
+            "release_date",
+            "prototype_production_years",
+            "merged_into_id",
+            "merged_at"
+          ],
+          "primary_media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "item_description_keys_actually_present": []
+        }
+      },
+      "public_derivatives": {
+        "gallery": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 22418,
+          "sha256": "8ec5c6cf0887315b4dfe55305eaf7151f14e31deb1c10eeaad94d2f1e55253ed",
+          "at_utc": "2026-11-26T19:52:58.473768+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        },
+        "detail": {
+          "http_status": 200,
+          "content_type": "image/webp",
+          "bytes": 47234,
+          "sha256": "40cf11b25459e462624feab6c59a2d6338651751b70fcc71df565fa4c1f3cc62",
+          "at_utc": "2026-11-26T19:52:59.256675+00:00",
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "decoded": true,
+          "signed_url_persisted": false
+        }
+      },
+      "PNG_to_WebP_hash_equality_tested": false,
+      "status": "PASS_AVAILABLE_PUBLIC_FIELDS_AND_DERIVATIVE_BODIES"
+    }
+  ],
+  "manufacturer": {
+    "ru": {
+      "id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name": "Двигатель",
+      "description": "Ленинградский завод «Двигатель» выпускал модели автомобилей РАФ и ГАЗ в масштабе 1:43.",
+      "item_count": 4,
+      "logo_present": true
+    },
+    "en": {
+      "id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name": "Dvigatel",
+      "description": "The Dvigatel factory in Leningrad produced 1:43 scale models of RAF and GAZ vehicles.",
+      "item_count": 4,
+      "logo_present": true
+    }
+  },
+  "request_receipts": [
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 8195,
+      "sha256": "e19873d02b74b3c887a5573991f6736a87e4df45eb71806ed782831bdcd72281",
+      "at_utc": "2026-11-26T19:52:50.972321+00:00",
+      "api_path": "/items?manufacturer_id=4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3&page_size=100",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 946,
+      "sha256": "47d7e29f5966dcf788294eba1fd9aa0a2d5e0c347bcb05565d738ac55516063f",
+      "at_utc": "2026-11-26T19:52:51.262324+00:00",
+      "api_path": "/manufacturers/4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 7773,
+      "sha256": "f189eae262fc274d5f77f1df85c41b365b7eba191e619fc123240eec98744587",
+      "at_utc": "2026-11-26T19:52:51.549824+00:00",
+      "api_path": "/items?manufacturer_id=4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3&page_size=100",
+      "locale_header": "en",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 855,
+      "sha256": "9cb7897c21ab31ebe8f24134cdc4e7c7fb97e6a0ea091aa2dc5ed26ee5156167",
+      "at_utc": "2026-11-26T19:52:51.852221+00:00",
+      "api_path": "/manufacturers/4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_header": "en",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2058,
+      "sha256": "81eba85a8f4b186ed6003e28e9b312f894374689a4aeaba3a127e50ad19e99fd",
+      "at_utc": "2026-11-26T19:52:52.094029+00:00",
+      "api_path": "/items/8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1951,
+      "sha256": "e491553874e993a589177e4e81d7cc05420048a1f3f0a3bebc45e0489bc5ceef",
+      "at_utc": "2026-11-26T19:52:52.502846+00:00",
+      "api_path": "/items/8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "locale_header": "en",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2061,
+      "sha256": "a7885549255e4d2d6370a87509a15e855b8fee8ad9dc754b0d7b2eb118b9c4f0",
+      "at_utc": "2026-11-26T19:52:53.972233+00:00",
+      "api_path": "/items/0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1946,
+      "sha256": "fd7b4eda111a40dc69c260886f1b262695bae96970b33bbb632d4cb49c08f1f3",
+      "at_utc": "2026-11-26T19:52:54.262218+00:00",
+      "api_path": "/items/0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "locale_header": "en",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2021,
+      "sha256": "e1b2618d599084e7146ccb5cd7e3383a89b873c5044fd5d7785ea17989a96877",
+      "at_utc": "2026-11-26T19:52:55.944363+00:00",
+      "api_path": "/items/feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1918,
+      "sha256": "64d7758795b2dcaf731c75cfa6fad138c347025e423062ea5221125411f4947b",
+      "at_utc": "2026-11-26T19:52:56.202622+00:00",
+      "api_path": "/items/feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "locale_header": "en",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2009,
+      "sha256": "7d082feb00cb3c5799e325d16b77afc7ba7b39b92b77440ce4193dfb5f866a36",
+      "at_utc": "2026-11-26T19:52:57.690720+00:00",
+      "api_path": "/items/d4313250-192d-4885-a831-b64481f09374",
+      "locale_header": "ru",
+      "authenticated": false
+    },
+    {
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1912,
+      "sha256": "1e7ccfd2f5bd6e360076bb68eb88228bb97c4f8338acaf47c49115bb77e31722",
+      "at_utc": "2026-11-26T19:52:58.012777+00:00",
+      "api_path": "/items/d4313250-192d-4885-a831-b64481f09374",
+      "locale_header": "en",
+      "authenticated": false
+    }
+  ],
+  "logo": {
+    "status": "PASS",
+    "variants": {
+      "ru": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "bytes": 57696,
+        "sha256": "d1de46b96b7ab0e2dbb7777845ecb483b8edcf9cc51c8b6a625cff3675f8d277",
+        "at_utc": "2026-11-26T19:52:59.833065+00:00",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          616
+        ],
+        "mode": "RGBA",
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "decoded": true,
+        "signed_url_persisted": false
+      },
+      "en": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "bytes": 57696,
+        "sha256": "d1de46b96b7ab0e2dbb7777845ecb483b8edcf9cc51c8b6a625cff3675f8d277",
+        "at_utc": "2026-11-26T19:53:00.554761+00:00",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          616
+        ],
+        "mode": "RGBA",
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "decoded": true,
+        "signed_url_persisted": false
+      }
+    },
+    "same_entity_logo_for_ru_en": true
+  },
+  "global_public_census": {
+    "status": "PASS",
+    "is_atomic_database_snapshot": false,
+    "total": 1247,
+    "old_ids_preserved": 1243,
+    "added_item_ids": [
+      "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "d4313250-192d-4885-a831-b64481f09374",
+      "feebb3fe-753e-4a05-b98f-b9e12e1aa087"
+    ],
+    "unexpected_added_or_removed_ids": [],
+    "changed_old_stable_fields": [],
+    "compared_old_fields": [
+      "id",
+      "manufacturer_id",
+      "manufacturer_name",
+      "series_id",
+      "title",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "scale_id",
+      "scale_display_name",
+      "aliases",
+      "primary_media_id",
+      "content_kind",
+      "prototype_granularity"
+    ],
+    "primary_media_reference_count": 1244,
+    "inherited_missing_primary_ids_unchanged": [
+      "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+      "f632f813-0e4c-4219-b165-f916f8f49230"
+    ],
+    "known_published_manufacturer_entities_before": 12,
+    "known_published_manufacturer_entities_after": 13,
+    "owner_all_state_manufacturer_inventory_verified_by_this_public_script": false,
+    "request_receipts": [
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 237729,
+        "sha256": "09e4d2826decafd61b5e49f3ecb8825afc4cf75925fae874328ead5b774ed2da",
+        "at_utc": "2026-11-26T19:53:01.329595+00:00",
+        "api_path": "/items?page=1&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 233879,
+        "sha256": "e279308e6a4f8e27140c67038cdb0ae0352baa9ebe74599ba64bb45830eb0a21",
+        "at_utc": "2026-11-26T19:53:02.398790+00:00",
+        "api_path": "/items?page=2&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 232100,
+        "sha256": "5f85646dc897cf3f234e4987b64a2a3cee642b382b19868b45d8ea8fd2236050",
+        "at_utc": "2026-11-26T19:53:02.179445+00:00",
+        "api_path": "/items?page=3&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 233263,
+        "sha256": "d0d96582d7c65a2989713e9ed3956c643abf7560c849aa552e3d76fc68244b30",
+        "at_utc": "2026-11-26T19:53:02.079637+00:00",
+        "api_path": "/items?page=4&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 233503,
+        "sha256": "9614fc051f4e88bbb0f97a1b97adeae36182cde308c992882933eede2edf6c8e",
+        "at_utc": "2026-11-26T19:53:02.298445+00:00",
+        "api_path": "/items?page=5&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 233736,
+        "sha256": "ca0b713c15a3a8ebb49a3c5e49ea1023732b941cc450881603c1b390cc41820d",
+        "at_utc": "2026-11-26T19:53:02.999239+00:00",
+        "api_path": "/items?page=6&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 207299,
+        "sha256": "4bbfb69b0b0d2a2b9140e80092bda65b12138b36c6f5b8f128741367b5eaf5a6",
+        "at_utc": "2026-11-26T19:53:02.954907+00:00",
+        "api_path": "/items?page=7&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 192834,
+        "sha256": "7b08986d089c996c74c7b47df7e99a9f13238aa625e365b4bb2992b85982ded4",
+        "at_utc": "2026-11-26T19:53:03.028486+00:00",
+        "api_path": "/items?page=8&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 193631,
+        "sha256": "2f41a6e67a9b4d2ebadc7aafc95f939484ad62fd94796f29351026369fe5771d",
+        "at_utc": "2026-11-26T19:53:03.227568+00:00",
+        "api_path": "/items?page=9&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 192032,
+        "sha256": "5abb7d30dee7d70658deda6b0ac8a8abf44ef5ece27fb41f68ef89e12c98b568",
+        "at_utc": "2026-11-26T19:53:03.611488+00:00",
+        "api_path": "/items?page=10&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 192048,
+        "sha256": "5eda001de873fbae8aa435ddf5932be35639afd65b20b55d04a984c39331cd84",
+        "at_utc": "2026-11-26T19:53:03.902245+00:00",
+        "api_path": "/items?page=11&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 193035,
+        "sha256": "e762daa69ae2e309d541eef4d36c099d4e8fbe6542081683dd942b849d7cac19",
+        "at_utc": "2026-11-26T19:53:03.789223+00:00",
+        "api_path": "/items?page=12&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 85257,
+        "sha256": "419b9cc1b22686970b89d6ee124e7d45c96cea0dfd405d969b85be31523a54d0",
+        "at_utc": "2026-11-26T19:53:03.914312+00:00",
+        "api_path": "/items?page=13&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      },
+      {
+        "http_status": 200,
+        "content_type": "application/json",
+        "bytes": 237729,
+        "sha256": "61b36600031d56640a0ce6e7941e2befd7676094c3448793a222b2dd587be304",
+        "at_utc": "2026-11-26T19:53:04.675376+00:00",
+        "api_path": "/items?page=1&page_size=100",
+        "locale_header": "en",
+        "authenticated": false
+      }
+    ]
+  },
+  "completed_at_utc": "2026-11-26T19:53:04.682757+00:00",
+  "verified_published_target_count": 4,
+  "not_yet_checked_candidates": [],
+  "status": "PASS_PUBLIC_SCOPE",
+  "full_original_receipt": {
+    "sha256": "1e23f2a02d2fd79a5a3be58ffd5c7bd9063242f7df5efa68fc81d858c4bbc2fd",
+    "local_work_receipt": "work/dvigatel-pilot-20261126/final-public-verification.json",
+    "only_omitted_field": "global_public_census.items; 1247 public metadata rows retained in original local receipt"
+  }
+}

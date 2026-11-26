@@ -1,0 +1,2 @@
+# Preserve the audited CSV bytes and their recorded SHA-256 values.
+reconciliation-reports/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

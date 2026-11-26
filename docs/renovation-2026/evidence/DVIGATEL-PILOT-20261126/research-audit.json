@@ -1,0 +1,552 @@
+{
+  "schema": "oma-dvigatel-research-readonly-audit-v1",
+  "at_utc": "2026-11-26T19:14:32.884367+00:00",
+  "archive": "/Users/olegshaltaev/Desktop/Каталог/Новые датасеты с лого/Датасеты по производителям/DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.zip",
+  "archive_bytes": 90729,
+  "archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+  "source_archive_unchanged": true,
+  "declared_sha256_members_verified": 19,
+  "checksum_checks": [
+    {
+      "file": "CODEX_TASK.md",
+      "sha256": "16f94fe2db3405a4027bfe6a4543c639a59efde6c68d3f0ec4cc3c78115e03f1",
+      "match": true
+    },
+    {
+      "file": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.xlsx",
+      "sha256": "4b95243865dab40a33fe2e05504166a3ebe4af0dd2865d043c456fc92a5c3b42",
+      "match": true
+    },
+    {
+      "file": "README.md",
+      "sha256": "07811b9629239412da16c3945aa67bf227abe8a0fe57d28fe69b5d91ec5bb1cc",
+      "match": true
+    },
+    {
+      "file": "SOURCE_CAPTURE_METHOD.md",
+      "sha256": "f6d419ac6497dd74734627b63b2256a80417f8b1e73b080279377b00eb6cb9a3",
+      "match": true
+    },
+    {
+      "file": "VALIDATE_DATASET.py",
+      "sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+      "match": true
+    },
+    {
+      "file": "VALIDATION_REPORT.md",
+      "sha256": "f797e678a0a1e96ab1cb4236444aed8efeb8230232c3db5b9f6e3e5878db164b",
+      "match": true
+    },
+    {
+      "file": "dvigatel_candidates.csv",
+      "sha256": "8267f34463bba6f33ad3e63da608d9167ed7e293cf7eea7da2eed87b5d505b5d",
+      "match": true
+    },
+    {
+      "file": "dvigatel_candidates.jsonl",
+      "sha256": "b5e25d9e25f3f03da483e14808eeee2cd1cd3f43f8d8e061c8342b785cbdebfb",
+      "match": true
+    },
+    {
+      "file": "dvigatel_crossbrand_exclusions.csv",
+      "sha256": "62b004682f1c2fb1313d249235567831121cc2323e875e23a870cbd4b00a1fe2",
+      "match": true
+    },
+    {
+      "file": "dvigatel_identifiers.csv",
+      "sha256": "ff74638ef687de776f43e7a2aaa1c9a24ca116b12974661c27610a04bd547e3a",
+      "match": true
+    },
+    {
+      "file": "dvigatel_issues.csv",
+      "sha256": "7a36423355a747723a19d788c2da420b25b7cf1bdcf0bf0e3d3dc49db224116a",
+      "match": true
+    },
+    {
+      "file": "dvigatel_observations.csv",
+      "sha256": "fbb7ed414369adaed3f078407e84b8d37bdedf6c72063fdd5d3120c9f2a02c7c",
+      "match": true
+    },
+    {
+      "file": "dvigatel_observations.jsonl",
+      "sha256": "ff1109b87f551900566c30dc7ec28e02ea03e02488bfd81d33da61316b5e79b5",
+      "match": true
+    },
+    {
+      "file": "dvigatel_packaging_history.csv",
+      "sha256": "62f3272e04ab893750d193570e2bb4529c2d5ae28506034353ee8b17fae5000d",
+      "match": true
+    },
+    {
+      "file": "dvigatel_planned_not_released.csv",
+      "sha256": "7c68cc89acb2dcae9f0d6ca430a8bd7ecb52fb74de47e4fb2c1940b847bc357a",
+      "match": true
+    },
+    {
+      "file": "dvigatel_variant_features.csv",
+      "sha256": "25c8cb9d797ab83df3a25f9dd15c86fb88928919ffa7525134fd2a365df38b5d",
+      "match": true
+    },
+    {
+      "file": "progress_reconciliation.csv",
+      "sha256": "36d7c8d37800158b8c9291ddcc783061aa99fd590d910021845e0e7deee55b85",
+      "match": true
+    },
+    {
+      "file": "sources.csv",
+      "sha256": "a69b6dc5c3e26897aef8ec489ee9a48417fa3127f9910038e4c60991cd0b689c",
+      "match": true
+    },
+    {
+      "file": "summary.json",
+      "sha256": "250ca23aef097d1a613019bd3c6836fae669684c9bb2b7282902ad941a7d2804",
+      "match": true
+    }
+  ],
+  "archive_scripts_executed": false,
+  "independent_equivalent_validator_checks": "PASS: counts/statuses/reference integrity/observation ordering/CSV-JSONL exact parity/19 declared SHA verified",
+  "extracted_input_files": [
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/CODEX_TASK.md",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/CODEX_TASK.md",
+      "size": 6097,
+      "sha256": "16f94fe2db3405a4027bfe6a4543c639a59efde6c68d3f0ec4cc3c78115e03f1"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.xlsx",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.xlsx",
+      "size": 47984,
+      "sha256": "4b95243865dab40a33fe2e05504166a3ebe4af0dd2865d043c456fc92a5c3b42"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/README.md",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/README.md",
+      "size": 7718,
+      "sha256": "07811b9629239412da16c3945aa67bf227abe8a0fe57d28fe69b5d91ec5bb1cc"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/SHA256SUMS.txt",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/SHA256SUMS.txt",
+      "size": 1722,
+      "sha256": "744b96531c553e3d011a8aabb78f8210d8530381b0afc4ee3ef471896b42e4bf"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/SOURCE_CAPTURE_METHOD.md",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/SOURCE_CAPTURE_METHOD.md",
+      "size": 2366,
+      "sha256": "f6d419ac6497dd74734627b63b2256a80417f8b1e73b080279377b00eb6cb9a3"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATION_REPORT.md",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/VALIDATION_REPORT.md",
+      "size": 1516,
+      "sha256": "f797e678a0a1e96ab1cb4236444aed8efeb8230232c3db5b9f6e3e5878db164b"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_candidates.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_candidates.csv",
+      "size": 9711,
+      "sha256": "8267f34463bba6f33ad3e63da608d9167ed7e293cf7eea7da2eed87b5d505b5d"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_candidates.jsonl",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_candidates.jsonl",
+      "size": 12281,
+      "sha256": "b5e25d9e25f3f03da483e14808eeee2cd1cd3f43f8d8e061c8342b785cbdebfb"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_crossbrand_exclusions.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_crossbrand_exclusions.csv",
+      "size": 5217,
+      "sha256": "62b004682f1c2fb1313d249235567831121cc2323e875e23a870cbd4b00a1fe2"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_identifiers.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_identifiers.csv",
+      "size": 4440,
+      "sha256": "ff74638ef687de776f43e7a2aaa1c9a24ca116b12974661c27610a04bd547e3a"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_issues.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_issues.csv",
+      "size": 7210,
+      "sha256": "7a36423355a747723a19d788c2da420b25b7cf1bdcf0bf0e3d3dc49db224116a"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_observations.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_observations.csv",
+      "size": 21056,
+      "sha256": "fbb7ed414369adaed3f078407e84b8d37bdedf6c72063fdd5d3120c9f2a02c7c"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_observations.jsonl",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_observations.jsonl",
+      "size": 33683,
+      "sha256": "ff1109b87f551900566c30dc7ec28e02ea03e02488bfd81d33da61316b5e79b5"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_packaging_history.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_packaging_history.csv",
+      "size": 4556,
+      "sha256": "62f3272e04ab893750d193570e2bb4529c2d5ae28506034353ee8b17fae5000d"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_planned_not_released.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_planned_not_released.csv",
+      "size": 1042,
+      "sha256": "7c68cc89acb2dcae9f0d6ca430a8bd7ecb52fb74de47e4fb2c1940b847bc357a"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/dvigatel_variant_features.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/dvigatel_variant_features.csv",
+      "size": 8810,
+      "sha256": "25c8cb9d797ab83df3a25f9dd15c86fb88928919ffa7525134fd2a365df38b5d"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/progress_reconciliation.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/progress_reconciliation.csv",
+      "size": 1481,
+      "sha256": "36d7c8d37800158b8c9291ddcc783061aa99fd590d910021845e0e7deee55b85"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/sources.csv",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/sources.csv",
+      "size": 9363,
+      "sha256": "a69b6dc5c3e26897aef8ec489ee9a48417fa3127f9910038e4c60991cd0b689c"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/summary.json",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/summary.json",
+      "size": 603,
+      "sha256": "250ca23aef097d1a613019bd3c6836fae669684c9bb2b7282902ad941a7d2804"
+    },
+    {
+      "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATE_DATASET.py",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/VALIDATE_DATASET.py",
+      "size": 1962,
+      "sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45"
+    }
+  ],
+  "assignment_verbatim_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/CODEX_TASK.md",
+  "readme_verbatim_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/README.md",
+  "table_counts": {
+    "dvigatel_candidates.csv": 6,
+    "dvigatel_observations.csv": 56,
+    "dvigatel_variant_features.csv": 31,
+    "dvigatel_packaging_history.csv": 16,
+    "dvigatel_identifiers.csv": 14,
+    "dvigatel_planned_not_released.csv": 2,
+    "dvigatel_crossbrand_exclusions.csv": 11,
+    "progress_reconciliation.csv": 4,
+    "dvigatel_issues.csv": 15,
+    "sources.csv": 22
+  },
+  "xlsx_csv_parity": [
+    {
+      "sheet": "Summary",
+      "rows": 19,
+      "formula_count": 12,
+      "not_used_as_import_source": true
+    },
+    {
+      "sheet": "Candidates",
+      "data_rows": 6,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "Observations",
+      "data_rows": 56,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "VariantFeatures",
+      "data_rows": 31,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "Packaging",
+      "data_rows": 16,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "Identifiers",
+      "data_rows": 14,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "UnreleasedPlans",
+      "data_rows": 2,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "CrossBrand",
+      "data_rows": 11,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "ProgressLink",
+      "data_rows": 4,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "Issues",
+      "data_rows": 15,
+      "matches_csv_exactly": true
+    },
+    {
+      "sheet": "Sources",
+      "data_rows": 22,
+      "matches_csv_exactly": true
+    }
+  ],
+  "sources_independent_group_count": 16,
+  "sources_access_levels": {
+    "SEARCH_INDEX": 17,
+    "FULL_TEXT": 5
+  },
+  "base_candidates": [
+    {
+      "candidate_id": "DVG-C0001",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "РАФ-977ДМ «Латвия»",
+      "prototype": "РАФ-977ДМ",
+      "scale_reported": "1:43",
+      "body_type": "микроавтобус пассажирский",
+      "material_reported": "металл и пластмасса (по коллекционерским описаниям)",
+      "research_status": "REVIEW",
+      "release_status": "SERIES_PRODUCED",
+      "variant_kind": "BASE_MODEL",
+      "parent_base_id": "DVG-C0001",
+      "reported_factory_article": "",
+      "factory_article_verification": "NO_VERIFIED_FACTORY_ARTICLE",
+      "year_claims": "~1978–1996; отдельные сообщения 1977–1978",
+      "body_colour_verified": "MULTIPLE; exact factory colour variants not enumerated",
+      "scope": "PASS_1_43",
+      "notes": "Не смешивать с Саратовским РАФ-2203 и анонсированными РАФ-977ЕМ/ИМ; опознавать ранние детали.",
+      "source_ids": "LMCC | ANTITREND | DRIVER | GAMAS | VIDEO_RAF | COLLECTOR_SALES | DIECAST_RAF | DRIVER_PLAN",
+      "source_urls": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323 | https://antitrend143.wixsite.com/automodels/blank-gfr5w | https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10 | https://www.gamas43.com/Dvigatel/Dvigatel.htm | https://www.youtube.com/watch?v=zzBclat_TOI | https://forumuuu.com/showthread.php?page=4&s=4908f3993e078da3543805c9466abe26&t=496241 | https://www.diecastgarage.org/node/431888 | https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera",
+      "observation_ids": "DVG-O0001 | DVG-O0002 | DVG-O0003 | DVG-O0013 | DVG-O0014 | DVG-O0015 | DVG-O0016 | DVG-O0017 | DVG-O0018 | DVG-O0019 | DVG-O0020 | DVG-O0021 | DVG-O0022 | DVG-O0045 | DVG-O0046 | DVG-O0047 | DVG-O0053",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "ГАЗ-АА «Полуторка»",
+      "prototype": "ГАЗ-АА",
+      "scale_reported": "1:43",
+      "body_type": "бортовой двухосный грузовик",
+      "material_reported": "металл и пластмасса; ранние резиновые шины",
+      "research_status": "REVIEW",
+      "release_status": "SERIES_PRODUCED",
+      "variant_kind": "BASE_MODEL",
+      "parent_base_id": "DVG-C0002",
+      "reported_factory_article": "ЛГ-085-01-9676",
+      "factory_article_verification": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "year_claims": "1981–1996 либо ~1982–1996 по разным источникам",
+      "body_colour_verified": "зелёный (в объявлениях); другие цвета не систематизированы",
+      "scope": "PASS_1_43",
+      "notes": "Упаковки и технологические изменения не означают отдельные заводские выпуски.",
+      "source_ids": "LMCC | ANTITREND | DRIVER | INDEX43 | VIDEO_AA | COLLECTOR_SALES | EBAY_AA | PIKABU | LMCC_PACK | LOMO_CHASSIS | NONO_CONVERSION | LMCC_GAZ55 | CASE_LISTING | USSR143 | GAMAS",
+      "source_urls": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323 | https://antitrend143.wixsite.com/automodels/blank-gfr5w | https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10 | https://index43su.narod.ru/scale43history/scalehist43index.htm | https://www.youtube.com/watch?v=bNOaiFhJwr0 | https://forumuuu.com/showthread.php?page=4&s=4908f3993e078da3543805c9466abe26&t=496241 | https://www.ebay.co.uk/itm/188858363122 | https://pikabu.ru/story/polutorki_zavoda_dvigatel_143_10149519 | https://lmccforum.lviv.ua/viewtopic.php?p=75605 | https://meshok.net/item/298967789_%D0%93%D0%90%D0%97_%D0%90%D0%90_%D1%82%D1%8F%D0%B3%D0%B0%D1%87_%D0%BF%D0%BE%D0%BB%D1%83%D0%BF%D1%80%D0%B8%D1%86%D0%B5%D0%BF_%D0%9B%D0%9E%D0%9C%D0%9E_%D0%90%D0%92%D0%9C_%D1%81%D0%B5%D1%80%D0%BE_%D1%81%D0%B8%D0%BD%D0%B8%D0%B9_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB_1_43_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB_%D1%88%D0%B0%D1%81%D1%81%D0%B8_%D0%B7_%D0%B4%D0%B0_%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4_859/bid | https://meshok.net/item/332563154_NONO_%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%93%D0%90%D0%97_%D0%90%D0%90_%D0%9F%D0%9C%D0%93_1_%D0%BF%D0%BE%D0%B6%D0%B0%D1%80%D0%BD%D0%B0%D1%8F_%D0%BB%D0%B8%D0%BD%D0%B5%D0%B9%D0%BA%D0%B0_%D0%A0%D1%83%D1%87%D0%BD%D0%B0%D1%8F_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0_1_43_03 | https://www.lmccforum.lviv.ua/viewtopic.php?p=28384 | https://meshok.net/item/365798104_%D0%A0%D0%90%D0%A4_977_%D0%93%D0%90%D0%97_%D0%90%D0%90_%D0%90%D0%90%D0%90_60_%D0%BA%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B0_%D0%9F%D0%A0%D0%9E%D0%97%D0%A0%D0%90%D0%A7%D0%9D%D0%AB%D0%99_%D0%B1%D0%BE%D0%BA%D1%81_1_43_%D0%B7_%D0%B4_%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BF%D0%BE%D0%BB%D1%83%D1%82%D0%BE%D1%80%D0%BA%D0%B0_%D0%BE%D1%80%D0%B8%D0%B3%D0%B8%D0%BD%D0%B0%D0%BB | https://ussr143.ru/articles | https://www.gamas43.com/Dvigatel/Dvigatel.htm",
+      "observation_ids": "DVG-O0004 | DVG-O0005 | DVG-O0006 | DVG-O0023 | DVG-O0024 | DVG-O0025 | DVG-O0026 | DVG-O0027 | DVG-O0028 | DVG-O0029 | DVG-O0030 | DVG-O0031 | DVG-O0032 | DVG-O0048 | DVG-O0049 | DVG-O0050 | DVG-O0051 | DVG-O0052 | DVG-O0054 | DVG-O0055 | DVG-O0056",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "ГАЗ-ААА",
+      "prototype": "ГАЗ-ААА",
+      "scale_reported": "1:43",
+      "body_type": "бортовой трёхосный грузовик",
+      "material_reported": "металл и пластмасса",
+      "research_status": "REVIEW",
+      "release_status": "SERIES_PRODUCED",
+      "variant_kind": "BASE_MODEL",
+      "parent_base_id": "DVG-C0003",
+      "reported_factory_article": "ЛГ-085-01-9920",
+      "factory_article_verification": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "year_claims": "~1984–1996",
+      "body_colour_verified": "зелёный (в объявлениях); другие цвета не систематизированы",
+      "scope": "PASS_1_43",
+      "notes": "Ц 4р30к и MADE IN USSR — варианты клейма, а не доказательства новой модели.",
+      "source_ids": "LMCC | ANTITREND | DRIVER | COLLECTOR_SALES | VIDEO_AA | PIKABU",
+      "source_urls": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323 | https://antitrend143.wixsite.com/automodels/blank-gfr5w | https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10 | https://forumuuu.com/showthread.php?page=4&s=4908f3993e078da3543805c9466abe26&t=496241 | https://www.youtube.com/watch?v=bNOaiFhJwr0 | https://pikabu.ru/story/polutorki_zavoda_dvigatel_143_10149519",
+      "observation_ids": "DVG-O0007 | DVG-O0008 | DVG-O0009 | DVG-O0033 | DVG-O0034 | DVG-O0035 | DVG-O0036",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    },
+    {
+      "candidate_id": "DVG-C0004",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "ГАЗ-60",
+      "prototype": "ГАЗ-60",
+      "scale_reported": "1:43",
+      "body_type": "полугусеничный грузовик",
+      "material_reported": "металл и пластмасса",
+      "research_status": "REVIEW",
+      "release_status": "SERIES_PRODUCED",
+      "variant_kind": "BASE_MODEL",
+      "parent_base_id": "DVG-C0004",
+      "reported_factory_article": "ЛГ-085-01-9919",
+      "factory_article_verification": "SELLER_BOX_REPORTED_NOT_DIRECTLY_AUTHENTICATED",
+      "year_claims": "~1983–1996",
+      "body_colour_verified": "зелёный (в объявлении); другие цвета не систематизированы",
+      "scope": "PASS_1_43; TRACKED_VEHICLE_NOT_TANK",
+      "notes": "Сохранять как автомобиль на полугусеничном ходу; не причислять автоматически к танкам.",
+      "source_ids": "LMCC | ANTITREND | DRIVER | COLLECTOR_SALES | VIOLITY_60 | PIKABU",
+      "source_urls": "https://www.lmccforum.lviv.ua/viewtopic.php?t=323 | https://antitrend143.wixsite.com/automodels/blank-gfr5w | https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10 | https://forumuuu.com/showthread.php?page=4&s=4908f3993e078da3543805c9466abe26&t=496241 | https://violity.com/ua/120369216-gaz-60-model-sssr-1-43-korobka-leningrad-igrushki-modelii-kopii-gaz-60-gaz-aa-gaz-aaa | https://pikabu.ru/story/polutorki_zavoda_dvigatel_143_10149519",
+      "observation_ids": "DVG-O0010 | DVG-O0011 | DVG-O0012 | DVG-O0037 | DVG-O0038 | DVG-O0039 | DVG-O0040",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    }
+  ],
+  "held_candidates": [
+    {
+      "candidate_id": "DVG-C0005",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "ГАЗ-АА, юбилейное исполнение «40 лет Победы»",
+      "prototype": "ГАЗ-АА",
+      "scale_reported": "1:43",
+      "body_type": "бортовой грузовик, памятная упаковка",
+      "material_reported": "металл/пластмасса; оттенок защитный зелёный",
+      "research_status": "HOLD",
+      "release_status": "SPECIAL_EDITION_CLAIMED",
+      "variant_kind": "EDITION_HYPOTHESIS",
+      "parent_base_id": "DVG-C0002",
+      "reported_factory_article": "С-ЛГ-3225д (в объявлении; не доказано, что именно юбилейный вариант)",
+      "factory_article_verification": "UNRESOLVED_CODE_AND_EDITION_ASSOCIATION",
+      "year_claims": "1985 (по видео и воспоминаниям коллекционеров)",
+      "body_colour_verified": "защитный зелёный — по описанию коллекционера",
+      "scope": "PASS_1_43_IF_FACTORY_EDITION_VERIFIED",
+      "notes": "Подтверждена юбилейная коробка/вкладыш; отличия самой машины и заводской артикул требует физической проверки; не создавать дубли.",
+      "source_ids": "VIDEO_AA | PIKABU | COLLECTOR_SALES",
+      "source_urls": "https://www.youtube.com/watch?v=bNOaiFhJwr0 | https://pikabu.ru/story/polutorki_zavoda_dvigatel_143_10149519 | https://forumuuu.com/showthread.php?page=4&s=4908f3993e078da3543805c9466abe26&t=496241",
+      "observation_ids": "DVG-O0041 | DVG-O0042 | DVG-O0043",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    },
+    {
+      "candidate_id": "DVG-C0006",
+      "manufacturer": "Двигатель (Ленинград)",
+      "model_ru": "ГАЗ-АА, белое исполнение «Дорога жизни»",
+      "prototype": "ГАЗ-АА",
+      "scale_reported": "1:43",
+      "body_type": "бортовой грузовик, белая окраска",
+      "material_reported": "не проверено отдельно",
+      "research_status": "HOLD",
+      "release_status": "ONE_COLLECTOR_CLAIM_ONLY",
+      "variant_kind": "EDITION_HYPOTHESIS",
+      "parent_base_id": "DVG-C0002",
+      "reported_factory_article": "",
+      "factory_article_verification": "NO_VERIFIED_FACTORY_ARTICLE",
+      "year_claims": "1994 (один видеоисточник)",
+      "body_colour_verified": "белый — только из описания видео; подлинная окраска не проверена",
+      "scope": "PASS_IF_GENUINE_UNMODIFIED_FACTORY_SPECIMEN",
+      "notes": "Есть риск перекраски и смешения с диорамами и поздними изготовителями; нужна коробка/фото днища.",
+      "source_ids": "VIDEO_AA",
+      "source_urls": "https://www.youtube.com/watch?v=bNOaiFhJwr0",
+      "observation_ids": "DVG-O0044",
+      "oma_db_status": "NOT_CHECKED",
+      "oma_media_status": "NOT_CHECKED",
+      "codex_action": "COMPARE_AND_REPORT_ONLY; DO_NOT_IMPORT",
+      "research_date": "2026-11-24"
+    }
+  ],
+  "planned_not_released": [
+    {
+      "plan_id": "DVG-PL001",
+      "model_ru": "РАФ-977ЕМ «Латвия», туристский",
+      "maker_reported": "Двигатель",
+      "scale_claimed": "1:43",
+      "evidence_status": "ANNOUNCED_NOT_RELEASED",
+      "possible_micro_batch": "NO_EVIDENCE",
+      "source_id": "DRIVER_PLAN",
+      "source_url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera",
+      "promote_to_candidate": "NO",
+      "notes": "Не переносить реальность исторического прототипа в доказательство существования миниатюры."
+    },
+    {
+      "plan_id": "DVG-PL002",
+      "model_ru": "РАФ-977ИМ «Латвия», медицинский",
+      "maker_reported": "Двигатель",
+      "scale_claimed": "1:43",
+      "evidence_status": "ANNOUNCED_SERIAL_RELEASE_NOT_PROVEN",
+      "possible_micro_batch": "SINGLE_COLLECTOR_SPECULATION",
+      "source_id": "DRIVER_PLAN",
+      "source_url": "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera",
+      "promote_to_candidate": "NO",
+      "notes": "Формулировка справочника: возможно малая партия; ни фотографии достоверной коробки, ни заводского артикула не проверены."
+    }
+  ],
+  "all_identifier_claims_unverified": true,
+  "manufacturer_semantics": {
+    "dataset_name": "Двигатель (Ленинград)",
+    "suggested_name_ru": "Двигатель",
+    "suggested_name_en": "Dvigatel",
+    "miniature_manufacturer": "Двигатель / Dvigatel",
+    "vehicle_brand_per_candidate": {
+      "DVG-C0001": "РАФ / RAF",
+      "DVG-C0002": "ГАЗ / GAZ",
+      "DVG-C0003": "ГАЗ / GAZ",
+      "DVG-C0004": "ГАЗ / GAZ"
+    },
+    "series_provided_in_dataset": false,
+    "series_recommendation": "Leave series unset unless separate evidence/current schema grouping requires it; do not invent a four-model collection series.",
+    "description_ru_suggestion": "Ленинградский завод «Двигатель» выпускал в масштабе 1:43 модели автомобилей РАФ и ГАЗ.",
+    "description_en_suggestion": "The Dvigatel factory in Leningrad produced 1:43 scale models of RAF and GAZ vehicles.",
+    "description_confidence": "Suggestions summarize the supplied collector-research dataset; no claim of newly verified factory documentation.",
+    "english_model_names_provided": false
+  },
+  "field_guardrails": [
+    "Only four REVIEW base models are eligible for the currently authorized publication after actual DB duplicate/media comparison.",
+    "Two special GAZ-AA versions remain HOLD; RAF-977EM/IM remain unreleased/unproven and must not be published.",
+    "31 technical features and 16 packaging records do not represent additional product cards.",
+    "Reported factory articles remain provenance claims, not verified article identifiers or unique import keys.",
+    "195009, Аб. ящ. 65 and Ц... price markings are not model articles.",
+    "Miniature-production year_claims must not populate full-size prototype_production_years; exact release dates are not established.",
+    "No issue numbers or English names are supplied; follow actual catalogue naming contract.",
+    "Dvigatel manufacturer and full-size vehicle brand RAF/GAZ are distinct; other-brand same-prototype cards are not duplicates.",
+    "GAZ-60 is a half-track truck, not a tank.",
+    "Do not reuse the Vlad Zet RAF repaint as proof of factory paint.",
+    "Do not import GAZ-55 conversions, NONO/RAZUM PMG-1 or LOMO-AVM finished vehicles as Dvigatel releases.",
+    "The dataset originally prescribed a research-only pass; the current user authorization enables production work by root, without overriding evidence holds."
+  ],
+  "logo": {
+    "path": "/Users/olegshaltaev/Desktop/Каталог/Новые датасеты с лого/Лого/двигатель.png",
+    "bytes": 1116957,
+    "sha256": "708a4247236eeb061d38baae13b47ee6db4113602d0c95553d584a21cbb3d7f3",
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1536,
+    "height": 1024,
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bbox": [
+      0,
+      31,
+      1514,
+      997
+    ],
+    "visual_description": "Cream Cyrillic ДВИГАТЕЛЬ / ЛЕНИНГРАД·СССР wordmark with dark-green outline/glow and red rule; original user-supplied file not altered."
+  },
+  "production_db_queried_by_this_audit": false,
+  "production_mutations_performed": false,
+  "source_code_edits_performed": false,
+  "image_generation_performed": false,
+  "script_extracted_after_static_review": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/VALIDATE_DATASET.py",
+  "static_validator_review_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/dataset-validator-static-review.json"
+}

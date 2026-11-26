@@ -1,0 +1,85 @@
+{
+  "schema": "OMA_DVIGATEL_GAZ60_A3_SEALED_FRAMING_INPUTS_V1",
+  "sealed_at_utc": "2026-11-26T19:40:41.396958+00:00",
+  "attempt": "GAZ60-a3",
+  "target_catalogue_item_uuid": "d4313250-192d-4885-a831-b64481f09374",
+  "target_research_candidate": "DVG-C0004",
+  "root_authorized_additional_call_budget": 1,
+  "maximum_total_planned_calls_a1_a2_a3": 3,
+  "this_is_last_planned_call": true,
+  "automatic_retry_authorized": false,
+  "single_change": "Whole-vehicle framing linear scale approximately+12percent versus A2; nativecanvas unchanged, geometry/paint/camera preserved.",
+  "root_supplied_a2_foreground_bbox": [
+    296,
+    288,
+    1256,
+    768
+  ],
+  "root_supplied_a2_bbox_dimensions": [
+    960,
+    480
+  ],
+  "requested_a3_bbox_dimensions_approximate": [
+    1075,
+    538
+  ],
+  "requested_a3_occupancy_percent": [
+    70.0,
+    52.5
+  ],
+  "edit_target": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "inspected_visually_before_call": true,
+    "role": "OWN_GAZ60_A2_EDIT_TARGET"
+  },
+  "style_anchor": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "role": "OWN_APPROVED_CAMERA_LIGHT_FRAMING_ONLY"
+  },
+  "prior_a1_a2_immutable": true,
+  "a2_historical_geometry_must_be_preserved": "Root reports independent factualPASS; corrected outercentralboss/ribwings/compacttyre-endedloops remain unchanged.",
+  "foreign_pixel_inputs": 0,
+  "facts_only_photos_not_submitted": [
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "sha256": "332c0c92b681ca96a4920164f1cb260530d8049484aa7a8258982c0e7949268b",
+      "conditioning_rights": "NOT_GRANTED",
+      "submitted_to_generator": false
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "sha256": "634a6f76fa25b59bc3da3696b2096eb9151cd930bc795527b66f49094380393a",
+      "conditioning_rights": "NOT_GRANTED",
+      "submitted_to_generator": false
+    }
+  ],
+  "canonical_visual_standard": {
+    "version": "catalogue-illustration-visual-standard-v2",
+    "contract_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+    "document_path": "/Users/olegshaltaev/Code/scale-model-collection/docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+    "document_sha256": "ce2a3222c0a7e05777d7cdeb7e6d5ca6eeb7e5babc6d40b7e9158092685a5e7c"
+  },
+  "prompt_sha256": "d1b6a7f40ec5f90ebf32b8cf0912a5f0c23abbf2ed81efda3593265a6daef6be",
+  "actual_tool_arguments": {
+    "prompt": "Use case: precise-object-edit. ONE FINAL FRAMING-ONLY CORRECTION to our GAZ-60 catalogue image.\n\nIMAGE 1 is the OWN GAZ60-a2 EDIT TARGET. Preserve its already approved vehicle geometry and rendering. IMAGE 2 is our OWN approved Katyusha camera/light style anchor ONLY; do not introduce any of its vehicle parts, paint markings or launcher. No foreign reference pixels are supplied.\n\nMAKE THE WHOLE VEHICLE IN IMAGE 1 LARGER BY APPROXIMATELY 12 PERCENT IN BOTH LINEAR DIMENSIONS WITHIN THE SAME UNCHANGED CANVAS. The vehicle must GROW, NOT shrink; do NOT enlarge the whitespace or canvas. Image 1's current vehicle silhouette is960 pixels wide by480 high on a1536x1024 canvas. Re-render the identical complete truck at about1075 pixels wide by538 high: approximately70.0 percent of canvas width and52.5 percent of canvas height. Preserve its true2:1 projected silhouette proportions. Centre the complete vehicle naturally within the canvas, roughly x230..1305 and y243..781, keeping balanced breathing room and the soft contact shadow underneath. Those coordinates describe the intended new composition, not a crop or raster-manipulation instruction. Bring the camera slightly closer without changing its angle, height or perspective. Preserve every bumper end, tyre, track edge, cab roof and cargo-bed corner fully inside the image. The source canvas remains EXACTLY1536 x1024; this is a native regenerated composition, with no external resizing, crop, padding, mirroring or recolouring.\n\nCHANGE NOTHING ELSE. Preserve Image 1's noseLEFT/rearRIGHT moderate front three-quarter view at headlamp height, driver's longitudinal side visible. Keep the exact closed prewar cab, narrow vented bonnet and upright grille, two separate round headlights, full high curved front fenders, open empty wooden plank-sided cargo bed, restrained unmarked olive-green representative prototype finish and realistic full-size GAZ-60 proportions. In particular KEEP the corrected prominent raised CENTRAL ROUND/OVAL CHAINCASE BOSS on the visible OUTER ribbed guard, the left/right ribbed wings, TWO COMPACT REAR RUBBER TRACK LOOPS with PNEUMATIC FRICTION TYRES AT THEIR FRONT/REAR ENDS, and the TWO ordinary front pneumatic steering tyres. Do not redesign the chain guard or add exposed tank road wheels, sprockets, skis, rear tandem road axles, armour, weapons, launcher, text, plates, stars, people or props.\n\nOutput one opaque RGB PNG, EXACT1536 x1024 pixels,3:2 landscape. Retain the visually UNIFORM warm museum ivory background HEX #F3EAD8, one restrained realistic contact shadow and neutral archival studio light. No floor plane/texture, horizon, scenery, gradient, vignette, HDR, cinematic contrast, excessive gloss or toy-like finish. Only the whole-vehicle framing scale changes: +12 percent versus Image 1, targeting70 percent canvas width.",
+    "referenced_image_paths": [
+      "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+      "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+    ],
+    "transparent_background": false
+  },
+  "generator_tool": "image_gen.imagegen",
+  "generator_mode": "BUILTIN_EDIT_WITH_TWO_OWN_LOCAL_INPUTS",
+  "requested_native_canvas": [
+    1536,
+    1024
+  ],
+  "requested_native_format": "PNG",
+  "requested_opaque": true,
+  "permitted_postgeneration_pixel_transforms": [],
+  "target_project_master": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a3-native.png",
+  "publication_authorized_in_this_producer_task": false,
+  "producer_assessment_is_not_qa_acceptance": true
+}

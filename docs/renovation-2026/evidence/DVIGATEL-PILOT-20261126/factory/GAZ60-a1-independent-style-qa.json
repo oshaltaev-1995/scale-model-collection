@@ -1,0 +1,280 @@
+{
+  "schema": "dvigatel-gaz60-a1-independent-style-qa-v1",
+  "at_utc": "2026-11-26T19:30:02.016881+00:00",
+  "overall_decision": "REVIEW",
+  "technical_decision": "PASS",
+  "camera_lighting_and_complete_silhouette_decision": "PASS",
+  "framing_decision": "REVIEW_ADVISORY_NOT_HARD_FAILURE",
+  "review_scope": "Independent read-only technical and style QA against the actual accepted Katyusha PNG. Detailed historical GAZ-60 drivetrain/body geometry is reviewed separately by the factual reviewer.",
+  "candidate": {
+    "absolute_path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a1-native.png",
+    "sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+    "bytes": 1621117,
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "hard_gates": {
+      "expected_source_sha256": true,
+      "file_unchanged_during_inspection": true,
+      "PNG": true,
+      "RGB": true,
+      "exact_canvas_1536x1024": true,
+      "opaque_canvas": true,
+      "current_v2_background_compliant": true,
+      "clipping_pass": true,
+      "foreground_detected": true
+    },
+    "hard_gates_pass": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.93,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.6,
+      "background_compliant": true,
+      "subject_bbox": [
+        136,
+        240,
+        1400,
+        872
+      ],
+      "subject_width_ratio": 0.8229,
+      "subject_height_ratio": 0.6172,
+      "margins": [
+        0.0885,
+        0.2344,
+        0.0885,
+        0.1484
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "full_resolution_border": {
+      "expected_rgb": [
+        243,
+        234,
+        216
+      ],
+      "corner_rgb": {
+        "top_left": [
+          240,
+          229,
+          210
+        ],
+        "top_right": [
+          241,
+          230,
+          209
+        ],
+        "bottom_left": [
+          239,
+          227,
+          211
+        ],
+        "bottom_right": [
+          239,
+          227,
+          206
+        ]
+      },
+      "four_corners_exact_hex": false,
+      "perimeter_max_channel_delta": 10,
+      "perimeter_mean_max_channel_delta": 3.1146
+    },
+    "source_stat_before": {
+      "device": 16777230,
+      "inode": 82172659,
+      "size": 1621117,
+      "mtime_ns": 1795721143117765336,
+      "ctime_ns": 1795721172781866085
+    },
+    "source_stat_after": {
+      "device": 16777230,
+      "inode": 82172659,
+      "size": 1621117,
+      "mtime_ns": 1795721143117765336,
+      "ctime_ns": 1795721172781866085
+    }
+  },
+  "accepted_katyusha_style_anchor": {
+    "absolute_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "bytes": 1566753,
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "hard_gates": {
+      "expected_source_sha256": true,
+      "file_unchanged_during_inspection": true,
+      "PNG": true,
+      "RGB": true,
+      "exact_canvas_1536x1024": true,
+      "opaque_canvas": true,
+      "current_v2_background_compliant": true,
+      "clipping_pass": true,
+      "foreground_detected": true
+    },
+    "hard_gates_pass": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.51,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.26,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        240,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6667,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1667,
+        0.2344,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "full_resolution_border": {
+      "expected_rgb": [
+        243,
+        234,
+        216
+      ],
+      "corner_rgb": {
+        "top_left": [
+          240,
+          229,
+          211
+        ],
+        "top_right": [
+          239,
+          228,
+          208
+        ],
+        "bottom_left": [
+          239,
+          227,
+          211
+        ],
+        "bottom_right": [
+          237,
+          226,
+          205
+        ]
+      },
+      "four_corners_exact_hex": false,
+      "perimeter_max_channel_delta": 11,
+      "perimeter_mean_max_channel_delta": 3.7105
+    },
+    "source_stat_before": {
+      "device": 16777230,
+      "inode": 79990237,
+      "size": 1566753,
+      "mtime_ns": 1794917757328704766,
+      "ctime_ns": 1795716545177124862
+    },
+    "source_stat_after": {
+      "device": 16777230,
+      "inode": 79990237,
+      "size": 1566753,
+      "mtime_ns": 1794917757328704766,
+      "ctime_ns": 1795716545177124862
+    }
+  },
+  "visual_standard": {
+    "version": "catalogue-illustration-visual-standard-v2",
+    "contract_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+    "pure_inspection_module": "/Users/olegshaltaev/Code/scale-model-collection/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "module_sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939"
+  },
+  "manual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true,
+    "exemption_reason": null,
+    "notes": [
+      "Both actual native PNGs were visually opened, including the exact accepted Katyusha anchor, not a written description only.",
+      "Nose points canvas LEFT; the near driver longitudinal side and complete front are visible in a moderate front three-quarter view. No exact numeric camera angle is asserted.",
+      "The complete roof, front bumper, tyres, track silhouette and wooden-bed corners have visible breathing room; left/right margins are equal.",
+      "Soft contact shadow, restrained material highlights and full-size vehicle treatment match the archival studio language of the anchor; no toy base, scenery, horizon, text, watermark or added graphic is visible.",
+      "Explicit framing advisory: GAZ-60 subject occupies 82.29% width and 61.72% height; Katyusha occupies 66.67% and 56.25%. The GAZ-60 is visibly larger/tighter and does not pass the ordinary passenger-car target band.",
+      "This is a complete half-track cargo truck; the passenger-car band is advisory. Root may accept its balanced complete geometry under the vehicle-class exception, but must retain this measured difference rather than claim nominal 69% occupancy.",
+      "Background is visually uniform museum ivory within current v2 tolerances, not claimed pixel-exact #F3EAD8 everywhere; the accepted Katyusha likewise has small native corner colour variation."
+    ]
+  },
+  "style_comparison": {
+    "actual_candidate_and_anchor_visually_opened": true,
+    "nose_left_driver_longitudinal_side": "PASS",
+    "moderate_front_three_quarter_camera": "PASS",
+    "approximately_headlamp_height": "PASS_VISUAL_NOT_NUMERIC_CALIBRATION",
+    "complete_vehicle_inside_canvas": "PASS",
+    "left_right_balance": "PASS",
+    "soft_natural_contact_shadow": "PASS",
+    "restrained_archival_studio_lighting": "PASS",
+    "realistic_full_size_rendering_not_miniature_product_photo": "PASS",
+    "visually_uniform_ivory_background_within_v2_tolerance": "PASS",
+    "pixel_exact_flat_hex_F3EAD8": "NOT_CLAIMED",
+    "nominal_passenger_car_occupancy": "REVIEW",
+    "candidate_width_minus_anchor_percentage_points": 15.62,
+    "candidate_height_minus_anchor_percentage_points": 5.47,
+    "candidate_to_anchor_width_occupancy_ratio": 1.2343,
+    "no_style_anchor_subject_equipment_borrowing_observed": "No launcher, postwar ZIS cab or star/markings visible; definitive GAZ-60 geometry verdict remains separate."
+  },
+  "root_review_required": [
+    "Record whether to accept the visibly larger but balanced complete heavy-truck framing under the documented advisory vehicle-class exception.",
+    "Combine this style result with the independent factual GAZ-60 geometry review before publication."
+  ],
+  "not_a_regeneration_instruction": true,
+  "automatic_retry_authorized": false,
+  "no_hard_technical_blocker_found": true,
+  "subject_granularity_recommendation": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "colour_scope": "Representative historical prototype palette; not an authenticated Dvigatel miniature colour edition."
+  },
+  "sealed_evidence_sha256": {
+    "sealed/GAZ60-a1-inputs.json": "f9699d4bddfa14d8e1e1417b5ea4a6fdd30ba495af1d79cb5f637a12a0028d0d",
+    "sealed/GAZ60-a1-prompt.txt": "7cdaad82c75f686d435bb8bd8e452ed639b65d1b4de52aa2bb8da62aeec260b2",
+    "sealed/GAZ60-a1-tool-arguments.json": "b45725c7986ae04aecedf8208e379f2b2766a74d7647a253966dd2e1c84ed811",
+    "GAZ60-a1-native-receipt.json": "49dbeff14737203464d479def7af76fa3a13b92e5728f8edbbee05fd5bde58d5"
+  },
+  "source_pixel_transforms": [],
+  "source_files_modified": false,
+  "new_generation_performed_by_reviewer": false,
+  "production_mutations_or_uploads_performed_by_reviewer": false,
+  "public_preflight_baseline_modified": false,
+  "interpreter": "/Users/olegshaltaev/Code/scale-model-collection/backend/.venv/bin/python3.14"
+}

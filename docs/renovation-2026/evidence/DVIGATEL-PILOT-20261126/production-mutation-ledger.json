@@ -1,0 +1,231 @@
+{
+  "created_at_utc": "2026-11-26T19:19:46.877074+00:00",
+  "state": "COMPLETE_PRODUCTION_PUBLIC_SCOPE_VERIFIED",
+  "production_origin": "https://omaverstas.com",
+  "code_baseline": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "git_branch": "codex/dvigatel-pilot-20261126",
+  "source_archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+  "public_baseline_sha256": "52c9026ea2546c76b3bfde7968211b355c401a1ca142ede0e19d5e19e78fed90",
+  "public_item_count_before": 1243,
+  "public_primary_image_count_before": 1240,
+  "owner_manufacturer_count_before": 12,
+  "owner_all_state_item_count_before": 1247,
+  "dataset_validation": "PASS exact provided read-only validator executed",
+  "read_only_archive_mode_superseded_by_explicit_current_owner_production_instruction": true,
+  "scope_dataset_ids": [
+    "DVG-C0001",
+    "DVG-C0002",
+    "DVG-C0003",
+    "DVG-C0004"
+  ],
+  "logo_provenance": "Owner explicitly confirmed generated for OMA VERSTAS in current chat",
+  "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+  "new_item_ids": {
+    "DVG-C0004": "d4313250-192d-4885-a831-b64481f09374",
+    "DVG-C0001": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+    "DVG-C0002": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+    "DVG-C0003": "feebb3fe-753e-4a05-b98f-b9e12e1aa087"
+  },
+  "media": {
+    "DVG-C0003": {
+      "state": "published",
+      "item_id": "feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+      "sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+      "selection_fingerprint": "057dbfd31a73a6bbc7ba12a8612a69157b47d274e9e493663d7fa11f39c64a8a",
+      "publication_fingerprint": "080d8ff9dff6058d00fc7ccb6d9927c0c5d69f1c612809689d287b4faae1e7ad",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "origin_item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "origin_media_id": "3353038c-b93c-53e4-8c10-309c68bb30b8",
+      "new_generation": false,
+      "transforms": [],
+      "readback": "OwnerUI record+image published, approved candidate, zero blockers, exactSHA"
+    },
+    "DVG-C0001": {
+      "state": "published",
+      "item_id": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+      "sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+      "selection_fingerprint": "7c8f95cfb7cbd20a64592fe7bcbb5a069370cefdb611bb8d7526b3848064fd95",
+      "publication_fingerprint": "3711a1d9b34de524ed3c8d00dc65c6b76833b845d9fdc1850501f3f079ac0ba5",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "origin_item_id": "036c8e10-f92b-4018-b990-2cd49c823211",
+      "origin_media_id": "a69b48e1-7340-52f9-9249-c1b0c8a43199",
+      "new_generation": false,
+      "transforms": [],
+      "readback": "OwnerUI record+image published; approved; zero blockers; exactSHA verified"
+    },
+    "DVG-C0002": {
+      "state": "published",
+      "item_id": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+      "sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+      "selection_fingerprint": "d46a7343b52d35d28aaf9dfe1a4e4846f9d7667d3f5886df6ae6bb184ff85ba2",
+      "publication_fingerprint": "812b12639c4d3fcb007c92d3ca7757b6a3713e51d9223004adcf02b6b5ce3203",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "origin_item_id": "592949e9-bf89-4089-9ea1-bf21134d9a58",
+      "origin_media_id": "8a9b4ad8-7496-59c8-a6bd-785e42798ff7",
+      "new_generation": false,
+      "transforms": [],
+      "readback": "OwnerUI record+image published; approved; zero blockers; exactSHA verified"
+    },
+    "DVG-C0004": {
+      "state": "published",
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+      "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "selection_fingerprint": "25dae990bc46238b00a064207ba73178f6dcc324c3e343dd7d415ff2d5bdb3f5",
+      "publication_fingerprint": "1f85050b346beec8159f82f7d9dfa9d4ce88110132cb5e3ebb9e9528190eb45a",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "new_generation": true,
+      "factory_candidate": "A2",
+      "factory_calls_total": 3,
+      "framing_exception": true,
+      "foreground_percent": [
+        62.5,
+        46.88
+      ],
+      "numerical_target_pass": false,
+      "transforms": [],
+      "readback": "Owner UI record+image published, approved candidate, zero blockers, exact server original SHA"
+    }
+  },
+  "logo": {
+    "state": "succeeded",
+    "operation_id": "68990234-34c3-466f-bd0e-1551a4f29c7c",
+    "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+    "expected_active_logo_id": null,
+    "source_sha256": "708a4247236eeb061d38baae13b47ee6db4113602d0c95553d584a21cbb3d7f3",
+    "rights_basis": "generated",
+    "owner_confirmed_generated": true,
+    "blind_retry_forbidden": true,
+    "logo_id": "2220ddff-717a-4207-a3df-d16772377ee0",
+    "result_code": "CATALOGUE_LOGO_ACTIVATED",
+    "activated_at": "2026-11-26T19:36:16.374398Z",
+    "completed_at": "2026-11-26T19:36:16.416494Z",
+    "readback": "Same-operation authenticatedGET succeeded andOwnerUI active/logo history1",
+    "retry_performed": false
+  },
+  "events": [
+    {
+      "at_utc": "2026-11-26T19:22:21.809836+00:00",
+      "action": "Owner UI create then publish manufacturer",
+      "id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "readback": "UI record published, version2, public catalogue link verified"
+    },
+    {
+      "at_utc": "2026-11-26T19:22:21.810180+00:00",
+      "action": "Owner UI create GAZ-60 draft",
+      "id": "d4313250-192d-4885-a831-b64481f09374",
+      "readback": "Saved draft; correct GAZ/1:43, no series/article/colour/production-year claims"
+    },
+    {
+      "at_utc": "2026-11-26T19:28:11.825976+00:00",
+      "action": "OwnerUI QuickPublish GAZ-AAA exact accepted PNG",
+      "item_id": "feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+      "result": "published, serverSHAverified in technical identification"
+    },
+    {
+      "at_utc": "2026-11-26T19:32:23.867053+00:00",
+      "action": "OwnerUI QuickPublish exact accepted reusedPNG",
+      "candidate": "DVG-C0001",
+      "item_id": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+      "result": "published, sourceSHAverified in technical identification"
+    },
+    {
+      "at_utc": "2026-11-26T19:32:23.867325+00:00",
+      "action": "OwnerUI QuickPublish exact accepted reusedPNG",
+      "candidate": "DVG-C0002",
+      "item_id": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+      "result": "published, sourceSHAverified in technical identification"
+    },
+    {
+      "at_utc": "2026-11-26T19:37:26.762389+00:00",
+      "action": "OwnerUI logoSaveactivate",
+      "operation_id": "68990234-34c3-466f-bd0e-1551a4f29c7c",
+      "observed_state": "Awaiting specified file, controlsdisabled; no repeatedsave ornewoperation"
+    },
+    {
+      "at_utc": "2026-11-26T19:40:04.411828+00:00",
+      "action": "Read existing logo operation through normal logged-in Chrome GET",
+      "operation_id": "68990234-34c3-466f-bd0e-1551a4f29c7c",
+      "result": "succeeded; no duplicate operation orretry"
+    },
+    {
+      "at_utc": "2026-11-26T19:48:14.085827+00:00",
+      "action": "Root selects exactnativeGAZ60A2 aftertwoindependent reviews and comparisonofallthreeattempts",
+      "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "framing_advisory": "62.50%width/46.88%height; explicit documented truck exception; no numeric-target PASS"
+    },
+    {
+      "at_utc": "2026-11-26T19:52:50.356392+00:00",
+      "action": "Owner UI QuickPublish GAZ60 exact native A2 with documented framing exception",
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+      "result": "record+image published; original SHA verified; approved; zero blockers"
+    }
+  ],
+  "manufacturer_lock_version_after_publish": 2,
+  "public_baseline_previous_metadata_hash": "fc3c02948a4c81b2bdd326b4dd257d7c7159b62e0c28bf01b717b450ef3f4768",
+  "public_baseline_metadata_note": "Locale label corrected by auditor; 1243 frozen item facts unchanged.",
+  "factory_selection": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "target_item_id": "d4313250-192d-4885-a831-b64481f09374",
+    "status": "ROOT_ADOPTED_FRAMING_EXCEPTION",
+    "calls_total": 3,
+    "new_calls_authorized": 0,
+    "framing_exception": true
+  },
+  "browser_final_check": {
+    "at_utc": "2026-11-26T19:52:50.356392+00:00",
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "manufacturer_names": [
+      "Двигатель",
+      "Dvigatel"
+    ],
+    "visible_model_count_each": 4,
+    "all_four_gallery_images_loaded_each": true,
+    "logo_loaded_each": true,
+    "gallery_natural_size": [
+      960,
+      640
+    ],
+    "logo_natural_size": [
+      960,
+      616
+    ],
+    "temporary_audit_tab_closed": true,
+    "deliverable_tab": "manufacturer RU public page"
+  },
+  "final_public_verification": {
+    "status": "PASS_PUBLIC_SCOPE",
+    "receipt": "final-public-verification.json",
+    "sha256": "1e23f2a02d2fd79a5a3be58ffd5c7bd9063242f7df5efa68fc81d858c4bbc2fd",
+    "published_target_count": 4,
+    "public_item_total": 1247,
+    "public_primary_media_references": 1244,
+    "old_item_ids_preserved": 1243,
+    "changed_old_stable_fields": []
+  },
+  "owner_description_readback": {
+    "receipt": "owner-description-readback.json",
+    "status": "PASS_ROOT_WITNESS",
+    "published_item_count": 4,
+    "exact_name_description_ru_en_match_publication_plan": true
+  }
+}

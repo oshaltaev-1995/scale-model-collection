@@ -1,0 +1,65 @@
+{
+  "schema": "dvigatel-public-reconciliation-summary-v1",
+  "created_at_utc": "2026-11-26T19:21:58.383407+00:00",
+  "public_baseline_sha256": "52c9026ea2546c76b3bfde7968211b355c401a1ca142ede0e19d5e19e78fed90",
+  "direct_db_access": false,
+  "no_db_access": true,
+  "actual_read_method": "ANONYMOUS_PUBLIC_API_GET",
+  "total_public_items": 1243,
+  "unique_public_items": 1243,
+  "total_public_primary_media_references": 1240,
+  "fresh_public_manufacturer_details": 12,
+  "dvigatel_manufacturer_name_matches": 0,
+  "base_releases_missing_at_boundary": 4,
+  "crossmaker_prototype_reference_rows": 20,
+  "crossmaker_reference_counts": {
+    "DVG-C0001": 3,
+    "DVG-C0002": 9,
+    "DVG-C0003": 8,
+    "DVG-C0004": 0
+  },
+  "hold_special_editions": 2,
+  "planned_not_published": 2,
+  "crossbrand_exclusions": 11,
+  "reports": [
+    {
+      "path": "reconciliation-reports/existing_models.csv",
+      "rows": 20,
+      "sha256": "6b35fbe27615aed30f4a0d8a245655f260d2f1d7345c75fbc8fc20dd541783b4"
+    },
+    {
+      "path": "reconciliation-reports/missing_models.csv",
+      "rows": 4,
+      "sha256": "8b78c3c4876b65132b4379eb758c270268360825fe94eefc5656e7d717437f54"
+    },
+    {
+      "path": "reconciliation-reports/media_gaps.csv",
+      "rows": 4,
+      "sha256": "115ae99962396e4310296185faecdaa54446b89b88e2abbc351906daef131b3d"
+    },
+    {
+      "path": "reconciliation-reports/candidate_holds.csv",
+      "rows": 15,
+      "sha256": "6b111f5cca5c0a1bc84b95e2ba5026288aa82bc3a8f5ebdb782b37c37fbcf7a3"
+    },
+    {
+      "path": "reconciliation-reports/brand_provenance.csv",
+      "rows": 19,
+      "sha256": "8e674c30462ce32caa5f6b606a48234f2076532a063c0fd16e62a7d08487a1e8"
+    },
+    {
+      "path": "reconciliation-reports/source_confidence.csv",
+      "rows": 22,
+      "sha256": "ba9e19847bf98a5bef6e678f80e367da5833693c77e8fa2e5406b2c919f01762"
+    },
+    {
+      "path": "reconciliation-reports/recommendations.md",
+      "sha256": "7fcbe689457f1005f7f24a7b8ac2e4ebc2b1e2535df7cabfa648226acb331529"
+    }
+  ],
+  "source_dataset_archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+  "logo_embedded_provenance_receipt": "logo-embedded-provenance.json",
+  "source_files_or_existing_catalogue_rows_modified": false,
+  "production_mutations_or_uploads_or_generation_performed": false,
+  "source_confidence_limit": "Original source pages were not re-opened by this audit; classifications and independence groups retain dataset caveats, not fresh source validation."
+}

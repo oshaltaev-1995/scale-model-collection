@@ -1,0 +1,27 @@
+{
+  "status": "STATIC_REVIEW_PASS_READ_ONLY_STDLIB_VALIDATOR",
+  "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/research-input/VALIDATE_DATASET.py",
+  "archive_member": "DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATE_DATASET.py",
+  "sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+  "imports": [
+    "pathlib",
+    "csv",
+    "json",
+    "hashlib",
+    "sys"
+  ],
+  "actions": [
+    "Reads CSV/JSONL files from its own directory",
+    "Checks counts, REVIEW/HOLD statuses, plan flags and foreign-reference IDs",
+    "Compares CSV with JSONL",
+    "Checks observation order and no VERIFIED_FACTORY_ARTICLE flag",
+    "Checks XLSX exists",
+    "Reads SHA256SUMS and hashes listed input files",
+    "Prints PASS to stdout or raises assertion"
+  ],
+  "filesystem_write_actions": false,
+  "network_actions": false,
+  "subprocess_actions": false,
+  "provided_script_executed_by_this_review": false,
+  "archive_unchanged": true
+}

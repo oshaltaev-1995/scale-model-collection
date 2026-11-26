@@ -1,0 +1,99 @@
+{
+  "schema": "GAZ60_FACTUAL_GEOMETRY_DOSSIER_V1",
+  "at_utc": "2026-11-26T19:21:51.631944+00:00",
+  "target_candidate_id": "DVG-C0004",
+  "target_identity": "Ordinary GAZ-60 half-track cargo truck, base prototype for Dvigatel1:43 record; not a depiction of toy manufacturing details",
+  "status": "FACTS_ONLY_REFERENCES_READY_NO_GENERATION_OR_PRODUCTION_EFFECTS",
+  "references": [
+    {
+      "id": "GAZ60-PERIOD-01",
+      "local_file": "FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "image_url": "https://kolesa-uploads.ru/r/880x/ffbcafce-5ab7-416e-bbb7-f7c4ec32ba87/64-polugus-dovoennye-ok2-html-m732380f5.jpg",
+      "page_url": "https://www.kolesa.ru/article/geroicheskaya-doroga-v-nikuda-sekretnye-dovoennye-polugusenichnye-avtomobili",
+      "kind": "Period photograph reproduced by automotive-history publisher; actual full-size truck, front-left three-quarter",
+      "publisher_caption_summary": "Series GAZ-60 photographed at NATI premises",
+      "best_for": [
+        "Overall early GAZ-AA-style truck proportions",
+        "Closed cab, curved full raised front wings and paired headlights",
+        "Short rear tracked undercarriage, pneumatic end wheels and ribbed chain-drive shield"
+      ],
+      "primary_archive_accession": "Not supplied by the page; do not claim independent archive-level provenance or PD licence.",
+      "local_path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "sha256": "332c0c92b681ca96a4920164f1cb260530d8049484aa7a8258982c0e7949268b",
+      "bytes": 174240,
+      "source_role": "FACTUAL_VISUAL_VERIFICATION_ONLY",
+      "conditioning_rights": "NOT_GRANTED",
+      "foreign_pixels_for_generation": 0,
+      "dimensions": [
+        880,
+        515
+      ]
+    },
+    {
+      "id": "GAZ60-PERIOD-02",
+      "local_file": "FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "image_url": "https://kolesa-uploads.ru/r/880x/b1af7893-067c-49b4-b753-910276c13cf0/64-polugus-dovoennye-ok2-html-m5c7ac206.jpg",
+      "page_url": "https://www.kolesa.ru/article/geroicheskaya-doroga-v-nikuda-sekretnye-dovoennye-polugusenichnye-avtomobili",
+      "kind": "Period trial photograph reproduced by automotive-history publisher; actual full-size truck from opposite front three-quarter",
+      "publisher_caption_summary": "GAZ-60 during proving-ground trials, caption dated1939",
+      "best_for": [
+        "Rear loop scale relative to the cab and cargo bed",
+        "Long ribbed metal chain guard inside the track loop",
+        "Normal open cargo bed and absence of a tank/armoured hull"
+      ],
+      "primary_archive_accession": "Not supplied by the page; image date is the publisher caption, not separately authenticated.",
+      "local_path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "sha256": "634a6f76fa25b59bc3da3696b2096eb9151cd930bc795527b66f49094380393a",
+      "bytes": 212054,
+      "source_role": "FACTUAL_VISUAL_VERIFICATION_ONLY",
+      "conditioning_rights": "NOT_GRANTED",
+      "foreign_pixels_for_generation": 0,
+      "dimensions": [
+        880,
+        528
+      ]
+    }
+  ],
+  "primary_published_technical_reference": {
+    "url": "https://www.zr.ru/archive/zr/1979/07/iz-kolliektsii-zhurnala",
+    "source": "Za Rulem publisher archive, issue7/1979, page34, vehicle13",
+    "supports": "Rubber track belt and chain transmission from the truck rear axle to both front/rear driven friction wheels on each side; early GAZ-AA-derived half-track identity.",
+    "role": "Published technical factual reference only, no permission inferred to condition on artwork or reproduce the page.",
+    "page_image_download": "Publisher returned403; no bypass attempted."
+  },
+  "geometry_text_for_packet": [
+    "Use a full-size late-1930s GAZ-AA-family conventional bonnet truck with a narrow upright rounded radiator shell, long vented bonnet, two round headlights, closed prewar cab and full curved front fenders. The front wings sit high enough to clear the normal front steering wheels.",
+    "Retain a plain open wooden plank-sided cargo body behind the cab, empty and without canopy, service equipment, gun mount or personnel.",
+    "One ordinary front steering axle with two pneumatic tyres; the rear is supported by one short compact rubber/metal reinforced track assembly on EACH side, not rear road wheels and not a tank hull.",
+    "Each rear loop has large pneumatic/friction wheels at its front and rear ends; smaller lower supporting rollers are mostly hidden behind the broad ribbed rectangular metal drive/chain guard. Preserve the guard and loop silhouette shown by both period photographs.",
+    "The tracked unit occupies the rear support area beneath the cargo bed and starts behind the cab; do not stretch a tank-like track base from the radiator to the tail.",
+    "Use the accepted own Katyusha image only for catalogue camera, light and framing: noseLEFT, moderatefrontthree-quarter, approximatelyheadlampheight; the historical photos do not set the new camera or background.",
+    "Choose an unmarked representative green finish only as an illustrative palette if root accepts the dataset's green claim. The black-and-white photographs establish shape, not colour; do not call any shade an authenticated Dvigatel factory variant."
+  ],
+  "hard_exclusions": [
+    "GAZ-65 rear-wheel-overtrack conversion",
+    "GAZ-60P front toothed positive-drive drums",
+    "NATI experimental open passenger tub/phaeton",
+    "ZIS-22/ZIS-42 longer cab/bonnet chassis",
+    "Tank armour, turret, large exposed tank road-wheel row",
+    "Front ski equipment from winter variants",
+    "Machine-gun/AA installation or service-specific graphics",
+    "Toy sealed track slab and simplified miniature moulding",
+    "Copying visible period registration plates or photo scenery into the new illustration"
+  ],
+  "uncertainties_to_preserve": [
+    "No exact lower roller count is claimed because the chain guard obscures them in these views. Do not invent a numerical count.",
+    "GAZ-60 production-date totals differ among secondary sources; the packet does not need a production quantity or narrowed date claim.",
+    "The image pages reproduce authentic period photographs but do not supply original negatives or archive accessions. They are strong visual factual references, not newly authenticated archive originals."
+  ],
+  "existing_native_search": {
+    "scope": [
+      "All primary Code artifacts JSON/JSONL/MD/TXT/CSV searched with --hidden --no-ignore for GAZ60/GAZ-60/ГАЗ-60",
+      "Native image filenames in retained primary and NAP artifact trees searched for GAZ60 naming"
+    ],
+    "result": "No exact GAZ-60 master identified. Five textual hits refer to an explicitly excluded different NATI prototype; they are not GAZ-60 candidates.",
+    "public_searches": "ГАЗ-60, GAZ-60, ГАЗ 60 and GAZ60 all returned0 in current public API.",
+    "limit": "No claim to have exhaustively inspected all unpublished Owner server candidates."
+  },
+  "generation_boundary": "No external reference image may be passed to imagegen under this dossier. Use factual text reconstruction and own approved camera asset only unless a separate explicit lawful-conditioning determination is made."
+}

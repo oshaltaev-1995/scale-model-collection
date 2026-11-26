@@ -1,0 +1,55 @@
+{
+  "schema": "dvigatel-owner-visible-readback-v1",
+  "at_utc": "2026-11-26T19:55:45.141328+00:00",
+  "method": "Ordinary authenticated Chrome GET /api/v1/catalogue/authoring/items/{id}; parse only visible document.body.innerText via read-only CUA; no cookies or auth material extracted",
+  "status": "PASS_ROOT_WITNESS",
+  "anonymous_public_description_check": false,
+  "production_mutation": false,
+  "signed_urls_persisted": false,
+  "items": [
+    {
+      "candidate_id": "DVG-C0001",
+      "item_id": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "editorial_state": "published",
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name_ru": "РАФ-977ДМ «Латвия»",
+      "display_name_en": "RAF-977DM “Latvija”",
+      "description_ru": "Модель пассажирского микроавтобуса РАФ-977ДМ «Латвия» в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+      "description_en": "A 1:43 scale model of the RAF-977DM “Latvija” passenger minibus, produced by the Dvigatel factory in Leningrad.",
+      "comparison": "Exact strings matched actual visible Owner JSON readback in Chrome; root witness"
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "item_id": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "editorial_state": "published",
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name_ru": "ГАЗ-АА «Полуторка»",
+      "display_name_en": "GAZ-AA “Polutorka”",
+      "description_ru": "Модель двухосного бортового грузовика ГАЗ-АА «Полуторка» в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+      "description_en": "A 1:43 scale model of the GAZ-AA “Polutorka” two-axle flatbed truck, produced by the Dvigatel factory in Leningrad.",
+      "comparison": "Exact strings matched actual visible Owner JSON readback in Chrome; root witness"
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "item_id": "feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "editorial_state": "published",
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name_ru": "ГАЗ-ААА",
+      "display_name_en": "GAZ-AAA",
+      "description_ru": "Модель трёхосного бортового грузовика ГАЗ-ААА в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+      "description_en": "A 1:43 scale model of the GAZ-AAA three-axle flatbed truck, produced by the Dvigatel factory in Leningrad.",
+      "comparison": "Exact strings matched actual visible Owner JSON readback in Chrome; root witness"
+    },
+    {
+      "candidate_id": "DVG-C0004",
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "editorial_state": "published",
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "display_name_ru": "ГАЗ-60",
+      "display_name_en": "GAZ-60",
+      "description_ru": "Модель полугусеничного грузовика ГАЗ-60 в масштабе 1:43. Изготовитель миниатюры — ленинградский завод «Двигатель».",
+      "description_en": "A 1:43 scale model of the GAZ-60 half-track truck, produced by the Dvigatel factory in Leningrad.",
+      "comparison": "Exact strings matched actual visible Owner JSON readback in Chrome; root witness"
+    }
+  ]
+}

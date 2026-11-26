@@ -1,0 +1,143 @@
+{
+  "schema": "dvigatel-independent-final-review-v1",
+  "reviewed_at_utc": "2026-11-26T19:56:00.489561+00:00",
+  "reviewer": "/root/codex_footprint_audit",
+  "status": "PASS",
+  "method": "Independent local recomputation from frozen before snapshot and full public final-census receipt, cross-checked against current completed mutation ledger/root adoption and freshly rehashed local originals/source ZIP/validator. No new network requests or database reads in this review.",
+  "ledger_state_confirmed": "COMPLETE_PRODUCTION_PUBLIC_SCOPE_VERIFIED",
+  "evidence_sha256": {
+    "preflight_public_catalogue": "52c9026ea2546c76b3bfde7968211b355c401a1ca142ede0e19d5e19e78fed90",
+    "final_public_verification": "1e23f2a02d2fd79a5a3be58ffd5c7bd9063242f7df5efa68fc81d858c4bbc2fd",
+    "completed_mutation_ledger_at_review": "687b6faf56e2e961492cfdac42d9d7009a407214dbf5d36aaecbb6bce3a9ee92",
+    "factory_root_adoption_at_review": "6b21f39c32e7b7dab5abd45cd58caf22d27bfe6a837558f628dcb4bdd616bd70",
+    "provided_validator_execution": "7b673d58fb7a00d0684390a2c0c23cb98a7ef4bbd5dd3d785e9437ee1c205aa1"
+  },
+  "recomputed_public_counts": {
+    "before_unique_items": 1243,
+    "after_unique_items": 1247,
+    "expected_new_item_ids": [
+      "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "d4313250-192d-4885-a831-b64481f09374",
+      "feebb3fe-753e-4a05-b98f-b9e12e1aa087"
+    ],
+    "old_item_ids_preserved": 1243,
+    "unexpected_added_or_removed_ids": [],
+    "primary_media_references_after": 1244,
+    "old_changed_stable_fields": {},
+    "compared_old_fields": [
+      "id",
+      "manufacturer_id",
+      "manufacturer_name",
+      "series_id",
+      "title",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "scale_id",
+      "scale_display_name",
+      "aliases",
+      "primary_media_id",
+      "content_kind",
+      "prototype_granularity"
+    ],
+    "old_missing_primary_ids_unchanged": [
+      "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+      "f632f813-0e4c-4219-b165-f916f8f49230"
+    ]
+  },
+  "exact_new_target_bindings_rehashed": [
+    {
+      "candidate_id": "DVG-C0001",
+      "item_id": "8e376fde-16cb-4deb-a6db-ea43352a08ef",
+      "media_id": "655482cb-ef7f-5a14-9dd1-5924ee123466",
+      "exact_local_png_sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+      "matches_owner_ui_original_sha_ledger": true
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "item_id": "0e6d2ee2-a991-4ea6-8ca9-8111e9f398bb",
+      "media_id": "fb15ac4b-35e8-598f-af9a-1f20a7171f25",
+      "exact_local_png_sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+      "matches_owner_ui_original_sha_ledger": true
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "item_id": "feebb3fe-753e-4a05-b98f-b9e12e1aa087",
+      "media_id": "cc8da250-fd78-56ab-be46-e37de324516f",
+      "exact_local_png_sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+      "matches_owner_ui_original_sha_ledger": true
+    },
+    {
+      "candidate_id": "DVG-C0004",
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+      "exact_local_png_sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+      "matches_owner_ui_original_sha_ledger": true
+    }
+  ],
+  "GAZ60_selection_consistency": {
+    "selected_native_attempt": "A2",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+    "explicit_root_exception_present": true,
+    "foreground_percent": [
+      62.5,
+      46.88
+    ],
+    "numerical_target_pass": false,
+    "no_A1_or_A3_publication_substitution_observed": true,
+    "historical_preupload_false_flags_are_dated_snapshots_not_current_status": true
+  },
+  "public_derivative_receipt_coverage": {
+    "gallery_and_detail_decoded_bodies": 8,
+    "gallery_dimensions": [
+      960,
+      640
+    ],
+    "detail_dimensions": [
+      1536,
+      1024
+    ],
+    "all_decoded_WEBP_and_EXIF_XMP_absent": true,
+    "PNG_and_WebP_hashes_not_equated": true,
+    "thumbnail_body_sha_verification_claimed": false,
+    "thumbnail_note": "Public anonymous verifier does not expose thumbnail grants; separate Owner/browser evidence may supplement this review. No thumbnail body-hash claim is made here."
+  },
+  "logo_receipt_coverage": {
+    "same_actual_webp_body_ru_en": true,
+    "sha256": "d1de46b96b7ab0e2dbb7777845ecb483b8edcf9cc51c8b6a625cff3675f8d277",
+    "dimensions": [
+      960,
+      616
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "EXIF_XMP_absent": true
+  },
+  "source_preservation": {
+    "original_zip_rehashed_unchanged": true,
+    "archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+    "supplied_validator_rehashed_in_archive_and_extracted_copy": true,
+    "validator_sha256": "d19367f9d2437c727621b0ef58db3ecadd0959a4a9a6d68e64d633c3984cfa45",
+    "exact_validator_execution_receipt_status": "PASS",
+    "exact_validator_execution_exit_code": 0,
+    "exact_validator_execution_stdout": "PASS: 6 candidates, 56 observations, 31 features, 22 sources, 2 unreleased; SHA256 verified\n",
+    "validator_executed_again_by_this_review": false
+  },
+  "coverage_limits": [
+    "Item descriptions are not exposed by anonymous CatalogueItemResponse; actual Owner UI evidence is separate.",
+    "Owner all-state manufacturer count and stored original SHA are Owner UI witnesses, not invented public API fields.",
+    "The final public census is paginated, not an atomic database snapshot. Old public field/media preservation is established for the listed frozen stable fields.",
+    "No thumbnail body hash was reviewed without a corresponding actual body-verification receipt."
+  ],
+  "material_inconsistencies_found": [],
+  "source_or_other_evidence_files_modified": false,
+  "browser_actions": false,
+  "production_mutations": false,
+  "git_actions": false,
+  "raw_census_duplicated": false
+}

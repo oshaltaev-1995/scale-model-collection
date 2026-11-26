@@ -1,0 +1,384 @@
+{
+  "schema": "dvigatel-gaz60-a3-independent-style-qa-v1",
+  "at_utc": "2026-11-26T19:46:21.640706+00:00",
+  "overall_decision": "REVIEW",
+  "technical_decision": "PASS",
+  "camera_lighting_full_size_complete_silhouette_decision": "PASS",
+  "framing_decision": "REVIEW_REQUESTED_70_PERCENT_NOT_ACHIEVED",
+  "review_scope": "Read-only independent native-raster technical/style comparison. Root resolves the explicit heavy-truck framing advisory; factual geometry QA is separate.",
+  "candidate": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a3-native.png",
+    "sha256": "fcb835ec721204b161a3c9014585e59832084a3347da09c06cc5c13cafb108a8",
+    "bytes": 1543443,
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "hard_gates": {
+      "source_sha256": true,
+      "source_unchanged": true,
+      "PNG": true,
+      "RGB": true,
+      "exact1536x1024": true,
+      "opaque": true,
+      "v2_background": true,
+      "clipping_pass": true,
+      "foreground_detected": true
+    },
+    "hard_gates_pass": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.41,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.78,
+      "background_compliant": true,
+      "subject_bbox": [
+        168,
+        224,
+        1384,
+        816
+      ],
+      "subject_width_ratio": 0.7917,
+      "subject_height_ratio": 0.5781,
+      "margins": [
+        0.1094,
+        0.2188,
+        0.099,
+        0.2031
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "full_resolution_border": {
+      "expected_rgb": [
+        243,
+        234,
+        216
+      ],
+      "corner_rgb": {
+        "top_left": [
+          241,
+          230,
+          210
+        ],
+        "top_right": [
+          242,
+          230,
+          209
+        ],
+        "bottom_left": [
+          241,
+          229,
+          212
+        ],
+        "bottom_right": [
+          240,
+          228,
+          207
+        ]
+      },
+      "corners_pixel_exact_F3EAD8": false,
+      "perimeter_max_channel_delta": 9,
+      "perimeter_mean_max_channel_delta": 2.7242
+    },
+    "stat_before": {
+      "device": 16777230,
+      "inode": 82173760,
+      "size": 1543443,
+      "mtime_ns": 1795722073623129572,
+      "ctime_ns": 1795722107127757841
+    },
+    "stat_after": {
+      "device": 16777230,
+      "inode": 82173760,
+      "size": 1543443,
+      "mtime_ns": 1795722073623129572,
+      "ctime_ns": 1795722107127757841
+    }
+  },
+  "previous_a2": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "bytes": 1413150,
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "hard_gates": {
+      "source_sha256": true,
+      "source_unchanged": true,
+      "PNG": true,
+      "RGB": true,
+      "exact1536x1024": true,
+      "opaque": true,
+      "v2_background": true,
+      "clipping_pass": true,
+      "foreground_detected": true
+    },
+    "hard_gates_pass": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.52,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.62,
+      "background_compliant": true,
+      "subject_bbox": [
+        296,
+        288,
+        1256,
+        768
+      ],
+      "subject_width_ratio": 0.625,
+      "subject_height_ratio": 0.4688,
+      "margins": [
+        0.1927,
+        0.2812,
+        0.1823,
+        0.25
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "full_resolution_border": {
+      "expected_rgb": [
+        243,
+        234,
+        216
+      ],
+      "corner_rgb": {
+        "top_left": [
+          240,
+          228,
+          209
+        ],
+        "top_right": [
+          241,
+          229,
+          207
+        ],
+        "bottom_left": [
+          240,
+          228,
+          211
+        ],
+        "bottom_right": [
+          239,
+          228,
+          206
+        ]
+      },
+      "corners_pixel_exact_F3EAD8": false,
+      "perimeter_max_channel_delta": 10,
+      "perimeter_mean_max_channel_delta": 3.8117
+    },
+    "stat_before": {
+      "device": 16777230,
+      "inode": 82173124,
+      "size": 1413150,
+      "mtime_ns": 1795721524917568474,
+      "ctime_ns": 1795721555682517682
+    },
+    "stat_after": {
+      "device": 16777230,
+      "inode": 82173124,
+      "size": 1413150,
+      "mtime_ns": 1795721524917568474,
+      "ctime_ns": 1795721555682517682
+    }
+  },
+  "accepted_katyusha": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "bytes": 1566753,
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "hard_gates": {
+      "source_sha256": true,
+      "source_unchanged": true,
+      "PNG": true,
+      "RGB": true,
+      "exact1536x1024": true,
+      "opaque": true,
+      "v2_background": true,
+      "clipping_pass": true,
+      "foreground_detected": true
+    },
+    "hard_gates_pass": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.51,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.26,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        240,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6667,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1667,
+        0.2344,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "full_resolution_border": {
+      "expected_rgb": [
+        243,
+        234,
+        216
+      ],
+      "corner_rgb": {
+        "top_left": [
+          240,
+          229,
+          211
+        ],
+        "top_right": [
+          239,
+          228,
+          208
+        ],
+        "bottom_left": [
+          239,
+          227,
+          211
+        ],
+        "bottom_right": [
+          237,
+          226,
+          205
+        ]
+      },
+      "corners_pixel_exact_F3EAD8": false,
+      "perimeter_max_channel_delta": 11,
+      "perimeter_mean_max_channel_delta": 3.7105
+    },
+    "stat_before": {
+      "device": 16777230,
+      "inode": 79990237,
+      "size": 1566753,
+      "mtime_ns": 1794917757328704766,
+      "ctime_ns": 1795716545177124862
+    },
+    "stat_after": {
+      "device": 16777230,
+      "inode": 79990237,
+      "size": 1566753,
+      "mtime_ns": 1794917757328704766,
+      "ctime_ns": 1795716545177124862
+    }
+  },
+  "visual_standard": {
+    "version": "catalogue-illustration-visual-standard-v2",
+    "contract_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+    "function": "inspect_visual_standard_raster",
+    "interpreter": "/Users/olegshaltaev/Code/scale-model-collection/backend/.venv/bin/python3.14"
+  },
+  "manual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true,
+    "exemption_reason": null,
+    "notes": [
+      "Actual A3 PNG viewed and compared with actual A2 and accepted Katyusha PNGs opened during this independent review chain. Their current hashes were independently rechecked.",
+      "Front/nose LEFT and driver longitudinal side visible, with a moderate front-three-quarter view at visually approximately headlamp height. No unsupported numeric camera angle is assigned.",
+      "All bumper ends, cab roof, cargo-bed corners, front tyres and track silhouette are visibly inside the frame. Left/right margins are10.94%/9.90%, top/bottom21.88%/20.31%; the complete vehicle is naturally balanced.",
+      "Restrained archival studio illumination, full-size vehicle material/detail treatment, one soft contact shadow and visually uniform warm ivory background match the accepted style family. No scene, floor texture, horizon, watermark, text or decorative overlay is visible.",
+      "The background is within actual v2 tolerance, not pixel-exact flat #F3EAD8. The accepted Katyusha also contains small native corner-colour variation.",
+      "A3 is measurably79.17%width57.81%height, not the requested70%×52.5%. Against A2 the coarse silhouette width grew26.67% and height23.33%, not the requested approximately12%.",
+      "The ordinary passenger-car band remains raster REVIEW. This complete half-track cargo truck has substantial breathing room; root can explicitly accept a vehicle-class framing exception, but this reviewer does not relabel the failed requested numeric target as PASS.",
+      "Definitive historical drivetrain, guard construction and identity correctness are the separate factual reviewer responsibility; this style record does not authorize publication by itself."
+    ]
+  },
+  "measured_framing_comparison": {
+    "requested_a3_width_pixels": 1075,
+    "requested_a3_height_pixels": 538,
+    "requested_a3_width_ratio_approx": 0.7,
+    "requested_a3_height_ratio_approx": 0.525,
+    "actual_a3_width_pixels": 1216,
+    "actual_a3_height_pixels": 592,
+    "actual_a3_width_ratio": 0.7917,
+    "actual_a3_height_ratio": 0.5781,
+    "actual_a2_width_pixels": 960,
+    "actual_a2_height_pixels": 480,
+    "requested_linear_growth_percent_approx": 12,
+    "actual_width_growth_percent": 26.67,
+    "actual_height_growth_percent": 23.33,
+    "a3_width_minus_anchor_percentage_points": 12.5,
+    "a3_height_minus_anchor_percentage_points": 1.56,
+    "requested_numeric_target_met": false,
+    "coarse_mask_is_advisory": true
+  },
+  "no_hard_canvas_opacity_background_or_clipping_failure": true,
+  "root_adoption_needed": [
+    "Accept or hold the explicitly measured larger complete truck framing; do not claim a70% width result.",
+    "Combine with independent historical factual QA before selecting/uploading/publishing."
+  ],
+  "generation_budget_exhausted_as_reported_by_root": true,
+  "automatic_regeneration_or_fourth_call_requested": false,
+  "recommended_scope": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "authenticated_miniature_factory_colour_or_edition": false
+  },
+  "sealed_source_evidence_sha256": {
+    "sealed/GAZ60-a3-prompt.txt": "444e6dba5e5198cfb42612f82bcdeaea800f2ff891aed2f9f8fdf6c126d01eb4",
+    "sealed/GAZ60-a3-inputs.json": "94c20bd20ff923d7dd224a708c4638d52d2cc6550d677f098c8736fc05ef17c0",
+    "sealed/GAZ60-a3-tool-arguments.json": "f1392817658e70e57b945c0bc8a2beaefd4329c796b68c615377fecb9e6e9264",
+    "GAZ60-a3-native-receipt.json": "9236f863b89a68c2b3d63c8a3a45700f092dcdcf62f1f25b18d14f7a87eb30ff"
+  },
+  "source_pixel_transforms": [],
+  "source_files_modified": false,
+  "production_mutation_or_upload_performed": false,
+  "generation_performed_by_reviewer": false,
+  "preflight_baseline_modified": false
+}

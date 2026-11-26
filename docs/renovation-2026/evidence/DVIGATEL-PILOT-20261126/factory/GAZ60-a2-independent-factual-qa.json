@@ -1,0 +1,120 @@
+{
+  "schema": "DVIGATEL_GAZ60_INDEPENDENT_FACTUAL_QA_V2",
+  "reviewed_at_utc": "2026-11-26T19:39:15.562995+00:00",
+  "reviewer": "/root/cache_space_audit",
+  "independent_from_producer": true,
+  "status": "REVIEW",
+  "factual_decision": "PASS",
+  "camera_scene_lighting_decision": "PASS",
+  "framing_decision": "REVIEW_SEALED_NUMERIC_GOAL_NOT_MET",
+  "candidate_id": "DVG-C0004",
+  "target_catalogue_item_id": "d4313250-192d-4885-a831-b64481f09374",
+  "attempt": "a2",
+  "image": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a2-native.png",
+    "sha256": "d6bde955774c50eb1f38adf691eb6bba887f71ec2fcd570ca1a0df6abb67013c",
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "bytes": 1413150,
+    "source_file_modified": false
+  },
+  "prior_attempt": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a1-native.png",
+    "sha256": "853945efedd237e8bb93d44d0310b4119aae6e788cf38b19370fa9c23045a1b4",
+    "factual_review": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/GAZ60-a1-independent-factual-qa.json",
+    "root_disposition": "HOLD_DO_NOT_PUBLISH retained; a2 does not retroactively approve a1"
+  },
+  "references": [
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "sha256": "332c0c92b681ca96a4920164f1cb260530d8049484aa7a8258982c0e7949268b",
+      "role": "FACTUAL_QA_ONLY_NOT_CONDITIONING"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "sha256": "634a6f76fa25b59bc3da3696b2096eb9151cd930bc795527b66f49094380393a",
+      "role": "FACTUAL_QA_ONLY_NOT_CONDITIONING"
+    }
+  ],
+  "reference_page": "https://www.kolesa.ru/article/geroicheskaya-doroga-v-nikuda-sekretnye-dovoennye-polugusenichnye-avtomobili",
+  "inspection": "Viewed FULL a2 PNG, both full period photographs, and compared with the previously fully inspected unchanged a1 and accepted own Katyusha anchor. No image transformations or inspection crops were made for a2.",
+  "factual_correction_observed": {
+    "finding": "CLOSED",
+    "detail": "A prominent raised round/oval housing is now visibly attached to the UPPER MIDDLE of the OUTER ribbed chain-drive guard. It interrupts the upper horizontal ribs into left and right sections. It is a compact opaque metal cover, not an exposed sprocket or decorative wheel. The widened guard also covers more of the end-wheel hub region than a1.",
+    "reason": "This directly addresses the specific outer-face discrepancy found in a1 against the clear NATI period photograph."
+  },
+  "matching_visible_facts": [
+    "Ordinary GAZ-AA-family conventional-bonnet prewar closed cab, long vented bonnet and narrow upright radiator.",
+    "Two round headlamps, full curved raised front fenders, one front steering axle and two normal front tyres.",
+    "Plain open empty timber cargo bed, without canopy, AA gun, service equipment, people or invented markings.",
+    "Two compact rear track loops, with large pneumatic end wheels and broad ribbed chain/drive guards hiding most lower support rollers.",
+    "No visible GAZ-60P toothed front drive drum, GAZ-65 rear-wheel-overtrack conversion or tank hull/armour.",
+    "Nose-left moderate front three-quarter camera at approximately headlamp height, complete silhouette, natural perspective, restrained studio highlights and soft contact shadow on warm ivory."
+  ],
+  "numeric_style_evidence": {
+    "pure_module": "/Users/olegshaltaev/Code/scale-model-collection/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "pure_module_sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+    "interpreter": "/Users/olegshaltaev/Code/scale-model-collection/backend/.venv/bin/python",
+    "inspection_performed_no_environment_installation": true,
+    "raster_v2_assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.52,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.62,
+      "background_compliant": true,
+      "subject_bbox": [
+        296,
+        288,
+        1256,
+        768
+      ],
+      "subject_width_ratio": 0.625,
+      "subject_height_ratio": 0.4688,
+      "margins": [
+        0.1927,
+        0.2812,
+        0.1823,
+        0.25
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "sealed_a2_goal": {
+      "width_ratio": [
+        0.69,
+        0.72
+      ],
+      "height_ratio": [
+        0.5,
+        0.54
+      ]
+    },
+    "sealed_goal_met": false,
+    "comparison": "Framing has been reduced from a1 width82.29%/height61.72% to a2 width62.50%/height46.88%. It is visibly airy and complete, but below the sealed root-requested occupancy bands.",
+    "manual_composition": "Balanced visible breathing room without clipping; no numeric PASS is inferred from that qualitative judgment.",
+    "root_decision_needed": "Root may explicitly accept this smaller composition with a recorded rationale, or keep it unadopted. This independent report does not silently waive the sealed goal."
+  },
+  "limitations": [
+    "No exact count of obscured lower support rollers asserted.",
+    "Black-and-white photographs do not prove paint shade; olive green remains a representative prototype palette, not a verified Dvigatel miniature factory edition.",
+    "Minor hidden mechanical details are not independently certified by these two photographic views."
+  ],
+  "authority": "Factual PASS is independent evidence, not root adoption or target suitability/publication permission. Overall REVIEW is solely the unfulfilled sealed numeric framing goal.",
+  "effects": {
+    "image_modified": false,
+    "image_regenerated": false,
+    "uploaded": false,
+    "production_write": false
+  }
+}

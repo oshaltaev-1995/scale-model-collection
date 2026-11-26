@@ -1,0 +1,476 @@
+{
+  "schema": "dvigatel-exact-reuse-master-technical-qa-v1",
+  "at_utc": "2026-11-26T19:25:30.472955+00:00",
+  "status": "PASS_THREE_EXACT_RETAINED_PNG_TECHNICAL_GATES",
+  "inspection_method": "Actual repository pure inspect_visual_standard_raster function + Pillow read-only metadata/full-perimeter analysis; actual PNGs visually opened.",
+  "interpreter": "/Users/olegshaltaev/Code/scale-model-collection/backend/.venv/bin/python3.14",
+  "python_version": "3.14.0 (main, Oct 31 2025, 23:20:55) [Clang 21.1.4 ]",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v2",
+  "visual_standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+  "inspection_module": "/Users/olegshaltaev/Code/scale-model-collection/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+  "inspection_module_sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+  "exact_donor_manifest_sha256": "3e143d793be5f1aebbb7cef967f37585ef7da88d9480df19cf448cb20c8062f8",
+  "source_files_modified": false,
+  "new_image_transforms_or_generation": false,
+  "production_mutations_or_uploads_performed": false,
+  "preflight_public_baseline_modified": false,
+  "technical_result_does_not_replace": "Root per-target facts/identity/colour/equipment review, exact existing Owner metadata comparison, rights declaration and guarded upload/publication readback.",
+  "rows": [
+    {
+      "candidate_id": "DVG-C0001",
+      "source_item_id": "036c8e10-f92b-4018-b990-2cd49c823211",
+      "source_media_id": "a69b48e1-7340-52f9-9249-c1b0c8a43199",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-47-v2.png",
+      "sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+      "bytes": 803072,
+      "format": "PNG",
+      "mode": "RGB",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "stat_signature_before": {
+        "device": 16777230,
+        "inode": 78756777,
+        "size": 803072,
+        "mtime_ns": 1794712252574371906,
+        "ctime_ns": 1795716548242703523
+      },
+      "stat_signature_after": {
+        "device": 16777230,
+        "inode": 78756777,
+        "size": 803072,
+        "mtime_ns": 1794712252574371906,
+        "ctime_ns": 1795716548242703523
+      },
+      "technical_hard_gates": {
+        "sha256_matches_exact_donor_manifest": true,
+        "byte_size_matches_donor_manifest": true,
+        "file_unchanged_during_inspection": true,
+        "format_is_png": true,
+        "mode_is_rgb": true,
+        "exact_1536x1024_canvas": true,
+        "opaque_all_pixels": true,
+        "v2_background_compliant": true,
+        "v2_clipping_pass": true,
+        "foreground_detected": true
+      },
+      "technical_hard_gates_pass": true,
+      "raster_v2_assessment": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.0,
+        "border_p95_delta": 0,
+        "corner_patch_spread": 0.0,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          272,
+          1288,
+          824
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1562,
+          0.2656,
+          0.1615,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "full_resolution_border_samples": {
+        "expected_rgb": [
+          243,
+          234,
+          216
+        ],
+        "corner_rgb": {
+          "top_left": [
+            243,
+            234,
+            216
+          ],
+          "top_right": [
+            243,
+            234,
+            216
+          ],
+          "bottom_left": [
+            243,
+            234,
+            216
+          ],
+          "bottom_right": [
+            243,
+            234,
+            216
+          ]
+        },
+        "all_four_exact_corner_pixels_match": true,
+        "perimeter_max_channel_delta": 0,
+        "perimeter_mean_max_channel_delta": 0.0
+      },
+      "framing_advisory": {
+        "passenger_car_target": "pass",
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.5391,
+        "margins_order": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "margins_ratios": [
+          0.1562,
+          0.2656,
+          0.1615,
+          0.1953
+        ],
+        "subject_bbox_pixels": [
+          240,
+          272,
+          1288,
+          824
+        ],
+        "meaning": "Coarse raster-mask advisory including potential shadow effects; minivan/truck body proportions are not forced into a passenger-car band."
+      },
+      "human_visual_observation": {
+        "actual_png_viewed": true,
+        "complete_vehicle_visible": true,
+        "nose_points_canvas_left": true,
+        "front_three_quarter_view": true,
+        "no_visible_image_clipping": true,
+        "render_type": "full-size vehicle prototype illustration, not a miniature product photograph",
+        "identity_or_granularity_exactness_not_claimed_from_raster_only": true
+      },
+      "reuse_granularity_recommendation": {
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "reason": "Pilot records cover four manufacturer base models with unverified exact miniature editions/paint/date/article; the retained depiction shows the vehicle prototype. base_vehicle communicates this scope conservatively.",
+        "exact_modification_status": "Not forbidden by the schema; use only if independent review establishes the exact vehicle modification intended by the new record. Do not treat an old donor media exact_modification label as automatic authorization for a Dvigatel miniature edition.",
+        "product_photo_claim": false
+      },
+      "historical_provenance": "canonical existing accepted upload; historical technical framing normalization, not claimed byte-equal raw generator output",
+      "normalization_and_reuse_notes": [
+        "Historical canonical RAF master includes accepted technical framing normalization; reuse exact retained canonical PNG, never relabel it generator-native raw output.",
+        "Passenger RAF base-vehicle depiction; exact Dvigatel miniature tooling, colours, trim, production-year execution or article are not established by the donor."
+      ],
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "source_item_id": "592949e9-bf89-4089-9ea1-bf21134d9a58",
+      "source_media_id": "8a9b4ad8-7496-59c8-a6bd-785e42798ff7",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/masters/normalized-79-8aa6d0f2840a-canvas1.png",
+      "sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+      "bytes": 753751,
+      "format": "PNG",
+      "mode": "RGB",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "stat_signature_before": {
+        "device": 16777230,
+        "inode": 79077519,
+        "size": 753751,
+        "mtime_ns": 1794714978194158783,
+        "ctime_ns": 1795716546204534331
+      },
+      "stat_signature_after": {
+        "device": 16777230,
+        "inode": 79077519,
+        "size": 753751,
+        "mtime_ns": 1794714978194158783,
+        "ctime_ns": 1795716546204534331
+      },
+      "technical_hard_gates": {
+        "sha256_matches_exact_donor_manifest": true,
+        "byte_size_matches_donor_manifest": true,
+        "file_unchanged_during_inspection": true,
+        "format_is_png": true,
+        "mode_is_rgb": true,
+        "exact_1536x1024_canvas": true,
+        "opaque_all_pixels": true,
+        "v2_background_compliant": true,
+        "v2_clipping_pass": true,
+        "foreground_detected": true
+      },
+      "technical_hard_gates_pass": true,
+      "raster_v2_assessment": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.0,
+        "border_p95_delta": 0,
+        "corner_patch_spread": 0.0,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          248,
+          1304,
+          808
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.1562,
+          0.2422,
+          0.151,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "full_resolution_border_samples": {
+        "expected_rgb": [
+          243,
+          234,
+          216
+        ],
+        "corner_rgb": {
+          "top_left": [
+            243,
+            234,
+            216
+          ],
+          "top_right": [
+            243,
+            234,
+            216
+          ],
+          "bottom_left": [
+            243,
+            234,
+            216
+          ],
+          "bottom_right": [
+            243,
+            234,
+            216
+          ]
+        },
+        "all_four_exact_corner_pixels_match": true,
+        "perimeter_max_channel_delta": 0,
+        "perimeter_mean_max_channel_delta": 0.0
+      },
+      "framing_advisory": {
+        "passenger_car_target": "pass",
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5469,
+        "margins_order": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "margins_ratios": [
+          0.1562,
+          0.2422,
+          0.151,
+          0.2109
+        ],
+        "subject_bbox_pixels": [
+          240,
+          248,
+          1304,
+          808
+        ],
+        "meaning": "Coarse raster-mask advisory including potential shadow effects; minivan/truck body proportions are not forced into a passenger-car band."
+      },
+      "human_visual_observation": {
+        "actual_png_viewed": true,
+        "complete_vehicle_visible": true,
+        "nose_points_canvas_left": true,
+        "front_three_quarter_view": true,
+        "no_visible_image_clipping": true,
+        "render_type": "full-size vehicle prototype illustration, not a miniature product photograph",
+        "identity_or_granularity_exactness_not_claimed_from_raster_only": true
+      },
+      "reuse_granularity_recommendation": {
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "reason": "Pilot records cover four manufacturer base models with unverified exact miniature editions/paint/date/article; the retained depiction shows the vehicle prototype. base_vehicle communicates this scope conservatively.",
+        "exact_modification_status": "Not forbidden by the schema; use only if independent review establishes the exact vehicle modification intended by the new record. Do not treat an old donor media exact_modification label as automatic authorization for a Dvigatel miniature edition.",
+        "product_photo_claim": false
+      },
+      "historical_provenance": "canonical existing accepted upload; historical technical canvas normalization, not claimed byte-equal raw generator output",
+      "normalization_and_reuse_notes": [
+        "Historical canonical GAZ-AA master includes accepted technical canvas normalization; reuse exact retained canonical PNG, never relabel it generator-native raw output.",
+        "Two-axle flatbed donor has a fabric-roof prototype depiction. Do not equate this vehicle body/trim/colour with a proven exact Dvigatel miniature colour edition."
+      ],
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "source_item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "source_media_id": "3353038c-b93c-53e4-8c10-309c68bb30b8",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/identity8/GAP021-nov22-a3-native.png",
+      "sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+      "bytes": 1426777,
+      "format": "PNG",
+      "mode": "RGB",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "stat_signature_before": {
+        "device": 16777230,
+        "inode": 81439358,
+        "size": 1426777,
+        "mtime_ns": 1795346523040495030,
+        "ctime_ns": 1795716555048740104
+      },
+      "stat_signature_after": {
+        "device": 16777230,
+        "inode": 81439358,
+        "size": 1426777,
+        "mtime_ns": 1795346523040495030,
+        "ctime_ns": 1795716555048740104
+      },
+      "technical_hard_gates": {
+        "sha256_matches_exact_donor_manifest": true,
+        "byte_size_matches_donor_manifest": true,
+        "file_unchanged_during_inspection": true,
+        "format_is_png": true,
+        "mode_is_rgb": true,
+        "exact_1536x1024_canvas": true,
+        "opaque_all_pixels": true,
+        "v2_background_compliant": true,
+        "v2_clipping_pass": true,
+        "foreground_detected": true
+      },
+      "technical_hard_gates_pass": true,
+      "raster_v2_assessment": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.21,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.18,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          256,
+          1328,
+          808
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1458,
+          0.25,
+          0.1354,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "full_resolution_border_samples": {
+        "expected_rgb": [
+          243,
+          234,
+          216
+        ],
+        "corner_rgb": {
+          "top_left": [
+            240,
+            230,
+            213
+          ],
+          "top_right": [
+            240,
+            230,
+            212
+          ],
+          "bottom_left": [
+            240,
+            229,
+            214
+          ],
+          "bottom_right": [
+            238,
+            228,
+            208
+          ]
+        },
+        "all_four_exact_corner_pixels_match": false,
+        "perimeter_max_channel_delta": 8,
+        "perimeter_mean_max_channel_delta": 2.1725
+      },
+      "framing_advisory": {
+        "passenger_car_target": "pass",
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5391,
+        "margins_order": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "margins_ratios": [
+          0.1458,
+          0.25,
+          0.1354,
+          0.2109
+        ],
+        "subject_bbox_pixels": [
+          224,
+          256,
+          1328,
+          808
+        ],
+        "meaning": "Coarse raster-mask advisory including potential shadow effects; minivan/truck body proportions are not forced into a passenger-car band."
+      },
+      "human_visual_observation": {
+        "actual_png_viewed": true,
+        "complete_vehicle_visible": true,
+        "nose_points_canvas_left": true,
+        "front_three_quarter_view": true,
+        "no_visible_image_clipping": true,
+        "render_type": "full-size vehicle prototype illustration, not a miniature product photograph",
+        "identity_or_granularity_exactness_not_claimed_from_raster_only": true
+      },
+      "reuse_granularity_recommendation": {
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "reason": "Pilot records cover four manufacturer base models with unverified exact miniature editions/paint/date/article; the retained depiction shows the vehicle prototype. base_vehicle communicates this scope conservatively.",
+        "exact_modification_status": "Not forbidden by the schema; use only if independent review establishes the exact vehicle modification intended by the new record. Do not treat an old donor media exact_modification label as automatic authorization for a Dvigatel miniature edition.",
+        "product_photo_claim": false
+      },
+      "historical_provenance": "generator-native, transforms:[]; ordinal3 matches final Owner/native/current-media/root-PASS binding; a1/a2 not authorised substitute",
+      "normalization_and_reuse_notes": [
+        "Retained ordinal-3 native GAZ-AAA master, transforms:[] in donor ledger; ordinal-1/2 are not substitutes.",
+        "Three-axle flatbed prototype illustration, full-size vehicle proportions; it is not a photograph of a Dvigatel miniature."
+      ],
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    }
+  ]
+}

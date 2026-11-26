@@ -1,0 +1,231 @@
+{
+  "schema": "dvigatel-pilot-evidence-packet-v1",
+  "created_at_utc": "2026-11-26T19:56:53.882897+00:00",
+  "status": "PASS_PRODUCTION_PUBLIC_SCOPE_WITH_EXPLICIT_GAZ60_FRAMING_EXCEPTION",
+  "source_archive_sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+  "full_public_verification_sha256": "1e23f2a02d2fd79a5a3be58ffd5c7bd9063242f7df5efa68fc81d858c4bbc2fd",
+  "scope": "Metadata/reports only; PNG masters not duplicated into Git",
+  "no_signed_media_urls_or_credentials": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 167,
+      "sha256": "d2c7d96b007a548342ebb4bd7f44400ba3a942f9ea96fafee77e34a4418c2a3b"
+    },
+    {
+      "path": "dataset-validator-execution.json",
+      "bytes": 546,
+      "sha256": "7b673d58fb7a00d0684390a2c0c23cb98a7ef4bbd5dd3d785e9437ee1c205aa1"
+    },
+    {
+      "path": "dataset-validator-static-review.json",
+      "bytes": 994,
+      "sha256": "2a5be34331442cbca1db7947347085170ce8dcf5cc41e7b6d52dcb58d19999f3"
+    },
+    {
+      "path": "donor-visual-audit.json",
+      "bytes": 12122,
+      "sha256": "ee1415609dc559cd12cd1b5b31317ee295c9f544ff6faadfbd23a5ec2643d320"
+    },
+    {
+      "path": "exact-donor-png-masters.json",
+      "bytes": 3482,
+      "sha256": "3e143d793be5f1aebbb7cef967f37585ef7da88d9480df19cf448cb20c8062f8"
+    },
+    {
+      "path": "factory/GAZ60-a1-independent-factual-qa.json",
+      "bytes": 4737,
+      "sha256": "ee3725ca62b53986297c0e3c359686fe66feef0e7ad0d9fcc04de8d5858c622e"
+    },
+    {
+      "path": "factory/GAZ60-a1-independent-style-qa.json",
+      "bytes": 10042,
+      "sha256": "457b26d800097345577de5be1b8ccb667f807a7e1d8ea10f4202727a8f30de0f"
+    },
+    {
+      "path": "factory/GAZ60-a1-native-receipt.json",
+      "bytes": 6820,
+      "sha256": "49dbeff14737203464d479def7af76fa3a13b92e5728f8edbbee05fd5bde58d5"
+    },
+    {
+      "path": "factory/GAZ60-a2-independent-factual-qa.json",
+      "bytes": 6258,
+      "sha256": "ad231498a792ff8dca255203426ffc55b2b4899e83ed2804170d89a4eca2b959"
+    },
+    {
+      "path": "factory/GAZ60-a2-independent-style-qa.json",
+      "bytes": 9337,
+      "sha256": "9ade0a035fb3af2fb559553b544f7fc0bf0c151d3715272948163872ade193fe"
+    },
+    {
+      "path": "factory/GAZ60-a2-native-receipt.json",
+      "bytes": 7154,
+      "sha256": "2a2c6040639e2a18b65e5adb8e62afd6bc80ea116a0bd946b1f63c84f42a1e3c"
+    },
+    {
+      "path": "factory/GAZ60-a3-independent-factual-qa.json",
+      "bytes": 5922,
+      "sha256": "b9612940bffa78803f8fae3497ca9975b88ecd91965421feb811f71a99a92f2c"
+    },
+    {
+      "path": "factory/GAZ60-a3-independent-style-qa.json",
+      "bytes": 12035,
+      "sha256": "15271d7528af1b7d44ff0747d025fc8d3d93cb1f2baac2f6153484fe59ae6dfa"
+    },
+    {
+      "path": "factory/GAZ60-a3-native-receipt.json",
+      "bytes": 6418,
+      "sha256": "9236f863b89a68c2b3d63c8a3a45700f092dcdcf62f1f25b18d14f7a87eb30ff"
+    },
+    {
+      "path": "factory/root-adoption.json",
+      "bytes": 4510,
+      "sha256": "6b21f39c32e7b7dab5abd45cd58caf22d27bfe6a837558f628dcb4bdd616bd70"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a1-inputs.json",
+      "bytes": 7417,
+      "sha256": "f9699d4bddfa14d8e1e1417b5ea4a6fdd30ba495af1d79cb5f637a12a0028d0d"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a1-prompt.txt",
+      "bytes": 4378,
+      "sha256": "7cdaad82c75f686d435bb8bd8e452ed639b65d1b4de52aa2bb8da62aeec260b2"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a1-tool-arguments.json",
+      "bytes": 4639,
+      "sha256": "b45725c7986ae04aecedf8208e379f2b2766a74d7647a253966dd2e1c84ed811"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a2-inputs.json",
+      "bytes": 7828,
+      "sha256": "8a439d6cfa9f578be9008b3e81ff097c49315435ab10b8a4da41821a90478f31"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a2-prompt.txt",
+      "bytes": 4090,
+      "sha256": "0a61734207506d2ee3929e325fde47a757415d2760a683cde2cb05e76a6d2b03"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a2-tool-arguments.json",
+      "bytes": 4467,
+      "sha256": "c6a51c0ae8f9b3a97ff0914b03487a0156f20a499cc797082bbc2169137d4382"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a3-inputs.json",
+      "bytes": 6677,
+      "sha256": "94c20bd20ff923d7dd224a708c4638d52d2cc6550d677f098c8736fc05ef17c0"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a3-prompt.txt",
+      "bytes": 2831,
+      "sha256": "444e6dba5e5198cfb42612f82bcdeaea800f2ff891aed2f9f8fdf6c126d01eb4"
+    },
+    {
+      "path": "factory/sealed/GAZ60-a3-tool-arguments.json",
+      "bytes": 3206,
+      "sha256": "f1392817658e70e57b945c0bc8a2beaefd4329c796b68c615377fecb9e6e9264"
+    },
+    {
+      "path": "final-public-verification-summary.json",
+      "bytes": 31792,
+      "sha256": "e968f395e76da06837026868bb4e06e78f923438aa371996716d5292050e2528"
+    },
+    {
+      "path": "gaz60-factual-geometry-dossier.json",
+      "bytes": 7326,
+      "sha256": "6e474ac2b9e0e9319b81050ea58c91cb52a7cdfe11aa88a8e04b41aa4fd2202c"
+    },
+    {
+      "path": "gaz60-factual-geometry-dossier.md",
+      "bytes": 1922,
+      "sha256": "1f9fe56623aeb2f194515e94d15709f6c48d6e6f90b727f0e24f1f48a4d981c4"
+    },
+    {
+      "path": "independent-final-review.json",
+      "bytes": 6103,
+      "sha256": "378e7556c8a41fb525a8ae99be117d5fe02838e09879ae243ec5098596a21cfa"
+    },
+    {
+      "path": "logo-public-verification.json",
+      "bytes": 3138,
+      "sha256": "9ce5e5e2f550be77e3be77a4e80a007ecf5a9be9912538d6b7a1e27aabc2851b"
+    },
+    {
+      "path": "owner-description-readback.json",
+      "bytes": 3640,
+      "sha256": "1a00f16984dd12818c68c01ce8a7ff512ab6218bbaa99e1637ac99d382786e19"
+    },
+    {
+      "path": "production-mutation-ledger.json",
+      "bytes": 10274,
+      "sha256": "687b6faf56e2e961492cfdac42d9d7009a407214dbf5d36aaecbb6bce3a9ee92"
+    },
+    {
+      "path": "publication-plan.json",
+      "bytes": 19525,
+      "sha256": "8e3ca9732f3132b97bdb61e2393240fec63fae05185dbfa045bb9692674d376e"
+    },
+    {
+      "path": "reconciliation-reports/brand_provenance.csv",
+      "bytes": 13049,
+      "sha256": "8e674c30462ce32caa5f6b606a48234f2076532a063c0fd16e62a7d08487a1e8"
+    },
+    {
+      "path": "reconciliation-reports/candidate_holds.csv",
+      "bytes": 7270,
+      "sha256": "6b111f5cca5c0a1bc84b95e2ba5026288aa82bc3a8f5ebdb782b37c37fbcf7a3"
+    },
+    {
+      "path": "reconciliation-reports/existing_models.csv",
+      "bytes": 11005,
+      "sha256": "6b35fbe27615aed30f4a0d8a245655f260d2f1d7345c75fbc8fc20dd541783b4"
+    },
+    {
+      "path": "reconciliation-reports/media_gaps.csv",
+      "bytes": 3226,
+      "sha256": "115ae99962396e4310296185faecdaa54446b89b88e2abbc351906daef131b3d"
+    },
+    {
+      "path": "reconciliation-reports/missing_models.csv",
+      "bytes": 6321,
+      "sha256": "8b78c3c4876b65132b4379eb758c270268360825fe94eefc5656e7d717437f54"
+    },
+    {
+      "path": "reconciliation-reports/recommendations.md",
+      "bytes": 2898,
+      "sha256": "7fcbe689457f1005f7f24a7b8ac2e4ebc2b1e2535df7cabfa648226acb331529"
+    },
+    {
+      "path": "reconciliation-reports/reconciliation-summary.json",
+      "bytes": 2507,
+      "sha256": "fa58521bb00606bc05058098a51fbf8d2d2e3aad9c411322cfa314be0e343be2"
+    },
+    {
+      "path": "reconciliation-reports/source_confidence.csv",
+      "bytes": 11788,
+      "sha256": "ba9e19847bf98a5bef6e678f80e367da5833693c77e8fa2e5406b2c919f01762"
+    },
+    {
+      "path": "research-audit.json",
+      "bytes": 30861,
+      "sha256": "fef7cc739ea2b12ae1395effe6052b206c2154a49ab90fdb83aa02b13e220412"
+    },
+    {
+      "path": "reuse-master-technical-qa.json",
+      "bytes": 17413,
+      "sha256": "a19492e3dba0e46eed04739a1bc5f9807334f220cf3a436f905e2fd3cc38fa0a"
+    }
+  ],
+  "report": {
+    "path": "../../reports/2026-11-26-DVIGATEL-PRODUCTION-PILOT.md",
+    "sha256": "41793e440241d795753c38a6b0648ce4ad9750340b1962d094eecf42f1e88ff5"
+  },
+  "verification_limits": [
+    "No independent thumbnail body hash",
+    "Public API omits item descriptions; actual Owner visible readback supplies separate evidence",
+    "Public census is not an atomic DB snapshot and does not inspect private collection links/full history"
+  ],
+  "csv_byte_preservation": "Scoped .gitattributes disables text conversion for the exact audited CRLF/BOM CSV bytes"
+}

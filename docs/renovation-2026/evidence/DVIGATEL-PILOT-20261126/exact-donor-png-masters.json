@@ -1,0 +1,67 @@
+{
+  "at_utc": "2026-11-26T19:19:40.308438+00:00",
+  "status": "THREE_RETAINED_CANONICAL_PNG_MASTERS_HASH_AND_LEDGER_VERIFIED",
+  "rows": [
+    {
+      "candidate_id": "DVG-C0001",
+      "source_item_id": "036c8e10-f92b-4018-b990-2cd49c823211",
+      "source_media_id": "a69b48e1-7340-52f9-9249-c1b0c8a43199",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-47-v2.png",
+      "sha256": "fc506d6fe3f13a4d6eaaf4156dcefc4791534792a34c71ddf6f42a1269f7118b",
+      "bytes": 803072,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "ledger": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/publication-ledger.json",
+      "provenance": "canonical existing accepted upload; historical technical framing normalization, not claimed byte-equal raw generator output",
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    },
+    {
+      "candidate_id": "DVG-C0002",
+      "source_item_id": "592949e9-bf89-4089-9ea1-bf21134d9a58",
+      "source_media_id": "8a9b4ad8-7496-59c8-a6bd-785e42798ff7",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/masters/normalized-79-8aa6d0f2840a-canvas1.png",
+      "sha256": "ba4e855e34139d3608825836a9038b5215b082a876944273e327ac870154b4b6",
+      "bytes": 753751,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "ledger": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "provenance": "canonical existing accepted upload; historical technical canvas normalization, not claimed byte-equal raw generator output",
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    },
+    {
+      "candidate_id": "DVG-C0003",
+      "source_item_id": "ab7eb349-90f1-499e-bbb7-7b1aeea2766a",
+      "source_media_id": "3353038c-b93c-53e4-8c10-309c68bb30b8",
+      "exact_existing_canonical_png": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/identity8/GAP021-nov22-a3-native.png",
+      "sha256": "94daf1d5b22644616a6b17670cecf7a9767b2794bf45876c66f31cd2b648f46a",
+      "bytes": 1426777,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "ledger": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/validation-tools/final-owner21-ledger-v1.json",
+      "provenance": "generator-native, transforms:[]; ordinal3 matches final Owner/native/current-media/root-PASS binding; a1/a2 not authorised substitute",
+      "new_transforms": [],
+      "fresh_owner_original_metadata_comparison": "PENDING_ROOT_OWNER_UI_CHECK"
+    }
+  ],
+  "not_done": [
+    "No PNG recreation from WebP",
+    "No image conversion or transformation",
+    "No upload or publication",
+    "No token/cookie extraction"
+  ],
+  "boundary": "Existing accepted canonical PNG bytes may be reused under owner-authorised per-target workflow. Historical normalization is disclosed; do not relabel these old PNGs as new generator-native outputs."
+}

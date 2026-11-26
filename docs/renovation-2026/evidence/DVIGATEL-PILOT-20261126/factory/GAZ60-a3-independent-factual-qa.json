@@ -1,0 +1,130 @@
+{
+  "schema": "DVIGATEL_GAZ60_INDEPENDENT_FACTUAL_QA_V3",
+  "at_utc": "2026-11-26T19:46:51.271165+00:00",
+  "reviewer": "/root/cache_space_audit",
+  "independent_from_producer": true,
+  "status": "REVIEW",
+  "factual_decision": "PASS",
+  "manual_camera_scene_lighting_decision": "PASS",
+  "numeric_framing_decision": "REVIEW_GOAL_OVERSHOT",
+  "attempt": "a3",
+  "candidate_id": "DVG-C0004",
+  "target_catalogue_item_id": "d4313250-192d-4885-a831-b64481f09374",
+  "image": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/dvigatel-pilot-20261126/factory/masters/GAZ60-a3-native.png",
+    "sha256": "fcb835ec721204b161a3c9014585e59832084a3347da09c06cc5c13cafb108a8",
+    "bytes": 1543443,
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "source_unchanged": true
+  },
+  "inspection": "Freshly opened FULL actual a3, both period photographs and FULL a2; compared camera/framing to the previously inspected accepted own Katyusha. Actual source SHA verified. No transformations, crops, generation or upload performed.",
+  "references": [
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-NATI-series.jpg",
+      "sha256": "332c0c92b681ca96a4920164f1cb260530d8049484aa7a8258982c0e7949268b",
+      "role": "FACTUAL_QA_ONLY"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/task-temp/dvigatel-image-audit-20261126/FACTS-ONLY-GAZ60-trials-1939.jpg",
+      "sha256": "634a6f76fa25b59bc3da3696b2096eb9151cd930bc795527b66f49094380393a",
+      "role": "FACTUAL_QA_ONLY"
+    }
+  ],
+  "reference_page": "https://www.kolesa.ru/article/geroicheskaya-doroga-v-nikuda-sekretnye-dovoennye-polugusenichnye-avtomobili",
+  "visible_identity_checks": {
+    "closed_prewar_gaz_aa_family_cab": "PASS",
+    "long_narrow_vented_bonnet_and_upright_radiator": "PASS",
+    "two_round_headlights_and_full_curved_raised_front_fenders": "PASS",
+    "normal_front_steering_axle_two_tyres": "PASS",
+    "plain_open_empty_timber_flatbed": "PASS",
+    "two_compact_rear_track_loops_with_large_pneumatic_end_wheels": "PASS",
+    "broad_outer_guard_central_raised_round_oval_housing_interrupts_upper_ribs": "PASS",
+    "left_and_right_ribbed_wings_of_guard_preserved": "PASS",
+    "no_gaz60p_exposed_toothed_drums_or_gaz65_wheel_overtrack": "PASS",
+    "no_tank_armour_turret_skis_canopy_aa_gun_or_people": "PASS"
+  },
+  "a2_preservation": "The substantive a2 outer-chaincase correction remains visible and mechanically recognisable; a3 does not revert to a1 uninterrupted rectangular plate. Cab/bonnet/front wings/lamps/bed/track-subject identity is preserved.",
+  "manual_style": "Nose LEFT, rear RIGHT, driver longitudinal side, moderate front three-quarter at approximately headlamp height. Whole vehicle complete, similar left/right breathing room, warm uniform ivory scene, restrained archival light, full-size materials and soft contact shadow.",
+  "raster_inspection": {
+    "pure_module": "/Users/olegshaltaev/Code/scale-model-collection/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "module_sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+    "interpreter": "/Users/olegshaltaev/Code/scale-model-collection/backend/.venv/bin/python",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.41,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.78,
+      "background_compliant": true,
+      "subject_bbox": [
+        168,
+        224,
+        1384,
+        816
+      ],
+      "subject_width_ratio": 0.7917,
+      "subject_height_ratio": 0.5781,
+      "margins": [
+        0.1094,
+        0.2188,
+        0.099,
+        0.2031
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  "framing_comparison": {
+    "a1_width_height": [
+      0.8229,
+      0.6172
+    ],
+    "a2_width_height": [
+      0.625,
+      0.4688
+    ],
+    "a3_width_height": [
+      0.7917,
+      0.5781
+    ],
+    "katyusha_width_height": [
+      0.6667,
+      0.5625
+    ],
+    "a3_sealed_approximate_goal": [
+      0.7,
+      0.525
+    ],
+    "approximate_goal_met": false,
+    "actual_a3_increase_from_a2_width_ratio": 1.2667,
+    "actual_a3_increase_from_a2_height_ratio": 1.2333,
+    "finding": "A3 is materially larger than a2 and overshoots the requested approximately12% linear increase /70% width target. It is not a numeric framing PASS. No clipping occurs.",
+    "reviewer_preference_if_root_accepts_explicit_exception": "Prefer factual-correct a2 for the quieter composition and width closer to the accepted Katyusha; a2 remains below the root-requested numeric bands, so this requires a recorded root framing exception. A3 also remains available unchanged but is closer to the oversized a1 composition."
+  },
+  "limits": [
+    "No exact hidden lower-roller count inferred.",
+    "No paint shade authenticated from black-and-white reference photos; olive is a representative prototype palette.",
+    "No assertion of different GAZ-60P/GAZ-65 variant solely from hidden details.",
+    "No claim that a2 or a3 satisfies69–72% width.",
+    "All three authorised calls are consumed; no automatic retry is authorised by this review."
+  ],
+  "authority": "Only root may adopt a factual-correct native with an explicit framing rationale, or retain HOLD. This report is not selection/suitability/publication authority.",
+  "effects": {
+    "native_modified": false,
+    "transforms_performed": false,
+    "generation_performed": false,
+    "upload_performed": false,
+    "production_write_performed": false
+  }
+}

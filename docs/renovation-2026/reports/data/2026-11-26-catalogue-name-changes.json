@@ -1,0 +1,869 @@
+{
+  "schema": "OWNER_CATALOGUE_NAMES_EXECUTION_SUMMARY_V1",
+  "at_utc": "2026-11-26T06:25:51.516530+00:00",
+  "production_application_SHA_unchanged": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "production_schema_unchanged": "20261117_0080",
+  "entities_changed": 65,
+  "field_saves": 119,
+  "breakdown": {
+    "item_RU_titles": 54,
+    "item_EN_marque_prefixes": 54,
+    "series_EN_titles": 10,
+    "manufacturer_EN_title": 1
+  },
+  "mutation_channel": "Normal authenticated Owner UI; versioned authoring API; no SQL writes",
+  "new_entities": 0,
+  "logo_changes": 0,
+  "media_uploads": 0,
+  "deployments": 0,
+  "EN_item_scope": "Only added Latin prototype marque; preserve complete legacy title suffix without translation.",
+  "changes": [
+    {
+      "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR",
+      "after": "Auto Legends of the USSR",
+      "saved_at_utc": "2026-11-26T06:00:36.508Z"
+    },
+    {
+      "id": "91697757-c5b4-5114-a000-862b113d3a41",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR and Socialist Countries",
+      "after": "Auto Legends of the USSR and Socialist Countries",
+      "saved_at_utc": "2026-11-26T06:00:38.097Z"
+    },
+    {
+      "id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — Best",
+      "after": "The Best of Auto Legends of the USSR",
+      "saved_at_utc": "2026-11-26T06:00:39.615Z"
+    },
+    {
+      "id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — Trucks",
+      "after": "Auto Legends of the USSR — Trucks",
+      "saved_at_utc": "2026-11-26T06:00:41.022Z"
+    },
+    {
+      "id": "e852564d-fb53-4e64-a41c-43e808315426",
+      "field": "display_name_en",
+      "before": "Autolegends — New Era",
+      "after": "Auto Legends — A New Era",
+      "saved_at_utc": "2026-11-26T06:00:54.074Z"
+    },
+    {
+      "id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "field": "display_name_en",
+      "before": "Cars in Service",
+      "after": "Service Vehicles",
+      "saved_at_utc": "2026-11-26T06:00:55.546Z"
+    },
+    {
+      "id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — Specials",
+      "after": "Auto Legends of the USSR — Special Editions",
+      "saved_at_utc": "2026-11-26T06:00:57.043Z"
+    },
+    {
+      "id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — Sport Special",
+      "after": "Auto Legends of the USSR — Motorsport Special",
+      "saved_at_utc": "2026-11-26T06:00:58.582Z"
+    },
+    {
+      "id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — USSR Militia",
+      "after": "Auto Legends of the USSR — Soviet Police",
+      "saved_at_utc": "2026-11-26T06:01:00.098Z"
+    },
+    {
+      "id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "field": "display_name_en",
+      "before": "Autolegends of the USSR — UAZ in Service",
+      "after": "Auto Legends of the USSR — UAZ in Service",
+      "saved_at_utc": "2026-11-26T06:01:01.499Z"
+    },
+    {
+      "id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "field": "display_name_en",
+      "before": "Nash Avtoprom",
+      "after": "Nash Avtoprom (NAP)",
+      "saved_at_utc": "2026-11-26T06:01:27.815Z"
+    },
+    {
+      "id": "dc12610f-ffc1-4975-93a1-b9ebc1072f13",
+      "field": "display_name_ru",
+      "before": "М1 Фаэтон открытый, черный",
+      "after": "ГАЗ-М1 Фаэтон открытый, черный",
+      "saved_at_utc": "2026-11-26T06:03:24.233Z"
+    },
+    {
+      "id": "10627f3c-ca3a-4ce4-aa75-da93ea4a13f1",
+      "field": "display_name_ru",
+      "before": "355 бортовой - темно-зеленый",
+      "after": "УралЗИС-355 бортовой - темно-зеленый",
+      "saved_at_utc": "2026-11-26T06:04:22.072Z"
+    },
+    {
+      "id": "dc71d1ea-dc53-479e-89af-1455b5cdf74d",
+      "field": "display_name_ru",
+      "before": "C41R11 бортовой с тентом, зеленый / серый",
+      "after": "ГАЗ-C41R11 бортовой с тентом, зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:04:24.208Z"
+    },
+    {
+      "id": "06bc98d9-6120-41e1-8f27-dc41348ffbde",
+      "field": "display_name_ru",
+      "before": "C41R11 бортовой с тентом, голубой / серый",
+      "after": "ГАЗ-C41R11 бортовой с тентом, голубой / серый",
+      "saved_at_utc": "2026-11-26T06:04:51.853Z"
+    },
+    {
+      "id": "026aa6b9-b224-48e8-97f1-99a837ccab00",
+      "field": "display_name_ru",
+      "before": "C41A21 бортовой с тентом, хаки / бежевый тент",
+      "after": "ГАЗ-C41A21 бортовой с тентом, хаки / бежевый тент",
+      "saved_at_utc": "2026-11-26T06:05:42.481Z"
+    },
+    {
+      "id": "e51a8654-ce35-499a-89a9-a4e5b0aa11ae",
+      "field": "display_name_ru",
+      "before": "C41A21 бортовой с тентом, темно-красный / серый",
+      "after": "ГАЗ-C41A21 бортовой с тентом, темно-красный / серый",
+      "saved_at_utc": "2026-11-26T06:06:27.298Z"
+    },
+    {
+      "id": "7540ea24-c0bf-4a65-b6f2-530dc0375150",
+      "field": "display_name_ru",
+      "before": "C42A31 бортовой, черный / серый",
+      "after": "ГАЗ-C42A31 бортовой, черный / серый",
+      "saved_at_utc": "2026-11-26T06:06:29.491Z"
+    },
+    {
+      "id": "a375c37a-31fb-4423-b198-d30df91554e3",
+      "field": "display_name_ru",
+      "before": "C42A31 бортовой с тентом, белый / серый",
+      "after": "ГАЗ-C42A31 бортовой с тентом, белый / серый",
+      "saved_at_utc": "2026-11-26T06:06:31.486Z"
+    },
+    {
+      "id": "e5b59030-b629-4b63-b260-e43e036b6f67",
+      "field": "display_name_ru",
+      "before": "C41R13 бортовой, бордовый / серый",
+      "after": "ГАЗ-C41R13 бортовой, бордовый / серый",
+      "saved_at_utc": "2026-11-26T06:06:33.367Z"
+    },
+    {
+      "id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+      "field": "display_name_ru",
+      "before": "C41R13 бортовой (с тентом и обтекателем), бордовый / серый",
+      "after": "ГАЗ-C41R13 бортовой (с тентом и обтекателем), бордовый / серый",
+      "saved_at_utc": "2026-11-26T06:06:35.379Z"
+    },
+    {
+      "id": "c1349ed4-a724-42ac-ae66-18cbe2d4dcd0",
+      "field": "display_name_ru",
+      "before": "C41R13 бортовой, зеленый / серый",
+      "after": "ГАЗ-C41R13 бортовой, зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:06:37.228Z"
+    },
+    {
+      "id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+      "field": "display_name_ru",
+      "before": "C41R13 бортовой (с тентом и обтекателем), зеленый / серый",
+      "after": "ГАЗ-C41R13 бортовой (с тентом и обтекателем), зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:06:39.179Z"
+    },
+    {
+      "id": "1c3d2aa5-87f4-482b-b77e-d453d21d25fc",
+      "field": "display_name_ru",
+      "before": "C41A23 бортовой, красно-коричневый / серый",
+      "after": "ГАЗ-C41A23 бортовой, красно-коричневый / серый",
+      "saved_at_utc": "2026-11-26T06:06:41.296Z"
+    },
+    {
+      "id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+      "field": "display_name_ru",
+      "before": "C41A23 бортовой (с тентом), красно-коричневый / серый",
+      "after": "ГАЗ-C41A23 бортовой (с тентом), красно-коричневый / серый",
+      "saved_at_utc": "2026-11-26T06:06:43.765Z"
+    },
+    {
+      "id": "813b2e4e-1b78-4457-a2f7-d834966e30cb",
+      "field": "display_name_ru",
+      "before": "C41A23 бортовой, хаки",
+      "after": "ГАЗ-C41A23 бортовой, хаки",
+      "saved_at_utc": "2026-11-26T06:06:45.938Z"
+    },
+    {
+      "id": "3dc89c22-25ec-495c-b55e-a8b1dcd1ee02",
+      "field": "display_name_ru",
+      "before": "C41A23 бортовой (с тентом), хаки",
+      "after": "ГАЗ-C41A23 бортовой (с тентом), хаки",
+      "saved_at_utc": "2026-11-26T06:06:48.320Z"
+    },
+    {
+      "id": "8723261b-e8bd-4205-95d8-88ce39167d53",
+      "field": "display_name_ru",
+      "before": "C42A33 бортовой, черный / серый",
+      "after": "ГАЗ-C42A33 бортовой, черный / серый",
+      "saved_at_utc": "2026-11-26T06:06:56.900Z"
+    },
+    {
+      "id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+      "field": "display_name_ru",
+      "before": "C42A33 бортовой (с тентом), черный / серый",
+      "after": "ГАЗ-C42A33 бортовой (с тентом), черный / серый",
+      "saved_at_utc": "2026-11-26T06:06:59.108Z"
+    },
+    {
+      "id": "22f50849-f254-4fc8-8e74-f0bb92a74397",
+      "field": "display_name_ru",
+      "before": "C42A33 бортовой, серебристый / серый",
+      "after": "ГАЗ-C42A33 бортовой, серебристый / серый",
+      "saved_at_utc": "2026-11-26T06:07:01.255Z"
+    },
+    {
+      "id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+      "field": "display_name_ru",
+      "before": "C42A33 бортовой (с тентом), серебристый / серый",
+      "after": "ГАЗ-C42A33 бортовой (с тентом), серебристый / серый",
+      "saved_at_utc": "2026-11-26T06:07:03.263Z"
+    },
+    {
+      "id": "ad5321e0-bfe1-4294-841c-b30bc0a5293b",
+      "field": "display_name_ru",
+      "before": "ММ - 1946 - серый двухцветный",
+      "after": "ГАЗ-ММ - 1946 - серый двухцветный",
+      "saved_at_utc": "2026-11-26T06:07:05.434Z"
+    },
+    {
+      "id": "280d49b1-46ff-42b3-94ba-092c1bb66230",
+      "field": "display_name_ru",
+      "before": "ММ - 1946 - бежевый с коричневым",
+      "after": "ГАЗ-ММ - 1946 - бежевый с коричневым",
+      "saved_at_utc": "2026-11-26T06:07:07.946Z"
+    },
+    {
+      "id": "a662ce7b-b9f9-43dc-b4f3-097d06bdef72",
+      "field": "display_name_ru",
+      "before": "5В бортовой - песочный",
+      "after": "УралЗИС-5В бортовой - песочный",
+      "saved_at_utc": "2026-11-26T06:07:10.362Z"
+    },
+    {
+      "id": "fcc782db-5464-4984-912f-7aae02a17d06",
+      "field": "display_name_ru",
+      "before": "5В бортовой - зелёный",
+      "after": "УралЗИС-5В бортовой - зелёный",
+      "saved_at_utc": "2026-11-26T06:07:12.398Z"
+    },
+    {
+      "id": "4f86d9ac-d027-4916-aaca-744e192e540b",
+      "field": "display_name_ru",
+      "before": "ММ - 1941 - хаки",
+      "after": "ГАЗ-ММ - 1941 - хаки",
+      "saved_at_utc": "2026-11-26T06:07:14.423Z"
+    },
+    {
+      "id": "caeebd67-5276-4f5e-8186-5d3f94181b5c",
+      "field": "display_name_ru",
+      "before": "ММ - 1941 - темно-зеленый",
+      "after": "ГАЗ-ММ - 1941 - темно-зеленый",
+      "saved_at_utc": "2026-11-26T06:07:16.355Z"
+    },
+    {
+      "id": "3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+      "field": "display_name_ru",
+      "before": "ААА - 1943 - песочный",
+      "after": "ГАЗ-ААА - 1943 - песочный",
+      "saved_at_utc": "2026-11-26T06:07:18.433Z"
+    },
+    {
+      "id": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+      "field": "display_name_ru",
+      "before": "ААА - 1943 - зеленый",
+      "after": "ГАЗ-ААА - 1943 - зеленый",
+      "saved_at_utc": "2026-11-26T06:07:20.521Z"
+    },
+    {
+      "id": "034173c1-ae80-46cf-a102-57bd48d25cd9",
+      "field": "display_name_ru",
+      "before": "М-1 \"Ударник\"",
+      "after": "ГАЗ-М-1 \"Ударник\"",
+      "saved_at_utc": "2026-11-26T06:07:22.682Z"
+    },
+    {
+      "id": "f8bbad95-7e49-4049-9e73-dc303c6af1fc",
+      "field": "display_name_ru",
+      "before": "ААА - Каракумский Пробег",
+      "after": "ГАЗ-ААА - Каракумский Пробег",
+      "saved_at_utc": "2026-11-26T06:07:40.630Z"
+    },
+    {
+      "id": "6726e376-5431-4a95-b363-4a507cd4b162",
+      "field": "display_name_ru",
+      "before": "М1-МГ Газогенераторный, голубой",
+      "after": "ГАЗ-М1-МГ Газогенераторный, голубой",
+      "saved_at_utc": "2026-11-26T06:07:42.597Z"
+    },
+    {
+      "id": "b5ba997b-7f4f-4a49-94c1-7570751678af",
+      "field": "display_name_ru",
+      "before": "504В + п/прицеп 5205 (набор) - синий",
+      "after": "МАЗ-504В + п/прицеп 5205 (набор) - синий",
+      "saved_at_utc": "2026-11-26T06:07:44.445Z"
+    },
+    {
+      "id": "e769f6f2-430d-49fd-9093-ea53dd33929c",
+      "field": "display_name_ru",
+      "before": "504В (поздний) с п/прицепом 5205А «Совтрансавто» - св.синий",
+      "after": "МАЗ-504В (поздний) с п/прицепом 5205А «Совтрансавто» - св.синий",
+      "saved_at_utc": "2026-11-26T06:07:46.689Z"
+    },
+    {
+      "id": "0b8bf438-fc64-4057-872c-33eaa7722ab7",
+      "field": "display_name_ru",
+      "before": "504В с п/прицепом 9380(1/2) - хаки",
+      "after": "МАЗ-504В с п/прицепом 9380(1/2) - хаки",
+      "saved_at_utc": "2026-11-26T06:07:48.719Z"
+    },
+    {
+      "id": "7e0356ae-05a3-42a8-9b3c-5951fae1391f",
+      "field": "display_name_ru",
+      "before": "504В c п/прицепом 93801/2",
+      "after": "МАЗ-504В c п/прицепом 93801/2",
+      "saved_at_utc": "2026-11-26T06:07:50.480Z"
+    },
+    {
+      "id": "a28deafc-008e-4833-a9c2-96b4a7ecca3b",
+      "field": "display_name_ru",
+      "before": "Тягач 520 (6х2) + п/прицеп 5205",
+      "after": "МАЗ — Тягач 520 (6х2) + п/прицеп 5205",
+      "saved_at_utc": "2026-11-26T06:07:52.502Z"
+    },
+    {
+      "id": "00604dc4-be13-4013-b0bf-e2b642e9fb90",
+      "field": "display_name_ru",
+      "before": "Тягач 515 (6х4) + п/прицеп 5205",
+      "after": "МАЗ — Тягач 515 (6х4) + п/прицеп 5205",
+      "saved_at_utc": "2026-11-26T06:07:54.451Z"
+    },
+    {
+      "id": "cc6b9815-1965-430c-97c3-a1d41baddcb7",
+      "field": "display_name_ru",
+      "before": "АСМ ассенизаторская машина на шасси 5В",
+      "after": "УралЗИС — АСМ ассенизаторская машина на шасси 5В",
+      "saved_at_utc": "2026-11-26T06:07:56.392Z"
+    },
+    {
+      "id": "5e08e223-45e9-418f-9b7a-21dbe897c98e",
+      "field": "display_name_ru",
+      "before": "5В БЗ-39М \"Огнеопасно\" - желтый",
+      "after": "УралЗИС-5В БЗ-39М \"Огнеопасно\" - желтый",
+      "saved_at_utc": "2026-11-26T06:07:59.111Z"
+    },
+    {
+      "id": "ba82a6af-d373-4f33-88bd-a295161f18a0",
+      "field": "display_name_ru",
+      "before": "5М БЗ-42 \"Огнеопасно\" - зеленый",
+      "after": "УралЗИС-5М БЗ-42 \"Огнеопасно\" - зеленый",
+      "saved_at_utc": "2026-11-26T06:08:01.008Z"
+    },
+    {
+      "id": "b3a6ba9a-3b3a-4ff4-bbdc-61a661bca129",
+      "field": "display_name_ru",
+      "before": "355 АЦ пожарная автоцистерна",
+      "after": "УралЗИС-355 АЦ пожарная автоцистерна",
+      "saved_at_utc": "2026-11-26T06:08:03.116Z"
+    },
+    {
+      "id": "954a5c40-114a-4f39-8a8d-3ea5472db402",
+      "field": "display_name_ru",
+      "before": "Топливозаправщик ТЗ-500 (500Б)",
+      "after": "МАЗ — Топливозаправщик ТЗ-500 (500Б)",
+      "saved_at_utc": "2026-11-26T06:08:11.637Z"
+    },
+    {
+      "id": "3e240fe4-1a59-464e-9eee-a14993f941cc",
+      "field": "display_name_ru",
+      "before": "Топливозаправщик ТЗ-500 (500А)",
+      "after": "МАЗ — Топливозаправщик ТЗ-500 (500А)",
+      "saved_at_utc": "2026-11-26T06:08:13.709Z"
+    },
+    {
+      "id": "40b53490-96ed-4fee-ad90-c33828c397d2",
+      "field": "display_name_ru",
+      "before": "Топливозаправщик ТЗ-500 (5334)",
+      "after": "МАЗ — Топливозаправщик ТЗ-500 (5334)",
+      "saved_at_utc": "2026-11-26T06:08:15.676Z"
+    },
+    {
+      "id": "82650a0c-d66c-4884-8f76-30c805748b2f",
+      "field": "display_name_ru",
+      "before": "Топливозаправщик ТЗ-7,5 (500Ш)",
+      "after": "МАЗ — Топливозаправщик ТЗ-7,5 (500Ш)",
+      "saved_at_utc": "2026-11-26T06:08:17.795Z"
+    },
+    {
+      "id": "4a71b0e0-684d-48ee-b6cf-c1fb80881ff4",
+      "field": "display_name_ru",
+      "before": "Топливозаправщик ТЗ-7,5 (500А)",
+      "after": "МАЗ — Топливозаправщик ТЗ-7,5 (500А)",
+      "saved_at_utc": "2026-11-26T06:08:19.903Z"
+    },
+    {
+      "id": "bbc2e8ef-9bb7-49e6-a786-64be5faaa88f",
+      "field": "display_name_ru",
+      "before": "5334 топливозаправщик ТЗ-7,5",
+      "after": "МАЗ-5334 топливозаправщик ТЗ-7,5",
+      "saved_at_utc": "2026-11-26T06:08:21.703Z"
+    },
+    {
+      "id": "e3df5dfc-2119-4485-82cd-a86cfbbca3fe",
+      "field": "display_name_ru",
+      "before": "Автоцистерна АЦПТ-6,2 (500Б-500Ш)",
+      "after": "МАЗ — Автоцистерна АЦПТ-6,2 (500Б-500Ш)",
+      "saved_at_utc": "2026-11-26T06:08:23.603Z"
+    },
+    {
+      "id": "9681d5ec-d6fa-464a-97cb-775fb3c009b9",
+      "field": "display_name_ru",
+      "before": "АЦПТ-6,2 (500А) АвтоЦистерна \"Молоко\" - синий/жёлтый",
+      "after": "МАЗ — АЦПТ-6,2 (500А) АвтоЦистерна \"Молоко\" - синий/жёлтый",
+      "saved_at_utc": "2026-11-26T06:08:25.579Z"
+    },
+    {
+      "id": "48a85fdb-90e4-48ef-9f73-142424340c5b",
+      "field": "display_name_ru",
+      "before": "АЦ-8-5334 ПО",
+      "after": "МАЗ — АЦ-8-5334 ПО",
+      "saved_at_utc": "2026-11-26T06:08:27.369Z"
+    },
+    {
+      "id": "7861a287-694c-4304-9466-2ab87ff58973",
+      "field": "display_name_ru",
+      "before": "Полноприводный самосвал 509Б (1975)",
+      "after": "МАЗ — Полноприводный самосвал 509Б (1975)",
+      "saved_at_utc": "2026-11-26T06:08:29.496Z"
+    },
+    {
+      "id": "b1b47af9-effd-408d-accb-98991f4c2c95",
+      "field": "display_name_ru",
+      "before": "Полноприводный самосвал 509Б (1977)",
+      "after": "МАЗ — Полноприводный самосвал 509Б (1977)",
+      "saved_at_utc": "2026-11-26T06:08:31.343Z"
+    },
+    {
+      "id": "ff8cc9ed-9ba0-4b71-b437-0377e1ede2eb",
+      "field": "display_name_ru",
+      "before": "ТЗА-7,5 ПО (5334)",
+      "after": "МАЗ — ТЗА-7,5 ПО (5334)",
+      "saved_at_utc": "2026-11-26T06:08:33.708Z"
+    },
+    {
+      "id": "eac7f3b9-2f90-4840-be77-5f5d804eb9ce",
+      "field": "display_name_ru",
+      "before": "ТЗ-7,5(5334) - миротворческие силы ООН (UN) (L.E.760pcs)",
+      "after": "МАЗ — ТЗ-7,5(5334) - миротворческие силы ООН (UN) (L.E.760pcs)",
+      "saved_at_utc": "2026-11-26T06:08:35.710Z"
+    },
+    {
+      "id": "dc12610f-ffc1-4975-93a1-b9ebc1072f13",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-М1 Фаэтон открытый, черный",
+      "saved_at_utc": "2026-11-26T06:20:21.996Z"
+    },
+    {
+      "id": "10627f3c-ca3a-4ce4-aa75-da93ea4a13f1",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-355 бортовой - темно-зеленый",
+      "saved_at_utc": "2026-11-26T06:20:24.058Z"
+    },
+    {
+      "id": "dc71d1ea-dc53-479e-89af-1455b5cdf74d",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R11 бортовой с тентом, зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:20:25.959Z"
+    },
+    {
+      "id": "06bc98d9-6120-41e1-8f27-dc41348ffbde",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R11 бортовой с тентом, голубой / серый",
+      "saved_at_utc": "2026-11-26T06:20:28.069Z"
+    },
+    {
+      "id": "026aa6b9-b224-48e8-97f1-99a837ccab00",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A21 бортовой с тентом, хаки / бежевый тент",
+      "saved_at_utc": "2026-11-26T06:20:30.129Z"
+    },
+    {
+      "id": "e51a8654-ce35-499a-89a9-a4e5b0aa11ae",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A21 бортовой с тентом, темно-красный / серый",
+      "saved_at_utc": "2026-11-26T06:20:32.166Z"
+    },
+    {
+      "id": "7540ea24-c0bf-4a65-b6f2-530dc0375150",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A31 бортовой, черный / серый",
+      "saved_at_utc": "2026-11-26T06:20:34.148Z"
+    },
+    {
+      "id": "a375c37a-31fb-4423-b198-d30df91554e3",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A31 бортовой с тентом, белый / серый",
+      "saved_at_utc": "2026-11-26T06:20:36.226Z"
+    },
+    {
+      "id": "e5b59030-b629-4b63-b260-e43e036b6f67",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R13 бортовой, бордовый / серый",
+      "saved_at_utc": "2026-11-26T06:20:38.302Z"
+    },
+    {
+      "id": "584f6e4f-7547-49f6-9bc2-91dab2f163b3",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R13 бортовой (с тентом и обтекателем), бордовый / серый",
+      "saved_at_utc": "2026-11-26T06:20:40.329Z"
+    },
+    {
+      "id": "c1349ed4-a724-42ac-ae66-18cbe2d4dcd0",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R13 бортовой, зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:20:42.327Z"
+    },
+    {
+      "id": "698451aa-cc24-4f57-a9e7-3ef0dd760116",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41R13 бортовой (с тентом и обтекателем), зеленый / серый",
+      "saved_at_utc": "2026-11-26T06:20:44.235Z"
+    },
+    {
+      "id": "1c3d2aa5-87f4-482b-b77e-d453d21d25fc",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A23 бортовой, красно-коричневый / серый",
+      "saved_at_utc": "2026-11-26T06:20:50.658Z"
+    },
+    {
+      "id": "49e2e5b8-edea-4384-8728-89443b340ba2",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A23 бортовой (с тентом), красно-коричневый / серый",
+      "saved_at_utc": "2026-11-26T06:20:52.641Z"
+    },
+    {
+      "id": "813b2e4e-1b78-4457-a2f7-d834966e30cb",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A23 бортовой, хаки",
+      "saved_at_utc": "2026-11-26T06:20:54.661Z"
+    },
+    {
+      "id": "3dc89c22-25ec-495c-b55e-a8b1dcd1ee02",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C41A23 бортовой (с тентом), хаки",
+      "saved_at_utc": "2026-11-26T06:20:56.673Z"
+    },
+    {
+      "id": "8723261b-e8bd-4205-95d8-88ce39167d53",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A33 бортовой, черный / серый",
+      "saved_at_utc": "2026-11-26T06:20:58.543Z"
+    },
+    {
+      "id": "a702fdc0-b977-45f5-b4c4-0f097552c8ff",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A33 бортовой (с тентом), черный / серый",
+      "saved_at_utc": "2026-11-26T06:21:00.651Z"
+    },
+    {
+      "id": "22f50849-f254-4fc8-8e74-f0bb92a74397",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A33 бортовой, серебристый / серый",
+      "saved_at_utc": "2026-11-26T06:21:02.872Z"
+    },
+    {
+      "id": "f7a2cf7d-da1a-416d-ae6f-40859b377dbe",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-C42A33 бортовой (с тентом), серебристый / серый",
+      "saved_at_utc": "2026-11-26T06:21:04.730Z"
+    },
+    {
+      "id": "ad5321e0-bfe1-4294-841c-b30bc0a5293b",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ММ - 1946 - серый двухцветный",
+      "saved_at_utc": "2026-11-26T06:21:06.699Z"
+    },
+    {
+      "id": "280d49b1-46ff-42b3-94ba-092c1bb66230",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ММ - 1946 - бежевый с коричневым",
+      "saved_at_utc": "2026-11-26T06:21:08.646Z"
+    },
+    {
+      "id": "a662ce7b-b9f9-43dc-b4f3-097d06bdef72",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-5В бортовой - песочный",
+      "saved_at_utc": "2026-11-26T06:21:10.627Z"
+    },
+    {
+      "id": "fcc782db-5464-4984-912f-7aae02a17d06",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-5В бортовой - зелёный",
+      "saved_at_utc": "2026-11-26T06:21:12.682Z"
+    },
+    {
+      "id": "4f86d9ac-d027-4916-aaca-744e192e540b",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ММ - 1941 - хаки",
+      "saved_at_utc": "2026-11-26T06:21:14.882Z"
+    },
+    {
+      "id": "caeebd67-5276-4f5e-8186-5d3f94181b5c",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ММ - 1941 - темно-зеленый",
+      "saved_at_utc": "2026-11-26T06:21:24.216Z"
+    },
+    {
+      "id": "3f1d4e2a-a137-4da9-869b-b618e2ee547c",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ААА - 1943 - песочный",
+      "saved_at_utc": "2026-11-26T06:21:26.228Z"
+    },
+    {
+      "id": "82012b31-d76f-44e8-93f4-438ac9267f6a",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ААА - 1943 - зеленый",
+      "saved_at_utc": "2026-11-26T06:21:28.325Z"
+    },
+    {
+      "id": "034173c1-ae80-46cf-a102-57bd48d25cd9",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-М-1 \"Ударник\"",
+      "saved_at_utc": "2026-11-26T06:21:30.366Z"
+    },
+    {
+      "id": "f8bbad95-7e49-4049-9e73-dc303c6af1fc",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-ААА - Каракумский Пробег",
+      "saved_at_utc": "2026-11-26T06:21:32.414Z"
+    },
+    {
+      "id": "6726e376-5431-4a95-b363-4a507cd4b162",
+      "field": "display_name_en",
+      "before": null,
+      "after": "GAZ-М1-МГ Газогенераторный, голубой",
+      "saved_at_utc": "2026-11-26T06:21:34.314Z"
+    },
+    {
+      "id": "b5ba997b-7f4f-4a49-94c1-7570751678af",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ-504В + п/прицеп 5205 (набор) - синий",
+      "saved_at_utc": "2026-11-26T06:21:36.259Z"
+    },
+    {
+      "id": "e769f6f2-430d-49fd-9093-ea53dd33929c",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ-504В (поздний) с п/прицепом 5205А «Совтрансавто» - св.синий",
+      "saved_at_utc": "2026-11-26T06:21:38.431Z"
+    },
+    {
+      "id": "0b8bf438-fc64-4057-872c-33eaa7722ab7",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ-504В с п/прицепом 9380(1/2) - хаки",
+      "saved_at_utc": "2026-11-26T06:21:40.595Z"
+    },
+    {
+      "id": "7e0356ae-05a3-42a8-9b3c-5951fae1391f",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ-504В c п/прицепом 93801/2",
+      "saved_at_utc": "2026-11-26T06:21:42.726Z"
+    },
+    {
+      "id": "a28deafc-008e-4833-a9c2-96b4a7ecca3b",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Тягач 520 (6х2) + п/прицеп 5205",
+      "saved_at_utc": "2026-11-26T06:21:44.805Z"
+    },
+    {
+      "id": "00604dc4-be13-4013-b0bf-e2b642e9fb90",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Тягач 515 (6х4) + п/прицеп 5205",
+      "saved_at_utc": "2026-11-26T06:21:47.134Z"
+    },
+    {
+      "id": "cc6b9815-1965-430c-97c3-a1d41baddcb7",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS — АСМ ассенизаторская машина на шасси 5В",
+      "saved_at_utc": "2026-11-26T06:21:49.118Z"
+    },
+    {
+      "id": "5e08e223-45e9-418f-9b7a-21dbe897c98e",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-5В БЗ-39М \"Огнеопасно\" - желтый",
+      "saved_at_utc": "2026-11-26T06:21:51.162Z"
+    },
+    {
+      "id": "ba82a6af-d373-4f33-88bd-a295161f18a0",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-5М БЗ-42 \"Огнеопасно\" - зеленый",
+      "saved_at_utc": "2026-11-26T06:21:57.287Z"
+    },
+    {
+      "id": "b3a6ba9a-3b3a-4ff4-bbdc-61a661bca129",
+      "field": "display_name_en",
+      "before": null,
+      "after": "UralZIS-355 АЦ пожарная автоцистерна",
+      "saved_at_utc": "2026-11-26T06:21:59.520Z"
+    },
+    {
+      "id": "954a5c40-114a-4f39-8a8d-3ea5472db402",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Топливозаправщик ТЗ-500 (500Б)",
+      "saved_at_utc": "2026-11-26T06:22:01.564Z"
+    },
+    {
+      "id": "3e240fe4-1a59-464e-9eee-a14993f941cc",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Топливозаправщик ТЗ-500 (500А)",
+      "saved_at_utc": "2026-11-26T06:22:03.586Z"
+    },
+    {
+      "id": "40b53490-96ed-4fee-ad90-c33828c397d2",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Топливозаправщик ТЗ-500 (5334)",
+      "saved_at_utc": "2026-11-26T06:22:05.802Z"
+    },
+    {
+      "id": "82650a0c-d66c-4884-8f76-30c805748b2f",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Топливозаправщик ТЗ-7,5 (500Ш)",
+      "saved_at_utc": "2026-11-26T06:22:07.841Z"
+    },
+    {
+      "id": "4a71b0e0-684d-48ee-b6cf-c1fb80881ff4",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Топливозаправщик ТЗ-7,5 (500А)",
+      "saved_at_utc": "2026-11-26T06:22:09.995Z"
+    },
+    {
+      "id": "bbc2e8ef-9bb7-49e6-a786-64be5faaa88f",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ-5334 топливозаправщик ТЗ-7,5",
+      "saved_at_utc": "2026-11-26T06:22:12.077Z"
+    },
+    {
+      "id": "e3df5dfc-2119-4485-82cd-a86cfbbca3fe",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Автоцистерна АЦПТ-6,2 (500Б-500Ш)",
+      "saved_at_utc": "2026-11-26T06:22:14.181Z"
+    },
+    {
+      "id": "9681d5ec-d6fa-464a-97cb-775fb3c009b9",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — АЦПТ-6,2 (500А) АвтоЦистерна \"Молоко\" - синий/жёлтый",
+      "saved_at_utc": "2026-11-26T06:22:16.501Z"
+    },
+    {
+      "id": "48a85fdb-90e4-48ef-9f73-142424340c5b",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — АЦ-8-5334 ПО",
+      "saved_at_utc": "2026-11-26T06:22:18.677Z"
+    },
+    {
+      "id": "7861a287-694c-4304-9466-2ab87ff58973",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Полноприводный самосвал 509Б (1975)",
+      "saved_at_utc": "2026-11-26T06:22:20.920Z"
+    },
+    {
+      "id": "b1b47af9-effd-408d-accb-98991f4c2c95",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — Полноприводный самосвал 509Б (1977)",
+      "saved_at_utc": "2026-11-26T06:22:23.003Z"
+    },
+    {
+      "id": "ff8cc9ed-9ba0-4b71-b437-0377e1ede2eb",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — ТЗА-7,5 ПО (5334)",
+      "saved_at_utc": "2026-11-26T06:22:25.050Z"
+    },
+    {
+      "id": "eac7f3b9-2f90-4840-be77-5f5d804eb9ce",
+      "field": "display_name_en",
+      "before": null,
+      "after": "MAZ — ТЗ-7,5(5334) - миротворческие силы ООН (UN) (L.E.760pcs)",
+      "saved_at_utc": "2026-11-26T06:23:19.997Z"
+    }
+  ],
+  "source_ledgers": [
+    {
+      "file": "entity-ui-ledger-v1.json",
+      "sha256": "83bc5c1792edccbef57fab95731bf8db421cde0a826799d0f80f68b8ecafad02"
+    },
+    {
+      "file": "nap-ui-ledger-v1.json",
+      "sha256": "51f501c452f3c3aed0c7b614897a5b4e0ad5afb1437832976b844ccd5eebeda7"
+    },
+    {
+      "file": "nap-en-ui-ledger-v1.json",
+      "sha256": "aaf1b9522da01a21ed07d6c494091e961f678ebef3a27ef5361cbfb5816b847d"
+    }
+  ]
+}

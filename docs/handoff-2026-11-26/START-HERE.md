@@ -8,7 +8,7 @@ Prepared **26 November 2026, Europe/Helsinki**. **Package prepared; independent 
 2. `FACTORY-RUNBOOK.md` — highest priority: exact contract, accepted visual anchors, actual dispatched prompts, model identity, publication/replacement rules and blocked master hashes.
 3. `CATALOGUE-STATE.md` — fresh census, closed historical waves, protected records and unimported research.
 4. `PRODUCT-DIRECTION.md`, `MILA-WORKFLOW.md`, `RELEASE-RUNBOOK.md`, `LEGAL-STATE.md`.
-5. `DECISIONS-AND-OPEN-ITEMS.md` and `MANIFEST-AND-VERIFICATION.md` — limits, missing original containers and the acceptance procedure.
+5. `ACTIVE-WORK.md`, `DECISIONS-AND-OPEN-ITEMS.md` and `MANIFEST-AND-VERIFICATION.md` — active/legacy queue distinctions, limits, missing original containers and the acceptance procedure.
 
 ## Locate the independent materials
 

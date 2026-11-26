@@ -48,6 +48,8 @@ No factory generation, catalogue publication, release gate, migration or deploym
 
 The old root chat and this pass's research children continued appending history during preparation. Native logs are independent point-in-time snapshots; supported App Server exports are separately timestamped. The last active-turn tail and final answers must be exported **after this response finishes**, using `FINAL-EXPORT.md`. That is an explicit remaining boundary, not an assertion that the final response was already archived.
 
+A subsequent read-only production transaction at 13:54:15 EET found no active illustration/render/upload/R7/related worker jobs, but retained 26 old QuickPublish intents whose media are failed and whose upload expiries passed 16–18 November. See `ACTIVE-WORK.md` and its exact private receipt. These are not 26 active uploads or a new publication queue; no automatic retry or cleanup is authorized. Ordinary production traffic remains live outside each recorded observation boundary.
+
 ## Repository recovery and code state
 
 `private/repository-all-refs.bundle` preserves the repository's complete referenced Git history, including 258 refs/worktree heads at the pre-documentation boundary. `private/git-worktree-state/` contains binary staged/unstaged patches (empty at baseline), the exact ref list and untracked file lists. Untracked/ignored substantive material is preserved separately in the content-addressed archive; a bundle alone would not include it.

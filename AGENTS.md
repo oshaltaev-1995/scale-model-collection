@@ -196,3 +196,9 @@ numbering. If a roadmap requirement conflicts with approved domain behaviour, st
 Never begin the next roadmap package automatically.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.
+
+## Handoff Record — 26 November 2026
+
+For recovery and new-chat acceptance, read `docs/handoff-2026-11-26/START-HERE.md`.
+The private material archive stays outside Git; this index does not replace the
+canonical domain, security, privacy or release authorities above.

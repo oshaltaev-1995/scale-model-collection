@@ -1,0 +1,767 @@
+{
+  "schema": "CLASSICBUS_PAIR_REVIEW_PUBLIC_SUMMARY_V1",
+  "original_sha256": "0cdd96522641566e2246d68667945db5bac8f4ee9ec29d349f790a5e3424629c",
+  "status": "COMPLETE_BOUNDED_LIVE_REVIEW_WITH_EXPLICIT_HOLDS",
+  "counts": {
+    "DISTINCT_RELEASE_SUPPORTED": 3,
+    "HOLD": 8,
+    "ALIAS_CANDIDATE_HOLD_SECOND_RECORD": 4
+  },
+  "limits": [
+    "Blocked directMCH/Mini/Radiator pages or indexed/cache text are labelled as such; they are not claimed as freshly hashed HTML/photo bodies.",
+    "Observedcb/-43/ucen/colour suffixes and Cyrillic/Latin forms remain raw evidence. No automatic identifier rewriting or model merging.",
+    "Colour relaxation permits compatible base-vehicle image reuse only. Actual miniature finish and distinct release cards remain separate.",
+    "Foreign photographs are factual evidence only, never catalogue uploads or generator inputs.",
+    "No public preservation baseline is frozen here while IST publication remains active."
+  ],
+  "rows": [
+    {
+      "pair_number": 1,
+      "codes": [
+        "03001C",
+        "03001C-1"
+      ],
+      "identity_resolution": "DISTINCT_RELEASE_SUPPORTED",
+      "physical_relation": "DISTINCT_BROWN_WHITE_AND_BLUE_WHITE_PHOTOGRAPHED_COLOUR_RELEASES",
+      "record_actions": {
+        "03001C": "CREATE_BROWN_WHITE_PHYSICAL_RELEASE_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL",
+        "03001C-1": "CREATE_ONE_SEPARATE_BLUE_WHITE_PHYSICAL_RELEASE_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL_KEEP_CODE_ASSIGNMENT_UNRESOLVED"
+      },
+      "facts": [
+        "Actual Avtomix page/photos identify a completed white/brown651 bus with green separator lines, GAZ51-type bonnet, destination plates and manufacturer/scale moulding beneath.",
+        "Archive collapses Latin03001C blue/white and Cyrillic03001С brown/white into one comparisonkey. MCH uses Cyrillic03001С-1 for blue/white. Unicode confusables alone cannot determine manufacturer identity.",
+        "No code suffix is certified from the inspected brown-bus underside or original box.",
+        "Additional actual EZBUSTOYS photograph shows a blue-lower/white-upper miniature on KAVZ651plinth; product page expressly lists CLASSIC BUS.RU and1:43. Primary2016collector text independently identifies the light-blue Classicbus model. This supports a second physical colour release with factory articleNULL, not a certified C/C-1 SKU relation."
+      ],
+      "remaining_proof": "Original manufacturer article assignment remains unresolved. KeepCyrillicС/LatinC/C-1raw observations; no extra record just for a spelling. Factory article staysNULL; root must dedup physical prototype/finish before creation.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0002",
+          "source_key": "MCH1",
+          "retailer_article_raw": "03001С",
+          "comparison_code_key": "03001C",
+          "title_ru_retailer": "651 автобус (1958-1967) - белый/коричневый (L.E.200pcs)",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0003",
+          "source_key": "MCH1",
+          "retailer_article_raw": "03001С-1",
+          "comparison_code_key": "03001C-1",
+          "title_ru_retailer": "651 автобус (1958-1967) - голубой/белый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0138",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "03001С",
+          "comparison_code_key": "03001C",
+          "title_ru_retailer": "Курганский автобус 651 (1958-1967), белый/коричневый",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0162",
+          "source_key": "MINI",
+          "retailer_article_raw": "03001С",
+          "comparison_code_key": "03001C",
+          "title_ru_retailer": "КАвЗ-651 (1949/1958 - проверить), серо-коричневый",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0196",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "03001C",
+          "comparison_code_key": "03001C",
+          "title_ru_retailer": "КАВЗ-651 (1958), белый верх / светло-синий низ, тираж 100 [коллизия 03001C/03001С]",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0205",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "03001С",
+          "comparison_code_key": "03001C",
+          "title_ru_retailer": "КАвЗ-651 (1958), белый/коричневая полоса, тираж 200",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 2,
+      "codes": [
+        "03002G",
+        "03002-02"
+      ],
+      "identity_resolution": "HOLD",
+      "record_actions": {
+        "03002G": "KEEP_UNMERGED_CANDIDATE_WITH_RETAIL_RELEASE_CLAIM",
+        "03002-02": "HOLD_SECOND_RECORD_UNTIL_DISTINCT_PHYSICAL_RELEASE_BOUND"
+      },
+      "facts": [
+        "Radiator lists exact03002G white/yellow PAZ672,1:43 and180-piece edition.",
+        "MCH lists03002-02 white/ochre PAZ672. Different code and colour wording alone do not prove two physical releases.",
+        "Image search returned unrelated03002F blue/white, generic672 and later672M examples; none is accepted as exact03002G/-02 release proof."
+      ],
+      "required_evidence": "Comparable exact-code product or original box photographs establishing manufacture/finish/edition difference; do not merge or create two records from ochre-versus-yellow prose.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0005",
+          "source_key": "MCH1",
+          "retailer_article_raw": "03002-02",
+          "comparison_code_key": "03002-02",
+          "title_ru_retailer": "Автобус-672 (1967-1982) - белый/охра",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0193",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "03002G",
+          "comparison_code_key": "03002G",
+          "title_ru_retailer": "ПАЗ-672 (1967), бело-жёлтый, тираж 180",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 3,
+      "codes": [
+        "04005W",
+        "04005L"
+      ],
+      "identity_resolution": "ALIAS_CANDIDATE_HOLD_SECOND_RECORD",
+      "physical_relation": "SAME_DESCRIBED_WHITE_TOLYATTIAZOT_VARIANT_DISTINCTNESS_UNPROVEN",
+      "record_actions": {
+        "04005W": "WHITE_TOLYATTIAZOT_PHYSICAL_RELEASE_SUPPORTED_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL",
+        "04005L": "HOLD_SECOND_RECORD_NO_DISTINCT_PHYSICAL_VARIANT_BOUND"
+      },
+      "facts": [
+        "UNO and Avtomix actual photographs show the same white three-axle articulated280.33, four folding passenger doors, multicolour TolyattiAzot/Express side stripes and white wheels.",
+        "Radiator indexed text assigns04005L to TolyattiAzot280.33, but no inspected L-bound box or different finished model proves a second release.",
+        "Keep both raw codes; matching operator names do not authorize merging records or publishing two copies of one physical finish."
+      ],
+      "remaining_proof": "Need original L/W labels or a demonstrated physical/livery difference. The stated160-piece L edition remains a merchant claim.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0110",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04005W",
+          "comparison_code_key": "04005W",
+          "title_ru_retailer": "Ikarus 280.33 «ТольяттиАзот», белый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0135",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04005W",
+          "comparison_code_key": "04005W",
+          "title_ru_retailer": "Ikarus 280.33 «ТольяттиАзот», белый",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0192",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "04005L",
+          "comparison_code_key": "04005L",
+          "title_ru_retailer": "Ikarus 280.33 «ТольяттиАзот» (1977), тираж 160",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 4,
+      "codes": [
+        "04005W",
+        "04005Wbl"
+      ],
+      "identity_resolution": "HOLD",
+      "physical_relation": "W_WHITE_AND_WBL_BLUE_DIFFER_BUT_WBL_VS_EXISTING_F_IDENTITY_UNPROVEN",
+      "record_actions": {
+        "04005W": "KEEP_SUPPORTED_WHITE_TOLYATTIAZOT_PHYSICAL_RELEASE",
+        "04005Wbl": "RETAILER_ONLY_CODE_DO_NOT_CREATE_EXTRA_CARD_UNTIL_MATCHED_AGAINST_04005F"
+      },
+      "facts": [
+        "The actual Ural Wbl miniature photograph is blue/white280.33M with red interior poles and ordinary blue waist band; it differs visibly from white W/TolyattiAzot.",
+        "The normal04005F UNO photograph depicts a visually compatible blue/white280.33M with matching side-window, door and red-interior-pole configuration. Wbl may be a shop alias of an already represented release.",
+        "Two further Wbl product-page images are real full-size buses, not miniature or box photographs; they are excluded as release proof.",
+        "Do not append a new Wbl factory release merely because the shop uses an English colour suffix."
+      ],
+      "remaining_proof": "Need Wbl/F original packaging and edition proof; retain Wbl as retailer-only evidence, not a new113th candidate.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0110",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04005W",
+          "comparison_code_key": "04005W",
+          "title_ru_retailer": "Ikarus 280.33 «ТольяттиАзот», белый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0135",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04005W",
+          "comparison_code_key": "04005W",
+          "title_ru_retailer": "Ikarus 280.33 «ТольяттиАзот», белый",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        }
+      ]
+    },
+    {
+      "pair_number": 5,
+      "codes": [
+        "04017A",
+        "04017B"
+      ],
+      "identity_resolution": "HOLD",
+      "physical_relation": "REAL_DIFFERENT_PHOTOGRAPHED_MODELS_BUT_B_ARTICLE_BINDING_CONFLICTS",
+      "record_actions": {
+        "04017A": "BLUE_WHITE_256_51_PHYSICAL_RELEASE_SUPPORTED_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL",
+        "04017B": "HOLD_CONFLICTING_BLUE_256_51_VS_RED_STAVROPOL_256_54_CODE_BINDING"
+      },
+      "facts": [
+        "UNO actual A photographs show a completed blue/white256.51, four round front lamps, silver/white bumper treatment and no Stavropol side graphics.",
+        "Fresh auction2331148 calls its item04017B but all12 actual photographs show red/white Tourist Stavropol graphics and a256.54(1985) display-base designation, including ClassicBus1:43 packaging.",
+        "This directly conflicts with archived Mini B/В blue-white256.51. The auction photographs prove that photographed model exists, not that its seller code corrects the manufacturer code or that all graphics are original factory decoration.",
+        "Do not silently relabel the archive B release from one auction, and do not merge A/B on equal old colour text."
+      ],
+      "remaining_proof": "Inspect a printed original B/В article label or corroborated manufacturer release record, including originality of the Stavropol decoration.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0078",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04017A",
+          "comparison_code_key": "04017A",
+          "title_ru_retailer": "Ikarus 256.51 / Икарус 256.51 - белый/синий",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0113",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04017A",
+          "comparison_code_key": "04017A",
+          "title_ru_retailer": "Ikarus 256.51 (1985), бело-синий",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0156",
+          "source_key": "MINI",
+          "retailer_article_raw": "04017В",
+          "comparison_code_key": "04017B",
+          "title_ru_retailer": "Ikarus 256.51, бело-синий [код отличается от MCH/UNO: 04017A]",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 6,
+      "codes": [
+        "04014C-2",
+        "04014E"
+      ],
+      "identity_resolution": "ALIAS_CANDIDATE_HOLD_SECOND_RECORD",
+      "physical_relation": "SAME_DESCRIBED_BLUE_WHITE_EARLY_FASCIA_RELEASE_SECOND_CODE_UNPROVEN",
+      "record_actions": {
+        "04014E": "BLUE_WHITE_RECTANGULAR_LAMP_699R_PHYSICAL_RELEASE_SUPPORTED_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL",
+        "04014C-2": "HOLD_SECOND_RECORD_UNPROVEN_DISTINCT_SUFFIX_VARIANT"
+      },
+      "facts": [
+        "Actual E product photographs show white/light-blue699R with rectangular main headlamps, round lower fog lamps, matching early-style badge and ClassicBus1:43 display packaging.",
+        "MCH C-2 describes a white/blue1981–85 version, but no C-2-bound original box or different finished model was inspected.",
+        "The physical E release is supported; C-2 is an alias candidate only. Do not create two records based solely on alternative seller keys or year wording.",
+        "Supplemental current D photographs show ROUND main lamps; do not confuse D blue/white body with the E/C-2 early rectangular-lamp description."
+      ],
+      "remaining_proof": "Need a C-2-labelled original release or demonstrated edition/finish difference. Do not infer a miniature release year from1981–85 prototype text.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0061",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04014C-2",
+          "comparison_code_key": "04014C-2",
+          "title_ru_retailer": "ЛАЗ-699Р - белый/голубой (1981-85 г.г.)",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0103",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04014E",
+          "comparison_code_key": "04014E",
+          "title_ru_retailer": "ЛАЗ-699Р (1981-1985), бело-голубой",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0195",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "04014E",
+          "comparison_code_key": "04014E",
+          "title_ru_retailer": "ЛАЗ-699Р (1981), доработанная передняя часть, тираж не указан",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 7,
+      "codes": [
+        "04014C",
+        "04014B"
+      ],
+      "identity_resolution": "DISTINCT_RELEASE_SUPPORTED",
+      "physical_relation": "DIFFERENT_FRONT_LAMP_AND_FASCIA_CONFIGURATIONS_AND_FINISHES",
+      "record_actions": {
+        "04014C": "CREATE_SEPARATE_WHITE_ORANGE_ROUND_LAMP_PHYSICAL_RELEASE_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL",
+        "04014B": "CREATE_SEPARATE_WHITE_YELLOW_RECTANGULAR_LAMP_PHYSICAL_RELEASE_AFTER_LIVE_DEDUP_FACTORY_ARTICLE_NULL"
+      },
+      "facts": [
+        "Actual C photographs show broad orange/white side bands, round main headlamps, a different front emblem/grille treatment, and brown/orange interior.",
+        "Actual B photographs show white/yellow body with brown separator stripes, rectangular main headlamps and round lower fog lamps; its display box is branded ClassicBus1:43/699R.",
+        "These are physically different front configurations and different painted releases. The image colour waiver cannot merge their catalogue cards or substitute their front geometry.",
+        "The conflicting retail1978 versus1981–85 wording is retained raw and is not promoted to a manufacturing or model release date.",
+        "A fourth live dealer labels04014B blue/white, and its actual photo has ROUND main lamps and plain dark seats/wheels, unlike the UNO04014B white/yellow rectangular-lamp miniature. Factory code-to-finish assignment is therefore still unresolved; do not copy a retailerB claim into a verified manufacturer article."
+      ],
+      "remaining_proof": "Manufacturer SKU remains unverified; factual model/finish identities are supported. Root must perform fresh manufacturer-scoped dedup before any creation.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0059",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04014C",
+          "comparison_code_key": "04014C",
+          "title_ru_retailer": "ЛАЗ-699Р - белый/жёлто-коричневые полосы",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0109",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04014B",
+          "comparison_code_key": "04014B",
+          "title_ru_retailer": "ЛАЗ-699Р (1981-1985), бело-жёлтый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0126",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04014С",
+          "comparison_code_key": "04014C",
+          "title_ru_retailer": "ЛАЗ-699Р (1978-2002), бело-оранжевый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0206",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "04014B",
+          "comparison_code_key": "04014B",
+          "title_ru_retailer": "ЛАЗ-699Р (1978), цвет не указан",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 8,
+      "codes": [
+        "04012",
+        "04012F"
+      ],
+      "identity_resolution": "HOLD",
+      "record_actions": {
+        "04012": "HOLD_CONFLICTING_FINISH_ASSERTION_OR_KEEP_SINGLE_SUPPORTED_CANDIDATE",
+        "04012F": "HOLD_SECOND_CLASSICBUS_RECORD_UNTIL_BRAND_AND_PHYSICAL_VARIANT_BOUND"
+      },
+      "facts": [
+        "MCH04012 is red with white stripe; Mini04012 is plain red.",
+        "MCH2 calls04012F plain red. No actual exactClassicBus04012F photo/box was obtained.",
+        "Live product results using04012F also identify a DEMPRICE5256.00 yellow/white Турмалин release; those cannot prove the ClassicBus article or its identity with04012."
+      ],
+      "required_evidence": "Original ClassicBus code-bound photographs of both listed finishes, or manufacturer evidence explaining code reuse/aliases. Paint permission for images never collapses release cards.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0050",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04012",
+          "comparison_code_key": "04012",
+          "title_ru_retailer": "Автобус5256 - красный/белая полоса",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0054",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04012F",
+          "comparison_code_key": "04012F",
+          "title_ru_retailer": "Автобус5256 - красный",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0181",
+          "source_key": "MINI",
+          "retailer_article_raw": "04012",
+          "comparison_code_key": "04012",
+          "title_ru_retailer": "ЛиАЗ-5256, красный [конфликт с MCH 04012 красный/белая полоса]",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 9,
+      "codes": [
+        "04018A",
+        "04018A-78"
+      ],
+      "identity_resolution": "HOLD",
+      "physical_relation": "BEIGE_RELEASE_REAL_BUT_A_ORANGE_VS_BEIGE_AND_A78_ALIAS_UNRESOLVED",
+      "record_actions": {
+        "04018A": "BEIGE_YELLOW_SPARE_WHEEL_MODEL_PHYSICALLY_SUPPORTED_BUT_RAW_A_CODE_TO_FINISH_CONFLICT_HELD",
+        "04018A-78": "HOLD_SECOND_RECORD_UNPROVEN_DISTINCT_SUFFIX_VARIANT"
+      },
+      "facts": [
+        "Actual Avtomix raw Cyrillic04018А page/photos show beige/yellow677M with round main headlamps and rear-mounted spare; the inspected box base reads677M(1978).",
+        "MCH and Mini attach Latin04018A to an orange1983 spare-wheel version; MCH A-78 is beige/yellow. Thus A itself has conflicting code-to-finish assertions.",
+        "One actual beige model does not establish separate A and A-78 factory releases. Different colour/year prose is not a substitute for a second article-bound model."
+      ],
+      "remaining_proof": "Bind original A and A-78 packaging or documented distinct editions; preserve raw Cyrillic/Latin forms and both colour claims.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0080",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04018A",
+          "comparison_code_key": "04018A",
+          "title_ru_retailer": "677М с запасным колесом (1983), оранжевый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0081",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04018A-78",
+          "comparison_code_key": "04018A-78",
+          "title_ru_retailer": "677М (с запасным колесом) - бежевый/жёлтый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0146",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04018А",
+          "comparison_code_key": "04018A",
+          "title_ru_retailer": "ЛиАЗ-677М (с запасным колесом, 1978), бежевый/жёлтый",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0167",
+          "source_key": "MINI",
+          "retailer_article_raw": "04018A",
+          "comparison_code_key": "04018A",
+          "title_ru_retailer": "ЛиАЗ-677М 1983, запасное колесо, оранжевый",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 10,
+      "codes": [
+        "04018C",
+        "04018A-78"
+      ],
+      "identity_resolution": "HOLD",
+      "physical_relation": "ONE_BEIGE_SPARE_WHEEL_PHOTO_CANNOT_DISAMBIGUATE_THREE_RETAILER_CODES",
+      "record_actions": {
+        "04018C": "HOLD_CONFLICTING_OCHRE_CITY_VS_BEIGE_SPARE_WHEEL_CODE_BINDING",
+        "04018A-78": "HOLD_SECOND_RECORD_UNTIL_COMPARED_WITH_C_AND_A_PHYSICAL_RELEASES"
+      },
+      "facts": [
+        "Mini describes C as a beige/white1978 rear-spare version, while MCH describes C as an ochre city bus; MCH A-78 is beige/yellow with spare.",
+        "The inspected Avtomix beige/spare model is sold as raw04018А, not an independently inspected C or A-78-labelled box.",
+        "Current evidence may be multiple seller keys for one beige/spare release, or different editions; it does not prove either relation. No C/A/A-78 automatic merge or triple publication is supported."
+      ],
+      "remaining_proof": "Need exact C and A-78 original article labels and comparable side/rear views; do not invent a spare-wheel-free C variant from the short title.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0081",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04018A-78",
+          "comparison_code_key": "04018A-78",
+          "title_ru_retailer": "677М (с запасным колесом) - бежевый/жёлтый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0082",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04018C",
+          "comparison_code_key": "04018C",
+          "title_ru_retailer": "677М автобус городской - охра",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0166",
+          "source_key": "MINI",
+          "retailer_article_raw": "04018C",
+          "comparison_code_key": "04018C",
+          "title_ru_retailer": "ЛиАЗ-677М 1978, запасное колесо, бежевый/белый [отличие от MCH 04018C]",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 11,
+      "codes": [
+        "04007C",
+        "04007C-43"
+      ],
+      "identity_resolution": "ALIAS_CANDIDATE_HOLD_SECOND_RECORD",
+      "record_actions": {
+        "04007C": "DISTINCT_RELEASE_SUPPORTED_BASE_RECORD_AFTER_LIVE_DEDUP",
+        "04007C-43": "HOLD_SECOND_RECORD_UNPROVEN_DISTINCT_SUFFIX_VARIANT"
+      },
+      "facts": [
+        "Actual04007C-bound photos show a completed Ikarus55.14 in white/burgundy on an Ikarus55.14 display base.",
+        "MCH -43 text describes the same model and finish; no inspected original code label establishes a separate release."
+      ],
+      "remaining_proof": "A manufacturer box/article label or independently documented production variation distinguishing04007C-43 is needed before another card.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0039",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04007C-43",
+          "comparison_code_key": "04007C-43",
+          "title_ru_retailer": "Ikarus 55.14 / Икарус 55.14 - бордовый/белый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0188",
+          "source_key": "RADIATOR",
+          "retailer_article_raw": "04007C",
+          "comparison_code_key": "04007C",
+          "title_ru_retailer": "Ikarus 55.14 (1965), окраска не указана",
+          "source_url": "https://radiator.ks.ua/ru/brand/id/745"
+        }
+      ]
+    },
+    {
+      "pair_number": 12,
+      "codes": [
+        "04013A",
+        "04013AUCEN"
+      ],
+      "identity_resolution": "ALIAS_CANDIDATE_HOLD_SECOND_RECORD",
+      "record_actions": {
+        "04013A": "DISTINCT_RELEASE_SUPPORTED_BASE_RECORD_AFTER_LIVE_DEDUP",
+        "04013AUCEN": "DO_NOT_CREATE_FACTORY_RELEASE_FROM_SHOP_CONDITION_SUFFIX"
+      },
+      "facts": [
+        "Exact04013A retailer records and photographed finished Ikarus556.10 with route/fleet markings and Russian entry/exit signs confirm the ordinary release.",
+        "A photographed original ClassicBus Ikarus556 display box supports physical production; the image does not establishUCEN as a factory article.",
+        "Raw04013Aucen comes from a discounted/damaged listing. Condition/discount suffix does not establish another manufactured variant."
+      ],
+      "remaining_proof": "No new card forUCEN. Preserve original raw suffix/case/Cyrillic spelling as shop provenance; this does not require permanently merging unrelated records.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0057",
+          "source_key": "MCH2",
+          "retailer_article_raw": "04013А",
+          "comparison_code_key": "04013A",
+          "title_ru_retailer": "Ikarus 556.10 / Икарус 556.10 c номерами и указателями «Вход» «Выход» - белый/бордовый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus2.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0129",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04013А",
+          "comparison_code_key": "04013A",
+          "title_ru_retailer": "Ikarus 556.10 с номерами и указателями «Вход» «Выход» (1971), белый/бордовый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0150",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04013А",
+          "comparison_code_key": "04013A",
+          "title_ru_retailer": "Ikarus 556.10 с номерами «Вход» и «Выход» (1971), белый/бордовый",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0173",
+          "source_key": "MINI",
+          "retailer_article_raw": "04013Aucen",
+          "comparison_code_key": "04013AUCEN",
+          "title_ru_retailer": "Ikarus 556.10 с номерами «Вход» «Выход» уценка [магазинный суффикс ucen]",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0176",
+          "source_key": "MINI",
+          "retailer_article_raw": "04013A",
+          "comparison_code_key": "04013A",
+          "title_ru_retailer": "Ikarus 556.10 с номерами «Вход» «Выход»",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0211",
+          "source_key": "RITMONEXX",
+          "retailer_article_raw": "04013A",
+          "comparison_code_key": "04013A",
+          "title_ru_retailer": "Ikarus 556, бело-красный, с номерами",
+          "source_url": "https://ritmonexx.ru/catalog/ucenka%2Fmodeli-dlya-detey"
+        }
+      ]
+    },
+    {
+      "pair_number": 13,
+      "codes": [
+        "04002D",
+        "04002C-43"
+      ],
+      "identity_resolution": "HOLD",
+      "record_actions": {
+        "04002D": "HOLD_CONFLICTING_PROTOTYPE_COLOUR_AND_EDITION_BINDING",
+        "04002C-43": "KEEP_SEPARATE_CANDIDATE_NO_PAIR_MERGE_OR_NEW_CREATION_FROM_THIS_REVIEW"
+      },
+      "facts": [
+        "MCH calls04002D an ochre1983LiAZ677M with route markings, while Mini calls the same raw code an early red/white film677.",
+        "A first-person2015collector article explicitly calls04002D an early1971LiAZ677 with improved quality, supporting the existence of an early-code usage but not resolving every merchant code mapping.",
+        "The current Teletype cover fetched from the article is an unrelated passenger car; it is explicitly excluded as bus or release evidence.",
+        "MCH04002C-43 red/white677 description alone does not prove identity with, or distinction from, every contradictory04002D listing."
+      ],
+      "remaining_proof": "Obtain exact original box/code-bound photographs for the claimed film677 and ochre677M; do not silently correct a code, merge or create two same-code releases from contradictory prose.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0017",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04002C-43",
+          "comparison_code_key": "04002C-43",
+          "title_ru_retailer": "Автобус677 - красный/белый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0018",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04002D",
+          "comparison_code_key": "04002D",
+          "title_ru_retailer": "677М с номерами и маршрутом (1983), охра",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0184",
+          "source_key": "MINI",
+          "retailer_article_raw": "04002D",
+          "comparison_code_key": "04002D",
+          "title_ru_retailer": "ЛиАЗ-677 из фильма «Джентльмены удачи», бело-красный [MCH 04002D = 677М маршрутный, охра]",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 14,
+      "codes": [
+        "04006-1",
+        "04006D"
+      ],
+      "identity_resolution": "HOLD",
+      "record_actions": {
+        "04006D": "DISTINCT_RELEASE_SUPPORTED_BASE_RECORD_AFTER_LIVE_DEDUP",
+        "04006-1": "HOLD_UNPROVEN_DISTINCT_EARLY_EDITION"
+      },
+      "facts": [
+        "Actual04006D-bound photographs show a white/blue ZiU5 trolleybus with poles, roof equipment and fleet/destination decoration.",
+        "Independent retailer/collector text describes04006D as a200-piece release; this is a corroborated merchant claim, not an inspected manufacturer certificate.",
+        "Only an old index description was obtained for04006-1, with no box label or physical comparison toD. Equal blue/white wording cannot prove an alias or a separate edition."
+      ],
+      "remaining_proof": "Need old04006-1 article/box photo and edition-specific comparison. Keep both raw spellings, but create only the independently supportedDbase release from this review.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0030",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04006-1",
+          "comparison_code_key": "04006-1",
+          "title_ru_retailer": "Троллейбус 5 (1961-1969) - синий/белый",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0035",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04006D",
+          "comparison_code_key": "04006D",
+          "title_ru_retailer": "Троллейбус 5 - синий/белый (L.E.200pcs)",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0117",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04006D",
+          "comparison_code_key": "04006D",
+          "title_ru_retailer": "ЗиУ-5 троллейбус, бело-синий",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0140",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04006D",
+          "comparison_code_key": "04006D",
+          "title_ru_retailer": "ЗиУ-5 троллейбус, белый/синий",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0160",
+          "source_key": "MINI",
+          "retailer_article_raw": "04006D",
+          "comparison_code_key": "04006D",
+          "title_ru_retailer": "ЗиУ-5 троллейбус, бело-синий",
+          "source_url": "https://www.mini-koleso.ru/classicbus/"
+        }
+      ]
+    },
+    {
+      "pair_number": 15,
+      "codes": [
+        "04003C",
+        "04003D"
+      ],
+      "identity_resolution": "DISTINCT_RELEASE_SUPPORTED",
+      "record_actions": {
+        "04003C": "CREATE_SEPARATE_RELEASE_AFTER_LIVE_DEDUP",
+        "04003D": "CREATE_SEPARATE_RELEASE_AFTER_LIVE_DEDUP"
+      },
+      "facts": [
+        "ExactC-bound retailer photos show a white LAZ695E with red belt, red lower skirt and red front emblem.",
+        "ExactD-bound independent retailer photos show white/light-blue LAZ695E with blue belt/skirt; a second retailer also shows it in a ClassicBus LAZ695E display box.",
+        "Both are physically evidenced article-bound miniature finishes. Paint-only image reuse permission does not merge these release cards."
+      ],
+      "remaining_proof": "No blocking pair-identity issue. Preserve raw CyrillicС vs LatinC and sellercb prefix in source observations, without promoting them to extra factory variants.",
+      "raw_public_retailer_observations": [
+        {
+          "observation_id": "CLASSICBUS-OBS-0019",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04003D",
+          "comparison_code_key": "04003D",
+          "title_ru_retailer": "ЛАЗ-695Е - белый/голубой",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0020",
+          "source_key": "MCH1",
+          "retailer_article_raw": "04003С",
+          "comparison_code_key": "04003C",
+          "title_ru_retailer": "ЛАЗ-695Е [цвет не указан]",
+          "source_url": "https://www.modelcarsheritage.ru/model/classicbus.php"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0134",
+          "source_key": "UNOMAG",
+          "retailer_article_raw": "cb04003С",
+          "comparison_code_key": "04003C",
+          "title_ru_retailer": "ЛАЗ-695Е, красно-белый",
+          "source_url": "https://unomag.ru/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0154",
+          "source_key": "AVTOMIX",
+          "retailer_article_raw": "04003С",
+          "comparison_code_key": "04003C",
+          "title_ru_retailer": "ЛАЗ-695Е (1961-1969), белый/красный",
+          "source_url": "https://avtomix143.ru/shop/vendor/classicbus"
+        },
+        {
+          "observation_id": "CLASSICBUS-OBS-0214",
+          "source_key": "RITMONEXX",
+          "retailer_article_raw": "04003D",
+          "comparison_code_key": "04003D",
+          "title_ru_retailer": "ЛАЗ-695Е, бело-голубой",
+          "source_url": "https://ritmonexx.ru/catalog/ucenka%2Fmodeli-dlya-detey"
+        }
+      ]
+    }
+  ],
+  "factory_articles_verified": false,
+  "automatic_merges_performed": 0
+}

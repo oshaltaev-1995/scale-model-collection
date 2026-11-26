@@ -1,0 +1,146 @@
+{
+  "schema": "CLASSICBUS_IKARUS280_INDEPENDENT_FUTURE_GROUPING_V1",
+  "at_utc": "2026-11-26T21:59:40.410485+00:00",
+  "status": "REVIEWED_WITH_ONE_UNRESOLVED_CONFIGURATION",
+  "actual_product_photos_viewed": 9,
+  "contact_sheet_additionally_viewed": true,
+  "owner_scope": "All paint/livery/lettering/wheel finish differences are waived for base_vehicle image sharing; no colour-release cards merged.",
+  "strong_physical_split": {
+    "four_narrow_folding_leaf_door_witness": [
+      "04005B",
+      "04005C"
+    ],
+    "two_broad_leaf_middle_door_witness": [
+      "04005D"
+    ],
+    "location": "Right side, middle doorway in the front section immediately ahead of the articulation.",
+    "observation": "B and C show four narrow vertically glazed folding leaves at that doorway. D shows two broad leaves with two tall narrow windows and central handles. This is physical door hardware, not paint.",
+    "cross_group_merge": "DO_NOT_MERGE_FOUR_FOLDING_AND_TWO_BROAD_LEAF_CONFIGURATIONS"
+  },
+  "groups": [
+    {
+      "group_id": "IKARUS280_FOUR_FOLDING_DOOR_BODY",
+      "members": [
+        "04005B",
+        "04005K",
+        "04005W",
+        "04005C"
+      ],
+      "status": "CONSERVATIVE_BASE_VEHICLE_GROUP_WITH_C_PHOTO_MATCH",
+      "base_identity": "280.33 family for B/K/W; C retains published conservative Ikarus280 identity because exact nominal subindex is not established.",
+      "visible_common_structure": "Three axles; front and trailer proportions, two round headlamps in black horizontal grille, split windscreen, rectangular side glazing, black bellows and comparable low roof hatch/vent arrangement. B/C right-side photographs provide the four-folding-door witness.",
+      "C_decision": "C can provisionally share the B-style four-folding-door base vehicle at the actually visible configuration level. Do not assign C the nominal .33 or .33M solely from the retailer heading. Its white wheels versus metallic G wheels are not a physical difference under owner policy.",
+      "limits": "K/W are viewed only from the driver side in the supplied primary photos; their .33 grouping uses existing release identification plus compatible visible geometry. Exact complete underside/rear hardware equivalence is not proven."
+    },
+    {
+      "group_id": "IKARUS280_33M_TWO_BROAD_LEAF_BODY",
+      "members": [
+        "04005D",
+        "04005F",
+        "04005G",
+        "04005H"
+      ],
+      "status": "CONSERVATIVE_KNOWN_33M_GROUP",
+      "base_identity": "Existing source-qualified 280.33M group; D is the right-side door witness.",
+      "visible_common_structure": "Three axles, black bellows, same visible driver-side glazing division and lower service-panel layout, two round headlamps in black horizontal grille, low roof furniture and mirror arrangement.",
+      "paint_not_split": "White versus metallic wheel finish and livery are waived; no differing wheel hardware can be confidently proved from these photographs.",
+      "limits": "F/G/H supplied views show the driver side, so their passenger door configuration is not independently visible. Do not generalize this group to C/E merely from the shared 280 family or inconsistent nominal M spelling."
+    },
+    {
+      "group_id": "IKARUS280_WHITE_E_CONFIGURATION_HOLD",
+      "members": [
+        "04005E"
+      ],
+      "status": "HOLD_SHARED_CONFIG_PENDING_RIGHT_SIDE_PHOTO",
+      "base_identity": "Published conservative Ikarus280, no invented subindex.",
+      "visible_common_structure": "Actual plain-white articulated miniature with three axles, black bellows, two round front lamps, split windscreen and broadly compatible driver-side glazing/service panels.",
+      "why_hold": "Only a driver-side view is available here. It cannot distinguish the physically different four-folding versus two-broad-leaf passenger door configurations. White paint, white wheels and absence of TOAZ markings provide no such distinction.",
+      "needed": "Actual article/release-bound passenger-side photograph showing middle door hardware; then join the matching configuration group if roof/mirrors/body also agree."
+    }
+  ],
+  "recommended_future_base_jobs_at_current_evidence": 3,
+  "not_claimed": [
+    "Factory article verification",
+    "Exact .33 versus .33M label for C/E",
+    "Complete physical identity from only nominal subindex",
+    "Wheel hardware difference from white versus metallic paint",
+    "Permission to condition generator on retailer photographs"
+  ],
+  "evidence": [
+    {
+      "comparison_code_key": "04005B",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005B-1-9192b64c5f.jpg",
+      "sha256": "6fcc7af9c428b5ea19d21172bdeaf731c1918432a2e3a63190718fd9ff84b059",
+      "bytes": 153371,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005C",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005C-main-a2a20fd53b.jpg",
+      "sha256": "60e17bae3330d57501337cd27bef23517b5b060cb55014400a9a4067d0846abc",
+      "bytes": 64955,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005D",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005D-1-a180eaffb6.jpg",
+      "sha256": "a13609d557c0664f63fc32e46f6174a388ad2fda2ed42ab6deb22da218869600",
+      "bytes": 381116,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005E",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005E-main-c0f76fa586.jpg",
+      "sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+      "bytes": 59610,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005F",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005F-1-a5de07968a.jpg",
+      "sha256": "301f42ce2aa44904686c3998b7b0759cd1afd26d4b6a538fa13c195343b9bf51",
+      "bytes": 330442,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005G",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005G-1-ad8e09c5de.jpg",
+      "sha256": "52ad652711271a71d38ae9583ad0f5ea3e9058d903b3f6c81862b5896b4c0fc0",
+      "bytes": 542346,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005H",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005H-1-aff8f5a125.jpg",
+      "sha256": "3965b141c876554697a077d963d022774b623c77354645769570e3b2e297e299",
+      "bytes": 490363,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005K",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005K-1-717a0fd531.jpg",
+      "sha256": "70abdc9a0df7a1598f0aa47aea655e0bb7ed8762c21cf96981498b6efb49bc0e",
+      "bytes": 446599,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04005W",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-UNOMAG-photo-1.jpg",
+      "sha256": "aca8cb3fc2a73757c19b18e9fc52ebefa19e1e4513b2bb41ac94cebef21c4178",
+      "bytes": 479970,
+      "actual_native_product_photo_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    }
+  ],
+  "production_mutations": false,
+  "generation_calls": 0,
+  "source_images_modified": false
+}

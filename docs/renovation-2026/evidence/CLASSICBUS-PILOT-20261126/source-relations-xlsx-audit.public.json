@@ -1,0 +1,202 @@
+{
+  "schema": "classicbus-source-relations-and-xlsx-projection-audit-v1",
+  "at_utc": "2026-11-26T21:27:05.794534+00:00",
+  "status": "PASS",
+  "archive_validator_static_reviewed": "Read-only stdlib; localCSV/JSON/TSVreads and ZIPtest/assertions/stdoutonly; noexec/eval/subprocess/network/write calls",
+  "archive_validator_executed": true,
+  "archive_validator_command": "backend/.venv/bin/python -B work/classicbus-pilot-20261126/research-input/VALIDATE_DATASET.py",
+  "archive_validator_result": "PASS",
+  "CSV_JSONL_112_full_field_parity": "PASS after explicitly converting only CSVsource_count andobservation_count strings to JSONLintegers",
+  "review89_hold23_exact_partition": "PASS",
+  "all227_raw_transcriptions_one_to_one": "PASS (provided reviewed validator independently rerun)",
+  "xlsx_sha256": "99164f53d368a376ae58333f3cc3d19fb474e846d9c699e2d2b7a53f90cbaf9c",
+  "xlsx_sheets": 9,
+  "xlsx_formula_count": 0,
+  "xlsx_data_projection_checks": [
+    {
+      "sheet": "Start here",
+      "nondata_rows": 23,
+      "scope": "introductory summary only",
+      "formulas": 0
+    },
+    {
+      "sheet": "Candidates",
+      "csv": "classicbus_candidates.csv",
+      "data_rows": 112,
+      "projected_columns": [
+        "comparison_code_key",
+        "retailer_articles_as_seen",
+        "representative_retailer_title",
+        "vehicle_family_hint_unverified",
+        "kind_hint",
+        "review_queue",
+        "source_count",
+        "observation_count",
+        "scope_gate",
+        "hold_reasons",
+        "manual_disagreement_notes",
+        "source_urls",
+        "manufacturer_article_verified",
+        "candidate_id",
+        "limited_edition_claim",
+        "publication_gate"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Review queue",
+      "csv": "classicbus_review_candidates.csv",
+      "data_rows": 89,
+      "projected_columns": [
+        "comparison_code_key",
+        "representative_retailer_title",
+        "vehicle_family_hint_unverified",
+        "review_queue",
+        "scope_gate",
+        "source_count",
+        "hold_reasons",
+        "source_urls",
+        "retailer_articles_as_seen",
+        "candidate_id"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "HOLD gate",
+      "csv": "classicbus_hold_queue.csv",
+      "data_rows": 23,
+      "projected_columns": [
+        "comparison_code_key",
+        "representative_retailer_title",
+        "hold_reasons",
+        "manual_disagreement_notes",
+        "source_urls",
+        "retailer_articles_as_seen",
+        "source_count",
+        "candidate_id"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Observations",
+      "csv": "classicbus_article_observations.csv",
+      "data_rows": 227,
+      "projected_columns": [
+        "observation_id",
+        "source_key",
+        "retailer_article_raw",
+        "comparison_code_key",
+        "title_ru_retailer",
+        "family_hint_unverified",
+        "source_url",
+        "merchant_only_code_flag",
+        "eligible_as_distinct_code_candidate",
+        "raw_transcription_reference"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Variant checks",
+      "csv": "classicbus_variant_crosslinks_to_check.csv",
+      "data_rows": 15,
+      "projected_columns": [
+        "related_code_a",
+        "related_code_b",
+        "code_a_seen",
+        "code_b_seen",
+        "identity_resolution",
+        "reason",
+        "action"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Seller codes",
+      "csv": "classicbus_retailer_only_codes.csv",
+      "data_rows": 17,
+      "projected_columns": [
+        "observation_id",
+        "source_key",
+        "seller_article_raw",
+        "title_ru_retailer",
+        "source_url",
+        "reason",
+        "action"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Planned ONLY",
+      "csv": "classicbus_planned_not_verified.csv",
+      "data_rows": 25,
+      "projected_columns": [
+        "prototype_name",
+        "statement_context",
+        "source_url",
+        "status",
+        "releases_observed_elsewhere",
+        "instruction"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    },
+    {
+      "sheet": "Sources",
+      "csv": "sources.csv",
+      "data_rows": 8,
+      "projected_columns": [
+        "source_key",
+        "source_name",
+        "source_url",
+        "source_type",
+        "site_country",
+        "entry_scope",
+        "reliability_scope",
+        "completeness",
+        "retrieved_on"
+      ],
+      "exact_projected_cell_value_parity": "PASS",
+      "formulas": 0
+    }
+  ],
+  "scope_counts": {
+    "all_ikarus_candidate_keys": 43,
+    "ikarus_general_scope_review": 34,
+    "ikarus_with_hard_identity_holds": 9
+  },
+  "queue_counts": {
+    "RESEARCH_CANDIDATE": 55,
+    "HOLD": 23,
+    "SCOPE_REVIEW": 34
+  },
+  "families": {
+    "КАвЗ-651": 4,
+    "ПАЗ-672 / 672М": 10,
+    "ЗИЛ-158 / 158В": 5,
+    "ЛиАЗ-677 / 677М": 14,
+    "ЛАЗ-695Е": 2,
+    "Ikarus 280 (articulated)": 12,
+    "ЗИС-154": 1,
+    "ЗиУ-5": 9,
+    "Ikarus 55": 6,
+    "Ikarus 250": 8,
+    "ЛАЗ-697Е": 3,
+    "ЗИС-155": 4,
+    "ЛиАЗ-5256": 6,
+    "Ikarus 556": 3,
+    "ЛАЗ-699Р": 7,
+    "Ikarus 260": 10,
+    "ЛАЗ-695Н": 4,
+    "Ikarus 256": 4
+  },
+  "root_scope_policy": "Include verifiedIkarus under wholemanufacturer request; noUSSR-onlycountrylimit. Operationalarchiveapprovalphases superseded by currentownerpublicationinstruction; factualidentity gates remain.",
+  "root_image_policy": "No new generation; existingbase_vehicle images maydiffer inpaint/liveryonly whilebody/equipmentmatch. Preserveactualminiaturecolour.",
+  "production_changes": false,
+  "public_baseline_frozen": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "CLASSICBUS_SOURCE_INTAKE_PUBLIC_SUMMARY_V1",
+  "source_original_receipt_sha256": "70fb1948f4cb9810b7f801a796eac490a02053044ac2287b88a5d08ebb578f24",
+  "source_archive_sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+  "source_archive_bytes": 119212,
+  "declared_checksums": 25,
+  "all_declared_checksums": "PASS",
+  "at_intake_archive_scripts_executed": false,
+  "later_reviewed_read_only_validator_receipt": "source-relations-xlsx-audit.public.json",
+  "archive_builder_executed": false,
+  "physical_scale_measured": false,
+  "source_scale_claim": "Retailer/box asserted1:43, not physically measured",
+  "source_table_counts": {
+    "avtomix.tsv": 20,
+    "mch1.tsv": 50,
+    "mch2.tsv": 44,
+    "mini.tsv": 30,
+    "radiator.tsv": 24,
+    "ritmonexx.tsv": 6,
+    "unomag.tsv": 40,
+    "ural.tsv": 13,
+    "classicbus_article_observations.csv": 227,
+    "classicbus_candidates.csv": 112,
+    "classicbus_hold_queue.csv": 23,
+    "classicbus_planned_not_verified.csv": 25,
+    "classicbus_retailer_only_codes.csv": 17,
+    "classicbus_review_candidates.csv": 89,
+    "classicbus_variant_crosslinks_to_check.csv": 15,
+    "sources.csv": 8
+  },
+  "factory_articles_asserted": 0
+}

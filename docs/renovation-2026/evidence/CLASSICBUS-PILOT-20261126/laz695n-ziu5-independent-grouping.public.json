@@ -1,0 +1,125 @@
+{
+  "schema": "CLASSICBUS_LAZ695N_ZIU5_INDEPENDENT_FUTURE_GROUPING_V1",
+  "at_utc": "2026-11-26T22:02:59.096563+00:00",
+  "status": "NO_CLEAR_PHYSICAL_SPLIT_FOUND_IN_AVAILABLE_VIEWS",
+  "owner_policy": "Paint/livery/wheel/roof-hardware finish and route lettering differences waived for base_vehicle image sharing; release cards remain distinct.",
+  "groups": [
+    {
+      "prototype": "LAZ-695N",
+      "members": [
+        "04016",
+        "04016A",
+        "04016C"
+      ],
+      "recommended_future_jobs": 1,
+      "status": "VISIBLE_BODY_COMPATIBLE_BASE_VEHICLE_GROUP",
+      "physical_observations": [
+        "Same visible driver-side window bay arrangement, split windscreen, driver door, rear quarter vent, two-axle length/proportions, low rectangular roof hatches, front grille/bumper and auxiliary low lamp positions.",
+        "04016/A have blue headlamp surrounding trim; C has pale/silver surrounding trim. Available pixels do not confidently prove different actual optical lens hardware. Do not split based on a round-versus-rectangular impression from the painted bezel."
+      ],
+      "limits": "Passenger side, rear and underneath not shown in these three primary photos. Lens boundary is small; no fabricated exact optical-unit equivalence asserted."
+    },
+    {
+      "prototype": "ZiU-5",
+      "members": [
+        "04006B",
+        "04006C",
+        "04006D",
+        "04006E",
+        "04006F",
+        "04006G"
+      ],
+      "recommended_future_jobs": 1,
+      "status": "VISIBLE_BODY_AND_ROOF_EQUIPMENT_COMPATIBLE_BASE_VEHICLE_GROUP",
+      "physical_observations": [
+        "Common two-axle rounded trolleybus body, split windscreen, matching visible side glazing arrangement and round front lamp placement.",
+        "B/C/F/G show front and rear folding right-side doorways with matching narrow-leaf glazing; D/E driver-side views are compatible.",
+        "All six show twin trolley poles on the same-looking central mounting region, two black cylindrical roof units, rear dark rectangular resistor/enclosure panels with guard bars and long forward roof cable/conduit. No clear additional or missing electrical equipment seen.",
+        "Grey/white/yellow roof guards and blue/grey pole finish, wheel colours, route signs and printed fleet numbers are paint/decoration differences, not physical split evidence."
+      ],
+      "limits": "Images do not establish unseen rear details or exact internal electrical components. Different pole angle is posing, not proof of different collector hardware; small collector tips cannot establish fine hardware identity."
+    }
+  ],
+  "evidence": [
+    {
+      "comparison_code_key": "04006B",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006B-1-7fe61199d9.jpg",
+      "sha256": "2f14b99432c6c1c5afab0d986eee1df68306fb2ab9dc61d7f74ce174873082de",
+      "bytes": 32108,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04006C",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006C-1-60692ceae0.jpg",
+      "sha256": "f88335a4b9ae03e219d08433449a2186db0ccc5d4aa186a9db82b02e29cb0293",
+      "bytes": 32663,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04006E",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006E-1-5077870969.jpg",
+      "sha256": "0c3c9bc57ebf6e619778ca3396d114b6d98f7f00f9fb252fb3cc03c2d3e5221e",
+      "bytes": 496996,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04006F",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006F-full-1-6ff6040d72.JPG",
+      "sha256": "a30de891003cea867c7526b944fbcb54514ee3f6abe768301d671590534fbaa2",
+      "bytes": 881875,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04006G",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006G-full-1-c8d24a4b67.jpg",
+      "sha256": "5ac908d4bcdd2e23a69eaa2c6636dddf5d60c47d70a740f36dbbe3d4462d3e23",
+      "bytes": 360163,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04016",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016-full-1-1adab1aa96.jpg",
+      "sha256": "d8a9fb0574418567ae7956de8a67d743a260f8919c5be07a0f61c2c76fc903b5",
+      "bytes": 327705,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04016A",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016A-full-1-a2c8c5c611.JPG",
+      "sha256": "881c753b79e3c02ab6855f41b3dd87194f3fbfe80738a4ff4d4f50b09018441d",
+      "bytes": 712103,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04016C",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016C-1-ed17d76a73.jpg",
+      "sha256": "e6d84ddb8c17889e1f4ee305c63c20d9415b17f5669ff31b3db08eff8fa77041",
+      "bytes": 400881,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "comparison_code_key": "04006D",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006D-1-3f679bde6b.jpg",
+      "sha256": "87ae264b5876cf9ddb9ca090b9239c656e9048af28858e794c2850901938af95",
+      "bytes": 36608,
+      "actual_native_product_photo_individually_viewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    }
+  ],
+  "photos_individually_viewed": 9,
+  "contact_sheets_also_viewed": [
+    "ANALYSIS-ONLY-A-small-LAZ.jpg",
+    "ANALYSIS-ONLY-G-ZiU.jpg"
+  ],
+  "production_mutations": false,
+  "generation_calls": 0,
+  "source_images_modified": false
+}

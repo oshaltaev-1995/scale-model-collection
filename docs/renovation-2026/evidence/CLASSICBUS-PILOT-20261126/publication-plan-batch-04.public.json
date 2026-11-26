@@ -1,0 +1,113 @@
+{
+  "schema": "CLASSICBUS_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0",
+  "count": 2,
+  "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+  "rows": [
+    {
+      "candidate_id": "CLASSICBUS-C-40F442823621",
+      "comparison_code_key_not_factory_article": "04006A-43",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006A-43 — ЗиУ-5 троллейбус - аквамарин / ZiU-5 Trolleybus",
+        "display_name_ru": "ЗиУ-5 — аквамарин / белый",
+        "display_name_en": "ZiU-5 — Aquamarine / White",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Aquamarine / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual completed ZiU5 miniature on ZIU5-labelled display base, white upper body/dark aquamarine-teal lower body and wheels. Physically pictured distinct finish from the previously confirmed skyblueC, mediumblueD/G and greenF. Current dealer calls itAquamarine with code04006; archive04006A-43 remains a comparison observation, not factorySKU.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ziu_5_aquamarine/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04006A-43-aquamarine-main.jpg",
+            "sha256": "4f9d7e5406aa616f203f5510126e88f23aa6b9a36e4502b7ae6c3accf5c2402a",
+            "bytes": 38546,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ziu_5_aquamarine/",
+            "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/f12/800_531_10f21af4af7a050b36c8dbcbe5151bda2/f12250a40882e9e4562f1a910f12026b.jpg"
+          }
+        ]
+      },
+      "media": null,
+      "original_media_field_present": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-PHYSICAL-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "comparison_code_key_not_factory_article": "PHYS-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "proposed_action": "CREATE_ONE_PHYSICAL_RELEASE_WITH_UNASSIGNED_RETAIL_CODES",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "Classicbus — ЛиАЗ-677М, бежевый/жёлтый, с задним запасным колесом (фотоподтверждённое исполнение)",
+        "display_name_ru": "ЛиАЗ-677М, заднее запасное колесо — бежевый / жёлтый",
+        "display_name_en": "LiAZ-677M, Rear Spare Wheel — Beige / Yellow",
+        "description_ru": "Модель автобуса ЛиАЗ-677М марки Classicbus в масштабе 1:43. Бежево-жёлтое исполнение с наружным запасным колесом сзади.",
+        "description_en": "Classicbus 1:43 scale model of the LiAZ-677M bus in beige/yellow with an external rear spare wheel.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LiAZ-677M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Three Avtomix photos independently inspected here: actual beige/yellow677M miniature, underside and original transparent Classicbus1:43 box with677M(1978) display-base label. Rear external spare is visible. This unique pictured physical variant is distinct from already confirmed round-lamp depotF(no rearspare) and rectangular-lamp exportD. The uncertain A/C/A-78 assignments are NOT decided. Create just ONE physical-variant card with articleNULL; keep all3retail keys as unresolved source observations.1978 is not adopted as release date.",
+        "raw_factory_code_assignment_status": "UNRESOLVED_DO_NOT_ASSIGN_A_OR_C_OR_A78",
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/avtobus-677m-s-zapasnym-kolesom-1978-bezhevyy-zheltyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04018A-AVTOMIX-photo-1.jpg",
+            "sha256": "0564470e0e4e351d03e5aae315f9c5b24b665c38d280141b437d72069c73da67",
+            "bytes": 29379,
+            "source_page_url": "https://avtomix143.ru/shop/product/avtobus-677m-s-zapasnym-kolesom-1978-bezhevyy-zheltyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/S2hJurutUTnov1NBA2ynbw/r/d/04018a_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04018A-AVTOMIX-photo-3.jpg",
+            "sha256": "35c130a568c70b2263d0946b03b51b6dbcc9b6d689a53994e58e3ca965d5100a",
+            "bytes": 28665,
+            "source_page_url": "https://avtomix143.ru/shop/product/avtobus-677m-s-zapasnym-kolesom-1978-bezhevyy-zheltyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/mN8Rzk5WMzcOLusDFrfcNw/r/d/04018a_3.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04018A-AVTOMIX-photo-4.jpg",
+            "sha256": "0b7ac4f80583a49095ff22f7c81d9adc4245c0a05c229bc4583eed91ff732927",
+            "bytes": 28099,
+            "source_page_url": "https://avtomix143.ru/shop/product/avtobus-677m-s-zapasnym-kolesom-1978-bezhevyy-zheltyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/pOJ3srTjUIdiGQBEFpoCzQ/r/d/04018a_4.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": null,
+      "original_media_field_present": false,
+      "new_generation_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "CLASSICBUS_VERIFIER_INDEPENDENT_REVIEW_V1",
+  "reviewed_at_utc": "2026-11-26T22:12:48.105987+00:00",
+  "status": "PASS_CODE_REVIEW_NO_BLOCKING_FINDINGS",
+  "reviewer": "cache_space_audit",
+  "script": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verify_public_result.py",
+    "sha256": "f346e0a039c53c6a63b66d4494c5fe8d58ee7d3b598d6f5ea2ac804f49095fbf"
+  },
+  "offline_guard_evidence": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verifier-offline-guard-checks.json",
+    "sha256": "3ca66cc30e5741a56ce3050979761c72318dd58dd9f88f083fbd711f78716f97",
+    "check_count": 25,
+    "status": "PASS",
+    "execution_by_this_reviewer": false
+  },
+  "reviewed_behaviour": [
+    "Exact sealed final ledger/batch/source identities and counts required before any network requests.",
+    "All remote requests use anonymous HTTPS GET; no cookies, auth, browser database, production mutation or generation.",
+    "Both-locales complete public census compares exact new UUID set and all1397 old public stable projections including timestamps and primary media bindings.",
+    "Exact old IST150/63 and known manufacturer/brand/scale scope preserved.",
+    "New67-card fields, maker identity and absence of vehicle images checked against exact sealed plans and actual UUID ledger.",
+    "Fresh RU/EN public logo grants consumed immediately; WebP response bytes decoded, metadata/alpha/dimensions checked and body hashes compared.",
+    "Source archive, supplied original logo, frozen baseline, batches and ledger hashes checked; race against local scope edits fails.",
+    "New receipt uses exclusive creation; signed media grants/response bodies are not persisted."
+  ],
+  "blocking_findings": [],
+  "coverage_limits": [
+    "Review does not attest actual production operations or final verification result, which must be separately run after final ledger seal.",
+    "Public DTO does not expose item descriptions, owner states or internal canonical names; actual Owner UI readback is required.",
+    "Old media-body hashes are not compared; preservation scope is exact public metadata and primary bindings.",
+    "Paginated capture is not an atomic database snapshot; first page/totals are rechecked.",
+    "No runtime execution or live network calls performed by this reviewer."
+  ],
+  "production_writes": 0,
+  "network_calls_by_reviewer": 0,
+  "generation_calls": 0
+}

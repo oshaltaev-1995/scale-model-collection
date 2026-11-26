@@ -1,0 +1,29 @@
+{
+  "schema": "CLASSICBUS_ACTUAL_OWNER_UI_READBACK_V1",
+  "at_utc": "2026-11-26T21:53:50.136Z",
+  "actual_browser_authenticated_GET": true,
+  "total": 51,
+  "expected": 51,
+  "mismatches": [],
+  "checked_fields": [
+    "manufacturer_id",
+    "name",
+    "display_name_ru",
+    "display_name_en",
+    "description_ru",
+    "description_en",
+    "prototype_model",
+    "colour_name",
+    "article_number",
+    "series_id",
+    "issue_number",
+    "prototype_production_years",
+    "prototype_production_years_source",
+    "release_date",
+    "display_order",
+    "editorial_state"
+  ],
+  "all_UUIDs_compared_to_actual_create_receipts": true,
+  "sensitive_media_DTO_not_persisted": true,
+  "scope": "batches01+02, final supplement not included yet"
+}

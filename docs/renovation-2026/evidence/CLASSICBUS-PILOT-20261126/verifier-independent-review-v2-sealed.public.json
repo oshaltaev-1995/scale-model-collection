@@ -1,0 +1,54 @@
+{
+  "schema": "CLASSICBUS_VERIFIER_INDEPENDENT_REVIEW_V2_FINAL67",
+  "reviewed_at_utc": "2026-11-26T22:19:31.702474+00:00",
+  "status": "PASS_FINAL67_DELTA_REVIEW_NO_BLOCKING_FINDINGS",
+  "reviewer": "cache_space_audit",
+  "script": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verify_public_result.py",
+    "sha256": "bd2c321e0ba90b7aebb4d379d98ab9decebf8de7e53a14625bdda06798b32e13"
+  },
+  "prior_review": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verifier-independent-review-v1-sealed.json",
+    "sha256": "cff4533d33e05e041416c4580119eb6117f3745212a62b1457a9b7b018c362c2",
+    "still_chronological_not_current_script": true
+  },
+  "offline_guard_evidence": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verifier-offline-guard-checks.json",
+    "sha256": "4c044d7119e469db6657b7e27e022b0c41c9909cb03445606166a6306acd8d9e",
+    "check_count": 30,
+    "status": "PASS",
+    "execution_by_this_reviewer": false
+  },
+  "independently_reviewed_final_delta": [
+    "Absent sourcearchive/media properties are allowed only for the exact pinned batch04 bytes, never arbitrary new batches.",
+    "Special physical release CREATE action is accepted only for the exact named candidate and explicitly unresolved raw factorycode assignment; no fabricated A/C/A78 assignment.",
+    "Exact root-final-scope adoption hash and all67/four-batch inventory are checked before network; its matching spare-wheel physical candidate is explicit.",
+    "All25 archive checksum entries are read and rehashed from the pinned original ZIP, without extracting or executing archive builder code.",
+    "Read-only validator chronology now cites actual priorPASS receipt and explicitly says it is not rerun by this verifier.",
+    "No network method, cookie/auth behaviour, mutation capability, fulloldprojection preservation or ownlogo byte QA was broadened by this patch."
+  ],
+  "prior_review_baseline_behaviour_retained": [
+    "Exact sealed final ledger/batch/source identities and counts required before any network requests.",
+    "All remote requests use anonymous HTTPS GET; no cookies, auth, browser database, production mutation or generation.",
+    "Both-locales complete public census compares exact new UUID set and all1397 old public stable projections including timestamps and primary media bindings.",
+    "Exact old IST150/63 and known manufacturer/brand/scale scope preserved.",
+    "New67-card fields, maker identity and absence of vehicle images checked against exact sealed plans and actual UUID ledger.",
+    "Fresh RU/EN public logo grants consumed immediately; WebP response bytes decoded, metadata/alpha/dimensions checked and body hashes compared.",
+    "Source archive, supplied original logo, frozen baseline, batches and ledger hashes checked; race against local scope edits fails.",
+    "New receipt uses exclusive creation; signed media grants/response bodies are not persisted."
+  ],
+  "blocking_findings": [],
+  "coverage_limits": [
+    "Review does not attest actual production operations or final verification result, which must be separately run after final ledger seal.",
+    "Public DTO does not expose item descriptions, owner states or internal canonical names; actual Owner UI readback is required.",
+    "Old media-body hashes are not compared; preservation scope is exact public metadata and primary bindings.",
+    "Paginated capture is not an atomic database snapshot; first page/totals are rechecked.",
+    "No runtime execution or live network calls performed by this reviewer."
+  ],
+  "root_review_reported": true,
+  "root_reported_script_sha256": "bd2c321e0ba90b7aebb4d379d98ab9decebf8de7e53a14625bdda06798b32e13",
+  "root_review_is_parent_instruction_evidence_not_this_child_network_attestation": true,
+  "production_writes": 0,
+  "network_calls_by_reviewer": 0,
+  "generation_calls": 0
+}

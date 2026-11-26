@@ -1,0 +1,58 @@
+{
+  "schema": "CLASSICBUS_VERIFIER_INDEPENDENT_REVIEW_V3_LOGO_ALPHA_TRIM",
+  "reviewed_at_utc": "2026-11-26T22:22:10.123903+00:00",
+  "status": "PASS_FINAL_LOGO_DELTA_REVIEW_NO_BLOCKING_FINDINGS",
+  "reviewer": "cache_space_audit",
+  "script": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verify_public_result.py",
+    "sha256": "20c6871e467dca0d3735a47fe7ec5bf08e330d0b9946d96c675420c8a956efcc"
+  },
+  "prior_review": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verifier-independent-review-v2-sealed.json",
+    "sha256": "87dd496e6e77dedb421ee22bc7d73588ae0bbdf48c027224cb997863e80e636e",
+    "chronological_not_current_script": true
+  },
+  "offline_guard_evidence": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/verifier-offline-guard-checks.json",
+    "sha256": "dde4dbc632a1b260243b545ecde6eacf6055527dc550d593e9902cb26c243018",
+    "check_count": 32,
+    "status": "PASS",
+    "execution_by_this_reviewer": false
+  },
+  "independent_logo_reproduction": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/logo-dimensions-independent-reproduction.json",
+    "sha256": "a0ba8f29d483792f56d1df170760eb924088beb922632a532cf9ad168dd89c49",
+    "source_PNG_dimensions": [
+      1536,
+      1024
+    ],
+    "gallery_bound": [
+      960,
+      640
+    ],
+    "alpha_trimmed_public_derivative": [
+      960,
+      540
+    ],
+    "local_and_actual_RU_WebP_sha256": "c5b585acf630986ac06010772fe0b6ace8ddb22a9b6bb7773243bcf99aedf7a1"
+  },
+  "independently_reviewed_final_delta": [
+    "Fixed expected public logo dimensions960x640 was an incorrect test assumption, not a failed production asset.",
+    "Exact originalPNG SHA and deployed processor reproduction prove alpha-trim960x540; reproduction output and actual anonymousRU body hashes match.",
+    "Verifier now binds the independently reproduced dimensions and body SHA proof rather than accepting arbitrary dimensions or dropping image validation.",
+    "Earlier exact67/foursealedbatch/rootadoption/oldcatalogue/sourcechecks remain in force.",
+    "No production logo reupload, conversion or code deployment was needed."
+  ],
+  "prior_final67_review_preserved": true,
+  "blocking_findings": [],
+  "coverage_limits": [
+    "Review does not attest actual production operations or final verification result, which must be separately run after final ledger seal.",
+    "Public DTO does not expose item descriptions, owner states or internal canonical names; actual Owner UI readback is required.",
+    "Old media-body hashes are not compared; preservation scope is exact public metadata and primary bindings.",
+    "Paginated capture is not an atomic database snapshot; first page/totals are rechecked.",
+    "No runtime execution or live network calls performed by this reviewer."
+  ],
+  "production_writes": 0,
+  "network_calls_by_reviewer": 0,
+  "generation_calls": 0
+}

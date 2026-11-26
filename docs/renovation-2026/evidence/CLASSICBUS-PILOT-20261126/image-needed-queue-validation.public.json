@@ -1,0 +1,33 @@
+{
+  "schema": "CLASSICBUS_IMAGE_QUEUE_VALIDATION_V2_ACTUAL_UUIDS",
+  "status": "PASS_ACTUAL_UUIDS_PUBLIC_FINAL_CHECK_SEPARATE",
+  "at_utc": "2026-11-26T22:17:39.890489+00:00",
+  "exact_sealed_batch_union": 67,
+  "unique_published_UUIDs": 67,
+  "unique_comparison_keys": 67,
+  "conservative_future_master_jobs": 30,
+  "physical_configuration_review_slots": 1,
+  "physical_configuration_review_code": "04005E",
+  "total_planning_slots": 31,
+  "grouped_jobs_saved": 36,
+  "all_photo_hashes_verified": 67,
+  "all_sealed_batch_hashes_unchanged": true,
+  "CSV_JSON_ledger_UUID_mapping_exact": true,
+  "original_null_UUID_versions_preserved_by_hash": true,
+  "factory_articles_NULL": true,
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "source_ledger_sha256": "00449bf1170325481b94b05a0c09ecbf0d78c1a43698331aea022e283168c861",
+  "source_owner_readback_sha256": "ae7fc5ee1aba01010a130b4abe6a8250984f2274023a9ae5f3a5d58177bbc945",
+  "outputs": [
+    {
+      "path": "image-needed-mapping.json",
+      "sha256": "87d53d20660d30f1a77adefba3c7416a28a2c722733f6f16223613c2815e5b86"
+    },
+    {
+      "path": "image-needed-queue.csv",
+      "sha256": "681c657e8c8ca8032ae53261a3ee5e1a1ce785f5949e5df921da3d263035ea53"
+    }
+  ],
+  "binding_receipt_sha256": "167391efeafc5a1686130f7aaf22725b09cfbe6a5ac335bc4f95b12aef529a93"
+}

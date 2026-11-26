@@ -1,0 +1,199 @@
+{
+  "schema": "CLASSICBUS_VERIFIER_OFFLINE_GUARDS_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-26T22:21:40.564064+00:00",
+  "script_sha256": "20c6871e467dca0d3735a47fe7ec5bf08e330d0b9946d96c675420c8a956efcc",
+  "checks": [
+    {
+      "case": "960x540 logo derived from exact native source and production processor, not API DTO",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "incorrect forced3to2 logo canvas rejected",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "actual final four-batch root adoption",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "actual 67 published UUID ledger with exact sealed batch04 schema",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "complete exact sealed scope fixture",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "scope not sealed",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "root still publishing",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "partial ledger missing last actual item",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "declared final count wrong",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "last item still draft",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "duplicate actual item UUID",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "actual comparison key differs",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "edited sealed batch hash",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "undeclared extra batch file",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "duplicate declared batch",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "actual candidate assigned to wrong batch",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "unexpected generation",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "unverified factory article asserted",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "unknown special action rejected",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "special action or absent media cannot use unapproved batch04 hash",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "root adoption cannot authorize another physical candidate",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "actual maker DTO defaults zero with correct top-level count",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "wrong authoritative top-level maker count",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "old fields timestamps media exact with sole declared addition",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "old item timestamp changed",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "old item primary media changed",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "unapproved global item added",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "exact localized new item with article null and no image",
+      "status": "PASS",
+      "expected": "ACCEPT"
+    },
+    {
+      "case": "new item unexpectedly illustrated",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "localized title differs",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "wrong scale",
+      "status": "PASS",
+      "expected": "REJECT"
+    },
+    {
+      "case": "actual original archive and two identical own-logo PNGs unchanged",
+      "status": "PASS",
+      "expected": "READ_ONLY_LOCAL_HASH_AND_DECODE"
+    }
+  ],
+  "check_count": 32,
+  "fixture_batch_counts": {
+    "publication-plan-batch-01.json": 34,
+    "publication-plan-batch-02.json": 17,
+    "publication-plan-batch-03.json": 14,
+    "publication-plan-batch-04.json": 2
+  },
+  "fixture_item_count": 67,
+  "fixture_UUIDs_are_synthetic_not_production_claims": true,
+  "network_calls": 0,
+  "production_mutations": false,
+  "actual_local_source_preservation": {
+    "source_archive_sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+    "source_archive_unchanged": true,
+    "declared_archive_checksums_recomputed": 25,
+    "all_25_declared_archive_checksums": "PASS",
+    "archive_builder_code_executed": false,
+    "archive_read_only_validator_executed": true,
+    "archive_read_only_validator_member": "CLASSICBUS_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATE_DATASET.py",
+    "prior_read_only_validator_receipt_sha256": "60977e1000666eee528abd672b2a961682e891e6972cea0406017fb110df61c9",
+    "read_only_validator_rerun_by_this_verifier": false,
+    "intake_audit_sha256": "70fb1948f4cb9810b7f801a796eac490a02053044ac2287b88a5d08ebb578f24",
+    "logo_input_sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+    "logo_original_format": "PNG",
+    "logo_original_mode": "RGBA",
+    "logo_original_dimensions": [
+      1536,
+      1024
+    ],
+    "logo_audit_sha256": "d1d0f766f355dd7b86b670df0e7fdf612ca1b26c033398cc86549c9b312fab8b"
+  }
+}

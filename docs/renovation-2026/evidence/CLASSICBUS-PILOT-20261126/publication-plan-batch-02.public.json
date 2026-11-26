@@ -1,0 +1,1288 @@
+{
+  "schema": "CLASSICBUS_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+  "count": 17,
+  "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+  "rows": [
+    {
+      "candidate_id": "CLASSICBUS-C-6B3074A54949",
+      "comparison_code_key_not_factory_article": "04003C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04003C — ЛАЗ-695Е [цвет не указан]",
+        "display_name_ru": "ЛАЗ-695Е — белый / красный",
+        "display_name_en": "LAZ-695E — White / Red",
+        "description_ru": "Модель автобуса ЛАЗ-695Е марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-695E bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695E",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalLAZ695Eminiature white/red, convexupperroofglazing androundednosewithtworoundheadlamps. Twoactualdifferentpaintedphysicalminatures existCvsD; crosslinkidentitydecisionstillsiblingowned.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04003s-laz-695e-krasno-belyy",
+          "https://avtomix143.ru/shop/product/laz-695e-1961-1969-belyy-krasnyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04003C-1-5355376f5e.jpg",
+            "sha256": "4e3785841e4a04fa7d54a050b91a61d06ec31f5960ff926715e0d31c3c028c1a",
+            "bytes": 31604,
+            "product_url": "https://avtomix143.ru/shop/product/laz-695e-1961-1969-belyy-krasnyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/pGaZBrnKhl_ufw3Z0Vab4Q/r/d/04003s_laz_695e_krasno-belyy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1CCDD4BBFCA",
+      "comparison_code_key_not_factory_article": "04003D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04003D — ЛАЗ-695Е - белый/голубой",
+        "display_name_ru": "ЛАЗ-695Е — белый / голубой",
+        "display_name_en": "LAZ-695E — White / Light Blue",
+        "description_ru": "Модель автобуса ЛАЗ-695Е марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-695E bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695E",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalLAZ695Eminiature white/blue, convexupperroofglazing androundednosewithtworoundheadlamps; clearlydifferentpaintfromCactualphoto.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04003D-1-a88d24b44d.JPG",
+            "sha256": "786c28a0a00f76ef3cbe7ebf0e29f20a15bd44f908e392ef607b67c4394a48b2",
+            "bytes": 394036,
+            "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/0a3/505/8e8/0a35058e862515a497cecf2bd23c0d14-1020x680.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D9910E34834D",
+      "comparison_code_key_not_factory_article": "04006D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006D — Троллейбус 5 - синий/белый (L.E.200pcs)",
+        "display_name_ru": "ЗиУ-5 — синий / белый",
+        "display_name_en": "ZiU-5 — Blue / White",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 miniature, white/blue, route/fleet markings visible. Cross-code relation to04006-1 remains delegated for identity reconciliation; this physical release itself is pictured.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+          "https://avtomix143.ru/shop/product/ziu-5-trolleybus-belyy-siniy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006D-1-3f679bde6b.jpg",
+            "sha256": "87ae264b5876cf9ddb9ca090b9239c656e9048af28858e794c2850901938af95",
+            "bytes": 36608,
+            "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-belyy-siniy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/LZKZ0cGxmib93Z8P2NbFSA/r/d/04006d_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-694DEB56E143",
+      "comparison_code_key_not_factory_article": "04007A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04007A — Ikarus 55 / Икарус 55 - голубой/белый",
+        "display_name_ru": "Ikarus 55 — голубой / белый",
+        "display_name_en": "Ikarus 55 — Light Blue / White",
+        "description_ru": "Модель автобуса Ikarus 55 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 55 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 55",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical blue/cream Ikarus55 miniature on display base with legible IKARUS-55 label. Roof-front spotlight and rear-engined coach body visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04007a-ikarus-55-1963-1965-goluboy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04007A-full-1-f3b955c324.JPG",
+            "sha256": "00f5adabc9d7226b74d0bcfffa08bf556c95cdec6536089363179f0ae7ab69dd",
+            "bytes": 369143,
+            "product_url": "https://unomag.ru/cb04007a-ikarus-55-1963-1965-goluboy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/4b8/6a5/e11/4b86a5e112674962f99e1a948f5e2764-1020x616.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E0AE390FD198",
+      "comparison_code_key_not_factory_article": "04007C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04007C — Ikarus 55.14 (1965), окраска не указана",
+        "display_name_ru": "Ikarus 55.14 — белый / бордовый",
+        "display_name_en": "Ikarus 55.14 — White / Burgundy",
+        "description_ru": "Модель автобуса Ikarus 55.14 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 55.14 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 55.14",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Burgundy",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical burgundy/cream Ikarus55.14 miniature on display base with legible IKARUS-55.14 label. Link to historical C-43code remains delegated, not counted as separate release merely by suffix.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04007c-ikarus-55-14-belo-bordovyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04007C-full-1-c08f930aa9.JPG",
+            "sha256": "a49666ff00f86cf580437505f0541c1f7a305b9cae130bc448169d9727926cc8",
+            "bytes": 321249,
+            "product_url": "https://unomag.ru/cb04007c-ikarus-55-14-belo-bordovyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/536/f23/9cc/536f239cc04044d888914a12b1382fef-1020x766.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-418DA8D65D6F",
+      "comparison_code_key_not_factory_article": "04009",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04009 — ЛАЗ-697Е «Турист»",
+        "display_name_ru": "ЛАЗ-697Е — «Турист» — белый / бирюзовый",
+        "display_name_en": "LAZ-697E — Tourist — White / Turquoise",
+        "description_ru": "Модель автобуса ЛАЗ-697Е марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-697E bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-697E",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Turquoise",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LAZ697E Tourist miniature on display base; white/turquoise, curved blue panoramic roof glazing and small forward luggage rack.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04009-laz-697e-turist-1961-1963-biryuzovo-belyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04009-full-1-2cce9ee938.jpg",
+            "sha256": "6eadea2ea6c378362d76e059974328e3ce9fb0de7f81b84e0b2019d8ece629f9",
+            "bytes": 494470,
+            "product_url": "https://unomag.ru/cb04009-laz-697e-turist-1961-1963-biryuzovo-belyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/ce1/eae/450/ce1eae45087c1a68bc7cef5c79b0cf1e-1020x679.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C0787B5E9887",
+      "comparison_code_key_not_factory_article": "04015",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015 — Ikarus 260 City Bus / Икарус 260 городской - охра",
+        "display_name_ru": "Ikarus 260 — охра",
+        "display_name_en": "Ikarus 260 — Ocher",
+        "description_ru": "Модель автобуса Ikarus 260 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260 city-bus miniature on display base, ochre/yellow body and three roof hatches; ordinary round front headlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015-ikarus-260-1973-ohra"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015-full-1-9adaa93ad5.jpg",
+            "sha256": "39642f84cdc124cdc80043b67a7075c6da2f076111814f87abccd3b648f42887",
+            "bytes": 528691,
+            "product_url": "https://unomag.ru/cb04015-ikarus-260-1973-ohra",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/0cc/0df/aca/0cc0dfacaa35e414b51f3b1d78943e95-1020x679.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EFC9EAA726A1",
+      "comparison_code_key_not_factory_article": "04015A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015A — Ikarus 260 City Bus / Икарус 260 городской - оранжевый",
+        "display_name_ru": "Ikarus 260 — оранжевый",
+        "display_name_en": "Ikarus 260 — Orange",
+        "description_ru": "Модель автобуса Ikarus 260 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260 city-bus miniature, all-orange body on display base with three roof hatches and ordinary round headlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015a-ikarus-260-1973-oranzhevyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015A-full-1-74eea1f808.JPG",
+            "sha256": "7c60cccca6cf5d710c809af6befc73fc934c835b0bb83130db3cc958c8f71fa3",
+            "bytes": 505188,
+            "product_url": "https://unomag.ru/cb04015a-ikarus-260-1973-oranzhevyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/c2e/24b/957/c2e24b9573bb0839b8c2afe82caeed89-1020x1020.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6A493E45AEB2",
+      "comparison_code_key_not_factory_article": "04015G",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015G — Ikarus 260.01 City Bus / Икарус 260.01 городской - охра (L.E.100pcs)",
+        "display_name_ru": "Ikarus 260.01 — охра",
+        "display_name_en": "Ikarus 260.01 — Ocher",
+        "description_ru": "Модель автобуса Ikarus 260.01 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260.01 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260.01",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260.01 miniature photographed outdoors, ochre with black wheel centres and no registration decoration in the viewed front-left picture. Do not equate it automatically with plain04015: the observed wheel/interior decoration differs.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015g-ikarus-260-01-1973-ohra"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015G-full-1-8191df8d39.jpg",
+            "sha256": "0419aaae2b1f9799bacb8fa981a23854a12d440e0011beacbc081305d9e0ead5",
+            "bytes": 677842,
+            "product_url": "https://unomag.ru/cb04015g-ikarus-260-01-1973-ohra",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/dfc/9f0/85a/dfc9f085a04032353ce5646d963b049e-1020x1020.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-71BE4CF279FC",
+      "comparison_code_key_not_factory_article": "03001C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03001C — 651 автобус (1958-1967) - белый/коричневый (L.E.200pcs)",
+        "display_name_ru": "КАвЗ-651 — белый / коричневый",
+        "display_name_en": "KAvZ-651 — White / Brown",
+        "description_ru": "Модель автобуса КАвЗ-651 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the KAvZ-651 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part2/pair1-blue-ezbustoys-photo-1.jpg",
+            "sha256": "8c899a1c45dd7e786d1e9d37364b594f14df31e631434004da96e646148b78a0",
+            "bytes": 28146,
+            "product_url": null,
+            "source_image_url": null
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-1.jpg",
+            "sha256": "8478b52a80b03dea8779e6232caad0a078b44cf7b34a26b01dbfb91443105abc",
+            "bytes": 34977,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/AoSRwA4ZKfpzZ2FlHU6NrQ/r/d/03001s_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-4.jpg",
+            "sha256": "f81f9f4da4cbb6f273eb2f7e7df2a6dc62ed6d62c8e7723bbd179bcc780bc12a",
+            "bytes": 30527,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/MfdjSLNpT3MQIfjAEa0KyA/r/d/03001s_4.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-5.jpg",
+            "sha256": "19d759e838e2ea70944516a1b68c8a4c5e738c19ddf8dda75907582a2e2440fb",
+            "bytes": 33533,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/-dGBwgW8PpFLFYtBbAVJgg/r/d/03001s_5.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-4A2F8F99A0EF",
+      "comparison_code_key_not_factory_article": "03001C-1",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03001C-1 — 651 автобус (1958-1967) - голубой/белый",
+        "display_name_ru": "КАвЗ-651 — белый / голубой",
+        "display_name_en": "KAvZ-651 — White / Light Blue",
+        "description_ru": "Модель автобуса КАвЗ-651 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the KAvZ-651 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://www.ezbustoys.com/whiteblue-143-scale-diecast-soviet-union-kavz651-bus-model-p-1796.html"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part2/pair1-blue-ezbustoys-photo-1.jpg",
+            "sha256": "8c899a1c45dd7e786d1e9d37364b594f14df31e631434004da96e646148b78a0",
+            "bytes": 28146,
+            "product_url": null,
+            "source_image_url": null
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-1.jpg",
+            "sha256": "8478b52a80b03dea8779e6232caad0a078b44cf7b34a26b01dbfb91443105abc",
+            "bytes": 34977,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/AoSRwA4ZKfpzZ2FlHU6NrQ/r/d/03001s_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-4.jpg",
+            "sha256": "f81f9f4da4cbb6f273eb2f7e7df2a6dc62ed6d62c8e7723bbd179bcc780bc12a",
+            "bytes": 30527,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/MfdjSLNpT3MQIfjAEa0KyA/r/d/03001s_4.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-5.jpg",
+            "sha256": "19d759e838e2ea70944516a1b68c8a4c5e738c19ddf8dda75907582a2e2440fb",
+            "bytes": 33533,
+            "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/-dGBwgW8PpFLFYtBbAVJgg/r/d/03001s_5.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-42041002BEDB",
+      "comparison_code_key_not_factory_article": "04005W",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005W — Ikarus 280.33 «ТольяттиАзот», белый",
+        "display_name_ru": "Ikarus 280.33 «ТольяттиАзот» — белый",
+        "display_name_en": "Ikarus 280.33 TolyattiAzot — White",
+        "description_ru": "Модель автобуса Ikarus 280.33 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005w-ikarus-280-33-tolyattiazot-belyy",
+          "https://avtomix143.ru/shop/product/ikarus-280_33-tolyattiazot-belyj-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-UNOMAG-photo-1.jpg",
+            "sha256": "aca8cb3fc2a73757c19b18e9fc52ebefa19e1e4513b2bb41ac94cebef21c4178",
+            "bytes": 479970,
+            "source_page_url": "https://unomag.ru/cb04005w-ikarus-280-33-tolyattiazot-belyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/c23/6bf/565/c236bf565877869743fe10af719e9c34-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-UNOMAG-photo-5.jpg",
+            "sha256": "53f61d2d287c0f588adac2a9a79380b47d17d1e2a1dc8c466701f9bb4c4409ad",
+            "bytes": 428166,
+            "source_page_url": "https://unomag.ru/cb04005w-ikarus-280-33-tolyattiazot-belyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/21e/327/90d/21e32790df5380a47a39add269d6f443-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-UNOMAG-photo-6.jpg",
+            "sha256": "704d226ab70fe07777171f0defb72bef72cd2fc722fa54e6c00cb0baa3fc7ac0",
+            "bytes": 393562,
+            "source_page_url": "https://unomag.ru/cb04005w-ikarus-280-33-tolyattiazot-belyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/66d/fef/022/66dfef022ff438e59444e50cab83721b-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-AVTOMIX-photo-1.jpg",
+            "sha256": "c9a785447f647ed732eea42127e391ab006f5cc79c2391ad9de14d7bd15ca833",
+            "bytes": 38922,
+            "source_page_url": "https://avtomix143.ru/shop/product/ikarus-280_33-tolyattiazot-belyj-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/SWVYHNEbl_S3sBJBue9xSA/r/d/04005w_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-AVTOMIX-photo-5.jpg",
+            "sha256": "0585e1cc700f5787efa240d18a12853a7b9754f5f46b2caef85d1b5a22cba570",
+            "bytes": 33780,
+            "source_page_url": "https://avtomix143.ru/shop/product/ikarus-280_33-tolyattiazot-belyj-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/jdHHRvicGd-ue7rQLns4cQ/r/d/04005w_5.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-AVTOMIX-photo-6.jpg",
+            "sha256": "76a10e13a2bc3062517893c850df915f5d7e1f14f9c9452e3dc6236fea35cca4",
+            "bytes": 28169,
+            "source_page_url": "https://avtomix143.ru/shop/product/ikarus-280_33-tolyattiazot-belyj-classicbus",
+            "source_image_url": "https://avtomix143.ru/thumb/2/XOCU2nRjwODzzMtraxGBxw/r/d/04005w_6.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005Wbl-URAL-photo-1.jpg",
+            "sha256": "a626edf5af126d252c1afdcdc98894f01a3fccfd1f0d29d48176cd6f7f3d0ecd",
+            "bytes": 45656,
+            "source_image_url": "https://uraligrushka.ru/images/virtuemart/product/57d7f88241e90.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005Wbl-URAL-photo-2.jpg",
+            "sha256": "5165cd50b64fc82143898e6614e7687b76cd6ed75b746393c5e82de96f564684",
+            "bytes": 159695,
+            "source_image_url": "https://uraligrushka.ru/images/virtuemart/product/classicbus280t148rt42-2.jpg",
+            "role": "REAL_PROTOTYPE_CONTEXT_NOT_MINIATURE_RELEASE_PROOF"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005Wbl-URAL-photo-3.jpg",
+            "sha256": "49457caf095c1a3e9648085f29f26bf9a4fc7c601c3912b6c54730d7dcfe7243",
+            "bytes": 171517,
+            "source_image_url": "https://uraligrushka.ru/images/virtuemart/product/classicbus280t148rt42-1.jpg",
+            "role": "REAL_PROTOTYPE_CONTEXT_NOT_MINIATURE_RELEASE_PROOF"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005F-1-a5de07968a.jpg",
+            "sha256": "301f42ce2aa44904686c3998b7b0759cd1afd26d4b6a538fa13c195343b9bf51",
+            "bytes": 330442,
+            "source_page_url": "https://unomag.ru/cb04005f-ikarus-280-33m-1994-1996-belo-siniy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/52e/347/19d/52e34719d1d411205a6980ea0d706231-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-238D71468079",
+      "comparison_code_key_not_factory_article": "04017A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04017A — Ikarus 256.51 / Икарус 256.51 - белый/синий",
+        "display_name_ru": "Ikarus 256.51 — белый / синий",
+        "display_name_en": "Ikarus 256.51 — White / Blue",
+        "description_ru": "Модель автобуса Ikarus 256.51 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 256.51 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 256.51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04017a-ikarus-256-51-1985-belo-siniy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017A-UNOMAG-photo-1.jpg",
+            "sha256": "2e17f24188fa8e5795de8d2d469996509239c03e377c801a587a9bc2cfb87d14",
+            "bytes": 536932,
+            "source_page_url": "https://unomag.ru/cb04017a-ikarus-256-51-1985-belo-siniy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/5a6/27b/695/5a627b695c49ffac0ae175a921497abf-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017A-UNOMAG-photo-4.jpg",
+            "sha256": "c92b5eb75df18f638a001d20d845394e111aaf04a6fbed97151a57f7200cbd2e",
+            "bytes": 517439,
+            "source_page_url": "https://unomag.ru/cb04017a-ikarus-256-51-1985-belo-siniy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/c99/af6/6f5/c99af66f587d97796ea26439504e58dd-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017A-UNOMAG-photo-5.jpg",
+            "sha256": "e1d8716a5a17b637861c218ba4f27d283622239c39acdc156fdc58baba33ad5d",
+            "bytes": 422510,
+            "source_page_url": "https://unomag.ru/cb04017a-ikarus-256-51-1985-belo-siniy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/844/a82/be2/844a82be2e04c8686031118cfa054df0-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-1.jpg",
+            "sha256": "971e3ac2331ee8c530931830d39c1f6ce09ec4f62754adc2ee38381bcc6503b3",
+            "bytes": 94676,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112022.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-2.jpg",
+            "sha256": "92edb3dd7f3bd0275342f89d001e0db04c1fae9268ded992e6040192abde13a2",
+            "bytes": 113653,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112105.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-3.jpg",
+            "sha256": "14d3e7ec24c3e19d476b3652fbf7be8d22ff86905567d9d34e5a59158f9d0170",
+            "bytes": 94273,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112227.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-4.jpg",
+            "sha256": "ebc0b9b0b6feb3b7945d93189124a2f0cce8e53a1840631a9ed72d24cad4f114",
+            "bytes": 61021,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112315.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-5.jpg",
+            "sha256": "a383adad6e69c28f9d67dd03c83102c752aaf5720bfc539854b36fe66f037f8d",
+            "bytes": 93039,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112411.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-6.jpg",
+            "sha256": "4b89293eb4c12bff21c7d19d4d37dbe2225fa51cde3fd9bf63384528ef360daa",
+            "bytes": 107869,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112456.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-7.jpg",
+            "sha256": "35ff93b71cdc918ebe7581a5436c6709dc4d658b0a55c9eca579ba88178bba78",
+            "bytes": 82347,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112855.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-8.jpg",
+            "sha256": "1ae1f6803f1f10c4ee858a5ab1128104567b57a69c392c94486abd89ec22e581",
+            "bytes": 67811,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_112940-(1).jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-9.jpg",
+            "sha256": "c69ced6c63a3e1fcc7e31d22c4d71dc29f04a9d9897e9ee863cb5e33c4fb74de",
+            "bytes": 91971,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_113159.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-10.jpg",
+            "sha256": "78ca0bb72b78665b5b8af23fb7a3c68f080ec0757c9afb46be485c6ed29a3632",
+            "bytes": 114694,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_114343.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-11.jpg",
+            "sha256": "624bb1979c5180dd4c9e2f2a233248b16f7e49d36f1189b1ac0f36a7e81506d4",
+            "bytes": 117517,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_114520.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017B-SCALEBAY-photo-12.jpg",
+            "sha256": "273360116101db6a66eab24972a582b33d35f6342239f46e0137bb7c1a38a32e",
+            "bytes": 113591,
+            "source_page_url": "https://scalebay.ru/listing/2331148",
+            "source_image_url": "https://scalebay.ru/static/old/user/d/i/dilovar71_13712/20231027_114627.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-F26715864C91",
+      "comparison_code_key_not_factory_article": "04014B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04014B — ЛАЗ-699Р (1981-1985), бело-жёлтый",
+        "display_name_ru": "ЛАЗ-699Р, прямоугольные фары — белый / жёлтый",
+        "display_name_en": "LAZ-699R, Rectangular Headlamps — White / Yellow",
+        "description_ru": "Модель автобуса ЛАЗ-699Р марки Classicbus в масштабе 1:43. Исполнение с прямоугольными основными фарами и круглыми нижними противотуманными фонарями.",
+        "description_en": "Classicbus 1:43 scale model of the LAZ-699R coach with rectangular main headlamps and round lower fog lamps.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-699R",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-MODEL-CAR-photo.jpg",
+            "sha256": "df79e35fea104d09d8677b0f7ab1f7ebb15b26ab97618cb10d7b557993341ff3",
+            "bytes": 275870,
+            "source_page_url": "https://model-car.ru/catalog/builders/classicbus/laz_r_white_blue/",
+            "source_image_url": "https://model-car.ru/upload/iblock/b23/b239ff506d17a3c5c517d7f7b3bc27ea.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-MODEL-CAR-photo.jpg",
+            "sha256": "efa8fcee90dee98fe8252f2db1d009315aa55d1e8de5f81dc0ab7743e4151b3e",
+            "bytes": 11658,
+            "source_page_url": "https://model-car.ru/catalog/builders/classicbus/laz_699r_1981_1985_belo_goluboy/",
+            "source_image_url": "https://model-car.ru/upload/iblock/76b/kbofji9n4uas11hh8fzidr8zjvaxgqs7.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-1.jpg",
+            "sha256": "e4adb3983a3eb68d62c2fc1362edc1d235f3a3a7b2830bc60ef7d83d9a3b799d",
+            "bytes": 687167,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/12d/775/2e5/12d7752e57fb27b6bb250c7fb6ee2aa9-1020x766.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-4.jpg",
+            "sha256": "279cb7d93cce7736179ff4828d82942969cc47c826a071be21c37ed443fec5b3",
+            "bytes": 608658,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/805/5be/c33/8055bec33d88944536bb8d3b1e12128c-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-5.jpg",
+            "sha256": "9aba508a1fee808744504e0b9a086d8eaf899417320b9e27a7d5335ebe7170bc",
+            "bytes": 745489,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/4fb/56a/5e1/4fb56a5e1414edba5940b8101b5cf197-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-1.jpg",
+            "sha256": "b359e826c480235876d03ebbf84d7e9eb7eac41c284995286532c0400e245146",
+            "bytes": 418853,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/a62/de4/08e/a62de408ef02d131efb04d1765acd590-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-4.jpg",
+            "sha256": "c90aab8aa45ee0a503326caf0f880d0bf14c9b0847e153bda9a03273c24d5348",
+            "bytes": 402711,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/cf4/412/58c/cf441258c4764999280cf039deada651-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-5.jpg",
+            "sha256": "bf3930d0fba6d865b9690210231e699932f9fffb1283f1f053b7c94eebb0d350",
+            "bytes": 322086,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/aeb/2e1/181/aeb2e1181b0e5fe2451633f1ac19b417-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D4DDECC075FF",
+      "comparison_code_key_not_factory_article": "04014C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04014C — ЛАЗ-699Р - белый/жёлто-коричневые полосы",
+        "display_name_ru": "ЛАЗ-699Р, круглые фары — белый / оранжевый",
+        "display_name_en": "LAZ-699R, Round Headlamps — White / Orange",
+        "description_ru": "Модель автобуса ЛАЗ-699Р марки Classicbus в масштабе 1:43. Исполнение с круглыми основными фарами.",
+        "description_en": "Classicbus 1:43 scale model of the LAZ-699R coach with round main headlamps.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-699R",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-MODEL-CAR-photo.jpg",
+            "sha256": "df79e35fea104d09d8677b0f7ab1f7ebb15b26ab97618cb10d7b557993341ff3",
+            "bytes": 275870,
+            "source_page_url": "https://model-car.ru/catalog/builders/classicbus/laz_r_white_blue/",
+            "source_image_url": "https://model-car.ru/upload/iblock/b23/b239ff506d17a3c5c517d7f7b3bc27ea.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-MODEL-CAR-photo.jpg",
+            "sha256": "efa8fcee90dee98fe8252f2db1d009315aa55d1e8de5f81dc0ab7743e4151b3e",
+            "bytes": 11658,
+            "source_page_url": "https://model-car.ru/catalog/builders/classicbus/laz_699r_1981_1985_belo_goluboy/",
+            "source_image_url": "https://model-car.ru/upload/iblock/76b/kbofji9n4uas11hh8fzidr8zjvaxgqs7.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-1.jpg",
+            "sha256": "e4adb3983a3eb68d62c2fc1362edc1d235f3a3a7b2830bc60ef7d83d9a3b799d",
+            "bytes": 687167,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/12d/775/2e5/12d7752e57fb27b6bb250c7fb6ee2aa9-1020x766.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-4.jpg",
+            "sha256": "279cb7d93cce7736179ff4828d82942969cc47c826a071be21c37ed443fec5b3",
+            "bytes": 608658,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/805/5be/c33/8055bec33d88944536bb8d3b1e12128c-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-5.jpg",
+            "sha256": "9aba508a1fee808744504e0b9a086d8eaf899417320b9e27a7d5335ebe7170bc",
+            "bytes": 745489,
+            "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/4fb/56a/5e1/4fb56a5e1414edba5940b8101b5cf197-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-1.jpg",
+            "sha256": "b359e826c480235876d03ebbf84d7e9eb7eac41c284995286532c0400e245146",
+            "bytes": 418853,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/a62/de4/08e/a62de408ef02d131efb04d1765acd590-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-4.jpg",
+            "sha256": "c90aab8aa45ee0a503326caf0f880d0bf14c9b0847e153bda9a03273c24d5348",
+            "bytes": 402711,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/cf4/412/58c/cf441258c4764999280cf039deada651-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-5.jpg",
+            "sha256": "bf3930d0fba6d865b9690210231e699932f9fffb1283f1f053b7c94eebb0d350",
+            "bytes": 322086,
+            "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/aeb/2e1/181/aeb2e1181b0e5fe2451633f1ac19b417-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2749FD6163B4",
+      "comparison_code_key_not_factory_article": "04014D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04014D — ЛАЗ-699Р - белый/синий",
+        "display_name_ru": "ЛАЗ-699Р, круглые фары — белый / синий",
+        "display_name_en": "LAZ-699R, Round Headlamps — White / Blue",
+        "description_ru": "Модель автобуса ЛАЗ-699Р марки Classicbus в масштабе 1:43. Исполнение с круглыми основными фарами.",
+        "description_en": "Classicbus 1:43 scale model of the LAZ-699R coach with round main headlamps.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-699R",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04014d-laz-699r-1978-2002-belo-siniy",
+          "https://avtomix143.ru/shop/product/laz-699r-1978-2002-belyy-siniy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014D-UNOMAG_PAGE2-photo-1.jpg",
+            "sha256": "d3f7d680e326ab6e3c8c8e5a0734c7b976f05c88c3b6b5c66977deb4d103e98a",
+            "bytes": 517576,
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/8af/920/de5/8af920de52dcbf096373eecdc4c157a9-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014D-UNOMAG_PAGE2-photo-5.jpg",
+            "sha256": "39ebec8a7bf9ddb08f45c3f3ff4a57dc48fbf9b55ccba14737b78b79a8434806",
+            "bytes": 502587,
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/b52/819/7e1/b528197e159e0929871291e3620f8d8e-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014D-AVTOMIX-photo-1.jpg",
+            "sha256": "cddba1c787ec4ef2ca2eefead7be96371b8824c9526633f347c2e0e0b26f9bc9",
+            "bytes": 33562,
+            "source_image_url": "https://avtomix143.ru/thumb/2/AwDv98ewyWlFVL80QEayaQ/r/d/04014d_laz_699r_1978-2002_belo-siniy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014D-AVTOMIX-photo-3.jpg",
+            "sha256": "294724879fd36683fb0f0ed6e415d98abe589b4ed73b4d21436bdb7dba1f7575",
+            "bytes": 29056,
+            "source_image_url": "https://avtomix143.ru/thumb/2/DAV9u-NI3V8nQZs7IXS7Iw/r/d/04014d_laz_699r_1978-2002_belo-siniy_3.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A5B9DBDE7BDB",
+      "comparison_code_key_not_factory_article": "04014E",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04014E — ЛАЗ-699Р (1981-1985), бело-голубой",
+        "display_name_ru": "ЛАЗ-699Р, прямоугольные фары — белый / голубой",
+        "display_name_en": "LAZ-699R, Rectangular Headlamps — White / Light Blue",
+        "description_ru": "Модель автобуса ЛАЗ-699Р марки Classicbus в масштабе 1:43. Исполнение с прямоугольными основными фарами и круглыми нижними противотуманными фонарями.",
+        "description_en": "Classicbus 1:43 scale model of the LAZ-699R coach with rectangular main headlamps and round lower fog lamps.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-699R",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": null,
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04014e-laz-699r-1981-1985-belo-goluboy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-UNOMAG-photo-1.jpg",
+            "sha256": "3f8d5efc9a595b91f30de977461b35a5af05b6fd80d8a844c7e8795b1ef1da60",
+            "bytes": 591278,
+            "source_page_url": "https://unomag.ru/cb04014e-laz-699r-1981-1985-belo-goluboy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/c2d/81f/7bf/c2d81f7bfab49bad880942cdf0fc3cdc-1020x762.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-UNOMAG-photo-5.jpg",
+            "sha256": "3d61a496034ba8b628889121688e66d07bfc5c332c468cfc7250edddd74312b8",
+            "bytes": 889886,
+            "source_page_url": "https://unomag.ru/cb04014e-laz-699r-1981-1985-belo-goluboy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/05a/1c4/46b/05a1c446bef1849b4e30a717184a1f80-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-UNOMAG-photo-6.jpg",
+            "sha256": "f93decd5552d789ac0160cb30a1c41c10e798b2fbf3a241ce4e78b7e3b413a54",
+            "bytes": 617498,
+            "source_page_url": "https://unomag.ru/cb04014e-laz-699r-1981-1985-belo-goluboy",
+            "source_image_url": "https://unomag.ru/image/cache/data/products/wm/61f/443/bb1/61f443bb1f273f086b5f7926963c0c57-1020x765.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    }
+  ]
+}

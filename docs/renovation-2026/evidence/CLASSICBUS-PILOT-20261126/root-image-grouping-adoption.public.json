@@ -1,0 +1,36 @@
+{
+  "schema": "CLASSICBUS_ROOT_IMAGE_GROUPING_ADOPTION_V1",
+  "recorded_at_utc": "2026-11-26T22:12:48.105987+00:00",
+  "authority": "Explicit parent root instruction after personal photo review",
+  "final_sealed_planned_cohort": 67,
+  "source_batches": [
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-01.json",
+      "sha256": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422"
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-02.json",
+      "sha256": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2"
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-03.json",
+      "sha256": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955"
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-04.json",
+      "sha256": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0"
+    }
+  ],
+  "boxed_LiAZ677M_rear_spare_root_personally_viewed": true,
+  "future_master_jobs_approved_as_planning": 30,
+  "physical_door_review_slots": 1,
+  "generation_authorised": false,
+  "owner_direct_policy": "Colour differences may be ignored for base_vehicle illustration reuse; preserve actual miniature colour metadata.",
+  "root_editorial_interpretation": "Pure printed graphics may share base_vehicle illustration when no physical exterior equipment/body change is removed; this is root interpretation of colour waiver, not owner explicitly naming every livery.",
+  "explicit_groups": [
+    "Ikarus250.58 B/C/D: Intourist/Sovtransavto/ForAirPassengers with same actual rear blind/body",
+    "Ikarus260 ordinary body: paint/operator lettering only; physical equipment retained"
+  ],
+  "factory_release_cards_equated": false,
+  "production_mutations_by_child": 0
+}

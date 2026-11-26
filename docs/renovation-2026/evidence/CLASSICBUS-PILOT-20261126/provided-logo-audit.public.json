@@ -1,0 +1,96 @@
+{
+  "at_utc": "2026-11-26T21:27:05.852451+00:00",
+  "logos": [
+    {
+      "path": "<LOCAL_HOME>/Desktop/Каталог/Новые датасеты с лого/Лого/classicbus.png",
+      "sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+      "bytes": 1031021,
+      "format": "PNG",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "visually_inspected": true,
+      "transparent_pixels": 1195291,
+      "nonzero_alpha_pixels": 377573,
+      "corner_rgba": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "path": "<LOCAL_HOME>/Desktop/Каталог/Новые датасеты с лого/Лого/en/classicbus.shared.png",
+      "sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+      "bytes": 1031021,
+      "format": "PNG",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "visually_inspected": true,
+      "transparent_pixels": 1195291,
+      "nonzero_alpha_pixels": 377573,
+      "corner_rgba": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "byte_identical": true,
+  "decision": "Both provided files are byte-identical native RGBA PNGs with actual transparency (alpha0..254). The black canvas in image preview is not proof of an opaque background. Preserve original alpha and upload the supplied file directly if approved; no generation/edit needed.",
+  "earlier_visual_only_opaque_inference_corrected": true
+}

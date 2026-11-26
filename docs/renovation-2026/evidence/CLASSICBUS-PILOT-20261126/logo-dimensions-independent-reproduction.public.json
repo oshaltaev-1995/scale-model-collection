@@ -1,0 +1,28 @@
+{
+  "schema": "CLASSICBUS_LOGO_DIMENSIONS_FROM_ORIGINAL_AND_DEPLOYED_PROCESSOR_V1",
+  "source_sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+  "code_matches_deployed_application_SHA": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "processor_file": "backend/src/scale_model_collection/media_processing.py",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "processor_callsite": "backend/src/scale_model_collection/api/catalogue_logos.py:1265",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "gallery_dimensions": [
+    960,
+    640
+  ],
+  "independently_reproduced_logo_dimensions": [
+    960,
+    540
+  ],
+  "in_memory_reproduction_only": true,
+  "output_image_files_written": 0,
+  "production_mutations": false,
+  "local_reproduction_sha256": "c5b585acf630986ac06010772fe0b6ace8ddb22a9b6bb7773243bcf99aedf7a1",
+  "actual_anonymous_ru_body_sha256": "c5b585acf630986ac06010772fe0b6ace8ddb22a9b6bb7773243bcf99aedf7a1",
+  "local_and_actual_body_bytes_equal": true,
+  "cause": "Transparent canvas trimmed using alpha bounds and 4 percent optical margin; thumbnail960x640 is a bounding limit, not a forced aspect ratio.",
+  "previous_verifier_960x640_assumption": "INCORRECT_EXPECTATION_NOT_A_PRODUCTION_LOGO_FAILURE"
+}

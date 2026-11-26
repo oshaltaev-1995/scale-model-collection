@@ -1,0 +1,8 @@
+{
+  "schema": "CLASSICBUS_ANONYMOUS_FINAL_PUBLIC_VERIFICATION_V1",
+  "status": "FAILED",
+  "at_utc": "2026-11-26T22:19:12.591687+00:00",
+  "error": "Classicbus logo ru: dimensions mismatch",
+  "production_mutations": false,
+  "signed_urls_persisted": false
+}

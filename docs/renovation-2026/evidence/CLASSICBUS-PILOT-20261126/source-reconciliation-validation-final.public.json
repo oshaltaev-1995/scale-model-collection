@@ -1,0 +1,60 @@
+{
+  "schema": "classicbus-final-source-and67-root-UUID-mapping-validation-v2",
+  "at_utc": "2026-11-26T22:17:59.193693+00:00",
+  "status": "PASS_ROOT_PUBLISHED_UUID_MAPPING_AND_SOURCE_INTEGRITY",
+  "root_ledger_sha256": "00449bf1170325481b94b05a0c09ecbf0d78c1a43698331aea022e283168c861",
+  "root_ledger_state": "ALL_APPROVED_ITEMS_PUBLISHED_PENDING_FINAL_VERIFICATION",
+  "root_published_items": 67,
+  "unique_actual_UUIDs": 67,
+  "old1397_UUIDs_not_reused": true,
+  "matrix_rows": 112,
+  "source_dispositions": {
+    "HOLD_NO_DISTINCT_PHYSICAL_RELEASE_PROOF": 43,
+    "CONFIRMED_PHYSICAL_RELEASE_ARTICLE_NULL": 66,
+    "PHYSICAL_RELEASE_COVERED_FACTORY_CODE_BINDING_UNRESOLVED": 3
+  },
+  "exact_arithmetic": "112 =66 individual-release sourcekeys +3 unresolved keys represented by1physicalcard +43otherHOLDkeys; physicalcards=66+1=67",
+  "sourcekeys_with_actual_UUID_reference": 69,
+  "unique_UUIDs_in_source_matrix": 67,
+  "shared_spare_physical_card": {
+    "source_keys": [
+      "04018A",
+      "04018C",
+      "04018A-78"
+    ],
+    "item_id": "0b689a09-f167-42b3-9f83-0095570f6cd0",
+    "factory_article_assignment": "UNRESOLVED; articleNULL; onecardnotthree"
+  },
+  "all25_original_and_extracted_input_checksums_unchanged": true,
+  "source_archive_sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+  "baseline_sha256": "aaf26d6c03cf227efea1034395d408d94af7cafb5d96570c57d33bb2b7761f90",
+  "all4_sealed_batches_unchanged": {
+    "publication-plan-batch-01.json": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+    "publication-plan-batch-02.json": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+    "publication-plan-batch-03.json": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+    "publication-plan-batch-04.json": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0"
+  },
+  "all67_field_sets_equal_sealed_batches": true,
+  "hold_decision_rows": 61,
+  "hold_decision_split": {
+    "otherHOLDkeys": 43,
+    "unassignedcodekeys_for_one_physical_release": 3,
+    "suspectedpairs": 15
+  },
+  "image_matrix_rows": 67,
+  "approved_existing_image_donors": 0,
+  "new_generations": 0,
+  "earlier_validation_preserved": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/source-reconciliation-validation.json",
+    "sha256": "d060ac881112962a1c646f8423e0548e698fccdff710d63bdf24e025baa92633"
+  },
+  "output_sha256": {
+    "publication-plan.json": "59e3a86d5b720ae8bad330c708998372cef47989e3511d2116301c0afed0d90d",
+    "CLASSICBUS_IMPORT_GAP_REPORT.md": "752baabca4c4a611b711b000151b7f68df1a05ea7a5e77b3052aa623b496ff2b",
+    "CLASSICBUS_MATCH_MATRIX.csv": "20759c95c02cfa9166fb703dcd5a97b4f774f5b52a101e985fedc3814db6b884",
+    "CLASSICBUS_HOLD_DECISIONS.csv": "62fef70ff3acbcf2e68728013ba9a724deb083f446adf336a8a9934eab85404f",
+    "CLASSICBUS_IMAGE_DONOR_MATRIX.csv": "339214cf33f2bc20128595bfdbba486098281caaea0987fc15b4a5513cbd553a"
+  },
+  "coverage_limit": "This confirms local source integrity and exact root Owner-ledger UUID mappings. Root performs final anonymous catalogue/media and Owner-field verification separately. No final public-API PASS is invented by this validator.",
+  "production_git_ledger_batch_verifier_queue_mutations": false
+}

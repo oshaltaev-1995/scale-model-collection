@@ -1,0 +1,633 @@
+{
+  "schema": "CLASSICBUS_PRODUCTION_MUTATION_LEDGER_V1",
+  "state": "COMPLETE_PRODUCTION_PUBLIC_SCOPE_VERIFIED",
+  "baseline_sha256": "aaf26d6c03cf227efea1034395d408d94af7cafb5d96570c57d33bb2b7761f90",
+  "manufacturer": {
+    "id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+    "name": "Classicbus",
+    "display_name_ru": "Classicbus",
+    "display_name_en": "Classicbus",
+    "description_ru": "Коллекционные модели автобусов и троллейбусов Classicbus в масштабе 1:43. Выпуски и исполнения сверяются по фотографиям готовых моделей и дополнительным источникам; неподтверждённые артикулы не указываются.",
+    "description_en": "Classicbus collectible bus and trolleybus models in 1:43 scale. Releases and variants are checked against photographs of finished models and supporting sources; unverified article numbers are omitted.",
+    "website_url": null,
+    "display_order": 0,
+    "is_catalogue_placeholder": false,
+    "status": "published",
+    "completed_at_utc": "2026-11-26T21:43:53.699Z",
+    "owner_ui_status_text": "Запись опубликована."
+  },
+  "owner_manufacturer_preflight": {
+    "observed_at_utc": "2026-11-26T21:42:48.606Z",
+    "all_state_total": 13,
+    "all_published": true,
+    "classicbus_matches": 0,
+    "names": [
+      "DeAgostini",
+      "Mossar",
+      "Агат",
+      "Аргон",
+      "ГАЗ",
+      "Двигатель",
+      "Наш Автопром",
+      "ПО «Тантал»",
+      "Радон",
+      "Технопарк",
+      "УАЗ",
+      "IST Models",
+      "DiP Models"
+    ]
+  },
+  "logo": {
+    "operation_id": "e60e1c0d-4c07-4512-95a5-71696dbd4109",
+    "input_sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+    "owner_confirmed_generated_for_oma": true,
+    "submissions": 1,
+    "status": "succeeded",
+    "result_code": "CATALOGUE_LOGO_ACTIVATED",
+    "logo_id": "20d571de-40eb-402d-a80d-1560daf7da54",
+    "completed_at_utc": "2026-11-26T21:44:56.360252Z",
+    "same_operation_owner_browser_GET": true
+  },
+  "new_items": [
+    {
+      "candidate_id": "CLASSICBUS-C-ED71CE32A387",
+      "comparison_code_key": "03002E",
+      "id": "87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-969A07629B9D",
+      "comparison_code_key": "03002F",
+      "id": "25cce92d-cb11-4de1-be25-fafc8c1f0890",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7B1AC2A13202",
+      "comparison_code_key": "03002J",
+      "id": "a8100e35-6062-4191-809b-54198b4b21e4",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-295F567D6F75",
+      "comparison_code_key": "04005B",
+      "id": "bf8f9646-c92f-431d-954a-7573adfd78d9",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97DBDAF3EDDA",
+      "comparison_code_key": "04005D",
+      "id": "afde89e3-e3ee-4289-94ce-02a3e7af5ba1",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EDE738FCD761",
+      "comparison_code_key": "04005F",
+      "id": "06c95812-e91e-49f2-84de-6037d93c0e00",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B7F8AEC2FE20",
+      "comparison_code_key": "04005G",
+      "id": "68985341-e1c4-4a10-9b5c-76206c845f7e",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E77FE3424B98",
+      "comparison_code_key": "04005H",
+      "id": "9a4e6358-c551-41e7-952d-09ee46791b5f",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0A6404C68643",
+      "comparison_code_key": "04005K",
+      "id": "e115c4c1-7ef4-4c03-abe1-3878588bd2b5",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CD2EBAAF7D64",
+      "comparison_code_key": "04006B",
+      "id": "15f30129-635a-49f0-9cbf-adba10029d58",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-AC21CBF0E334",
+      "comparison_code_key": "04006C",
+      "id": "e832dd07-dae2-4880-8d30-00da5335540a",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7207B6B2F587",
+      "comparison_code_key": "04006E",
+      "id": "21648493-4831-4dee-8d4b-00d731af1612",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B264F36FDF8E",
+      "comparison_code_key": "04006F",
+      "id": "5018ba26-9885-4244-a606-62e19f00ccc7",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-343187E91B6B",
+      "comparison_code_key": "04006G",
+      "id": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-13374DCFBDDA",
+      "comparison_code_key": "04008",
+      "id": "3495f407-162f-4cf0-aa13-bd72dc22c7c5",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-55308081C8DA",
+      "comparison_code_key": "04008B",
+      "id": "ab54eae3-8fb4-48a5-9cda-c75616f8d4cc",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8280CEBFF22A",
+      "comparison_code_key": "04008C",
+      "id": "0b62012b-44ff-4c1e-93e5-b73d12451bf9",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9C13674FEBBC",
+      "comparison_code_key": "04008D",
+      "id": "e633e949-0175-452f-8b8a-353da2390449",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7513CFE5AE04",
+      "comparison_code_key": "04009A",
+      "id": "5ee97da5-1eff-4e5a-905e-55032e8fa94a",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E2780A7D6662",
+      "comparison_code_key": "04013",
+      "id": "160f27fb-9078-4bf3-9d18-ef260e8ed238",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2B432774E13D",
+      "comparison_code_key": "04013A",
+      "id": "c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C4DF267CC27E",
+      "comparison_code_key": "04013Б",
+      "id": "94bd02d9-d1d2-4374-bb9d-c51a34ce4605",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1FB56A9FDE1B",
+      "comparison_code_key": "04014A",
+      "id": "274d3cf4-3e04-4591-9359-473836a9e249",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97BC1CFFBC8A",
+      "comparison_code_key": "04015C",
+      "id": "6d9d67e5-9e21-44b4-a577-e923447530c9",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E7915CBF04DA",
+      "comparison_code_key": "04015D",
+      "id": "b55d945b-65de-423f-9918-d661e761a0fe",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2536FDD85967",
+      "comparison_code_key": "04015F",
+      "id": "87eb5bcf-3f66-46f3-b414-70d6939d32b4",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CE6946B3C334",
+      "comparison_code_key": "04015H",
+      "id": "e8cb6251-816d-4f67-992b-3fcc9b0e3712",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E48E44AF2670",
+      "comparison_code_key": "04016",
+      "id": "881e4944-34d7-4798-8d2a-6c25a33f5c15",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8915EDF80CFC",
+      "comparison_code_key": "04016A",
+      "id": "7c3db064-ea84-411b-9144-9c54ff4a3718",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9A7FEA17C26B",
+      "comparison_code_key": "04016C",
+      "id": "1f17f05a-beef-4eac-948a-391bda6376a9",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-3EAB263E49E8",
+      "comparison_code_key": "04017",
+      "id": "af8059dd-09e5-4e61-aef5-2faccf8fb832",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79D0BBEA9CD1",
+      "comparison_code_key": "04017C",
+      "id": "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B3560EF12866",
+      "comparison_code_key": "04018D",
+      "id": "f3d7dbfd-ab57-47da-b320-d6082f599be0",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D10527E6E0E7",
+      "comparison_code_key": "04018F",
+      "id": "7251eced-fd26-4693-825e-557a214de58a",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6B3074A54949",
+      "comparison_code_key": "04003C",
+      "id": "98dd4a73-2c72-4f16-ba89-53ef313d6eb6",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1CCDD4BBFCA",
+      "comparison_code_key": "04003D",
+      "id": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D9910E34834D",
+      "comparison_code_key": "04006D",
+      "id": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-694DEB56E143",
+      "comparison_code_key": "04007A",
+      "id": "eabe0f08-c653-45a5-8227-a47a25a7e4c5",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E0AE390FD198",
+      "comparison_code_key": "04007C",
+      "id": "8fac7e68-33ac-49c5-98ae-2e193e03b1a0",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-418DA8D65D6F",
+      "comparison_code_key": "04009",
+      "id": "e3ecf4fa-ee69-466a-bde7-65a8501e4677",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C0787B5E9887",
+      "comparison_code_key": "04015",
+      "id": "180a17b1-0357-472a-93b6-6f0bf71c0be1",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EFC9EAA726A1",
+      "comparison_code_key": "04015A",
+      "id": "514bc7c9-f62c-433a-9631-d03231995def",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6A493E45AEB2",
+      "comparison_code_key": "04015G",
+      "id": "6255bcac-12fd-430c-8e1a-f6623d1a67f2",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-71BE4CF279FC",
+      "comparison_code_key": "03001C",
+      "id": "606f32c8-c4d9-464e-a101-df6ca6d2b80d",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-4A2F8F99A0EF",
+      "comparison_code_key": "03001C-1",
+      "id": "271f6536-7182-415e-a2ee-d0cb74839542",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-42041002BEDB",
+      "comparison_code_key": "04005W",
+      "id": "6f6e9768-1120-46b0-9ec1-8393cc5c43e4",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-238D71468079",
+      "comparison_code_key": "04017A",
+      "id": "57d6a57f-dafe-47ea-b89f-69f7c8a8180d",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-F26715864C91",
+      "comparison_code_key": "04014B",
+      "id": "191cec03-66b7-4808-ae60-447e1d9d830b",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D4DDECC075FF",
+      "comparison_code_key": "04014C",
+      "id": "2c682d77-ddee-4d93-8927-486d8f56ed27",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2749FD6163B4",
+      "comparison_code_key": "04014D",
+      "id": "7b1c6f56-c5a5-49d1-944c-a9083e128110",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A5B9DBDE7BDB",
+      "comparison_code_key": "04014E",
+      "id": "81668a71-1182-459a-bc98-b7b8649aca1e",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1D10AF3DBD1",
+      "comparison_code_key": "040051-43",
+      "id": "24d0cfb7-fe28-4eca-9872-2d0414268174",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79A528747811",
+      "comparison_code_key": "040011-43",
+      "id": "75ad0ccb-2993-4b2f-87af-dff960509a26",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9B1082CF7A62",
+      "comparison_code_key": "04010-43",
+      "id": "91050b39-958b-4fdc-8d7d-b03fee0e24c3",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-74429F03A1FB",
+      "comparison_code_key": "04010A",
+      "id": "daa5d3fd-7ba4-4fdb-9987-2a24efdc8425",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1EB1887A8F93",
+      "comparison_code_key": "04015B",
+      "id": "5ec345d2-64fe-42f5-a5ae-84d8b380292f",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A3599E51C4E0",
+      "comparison_code_key": "04019A",
+      "id": "e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-757A37C583F0",
+      "comparison_code_key": "04019B",
+      "id": "db50fdc1-6629-47a0-aee1-3b14c5327125",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A1D36C8508E3",
+      "comparison_code_key": "CBIK55R",
+      "id": "6472e1a2-2161-44a5-b20d-38402aa2caad",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-5F1AE5A9BBB4",
+      "comparison_code_key": "03002A",
+      "id": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-94D0256EAE67",
+      "comparison_code_key": "04005C",
+      "id": "be4f5d45-a963-4b76-a8ef-2c7adfbd2b10",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9254B2CD4EB1",
+      "comparison_code_key": "04005E",
+      "id": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0B933B87590F",
+      "comparison_code_key": "03001D",
+      "id": "9f6f3819-59f0-4869-bd4e-8e121ae93cb5",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-70710A125AAC",
+      "comparison_code_key": "04009B",
+      "id": "37f0d6e6-6ec6-4296-9972-d85a02f144e5",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8ED50FAA8C40",
+      "comparison_code_key": "CB672.00",
+      "id": "61d75264-2d1b-4e61-9e7f-5ce9fbb189f7",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-40F442823621",
+      "comparison_code_key": "04006A-43",
+      "id": "4481e993-9b69-4daa-8076-2632bfb4f3be",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "CLASSICBUS-PHYSICAL-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "comparison_code_key": "PHYS-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "id": "0b689a09-f167-42b3-9f83-0095570f6cd0",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    }
+  ],
+  "published_media": [],
+  "generation_calls": 0,
+  "code_deployment": false,
+  "direct_database_mutation": false,
+  "publication_scope_sealed": true,
+  "approved_item_count": 67,
+  "publication_batches": [
+    {
+      "filename": "publication-plan-batch-01.json",
+      "sha256": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+      "count": 34
+    },
+    {
+      "filename": "publication-plan-batch-02.json",
+      "sha256": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+      "count": 17
+    },
+    {
+      "filename": "publication-plan-batch-03.json",
+      "sha256": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+      "count": 14
+    },
+    {
+      "filename": "publication-plan-batch-04.json",
+      "sha256": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0",
+      "count": 2
+    }
+  ],
+  "owner_readback_files": [
+    "owner-readback-batches-01-02.json",
+    "owner-final-readback.json"
+  ],
+  "completed_at_utc": "2026-11-26T22:22:32.981022+00:00",
+  "final_public_receipt": {
+    "filename": "final-public-verification-v2.json",
+    "sha256": "9de917117bc7d8a829eb2afcbc664b7c651dcd4c5fcadd86f661e586a47c3cbc",
+    "status": "PASS_PUBLIC_SCOPE",
+    "completed_at_utc": "2026-11-26T22:22:17.786601+00:00",
+    "verified_published_items": 67,
+    "new_illustrated_items": 0,
+    "new_unillustrated_items": 67,
+    "global_total": 1464,
+    "global_primary_media_references": 1307
+  }
+}

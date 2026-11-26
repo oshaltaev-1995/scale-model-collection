@@ -1,0 +1,758 @@
+{
+  "schema": "CLASSICBUS_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+  "count": 14,
+  "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+  "rows": [
+    {
+      "candidate_id": "CLASSICBUS-C-E1D10AF3DBD1",
+      "comparison_code_key_not_factory_article": "040051-43",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "040051-43 — ЗиС-154 - жёлтый/красный",
+        "display_name_ru": "ЗИС-154 — бежевый / красный",
+        "display_name_en": "ZiS-154 — Beige / Red",
+        "description_ru": "Модель автобуса ЗИС-154 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: ZiS-154.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiS-154",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual completed ZiS154 miniature on display base. Cream/beige upper body with red side band, red wheels, two folding passenger doors and small upper windows. Current retailer code04004 differs from archive040051-43; no factory code is asserted.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/zis_154_red_beige/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/040051-43-main-d576c0b0b3.jpg",
+            "sha256": "31c86b68a5f666750950d343465214b88624ca7c0405d39d51b119fb2145055c",
+            "bytes": 63566,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_154_red_beige/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/6c3/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/yw27j5ba0d97kycu969ev8lic1m1re37.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79A528747811",
+      "comparison_code_key_not_factory_article": "040011-43",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "040011-43 — 158В автобус - белый/синий",
+        "display_name_ru": "ЗИЛ-158 — белый / синий",
+        "display_name_en": "ZIL-158 — White / Blue",
+        "description_ru": "Модель автобуса ЗИЛ-158 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: ZIL-158.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-158",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual completed158-family miniature on display base, white/blue, blue roof and wheels. Current dealer calls it158 and uses04001. Conservative visible prototype name ZIL158; original archiveV suffix is retained only in source record.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/avtobus_158_sine_belyy/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/040011-43-main-6b6d0ebf44.jpg",
+            "sha256": "66affff8990db6741d5f4fe4c7a48d630db43c40ae27d06770d5b831fcf86281",
+            "bytes": 59272,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/avtobus_158_sine_belyy/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/395/1000_666_1f216ff18500552f22603a2d154093721/395bfeb3164dff170e2f4ff53f1e82f7.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9B1082CF7A62",
+      "comparison_code_key_not_factory_article": "04010-43",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04010-43 — ЗиС-155 - бежевый/красный / ZiS-155 - beige/red",
+        "display_name_ru": "ЗИС-155 — бежевый / красный",
+        "display_name_en": "ZiS-155 — Beige / Red",
+        "description_ru": "Модель автобуса ЗИС-155 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: ZiS-155.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiS-155",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual ZiS155 miniature, beige/red, two folding doors and distinctive tall central grille. Current retailer uses04010; archive-43 suffix is not promoted to factorySKU.04010D second same-colour candidate remains unproven.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/zis_155_bezhevo_krasnyy/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04010-43-main-0ca8a8e8bc.jpg",
+            "sha256": "b1438eef17159107224b98edd766a8eb7e2183c9c560d7ce90769209e63a3fc0",
+            "bytes": 60673,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_155_bezhevo_krasnyy/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/121/800_600_10f21af4af7a050b36c8dbcbe5151bda2/12172715bbcc29968f056facb665da68.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-74429F03A1FB",
+      "comparison_code_key_not_factory_article": "04010A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04010A — ЗиС-155 - бежевый/синий / ZiS-155 - beige/blue",
+        "display_name_ru": "ЗИС-155 — бежевый / синий",
+        "display_name_en": "ZiS-155 — Beige / Blue",
+        "description_ru": "Модель автобуса ЗИС-155 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: ZiS-155.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiS-155",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual ZiS155 miniature on ZIS155-labelled base, beige roof/upper body and dark-blue side band. Current dealer code04010B differs from archiveA/C. Create only one photographed blue/beige physical release, with articleNULL; do not assert which raw code is factory-correct.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/zis_155_blue/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04010A-main-8241fbeb56.JPG",
+            "sha256": "9fb608088f9b90baadd4c53e4fa204074217b98ddaef809a223eef0cfc296406",
+            "bytes": 69210,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_155_blue/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/1c8/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/1c8c76b6293777a98324f147fa962046.JPG",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1EB1887A8F93",
+      "comparison_code_key_not_factory_article": "04015B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015B — Ikarus 260 / Икарус 260 «Аэрофлот»",
+        "display_name_ru": "Ikarus 260 «Аэрофлот» — охра",
+        "display_name_en": "Ikarus 260 Aeroflot — Ocher",
+        "description_ru": "Модель автобуса Ikarus 260 «Аэрофлот» марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 260 Aeroflot.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual ochre/yellow Ikarus260 miniature with blue Aeroflot lettering on its right side and three folding passenger doors. Physical decorated issue confirmed; I/260.01 second Aeroflot candidate remains unproven.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_260_aeroflot/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04015B-main-148eb0a917.jpg",
+            "sha256": "706cb09afd32137b1c3f8b8886cdf4136571a89ec5cf0c42186d6a62895ac51e",
+            "bytes": 35487,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_260_aeroflot/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/20b/712_452_18ef126f39806f658b3e7ec7742102db4/20b26259d4c446edbb5111697cc57933.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A3599E51C4E0",
+      "comparison_code_key_not_factory_article": "04019A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04019A — Ikarus 250.59 / Икарус 250.59 «Совтрансавто» - красный/белый",
+        "display_name_ru": "Ikarus 250.59 «Совтрансавто» — красный / белый",
+        "display_name_en": "Ikarus 250.59 Sovtransavto — Red / White",
+        "description_ru": "Модель автобуса Ikarus 250.59 «Совтрансавто» марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 250.59 Sovtransavto.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.59",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual red/white Ikarus250.59 coach miniature with large Sovtransavto Moscow lettering and a250.59(1984) display-base label.1984 is not adopted as miniature release date. Dealer040190 is an observation, not a corrected factoryA.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_sovtransavto_1984_belo_krasnyy/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04019A-main-dc706cd7e7.jpg",
+            "sha256": "0a5c4832b31d60855c3556c0da75f792d415ceb768127e9d3c35c959192dec25",
+            "bytes": 68412,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_sovtransavto_1984_belo_krasnyy/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/be3/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/9ex1a3krkxxllr2twv1a628k3s7ivjkv.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-757A37C583F0",
+      "comparison_code_key_not_factory_article": "04019B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04019B — Ikarus 250.59 / Икарус 250.59 «Интурист»",
+        "display_name_ru": "Ikarus 250.59 «Интурист» — красный / белый",
+        "display_name_en": "Ikarus 250.59 Intourist — Red / White",
+        "description_ru": "Модель автобуса Ikarus 250.59 «Интурист» марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 250.59 Intourist.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.59",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual red/white Ikarus250.59 miniature with Intourist windscreen emblem and passenger-entrance/rear-door layout. Current dealer product title explicitly Intourist; Cyrillic/LatinB retained as raw provenance, no extra spelling card.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_inturist_1984_belo_krasnyy/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04019B-main-d7e3f828b8.jpg",
+            "sha256": "b5c9f16aa19ac50af2bfd5d05c60ab23b9d037eab73ba0db6a009779059e291e",
+            "bytes": 84975,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_inturist_1984_belo_krasnyy/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/ea6/1020_764_11ff741f1e017fa45fab4d99c0a98eb9e/n411say6d2o6043w5dal239eumw152zo.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A1D36C8508E3",
+      "comparison_code_key_not_factory_article": "CBIK55R",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "CBIK55R — Ikarus 55 / Икарус 55 - красный/белый",
+        "display_name_ru": "Ikarus 55 — красный / белый",
+        "display_name_en": "Ikarus 55 — Red / White",
+        "description_ru": "Модель автобуса Ikarus 55 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 55.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 55",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual red/white Ikarus55 coach miniature with prominent roof-front spotlight, front yellow fog lamps and rear-engined body. Factory code not supplied by current dealer; one physical red55 release supported.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_55_red_white/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/CBIK55R-main-15fe21d0d4.jpg",
+            "sha256": "e348179595650fe5cafdb93cc38fd89f43c05cfd5b8badba5535316dab3945d3",
+            "bytes": 53999,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_55_red_white/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/b13/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/b1331383bdf0dab60007bd884d975e54.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-5F1AE5A9BBB4",
+      "comparison_code_key_not_factory_article": "03002A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03002A — Автобус-672 пожарный (L.E.2016pcs)",
+        "display_name_ru": "ПАЗ-672, пожарное оформление — красный / белый",
+        "display_name_en": "PAZ-672, Fire Service Livery — Red / White",
+        "description_ru": "Модель автобуса ПАЗ-672, пожарное оформление марки Classicbus в масштабе 1:43. Пожарное оформление с дополнительным световым оборудованием на крыше.",
+        "description_en": "Classicbus 1:43 scale model: PAZ-672, Fire Service Livery. Fire-service livery with additional roof lighting equipment.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-672",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual red/white PAZ672 miniature in fire-service livery. IMPORTANT tangible roof equipment includes extra large round lamps and a blue beacon/central unit. This is not only a red repaint and must not share an equipment-free image silently. Current retailer says2000pieces vs archive2016claim; neither run size is asserted.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://uraligrushka.ru/kollektsionnye-modeli/avtobusy/kollektsionnaya-masshtabnaya-model-1-43-avtobus-paz-672-pozharnyj-classicbus-detail"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/03002A-main-ce58ba1b2f.jpg",
+            "sha256": "3f6ec5cb24adc4079dff37fd3325ba2e6173e2b4a0500a38774f9fc5cd1da94f",
+            "bytes": 68955,
+            "product_url": "https://uraligrushka.ru/kollektsionnye-modeli/avtobusy/kollektsionnaya-masshtabnaya-model-1-43-avtobus-paz-672-pozharnyj-classicbus-detail",
+            "actual_page_linked_photo_url": "https://uraligrushka.ru/images/virtuemart/product/543a46d99ae05.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-94D0256EAE67",
+      "comparison_code_key_not_factory_article": "04005C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005C — Ikarus 280.3M City Bus Articulated / Икарус 280.3M автобус городской сочленённый - охра",
+        "display_name_ru": "Ikarus 280, белые колёса — охра",
+        "display_name_en": "Ikarus 280, White Wheels — Ocher",
+        "description_ru": "Модель автобуса Ikarus 280, белые колёса марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 280, White Wheels.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual ochre articulated Ikarus280-family miniature with WHITE wheels, three axles and black bellows. Already confirmedGphoto has metallic wheels; separate currentCproduct photograph shows a distinguishable physical finish. Keep conservative280name and white-wheel qualifier; do not claim280.3M versus280.33M resolved.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_ochre/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005C-main-a2a20fd53b.jpg",
+            "sha256": "60e17bae3330d57501337cd27bef23517b5b060cb55014400a9a4067d0846abc",
+            "bytes": 64955,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_ochre/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/041/1024_682_1d98e13e52cf08fb758edfe663bf3a2bf/04130db3c15378bc5b3cb8ca126f0dda.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9254B2CD4EB1",
+      "comparison_code_key_not_factory_article": "04005E",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005E — Ikarus 280.33M City Bus Articulated / Икарус 280.33M автобус городской сочленённый - белый",
+        "display_name_ru": "Ikarus 280 — белый",
+        "display_name_en": "Ikarus 280 — White",
+        "description_ru": "Модель автобуса Ikarus 280 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: Ikarus 280.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual plain-white articulated Ikarus280-family miniature photographed in a display environment. Three axles, black bellows and no TOAZ markings. CurrentM-subindex spelling remains unresolved; use conservative280name and articleNULL.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005E-main-c0f76fa586.jpg",
+            "sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+            "bytes": 59610,
+            "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+            "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/d7b/700_430_18f996d4dc610e1a3b18ad7ab57294d1c/d7bed8630ca0a46a91bfb7f423cc8bcb.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0B933B87590F",
+      "comparison_code_key_not_factory_article": "03001D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03001D — 651 автобус (1958-1967) - зелёный/бежевый (L.E.200pcs)",
+        "display_name_ru": "КАвЗ-651 — бежевый / зелёный",
+        "display_name_en": "KAvZ-651 — Beige / Green",
+        "description_ru": "Модель автобуса КАвЗ-651 марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: KAvZ-651.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual KAvZ651 miniature, green lower body/bonnet and light upper body, no other body identified. Current primary retailer describes beige/green, corroborated green/beige by archiveMCH; some other historical descriptions grey/green are retained as conflicting wording, not separate releases.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-bezhevyy-zelenyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/03001D-main-6c2f2cc87f.jpg",
+            "sha256": "43a4a9034a79a2b0b2c9534dce624c2efd2deef137f21531b15b076199ea8c46",
+            "bytes": 36343,
+            "product_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-bezhevyy-zelenyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/Odhhkjh2NdcA2BN00OkKXQ/r/d/03001d_1.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-70710A125AAC",
+      "comparison_code_key_not_factory_article": "04009B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04009B — ЛАЗ-697Е Турист эмблема «Интурист» (1961-1963) - белый/синий",
+        "display_name_ru": "ЛАЗ-697Е «Турист», эмблема «Интурист» — белый / синий",
+        "display_name_en": "LAZ-697E Tourist, Intourist Emblem — White / Blue",
+        "description_ru": "Модель автобуса ЛАЗ-697Е «Турист», эмблема «Интурист» марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: LAZ-697E Tourist, Intourist Emblem.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-697E",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual white/blue LAZ697E Tourist miniature with Intourist emblem, curved blue panoramic roof glass and forward roof luggage rack. Current Avtomix title expressly matches Intourist; no factory-code assertion.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/laz-697e-turist-emblema-inturist-1961-1963-belyy-siniy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04009B-main-24d214da26.jpg",
+            "sha256": "1cf55c38c6a0cd1f707b30a67bbcb0ebf0dbe2842e5609b0894f4eb2d8cbeb7b",
+            "bytes": 34028,
+            "product_url": "https://avtomix143.ru/shop/product/laz-697e-turist-emblema-inturist-1961-1963-belyy-siniy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/ShrCNyl4m2LWkMHREXmEmw/r/d/04009v_laz_697e_turist_emblema_inturist_1961-1963_belo-siniy_1.jpg",
+            "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8ED50FAA8C40",
+      "comparison_code_key_not_factory_article": "CB672.00",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "CB672.00 — Автобус-672М",
+        "display_name_ru": "ПАЗ-672М, белые двери — жёлтый",
+        "display_name_en": "PAZ-672M, White Doors — Yellow",
+        "description_ru": "Модель автобуса ПАЗ-672М, белые двери марки Classicbus в масштабе 1:43.",
+        "description_en": "Classicbus 1:43 scale model: PAZ-672M, White Doors.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-672M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "First-person collector identifies the Classicbus model as PAZ672M; actual yellow/ochre miniature with WHITE passenger doors and no broad horizontal white side bands is visible, with PAZ672M printed on its front model plate. Two actual views independently inspected here; distinct finish from ordinary672E/F/J.2010 article date and2017 photograph filenames are not used as a miniature release date. CB672.00 is only the archive comparison key, not a verified factorySKU.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://rudiecast.wordpress.com/2010/11/30/paz-672m-classicbus-2010/"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/paz-facts-only/Classicbus672M-collector-1.jpg",
+            "sha256": "638af89ce6e5bd4980c9395f8c7813d1a407cb8c4f2b0c519b4f5e5497d09b8c",
+            "bytes": 112893,
+            "source_page_url": "https://rudiecast.wordpress.com/2010/11/30/paz-672m-classicbus-2010/",
+            "source_image_url": "https://farm5.staticflickr.com/4461/37966762406_362c25a473_c.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          },
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/paz-facts-only/Classicbus672M-collector-2.jpg",
+            "sha256": "fd51af53d401006719dd481b0159d0cbcd4e6d967b678f83c00e7e31fe7755f2",
+            "bytes": 123368,
+            "source_page_url": "https://rudiecast.wordpress.com/2010/11/30/paz-672m-classicbus-2010/",
+            "source_image_url": "https://farm5.staticflickr.com/4503/38020197731_dd04c78c14_b.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "CLASSICBUS_IKARUS260_INDEPENDENT_BOUNDED_CHECK_V1",
+  "at_utc": "2026-11-26T22:00:23.495209+00:00",
+  "status": "CONSERVATIVE_THREE_GROUPS_RECOMMENDED",
+  "viewing_scope": "Seven first51 native product photos reviewed as labelled contact-sheet panels; supplementary04015B native original reviewed individually.",
+  "strong_visible_facts": [
+    "Supplement04015B has three passenger doorways on the right, each with four narrow folding leaves/windows.",
+    "04015C and04015D contact-sheet passenger-side panels show the same three-door/four-narrow-folding-leaf arrangement.",
+    "All standard04015/04015A/04015B/04015C/04015D/04015F views are broadly compatible in body length, two axles, split windscreen, two round headlamps, rectangular side glazing and three low roof hatches.",
+    "Aeroflot/other lettering, body paint and wheel paint are waived for base_vehicle illustration sharing."
+  ],
+  "groups": [
+    {
+      "members": [
+        "04015",
+        "04015A",
+        "04015B",
+        "04015C",
+        "04015D",
+        "04015F"
+      ],
+      "configuration": "Ikarus260 standard body, three four-folding-leaf passenger doors",
+      "status": "BASE_VEHICLE_SHARE_PROVISIONAL_FROM_VISIBLE_GEOMETRY",
+      "limit": "04015/A/F are only driver-side panels here; hidden underside/rear details not verified."
+    },
+    {
+      "members": [
+        "04015G"
+      ],
+      "configuration": "Source-qualified260.01",
+      "status": "KEEP_SEPARATE_CONSERVATIVELY",
+      "limit": "Supplied photo is driver-side only. Exact passenger-door and full-equipment equivalence with standard260 not independently proved."
+    },
+    {
+      "members": [
+        "04015H"
+      ],
+      "configuration": "Source-qualified260.05",
+      "status": "KEEP_SEPARATE_CONSERVATIVELY",
+      "limit": "Supplied photo is driver-side only. Exact passenger-door and full-equipment equivalence with standard260/.01 not independently proved."
+    }
+  ],
+  "not_claimed": "No invented physical difference between.01/.05 from model names alone; separation is uncertainty, not a newly proved difference. Wheel finish does not define separate image jobs.",
+  "evidence": [
+    {
+      "role": "ANALYSIS_ONLY_CONTACT_SHEET_NOT_GENERATOR_INPUT",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/future-image-group-audit/ANALYSIS-ONLY-D-Ikarus260.jpg",
+      "sha256": "7ae035be9f7f2f8a9cf7c164fddc300e54b1328f8d92137ce28f545876bcac9e"
+    },
+    {
+      "role": "ACTUAL_PRODUCT_PHOTO_FACTS_ONLY",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04015B-main-148eb0a917.jpg",
+      "sha256": "706cb09afd32137b1c3f8b8886cdf4136571a89ec5cf0c42186d6a62895ac51e"
+    }
+  ],
+  "generation_calls": 0,
+  "production_mutations": false
+}

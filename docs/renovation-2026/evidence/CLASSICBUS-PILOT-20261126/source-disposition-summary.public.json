@@ -1,0 +1,37 @@
+{
+  "schema": "classicbus112-source-reconciliation-and67-physical-release-plan-v1",
+  "prepared_at_utc": "2026-11-26T22:16:48.388724+00:00",
+  "status": "ALL112_KEYS_CLASSIFIED_ROOT_PUBLICATION_AND_FINAL_VERIFICATION_IN_PROGRESS",
+  "source_archive_sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+  "baseline_sha256": "aaf26d6c03cf227efea1034395d408d94af7cafb5d96570c57d33bb2b7761f90",
+  "sealed_batches": {
+    "publication-plan-batch-01.json": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+    "publication-plan-batch-02.json": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+    "publication-plan-batch-03.json": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+    "publication-plan-batch-04.json": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0"
+  },
+  "source_key_counts": {
+    "HOLD_NO_DISTINCT_PHYSICAL_RELEASE_PROOF": 43,
+    "CONFIRMED_PHYSICAL_RELEASE_ARTICLE_NULL": 66,
+    "PHYSICAL_RELEASE_COVERED_FACTORY_CODE_BINDING_UNRESOLVED": 3
+  },
+  "confirmed_physical_card_count": 67,
+  "factory_articles_asserted": 0,
+  "source_keys_mapped_to_single_physical_release": 66,
+  "source_keys_associated_with_one_shared_physical_release": 3,
+  "other_HOLD_keys": 43,
+  "research_limits": [
+    "112comparisonkeys are not112manufacturerSKUorphysicalreleases.",
+    "All factory article fields remainNULL. Source codes are retained in provenance only.",
+    "Three uncertain source keysA/C/A-78cover one unambiguous photographed beige/yellow677Mrearspare physical variant, without choosing its factory code.",
+    "No source unavailability or HOLD is treated as proof that a release never existed.",
+    "No article date, prototype year, filenameyear or limitededition retail claim becomes a model release date.",
+    "Retained source photographs are facts-only; no foreign images are published or passed to a generator."
+  ],
+  "image_policy": {
+    "approved_existing_donors": 0,
+    "new_generations": 0,
+    "confirmed_cards_may_publish_without_images": true,
+    "paint_difference_alone_allowed_but_body_equipment_must_match": true
+  }
+}

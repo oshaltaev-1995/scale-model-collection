@@ -1,0 +1,2166 @@
+{
+  "schema": "CLASSICBUS_ANONYMOUS_FINAL_PUBLIC_VERIFICATION_V1",
+  "started_at_utc": "2026-11-26T22:21:55.892659+00:00",
+  "production_mutations": false,
+  "cookies_or_authorization_used": false,
+  "private_database_access": false,
+  "signed_urls_persisted": false,
+  "public_image_downloads_saved_to_disk": false,
+  "input_sha256": {
+    "ledger": "00449bf1170325481b94b05a0c09ecbf0d78c1a43698331aea022e283168c861",
+    "baseline": "aaf26d6c03cf227efea1034395d408d94af7cafb5d96570c57d33bb2b7761f90",
+    "root_final_scope_adoption": "0b394f0c9f756fba2212a3a35dd9702ef158639d27cacbe410977a513ade5b22",
+    "independent_logo_reproduction": "a0ba8f29d483792f56d1df170760eb924088beb922632a532cf9ad168dd89c49",
+    "batches": {
+      "publication-plan-batch-01.json": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+      "publication-plan-batch-02.json": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+      "publication-plan-batch-03.json": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+      "publication-plan-batch-04.json": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0"
+    }
+  },
+  "source_preservation": {
+    "source_archive_sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+    "source_archive_unchanged": true,
+    "declared_archive_checksums_recomputed": 25,
+    "all_25_declared_archive_checksums": "PASS",
+    "archive_builder_code_executed": false,
+    "archive_read_only_validator_executed": true,
+    "archive_read_only_validator_member": "CLASSICBUS_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATE_DATASET.py",
+    "prior_read_only_validator_receipt_sha256": "60977e1000666eee528abd672b2a961682e891e6972cea0406017fb110df61c9",
+    "read_only_validator_rerun_by_this_verifier": false,
+    "intake_audit_sha256": "70fb1948f4cb9810b7f801a796eac490a02053044ac2287b88a5d08ebb578f24",
+    "logo_input_sha256": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+    "logo_original_format": "PNG",
+    "logo_original_mode": "RGBA",
+    "logo_original_dimensions": [
+      1536,
+      1024
+    ],
+    "logo_audit_sha256": "d1d0f766f355dd7b86b670df0e7fdf612ca1b26c033398cc86549c9b312fab8b"
+  },
+  "items": [
+    {
+      "candidate_id": "CLASSICBUS-C-ED71CE32A387",
+      "comparison_code_key": "03002E",
+      "item_id": "87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+      "locales": {
+        "ru": {
+          "name": "ПАЗ-672 — охра / белый",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "Ocher / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "PAZ-672 — Ocher / White",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "Ocher / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-969A07629B9D",
+      "comparison_code_key": "03002F",
+      "item_id": "25cce92d-cb11-4de1-be25-fafc8c1f0890",
+      "locales": {
+        "ru": {
+          "name": "ПАЗ-672 — белый / синий",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "PAZ-672 — White / Blue",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7B1AC2A13202",
+      "comparison_code_key": "03002J",
+      "item_id": "a8100e35-6062-4191-809b-54198b4b21e4",
+      "locales": {
+        "ru": {
+          "name": "ПАЗ-672 — белый / зелёный",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "PAZ-672 — White / Green",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-295F567D6F75",
+      "comparison_code_key": "04005B",
+      "item_id": "bf8f9646-c92f-431d-954a-7573adfd78d9",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": null,
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": null,
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97DBDAF3EDDA",
+      "comparison_code_key": "04005D",
+      "item_id": "afde89e3-e3ee-4289-94ce-02a3e7af5ba1",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33M — белый / зелёный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33M — White / Green",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EDE738FCD761",
+      "comparison_code_key": "04005F",
+      "item_id": "06c95812-e91e-49f2-84de-6037d93c0e00",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33M — белый / синий",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33M — White / Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B7F8AEC2FE20",
+      "comparison_code_key": "04005G",
+      "item_id": "68985341-e1c4-4a10-9b5c-76206c845f7e",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33M — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33M — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E77FE3424B98",
+      "comparison_code_key": "04005H",
+      "item_id": "9a4e6358-c551-41e7-952d-09ee46791b5f",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33M — с маршрутной табличкой — белый / зелёный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33M — with Route Sign — White / Green",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33M",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0A6404C68643",
+      "comparison_code_key": "04005K",
+      "item_id": "e115c4c1-7ef4-4c03-abe1-3878588bd2b5",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33 — с регистрационными номерами — белый / серый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": "White / Grey",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33 — with Registration Plates — White / Grey",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": "White / Grey",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CD2EBAAF7D64",
+      "comparison_code_key": "04006B",
+      "item_id": "15f30129-635a-49f0-9cbf-adba10029d58",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-AC21CBF0E334",
+      "comparison_code_key": "04006C",
+      "item_id": "e832dd07-dae2-4880-8d30-00da5335540a",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — голубой / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Light Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Light Blue / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Light Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7207B6B2F587",
+      "comparison_code_key": "04006E",
+      "item_id": "21648493-4831-4dee-8d4b-00d731af1612",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — «Музейный» — синий / жёлтый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Museum Livery — Blue / Yellow",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B264F36FDF8E",
+      "comparison_code_key": "04006F",
+      "item_id": "5018ba26-9885-4244-a606-62e19f00ccc7",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — белый / зелёный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — White / Green",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "White / Green",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-343187E91B6B",
+      "comparison_code_key": "04006G",
+      "item_id": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — синий / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Blue / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-13374DCFBDDA",
+      "comparison_code_key": "04008",
+      "item_id": "3495f407-162f-4cf0-aa13-bd72dc22c7c5",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.58 — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.58 — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-55308081C8DA",
+      "comparison_code_key": "04008B",
+      "item_id": "ab54eae3-8fb4-48a5-9cda-c75616f8d4cc",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.58 — «Интурист» — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.58 — Intourist — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8280CEBFF22A",
+      "comparison_code_key": "04008C",
+      "item_id": "0b62012b-44ff-4c1e-93e5-b73d12451bf9",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.58 — «Совтрансавто» — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.58 — Sovtransavto — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9C13674FEBBC",
+      "comparison_code_key": "04008D",
+      "item_id": "e633e949-0175-452f-8b8a-353da2390449",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.58 — «Для авиапассажиров» — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.58 — For Air Passengers — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.58",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7513CFE5AE04",
+      "comparison_code_key": "04009A",
+      "item_id": "5ee97da5-1eff-4e5a-905e-55032e8fa94a",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-697Е — «Турист» — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-697E — Tourist — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E2780A7D6662",
+      "comparison_code_key": "04013",
+      "item_id": "160f27fb-9078-4bf3-9d18-ef260e8ed238",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 556.10 — белый / бордовый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 556.10 — White / Burgundy",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2B432774E13D",
+      "comparison_code_key": "04013A",
+      "item_id": "c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 556.10 — с номерами и указателями «Вход»/«Выход» — белый / бордовый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 556.10 — with Plates and Entrance/Exit Signs — White / Burgundy",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C4DF267CC27E",
+      "comparison_code_key": "04013Б",
+      "item_id": "94bd02d9-d1d2-4374-bb9d-c51a34ce4605",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 556.10 — белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 556.10 — White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 556.10",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1FB56A9FDE1B",
+      "comparison_code_key": "04014A",
+      "item_id": "274d3cf4-3e04-4591-9359-473836a9e249",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-699Р — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-699R — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97BC1CFFBC8A",
+      "comparison_code_key": "04015C",
+      "item_id": "6d9d67e5-9e21-44b4-a577-e923447530c9",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 — Прибалтика — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 — Baltic Livery — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E7915CBF04DA",
+      "comparison_code_key": "04015D",
+      "item_id": "b55d945b-65de-423f-9918-d661e761a0fe",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 — Венгрия — синий / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 — Hungarian Livery — Blue / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2536FDD85967",
+      "comparison_code_key": "04015F",
+      "item_id": "87eb5bcf-3f66-46f3-b414-70d6939d32b4",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 — Volan — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 — Volan — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CE6946B3C334",
+      "comparison_code_key": "04015H",
+      "item_id": "e8cb6251-816d-4f67-992b-3fcc9b0e3712",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260.05 — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260.05",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260.05 — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260.05",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E48E44AF2670",
+      "comparison_code_key": "04016",
+      "item_id": "881e4944-34d7-4798-8d2a-6c25a33f5c15",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-695Н — белый / голубой",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-695N — White / Light Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8915EDF80CFC",
+      "comparison_code_key": "04016A",
+      "item_id": "7c3db064-ea84-411b-9144-9c54ff4a3718",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-695Н — «Никель» — белый / голубой",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-695N — Nikel — White / Light Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9A7FEA17C26B",
+      "comparison_code_key": "04016C",
+      "item_id": "1f17f05a-beef-4eac-948a-391bda6376a9",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-695Н — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-695N — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695N",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-3EAB263E49E8",
+      "comparison_code_key": "04017",
+      "item_id": "af8059dd-09e5-4e61-aef5-2faccf8fb832",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 256.54 — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.54",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 256.54 — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.54",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79D0BBEA9CD1",
+      "comparison_code_key": "04017C",
+      "item_id": "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 256.51 — бордовый / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.51",
+          "colour_name": "Burgundy / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 256.51 — Burgundy / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.51",
+          "colour_name": "Burgundy / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B3560EF12866",
+      "comparison_code_key": "04018D",
+      "item_id": "f3d7dbfd-ab57-47da-b320-d6082f599be0",
+      "locales": {
+        "ru": {
+          "name": "ЛиАЗ-677 — экспортный — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LiAZ-677 — Export Version — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D10527E6E0E7",
+      "comparison_code_key": "04018F",
+      "item_id": "7251eced-fd26-4693-825e-557a214de58a",
+      "locales": {
+        "ru": {
+          "name": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677M",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LiAZ-677M — Bus Depot No.3 — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677M",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6B3074A54949",
+      "comparison_code_key": "04003C",
+      "item_id": "98dd4a73-2c72-4f16-ba89-53ef313d6eb6",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-695Е — белый / красный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695E",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-695E — White / Red",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695E",
+          "colour_name": "White / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1CCDD4BBFCA",
+      "comparison_code_key": "04003D",
+      "item_id": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-695Е — белый / голубой",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695E",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-695E — White / Light Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-695E",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D9910E34834D",
+      "comparison_code_key": "04006D",
+      "item_id": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — синий / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Blue / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-694DEB56E143",
+      "comparison_code_key": "04007A",
+      "item_id": "eabe0f08-c653-45a5-8227-a47a25a7e4c5",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 55 — голубой / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55",
+          "colour_name": "Light Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 55 — Light Blue / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55",
+          "colour_name": "Light Blue / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E0AE390FD198",
+      "comparison_code_key": "04007C",
+      "item_id": "8fac7e68-33ac-49c5-98ae-2e193e03b1a0",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 55.14 — белый / бордовый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55.14",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 55.14 — White / Burgundy",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55.14",
+          "colour_name": "White / Burgundy",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-418DA8D65D6F",
+      "comparison_code_key": "04009",
+      "item_id": "e3ecf4fa-ee69-466a-bde7-65a8501e4677",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-697Е — «Турист» — белый / бирюзовый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Turquoise",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-697E — Tourist — White / Turquoise",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Turquoise",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C0787B5E9887",
+      "comparison_code_key": "04015",
+      "item_id": "180a17b1-0357-472a-93b6-6f0bf71c0be1",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EFC9EAA726A1",
+      "comparison_code_key": "04015A",
+      "item_id": "514bc7c9-f62c-433a-9631-d03231995def",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 — оранжевый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Orange",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 — Orange",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Orange",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6A493E45AEB2",
+      "comparison_code_key": "04015G",
+      "item_id": "6255bcac-12fd-430c-8e1a-f6623d1a67f2",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260.01 — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260.01",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260.01 — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260.01",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-71BE4CF279FC",
+      "comparison_code_key": "03001C",
+      "item_id": "606f32c8-c4d9-464e-a101-df6ca6d2b80d",
+      "locales": {
+        "ru": {
+          "name": "КАвЗ-651 — белый / коричневый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "White / Brown",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "KAvZ-651 — White / Brown",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "White / Brown",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-4A2F8F99A0EF",
+      "comparison_code_key": "03001C-1",
+      "item_id": "271f6536-7182-415e-a2ee-d0cb74839542",
+      "locales": {
+        "ru": {
+          "name": "КАвЗ-651 — белый / голубой",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "KAvZ-651 — White / Light Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-42041002BEDB",
+      "comparison_code_key": "04005W",
+      "item_id": "6f6e9768-1120-46b0-9ec1-8393cc5c43e4",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280.33 «ТольяттиАзот» — белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280.33 TolyattiAzot — White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280.33",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-238D71468079",
+      "comparison_code_key": "04017A",
+      "item_id": "57d6a57f-dafe-47ea-b89f-69f7c8a8180d",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 256.51 — белый / синий",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.51",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 256.51 — White / Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 256.51",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-F26715864C91",
+      "comparison_code_key": "04014B",
+      "item_id": "191cec03-66b7-4808-ae60-447e1d9d830b",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-699Р, прямоугольные фары — белый / жёлтый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-699R, Rectangular Headlamps — White / Yellow",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D4DDECC075FF",
+      "comparison_code_key": "04014C",
+      "item_id": "2c682d77-ddee-4d93-8927-486d8f56ed27",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-699Р, круглые фары — белый / оранжевый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Orange",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-699R, Round Headlamps — White / Orange",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Orange",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2749FD6163B4",
+      "comparison_code_key": "04014D",
+      "item_id": "7b1c6f56-c5a5-49d1-944c-a9083e128110",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-699Р, круглые фары — белый / синий",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-699R, Round Headlamps — White / Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A5B9DBDE7BDB",
+      "comparison_code_key": "04014E",
+      "item_id": "81668a71-1182-459a-bc98-b7b8649aca1e",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-699Р, прямоугольные фары — белый / голубой",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-699R, Rectangular Headlamps — White / Light Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-699R",
+          "colour_name": "White / Light Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1D10AF3DBD1",
+      "comparison_code_key": "040051-43",
+      "item_id": "24d0cfb7-fe28-4eca-9872-2d0414268174",
+      "locales": {
+        "ru": {
+          "name": "ЗИС-154 — бежевый / красный",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-154",
+          "colour_name": "Beige / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiS-154 — Beige / Red",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-154",
+          "colour_name": "Beige / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79A528747811",
+      "comparison_code_key": "040011-43",
+      "item_id": "75ad0ccb-2993-4b2f-87af-dff960509a26",
+      "locales": {
+        "ru": {
+          "name": "ЗИЛ-158 — белый / синий",
+          "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZIL-158",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZIL-158 — White / Blue",
+          "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZIL-158",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9B1082CF7A62",
+      "comparison_code_key": "04010-43",
+      "item_id": "91050b39-958b-4fdc-8d7d-b03fee0e24c3",
+      "locales": {
+        "ru": {
+          "name": "ЗИС-155 — бежевый / красный",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-155",
+          "colour_name": "Beige / Red",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiS-155 — Beige / Red",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-155",
+          "colour_name": "Beige / Red",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-74429F03A1FB",
+      "comparison_code_key": "04010A",
+      "item_id": "daa5d3fd-7ba4-4fdb-9987-2a24efdc8425",
+      "locales": {
+        "ru": {
+          "name": "ЗИС-155 — бежевый / синий",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-155",
+          "colour_name": "Beige / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiS-155 — Beige / Blue",
+          "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiS-155",
+          "colour_name": "Beige / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1EB1887A8F93",
+      "comparison_code_key": "04015B",
+      "item_id": "5ec345d2-64fe-42f5-a5ae-84d8b380292f",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 260 «Аэрофлот» — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 260 Aeroflot — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 260",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A3599E51C4E0",
+      "comparison_code_key": "04019A",
+      "item_id": "e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.59 «Совтрансавто» — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.59",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.59 Sovtransavto — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.59",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-757A37C583F0",
+      "comparison_code_key": "04019B",
+      "item_id": "db50fdc1-6629-47a0-aee1-3b14c5327125",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 250.59 «Интурист» — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.59",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 250.59 Intourist — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 250.59",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A1D36C8508E3",
+      "comparison_code_key": "CBIK55R",
+      "item_id": "6472e1a2-2161-44a5-b20d-38402aa2caad",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 55 — красный / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 55 — Red / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 55",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-5F1AE5A9BBB4",
+      "comparison_code_key": "03002A",
+      "item_id": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+      "locales": {
+        "ru": {
+          "name": "ПАЗ-672, пожарное оформление — красный / белый",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "PAZ-672, Fire Service Livery — Red / White",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672",
+          "colour_name": "Red / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-94D0256EAE67",
+      "comparison_code_key": "04005C",
+      "item_id": "be4f5d45-a963-4b76-a8ef-2c7adfbd2b10",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280, белые колёса — охра",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280, White Wheels — Ocher",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280",
+          "colour_name": "Ocher",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9254B2CD4EB1",
+      "comparison_code_key": "04005E",
+      "item_id": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+      "locales": {
+        "ru": {
+          "name": "Ikarus 280 — белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "Ikarus 280 — White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "Ikarus 280",
+          "colour_name": "White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0B933B87590F",
+      "comparison_code_key": "03001D",
+      "item_id": "9f6f3819-59f0-4869-bd4e-8e121ae93cb5",
+      "locales": {
+        "ru": {
+          "name": "КАвЗ-651 — бежевый / зелёный",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "Beige / Green",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "KAvZ-651 — Beige / Green",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "KAvZ-651",
+          "colour_name": "Beige / Green",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-70710A125AAC",
+      "comparison_code_key": "04009B",
+      "item_id": "37f0d6e6-6ec6-4296-9972-d85a02f144e5",
+      "locales": {
+        "ru": {
+          "name": "ЛАЗ-697Е «Турист», эмблема «Интурист» — белый / синий",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LAZ-697E Tourist, Intourist Emblem — White / Blue",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LAZ-697E",
+          "colour_name": "White / Blue",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8ED50FAA8C40",
+      "comparison_code_key": "CB672.00",
+      "item_id": "61d75264-2d1b-4e61-9e7f-5ce9fbb189f7",
+      "locales": {
+        "ru": {
+          "name": "ПАЗ-672М, белые двери — жёлтый",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672M",
+          "colour_name": "Yellow / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "PAZ-672M, White Doors — Yellow",
+          "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "PAZ-672M",
+          "colour_name": "Yellow / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-40F442823621",
+      "comparison_code_key": "04006A-43",
+      "item_id": "4481e993-9b69-4daa-8076-2632bfb4f3be",
+      "locales": {
+        "ru": {
+          "name": "ЗиУ-5 — аквамарин / белый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Aquamarine / White",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "ZiU-5 — Aquamarine / White",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "ZiU-5",
+          "colour_name": "Aquamarine / White",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "candidate_id": "CLASSICBUS-PHYSICAL-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "comparison_code_key": "PHYS-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "item_id": "0b689a09-f167-42b3-9f83-0095570f6cd0",
+      "locales": {
+        "ru": {
+          "name": "ЛиАЗ-677М, заднее запасное колесо — бежевый / жёлтый",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677M",
+          "colour_name": "Beige / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        },
+        "en": {
+          "name": "LiAZ-677M, Rear Spare Wheel — Beige / Yellow",
+          "brand_id": null,
+          "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "article_number": null,
+          "prototype_model": "LiAZ-677M",
+          "colour_name": "Beige / Yellow",
+          "primary_image": null,
+          "status": "PASS"
+        }
+      }
+    }
+  ],
+  "coverage_limits": [
+    "Paginated HTTPS capture is not an atomic database snapshot; first pages are checked again.",
+    "Public item descriptions, internal canonical names, original logo SHA and owner states need separate actual Owner UI evidence.",
+    "Old item preservation covers the exact frozen RU/EN public fields including timestamps and primary media bindings, not private database contents.",
+    "Known public maker set includes frozen known IDs, final generic listing and all published item maker IDs. Empty grouped/private makers are not independently enumerable anonymously.",
+    "Only presence and public metadata of old logos are compared; original old logo byte equality is not asserted."
+  ],
+  "status": "PASS_PUBLIC_SCOPE",
+  "completed_at_utc": "2026-11-26T22:22:17.786601+00:00",
+  "verified_published_items": 67,
+  "new_illustrated_items": 0,
+  "new_unillustrated_items": 67,
+  "generation_calls": 0,
+  "old_IST_scope": {
+    "items": 150,
+    "primary_media_references": 63,
+    "all_public_projection_fields_unchanged": true
+  },
+  "old_PAZ_scope": {
+    "canonical_brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+    "old_item_ids": [
+      "4b1d1de8-debc-4a69-8749-f820975648cf"
+    ],
+    "all_public_projection_fields_unchanged": true
+  },
+  "known_public_manufacturers": {
+    "before": 13,
+    "after": 14,
+    "sole_added_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+    "private_all_state_enumerated": false,
+    "old_manufacturer_checks": [
+      {
+        "locale": "en",
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "bd3a6c3a-bbf4-4876-8b6c-3a68b871ea4f",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "bd3a6c3a-bbf4-4876-8b6c-3a68b871ea4f",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "status": "PASS"
+      },
+      {
+        "locale": "ru",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "status": "PASS"
+      }
+    ],
+    "new_manufacturer_checks": [
+      {
+        "locale": "ru",
+        "manufacturer": {
+          "id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+          "name": "Classicbus",
+          "created_at": "2026-11-26T21:43:33.757793Z",
+          "updated_at": "2026-11-26T21:43:48.555667Z",
+          "description": "Коллекционные модели автобусов и троллейбусов Classicbus в масштабе 1:43. Выпуски и исполнения сверяются по фотографиям готовых моделей и дополнительным источникам; неподтверждённые артикулы не указываются.",
+          "display_name": "Classicbus",
+          "logo_source_url": null,
+          "logo_attribution": null,
+          "item_count": 0,
+          "series_count": 0,
+          "is_catalogue_placeholder": false,
+          "public_logo_present": true
+        },
+        "item_count": 67
+      },
+      {
+        "locale": "en",
+        "manufacturer": {
+          "id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+          "name": "Classicbus",
+          "created_at": "2026-11-26T21:43:33.757793Z",
+          "updated_at": "2026-11-26T21:43:48.555667Z",
+          "description": "Classicbus collectible bus and trolleybus models in 1:43 scale. Releases and variants are checked against photographs of finished models and supporting sources; unverified article numbers are omitted.",
+          "display_name": "Classicbus",
+          "logo_source_url": null,
+          "logo_attribution": null,
+          "item_count": 0,
+          "series_count": 0,
+          "is_catalogue_placeholder": false,
+          "public_logo_present": true
+        },
+        "item_count": 67
+      }
+    ]
+  },
+  "new_shared_public_logo": {
+    "status": "PASS",
+    "logo_id_from_actual_owner_operation": "20d571de-40eb-402d-a80d-1560daf7da54",
+    "logo_id_independently_exposed_publicly": false,
+    "original_sha_from_owner_operation": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+    "PNG_to_WebP_hash_equality_tested": false,
+    "fresh_grants_consumed_immediately": true,
+    "expected_dimensions_from_native_source_and_production_code": [
+      960,
+      540
+    ],
+    "public_derivative_bytes_match_independent_local_reproduction": true,
+    "original_logo_is_not_forced_to_3_to_2_after_alpha_trim": true,
+    "same_RU_EN_body_hash": true,
+    "locales": {
+      "ru": {
+        "at_utc": "2026-11-26T22:22:15.331876+00:00",
+        "http_status": 200,
+        "bytes": 42884,
+        "content_type": "image/webp",
+        "sha256": "c5b585acf630986ac06010772fe0b6ace8ddb22a9b6bb7773243bcf99aedf7a1",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      },
+      "en": {
+        "at_utc": "2026-11-26T22:22:16.317966+00:00",
+        "http_status": 200,
+        "bytes": 42884,
+        "content_type": "image/webp",
+        "sha256": "c5b585acf630986ac06010772fe0b6ace8ddb22a9b6bb7773243bcf99aedf7a1",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  },
+  "brand_and_scale_lookups_unchanged": true,
+  "item_descriptions": {
+    "status": "NOT_EXPOSED_PUBLIC_API",
+    "requires_actual_owner_ui_witness": true
+  },
+  "global_public_census": {
+    "status": "PASS",
+    "total": 1464,
+    "old_ids_preserved": 1397,
+    "old_item_projection_changed_fields": [],
+    "both_locales_compared": [
+      "ru",
+      "en"
+    ],
+    "primary_media_reference_count": 1307,
+    "compared_old_fields": [
+      "id",
+      "name",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "prototype_production_years",
+      "colour_name",
+      "release_date",
+      "created_at",
+      "updated_at",
+      "merged_into_id",
+      "merged_at",
+      "manufacturer_id",
+      "manufacturer_name",
+      "aliases",
+      "brand",
+      "scale",
+      "series",
+      "primary_image"
+    ]
+  },
+  "source_original_receipt_sha256": "9de917117bc7d8a829eb2afcbc664b7c651dcd4c5fcadd86f661e586a47c3cbc",
+  "full_global_rows_included": false,
+  "anonymous_request_receipt_count": 200
+}

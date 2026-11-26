@@ -1,0 +1,1817 @@
+{
+  "schema": "CLASSICBUS_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+  "count": 34,
+  "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+  "rows": [
+    {
+      "candidate_id": "CLASSICBUS-C-ED71CE32A387",
+      "comparison_code_key_not_factory_article": "03002E",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03002E — Павловский автобус 672, охра/белые полосы",
+        "display_name_ru": "ПАЗ-672 — охра / белый",
+        "display_name_en": "PAZ-672 — Ocher / White",
+        "description_ru": "Модель автобуса ПАЗ-672 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the PAZ-672 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-672",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalearlyPAZ672miniature, ochrebodywithwhitestripes; panoramicupperroofglazing, twofoldingpassengerdoors andfourroundfrontlampsincludingyellowfogs.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-okhra-s-belymi-polosami-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002E-1-889cf9c61f.jpg",
+            "sha256": "11a6bf821253b69170af761a06c32c2210f2c6ad9721c294f77e2201f0152913",
+            "bytes": 38592,
+            "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-okhra-s-belymi-polosami-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/ydTpm5Kjj89jVKQkEx9wEA/r/d/03002e_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-969A07629B9D",
+      "comparison_code_key_not_factory_article": "03002F",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03002F — Автобус-672 - белый/синий",
+        "display_name_ru": "ПАЗ-672 — белый / синий",
+        "display_name_en": "PAZ-672 — White / Blue",
+        "description_ru": "Модель автобуса ПАЗ-672 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the PAZ-672 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-672",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalearlyPAZ672miniature, whitewithbluestripes/lowerpanel; panoramicupperroofglazing, twofoldingpassengerdoors andfourroundfrontlampsincludingyellowfogs.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-siniy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002F-1-da01f3196b.jpg",
+            "sha256": "2b3c5f95197f62050a799f17b0c324e9d3c34c975b048a8fc34e8c8297da4887",
+            "bytes": 36098,
+            "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-siniy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/M2Pi76ZyPZ3umn5V4D0xQQ/r/d/03002f_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7B1AC2A13202",
+      "comparison_code_key_not_factory_article": "03002J",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "03002J — Автобус-672 - белый/зелёный",
+        "display_name_ru": "ПАЗ-672 — белый / зелёный",
+        "display_name_en": "PAZ-672 — White / Green",
+        "description_ru": "Модель автобуса ПАЗ-672 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the PAZ-672 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-672",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalearlyPAZ672miniature, white/darkandlightgreenstripes with PAZ672bodylettering; samepanoramicroofglazing/twofoldingdoors.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-zelenyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002J-1-0700e597f9.jpg",
+            "sha256": "2d0ac03918cefabb34cd8b35c887b107703317e315649ad0378e509fa38ce645",
+            "bytes": 37970,
+            "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-zelenyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/JH065UuZ4YiJRqZbmDRUig/r/d/03002j_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-295F567D6F75",
+      "comparison_code_key_not_factory_article": "04005B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005B — Ikarus 280.33 City Bus Articulated / Икарус 280.33 автобус городской сочленённый",
+        "display_name_ru": "Ikarus 280.33",
+        "display_name_en": "Ikarus 280.33",
+        "description_ru": "Модель автобуса Ikarus 280.33 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": null,
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalthreeaxlearticulatedIkarusminiaturewhite/red, blackbellows, foldingdoors andordinaryroundfrontlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005b-ikarus-280-33-krasno-belyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005B-1-9192b64c5f.jpg",
+            "sha256": "6fcc7af9c428b5ea19d21172bdeaf731c1918432a2e3a63190718fd9ff84b059",
+            "bytes": 153371,
+            "product_url": "https://unomag.ru/cb04005b-ikarus-280-33-krasno-belyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/9d9/da6/f6b/9d9da6f6b92fb40d03f4a777c756ec33-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97DBDAF3EDDA",
+      "comparison_code_key_not_factory_article": "04005D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005D — Ikarus 280.33M City Bus Articulated / Икарус 280.33M автобус городской сочленённый - белый/зелёный",
+        "display_name_ru": "Ikarus 280.33M — белый / зелёный",
+        "display_name_en": "Ikarus 280.33M — White / Green",
+        "description_ru": "Модель автобуса Ikarus 280.33M марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33M bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalthreeaxlearticulatedIkarusminiaturewhite/green, blackbellows, foldingdoors andordinaryroundfrontlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005d-ikarus-280-33m-1994-1996-belo-zelenyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005D-1-a180eaffb6.jpg",
+            "sha256": "a13609d557c0664f63fc32e46f6174a388ad2fda2ed42ab6deb22da218869600",
+            "bytes": 381116,
+            "product_url": "https://unomag.ru/cb04005d-ikarus-280-33m-1994-1996-belo-zelenyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/2f5/3a2/f62/2f53a2f62a9716f7d187b462c371a8b8-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EDE738FCD761",
+      "comparison_code_key_not_factory_article": "04005F",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005F — Ikarus 280.33M City Bus Articulated / Икарус 280.33M автобус городской сочленённый - белый/синий",
+        "display_name_ru": "Ikarus 280.33M — белый / синий",
+        "display_name_en": "Ikarus 280.33M — White / Blue",
+        "description_ru": "Модель автобуса Ikarus 280.33M марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33M bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalthreeaxlearticulatedIkarusminiaturewhite/blue, blackbellows andordinaryroundfrontlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005f-ikarus-280-33m-1994-1996-belo-siniy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005F-1-a5de07968a.jpg",
+            "sha256": "301f42ce2aa44904686c3998b7b0759cd1afd26d4b6a538fa13c195343b9bf51",
+            "bytes": 330442,
+            "product_url": "https://unomag.ru/cb04005f-ikarus-280-33m-1994-1996-belo-siniy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/52e/347/19d/52e34719d1d411205a6980ea0d706231-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B7F8AEC2FE20",
+      "comparison_code_key_not_factory_article": "04005G",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005G — Ikarus 280.33M City Bus Articulated / Икарус 280.33M автобус городской сочленённый - охра",
+        "display_name_ru": "Ikarus 280.33M — охра",
+        "display_name_en": "Ikarus 280.33M — Ocher",
+        "description_ru": "Модель автобуса Ikarus 280.33M марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33M bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "PhysicalthreeaxlearticulatedIkarusminiatureochre, blackbellows andordinaryroundfrontlamps. ArchiveCochrepossiblecode/editionoverlaprequiresseparateholdresolution; donotcreatebothbycodealone.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005g-ikarus-280-33m-1994-1996-ohra"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005G-1-ad8e09c5de.jpg",
+            "sha256": "52ad652711271a71d38ae9583ad0f5ea3e9058d903b3f6c81862b5896b4c0fc0",
+            "bytes": 542346,
+            "product_url": "https://unomag.ru/cb04005g-ikarus-280-33m-1994-1996-ohra",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/74c/b22/bbc/74cb22bbcf3d8c85d0255b6cff3f4261-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E77FE3424B98",
+      "comparison_code_key_not_factory_article": "04005H",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005H — Ikarus 280.33M с маршрутом, бело-зелёный",
+        "display_name_ru": "Ikarus 280.33M — с маршрутной табличкой — белый / зелёный",
+        "display_name_en": "Ikarus 280.33M — with Route Sign — White / Green",
+        "description_ru": "Модель автобуса Ikarus 280.33M марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33M bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical articulated Ikarus miniature, white/green. Actual model has route/registration markings and fleet number 06308; black bellows and three axles are visible. Distinct decorated issue from the plain D photograph.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005h-ikarus-280-33m-s-marshrutom-belo-zelenyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005H-1-aff8f5a125.jpg",
+            "sha256": "3965b141c876554697a077d963d022774b623c77354645769570e3b2e297e299",
+            "bytes": 490363,
+            "product_url": "https://unomag.ru/cb04005h-ikarus-280-33m-s-marshrutom-belo-zelenyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/db7/96e/17a/db796e17a1b5cee35b5dd197ab48785e-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0A6404C68643",
+      "comparison_code_key_not_factory_article": "04005K",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04005K — Ikarus 280.33 с гос. номерами, бело-серый",
+        "display_name_ru": "Ikarus 280.33 — с регистрационными номерами — белый / серый",
+        "display_name_en": "Ikarus 280.33 — with Registration Plates — White / Grey",
+        "description_ru": "Модель автобуса Ikarus 280.33 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 280.33 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 280.33",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical articulated Ikarus miniature, white/grey, fleet number 1414 and registration plate. Black bellows and three axles visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04005k-ikarus-280-33-s-gos-nomerami-belo-seryy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005K-1-717a0fd531.jpg",
+            "sha256": "70abdc9a0df7a1598f0aa47aea655e0bb7ed8762c21cf96981498b6efb49bc0e",
+            "bytes": 446599,
+            "product_url": "https://unomag.ru/cb04005k-ikarus-280-33-s-gos-nomerami-belo-seryy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/a16/989/072/a16989072ced800cb9b0562633af217c-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CD2EBAAF7D64",
+      "comparison_code_key_not_factory_article": "04006B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006B — ЗиУ-5 троллейбус - красный/белый",
+        "display_name_ru": "ЗиУ-5 — красный / белый",
+        "display_name_en": "ZiU-5 — Red / White",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 trolleybus miniature, white/red. Two folding passenger doors, twin trolley poles, roof electrical equipment and front round lamps visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006b-ziu-5-trolleybus-1961-1969-krasno-belyy",
+          "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-krasnyy-belyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006B-1-7fe61199d9.jpg",
+            "sha256": "2f14b99432c6c1c5afab0d986eee1df68306fb2ab9dc61d7f74ce174873082de",
+            "bytes": 32108,
+            "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-krasnyy-belyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/R-uOYYsL5HS69N2rpgYnjw/r/d/04006b_ziu_5_trolleybus_1961-1969_belo-krasnyy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-AC21CBF0E334",
+      "comparison_code_key_not_factory_article": "04006C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006C — ЗиУ-5 троллейбус - голубой/белый",
+        "display_name_ru": "ЗиУ-5 — голубой / белый",
+        "display_name_en": "ZiU-5 — Light Blue / White",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 trolleybus miniature, white/light blue. Twin poles and roof electrical equipment visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006c-ziu-5-trolleybus-1961-1969-belo-goluboy",
+          "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-belyy-goluboy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006C-1-60692ceae0.jpg",
+            "sha256": "f88335a4b9ae03e219d08433449a2186db0ccc5d4aa186a9db82b02e29cb0293",
+            "bytes": 32663,
+            "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-belyy-goluboy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/SnAVuIYIBQVjkeA64Nzeow/r/d/04006c_ziu_5_trolleybus_1961-1969_belo-goluboy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7207B6B2F587",
+      "comparison_code_key_not_factory_article": "04006E",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006E — Троллейбус 5 «Музейный» - синий/жёлтый (L.E.90pcs)",
+        "display_name_ru": "ЗиУ-5 — «Музейный» — синий / жёлтый",
+        "display_name_en": "ZiU-5 — Museum Livery — Blue / Yellow",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 museum-livery miniature, bright blue/yellow; twin raised trolley poles and actual route signs are visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006e-ziu-5-muzeynyy-zhelto-siniy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006E-1-5077870969.jpg",
+            "sha256": "0c3c9bc57ebf6e619778ca3396d114b6d98f7f00f9fb252fb3cc03c2d3e5221e",
+            "bytes": 496996,
+            "product_url": "https://unomag.ru/cb04006e-ziu-5-muzeynyy-zhelto-siniy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/edc/41a/9f4/edc41a9f44eba1d79311ec6cdd31adea-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B264F36FDF8E",
+      "comparison_code_key_not_factory_article": "04006F",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006F — ЗиУ-5 троллейбус, белый/зелёный",
+        "display_name_ru": "ЗиУ-5 — белый / зелёный",
+        "display_name_en": "ZiU-5 — White / Green",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 miniature photographed outdoors, white/dark green, fleet number52, grey roof and two poles.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006f-ziu-5-trolleybus-belyy-zelenyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006F-full-1-6ff6040d72.JPG",
+            "sha256": "a30de891003cea867c7526b944fbcb54514ee3f6abe768301d671590534fbaa2",
+            "bytes": 881875,
+            "product_url": "https://unomag.ru/cb04006f-ziu-5-trolleybus-belyy-zelenyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/381/114/885/381114885ecc8e6e5f6f1878252898dd-1020x1020.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-343187E91B6B",
+      "comparison_code_key_not_factory_article": "04006G",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04006G — ЗиУ-5 троллейбус, синий/белый",
+        "display_name_ru": "ЗиУ-5 — синий / белый",
+        "display_name_en": "ZiU-5 — Blue / White",
+        "description_ru": "Модель троллейбуса ЗиУ-5 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the ZiU-5 trolleybus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZiU-5",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Physical ZiU-5 miniature photographed outdoors, white/blue with grey roof and fleet number2105. This is not a photograph of a full-size bus.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04006g-ziu-5-trolleybus-siniy-belyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006G-full-1-c8d24a4b67.jpg",
+            "sha256": "5ac908d4bcdd2e23a69eaa2c6636dddf5d60c47d70a740f36dbbe3d4462d3e23",
+            "bytes": 360163,
+            "product_url": "https://unomag.ru/cb04006g-ziu-5-trolleybus-siniy-belyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/ba3/4ca/95d/ba34ca95df740fc167564863ccadbdc7-1020x733.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-13374DCFBDDA",
+      "comparison_code_key_not_factory_article": "04008",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04008 — Ikarus 250.58, бело-красный",
+        "display_name_ru": "Ikarus 250.58 — белый / красный",
+        "display_name_en": "Ikarus 250.58 — White / Red",
+        "description_ru": "Модель автобуса Ikarus 250.58 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 250.58 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.58",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus250.58 coach miniature on display base, white with red/orange side band, four front headlamps and three roof hatches. Plain version has plain seat fabric and rear side window.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04008-ikarus-250-58-belo-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008-full-1-34c44c5a38.jpg",
+            "sha256": "e1465708f410d5ca9c982495c913eadabb5155b9d8b2b8875a280b5cd43dd825",
+            "bytes": 447886,
+            "product_url": "https://unomag.ru/cb04008-ikarus-250-58-belo-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/398/48b/3dc/39848b3dc50f1cf346e8e2c23066e543-1020x679.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-55308081C8DA",
+      "comparison_code_key_not_factory_article": "04008B",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04008B — Ikarus 250.58 «Intourist» (1980-1984)",
+        "display_name_ru": "Ikarus 250.58 — «Интурист» — белый / красный",
+        "display_name_en": "Ikarus 250.58 — Intourist — White / Red",
+        "description_ru": "Модель автобуса Ikarus 250.58 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 250.58 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.58",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus250.58 Intourist coach miniature; large Intourist side lettering, striped seats with white headrest covers and rear-side venetian blind. This decorated physical issue differs from plain04008.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04008v-ikarus-250-58-inturist-krasnyy-s-belym"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008B-1-63200e1533.jpg",
+            "sha256": "c05b4bba9af0e1cc37c943f7f29877aa2a23b319d57c5ca3045233c6334974d7",
+            "bytes": 456886,
+            "product_url": "https://unomag.ru/cb04008v-ikarus-250-58-inturist-krasnyy-s-belym",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/e26/d8e/b48/e26d8eb48ad7dcb2cf489aef25c80214-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8280CEBFF22A",
+      "comparison_code_key_not_factory_article": "04008C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04008C — Ikarus 250.58 / Икарус 250.58 «Совтрансавто» (1980-1984)",
+        "display_name_ru": "Ikarus 250.58 — «Совтрансавто» — белый / красный",
+        "display_name_en": "Ikarus 250.58 — Sovtransavto — White / Red",
+        "description_ru": "Модель автобуса Ikarus 250.58 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 250.58 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.58",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus250.58 Sovtransavto Moscow coach miniature; side lettering and striped seats with headrest covers visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04008s-ikarus-250-58-sovtransavto-krasnyy-s-belym",
+          "https://avtomix143.ru/shop/product/ikarus-250-58-sovtransavto-moskva-krasnyy-belyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008C-1-ec5f4a25cf.jpg",
+            "sha256": "eedfa2452a1c5f7e1cb13c430a0c47dc0c1851a4edbd95685a7d26f4a69d914c",
+            "bytes": 44269,
+            "product_url": "https://avtomix143.ru/shop/product/ikarus-250-58-sovtransavto-moskva-krasnyy-belyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/zyup2zbePEs9CXm6Ir5Ouw/r/d/04008s_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9C13674FEBBC",
+      "comparison_code_key_not_factory_article": "04008D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04008D — Ikarus 250.58 «Для Авиапассажиров» (1980-1984)",
+        "display_name_ru": "Ikarus 250.58 — «Для авиапассажиров» — белый / красный",
+        "display_name_en": "Ikarus 250.58 — For Air Passengers — White / Red",
+        "description_ru": "Модель автобуса Ikarus 250.58 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 250.58 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 250.58",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus250.58 coach miniature with legible ForAirPassengers side inscription; striped seats with headrest covers visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04008d-ikarus-250-58-dlya-aviapassazhirov-belo-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008D-1-c6156792ff.jpg",
+            "sha256": "b8d4789a90d94cef9694e414e9c1f1521c3ce738404e3643e88cd97cbf28694b",
+            "bytes": 464393,
+            "product_url": "https://unomag.ru/cb04008d-ikarus-250-58-dlya-aviapassazhirov-belo-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/b7b/40e/f55/b7b40ef550104b82155ce7b84e0d77f0-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7513CFE5AE04",
+      "comparison_code_key_not_factory_article": "04009A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04009A — ЛАЗ-697Е Турист (1961-1963) - белый/красный",
+        "display_name_ru": "ЛАЗ-697Е — «Турист» — белый / красный",
+        "display_name_en": "LAZ-697E — Tourist — White / Red",
+        "description_ru": "Модель автобуса ЛАЗ-697Е марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-697E bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-697E",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LAZ697E Tourist miniature, white/red with curved blue panoramic roof glazing and forward roof rack.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04009a-laz-697e-turist-1961-1963-belo-krasnyy",
+          "https://avtomix143.ru/shop/product/laz-697e-turist-1961-1963-belyy-krasnyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04009A-1-4d710733b5.jpg",
+            "sha256": "0c9f847352c728003325daaac58ebac1303b65ae5a80d07ab2358aef8035cfbf",
+            "bytes": 34716,
+            "product_url": "https://avtomix143.ru/shop/product/laz-697e-turist-1961-1963-belyy-krasnyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/UujkzjRrFluw1U5X67eIxQ/r/d/04009a_laz_697e_turist_1961-1963_belo-krasnyy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E2780A7D6662",
+      "comparison_code_key_not_factory_article": "04013",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04013 — Ikarus 556.10 / Икарус 556.10 - белый/бордовый",
+        "display_name_ru": "Ikarus 556.10 — белый / бордовый",
+        "display_name_en": "Ikarus 556.10 — White / Burgundy",
+        "description_ru": "Модель автобуса Ikarus 556.10 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 556.10 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 556.10",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Burgundy",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus556.10 city-bus miniature, white/burgundy-red side band, three folding passenger doors and round front lamps. Plain signless version.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04013-ikarus-556-10-1971-belyy-s-bordovoy-polosoy",
+          "https://avtomix143.ru/shop/product/ikarus-556.10-1971-belyy-s-bordovoy-polosoy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013-1-f823b7809d.jpg",
+            "sha256": "233d83da3d5f51be604682de93d0c9225b522bc22ee02446164bb08b204cc520",
+            "bytes": 31941,
+            "product_url": "https://avtomix143.ru/shop/product/ikarus-556.10-1971-belyy-s-bordovoy-polosoy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/A6e6C4iBaNvqrpNcGiIBFA/r/d/04013_ikarus_55610_1971_belyy_s_bordovoy_polosoy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2B432774E13D",
+      "comparison_code_key_not_factory_article": "04013A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04013A — Ikarus 556.10 / Икарус 556.10 c номерами и указателями «Вход» «Выход» - белый/бордовый",
+        "display_name_ru": "Ikarus 556.10 — с номерами и указателями «Вход»/«Выход» — белый / бордовый",
+        "display_name_en": "Ikarus 556.10 — with Plates and Entrance/Exit Signs — White / Burgundy",
+        "description_ru": "Модель автобуса Ikarus 556.10 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 556.10 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 556.10",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Burgundy",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus556.10 miniature with registration number and legible Entrance/Exit labels above doors. Distinct decorated issue; damaged-condition UCEN suffix must not become another release.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04013a-ikarus-556-10-c-nomerami-i-ukazatelyami-vhod-vyhod-1971-belyy-s-bordovoy-polosoy",
+          "https://avtomix143.ru/shop/product/ikarus-556.10-c-nomerami-i-ukazatelyami-vkhod-vykhod-1971-belyy-s-bordovoy-polosoy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013A-1-79b849bcda.jpg",
+            "sha256": "9da8e580e4d8a3840e1f1b59ec0accbb07ee6e79e3c13684e566b184880ea5ef",
+            "bytes": 33094,
+            "product_url": "https://avtomix143.ru/shop/product/ikarus-556.10-c-nomerami-i-ukazatelyami-vkhod-vykhod-1971-belyy-s-bordovoy-polosoy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/VDNXKO_TlYxdRH6yiWIjzg/r/d/04013a_ikarus_55610_c_nomerami_i_ukazatelyami_vkhod_vykhod_1971_belyy_s_bordovoy_polosoy_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C4DF267CC27E",
+      "comparison_code_key_not_factory_article": "04013Б",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04013Б — Ikarus 556.10 / Икарус 556.10 - белый",
+        "display_name_ru": "Ikarus 556.10 — белый",
+        "display_name_en": "Ikarus 556.10 — White",
+        "description_ru": "Модель автобуса Ikarus 556.10 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 556.10 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 556.10",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus556.10 miniature in plain white paint, with matching city-bus body and roof hatches. Archive comparison code uses CyrillicБ; do not invent LatinB factory article.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04013b-ikarus-556-10-1971-belyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013Б-1-2368755222.jpg",
+            "sha256": "1122b715553f56e54ae29f3e79db3385c22346ddd90bfdb20aa0dd1d4eba2209",
+            "bytes": 388796,
+            "product_url": "https://unomag.ru/cb04013b-ikarus-556-10-1971-belyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/231/6a0/62f/2316a062f154771fc34dc93d3b64e6f8-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1FB56A9FDE1B",
+      "comparison_code_key_not_factory_article": "04014A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04014A — ЛАЗ-699Р - белый/красный",
+        "display_name_ru": "ЛАЗ-699Р — белый / красный",
+        "display_name_en": "LAZ-699R — White / Red",
+        "description_ru": "Модель автобуса ЛАЗ-699Р марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-699R bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-699R",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual later-style LAZ699R coach miniature, white/red bands, round front headlamps and brown high-back seats. This is not the rectangular-headlamp early facelift version under separate conflicting codes.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04014a-laz-699r-1978-2002-belo-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04014A-1-c8b777e22d.jpg",
+            "sha256": "fc31b02d52e69d4f0f2d73d9a3359918f7b00d2f07c001b7415dcdf5592f6800",
+            "bytes": 413404,
+            "product_url": "https://unomag.ru/cb04014a-laz-699r-1978-2002-belo-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/a7d/b3b/544/a7db3b544299cc25af7c65183888edec-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97BC1CFFBC8A",
+      "comparison_code_key_not_factory_article": "04015C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015C — Ikarus 260 / Икарус 260 Прибалтика - белый/красный",
+        "display_name_ru": "Ikarus 260 — Прибалтика — белый / красный",
+        "display_name_en": "Ikarus 260 — Baltic Livery — White / Red",
+        "description_ru": "Модель автобуса Ikarus 260 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260 city-bus miniature, white/red Baltic livery. Three folding passenger doors and the split-front body are visible.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015c-ikarus-260-pribaltika-1972-2002-belo-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015C-1-a13eb2943c.JPG",
+            "sha256": "99a81a86cbb94aaec7ebaa3043eb512de07fb6b62395d64a137736be0389640d",
+            "bytes": 459959,
+            "product_url": "https://unomag.ru/cb04015c-ikarus-260-pribaltika-1972-2002-belo-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/6e6/0ba/d4c/6e60bad4c2ea345aad5632000d6e5a47-1020x680.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E7915CBF04DA",
+      "comparison_code_key_not_factory_article": "04015D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015D — Ikarus 260 / Икарус 260 Венгрия - синий/белый",
+        "display_name_ru": "Ikarus 260 — Венгрия — синий / белый",
+        "display_name_en": "Ikarus 260 — Hungarian Livery — Blue / White",
+        "description_ru": "Модель автобуса Ikarus 260 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260 miniature, white/dark blue Hungarian livery, fleet marking48-95 visible. Three folding doors.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015d-ikarus-260-vengriya-1972-2002-belo-siniy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015D-1-6740549e23.JPG",
+            "sha256": "15b8ea615f3d79022cb54badef0afe4008017a2dbcf9e2ccf0f4d30cf275f8b4",
+            "bytes": 465618,
+            "product_url": "https://unomag.ru/cb04015d-ikarus-260-vengriya-1972-2002-belo-siniy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/fc2/eb2/d78/fc2eb2d788cd86c66fe7ff297019c567-1020x680.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2536FDD85967",
+      "comparison_code_key_not_factory_article": "04015F",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015F — Ikarus 260 / Икарус 260 «Volan»",
+        "display_name_ru": "Ikarus 260 — Volan — охра",
+        "display_name_en": "Ikarus 260 — Volan — Ocher",
+        "description_ru": "Модель автобуса Ikarus 260 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260 miniature, ochre/yellow with legible Volan emblem and yellow wheels. Livery distinguishes it from plain260.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015f-ikarus-260-volan-zheltyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015F-1-5e296a507e.jpg",
+            "sha256": "c2726c1795cb687cec74aec1dd2d333769fb2d2fcab0d6ffd765b0827f66f658",
+            "bytes": 475015,
+            "product_url": "https://unomag.ru/cb04015f-ikarus-260-volan-zheltyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/e70/171/575/e70171575ce5cc4b00d81a47a6813884-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CE6946B3C334",
+      "comparison_code_key_not_factory_article": "04015H",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04015H — Ikarus 260.05 / Икарус 260.05 - красный/белый",
+        "display_name_ru": "Ikarus 260.05 — красный / белый",
+        "display_name_en": "Ikarus 260.05 — Red / White",
+        "description_ru": "Модель автобуса Ikarus 260.05 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 260.05 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 260.05",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus260.05 miniature photographed outdoors, red/white, black front bumper inserts and ordinary round headlamps.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04015h-ikarus-260-05-1974-belo-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015H-full-1-e164c06c7e.jpg",
+            "sha256": "29589cf6fb30c255794df34b2c37af8eec82c59fe1d706a8fc1b67f4612edb8a",
+            "bytes": 654287,
+            "product_url": "https://unomag.ru/cb04015h-ikarus-260-05-1974-belo-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/361/564/e31/361564e31c4d2f16065aa964a4eaf7bb-1020x573.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E48E44AF2670",
+      "comparison_code_key_not_factory_article": "04016",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04016 — ЛАЗ-695Н (1981), белый/голубой",
+        "display_name_ru": "ЛАЗ-695Н — белый / голубой",
+        "display_name_en": "LAZ-695N — White / Light Blue",
+        "description_ru": "Модель автобуса ЛАЗ-695Н марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-695N bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695N",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LAZ695N miniature, white/blue with multiple side bands, roof hatches and no curved panoramic roof glazing.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04016-laz-695n-1981-belyy-goluboy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016-full-1-1adab1aa96.jpg",
+            "sha256": "d8a9fb0574418567ae7956de8a67d743a260f8919c5be07a0f61c2c76fc903b5",
+            "bytes": 327705,
+            "product_url": "https://unomag.ru/cb04016-laz-695n-1981-belyy-goluboy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/343/4c1/dd2/3434c1dd2a4aaeade00d7c9d2cf99cf3-1020x679.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8915EDF80CFC",
+      "comparison_code_key_not_factory_article": "04016A",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04016A — 695Н «Никель» - белый/голубой",
+        "display_name_ru": "ЛАЗ-695Н — «Никель» — белый / голубой",
+        "display_name_en": "LAZ-695N — Nikel — White / Light Blue",
+        "description_ru": "Модель автобуса ЛАЗ-695Н марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-695N bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695N",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LAZ695N miniature, white/blue with legible green Nikel side inscription; physically pictured decorated issue.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04016a-laz-695n-quot-nikel-quot-belyy-goluboy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016A-full-1-a2c8c5c611.JPG",
+            "sha256": "881c753b79e3c02ab6855f41b3dd87194f3fbfe80738a4ff4d4f50b09018441d",
+            "bytes": 712103,
+            "product_url": "https://unomag.ru/cb04016a-laz-695n-quot-nikel-quot-belyy-goluboy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/7e3/bc6/29f/7e3bc629fa513e6a64d3d76a62ccb9de-1020x1020.JPG",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9A7FEA17C26B",
+      "comparison_code_key_not_factory_article": "04016C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04016C — 695Н - белый/красный",
+        "display_name_ru": "ЛАЗ-695Н — белый / красный",
+        "display_name_en": "LAZ-695N — White / Red",
+        "description_ru": "Модель автобуса ЛАЗ-695Н марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LAZ-695N bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695N",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LAZ695N miniature on display base, white/red with two thin upper stripes and red lower band.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04016c-laz-695n-1981-belyy-krasnyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016C-1-ed17d76a73.jpg",
+            "sha256": "e6d84ddb8c17889e1f4ee305c63c20d9415b17f5669ff31b3db08eff8fa77041",
+            "bytes": 400881,
+            "product_url": "https://unomag.ru/cb04016c-laz-695n-1981-belyy-krasnyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/fab/a12/ef7/faba12ef72156b5901b6a79488978333-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-3EAB263E49E8",
+      "comparison_code_key_not_factory_article": "04017",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04017 — Ikarus 256.54 / Икарус 256.54 - красный/белый",
+        "display_name_ru": "Ikarus 256.54 — красный / белый",
+        "display_name_en": "Ikarus 256.54 — Red / White",
+        "description_ru": "Модель автобуса Ikarus 256.54 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 256.54 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 256.54",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus256.54 coach miniature, red/white, four front headlamps and high-back seats with white headrest covers.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04017-ikarus-256-54-1985-krasno-belyy"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04017-1-091d536a1f.jpg",
+            "sha256": "c6eea129b91007dd0dae70196301b91b588d92c6d32b9352681b517b3d21a793",
+            "bytes": 525679,
+            "product_url": "https://unomag.ru/cb04017-ikarus-256-54-1985-krasno-belyy",
+            "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/03a/417/23f/03a41723fa987752df74bb80a137c319-1020x680.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79D0BBEA9CD1",
+      "comparison_code_key_not_factory_article": "04017C",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04017C — Ikarus 256.51 / Икарус 256.51 - бордовый/белый",
+        "display_name_ru": "Ikarus 256.51 — бордовый / белый",
+        "display_name_en": "Ikarus 256.51 — Burgundy / White",
+        "description_ru": "Модель автобуса Ikarus 256.51 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the Ikarus 256.51 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ikarus 256.51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Burgundy / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual Ikarus256.51 coach miniature, burgundy/white. Viewed front-right picture clearly shows two main front headlamps and glazed passenger entrance; differs visibly from four-headlamp256.54.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://unomag.ru/cb04017c-ikarus-256-51-1981-belo-bordovyy",
+          "https://avtomix143.ru/shop/product/ikarus-256-51-1985-belo-bordovyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04017C-1-0f20fc26b3.jpg",
+            "sha256": "e2bf8a4604d4dd7c29ee6a9cb022f6824b35632331de378a645fb7461b00834e",
+            "bytes": 56329,
+            "product_url": "https://avtomix143.ru/shop/product/ikarus-256-51-1985-belo-bordovyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/rftC5ijhCWOXkI_C8KFTUQ/r/d/04017s_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B3560EF12866",
+      "comparison_code_key_not_factory_article": "04018D",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04018D — Автобус 677 Экспортный, красно-белый",
+        "display_name_ru": "ЛиАЗ-677 — экспортный — красный / белый",
+        "display_name_en": "LiAZ-677 — Export Version — Red / White",
+        "description_ru": "Модель автобуса ЛиАЗ-677 марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LiAZ-677 bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LiAZ-677",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual export LiAZ677-family miniature, red/white. Rectangular front headlamps, lower yellow round fog lamps and two folding passenger doors. Preserve conservative source677name until M suffix independently resolved.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/avtobus-677-eksportnyy-krasno-belyy-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04018D-1-8af676e327.jpg",
+            "sha256": "7eeba75a1310fd2ccfbad7471f2cd3c3f4a0555a8a58d2c4c997f37e8b9d9d6d",
+            "bytes": 33302,
+            "product_url": "https://avtomix143.ru/shop/product/avtobus-677-eksportnyy-krasno-belyy-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/fAaLt8dHbMhYxVGCgbcCsQ/r/d/04018d_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D10527E6E0E7",
+      "comparison_code_key_not_factory_article": "04018F",
+      "proposed_action": "CREATE",
+      "catalogue_fields": {
+        "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "04018F — 677М автобус 3-й Автобусный парк - охра",
+        "display_name_ru": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+        "display_name_en": "LiAZ-677M — Bus Depot No.3 — Ocher",
+        "description_ru": "Модель автобуса ЛиАЗ-677М марки ClassicBus в масштабе 1:43.",
+        "description_en": "ClassicBus 1:43 scale model of the LiAZ-677M bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LiAZ-677M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Ocher",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_photo_confirmed": true,
+        "observations": "Actual LiAZ677M miniature, ochre with white doors, fleet marking33 23 and depot emblem. Round main front headlamps and two folding passenger doors visible; distinct fascia from export04018D.",
+        "raw_factory_code_assignment_status": null,
+        "source_urls": [
+          "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus"
+        ],
+        "photo_metadata_only": [
+          {
+            "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04018F-1-4cea009358.jpg",
+            "sha256": "52e7934b663e42eac49755cbcdbea85d9e4e8f218f4e94b925d38537127bc552",
+            "bytes": 32978,
+            "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+            "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/sp1oJ0eqLijsn4z_N49COA/r/d/04018f_1.jpg",
+            "role": "FACTS_ONLY_NOT_FOR_GENERATION_UPLOAD_OR_PUBLICATION"
+          }
+        ]
+      },
+      "media": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "original_media_field_present": true,
+      "new_generation_allowed": false
+    }
+  ]
+}

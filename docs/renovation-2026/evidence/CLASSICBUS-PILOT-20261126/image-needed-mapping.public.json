@@ -1,0 +1,2747 @@
+{
+  "schema": "classicbus-future-image-grouping-v2-actual-UUIDs",
+  "sealed_at_utc": "2026-11-26T22:17:19.421434+00:00",
+  "status": "ACTUAL_67_PUBLISHED_UUIDS_FUTURE_IMAGE_PLANNING_NO_GENERATION",
+  "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+  "source_batches": [
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-01.json",
+      "sha256": "e42331808f3e51b9cc49839a9197e9fdf1d994d535fca5a0ea6e7d021da2a422",
+      "count": 34
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-02.json",
+      "sha256": "1b18e287339154eee403cb4a182078b04258c1118f89b73aff404ec4975bdef2",
+      "count": 17
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-03.json",
+      "sha256": "03dc258f807a10404e39b60f2ca110d00578b5945a9e18ca72899d6964490955",
+      "count": 14
+    },
+    {
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/publication-plan-batch-04.json",
+      "sha256": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0",
+      "count": 2
+    }
+  ],
+  "frozen_public_baseline_sha256": "aaf26d6c03cf227efea1034395d408d94af7cafb5d96570c57d33bb2b7761f90",
+  "cohort_cards": 67,
+  "existing_approved_donor_images": 0,
+  "image_gap_cards": 67,
+  "definite_image_gap_cards": 66,
+  "conservative_future_master_jobs": 30,
+  "physical_configuration_review_cards": 1,
+  "physical_configuration_review_slots": 1,
+  "total_planning_slots": 31,
+  "cards_saved_by_paint_only_grouping": 36,
+  "factory_calls_planned": 0,
+  "interpretation": [
+    "Owner paint waiver affects illustration grouping only; preserve every distinct release card and its actual paint metadata.",
+    "Pure printed service/operator graphics are represented as base_vehicle under root editorial livery interpretation; no roof beacon, sign, rack or body change is silently removed.",
+    "Different prototype modification names are conservatively kept separate unless actual evidence supports matching physical body/configuration.",
+    "Count is conservative current planning, not an absolute minimum and not a number of generator calls.",
+    "Current no-generation instruction remains in force. Photographs are facts-only and never foreign-pixel factory inputs.",
+    "All67 actual published UUIDs are bound from sealed root ledger and actual Owner readback; final public verification is separate."
+  ],
+  "rejected_historical_paz_donor": {
+    "item_uuid": "4b1d1de8-debc-4a69-8749-f820975648cf",
+    "decision": "ROOT_REJECTED_STEERING_AND_PASSENGER_DOOR_SIDE_ARRANGEMENT",
+    "old_item_unchanged": true
+  },
+  "independent_ikarus280_review": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/future-image-group-audit/ikarus280-independent-grouping.json",
+    "sha256": "2cd3482f4e4f0ef491f0e083de2521f96dc5868618fd54e6096195f0550eefb4"
+  },
+  "groups": [
+    {
+      "future_group_id": "CB-IMG-KAVZ651",
+      "canonical_physical_prototype": "KAvZ-651 bonneted bus, ordinary roof and body",
+      "comparison_code_keys_not_factory_articles": [
+        "03001C",
+        "03001C-1",
+        "03001D"
+      ],
+      "equipment_tags": [
+        "bonneted",
+        "two-axle",
+        "ordinary-roof"
+      ],
+      "reason": "Compatible visible bonnet, glazing and body; finishes and destination lettering differ.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "606f32c8-c4d9-464e-a101-df6ca6d2b80d",
+        "271f6536-7182-415e-a2ee-d0cb74839542",
+        "9f6f3819-59f0-4869-bd4e-8e121ae93cb5"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-PAZ672-EARLY",
+      "canonical_physical_prototype": "PAZ-672 early body, panoramic upper glazing, two folding passenger doors",
+      "comparison_code_keys_not_factory_articles": [
+        "03002E",
+        "03002F",
+        "03002J"
+      ],
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-passenger-doors",
+        "four-round-front-lamps",
+        "no-roof-emergency-equipment"
+      ],
+      "reason": "Same ordinary early672 body across three photographed paint releases. Preserve correct steering/door sides.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+        "25cce92d-cb11-4de1-be25-fafc8c1f0890",
+        "a8100e35-6062-4191-809b-54198b4b21e4"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-PAZ672-FIRE",
+      "canonical_physical_prototype": "PAZ-672 fire-service body with roof spotlights and blue beacon",
+      "comparison_code_keys_not_factory_articles": [
+        "03002A"
+      ],
+      "equipment_tags": [
+        "roof-spotlights",
+        "blue-beacon",
+        "panoramic-upper-glazing"
+      ],
+      "reason": "Tangible roof lighting/beacon prevents sharing the equipment-free672 image.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "3115c661-641d-46c9-82d8-1a6f97fc0d05"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-PAZ672M",
+      "canonical_physical_prototype": "PAZ-672M collector-photographed body and front equipment",
+      "comparison_code_keys_not_factory_articles": [
+        "CB672.00"
+      ],
+      "equipment_tags": [
+        "672M-front-plate",
+        "white-door-finish-not-equipment",
+        "correct-steering-door-sides"
+      ],
+      "reason": "Distinct M prototype/front arrangement; never reuse the rejected wrong-side historical donor.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "61d75264-2d1b-4e61-9e7f-5ce9fbb189f7"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LAZ695E",
+      "canonical_physical_prototype": "LAZ-695E with curved panoramic upper glazing",
+      "comparison_code_keys_not_factory_articles": [
+        "04003C",
+        "04003D"
+      ],
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-round-main-lamps",
+        "ordinary-bus"
+      ],
+      "reason": "Observed same rounded body and upper glazing; red/blue finish alone differs.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "98dd4a73-2c72-4f16-ba89-53ef313d6eb6",
+        "e8056aca-7257-413c-8900-1f677cf5ea4e"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LAZ695N",
+      "canonical_physical_prototype": "LAZ-695N ordinary closed-roof city bus",
+      "comparison_code_keys_not_factory_articles": [
+        "04016",
+        "04016A",
+        "04016C"
+      ],
+      "equipment_tags": [
+        "no-panoramic-roof-glazing",
+        "ordinary-roof-hatches",
+        "no-extra-service-hardware"
+      ],
+      "reason": "Visible roof, side glazing, nose and ordinary equipment compatible. Nikel is printed livery; fine lamp detail remains a required execution QA check.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "881e4944-34d7-4798-8d2a-6c25a33f5c15",
+        "7c3db064-ea84-411b-9144-9c54ff4a3718",
+        "1f17f05a-beef-4eac-948a-391bda6376a9"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LAZ697E-RACK",
+      "canonical_physical_prototype": "LAZ-697E Tourist, panoramic upper glazing and forward roof rack",
+      "comparison_code_keys_not_factory_articles": [
+        "04009",
+        "04009A",
+        "04009B"
+      ],
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "forward-roof-luggage-rack"
+      ],
+      "reason": "All actual photos retain the same forward rack and panoramic body; Tourist/Intourist lettering and paint are not separate equipment.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "e3ecf4fa-ee69-466a-bde7-65a8501e4677",
+        "5ee97da5-1eff-4e5a-905e-55032e8fa94a",
+        "37f0d6e6-6ec6-4296-9972-d85a02f144e5"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LAZ699R-ROUND",
+      "canonical_physical_prototype": "LAZ-699R round main lamps and central grille",
+      "comparison_code_keys_not_factory_articles": [
+        "04014A",
+        "04014C",
+        "04014D"
+      ],
+      "equipment_tags": [
+        "round-main-lamps",
+        "central-grille",
+        "ordinary-coach-body"
+      ],
+      "reason": "Full-resolution A/C/D images show matching grille/body and wheel form; upholstery pattern and wheel finish are cosmetic.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "274d3cf4-3e04-4591-9359-473836a9e249",
+        "2c682d77-ddee-4d93-8927-486d8f56ed27",
+        "7b1c6f56-c5a5-49d1-944c-a9083e128110"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LAZ699R-RECT",
+      "canonical_physical_prototype": "LAZ-699R rectangular main lamps with lower round fog lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04014B",
+        "04014E"
+      ],
+      "equipment_tags": [
+        "rectangular-main-lamps",
+        "round-lower-fogs",
+        "early-front-configuration"
+      ],
+      "reason": "Actual boxed yellow and blue photographs match this front configuration, distinct from round-lamp A/C/D.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "191cec03-66b7-4808-ae60-447e1d9d830b",
+        "81668a71-1182-459a-bc98-b7b8649aca1e"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LIAZ677-EXPORT-RECT",
+      "canonical_physical_prototype": "LiAZ-677 export front with rectangular main lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04018D"
+      ],
+      "equipment_tags": [
+        "rectangular-main-lamps",
+        "round-lower-fogs",
+        "two-folding-passenger-doors"
+      ],
+      "reason": "Actual export-front configuration differs from677M round-headlamp issue.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "f3d7dbfd-ab57-47da-b320-d6082f599be0"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LIAZ677M-ROUND",
+      "canonical_physical_prototype": "LiAZ-677M round main lamps, depot issue",
+      "comparison_code_keys_not_factory_articles": [
+        "04018F"
+      ],
+      "equipment_tags": [
+        "round-main-lamps",
+        "two-folding-passenger-doors",
+        "no-rear-spare-assertion"
+      ],
+      "reason": "Do not assume a rear spare wheel from another677M photograph.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "7251eced-fd26-4693-825e-557a214de58a"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25058-PLAIN",
+      "canonical_physical_prototype": "Ikarus250.58 without rear-side venetian blind",
+      "comparison_code_keys_not_factory_articles": [
+        "04008"
+      ],
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "ordinary-seat-finish",
+        "rear-side-window-without-blind"
+      ],
+      "reason": "Plain source photograph lacks the tangible rear-side blind present on B/C/D.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "3495f407-162f-4cf0-aa13-bd72dc22c7c5"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25058-BLIND",
+      "canonical_physical_prototype": "Ikarus250.58 with rear-side venetian blind",
+      "comparison_code_keys_not_factory_articles": [
+        "04008B",
+        "04008C",
+        "04008D"
+      ],
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "rear-side-venetian-blind",
+        "striped-seat-finish"
+      ],
+      "reason": "Same pictured blind/body/equipment; Intourist, Sovtransavto and air-passenger lettering stays actual-card metadata.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "ab54eae3-8fb4-48a5-9cda-c75616f8d4cc",
+        "0b62012b-44ff-4c1e-93e5-b73d12451bf9",
+        "e633e949-0175-452f-8b8a-353da2390449"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25059",
+      "canonical_physical_prototype": "Ikarus250.59 with raised roof ventilation equipment and two coach entrances",
+      "comparison_code_keys_not_factory_articles": [
+        "04019A",
+        "04019B"
+      ],
+      "equipment_tags": [
+        "250.59-body",
+        "raised-roof-ventilation",
+        "front-and-rear-coach-entrances"
+      ],
+      "reason": "Both actual coach miniatures show compatible body/roof and entrance configuration; side graphics differ.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6",
+        "db50fdc1-6629-47a0-aee1-3b14c5327125"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25654",
+      "canonical_physical_prototype": "Ikarus256.54 coach, four round main lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04017"
+      ],
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "256.54-configuration"
+      ],
+      "reason": "Conservatively retain separately from nominal256.51 until exact physical equivalence is proved.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "af8059dd-09e5-4e61-aef5-2faccf8fb832"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25651-FOUR",
+      "canonical_physical_prototype": "Ikarus256.51 coach, four round main lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04017A"
+      ],
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "glazed-front-passenger-entrance"
+      ],
+      "reason": "Actual four-lamp front must not be represented by two-lamp04017C.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "57d6a57f-dafe-47ea-b89f-69f7c8a8180d"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK25651-TWO",
+      "canonical_physical_prototype": "Ikarus256.51 coach, two round main lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04017C"
+      ],
+      "equipment_tags": [
+        "two-round-main-lamps",
+        "glazed-front-passenger-entrance"
+      ],
+      "reason": "Actual temporary PRÓBA plate is reproduced vehicle lettering, not proof of an unreleased scale-model sample.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "comparison_code_keys_not_factory_articles": [
+        "04015",
+        "04015A",
+        "04015B",
+        "04015C",
+        "04015D",
+        "04015F"
+      ],
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "reason": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "180a17b1-0357-472a-93b6-6f0bf71c0be1",
+        "514bc7c9-f62c-433a-9631-d03231995def",
+        "5ec345d2-64fe-42f5-a5ae-84d8b380292f",
+        "6d9d67e5-9e21-44b4-a577-e923447530c9",
+        "b55d945b-65de-423f-9918-d661e761a0fe",
+        "87eb5bcf-3f66-46f3-b414-70d6939d32b4"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK26001",
+      "canonical_physical_prototype": "Ikarus260.01 ordinary city bus, pictured configuration",
+      "comparison_code_keys_not_factory_articles": [
+        "04015G"
+      ],
+      "equipment_tags": [
+        "260.01-source-modification",
+        "three-roof-hatches",
+        "round-main-lamps"
+      ],
+      "reason": "Conservative separate job: full opposite-side configuration equivalence to generic260 is not established here.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "6255bcac-12fd-430c-8e1a-f6623d1a67f2"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK26005",
+      "canonical_physical_prototype": "Ikarus260.05 ordinary city bus, pictured configuration",
+      "comparison_code_keys_not_factory_articles": [
+        "04015H"
+      ],
+      "equipment_tags": [
+        "260.05-source-modification",
+        "three-roof-hatches",
+        "round-main-lamps"
+      ],
+      "reason": "Conservative separate job: do not erase the explicitly supplied modification without adequate physical comparison.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "e8cb6251-816d-4f67-992b-3fcc9b0e3712"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK280-FOUR-LEAF",
+      "canonical_physical_prototype": "Ikarus280 articulated body, four narrow folding leaves at middle front-section door",
+      "comparison_code_keys_not_factory_articles": [
+        "04005B",
+        "04005K",
+        "04005W",
+        "04005C"
+      ],
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "four-narrow-middle-front-door-leaves",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "reason": "Independent photo QA: C actually matches four-leaf body despite ambiguous retail M heading; preserve generic280 card name. Paint/white wheels/TOAZ graphics waived only for image.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "bf8f9646-c92f-431d-954a-7573adfd78d9",
+        "be4f5d45-a963-4b76-a8ef-2c7adfbd2b10",
+        "e115c4c1-7ef4-4c03-abe1-3878588bd2b5",
+        "6f6e9768-1120-46b0-9ec1-8393cc5c43e4"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK280M-BROAD-LEAF",
+      "canonical_physical_prototype": "Ikarus280.33M articulated configuration, broad-leaf middle front-section doorway",
+      "comparison_code_keys_not_factory_articles": [
+        "04005D",
+        "04005F",
+        "04005G",
+        "04005H"
+      ],
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "broad-leaf-middle-front-door-configuration",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "reason": "D actual passenger-side photo proves broad middle doorway; F/G/H share stated .33M but their pictured driver side cannot independently prove hidden door detail. Mandatory full-side factual QA before execution.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "afde89e3-e3ee-4289-94ce-02a3e7af5ba1",
+        "06c95812-e91e-49f2-84de-6037d93c0e00",
+        "68985341-e1c4-4a10-9b5c-76206c845f7e",
+        "9a4e6358-c551-41e7-952d-09ee46791b5f"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK280-WHITE-REVIEW",
+      "canonical_physical_prototype": "Ikarus280 plain white, passenger-door configuration unresolved",
+      "comparison_code_keys_not_factory_articles": [
+        "04005E"
+      ],
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "black-bellows",
+        "passenger-door-configuration-unproven"
+      ],
+      "reason": "Separate image review slot: only driver-side photograph; cannot choose between material four-leaf/broad-leaf passenger door configurations.",
+      "planning_status": "PHYSICAL_CONFIGURATION_REVIEW",
+      "image_jobs": 0,
+      "review_slots": 1,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK55",
+      "canonical_physical_prototype": "Ikarus55 rear-engine coach with forward roof spotlight",
+      "comparison_code_keys_not_factory_articles": [
+        "04007A",
+        "CBIK55R"
+      ],
+      "equipment_tags": [
+        "rear-engine",
+        "forward-roof-spotlight",
+        "round-front-lamps",
+        "lower-fogs"
+      ],
+      "reason": "Same ordinary visible coach shape/roof lighting; blue and red miniature releases remain distinct cards.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "eabe0f08-c653-45a5-8227-a47a25a7e4c5",
+        "6472e1a2-2161-44a5-b20d-38402aa2caad"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK5514",
+      "canonical_physical_prototype": "Ikarus55.14 rear-engine coach with forward roof spotlight",
+      "comparison_code_keys_not_factory_articles": [
+        "04007C"
+      ],
+      "equipment_tags": [
+        "55.14-source-modification",
+        "rear-engine",
+        "forward-roof-spotlight"
+      ],
+      "reason": "Conservative separate55.14 configuration; no automatic equivalence to generic55 is asserted.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "8fac7e68-33ac-49c5-98ae-2e193e03b1a0"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-IK55610",
+      "canonical_physical_prototype": "Ikarus556.10 ordinary three-folding-door city bus",
+      "comparison_code_keys_not_factory_articles": [
+        "04013",
+        "04013A",
+        "04013Б"
+      ],
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "ordinary-roof"
+      ],
+      "reason": "Same photographed body/equipment; Entrance/Exit print and number plates are graphics. Cyrillic comparison key preserved.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "160f27fb-9078-4bf3-9d18-ef260e8ed238",
+        "c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e",
+        "94bd02d9-d1d2-4374-bb9d-c51a34ce4605"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "comparison_code_keys_not_factory_articles": [
+        "04006A-43",
+        "04006B",
+        "04006C",
+        "04006D",
+        "04006E",
+        "04006F",
+        "04006G"
+      ],
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "reason": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "4481e993-9b69-4daa-8076-2632bfb4f3be",
+        "15f30129-635a-49f0-9cbf-adba10029d58",
+        "e832dd07-dae2-4880-8d30-00da5335540a",
+        "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+        "21648493-4831-4dee-8d4b-00d731af1612",
+        "5018ba26-9885-4244-a606-62e19f00ccc7",
+        "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-ZIS154",
+      "canonical_physical_prototype": "ZiS-154 rounded city bus with upper windows",
+      "comparison_code_keys_not_factory_articles": [
+        "040051-43"
+      ],
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "small-upper-windows",
+        "rounded-body"
+      ],
+      "reason": "One photographed finished154 release; factory article remains null.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "24d0cfb7-fe28-4eca-9872-2d0414268174"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-ZIL158",
+      "canonical_physical_prototype": "ZIL-158 photographed ordinary body",
+      "comparison_code_keys_not_factory_articles": [
+        "040011-43"
+      ],
+      "equipment_tags": [
+        "158-body",
+        "ordinary-city-bus",
+        "no-unproved-V-suffix"
+      ],
+      "reason": "Current actual photograph supports conservative158 only; original V is retained in raw provenance.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "75ad0ccb-2993-4b2f-87af-dff960509a26"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-ZIS155",
+      "canonical_physical_prototype": "ZiS-155 with tall central grille and three coloured roof marker lamps",
+      "comparison_code_keys_not_factory_articles": [
+        "04010-43",
+        "04010A"
+      ],
+      "equipment_tags": [
+        "tall-central-grille",
+        "two-folding-passenger-doors",
+        "three-coloured-roof-markers"
+      ],
+      "reason": "Same pictured155 body/front equipment across beige-red and beige-blue finishes.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "91050b39-958b-4fdc-8d7d-b03fee0e24c3",
+        "daa5d3fd-7ba4-4fdb-9987-2a24efdc8425"
+      ]
+    },
+    {
+      "future_group_id": "CB-IMG-LIAZ677M-REAR-SPARE",
+      "canonical_physical_prototype": "LiAZ-677M photographed rear-spare-wheel configuration",
+      "comparison_code_keys_not_factory_articles": [
+        "PHYS-LIAZ677M-BEIGE-YELLOW-SPARE"
+      ],
+      "equipment_tags": [
+        "round-main-lamps",
+        "rear-mounted-spare-wheel",
+        "two-folding-passenger-doors"
+      ],
+      "reason": "One physically photographed boxed677M, not three cards for conflicting raw codes. Rear spare is physical equipment; keep separate from a donor whose rear is unproved.",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "image_jobs": 1,
+      "review_slots": 0,
+      "unseen_configuration_limitations": "This is a conservative planning count, not a proven minimum or permission to generate. Factual reference QA must precede any future factory job.",
+      "actual_item_UUIDs": [
+        "0b689a09-f167-42b3-9f83-0095570f6cd0"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "candidate_id": "CLASSICBUS-C-71BE4CF279FC",
+      "comparison_code_key_not_factory_article": "03001C",
+      "actual_uuid": "606f32c8-c4d9-464e-a101-df6ca6d2b80d",
+      "display_name_ru": "КАвЗ-651 — белый / коричневый",
+      "display_name_en": "KAvZ-651 — White / Brown",
+      "actual_miniature_colour": "White / Brown",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-KAVZ651",
+      "canonical_physical_prototype": "KAvZ-651 bonneted bus, ordinary roof and body",
+      "equipment_tags": [
+        "bonneted",
+        "two-axle",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Compatible visible bonnet, glazing and body; finishes and destination lettering differ.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/03001C-AVTOMIX-photo-1.jpg",
+        "sha256": "8478b52a80b03dea8779e6232caad0a078b44cf7b34a26b01dbfb91443105abc",
+        "source_page_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-belyy-korichnevyy-classicbus",
+        "source_image_url": "https://avtomix143.ru/thumb/2/AoSRwA4ZKfpzZ2FlHU6NrQ/r/d/03001s_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-4A2F8F99A0EF",
+      "comparison_code_key_not_factory_article": "03001C-1",
+      "actual_uuid": "271f6536-7182-415e-a2ee-d0cb74839542",
+      "display_name_ru": "КАвЗ-651 — белый / голубой",
+      "display_name_en": "KAvZ-651 — White / Light Blue",
+      "actual_miniature_colour": "White / Light Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-KAVZ651",
+      "canonical_physical_prototype": "KAvZ-651 bonneted bus, ordinary roof and body",
+      "equipment_tags": [
+        "bonneted",
+        "two-axle",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Compatible visible bonnet, glazing and body; finishes and destination lettering differ.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part2/pair1-blue-ezbustoys-photo-1.jpg",
+        "sha256": "8c899a1c45dd7e786d1e9d37364b594f14df31e631434004da96e646148b78a0"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0B933B87590F",
+      "comparison_code_key_not_factory_article": "03001D",
+      "actual_uuid": "9f6f3819-59f0-4869-bd4e-8e121ae93cb5",
+      "display_name_ru": "КАвЗ-651 — бежевый / зелёный",
+      "display_name_en": "KAvZ-651 — Beige / Green",
+      "actual_miniature_colour": "Beige / Green",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-KAVZ651",
+      "canonical_physical_prototype": "KAvZ-651 bonneted bus, ordinary roof and body",
+      "equipment_tags": [
+        "bonneted",
+        "two-axle",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Compatible visible bonnet, glazing and body; finishes and destination lettering differ.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/03001D-main-6c2f2cc87f.jpg",
+        "sha256": "43a4a9034a79a2b0b2c9534dce624c2efd2deef137f21531b15b076199ea8c46",
+        "product_url": "https://avtomix143.ru/shop/product/kurganskiy-avtobus-651-1958-1967-bezhevyy-zelenyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/Odhhkjh2NdcA2BN00OkKXQ/r/d/03001d_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-5F1AE5A9BBB4",
+      "comparison_code_key_not_factory_article": "03002A",
+      "actual_uuid": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+      "display_name_ru": "ПАЗ-672, пожарное оформление — красный / белый",
+      "display_name_en": "PAZ-672, Fire Service Livery — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-PAZ672-FIRE",
+      "canonical_physical_prototype": "PAZ-672 fire-service body with roof spotlights and blue beacon",
+      "equipment_tags": [
+        "roof-spotlights",
+        "blue-beacon",
+        "panoramic-upper-glazing"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Tangible roof lighting/beacon prevents sharing the equipment-free672 image.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/03002A-main-ce58ba1b2f.jpg",
+        "sha256": "3f6ec5cb24adc4079dff37fd3325ba2e6173e2b4a0500a38774f9fc5cd1da94f",
+        "product_url": "https://uraligrushka.ru/kollektsionnye-modeli/avtobusy/kollektsionnaya-masshtabnaya-model-1-43-avtobus-paz-672-pozharnyj-classicbus-detail",
+        "actual_page_linked_photo_url": "https://uraligrushka.ru/images/virtuemart/product/543a46d99ae05.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-ED71CE32A387",
+      "comparison_code_key_not_factory_article": "03002E",
+      "actual_uuid": "87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+      "display_name_ru": "ПАЗ-672 — охра / белый",
+      "display_name_en": "PAZ-672 — Ocher / White",
+      "actual_miniature_colour": "Ocher / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-PAZ672-EARLY",
+      "canonical_physical_prototype": "PAZ-672 early body, panoramic upper glazing, two folding passenger doors",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-passenger-doors",
+        "four-round-front-lamps",
+        "no-roof-emergency-equipment"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same ordinary early672 body across three photographed paint releases. Preserve correct steering/door sides.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002E-1-889cf9c61f.jpg",
+        "sha256": "11a6bf821253b69170af761a06c32c2210f2c6ad9721c294f77e2201f0152913",
+        "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-okhra-s-belymi-polosami-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/ydTpm5Kjj89jVKQkEx9wEA/r/d/03002e_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-969A07629B9D",
+      "comparison_code_key_not_factory_article": "03002F",
+      "actual_uuid": "25cce92d-cb11-4de1-be25-fafc8c1f0890",
+      "display_name_ru": "ПАЗ-672 — белый / синий",
+      "display_name_en": "PAZ-672 — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-PAZ672-EARLY",
+      "canonical_physical_prototype": "PAZ-672 early body, panoramic upper glazing, two folding passenger doors",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-passenger-doors",
+        "four-round-front-lamps",
+        "no-roof-emergency-equipment"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same ordinary early672 body across three photographed paint releases. Preserve correct steering/door sides.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002F-1-da01f3196b.jpg",
+        "sha256": "2b3c5f95197f62050a799f17b0c324e9d3c34c975b048a8fc34e8c8297da4887",
+        "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-siniy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/M2Pi76ZyPZ3umn5V4D0xQQ/r/d/03002f_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7B1AC2A13202",
+      "comparison_code_key_not_factory_article": "03002J",
+      "actual_uuid": "a8100e35-6062-4191-809b-54198b4b21e4",
+      "display_name_ru": "ПАЗ-672 — белый / зелёный",
+      "display_name_en": "PAZ-672 — White / Green",
+      "actual_miniature_colour": "White / Green",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-PAZ672-EARLY",
+      "canonical_physical_prototype": "PAZ-672 early body, panoramic upper glazing, two folding passenger doors",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-passenger-doors",
+        "four-round-front-lamps",
+        "no-roof-emergency-equipment"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same ordinary early672 body across three photographed paint releases. Preserve correct steering/door sides.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/03002J-1-0700e597f9.jpg",
+        "sha256": "2d0ac03918cefabb34cd8b35c887b107703317e315649ad0378e509fa38ce645",
+        "product_url": "https://avtomix143.ru/shop/product/pavlovskiy-avtobus-672-belo-zelenyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/JH065UuZ4YiJRqZbmDRUig/r/d/03002j_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79A528747811",
+      "comparison_code_key_not_factory_article": "040011-43",
+      "actual_uuid": "75ad0ccb-2993-4b2f-87af-dff960509a26",
+      "display_name_ru": "ЗИЛ-158 — белый / синий",
+      "display_name_en": "ZIL-158 — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIL158",
+      "canonical_physical_prototype": "ZIL-158 photographed ordinary body",
+      "equipment_tags": [
+        "158-body",
+        "ordinary-city-bus",
+        "no-unproved-V-suffix"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Current actual photograph supports conservative158 only; original V is retained in raw provenance.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/040011-43-main-6b6d0ebf44.jpg",
+        "sha256": "66affff8990db6741d5f4fe4c7a48d630db43c40ae27d06770d5b831fcf86281",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/avtobus_158_sine_belyy/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/395/1000_666_1f216ff18500552f22603a2d154093721/395bfeb3164dff170e2f4ff53f1e82f7.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6B3074A54949",
+      "comparison_code_key_not_factory_article": "04003C",
+      "actual_uuid": "98dd4a73-2c72-4f16-ba89-53ef313d6eb6",
+      "display_name_ru": "ЛАЗ-695Е — белый / красный",
+      "display_name_en": "LAZ-695E — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ695E",
+      "canonical_physical_prototype": "LAZ-695E with curved panoramic upper glazing",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-round-main-lamps",
+        "ordinary-bus"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Observed same rounded body and upper glazing; red/blue finish alone differs.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04003C-1-5355376f5e.jpg",
+        "sha256": "4e3785841e4a04fa7d54a050b91a61d06ec31f5960ff926715e0d31c3c028c1a",
+        "product_url": "https://avtomix143.ru/shop/product/laz-695e-1961-1969-belyy-krasnyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/pGaZBrnKhl_ufw3Z0Vab4Q/r/d/04003s_laz_695e_krasno-belyy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1CCDD4BBFCA",
+      "comparison_code_key_not_factory_article": "04003D",
+      "actual_uuid": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+      "display_name_ru": "ЛАЗ-695Е — белый / голубой",
+      "display_name_en": "LAZ-695E — White / Light Blue",
+      "actual_miniature_colour": "White / Light Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ695E",
+      "canonical_physical_prototype": "LAZ-695E with curved panoramic upper glazing",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "two-round-main-lamps",
+        "ordinary-bus"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Observed same rounded body and upper glazing; red/blue finish alone differs.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04003D-1-a88d24b44d.JPG",
+        "sha256": "786c28a0a00f76ef3cbe7ebf0e29f20a15bd44f908e392ef607b67c4394a48b2",
+        "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/0a3/505/8e8/0a35058e862515a497cecf2bd23c0d14-1020x680.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E1D10AF3DBD1",
+      "comparison_code_key_not_factory_article": "040051-43",
+      "actual_uuid": "24d0cfb7-fe28-4eca-9872-2d0414268174",
+      "display_name_ru": "ЗИС-154 — бежевый / красный",
+      "display_name_en": "ZiS-154 — Beige / Red",
+      "actual_miniature_colour": "Beige / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIS154",
+      "canonical_physical_prototype": "ZiS-154 rounded city bus with upper windows",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "small-upper-windows",
+        "rounded-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "One photographed finished154 release; factory article remains null.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/040051-43-main-d576c0b0b3.jpg",
+        "sha256": "31c86b68a5f666750950d343465214b88624ca7c0405d39d51b119fb2145055c",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_154_red_beige/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/6c3/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/yw27j5ba0d97kycu969ev8lic1m1re37.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-295F567D6F75",
+      "comparison_code_key_not_factory_article": "04005B",
+      "actual_uuid": "bf8f9646-c92f-431d-954a-7573adfd78d9",
+      "display_name_ru": "Ikarus 280.33",
+      "display_name_en": "Ikarus 280.33",
+      "actual_miniature_colour": null,
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280-FOUR-LEAF",
+      "canonical_physical_prototype": "Ikarus280 articulated body, four narrow folding leaves at middle front-section door",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "four-narrow-middle-front-door-leaves",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Independent photo QA: C actually matches four-leaf body despite ambiguous retail M heading; preserve generic280 card name. Paint/white wheels/TOAZ graphics waived only for image.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005B-1-9192b64c5f.jpg",
+        "sha256": "6fcc7af9c428b5ea19d21172bdeaf731c1918432a2e3a63190718fd9ff84b059",
+        "product_url": "https://unomag.ru/cb04005b-ikarus-280-33-krasno-belyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/9d9/da6/f6b/9d9da6f6b92fb40d03f4a777c756ec33-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-94D0256EAE67",
+      "comparison_code_key_not_factory_article": "04005C",
+      "actual_uuid": "be4f5d45-a963-4b76-a8ef-2c7adfbd2b10",
+      "display_name_ru": "Ikarus 280, белые колёса — охра",
+      "display_name_en": "Ikarus 280, White Wheels — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280-FOUR-LEAF",
+      "canonical_physical_prototype": "Ikarus280 articulated body, four narrow folding leaves at middle front-section door",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "four-narrow-middle-front-door-leaves",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Independent photo QA: C actually matches four-leaf body despite ambiguous retail M heading; preserve generic280 card name. Paint/white wheels/TOAZ graphics waived only for image.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005C-main-a2a20fd53b.jpg",
+        "sha256": "60e17bae3330d57501337cd27bef23517b5b060cb55014400a9a4067d0846abc",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_ochre/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/041/1024_682_1d98e13e52cf08fb758edfe663bf3a2bf/04130db3c15378bc5b3cb8ca126f0dda.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97DBDAF3EDDA",
+      "comparison_code_key_not_factory_article": "04005D",
+      "actual_uuid": "afde89e3-e3ee-4289-94ce-02a3e7af5ba1",
+      "display_name_ru": "Ikarus 280.33M — белый / зелёный",
+      "display_name_en": "Ikarus 280.33M — White / Green",
+      "actual_miniature_colour": "White / Green",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280M-BROAD-LEAF",
+      "canonical_physical_prototype": "Ikarus280.33M articulated configuration, broad-leaf middle front-section doorway",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "broad-leaf-middle-front-door-configuration",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "D actual passenger-side photo proves broad middle doorway; F/G/H share stated .33M but their pictured driver side cannot independently prove hidden door detail. Mandatory full-side factual QA before execution.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005D-1-a180eaffb6.jpg",
+        "sha256": "a13609d557c0664f63fc32e46f6174a388ad2fda2ed42ab6deb22da218869600",
+        "product_url": "https://unomag.ru/cb04005d-ikarus-280-33m-1994-1996-belo-zelenyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/2f5/3a2/f62/2f53a2f62a9716f7d187b462c371a8b8-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9254B2CD4EB1",
+      "comparison_code_key_not_factory_article": "04005E",
+      "actual_uuid": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+      "display_name_ru": "Ikarus 280 — белый",
+      "display_name_en": "Ikarus 280 — White",
+      "actual_miniature_colour": "White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280-WHITE-REVIEW",
+      "canonical_physical_prototype": "Ikarus280 plain white, passenger-door configuration unresolved",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "black-bellows",
+        "passenger-door-configuration-unproven"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "PHYSICAL_CONFIGURATION_REVIEW",
+      "grouping_basis": "Separate image review slot: only driver-side photograph; cannot choose between material four-leaf/broad-leaf passenger door configurations.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04005E-main-c0f76fa586.jpg",
+        "sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/d7b/700_430_18f996d4dc610e1a3b18ad7ab57294d1c/d7bed8630ca0a46a91bfb7f423cc8bcb.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EDE738FCD761",
+      "comparison_code_key_not_factory_article": "04005F",
+      "actual_uuid": "06c95812-e91e-49f2-84de-6037d93c0e00",
+      "display_name_ru": "Ikarus 280.33M — белый / синий",
+      "display_name_en": "Ikarus 280.33M — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280M-BROAD-LEAF",
+      "canonical_physical_prototype": "Ikarus280.33M articulated configuration, broad-leaf middle front-section doorway",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "broad-leaf-middle-front-door-configuration",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "D actual passenger-side photo proves broad middle doorway; F/G/H share stated .33M but their pictured driver side cannot independently prove hidden door detail. Mandatory full-side factual QA before execution.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005F-1-a5de07968a.jpg",
+        "sha256": "301f42ce2aa44904686c3998b7b0759cd1afd26d4b6a538fa13c195343b9bf51",
+        "product_url": "https://unomag.ru/cb04005f-ikarus-280-33m-1994-1996-belo-siniy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/52e/347/19d/52e34719d1d411205a6980ea0d706231-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B7F8AEC2FE20",
+      "comparison_code_key_not_factory_article": "04005G",
+      "actual_uuid": "68985341-e1c4-4a10-9b5c-76206c845f7e",
+      "display_name_ru": "Ikarus 280.33M — охра",
+      "display_name_en": "Ikarus 280.33M — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280M-BROAD-LEAF",
+      "canonical_physical_prototype": "Ikarus280.33M articulated configuration, broad-leaf middle front-section doorway",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "broad-leaf-middle-front-door-configuration",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "D actual passenger-side photo proves broad middle doorway; F/G/H share stated .33M but their pictured driver side cannot independently prove hidden door detail. Mandatory full-side factual QA before execution.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005G-1-ad8e09c5de.jpg",
+        "sha256": "52ad652711271a71d38ae9583ad0f5ea3e9058d903b3f6c81862b5896b4c0fc0",
+        "product_url": "https://unomag.ru/cb04005g-ikarus-280-33m-1994-1996-ohra",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/74c/b22/bbc/74cb22bbcf3d8c85d0255b6cff3f4261-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E77FE3424B98",
+      "comparison_code_key_not_factory_article": "04005H",
+      "actual_uuid": "9a4e6358-c551-41e7-952d-09ee46791b5f",
+      "display_name_ru": "Ikarus 280.33M — с маршрутной табличкой — белый / зелёный",
+      "display_name_en": "Ikarus 280.33M — with Route Sign — White / Green",
+      "actual_miniature_colour": "White / Green",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280M-BROAD-LEAF",
+      "canonical_physical_prototype": "Ikarus280.33M articulated configuration, broad-leaf middle front-section doorway",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "broad-leaf-middle-front-door-configuration",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "D actual passenger-side photo proves broad middle doorway; F/G/H share stated .33M but their pictured driver side cannot independently prove hidden door detail. Mandatory full-side factual QA before execution.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005H-1-aff8f5a125.jpg",
+        "sha256": "3965b141c876554697a077d963d022774b623c77354645769570e3b2e297e299",
+        "product_url": "https://unomag.ru/cb04005h-ikarus-280-33m-s-marshrutom-belo-zelenyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/db7/96e/17a/db796e17a1b5cee35b5dd197ab48785e-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-0A6404C68643",
+      "comparison_code_key_not_factory_article": "04005K",
+      "actual_uuid": "e115c4c1-7ef4-4c03-abe1-3878588bd2b5",
+      "display_name_ru": "Ikarus 280.33 — с регистрационными номерами — белый / серый",
+      "display_name_en": "Ikarus 280.33 — with Registration Plates — White / Grey",
+      "actual_miniature_colour": "White / Grey",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280-FOUR-LEAF",
+      "canonical_physical_prototype": "Ikarus280 articulated body, four narrow folding leaves at middle front-section door",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "four-narrow-middle-front-door-leaves",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Independent photo QA: C actually matches four-leaf body despite ambiguous retail M heading; preserve generic280 card name. Paint/white wheels/TOAZ graphics waived only for image.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04005K-1-717a0fd531.jpg",
+        "sha256": "70abdc9a0df7a1598f0aa47aea655e0bb7ed8762c21cf96981498b6efb49bc0e",
+        "product_url": "https://unomag.ru/cb04005k-ikarus-280-33-s-gos-nomerami-belo-seryy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/a16/989/072/a16989072ced800cb9b0562633af217c-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-42041002BEDB",
+      "comparison_code_key_not_factory_article": "04005W",
+      "actual_uuid": "6f6e9768-1120-46b0-9ec1-8393cc5c43e4",
+      "display_name_ru": "Ikarus 280.33 «ТольяттиАзот» — белый",
+      "display_name_en": "Ikarus 280.33 TolyattiAzot — White",
+      "actual_miniature_colour": "White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK280-FOUR-LEAF",
+      "canonical_physical_prototype": "Ikarus280 articulated body, four narrow folding leaves at middle front-section door",
+      "equipment_tags": [
+        "three-axle",
+        "articulated",
+        "four-narrow-middle-front-door-leaves",
+        "black-bellows",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Independent photo QA: C actually matches four-leaf body despite ambiguous retail M heading; preserve generic280 card name. Paint/white wheels/TOAZ graphics waived only for image.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04005W-UNOMAG-photo-1.jpg",
+        "sha256": "aca8cb3fc2a73757c19b18e9fc52ebefa19e1e4513b2bb41ac94cebef21c4178",
+        "source_page_url": "https://unomag.ru/cb04005w-ikarus-280-33-tolyattiazot-belyy",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/c23/6bf/565/c236bf565877869743fe10af719e9c34-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-40F442823621",
+      "comparison_code_key_not_factory_article": "04006A-43",
+      "actual_uuid": "4481e993-9b69-4daa-8076-2632bfb4f3be",
+      "display_name_ru": "ЗиУ-5 — аквамарин / белый",
+      "display_name_en": "ZiU-5 — Aquamarine / White",
+      "actual_miniature_colour": "Aquamarine / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04006A-43-aquamarine-main.jpg",
+        "sha256": "4f9d7e5406aa616f203f5510126e88f23aa6b9a36e4502b7ae6c3accf5c2402a",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ziu_5_aquamarine/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/f12/800_531_10f21af4af7a050b36c8dbcbe5151bda2/f12250a40882e9e4562f1a910f12026b.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CD2EBAAF7D64",
+      "comparison_code_key_not_factory_article": "04006B",
+      "actual_uuid": "15f30129-635a-49f0-9cbf-adba10029d58",
+      "display_name_ru": "ЗиУ-5 — красный / белый",
+      "display_name_en": "ZiU-5 — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006B-1-7fe61199d9.jpg",
+        "sha256": "2f14b99432c6c1c5afab0d986eee1df68306fb2ab9dc61d7f74ce174873082de",
+        "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-krasnyy-belyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/R-uOYYsL5HS69N2rpgYnjw/r/d/04006b_ziu_5_trolleybus_1961-1969_belo-krasnyy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-AC21CBF0E334",
+      "comparison_code_key_not_factory_article": "04006C",
+      "actual_uuid": "e832dd07-dae2-4880-8d30-00da5335540a",
+      "display_name_ru": "ЗиУ-5 — голубой / белый",
+      "display_name_en": "ZiU-5 — Light Blue / White",
+      "actual_miniature_colour": "Light Blue / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006C-1-60692ceae0.jpg",
+        "sha256": "f88335a4b9ae03e219d08433449a2186db0ccc5d4aa186a9db82b02e29cb0293",
+        "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-1961-1969-belyy-goluboy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/SnAVuIYIBQVjkeA64Nzeow/r/d/04006c_ziu_5_trolleybus_1961-1969_belo-goluboy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D9910E34834D",
+      "comparison_code_key_not_factory_article": "04006D",
+      "actual_uuid": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+      "display_name_ru": "ЗиУ-5 — синий / белый",
+      "display_name_en": "ZiU-5 — Blue / White",
+      "actual_miniature_colour": "Blue / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006D-1-3f679bde6b.jpg",
+        "sha256": "87ae264b5876cf9ddb9ca090b9239c656e9048af28858e794c2850901938af95",
+        "product_url": "https://avtomix143.ru/shop/product/ziu-5-trolleybus-belyy-siniy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/LZKZ0cGxmib93Z8P2NbFSA/r/d/04006d_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7207B6B2F587",
+      "comparison_code_key_not_factory_article": "04006E",
+      "actual_uuid": "21648493-4831-4dee-8d4b-00d731af1612",
+      "display_name_ru": "ЗиУ-5 — «Музейный» — синий / жёлтый",
+      "display_name_en": "ZiU-5 — Museum Livery — Blue / Yellow",
+      "actual_miniature_colour": "Blue / Yellow",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006E-1-5077870969.jpg",
+        "sha256": "0c3c9bc57ebf6e619778ca3396d114b6d98f7f00f9fb252fb3cc03c2d3e5221e",
+        "product_url": "https://unomag.ru/cb04006e-ziu-5-muzeynyy-zhelto-siniy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/edc/41a/9f4/edc41a9f44eba1d79311ec6cdd31adea-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B264F36FDF8E",
+      "comparison_code_key_not_factory_article": "04006F",
+      "actual_uuid": "5018ba26-9885-4244-a606-62e19f00ccc7",
+      "display_name_ru": "ЗиУ-5 — белый / зелёный",
+      "display_name_en": "ZiU-5 — White / Green",
+      "actual_miniature_colour": "White / Green",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006F-full-1-6ff6040d72.JPG",
+        "sha256": "a30de891003cea867c7526b944fbcb54514ee3f6abe768301d671590534fbaa2",
+        "product_url": "https://unomag.ru/cb04006f-ziu-5-trolleybus-belyy-zelenyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/381/114/885/381114885ecc8e6e5f6f1878252898dd-1020x1020.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-343187E91B6B",
+      "comparison_code_key_not_factory_article": "04006G",
+      "actual_uuid": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+      "display_name_ru": "ЗиУ-5 — синий / белый",
+      "display_name_en": "ZiU-5 — Blue / White",
+      "actual_miniature_colour": "Blue / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIU5",
+      "canonical_physical_prototype": "ZiU-5 ordinary two-door trolleybus with twin poles and roof equipment",
+      "equipment_tags": [
+        "two-folding-passenger-doors",
+        "twin-trolley-poles",
+        "roof-electrical-equipment",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary visible ZiU5 body across paint/depot/museum releases. Teal issue has poles folded, a position rather than a new prototype. Independent QA found no clear extra/removed equipment; collector-tip detail and roof wiring still require factual QA when a master is prepared.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04006G-full-1-c8d24a4b67.jpg",
+        "sha256": "5ac908d4bcdd2e23a69eaa2c6636dddf5d60c47d70a740f36dbbe3d4462d3e23",
+        "product_url": "https://unomag.ru/cb04006g-ziu-5-trolleybus-siniy-belyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/ba3/4ca/95d/ba34ca95df740fc167564863ccadbdc7-1020x733.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-694DEB56E143",
+      "comparison_code_key_not_factory_article": "04007A",
+      "actual_uuid": "eabe0f08-c653-45a5-8227-a47a25a7e4c5",
+      "display_name_ru": "Ikarus 55 — голубой / белый",
+      "display_name_en": "Ikarus 55 — Light Blue / White",
+      "actual_miniature_colour": "Light Blue / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK55",
+      "canonical_physical_prototype": "Ikarus55 rear-engine coach with forward roof spotlight",
+      "equipment_tags": [
+        "rear-engine",
+        "forward-roof-spotlight",
+        "round-front-lamps",
+        "lower-fogs"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same ordinary visible coach shape/roof lighting; blue and red miniature releases remain distinct cards.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04007A-full-1-f3b955c324.JPG",
+        "sha256": "00f5adabc9d7226b74d0bcfffa08bf556c95cdec6536089363179f0ae7ab69dd",
+        "product_url": "https://unomag.ru/cb04007a-ikarus-55-1963-1965-goluboy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/4b8/6a5/e11/4b86a5e112674962f99e1a948f5e2764-1020x616.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E0AE390FD198",
+      "comparison_code_key_not_factory_article": "04007C",
+      "actual_uuid": "8fac7e68-33ac-49c5-98ae-2e193e03b1a0",
+      "display_name_ru": "Ikarus 55.14 — белый / бордовый",
+      "display_name_en": "Ikarus 55.14 — White / Burgundy",
+      "actual_miniature_colour": "White / Burgundy",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK5514",
+      "canonical_physical_prototype": "Ikarus55.14 rear-engine coach with forward roof spotlight",
+      "equipment_tags": [
+        "55.14-source-modification",
+        "rear-engine",
+        "forward-roof-spotlight"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Conservative separate55.14 configuration; no automatic equivalence to generic55 is asserted.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04007C-full-1-c08f930aa9.JPG",
+        "sha256": "a49666ff00f86cf580437505f0541c1f7a305b9cae130bc448169d9727926cc8",
+        "product_url": "https://unomag.ru/cb04007c-ikarus-55-14-belo-bordovyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/536/f23/9cc/536f239cc04044d888914a12b1382fef-1020x766.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-13374DCFBDDA",
+      "comparison_code_key_not_factory_article": "04008",
+      "actual_uuid": "3495f407-162f-4cf0-aa13-bd72dc22c7c5",
+      "display_name_ru": "Ikarus 250.58 — белый / красный",
+      "display_name_en": "Ikarus 250.58 — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25058-PLAIN",
+      "canonical_physical_prototype": "Ikarus250.58 without rear-side venetian blind",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "ordinary-seat-finish",
+        "rear-side-window-without-blind"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Plain source photograph lacks the tangible rear-side blind present on B/C/D.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008-full-1-34c44c5a38.jpg",
+        "sha256": "e1465708f410d5ca9c982495c913eadabb5155b9d8b2b8875a280b5cd43dd825",
+        "product_url": "https://unomag.ru/cb04008-ikarus-250-58-belo-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/398/48b/3dc/39848b3dc50f1cf346e8e2c23066e543-1020x679.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-55308081C8DA",
+      "comparison_code_key_not_factory_article": "04008B",
+      "actual_uuid": "ab54eae3-8fb4-48a5-9cda-c75616f8d4cc",
+      "display_name_ru": "Ikarus 250.58 — «Интурист» — белый / красный",
+      "display_name_en": "Ikarus 250.58 — Intourist — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25058-BLIND",
+      "canonical_physical_prototype": "Ikarus250.58 with rear-side venetian blind",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "rear-side-venetian-blind",
+        "striped-seat-finish"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same pictured blind/body/equipment; Intourist, Sovtransavto and air-passenger lettering stays actual-card metadata.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008B-1-63200e1533.jpg",
+        "sha256": "c05b4bba9af0e1cc37c943f7f29877aa2a23b319d57c5ca3045233c6334974d7",
+        "product_url": "https://unomag.ru/cb04008v-ikarus-250-58-inturist-krasnyy-s-belym",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/e26/d8e/b48/e26d8eb48ad7dcb2cf489aef25c80214-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8280CEBFF22A",
+      "comparison_code_key_not_factory_article": "04008C",
+      "actual_uuid": "0b62012b-44ff-4c1e-93e5-b73d12451bf9",
+      "display_name_ru": "Ikarus 250.58 — «Совтрансавто» — белый / красный",
+      "display_name_en": "Ikarus 250.58 — Sovtransavto — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25058-BLIND",
+      "canonical_physical_prototype": "Ikarus250.58 with rear-side venetian blind",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "rear-side-venetian-blind",
+        "striped-seat-finish"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same pictured blind/body/equipment; Intourist, Sovtransavto and air-passenger lettering stays actual-card metadata.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008C-1-ec5f4a25cf.jpg",
+        "sha256": "eedfa2452a1c5f7e1cb13c430a0c47dc0c1851a4edbd95685a7d26f4a69d914c",
+        "product_url": "https://avtomix143.ru/shop/product/ikarus-250-58-sovtransavto-moskva-krasnyy-belyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/zyup2zbePEs9CXm6Ir5Ouw/r/d/04008s_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9C13674FEBBC",
+      "comparison_code_key_not_factory_article": "04008D",
+      "actual_uuid": "e633e949-0175-452f-8b8a-353da2390449",
+      "display_name_ru": "Ikarus 250.58 — «Для авиапассажиров» — белый / красный",
+      "display_name_en": "Ikarus 250.58 — For Air Passengers — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25058-BLIND",
+      "canonical_physical_prototype": "Ikarus250.58 with rear-side venetian blind",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "rear-side-venetian-blind",
+        "striped-seat-finish"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same pictured blind/body/equipment; Intourist, Sovtransavto and air-passenger lettering stays actual-card metadata.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04008D-1-c6156792ff.jpg",
+        "sha256": "b8d4789a90d94cef9694e414e9c1f1521c3ce738404e3643e88cd97cbf28694b",
+        "product_url": "https://unomag.ru/cb04008d-ikarus-250-58-dlya-aviapassazhirov-belo-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/b7b/40e/f55/b7b40ef550104b82155ce7b84e0d77f0-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-418DA8D65D6F",
+      "comparison_code_key_not_factory_article": "04009",
+      "actual_uuid": "e3ecf4fa-ee69-466a-bde7-65a8501e4677",
+      "display_name_ru": "ЛАЗ-697Е — «Турист» — белый / бирюзовый",
+      "display_name_en": "LAZ-697E — Tourist — White / Turquoise",
+      "actual_miniature_colour": "White / Turquoise",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ697E-RACK",
+      "canonical_physical_prototype": "LAZ-697E Tourist, panoramic upper glazing and forward roof rack",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "forward-roof-luggage-rack"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "All actual photos retain the same forward rack and panoramic body; Tourist/Intourist lettering and paint are not separate equipment.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04009-full-1-2cce9ee938.jpg",
+        "sha256": "6eadea2ea6c378362d76e059974328e3ce9fb0de7f81b84e0b2019d8ece629f9",
+        "product_url": "https://unomag.ru/cb04009-laz-697e-turist-1961-1963-biryuzovo-belyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/ce1/eae/450/ce1eae45087c1a68bc7cef5c79b0cf1e-1020x679.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-7513CFE5AE04",
+      "comparison_code_key_not_factory_article": "04009A",
+      "actual_uuid": "5ee97da5-1eff-4e5a-905e-55032e8fa94a",
+      "display_name_ru": "ЛАЗ-697Е — «Турист» — белый / красный",
+      "display_name_en": "LAZ-697E — Tourist — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ697E-RACK",
+      "canonical_physical_prototype": "LAZ-697E Tourist, panoramic upper glazing and forward roof rack",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "forward-roof-luggage-rack"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "All actual photos retain the same forward rack and panoramic body; Tourist/Intourist lettering and paint are not separate equipment.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04009A-1-4d710733b5.jpg",
+        "sha256": "0c9f847352c728003325daaac58ebac1303b65ae5a80d07ab2358aef8035cfbf",
+        "product_url": "https://avtomix143.ru/shop/product/laz-697e-turist-1961-1963-belyy-krasnyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/UujkzjRrFluw1U5X67eIxQ/r/d/04009a_laz_697e_turist_1961-1963_belo-krasnyy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-70710A125AAC",
+      "comparison_code_key_not_factory_article": "04009B",
+      "actual_uuid": "37f0d6e6-6ec6-4296-9972-d85a02f144e5",
+      "display_name_ru": "ЛАЗ-697Е «Турист», эмблема «Интурист» — белый / синий",
+      "display_name_en": "LAZ-697E Tourist, Intourist Emblem — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ697E-RACK",
+      "canonical_physical_prototype": "LAZ-697E Tourist, panoramic upper glazing and forward roof rack",
+      "equipment_tags": [
+        "panoramic-upper-glazing",
+        "forward-roof-luggage-rack"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "All actual photos retain the same forward rack and panoramic body; Tourist/Intourist lettering and paint are not separate equipment.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04009B-main-24d214da26.jpg",
+        "sha256": "1cf55c38c6a0cd1f707b30a67bbcb0ebf0dbe2842e5609b0894f4eb2d8cbeb7b",
+        "product_url": "https://avtomix143.ru/shop/product/laz-697e-turist-emblema-inturist-1961-1963-belyy-siniy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/ShrCNyl4m2LWkMHREXmEmw/r/d/04009v_laz_697e_turist_emblema_inturist_1961-1963_belo-siniy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9B1082CF7A62",
+      "comparison_code_key_not_factory_article": "04010-43",
+      "actual_uuid": "91050b39-958b-4fdc-8d7d-b03fee0e24c3",
+      "display_name_ru": "ЗИС-155 — бежевый / красный",
+      "display_name_en": "ZiS-155 — Beige / Red",
+      "actual_miniature_colour": "Beige / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIS155",
+      "canonical_physical_prototype": "ZiS-155 with tall central grille and three coloured roof marker lamps",
+      "equipment_tags": [
+        "tall-central-grille",
+        "two-folding-passenger-doors",
+        "three-coloured-roof-markers"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same pictured155 body/front equipment across beige-red and beige-blue finishes.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04010-43-main-0ca8a8e8bc.jpg",
+        "sha256": "b1438eef17159107224b98edd766a8eb7e2183c9c560d7ce90769209e63a3fc0",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_155_bezhevo_krasnyy/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/121/800_600_10f21af4af7a050b36c8dbcbe5151bda2/12172715bbcc29968f056facb665da68.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-74429F03A1FB",
+      "comparison_code_key_not_factory_article": "04010A",
+      "actual_uuid": "daa5d3fd-7ba4-4fdb-9987-2a24efdc8425",
+      "display_name_ru": "ЗИС-155 — бежевый / синий",
+      "display_name_en": "ZiS-155 — Beige / Blue",
+      "actual_miniature_colour": "Beige / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-ZIS155",
+      "canonical_physical_prototype": "ZiS-155 with tall central grille and three coloured roof marker lamps",
+      "equipment_tags": [
+        "tall-central-grille",
+        "two-folding-passenger-doors",
+        "three-coloured-roof-markers"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same pictured155 body/front equipment across beige-red and beige-blue finishes.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04010A-main-8241fbeb56.JPG",
+        "sha256": "9fb608088f9b90baadd4c53e4fa204074217b98ddaef809a223eef0cfc296406",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/zis_155_blue/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/1c8/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/1c8c76b6293777a98324f147fa962046.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E2780A7D6662",
+      "comparison_code_key_not_factory_article": "04013",
+      "actual_uuid": "160f27fb-9078-4bf3-9d18-ef260e8ed238",
+      "display_name_ru": "Ikarus 556.10 — белый / бордовый",
+      "display_name_en": "Ikarus 556.10 — White / Burgundy",
+      "actual_miniature_colour": "White / Burgundy",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK55610",
+      "canonical_physical_prototype": "Ikarus556.10 ordinary three-folding-door city bus",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same photographed body/equipment; Entrance/Exit print and number plates are graphics. Cyrillic comparison key preserved.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013-1-f823b7809d.jpg",
+        "sha256": "233d83da3d5f51be604682de93d0c9225b522bc22ee02446164bb08b204cc520",
+        "product_url": "https://avtomix143.ru/shop/product/ikarus-556.10-1971-belyy-s-bordovoy-polosoy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/A6e6C4iBaNvqrpNcGiIBFA/r/d/04013_ikarus_55610_1971_belyy_s_bordovoy_polosoy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2B432774E13D",
+      "comparison_code_key_not_factory_article": "04013A",
+      "actual_uuid": "c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e",
+      "display_name_ru": "Ikarus 556.10 — с номерами и указателями «Вход»/«Выход» — белый / бордовый",
+      "display_name_en": "Ikarus 556.10 — with Plates and Entrance/Exit Signs — White / Burgundy",
+      "actual_miniature_colour": "White / Burgundy",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK55610",
+      "canonical_physical_prototype": "Ikarus556.10 ordinary three-folding-door city bus",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same photographed body/equipment; Entrance/Exit print and number plates are graphics. Cyrillic comparison key preserved.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013A-1-79b849bcda.jpg",
+        "sha256": "9da8e580e4d8a3840e1f1b59ec0accbb07ee6e79e3c13684e566b184880ea5ef",
+        "product_url": "https://avtomix143.ru/shop/product/ikarus-556.10-c-nomerami-i-ukazatelyami-vkhod-vykhod-1971-belyy-s-bordovoy-polosoy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/VDNXKO_TlYxdRH6yiWIjzg/r/d/04013a_ikarus_55610_c_nomerami_i_ukazatelyami_vkhod_vykhod_1971_belyy_s_bordovoy_polosoy_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C4DF267CC27E",
+      "comparison_code_key_not_factory_article": "04013Б",
+      "actual_uuid": "94bd02d9-d1d2-4374-bb9d-c51a34ce4605",
+      "display_name_ru": "Ikarus 556.10 — белый",
+      "display_name_en": "Ikarus 556.10 — White",
+      "actual_miniature_colour": "White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK55610",
+      "canonical_physical_prototype": "Ikarus556.10 ordinary three-folding-door city bus",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "ordinary-roof"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same photographed body/equipment; Entrance/Exit print and number plates are graphics. Cyrillic comparison key preserved.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04013Б-1-2368755222.jpg",
+        "sha256": "1122b715553f56e54ae29f3e79db3385c22346ddd90bfdb20aa0dd1d4eba2209",
+        "product_url": "https://unomag.ru/cb04013b-ikarus-556-10-1971-belyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/231/6a0/62f/2316a062f154771fc34dc93d3b64e6f8-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1FB56A9FDE1B",
+      "comparison_code_key_not_factory_article": "04014A",
+      "actual_uuid": "274d3cf4-3e04-4591-9359-473836a9e249",
+      "display_name_ru": "ЛАЗ-699Р — белый / красный",
+      "display_name_en": "LAZ-699R — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ699R-ROUND",
+      "canonical_physical_prototype": "LAZ-699R round main lamps and central grille",
+      "equipment_tags": [
+        "round-main-lamps",
+        "central-grille",
+        "ordinary-coach-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Full-resolution A/C/D images show matching grille/body and wheel form; upholstery pattern and wheel finish are cosmetic.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04014A-1-c8b777e22d.jpg",
+        "sha256": "fc31b02d52e69d4f0f2d73d9a3359918f7b00d2f07c001b7415dcdf5592f6800",
+        "product_url": "https://unomag.ru/cb04014a-laz-699r-1978-2002-belo-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/a7d/b3b/544/a7db3b544299cc25af7c65183888edec-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-F26715864C91",
+      "comparison_code_key_not_factory_article": "04014B",
+      "actual_uuid": "191cec03-66b7-4808-ae60-447e1d9d830b",
+      "display_name_ru": "ЛАЗ-699Р, прямоугольные фары — белый / жёлтый",
+      "display_name_en": "LAZ-699R, Rectangular Headlamps — White / Yellow",
+      "actual_miniature_colour": "White / Yellow",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ699R-RECT",
+      "canonical_physical_prototype": "LAZ-699R rectangular main lamps with lower round fog lamps",
+      "equipment_tags": [
+        "rectangular-main-lamps",
+        "round-lower-fogs",
+        "early-front-configuration"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Actual boxed yellow and blue photographs match this front configuration, distinct from round-lamp A/C/D.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014B-UNOMAG-photo-1.jpg",
+        "sha256": "e4adb3983a3eb68d62c2fc1362edc1d235f3a3a7b2830bc60ef7d83d9a3b799d",
+        "source_page_url": "https://unomag.ru/cb04014b-laz-699r-1981-1985-belo-zheltyy",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/12d/775/2e5/12d7752e57fb27b6bb250c7fb6ee2aa9-1020x766.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D4DDECC075FF",
+      "comparison_code_key_not_factory_article": "04014C",
+      "actual_uuid": "2c682d77-ddee-4d93-8927-486d8f56ed27",
+      "display_name_ru": "ЛАЗ-699Р, круглые фары — белый / оранжевый",
+      "display_name_en": "LAZ-699R, Round Headlamps — White / Orange",
+      "actual_miniature_colour": "White / Orange",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ699R-ROUND",
+      "canonical_physical_prototype": "LAZ-699R round main lamps and central grille",
+      "equipment_tags": [
+        "round-main-lamps",
+        "central-grille",
+        "ordinary-coach-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Full-resolution A/C/D images show matching grille/body and wheel form; upholstery pattern and wheel finish are cosmetic.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014C-UNOMAG-photo-1.jpg",
+        "sha256": "b359e826c480235876d03ebbf84d7e9eb7eac41c284995286532c0400e245146",
+        "source_page_url": "https://unomag.ru/cb04014s-laz-699r-1978-2002-belo-oranzhevyy",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/a62/de4/08e/a62de408ef02d131efb04d1765acd590-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2749FD6163B4",
+      "comparison_code_key_not_factory_article": "04014D",
+      "actual_uuid": "7b1c6f56-c5a5-49d1-944c-a9083e128110",
+      "display_name_ru": "ЛАЗ-699Р, круглые фары — белый / синий",
+      "display_name_en": "LAZ-699R, Round Headlamps — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ699R-ROUND",
+      "canonical_physical_prototype": "LAZ-699R round main lamps and central grille",
+      "equipment_tags": [
+        "round-main-lamps",
+        "central-grille",
+        "ordinary-coach-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Full-resolution A/C/D images show matching grille/body and wheel form; upholstery pattern and wheel finish are cosmetic.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014D-UNOMAG_PAGE2-photo-1.jpg",
+        "sha256": "d3f7d680e326ab6e3c8c8e5a0734c7b976f05c88c3b6b5c66977deb4d103e98a",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/8af/920/de5/8af920de52dcbf096373eecdc4c157a9-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A5B9DBDE7BDB",
+      "comparison_code_key_not_factory_article": "04014E",
+      "actual_uuid": "81668a71-1182-459a-bc98-b7b8649aca1e",
+      "display_name_ru": "ЛАЗ-699Р, прямоугольные фары — белый / голубой",
+      "display_name_en": "LAZ-699R, Rectangular Headlamps — White / Light Blue",
+      "actual_miniature_colour": "White / Light Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ699R-RECT",
+      "canonical_physical_prototype": "LAZ-699R rectangular main lamps with lower round fog lamps",
+      "equipment_tags": [
+        "rectangular-main-lamps",
+        "round-lower-fogs",
+        "early-front-configuration"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Actual boxed yellow and blue photographs match this front configuration, distinct from round-lamp A/C/D.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04014E-UNOMAG-photo-1.jpg",
+        "sha256": "3f8d5efc9a595b91f30de977461b35a5af05b6fd80d8a844c7e8795b1ef1da60",
+        "source_page_url": "https://unomag.ru/cb04014e-laz-699r-1981-1985-belo-goluboy",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/c2d/81f/7bf/c2d81f7bfab49bad880942cdf0fc3cdc-1020x762.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-C0787B5E9887",
+      "comparison_code_key_not_factory_article": "04015",
+      "actual_uuid": "180a17b1-0357-472a-93b6-6f0bf71c0be1",
+      "display_name_ru": "Ikarus 260 — охра",
+      "display_name_en": "Ikarus 260 — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015-full-1-9adaa93ad5.jpg",
+        "sha256": "39642f84cdc124cdc80043b67a7075c6da2f076111814f87abccd3b648f42887",
+        "product_url": "https://unomag.ru/cb04015-ikarus-260-1973-ohra",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/0cc/0df/aca/0cc0dfacaa35e414b51f3b1d78943e95-1020x679.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-EFC9EAA726A1",
+      "comparison_code_key_not_factory_article": "04015A",
+      "actual_uuid": "514bc7c9-f62c-433a-9631-d03231995def",
+      "display_name_ru": "Ikarus 260 — оранжевый",
+      "display_name_en": "Ikarus 260 — Orange",
+      "actual_miniature_colour": "Orange",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015A-full-1-74eea1f808.JPG",
+        "sha256": "7c60cccca6cf5d710c809af6befc73fc934c835b0bb83130db3cc958c8f71fa3",
+        "product_url": "https://unomag.ru/cb04015a-ikarus-260-1973-oranzhevyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/c2e/24b/957/c2e24b9573bb0839b8c2afe82caeed89-1020x1020.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-1EB1887A8F93",
+      "comparison_code_key_not_factory_article": "04015B",
+      "actual_uuid": "5ec345d2-64fe-42f5-a5ae-84d8b380292f",
+      "display_name_ru": "Ikarus 260 «Аэрофлот» — охра",
+      "display_name_en": "Ikarus 260 Aeroflot — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04015B-main-148eb0a917.jpg",
+        "sha256": "706cb09afd32137b1c3f8b8886cdf4136571a89ec5cf0c42186d6a62895ac51e",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_260_aeroflot/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/20b/712_452_18ef126f39806f658b3e7ec7742102db4/20b26259d4c446edbb5111697cc57933.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-97BC1CFFBC8A",
+      "comparison_code_key_not_factory_article": "04015C",
+      "actual_uuid": "6d9d67e5-9e21-44b4-a577-e923447530c9",
+      "display_name_ru": "Ikarus 260 — Прибалтика — белый / красный",
+      "display_name_en": "Ikarus 260 — Baltic Livery — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015C-1-a13eb2943c.JPG",
+        "sha256": "99a81a86cbb94aaec7ebaa3043eb512de07fb6b62395d64a137736be0389640d",
+        "product_url": "https://unomag.ru/cb04015c-ikarus-260-pribaltika-1972-2002-belo-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/6e6/0ba/d4c/6e60bad4c2ea345aad5632000d6e5a47-1020x680.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E7915CBF04DA",
+      "comparison_code_key_not_factory_article": "04015D",
+      "actual_uuid": "b55d945b-65de-423f-9918-d661e761a0fe",
+      "display_name_ru": "Ikarus 260 — Венгрия — синий / белый",
+      "display_name_en": "Ikarus 260 — Hungarian Livery — Blue / White",
+      "actual_miniature_colour": "Blue / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015D-1-6740549e23.JPG",
+        "sha256": "15b8ea615f3d79022cb54badef0afe4008017a2dbcf9e2ccf0f4d30cf275f8b4",
+        "product_url": "https://unomag.ru/cb04015d-ikarus-260-vengriya-1972-2002-belo-siniy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/fc2/eb2/d78/fc2eb2d788cd86c66fe7ff297019c567-1020x680.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-2536FDD85967",
+      "comparison_code_key_not_factory_article": "04015F",
+      "actual_uuid": "87eb5bcf-3f66-46f3-b414-70d6939d32b4",
+      "display_name_ru": "Ikarus 260 — Volan — охра",
+      "display_name_en": "Ikarus 260 — Volan — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK260-ORDINARY",
+      "canonical_physical_prototype": "Ikarus260 ordinary three-folding-door city body",
+      "equipment_tags": [
+        "three-folding-passenger-doors",
+        "round-main-lamps",
+        "three-roof-hatches",
+        "ordinary-city-body"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Ordinary photographed body/configuration; Aeroflot, Baltic, Hungarian and Volan paint/graphics do not add exterior hardware. Wheel finish alone is waived.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015F-1-5e296a507e.jpg",
+        "sha256": "c2726c1795cb687cec74aec1dd2d333769fb2d2fcab0d6ffd765b0827f66f658",
+        "product_url": "https://unomag.ru/cb04015f-ikarus-260-volan-zheltyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/e70/171/575/e70171575ce5cc4b00d81a47a6813884-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-6A493E45AEB2",
+      "comparison_code_key_not_factory_article": "04015G",
+      "actual_uuid": "6255bcac-12fd-430c-8e1a-f6623d1a67f2",
+      "display_name_ru": "Ikarus 260.01 — охра",
+      "display_name_en": "Ikarus 260.01 — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK26001",
+      "canonical_physical_prototype": "Ikarus260.01 ordinary city bus, pictured configuration",
+      "equipment_tags": [
+        "260.01-source-modification",
+        "three-roof-hatches",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Conservative separate job: full opposite-side configuration equivalence to generic260 is not established here.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015G-full-1-8191df8d39.jpg",
+        "sha256": "0419aaae2b1f9799bacb8fa981a23854a12d440e0011beacbc081305d9e0ead5",
+        "product_url": "https://unomag.ru/cb04015g-ikarus-260-01-1973-ohra",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/dfc/9f0/85a/dfc9f085a04032353ce5646d963b049e-1020x1020.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-CE6946B3C334",
+      "comparison_code_key_not_factory_article": "04015H",
+      "actual_uuid": "e8cb6251-816d-4f67-992b-3fcc9b0e3712",
+      "display_name_ru": "Ikarus 260.05 — красный / белый",
+      "display_name_en": "Ikarus 260.05 — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK26005",
+      "canonical_physical_prototype": "Ikarus260.05 ordinary city bus, pictured configuration",
+      "equipment_tags": [
+        "260.05-source-modification",
+        "three-roof-hatches",
+        "round-main-lamps"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Conservative separate job: do not erase the explicitly supplied modification without adequate physical comparison.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04015H-full-1-e164c06c7e.jpg",
+        "sha256": "29589cf6fb30c255794df34b2c37af8eec82c59fe1d706a8fc1b67f4612edb8a",
+        "product_url": "https://unomag.ru/cb04015h-ikarus-260-05-1974-belo-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/361/564/e31/361564e31c4d2f16065aa964a4eaf7bb-1020x573.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-E48E44AF2670",
+      "comparison_code_key_not_factory_article": "04016",
+      "actual_uuid": "881e4944-34d7-4798-8d2a-6c25a33f5c15",
+      "display_name_ru": "ЛАЗ-695Н — белый / голубой",
+      "display_name_en": "LAZ-695N — White / Light Blue",
+      "actual_miniature_colour": "White / Light Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ695N",
+      "canonical_physical_prototype": "LAZ-695N ordinary closed-roof city bus",
+      "equipment_tags": [
+        "no-panoramic-roof-glazing",
+        "ordinary-roof-hatches",
+        "no-extra-service-hardware"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Visible roof, side glazing, nose and ordinary equipment compatible. Nikel is printed livery; fine lamp detail remains a required execution QA check.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016-full-1-1adab1aa96.jpg",
+        "sha256": "d8a9fb0574418567ae7956de8a67d743a260f8919c5be07a0f61c2c76fc903b5",
+        "product_url": "https://unomag.ru/cb04016-laz-695n-1981-belyy-goluboy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/343/4c1/dd2/3434c1dd2a4aaeade00d7c9d2cf99cf3-1020x679.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8915EDF80CFC",
+      "comparison_code_key_not_factory_article": "04016A",
+      "actual_uuid": "7c3db064-ea84-411b-9144-9c54ff4a3718",
+      "display_name_ru": "ЛАЗ-695Н — «Никель» — белый / голубой",
+      "display_name_en": "LAZ-695N — Nikel — White / Light Blue",
+      "actual_miniature_colour": "White / Light Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ695N",
+      "canonical_physical_prototype": "LAZ-695N ordinary closed-roof city bus",
+      "equipment_tags": [
+        "no-panoramic-roof-glazing",
+        "ordinary-roof-hatches",
+        "no-extra-service-hardware"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Visible roof, side glazing, nose and ordinary equipment compatible. Nikel is printed livery; fine lamp detail remains a required execution QA check.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016A-full-1-a2c8c5c611.JPG",
+        "sha256": "881c753b79e3c02ab6855f41b3dd87194f3fbfe80738a4ff4d4f50b09018441d",
+        "product_url": "https://unomag.ru/cb04016a-laz-695n-quot-nikel-quot-belyy-goluboy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/7e3/bc6/29f/7e3bc629fa513e6a64d3d76a62ccb9de-1020x1020.JPG"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-9A7FEA17C26B",
+      "comparison_code_key_not_factory_article": "04016C",
+      "actual_uuid": "1f17f05a-beef-4eac-948a-391bda6376a9",
+      "display_name_ru": "ЛАЗ-695Н — белый / красный",
+      "display_name_en": "LAZ-695N — White / Red",
+      "actual_miniature_colour": "White / Red",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LAZ695N",
+      "canonical_physical_prototype": "LAZ-695N ordinary closed-roof city bus",
+      "equipment_tags": [
+        "no-panoramic-roof-glazing",
+        "ordinary-roof-hatches",
+        "no-extra-service-hardware"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Visible roof, side glazing, nose and ordinary equipment compatible. Nikel is printed livery; fine lamp detail remains a required execution QA check.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04016C-1-ed17d76a73.jpg",
+        "sha256": "e6d84ddb8c17889e1f4ee305c63c20d9415b17f5669ff31b3db08eff8fa77041",
+        "product_url": "https://unomag.ru/cb04016c-laz-695n-1981-belyy-krasnyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/fab/a12/ef7/faba12ef72156b5901b6a79488978333-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-3EAB263E49E8",
+      "comparison_code_key_not_factory_article": "04017",
+      "actual_uuid": "af8059dd-09e5-4e61-aef5-2faccf8fb832",
+      "display_name_ru": "Ikarus 256.54 — красный / белый",
+      "display_name_en": "Ikarus 256.54 — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25654",
+      "canonical_physical_prototype": "Ikarus256.54 coach, four round main lamps",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "256.54-configuration"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Conservatively retain separately from nominal256.51 until exact physical equivalence is proved.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04017-1-091d536a1f.jpg",
+        "sha256": "c6eea129b91007dd0dae70196301b91b588d92c6d32b9352681b517b3d21a793",
+        "product_url": "https://unomag.ru/cb04017-ikarus-256-54-1985-krasno-belyy",
+        "actual_page_linked_photo_url": "https://unomag.ru/image/cache/data/products/wm/03a/417/23f/03a41723fa987752df74bb80a137c319-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-238D71468079",
+      "comparison_code_key_not_factory_article": "04017A",
+      "actual_uuid": "57d6a57f-dafe-47ea-b89f-69f7c8a8180d",
+      "display_name_ru": "Ikarus 256.51 — белый / синий",
+      "display_name_en": "Ikarus 256.51 — White / Blue",
+      "actual_miniature_colour": "White / Blue",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25651-FOUR",
+      "canonical_physical_prototype": "Ikarus256.51 coach, four round main lamps",
+      "equipment_tags": [
+        "four-round-main-lamps",
+        "glazed-front-passenger-entrance"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Actual four-lamp front must not be represented by two-lamp04017C.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04017A-UNOMAG-photo-1.jpg",
+        "sha256": "2e17f24188fa8e5795de8d2d469996509239c03e377c801a587a9bc2cfb87d14",
+        "source_page_url": "https://unomag.ru/cb04017a-ikarus-256-51-1985-belo-siniy",
+        "source_image_url": "https://unomag.ru/image/cache/data/products/wm/5a6/27b/695/5a627b695c49ffac0ae175a921497abf-1020x680.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-79D0BBEA9CD1",
+      "comparison_code_key_not_factory_article": "04017C",
+      "actual_uuid": "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1",
+      "display_name_ru": "Ikarus 256.51 — бордовый / белый",
+      "display_name_en": "Ikarus 256.51 — Burgundy / White",
+      "actual_miniature_colour": "Burgundy / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25651-TWO",
+      "canonical_physical_prototype": "Ikarus256.51 coach, two round main lamps",
+      "equipment_tags": [
+        "two-round-main-lamps",
+        "glazed-front-passenger-entrance"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Actual temporary PRÓBA plate is reproduced vehicle lettering, not proof of an unreleased scale-model sample.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04017C-1-0f20fc26b3.jpg",
+        "sha256": "e2bf8a4604d4dd7c29ee6a9cb022f6824b35632331de378a645fb7461b00834e",
+        "product_url": "https://avtomix143.ru/shop/product/ikarus-256-51-1985-belo-bordovyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/rftC5ijhCWOXkI_C8KFTUQ/r/d/04017s_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-B3560EF12866",
+      "comparison_code_key_not_factory_article": "04018D",
+      "actual_uuid": "f3d7dbfd-ab57-47da-b320-d6082f599be0",
+      "display_name_ru": "ЛиАЗ-677 — экспортный — красный / белый",
+      "display_name_en": "LiAZ-677 — Export Version — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LIAZ677-EXPORT-RECT",
+      "canonical_physical_prototype": "LiAZ-677 export front with rectangular main lamps",
+      "equipment_tags": [
+        "rectangular-main-lamps",
+        "round-lower-fogs",
+        "two-folding-passenger-doors"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Actual export-front configuration differs from677M round-headlamp issue.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04018D-1-8af676e327.jpg",
+        "sha256": "7eeba75a1310fd2ccfbad7471f2cd3c3f4a0555a8a58d2c4c997f37e8b9d9d6d",
+        "product_url": "https://avtomix143.ru/shop/product/avtobus-677-eksportnyy-krasno-belyy-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/fAaLt8dHbMhYxVGCgbcCsQ/r/d/04018d_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-D10527E6E0E7",
+      "comparison_code_key_not_factory_article": "04018F",
+      "actual_uuid": "7251eced-fd26-4693-825e-557a214de58a",
+      "display_name_ru": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+      "display_name_en": "LiAZ-677M — Bus Depot No.3 — Ocher",
+      "actual_miniature_colour": "Ocher",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LIAZ677M-ROUND",
+      "canonical_physical_prototype": "LiAZ-677M round main lamps, depot issue",
+      "equipment_tags": [
+        "round-main-lamps",
+        "two-folding-passenger-doors",
+        "no-rear-spare-assertion"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Do not assume a rear spare wheel from another677M photograph.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/normal-product-facts-only/04018F-1-4cea009358.jpg",
+        "sha256": "52e7934b663e42eac49755cbcdbea85d9e4e8f218f4e94b925d38537127bc552",
+        "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+        "actual_page_linked_photo_url": "https://avtomix143.ru/thumb/2/sp1oJ0eqLijsn4z_N49COA/r/d/04018f_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A3599E51C4E0",
+      "comparison_code_key_not_factory_article": "04019A",
+      "actual_uuid": "e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6",
+      "display_name_ru": "Ikarus 250.59 «Совтрансавто» — красный / белый",
+      "display_name_en": "Ikarus 250.59 Sovtransavto — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25059",
+      "canonical_physical_prototype": "Ikarus250.59 with raised roof ventilation equipment and two coach entrances",
+      "equipment_tags": [
+        "250.59-body",
+        "raised-roof-ventilation",
+        "front-and-rear-coach-entrances"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Both actual coach miniatures show compatible body/roof and entrance configuration; side graphics differ.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04019A-main-dc706cd7e7.jpg",
+        "sha256": "0a5c4832b31d60855c3556c0da75f792d415ceb768127e9d3c35c959192dec25",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_sovtransavto_1984_belo_krasnyy/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/be3/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/9ex1a3krkxxllr2twv1a628k3s7ivjkv.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-757A37C583F0",
+      "comparison_code_key_not_factory_article": "04019B",
+      "actual_uuid": "db50fdc1-6629-47a0-aee1-3b14c5327125",
+      "display_name_ru": "Ikarus 250.59 «Интурист» — красный / белый",
+      "display_name_en": "Ikarus 250.59 Intourist — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK25059",
+      "canonical_physical_prototype": "Ikarus250.59 with raised roof ventilation equipment and two coach entrances",
+      "equipment_tags": [
+        "250.59-body",
+        "raised-roof-ventilation",
+        "front-and-rear-coach-entrances"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Both actual coach miniatures show compatible body/roof and entrance configuration; side graphics differ.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/04019B-main-d7e3f828b8.jpg",
+        "sha256": "b5c9f16aa19ac50af2bfd5d05c60ab23b9d037eab73ba0db6a009779059e291e",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_250_59_inturist_1984_belo_krasnyy/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/ea6/1020_764_11ff741f1e017fa45fab4d99c0a98eb9e/n411say6d2o6043w5dal239eumw152zo.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-8ED50FAA8C40",
+      "comparison_code_key_not_factory_article": "CB672.00",
+      "actual_uuid": "61d75264-2d1b-4e61-9e7f-5ce9fbb189f7",
+      "display_name_ru": "ПАЗ-672М, белые двери — жёлтый",
+      "display_name_en": "PAZ-672M, White Doors — Yellow",
+      "actual_miniature_colour": "Yellow / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-PAZ672M",
+      "canonical_physical_prototype": "PAZ-672M collector-photographed body and front equipment",
+      "equipment_tags": [
+        "672M-front-plate",
+        "white-door-finish-not-equipment",
+        "correct-steering-door-sides"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Distinct M prototype/front arrangement; never reuse the rejected wrong-side historical donor.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/paz-facts-only/Classicbus672M-collector-1.jpg",
+        "sha256": "638af89ce6e5bd4980c9395f8c7813d1a407cb8c4f2b0c519b4f5e5497d09b8c",
+        "source_page_url": "https://rudiecast.wordpress.com/2010/11/30/paz-672m-classicbus-2010/",
+        "source_image_url": "https://farm5.staticflickr.com/4461/37966762406_362c25a473_c.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-C-A1D36C8508E3",
+      "comparison_code_key_not_factory_article": "CBIK55R",
+      "actual_uuid": "6472e1a2-2161-44a5-b20d-38402aa2caad",
+      "display_name_ru": "Ikarus 55 — красный / белый",
+      "display_name_en": "Ikarus 55 — Red / White",
+      "actual_miniature_colour": "Red / White",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-IK55",
+      "canonical_physical_prototype": "Ikarus55 rear-engine coach with forward roof spotlight",
+      "equipment_tags": [
+        "rear-engine",
+        "forward-roof-spotlight",
+        "round-front-lamps",
+        "lower-fogs"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "Same ordinary visible coach shape/roof lighting; blue and red miniature releases remain distinct cards.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/supplementary-physical-facts/CBIK55R-main-15fe21d0d4.jpg",
+        "sha256": "e348179595650fe5cafdb93cc38fd89f43c05cfd5b8badba5535316dab3945d3",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_55_red_white/",
+        "actual_page_linked_photo_url": "https://model-car.ru/upload/resize_cache/iblock/b13/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/b1331383bdf0dab60007bd884d975e54.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    },
+    {
+      "candidate_id": "CLASSICBUS-PHYSICAL-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "comparison_code_key_not_factory_article": "PHYS-LIAZ677M-BEIGE-YELLOW-SPARE",
+      "actual_uuid": "0b689a09-f167-42b3-9f83-0095570f6cd0",
+      "display_name_ru": "ЛиАЗ-677М, заднее запасное колесо — бежевый / жёлтый",
+      "display_name_en": "LiAZ-677M, Rear Spare Wheel — Beige / Yellow",
+      "actual_miniature_colour": "Beige / Yellow",
+      "factory_article": null,
+      "future_group_id": "CB-IMG-LIAZ677M-REAR-SPARE",
+      "canonical_physical_prototype": "LiAZ-677M photographed rear-spare-wheel configuration",
+      "equipment_tags": [
+        "round-main-lamps",
+        "rear-mounted-spare-wheel",
+        "two-folding-passenger-doors"
+      ],
+      "image_gap_reason": "NO_APPROVED_COMPATIBLE_EXISTING_DONOR",
+      "planning_status": "CONSERVATIVE_FUTURE_MASTER_JOB",
+      "grouping_basis": "One physically photographed boxed677M, not three cards for conflicting raw codes. Rear spare is physical equipment; keep separate from a donor whose rear is unproved.",
+      "actual_photo_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/pair-review-part1/04018A-AVTOMIX-photo-1.jpg",
+        "sha256": "0564470e0e4e351d03e5aae315f9c5b24b665c38d280141b437d72069c73da67",
+        "source_page_url": "https://avtomix143.ru/shop/product/avtobus-677m-s-zapasnym-kolesom-1978-bezhevyy-zheltyy-classicbus",
+        "source_image_url": "https://avtomix143.ru/thumb/2/S2hJurutUTnov1NBA2ynbw/r/d/04018a_1.jpg"
+      },
+      "image_scope": "base_vehicle",
+      "paint_and_graphics_may_differ": true,
+      "actual_miniature_fields_preserved": true,
+      "generation_authorised": false
+    }
+  ],
+  "production_mutations": false,
+  "generation": false,
+  "actual_UUID_binding": {
+    "source_ledger_sha256": "00449bf1170325481b94b05a0c09ecbf0d78c1a43698331aea022e283168c861",
+    "source_ledger_state": "ALL_APPROVED_ITEMS_PUBLISHED_PENDING_FINAL_VERIFICATION",
+    "source_owner_readback_sha256": "ae7fc5ee1aba01010a130b4abe6a8250984f2274023a9ae5f3a5d58177bbc945",
+    "source_previous51_readback_sha256": "04e587ade12829cf9bbe9b50cfaba693ce510bb39c78987b5274f526445b3792",
+    "all67_actual_published_UUIDs": true,
+    "public_final_verification_pending": true
+  },
+  "root_image_grouping_adoption": {
+    "path": "<LOCAL_HOME>/Code/scale-model-collection/work/classicbus-pilot-20261126/root-image-grouping-adoption.json",
+    "sha256": "144274b0aa7706e4908a729b77b36ae200dd610869d4a5779a22d1706c83e62d"
+  },
+  "public_derivative_final_context": {
+    "status": "PASS_PUBLIC_SCOPE",
+    "final_public_receipt_original_sha256": "9de917117bc7d8a829eb2afcbc664b7c651dcd4c5fcadd86f661e586a47c3cbc",
+    "completed_at_utc": "2026-11-26T22:22:17.786601+00:00",
+    "all67_UUIDs_publicly_verified": true,
+    "original_UUID_binding_pending_flag_is_historical_at_binding_time": true
+  }
+}

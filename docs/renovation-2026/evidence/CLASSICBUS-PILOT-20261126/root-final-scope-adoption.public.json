@@ -1,0 +1,24 @@
+{
+  "schema": "CLASSICBUS_ROOT_FINAL_SCOPE_ADOPTION_V1",
+  "at_utc": "2026-11-26T22:15:19.789Z",
+  "actual_published_cards": 67,
+  "approved_sealed_batches": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "no_generation": true,
+  "physical_article_null_row": {
+    "candidate_id": "CLASSICBUS-PHYSICAL-LIAZ677M-BEIGE-YELLOW-SPARE",
+    "batch_04_sha256": "d24291828adf9835d8cf9bc72d0125d4bd236a35b9e650c77a43f0a9c8b52df0",
+    "root_actual_3_photos_viewed": true,
+    "actual_classicbus_box_scale_1_43_and_677M_1978_base_visible": true,
+    "rear_spare_wheel_visible": true,
+    "approved_action": "CREATE_ONE_PHYSICAL_RELEASE_WITH_UNASSIGNED_RETAIL_CODES",
+    "article_number": null,
+    "A_C_A78_factory_mapping": "UNRESOLVED_NO_AUTOMERGE_OR_THREE_DUPLICATES",
+    "1978_not_release_date": true
+  },
+  "body_graphics_future_grouping": "Root editorial adoption of colour-waiver interpretation only for body-identical graphics; preserve actual miniature descriptions and physical equipment differences."
+}

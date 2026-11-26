@@ -1,0 +1,39 @@
+{
+  "schema": "CLASSICBUS_IMAGE_QUEUE_ACTUAL_UUID_BINDING_V1",
+  "status": "PASS67_ACTUAL_UUIDS_CSV_JSON_GROUPS",
+  "at_utc": "2026-11-26T22:17:19.423828+00:00",
+  "preserved_original_sealed_versions": [
+    {
+      "original_name": "image-needed-mapping.json",
+      "preserved_name": "image-needed-mapping-v1-sealed.json",
+      "sha256": "c2cba7a0718d48c990a5eed7e631a28b1f5a7796c5800f42058557f2587a8af4"
+    },
+    {
+      "original_name": "image-needed-queue.csv",
+      "preserved_name": "image-needed-queue-v1-sealed.csv",
+      "sha256": "923293cfd360e2d3154932e6e382a91743fce97163b090ba5c08463823b8c4b1"
+    },
+    {
+      "original_name": "image-needed-queue-validation.json",
+      "preserved_name": "image-needed-queue-validation-v1-sealed.json",
+      "sha256": "3f2e060d5085eb5202884a0bc7b9d7844052f79d800ad237c01ffe2e32f919a7"
+    }
+  ],
+  "source_ledger_sha256": "00449bf1170325481b94b05a0c09ecbf0d78c1a43698331aea022e283168c861",
+  "source_owner_readback_sha256": "ae7fc5ee1aba01010a130b4abe6a8250984f2274023a9ae5f3a5d58177bbc945",
+  "actual_UUIDs": 67,
+  "grouping_unchanged": true,
+  "job_counts_unchanged": true,
+  "production_mutations": false,
+  "ledger_or_sealed_batches_modified": false,
+  "final_outputs": [
+    {
+      "path": "image-needed-mapping.json",
+      "sha256": "87d53d20660d30f1a77adefba3c7416a28a2c722733f6f16223613c2815e5b86"
+    },
+    {
+      "path": "image-needed-queue.csv",
+      "sha256": "681c657e8c8ca8032ae53261a3ee5e1a1ce785f5949e5df921da3d263035ea53"
+    }
+  ]
+}

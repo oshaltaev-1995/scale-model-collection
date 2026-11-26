@@ -1,0 +1,403 @@
+{
+  "schema": "ist-additional-six-live-review-v1",
+  "at_utc": "2026-11-26T20:31:50.506792+00:00",
+  "status": "PASS_ALL_SIX_CREATE_ELIGIBLE_AFTER_LIVE_DEDUP",
+  "method": {
+    "source_pages": "8 bounded localHTTP200 HTML captures withSHA256; websearch/open used to corroborate live public article records.",
+    "photos": "11 successfully retrieved actual page-linked image bodies inspected withview_image. Failed105 collector-proxyphoto explicitly recorded, not inspected or relied on.",
+    "rights": "External pixels used only for factual identity verification. No uploads, reuse as product assets, generation or production changes.",
+    "limitations": "Retail/collector evidence is not asserted to be a new official manufacturer listing. Historical/current stock status does not date manufacturing. Live production dedup is outside this subtask."
+  },
+  "totals": {
+    "candidates": 6,
+    "create": 6,
+    "hold": 0,
+    "source_html_captures": 8,
+    "successful_photo_bodies": 11,
+    "photo_bytes": 1013019,
+    "failed_photo_fetches": 1,
+    "production_writes": 0,
+    "generated_images": 0,
+    "uploaded_images": 0
+  },
+  "rows": [
+    {
+      "article": "IST029",
+      "recommendation": "CREATE",
+      "prototype_model": "Trabant P50 Limousine",
+      "body_type": "two-door saloon",
+      "colour_name": "Бежевый с тёмно-красным",
+      "suggested_title_en": "Trabant P 50 Limousine",
+      "suggested_title_ru": "Трабант P 50, седан",
+      "release_evidence": "Archived retailer page identifies IST029, IST,1:43; article-linked photo shows a completed two-tone miniature. This is evidence beyond a historical announcement.",
+      "visual_observations": [
+        "Cream/beige roof and lower body; dark red/burgundy bonnet and upper body.",
+        "Closed two-door saloon; not a P50 Kombi estate."
+      ],
+      "source_record": {
+        "article": "IST029",
+        "url": "https://scalecar.ru/models/ist-trabant-p50-limousine-1958-red-beige.html",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST029.html",
+        "http_status": 200,
+        "bytes": 215066,
+        "sha256": "fda3ec545b5065e4edafcdcf0d6fc13617127315efbbb90cadd25826cab8bee1",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "reuse_requirement": "Matching P50 saloon body; colour differences alone do not prevent reuse under owner policy.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST029",
+          "source_page_url": "https://scalecar.ru/models/ist-trabant-p50-limousine-1958-red-beige.html",
+          "url": "https://content.scalecar.ru/clipart/369/e38eZ0dkjQbIOZ3U-41.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST029-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 32585,
+          "sha256": "f1f0cc4911966083ed76db4e1fe4511ba4ddf996c7e4e5989e0dceece76019fe",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        }
+      ],
+      "visual_photos_viewed": 1,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    },
+    {
+      "article": "IST030",
+      "recommendation": "CREATE",
+      "prototype_model": "Wartburg 353 W Trans",
+      "body_type": "two-door pickup with rear cargo canopy",
+      "colour_name": "Песочно-жёлтый, светло-серый тент",
+      "suggested_title_en": "Wartburg 353 W Trans pickup with canopy",
+      "suggested_title_ru": "Вартбург 353 W Trans, пикап с тентом",
+      "release_evidence": "Exact retailer article IST030 and an original boxed miniature with IST030 and1:43 visible establish a physical release.",
+      "visual_observations": [
+        "Sand/yellow cab and pickup bed; tall light-grey cargo canopy.",
+        "Original IST display packaging and item code IST030 are legible in the second photo."
+      ],
+      "source_record": {
+        "article": "IST030",
+        "url": "https://automodelle-hoeing.de/online-shop/produktarchiv/9976/wartburg-353-w-trans-zweituerig-pick-up-mit-plane-baujahr-1977-modell-1975-1988-sandgelb-plane",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST030.html",
+        "http_status": 200,
+        "bytes": 236056,
+        "sha256": "5acffaba91d318b0dabc64a3e25aefe568e8c4705e11e10f40e674e667569b79",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "reuse_requirement": "Must match a canopy-equipped353Trans pickup; a saloon, estate or bare open-bed pickup is not an automatic match.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST030",
+          "source_page_url": "https://automodelle-hoeing.de/online-shop/produktarchiv/9976/wartburg-353-w-trans-zweituerig-pick-up-mit-plane-baujahr-1977-modell-1975-1988-sandgelb-plane",
+          "url": "https://automodelle-hoeing.de/media/40/48/2a/1731507180/6734b3ec9ed75_35376.jpg?ts=1731507180",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST030-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 16389,
+          "sha256": "6494f19ad5debc2e56397f488001afddc12ce3a977edf68758f716dec6e12662",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST030",
+          "source_page_url": "https://automodelle-hoeing.de/online-shop/produktarchiv/9976/wartburg-353-w-trans-zweituerig-pick-up-mit-plane-baujahr-1977-modell-1975-1988-sandgelb-plane",
+          "url": "https://automodelle-hoeing.de/media/a5/08/16/1731507182/6734b3eeae81d_35381.jpg?ts=1731507182",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST030-photo-2.jpg",
+          "http_status": 200,
+          "bytes": 149104,
+          "sha256": "2f781662bc0ac1fdaa74f726ddaf32349ce464f0058172ca7367be5b1f6086fd",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        }
+      ],
+      "visual_photos_viewed": 2,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    },
+    {
+      "article": "IST031",
+      "recommendation": "CREATE_WITH_UNCERTAIN_YEAR_OMITTED",
+      "prototype_model": "Москвич-400-420А",
+      "body_type": "four-door open-roof cabriolet with fixed side-window frames",
+      "colour_name": "Бежевый",
+      "suggested_title_en": "Moskvitch 400-420A cabriolet",
+      "suggested_title_ru": "Москвич-400-420А, кабриолет",
+      "release_evidence": "Live retailer article IST031, IST,1:43 has two inspected photos of a completed miniature on its display base.",
+      "visual_observations": [
+        "Beige/ivory400-series open-roof cabriolet, with all side-window frames retained.",
+        "Folded black softtop behind rear seats; external rear spare wheel."
+      ],
+      "source_record": {
+        "article": "IST031",
+        "url": "https://modelavto.ru/shop/1024897/desc/moskvich-400-kabriolet-1947",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST031.html",
+        "http_status": 200,
+        "bytes": 68339,
+        "sha256": "a4bc78ec9d3ee31c28678660da2d583faad49bf85fd21b26ba8fb466866b6f7d",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "source_url_correction": {
+        "intake_csv_url": "https://www.modelcarsheritage.ru/model/ist-models2.php",
+        "source_report_url": "https://www.modelcarsheritage.ru/model/ist-models3.php",
+        "direct_web_read_status": "403; not relied on as a fresh captured page",
+        "replacement_live_evidence_url": "https://modelavto.ru/shop/1024897/desc/moskvich-400-kabriolet-1947"
+      },
+      "uncertain_fields": {
+        "model_year": null,
+        "reason": "Retailer supplied1947, historical registers1949. Neither exact-year claim is required to identify this release; omit instead of choosing."
+      },
+      "reuse_requirement": "Requires400-420A cabriolet body with open roof and retained side-window frames;400/401 closed sedan is not suitable.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST031",
+          "source_page_url": "https://modelavto.ru/shop/1024897/desc/moskvich-400-kabriolet-1947",
+          "url": "https://modelavto.ru/_sh/10248/1024897.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST031-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 61684,
+          "sha256": "65bc4cf19a1ae597c66483e53adbb11a12110b123a3f200a5cfdfba3db16638c",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST031",
+          "source_page_url": "https://modelavto.ru/shop/1024897/desc/moskvich-400-kabriolet-1947",
+          "url": "https://modelavto.ru/_sh/10248/1024897_1.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST031-photo-2.jpg",
+          "http_status": 200,
+          "bytes": 62864,
+          "sha256": "7fc516253a740b42f4c6f82e054467df1f8b44f0ca3c6181518a740b072b3cb6",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        }
+      ],
+      "visual_photos_viewed": 2,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    },
+    {
+      "article": "IST036",
+      "recommendation": "CREATE",
+      "prototype_model": "EMW327 Cabriolet",
+      "body_type": "open two-door cabriolet",
+      "colour_name": "Чёрный со светло-жёлтым",
+      "suggested_title_en": "EMW 327 cabriolet",
+      "suggested_title_ru": "EMW 327, кабриолет",
+      "release_evidence": "Archived retailer exact article IST036, ISTModels,1:43 has photographed finished miniatures and a dated2011 customer comment; no manufacturing date is inferred from the comment.",
+      "visual_observations": [
+        "Open327 cabriolet with black bonnet/fenders and yellow side panels.",
+        "Folded black softtop and yellow seats; not a closed coupé."
+      ],
+      "source_record": {
+        "article": "IST036",
+        "url": "https://ritmonexx.ru/product/emw-327-cabriolet-1955-black-and-light-yellow-4383",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST036.html",
+        "http_status": 200,
+        "bytes": 408544,
+        "sha256": "f403997c11fd9ddc0f9156ce8d23e92249c63c188778f3e93b84a964891d5c49",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "reuse_requirement": "Open327 cabriolet donor; do not substitute a closed327 coupé solely because the model number matches.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST036",
+          "source_page_url": "https://ritmonexx.ru/product/emw-327-cabriolet-1955-black-and-light-yellow-4383",
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/emw-327-cabriolet-1955-black-and-light-yellow-4383.jpg?5db4f74ecb3505edc4d38616f7bff129",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST036-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 16106,
+          "sha256": "1ba5b8d101f95655d20e883eef604c68b21198c99dbf0d57b46f857d88a1bace",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST036",
+          "source_page_url": "https://ritmonexx.ru/product/emw-327-cabriolet-1955-black-and-light-yellow-4383",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/emw-327-cabriolet-1955-black-and-light-yellow-4383-2.jpg?5db4f74ecb3505edc4d38616f7bff129",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST036-photo-2.jpg",
+          "http_status": 200,
+          "bytes": 13733,
+          "sha256": "05d96cfb0801401351e1b88b644d1435b173c5ce58cf3487e2511ff1e0985de6",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        }
+      ],
+      "visual_photos_viewed": 2,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    },
+    {
+      "article": "IST105",
+      "recommendation": "CREATE_WITH_PHOTO_CONFIRMED_BLUE_COLOUR",
+      "prototype_model": "Москвич-408Э",
+      "body_type": "four-door saloon with four round headlights and roof rack",
+      "colour_name": "Голубой",
+      "suggested_title_en": "Moskvitch 408E, four headlights, roof rack",
+      "suggested_title_ru": "Москвич-408Э, четыре фары и багажник на крыше",
+      "release_evidence": "Live exact retailer article IST105 and a finished miniature photographed on its IST display base confirm the release. Multiple independent registers describe the same article as blue.",
+      "visual_observations": [
+        "The actual retailer photo shows a blue body, four round headlights and a metal roof rack.",
+        "Scalecar title says dark grey, conflicting with its own clearly blue photograph."
+      ],
+      "source_record": {
+        "article": "IST105",
+        "url": "https://scalecar.ru/models/ist-moskvich-408e-1966-4-fary-temno-seryi-ist105.html",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST105.html",
+        "http_status": 200,
+        "bytes": 226960,
+        "sha256": "e098355331e1c4ec6031e700c67cec719f2699227ca6a536270c2e1203934d39",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "corroboration_source": {
+        "article": "IST105-collector",
+        "url": "https://tinycarsgamas43.wordpress.com/moskovich/",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST105-collector.html",
+        "http_status": 200,
+        "bytes": 128613,
+        "sha256": "42973927fa1b2130a594dd2f8ce76cf34931ea3c3badec2a4ae1d5d27b5211c3",
+        "content_type": "text/html; charset=UTF-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "source_url_correction": {
+        "intake_csv_url": "https://www.modelcarsheritage.ru/model/ist-models2.php",
+        "source_report_url": "https://www.modelcarsheritage.ru/model/ist-models4.php",
+        "validation": "The corrected page is indexed with exact IST105 blue four-headlight entry; direct web open returned403. Use captured retail photo as primary observation."
+      },
+      "colour_conflict_policy": "Preserve blue as supported by the actual photo and other article records. Keep the contradictory grey raw title in provenance; do not create an extra grey article from this text discrepancy.",
+      "reuse_requirement": "Must match four-headlight408E and roof-rack treatment. Two-headlight408 or no-rack body is not automatically eligible.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST105",
+          "source_page_url": "https://scalecar.ru/models/ist-moskvich-408e-1966-4-fary-temno-seryi-ist105.html",
+          "url": "https://content.scalecar.ru/clipart/7881/Y91UZrZDotfXH3g2-73.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST105-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 279846,
+          "sha256": "5e71ea2a6eda22ca1b6dd4194db1557acd64dc7392863cde158fa7ef92b63314",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST105-collector",
+          "url": "https://i0.wp.com/static.carmodel.com/photos/55171.jpg",
+          "status": "FETCH_FAILED",
+          "error_type": "HTTPError"
+        }
+      ],
+      "visual_photos_viewed": 1,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    },
+    {
+      "article": "IST299",
+      "recommendation": "CREATE",
+      "prototype_model": "EMW340-2 Taxi",
+      "body_type": "four-door saloon taxi",
+      "colour_name": "Чёрный",
+      "suggested_title_en": "EMW 340-2 Taxi",
+      "suggested_title_ru": "EMW 340-2, такси",
+      "release_evidence": "Retail photo has IST299,1953 andEMW340-2Taxi visibly printed on the IST display plinth; independent owner photographs corroborate the physical model.",
+      "visual_observations": [
+        "Black saloon with circumferential black-and-white taxi checker strip and pale wheels.",
+        "No roof-mounted taxi sign is visible in the three inspected views; do not invent one."
+      ],
+      "source_record": {
+        "article": "IST299",
+        "url": "https://unomag.ru/ist299-emw-340-2-amp-quot-taxi-amp-quot-1953-black",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST299.html",
+        "http_status": 200,
+        "bytes": 421750,
+        "sha256": "3452488932a7939bbb19472bb3c021fca4f77d87375c2ab9f04c66860e67832b",
+        "content_type": "text/html; charset=utf-8",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "corroboration_source": {
+        "article": "IST299-collector",
+        "url": "https://ostmodellauto-freak.de/emw-340-taxi.html",
+        "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST299-collector.html",
+        "http_status": 200,
+        "bytes": 98522,
+        "sha256": "8abfbca5c604a6c23c0bee8ff9d9c215079db3d4e48358fb6d639caa7867dc3d",
+        "content_type": "text/html",
+        "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      "reuse_requirement": "Correct340-2 saloon body; assess exact taxi equipment. Checker paint alone is covered by owner colour policy, but extra roof signs must not be invented.",
+      "scale": "1:43",
+      "manufacturer_existing_uuid": "36be965d-6008-5df4-9d2c-872123272b57",
+      "source_tier": "C_RETAIL_OR_COLLECTOR_LIVE_PHYSICAL_RELEASE_EVIDENCE",
+      "official_current_153_index_membership": false,
+      "photos": [
+        {
+          "article": "IST299",
+          "source_page_url": "https://unomag.ru/ist299-emw-340-2-amp-quot-taxi-amp-quot-1953-black",
+          "url": "https://unomag.ru/image/cache/data/products/ed3/3a3/a40/ed33a3a402168afbe4f2e0508e107fa1-680x503.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST299-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 270371,
+          "sha256": "deaf71ba52704c6f72a7b0ca26b662d4517c5b6191544a355225babb331f815a",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST299-collector",
+          "source_page_url": "https://ostmodellauto-freak.de/emw-340-taxi.html",
+          "url": "https://ostmodellauto-freak.de/images/L1100889.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST299-collector-photo-1.jpg",
+          "http_status": 200,
+          "bytes": 55340,
+          "sha256": "1f9ccc6643214f305aab6550838652380208c3157e39827ecb8bc35fc0f1d2ef",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        },
+        {
+          "article": "IST299-collector",
+          "source_page_url": "https://ostmodellauto-freak.de/emw-340-taxi.html",
+          "url": "https://ostmodellauto-freak.de/images/L1100890.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/IST299-collector-photo-2.jpg",
+          "http_status": 200,
+          "bytes": 54997,
+          "sha256": "5ae9a59c7183b9f66b398dbf46f556d1bbc3baa798d1b245a56f9ee8d3dda97f",
+          "role": "FACTUAL_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+        }
+      ],
+      "visual_photos_viewed": 3,
+      "production_preconditions": [
+        "Fresh same-manufacturer article dedup before create.",
+        "Use existingISTmanufacturer UUID; preserve unrelatedUUIDs.",
+        "Keep precise release dates unset; no dates inferred from archived availability/customer comments."
+      ]
+    }
+  ],
+  "source_manifest": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/source-manifest.json",
+  "source_manifest_sha256": "8ee495fde4e8c136ecd3812a838134d70f242291172e75fde198d104922bf21f",
+  "image_manifest": "{repository}/work/ist-models-pilot-20261126/additional-six-factual/image-source-manifest.json",
+  "image_manifest_sha256": "8554636cc3f152cfbd33fd0a6e86f8e3f44212c0e34674c341088063386a7177"
+}

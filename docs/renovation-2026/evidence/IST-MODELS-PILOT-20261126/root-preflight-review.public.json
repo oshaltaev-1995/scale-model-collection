@@ -1,0 +1,22 @@
+{
+  "schema": "ist150-root-preflight-v1",
+  "at_utc": "2026-11-26T20:33:12.769417+00:00",
+  "status": "PASS_AUTHORING_SCOPE",
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "publication_plan_snapshot_sha256": "97bcfe10a7446432e6575f98cc5a08084c3c7ebe0f9c5083655205d48a9b4507",
+  "present": 0,
+  "new": 150,
+  "alias_only_new_records": 0,
+  "hold_within_150_after_root_and_independent_research": 0,
+  "secondary_hold_excluded": 40,
+  "scale_1_18_excluded": 9,
+  "needs_media_at_authoring_start": 150,
+  "media_compatibility_audit_in_parallel": true,
+  "existing_uuid_preservation": true,
+  "all_state_ist_zero_confirmed_by_owner_ui": true,
+  "nine_identity_conflicts_reviewed": "conflict-review-root-five.json + conflict-review-039-083-189R-293R.json",
+  "additional_six_live_receipt": "additional-six-live-review.json",
+  "colour_only_image_difference_allowed_by_explicit_current_user": true,
+  "authoring_route": "Normal authenticated Owner UI; one atomic save then explicit publish percard; record actual UUID before any next action/retry",
+  "generation_allowed": false
+}

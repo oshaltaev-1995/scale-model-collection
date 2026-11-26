@@ -1,0 +1,79 @@
+{
+  "schema": "ist-root-livery-only-media-adoption-v1",
+  "at_utc": "2026-11-26T20:52:28.416529+00:00",
+  "decision": "ADOPT_BASE_VEHICLE_REUSE_FOR_FIVE_LIVERY_ONLY_CASES_AFTER_NATIVE_LINEAGE_CHECK",
+  "codes": [
+    "IST093",
+    "IST118",
+    "IST299",
+    "IST016",
+    "IST040"
+  ],
+  "publication_scope": "prototype_illustration/base_vehicle",
+  "policy_basis": "Current explicit owner instruction permits colour-independent reuse of matching prototype; root editorial interpretation covers decorative checker/police graphics when reviewed photographs show no additional physical equipment. This does not authorize different bodies/equipment.",
+  "owner_did_not_explicitly_name_livery_waiver": true,
+  "root_interpretation_disclosed": true,
+  "actual_ist_item_facts_unchanged": true,
+  "media_note_ru": "Иллюстрация базового автомобиля. Окраска и надписи на изображении могут отличаться от миниатюры IST Models; точное служебное оформление этой иллюстрацией не подтверждается.",
+  "media_note_en": "Base-vehicle illustration. Paint and markings may differ from the IST Models miniature; its exact service livery is not depicted.",
+  "reviewed_features": {
+    "IST093": "Same closed ZIS110 saloon; actualtaximiniature hascheckerstripe; no roofsign visible.",
+    "IST118": "Same closedshort-wheelbaseVAZ2121Niva three-door body; no roofbeacon visible in actualofficialphoto; policegraphicsdiffer.",
+    "IST299": "Same closedEMW3402four-door saloon; taxi checkers/no visible roofsign; sourceplinthconfirmsIST299.",
+    "IST016": "Actual800x509officialphoto viewedbyroot: sameEMW3402closedfourdoorsaloon, entirevisible roofhasNO beacon orsign; policelettering/bodypaint/whitewheels differ. Windscreenroundpermit isdecoration, notadditionalphysicalequipment.",
+    "IST040": "Rootviewedactualofficialfront/side800x509photographs+ownacceptedNAP469native. Softcanvasroofwithhooks,rearwindow; matchingordinary469body andno visibleexteriormedicalequipment/beacon. Redcross/roofpaint differ; medicalinteriornotassertedbybaseillustration."
+  },
+  "actual_images_visually_viewed_by_root": [
+    {
+      "article": "IST093",
+      "path": "media-audit-facts-only/FACTS-ONLY-IST093.jpg",
+      "sha256": "bc3e441584e9373dcbc5170c99ba9b8a6ddd1cfee611e75b3a8dde6fcc55c54e"
+    },
+    {
+      "article": "IST093",
+      "path": "media-audit-public/c008b112-9c79-4406-a582-bd2a559a823c.webp",
+      "sha256": "15e861c8436f0f2267241d63d84e5315635d39c959ded063a81153e570e09e8b"
+    },
+    {
+      "article": "IST118",
+      "path": "media-audit-facts-only/FACTS-ONLY-IST118.jpg",
+      "sha256": "3bcf961b4b62cfe67f5b5efb29c5384283b7c9c58ee66f8605379c0a02c79794"
+    },
+    {
+      "article": "IST118",
+      "path": "media-audit-public/c645c092-e88c-4b85-b02b-2e1f4a5238a2.webp",
+      "sha256": "498074a19b329cec5b0012c789ac778af7871ebe3649c7b33480524674db0ea8"
+    },
+    {
+      "article": "IST299",
+      "path": "additional-six-factual/IST299-photo-1.jpg",
+      "sha256": "deaf71ba52704c6f72a7b0ca26b662d4517c5b6191544a355225babb331f815a"
+    },
+    {
+      "article": "IST299",
+      "path": "media-audit-public/485a733a-af68-4cc8-86dd-ec4ce72df778.webp",
+      "sha256": "b2f48cbf817f73230f30ec2c8df886b36deb8bef282ef6d9a8f17ac15e07db46"
+    },
+    {
+      "article": "IST016",
+      "path": "future-grouping-facts-only/IST016-facts.jpg",
+      "sha256": "32711859e51ccda9ab286eefb4ad84b8b1a507e49520568c1a4f98f93c10d6f5"
+    },
+    {
+      "article": "IST040",
+      "path": "final-three-facts-only/IST040-1-800x509.jpg",
+      "sha256": "86d899256be214811def2141593332bb43f113a301ff349b36cb3f4e90ceef70"
+    },
+    {
+      "article": "IST040",
+      "path": "final-three-facts-only/IST040-2-800x509.jpg",
+      "sha256": "3fcd93d830d3cbf512c158c0aa54addde577353233598077c1ddd043344260c3"
+    }
+  ],
+  "generation_calls": 0,
+  "production_uploads_performed_by_this_review": false,
+  "must_still_verify_exact_native_PNG_and_owner_publication_per_target": true,
+  "additional_IST016_adopted_at_utc": "2026-11-26T21:07:05.557315+00:00",
+  "additional_IST040_adopted_at_utc": "2026-11-26T21:16:13.440777+00:00",
+  "independent_final_three_receipt": "final-three-media-review.json"
+}

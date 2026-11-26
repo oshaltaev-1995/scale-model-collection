@@ -1,0 +1,232 @@
+{
+  "schema": "IST_FUTURE_IMAGE_GROUP_INDEPENDENT_LOCAL_PHOTO_REVIEW_V1",
+  "at_utc": "2026-11-26T20:57:46.802040+00:00",
+  "scope": "Read-only official HTTPS GET and local factual references; no new generation/publication/upload",
+  "owner_paint_difference_override_preserved": true,
+  "rows": [
+    {
+      "pair": [
+        "IST189R",
+        "IST293R"
+      ],
+      "decision": "SAME_VISIBLE_PHYSICAL_BODY_EQUIPMENT_GROUP_CONFIRMED",
+      "observations": "All three actual official views per model inspected: same tall cab-over camper shell, roof mouldings, left cab/body glazing and window positions, rear door/window, wheels and bumper geometry. Different base paint, stripes and frame/bumpers paint are covered by owner paint-only policy. Keep separate release cards and actual paint metadata.",
+      "scope": "Future own illustration grouping; never upload foreign photos. No existing camper illustration approved by this receipt."
+    },
+    {
+      "pair": [
+        "IST003",
+        "IST077"
+      ],
+      "decision": "VISIBLE_PANEL_VAN_BODY_COMPATIBLE_REVIEW_LIMIT_SMALL077_VIEW",
+      "observations": "Both shown with closed unglazed cargo sides and ordinary low roof; no visible added roof hardware. MINOL markings and red/yellow are paint. IST077 supplied photo is only246x157; one front-left view cannot conclusively inspect fine grille/rear details. Safe broad body family, exact future shared-image group should receive larger detail confirmation."
+    },
+    {
+      "pair": [
+        "IST078",
+        "IST079"
+      ],
+      "decision": "SAME_VISIBLE_AMBULANCE_BODY_BUT_FINAL_EQUIPMENT_CHECK_PENDING",
+      "observations": "Both have same low-roof glazed ambulance body and same visible left-side window pattern. Front roof beacon visible on both. IST078 clearly shows front and rear roof beacons; the small157px IST079 view does not conclusively establish rear beacon geometry. Do not silently drop the rear beacon or treat a plain minibus as interchangeable."
+    },
+    {
+      "pair": [
+        "IST008",
+        "IST046"
+      ],
+      "decision": "UNVERIFIED_NO_LOCAL_PHOTOS_FOUND",
+      "observations": "No actual local photos found for this pair; do not infer identical body/equipment from title or paint-only waiver."
+    },
+    {
+      "pair": [
+        "IST051",
+        "IST053"
+      ],
+      "decision": "UNVERIFIED_NO_LOCAL_PHOTOS_FOUND",
+      "observations": "No actual local photos found for this pair; do not infer identical body/equipment from title or paint-only waiver."
+    },
+    {
+      "pair": [
+        "IST295MR",
+        "IST296MR"
+      ],
+      "decision": "SAME_VISIBLE_BODY_AND_ROOF_TENT_EQUIPMENT_GROUP_CONFIRMED",
+      "observations": "All3 actual official views each inspected800x509. Same early3-door Niva front/grille/headlamp configuration, rear glazing/lamps, roof-rack platform, forward support struts, erected rectangular roof tent with same side-window/front/rear flap geometry. Body/tent/wheel paint differs(red/olive vsdarkgreen/tan; white vsmetallic wheel appearance). No different tent or additional equipment found. Keep actual paint metadata and separate article cards.",
+      "coverage_limit": "This is same visible base body/equipment grouping for a future own prototype illustration, not an exact miniature-colour image or original-asset reuse approval."
+    },
+    {
+      "pair": [
+        "IST297MR",
+        "IST298MR"
+      ],
+      "decision": "SAME_VISIBLE_BARKAS_CAMPER_BODY_EQUIPMENT_GROUP_CONFIRMED",
+      "observations": "Actual page-linked800x509 front-left photo each inspected. Same B1000 cab-over camper superstructure, raised overcab sleeping pod/front windows, matching left-side window/vent arrangement and blue-pattern curtains, roof perimeter rack, fascia and wheel positions. Brown versus yellow bands/cab are paint differences.",
+      "coverage_limit": "Onlyone actual detail photo per product is exposed on each official page; rear/right-side details are not independently pictured. Same visible physical body/equipment is supported, but not a claim to inspect unseen rear/right geometry."
+    },
+    {
+      "pair": [
+        "IST055",
+        "IST058"
+      ],
+      "decision": "UNVERIFIED_NO_LOCAL_PHOTOS_FOUND",
+      "observations": "Source titles alone do not prove identical body/equipment. No grouping approval. EMW ordinary estate versus ambulance especially needs actual roof/beacon/medical-equipment review."
+    },
+    {
+      "pair": [
+        "IST021",
+        "IST076"
+      ],
+      "decision": "REJECT_SHARED_IMAGE_GROUP_DIFFERENT_VISIBLE_PHYSICAL_CONFIGURATION",
+      "observations": "Actual800x509 views inspected. IST021 white vehicle shows a blank area immediately behind cab plus two rear side windows and smooth road tyres, no obvious raised front roof vent. IST076 Post of Russia vehicle shows narrow window immediately behind cab, larger middle window, solid rear side panel, a prominent raised front roof vent and coarse tread tyres. Paint/livery waiver does not cover this glazing/roof/tyre configuration difference. Source generic39625 naming is insufficient to merge."
+    }
+  ],
+  "visually_inspected_files": [
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST003.jpg",
+      "sha256": "cf656b2e1e35a292e3fb3175fee56dbedacc9063079f59d80fc9184196df2cd8"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST077.jpg",
+      "sha256": "dfd4b0b80d196a277ce2ce1066fce6049817478e3526a9f014f9d2abce316547"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST078.jpg",
+      "sha256": "8d16539f7a97f593005280a8174660153fce70a542533b7ea70cd3bc023c935f"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST079.jpg",
+      "sha256": "40b31d60d94cd078458819d4e1a29a25d4d2925b09689635d58ac7f379019d18"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST189R-1-800x509.jpg",
+      "sha256": "8702cee154ab024484a581408d6cfed8149e68c45db89d22d7639bf462ed599e"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST189R-2-800x509.jpg",
+      "sha256": "8798fe28987ae90a81313ccf1dbf32a935bea6458575807978d608a9764be034"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST189R-3-800x509.jpg",
+      "sha256": "a0fdb44fe551d50c1a2384a9ffc6fa5610e5ad4954277c11862f15c37027c0a2"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST293R-1-800x509.jpg",
+      "sha256": "b54fde2bf93fae6859be86498c46af1fcdbff498d08ffb609103d45cb4917cda"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST293R-2-800x509.jpg",
+      "sha256": "eaf8e77da51109bdee38785088b448c855846a528245a5cf6b1945b3f473a31c"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/conflict-factual-images/IST293R-3-800x509.jpg",
+      "sha256": "b9700a546f160729d9c41d8f54b797051fa9d2bfaacbc2125ae842e10c9c9d36"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST021.jpg",
+      "sha256": "85ae7eaacc7645fd1e1b9f295ce48defc39c3aefce2a89f23fe85db3e098d604"
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-audit-facts-only/FACTS-ONLY-IST076.jpg",
+      "sha256": "903be0732c4d505d2ca543b092264a3afa4597c111b38f87084e68b1df284b65"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST295MR-1-800x509.jpg",
+      "sha256": "c12833735480cd9bdadcf6e93667a40f62735a63cfacfc57b0ac8be8be79c126"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST295MR-2-800x509.jpg",
+      "sha256": "51f7447e9c7742490c662ae81089c1a22c856fdb539c2ef8711feb1ed67c1e6a"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST295MR-3-800x509.jpg",
+      "sha256": "809b39a29836217c0f2ee839f7d91e12dd16ed2c356f5ebe4858aa872a6ab0d3"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST296MR-1-800x509.jpg",
+      "sha256": "d8ee7e7b38bae55bfa8854db2ca13e8571c545a69d3feb28fb95b6110460f97a"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST296MR-2-800x509.jpg",
+      "sha256": "c23a91e4b4b8b62ffe210053e6534799544bdd389a3057c4c34205ee48fa866a"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST296MR-3-800x509.jpg",
+      "sha256": "948bbe5e68f144a4c9e6acb780dea8c6749b66a931a2b6028100a2c6def8e784"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST297MR-1-800x509.jpg",
+      "sha256": "0bc3ef3663cee387a56f84cfaffc1472ff06a2b789b3e8b5f1b5122db1691883"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/IST298MR-1-800x509.jpg",
+      "sha256": "ac4cc4ead5c8169dbb662a6d0f64260f11c77a722d9d32186d1782f3a85b550a"
+    }
+  ],
+  "generation_or_production_mutations": false,
+  "sealed_publication_plan_untouched": true,
+  "updated_at_utc": "2026-11-26T21:05:11.251341+00:00",
+  "additional_factual_sources": {
+    "product_pages": [
+      {
+        "article": "IST295MR",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2560&page=8",
+        "html_path": "work/ist-models-pilot-20261126/future-grouping-facts-only/IST295MR-official-product.html",
+        "http_status": 200,
+        "html_sha256": "1096b7ab91fdb63256d528ef12fac4bcf8740559e6e09a46e42e3fb8c0c813ab",
+        "actual_page_linked_image_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-1-494x322.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-2-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-2-494x322.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-3-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-3-494x322.jpg"
+        ],
+        "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      {
+        "article": "IST296MR",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2561&page=8",
+        "html_path": "work/ist-models-pilot-20261126/future-grouping-facts-only/IST296MR-official-product.html",
+        "http_status": 200,
+        "html_sha256": "a387af41c2611d58308179fa3e31dd513535d759356017cfb66394bc76526198",
+        "actual_page_linked_image_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-1-494x322.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-2-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-2-494x322.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-3-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-3-494x322.jpg"
+        ],
+        "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      {
+        "article": "IST297MR",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2562&page=8",
+        "html_path": "work/ist-models-pilot-20261126/future-grouping-facts-only/IST297MR-official-product.html",
+        "http_status": 200,
+        "html_sha256": "07544c8128be9201d72fb6a0a5dd0a494d0eee997d0c532b6c58a48ea70f761e",
+        "actual_page_linked_image_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST297MR-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST297MR-1-494x322.jpg"
+        ],
+        "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      },
+      {
+        "article": "IST298MR",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2563&page=8",
+        "html_path": "work/ist-models-pilot-20261126/future-grouping-facts-only/IST298MR-official-product.html",
+        "http_status": 200,
+        "html_sha256": "473fa9d1feefaf1b95ca36237d48c481cd06c7fdb47d215cd59060684de50f6e",
+        "actual_page_linked_image_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST298MR-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST298MR-1-494x322.jpg"
+        ],
+        "role": "FACTS_ONLY_NOT_FOR_GENERATION_OR_UPLOAD"
+      }
+    ],
+    "photo_download_receipt_path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/photo-download-receipt.json",
+    "photos_downloaded": 8,
+    "downloaded_bytes": 400052,
+    "no_invented_image_urls": true
+  }
+}

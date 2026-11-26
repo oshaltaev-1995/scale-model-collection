@@ -1,0 +1,21 @@
+{
+  "schema": "ist150-field-plan-validation-v1",
+  "at_utc": "2026-11-26T20:35:22.996022+00:00",
+  "status": "PASS",
+  "rows": 150,
+  "unique_articles": 150,
+  "json_csv_bilingual_field_parity": "PASS",
+  "actual_ItemCreate_field_allowlist": "PASS",
+  "text_size_limits": "PASS",
+  "nine_1_18_and_forty_secondary_holds_excluded": "PASS",
+  "unknown_series_dates_and_prototype_years_remain_null": "PASS",
+  "owner_colour_only_media_override_recorded": true,
+  "no_new_generations": true,
+  "source_input_checksums_still_match_for_extracted_files": 13,
+  "provided_builders_not_extracted_or_executed": true,
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "plan_sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5",
+  "csv_sha256": "54d25a99bbff51bcfea8f7d6e7cbe024d31af69a188f22b5510c767536c41d67",
+  "initial_builder_guarded_against_overwriting_final_plan": true,
+  "production_or_git_mutations": false
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "ist-root-identity-conflict-review-v1",
+  "at_utc": "2026-11-26T20:29:34.697564+00:00",
+  "reviewer": "root",
+  "status": "CREATE_WITH_EXPLICIT_SOURCE_CORRECTIONS_AND_NARROWED_UNCERTAINTY",
+  "method": "Actual official product photograph bytes decoded and viewed; exact-code corroborating listings researched via web; interpretation stated explicitly",
+  "foreign_photo_catalogue_uploads": false,
+  "image_generation_calls": 0,
+  "colour_independent_reuse_authorized": true,
+  "rows": [
+    {
+      "article": "IST007",
+      "decision": "CREATE_CORRECTED_DISPLAY_DESIGNATION",
+      "public_prototype": "EMW 340-2",
+      "finding": "Official photos show the rounded four-door EMW saloon; exact-code archived retail record explicitly identifies EMW (BMW) 340-2. Official text 30-2 is retained as raw source typo, not propagated to public designation.",
+      "corroborating_urls": [
+        "https://ritmonexx.ru/product/emw-bmw-340-2-limousine-bordeaux-2061"
+      ],
+      "year_policy": "No miniature release date inferred from 1950 prototype reference.",
+      "official_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2429&page=1",
+      "raw_live_title": "EMW 30-2 LIMOUSINE - Bordeaux - 1950",
+      "actual_photos_visually_inspected": [
+        {
+          "article": "IST007",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST007-1-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST007-1-800x509.jpg",
+          "bytes": 38189,
+          "sha256": "30f5138d10e13d822b622e739dbb32d169d36e92c64bdb5795c37fb727e6e6ba",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST007",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST007-2-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST007-2-800x509.jpg",
+          "bytes": 40504,
+          "sha256": "fea91064a50525b93d0fc68977f42d8afc4e34402260e99c8b694d46898edd54",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST007",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST007-3-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST007-3-800x509.jpg",
+          "bytes": 44572,
+          "sha256": "1e20dca8b92b16485608877b773a945b2d1549a35874b66dcf956e15e8ac5c58",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        }
+      ]
+    },
+    {
+      "article": "IST035",
+      "decision": "CREATE_CONSERVATIVE_OFFICIAL_BASE_DESIGNATION",
+      "public_prototype": "ЗАЗ-968",
+      "finding": "Official front/side/rear photos: narrow front chrome strip, rear side air scoops, circular rear lamps. Keep official base designation 968; retail 968A suffix is not independently proven by these views. No separate 968A duplicate created, no 968M/966 image substitution.",
+      "unresolved": "Exact 968 versus 968A subtype remains disclosed; public title does not assert A.",
+      "corroborating_urls": [
+        "https://www.modelcarsheritage.ru/model/ist-models3.php"
+      ],
+      "year_policy": "Omit year from public designation rather than infer subtype from 1973.",
+      "official_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2457&page=2",
+      "raw_live_title": "Zaz 968 - Red with brown interiors - 1973",
+      "actual_photos_visually_inspected": [
+        {
+          "article": "IST035",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST035-1-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST035-1-800x509.jpg",
+          "bytes": 56366,
+          "sha256": "4602fe7aaa7d78166e283dbf9df31d88b67616f177673649cd7eb841af4de8fe",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST035",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST035-2-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST035-2-800x509.jpg",
+          "bytes": 47510,
+          "sha256": "ee8937d57f691768723a9c39aca8d06de704ab29ae14f408fd326c973e2a17a3",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST035",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST035-3-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST035-3-800x509.jpg",
+          "bytes": 55392,
+          "sha256": "ebdb6a3a022c160e9df03795012f721bcfd69c83d34536f48c6b6b369c62367b",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        }
+      ]
+    },
+    {
+      "article": "IST132",
+      "decision": "CREATE_CORRECTED_DISPLAY_DESIGNATION",
+      "public_prototype": "ЗИЛ-41047",
+      "finding": "Official front/rear photos show the angular ZIL limousine with four rectangular front lamps and matching rear lamp arrangement. Multiple exact-code retail records name 41047; official 414047 is retained only in raw source.",
+      "corroborating_urls": [
+        "https://www.super-hobby.de/products/ZIL-41047-U.S.S.R.-1985-black.html",
+        "https://www.francis-miniatures.com/fr/tourisme/13670-ixo-models-ixoist132-miniature-zil-41047-1985-noire.html"
+      ],
+      "official_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2528&page=6",
+      "raw_live_title": "ZIL 414047 - Black - 1985",
+      "actual_photos_visually_inspected": [
+        {
+          "article": "IST132",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST132-1-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST132-1-800x509.jpg",
+          "bytes": 42837,
+          "sha256": "5831f5223c6d150621b95964b29ac82c313a08d0f3ed2030448dc66f61e9e15f",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST132",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST132-2-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST132-2-800x509.jpg",
+          "bytes": 37813,
+          "sha256": "7fd897147a1628eb277335f35a19a1c7e7572631d275a818baa7c626869ef5fa",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST132",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST132-3-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST132-3-800x509.jpg",
+          "bytes": 46162,
+          "sha256": "bb0a7752dbcc60c39d6d1cacf61e1101853511ce679c65ff16a10b4726faa151",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        }
+      ]
+    },
+    {
+      "article": "IST168T",
+      "decision": "CREATE_PHOTO_CORRECTED_DISPLAY_DESIGNATION",
+      "public_prototype": "Robur Garant 30K VW/B 18",
+      "finding": "Official photos show the earlier bonneted Garant bus with Phanomen front badge, rounded bonnet, long side-window body and rear ladder/roof rack; it is physically different from cab-over LO3000. Exact-code retail and specialist references identify Garant30K VW/B18. Official LO3000 text retained as conflicting raw source.",
+      "inference_explicit": true,
+      "corroborating_urls": [
+        "https://hobbylandbg.com/index.php/ist168t-ist-robur-garant-30k-vwb-i8-1956-green-lower-off-white-top.html",
+        "https://ostmodellauto-freak.de/robur-garant-30-k-vw-b-18.html"
+      ],
+      "image_reuse_policy": "Only matching bonneted bus; no LO3000 cab-over/flatbed substitution.",
+      "official_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2539&page=6",
+      "raw_live_title": "Robur LO 3000 Fr 2 M-B 21 - Green Lower / Off White Top - 1956",
+      "actual_photos_visually_inspected": [
+        {
+          "article": "IST168T",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST168T-1-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST168T-1-800x509.jpg",
+          "bytes": 49940,
+          "sha256": "bce631e7cf2e7a4a3d2bec11979808cc558db92d63f8a429d27e08b931ca4eec",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST168T",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST168T-2-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST168T-2-800x509.jpg",
+          "bytes": 47427,
+          "sha256": "5315a861bf32bc3bda67fa419d18044c007d7af300002a85f2fe933c7decd76f",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        },
+        {
+          "article": "IST168T",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST168T-3-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST168T-3-800x509.jpg",
+          "bytes": 56410,
+          "sha256": "ca93c1074ee22ebcf922427ee0ebdd6082d73b868d42591d0348456f5d77c1c1",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        }
+      ]
+    },
+    {
+      "article": "IST192T",
+      "decision": "CREATE_RESTORED_BODY_DESCRIPTION_FROM_ACTUAL_OFFICIAL_PHOTO",
+      "public_prototype": "IFA W50L ADK70",
+      "finding": "Although current listing headline is only IFA W50L and listing thumbnail is missing, official detail image exists and shows truck crane with IFA ADK70 lettering on boom, white cab/boom and green chassis. Manufacturer2014 catalogue and exact-code retailer independently retain ADK70.",
+      "corroborating_urls": [
+        "https://www.minivolvo.lu/uploads/7/8/7/9/7879273/2014catalogue-part1.pdf",
+        "https://www.1999.co.jp/10304407"
+      ],
+      "year_policy": "Do not insert a miniature release date; prototype year unnecessary in canonical display.",
+      "image_reuse_policy": "Crane body required; ordinary W50 flatbed not suitable.",
+      "official_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2554&page=8",
+      "raw_live_title": "IFA W50L",
+      "actual_photos_visually_inspected": [
+        {
+          "article": "IST192T",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST192T-1-800x509.jpg",
+          "local_path": "{repository}/work/ist-models-pilot-20261126/root-conflict-photo-review/IST192T-1-800x509.jpg",
+          "bytes": 53702,
+          "sha256": "472fa0262b06df9f4a2c055d9f4c1232f348e554b1e0ff08db21d880e3f9bc9c",
+          "role": "FOREIGN_FACTUAL_RESEARCH_ONLY_NOT_CATALOGUE_UPLOAD"
+        }
+      ]
+    }
+  ]
+}

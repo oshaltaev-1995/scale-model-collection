@@ -1,0 +1,265 @@
+{
+  "schema": "ist-models-source-intake-audit-v1",
+  "at_utc": "2026-11-26T20:15:36.320552+00:00",
+  "archive_path": "{local-user}/Desktop/Каталог/Новые датасеты с лого/Датасеты по производителям/IST_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+  "archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "archive_bytes": 103662,
+  "source_archive_unchanged": true,
+  "declared_checksum_count": 15,
+  "checksum_checks": [
+    {
+      "file": "build.py",
+      "sha256": "c810211dfbd83537dd9f44b9d3342c69ec730506175c9d4f091830c0901a25a2"
+    },
+    {
+      "file": "CONFLICTS_23.csv",
+      "sha256": "a7246ff37f8e07fcaac0716422252d11e2ff884e0e6146930ffc69c31993c5b3"
+    },
+    {
+      "file": "IST_ADDITIONAL_CANDIDATES.csv",
+      "sha256": "19a58f9a498596061f12683458853ecd3dc5e81b5d1a3226b3870903c2387448"
+    },
+    {
+      "file": "IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv",
+      "sha256": "15a2498a7cf3f94b264ae617e972a22445e956432fc3dc09e90609a412fb71ea"
+    },
+    {
+      "file": "IST_MASTER_REGISTER.csv",
+      "sha256": "1150d91b7456fef176e905d690e9defbfd9aee8f259e084796e09b2fb433119d"
+    },
+    {
+      "file": "IST_MODELS_SOURCE_REPORT.md",
+      "sha256": "67d6a38537c491f163c3862fc7d327fbaae775597f7d6adf48a7c019f86124a8"
+    },
+    {
+      "file": "IST_MODELS_VERIFIED_RESEARCH_2026-11-19.xlsx",
+      "sha256": "692f22bbe136624fa4319c3fb6e829014d09b108870e3208aa03f095d1cfcd6b"
+    },
+    {
+      "file": "IST_OFFICIAL_153.csv",
+      "sha256": "7024df86c6e3bfbc29936ee1e5067d88c663c1dec4d06ef76fb6ba92815cb753"
+    },
+    {
+      "file": "IST_OFFICIAL_1_18_9.csv",
+      "sha256": "44c66f4b9e48944d53f6f1914917a72c1627ed1954fbe2c81a32ffb35f5833a6"
+    },
+    {
+      "file": "IST_OFFICIAL_1_43_144.csv",
+      "sha256": "e06d78283ed9bf1de47e479098063fca2a79899d1c9a7286dc41b5e28c9ba1e4"
+    },
+    {
+      "file": "IST_SECONDARY_HOLD_40.csv",
+      "sha256": "22d90ffd7b7072a5145364ed4bdb025e93f85f33e091feb46489b775e4687233"
+    },
+    {
+      "file": "package.py",
+      "sha256": "5e9f689c3b014cccab7e0676c77e2175dc1b952be56b44ac3efe51d85b8654c4"
+    },
+    {
+      "file": "PACKAGE_README.md",
+      "sha256": "49216a184c2daee9a45fb3058d5790ac1546fee542125fd10f1f6ae6531ada01"
+    },
+    {
+      "file": "README_FOR_CODEX.md",
+      "sha256": "1829d411dca0ae1a522c9e3ad11dd7704cdfef6ac4833078758e33135fdf9832"
+    },
+    {
+      "file": "SOURCE_INDEX_22.csv",
+      "sha256": "6d67641736273185f5f27b5a04b4ef22b6a73bbd5039de35304a20199091c0fe"
+    }
+  ],
+  "input_files": [
+    {
+      "file": "CONFLICTS_23.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/CONFLICTS_23.csv",
+      "sha256": "a7246ff37f8e07fcaac0716422252d11e2ff884e0e6146930ffc69c31993c5b3",
+      "bytes": 9088
+    },
+    {
+      "file": "IST_ADDITIONAL_CANDIDATES.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_ADDITIONAL_CANDIDATES.csv",
+      "sha256": "19a58f9a498596061f12683458853ecd3dc5e81b5d1a3226b3870903c2387448",
+      "bytes": 22274
+    },
+    {
+      "file": "IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv",
+      "sha256": "15a2498a7cf3f94b264ae617e972a22445e956432fc3dc09e90609a412fb71ea",
+      "bytes": 3333
+    },
+    {
+      "file": "IST_MASTER_REGISTER.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_MASTER_REGISTER.csv",
+      "sha256": "1150d91b7456fef176e905d690e9defbfd9aee8f259e084796e09b2fb433119d",
+      "bytes": 74238
+    },
+    {
+      "file": "IST_MODELS_SOURCE_REPORT.md",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_MODELS_SOURCE_REPORT.md",
+      "sha256": "67d6a38537c491f163c3862fc7d327fbaae775597f7d6adf48a7c019f86124a8",
+      "bytes": 13186
+    },
+    {
+      "file": "IST_MODELS_VERIFIED_RESEARCH_2026-11-19.xlsx",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_MODELS_VERIFIED_RESEARCH_2026-11-19.xlsx",
+      "sha256": "692f22bbe136624fa4319c3fb6e829014d09b108870e3208aa03f095d1cfcd6b",
+      "bytes": 55250
+    },
+    {
+      "file": "IST_OFFICIAL_153.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_OFFICIAL_153.csv",
+      "sha256": "7024df86c6e3bfbc29936ee1e5067d88c663c1dec4d06ef76fb6ba92815cb753",
+      "bytes": 52125
+    },
+    {
+      "file": "IST_OFFICIAL_1_18_9.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_OFFICIAL_1_18_9.csv",
+      "sha256": "44c66f4b9e48944d53f6f1914917a72c1627ed1954fbe2c81a32ffb35f5833a6",
+      "bytes": 3254
+    },
+    {
+      "file": "IST_OFFICIAL_1_43_144.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_OFFICIAL_1_43_144.csv",
+      "sha256": "e06d78283ed9bf1de47e479098063fca2a79899d1c9a7286dc41b5e28c9ba1e4",
+      "bytes": 49032
+    },
+    {
+      "file": "IST_SECONDARY_HOLD_40.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_SECONDARY_HOLD_40.csv",
+      "sha256": "22d90ffd7b7072a5145364ed4bdb025e93f85f33e091feb46489b775e4687233",
+      "bytes": 19102
+    },
+    {
+      "file": "PACKAGE_README.md",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/PACKAGE_README.md",
+      "sha256": "49216a184c2daee9a45fb3058d5790ac1546fee542125fd10f1f6ae6531ada01",
+      "bytes": 766
+    },
+    {
+      "file": "README_FOR_CODEX.md",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/README_FOR_CODEX.md",
+      "sha256": "1829d411dca0ae1a522c9e3ad11dd7704cdfef6ac4833078758e33135fdf9832",
+      "bytes": 6108
+    },
+    {
+      "file": "SOURCE_INDEX_22.csv",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/SOURCE_INDEX_22.csv",
+      "sha256": "6d67641736273185f5f27b5a04b4ef22b6a73bbd5039de35304a20199091c0fe",
+      "bytes": 6648
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "path": "{repository}/work/ist-models-pilot-20261126/research-input/SHA256SUMS.txt",
+      "sha256": "d625d10f83989529e89141bdb1ffa2ab06d60ed38632643fff182af2bbf04019",
+      "bytes": 1347
+    }
+  ],
+  "provided_python_scripts_static_metadata": [
+    {
+      "member": "build.py",
+      "sha256": "c810211dfbd83537dd9f44b9d3342c69ec730506175c9d4f091830c0901a25a2",
+      "bytes": 16241,
+      "imports": [
+        "collections",
+        "csv",
+        "datetime",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "textwrap",
+        "zipfile"
+      ],
+      "call_names": [
+        "'; '.join",
+        "AssertionError",
+        "RAW.splitlines",
+        "SUPPLEMENTAL.splitlines",
+        "code.endswith",
+        "code.startswith",
+        "collections.Counter",
+        "csv.DictWriter",
+        "dict",
+        "extras.append",
+        "flags.append",
+        "int",
+        "len",
+        "line.rsplit",
+        "line.split",
+        "line.startswith",
+        "line.strip",
+        "list",
+        "m.group",
+        "p.open",
+        "pathlib.Path",
+        "print",
+        "re.match",
+        "re.search",
+        "records[0].keys",
+        "rows.append",
+        "set",
+        "w.writeheader",
+        "w.writerows",
+        "write_csv"
+      ],
+      "executed": false,
+      "extracted": false
+    },
+    {
+      "member": "package.py",
+      "sha256": "5e9f689c3b014cccab7e0676c77e2175dc1b952be56b44ac3efe51d85b8654c4",
+      "bytes": 36017,
+      "imports": [
+        "collections",
+        "csv",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ],
+      "call_names": [
+        "(P / 'IST_MODELS_SOURCE_REPORT.md').write_text",
+        "(P / 'PACKAGE_README.md').write_text",
+        "(P / 'README_FOR_CODEX.md').write_text",
+        "(P / fn).open",
+        "collections.Counter",
+        "csv.DictReader",
+        "csv.DictWriter",
+        "csvwrite",
+        "dict",
+        "len",
+        "list",
+        "pathlib.Path",
+        "print",
+        "range",
+        "read",
+        "sources.append",
+        "sources.extend",
+        "w.writeheader",
+        "w.writerows"
+      ],
+      "executed": false,
+      "extracted": false
+    }
+  ],
+  "archive_scripts_executed": false,
+  "table_counts": {
+    "CONFLICTS_23.csv": 23,
+    "IST_ADDITIONAL_CANDIDATES.csv": 46,
+    "IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv": 6,
+    "IST_MASTER_REGISTER.csv": 199,
+    "IST_OFFICIAL_153.csv": 153,
+    "IST_OFFICIAL_1_18_9.csv": 9,
+    "IST_OFFICIAL_1_43_144.csv": 144,
+    "IST_SECONDARY_HOLD_40.csv": 40,
+    "SOURCE_INDEX_22.csv": 22
+  },
+  "input_1_43_candidate_count": 150,
+  "published_eligibility_not_yet_decided": true,
+  "no_image_generation": true,
+  "production_mutations": false,
+  "code_changes": false
+}

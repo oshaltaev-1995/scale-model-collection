@@ -1,0 +1,190 @@
+{
+  "schema": "IST150_NULL_BRAND_LOOKUP_AND_COLOUR_FOLLOWUP_V1",
+  "at_utc": "2026-11-26T20:50:10.266292+00:00",
+  "publication_plan_sha256": "851510927c7e5ef42b3732cff9c6fcf7d47358bb6ad3a544a65b8f7e4464c1e8",
+  "publication_plan_unchanged": true,
+  "missing_brand_rows": 18,
+  "missing_brand_counts": {
+    "Melkus": 1,
+    "Sachsenring": 2,
+    "IFA": 10,
+    "AWZ": 3,
+    "Framo": 1,
+    "Phanomen": 1
+  },
+  "missing_brand_rows_detail": [
+    {
+      "article": "IST005",
+      "full_marque": "Melkus",
+      "display_name_ru": "Melkus RS1000 — серебристый",
+      "display_name_en": "Melkus RS1000 — Silver",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST011",
+      "full_marque": "Sachsenring",
+      "display_name_ru": "Sachsenring P240 — голубой / молочно-белый",
+      "display_name_en": "Sachsenring P240 — Light blue & off white",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST019",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA F9 кабриолет — белый / красный",
+      "display_name_en": "IFA F9 Cabrio — White & Red",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST020",
+      "full_marque": "AWZ",
+      "display_name_ru": "AWZ P70 седан — зелёный / кремовый",
+      "display_name_en": "AWZ P70 Limousine — Green & Cream",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST034",
+      "full_marque": "Framo",
+      "display_name_ru": "Framo V901 пикап — красный / чёрный",
+      "display_name_en": "Framo V901 Pick-up — Red and Black",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST042",
+      "full_marque": "AWZ",
+      "display_name_ru": "AWZ P70 купе — тёмно-бордовый / белый",
+      "display_name_en": "AWZ P70 Coupe — Dark Bordeaux and White",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST043",
+      "full_marque": "Sachsenring",
+      "display_name_ru": "Sachsenring P3 — песочный, зелёная крыша",
+      "display_name_en": "Sachsenring P3 — Sand with Green Roof",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST051",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA Framo V901/2 фургон — красный",
+      "display_name_en": "IFA Framo V901/2 Kastenwagen (Van) — Red",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST053",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA Framo V901/2 фургон — Deutsche Post, жёлтый / чёрный",
+      "display_name_en": "IFA Framo V901/2 Kastenwagen (Van) — Deutsche Post (Yellow and Black)",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST054",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA F8 кабриолет — красный / молочно-белый",
+      "display_name_en": "IFA F8 Cabrio — Red and Off-White",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST057",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA F9 седан — синий",
+      "display_name_en": "IFA F9 Limousine — Blue",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST059",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA F8 седан — зелёный / чёрный",
+      "display_name_en": "IFA F8 Limousine — Green & Black",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST160",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA F8 универсал — зелёный / чёрный",
+      "display_name_en": "IFA F8 Kombi — Green and Black",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST166T",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA W50L — зелёный",
+      "display_name_en": "IFA W50L — Green",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST172",
+      "full_marque": "AWZ",
+      "display_name_ru": "AWZ P70 универсал — синий, чёрная крыша",
+      "display_name_en": "AWZ P70 Kombi — Blue and Black roof",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST192T",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA W50L ADK70, автокран",
+      "display_name_en": "IFA W50L ADK70 Crane",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST301T",
+      "full_marque": "Phanomen",
+      "display_name_ru": "Phanomen Granit 27 (бочки на грузовой платформе)",
+      "display_name_en": "Phanomen Granit 27 (rear barrels)",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    },
+    {
+      "article": "IST302T",
+      "full_marque": "IFA",
+      "display_name_ru": "IFA H6 — синий / красный",
+      "display_name_en": "IFA H6 — Blue and Red",
+      "brand_id": null,
+      "reason": "No verified existing canonical lookup selected; full marque retained in title. Do not assign a different marque or create a brand through an unsupported UI flow."
+    }
+  ],
+  "current_colour_behaviour": {
+    "actual_ist_miniature_paint_is_stored_in_colour_name": true,
+    "colour_name_is_currently_one_canonical_English_free_text_value": true,
+    "source_colour_words_are_preserved_in_archived_provenance": true,
+    "public_RU_EN_names_include_localized_colours": true,
+    "base_vehicle_illustration_colour_may_differ_by_explicit_owner_policy": true,
+    "no_new_generations": true
+  },
+  "future_selector_recommendation": {
+    "status": "OPTIONAL_FUTURE_PRODUCT_WORK_NOT_IMPLEMENTED",
+    "store_miniature_colour_separately_from_illustration_colour": true,
+    "suggestion": "Add a controlled bilingual colour lookup with multiple ordered colours per miniature and retain source paint wording. Treat police/taxi/ambulance/rally markings as livery/service metadata rather than base colour. Never infer physical body, accessories or actual miniature paint from the reused prototype illustration.",
+    "colour_examples": {
+      "IST105": "Blue; Four Headlights and Roof Rack are physical configuration, not a paint selector value.",
+      "IST189R": "White / Red camper; distinct physical release from IST293R.",
+      "IST293R": "Cream / Dark Blue / Orange camper; preserve this actual photo-based paint metadata."
+    }
+  },
+  "code_browser_git_or_production_mutations": false,
+  "previous_version": "brand-and-colour-followup-v1-sealed.json",
+  "resolved_spelling_alias": {
+    "article": "IST095",
+    "source_marque": "Zastava",
+    "canonical_lookup_name": "Zastawa",
+    "existing_brand_uuid": "70d693fe-0f48-4333-a75d-e150ff24caa8",
+    "existing_public_precedent_item_uuid": "7fbabaac-d21b-4b5c-b115-1152866fb471",
+    "existing_public_precedent_title": "Zastava 750",
+    "no_new_brand_created": true
+  }
+}

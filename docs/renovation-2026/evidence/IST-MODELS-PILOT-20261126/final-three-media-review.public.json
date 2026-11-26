@@ -1,0 +1,423 @@
+{
+  "schema": "IST_FINAL_THREE_MEDIA_FACTUAL_TRIAGE_V1",
+  "at_utc": "2026-11-26T21:15:01.429231+00:00",
+  "status": "THREE_RESOLVED_ONE_ACCEPT_TWO_REJECT_ROOT_ADOPTION_REQUIRED",
+  "input_visual_audit_sha256": "8909d116f478b53ce87b9c6d1a5b400c4c5ae5af1613a7d7567391723f25277f",
+  "owner_colour_policy": "Paint/liverydifferences permitted; visible body/fascia/cage/medicalequipment still must fit.",
+  "actual_full_official_photos_viewed": 9,
+  "existing_public_donor_images_viewed": 4,
+  "photo_download_bytes": 477165,
+  "photos_are_factual_references_only": true,
+  "foreign_pixels_used_for_generation_or_upload": false,
+  "rows": [
+    {
+      "article": "IST040",
+      "decision": "ACCEPT_EXISTING_DONOR_AS_BASE_VEHICLE",
+      "requires_new_generation_for_this_card_with_current_best_donor": false,
+      "observed_source_geometry": [
+        "White roof is flexible canvas, with visible folds, lower tension hooks and a soft rear panel with rectangular window; not a rigid medical hard top.",
+        "Same ordinary469 visible4door body, split windshield, round lamps, ordinary roof profile and rear spare.",
+        "No added external medical beacon, siren, hard-roof conversion or other distinguishing medical hardware is visible in all3official views."
+      ],
+      "observed_donor_geometry": [
+        "Existing olive469 has a flexible canvas rear/roof, normal4door body, split windshield/roundlamps and rear spare; compatible visible base vehicle configuration."
+      ],
+      "rationale": "Root paint/livery waiver covers sand versusolive, white versusdarkcanvas, wheelpaint and redcross markings. Accept only as a base_vehicle prototype illustration; it does not establish exact miniature livery, medical interior fitment, transmission/axle subtype or the truth of all BG designation details.",
+      "required_public_disclosure_ru": "Иллюстрация базового УАЗ-469; окраска и медицинская маркировка миниатюры могут отличаться.",
+      "required_scope": {
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle"
+      },
+      "candidate_donor": {
+        "item_id": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+        "media_id": "08d5460b-5f19-58cc-8fdc-f75b8d1c93cf",
+        "title": "UAZ-469 — green",
+        "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+        "manufacturer_name": "Nash Avtoprom (NAP)",
+        "article_number": "P3010",
+        "issue_number": null,
+        "series": null,
+        "prototype_model": "УАЗ-469",
+        "colour_name": "зелёный",
+        "public_image_path": "{repository}/work/ist-models-pilot-20261126/media-audit-public/baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a.webp",
+        "public_image_sha256": "77b476548dec1e7a32ee93122fe70b9462a52bbe60ac1295cbaa9b6012e65286",
+        "public_content_kind": "prototype_illustration",
+        "source_public_granularity": "exact_modification",
+        "local_sha256_rechecked": "77b476548dec1e7a32ee93122fe70b9462a52bbe60ac1295cbaa9b6012e65286",
+        "visually_inspected": true
+      },
+      "actual_official_photos_facts_only": [
+        {
+          "article": "IST040",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST040-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST040-1-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 54904,
+          "sha256": "86d899256be214811def2141593332bb43f113a301ff349b36cb3f4e90ceef70",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST040",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST040-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST040-2-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 50091,
+          "sha256": "3fcd93d830d3cbf512c158c0aa54addde577353233598077c1ddd043344260c3",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST040",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST040-3-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST040-3-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 52131,
+          "sha256": "a003df8b1fc3cd941528eb7d8bd37cad640cde1f8779fae5f1d27c5e1e6060f0",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        }
+      ],
+      "actual_product_page": {
+        "article": "IST040",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2461&page=2",
+        "html_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST040-official-product.html",
+        "http_status": 200,
+        "html_sha256": "4da4cd8c20cb075c98cd3474bff022d865ae56727447a2ac0db432dec71636e3",
+        "actual_page_linked_full_photo_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST040-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST040-2-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST040-3-800x509.jpg"
+        ]
+      }
+    },
+    {
+      "article": "IST083",
+      "decision": "REJECT_CURRENT_PLAIN_601_DONOR_PHYSICAL_RALLY_EQUIPMENT_DIFFERENCE",
+      "requires_new_generation_for_this_card_with_current_best_donor": true,
+      "observed_source_geometry": [
+        "Actual#96 miniature has a prominent pale roll cage: top transverse/longitudinal bars and rear diagonal visible through side and rear glazing.",
+        "This is tangible rally safety equipment, independent of decals, racingnumber or cream paint."
+      ],
+      "observed_donor_geometry": [
+        "Chosen publicTrabantP601 illustration shows ordinary closed sedan interior without matching roll cage/diagonal braces."
+      ],
+      "rationale": "Ignoring paint/livery does not authorize deleting visible roll-cage equipment. Plain601body family alone is insufficient. Keep card without image unless a physically compatible existing rally601 image is found. No new generation is authorized by this receipt.",
+      "generation_scope_if_later_authorized": "One future own#96rally601prototype illustration with evidenced visible cage, factual photos as text-reference only.",
+      "candidate_donor": {
+        "item_id": "3f3da8cd-d3f7-4512-8534-192cbcc68293",
+        "media_id": "cd60d45e-4933-570b-a95b-3233d061c2e8",
+        "title": "Trabant P601",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "manufacturer_name": "DeAgostini",
+        "article_number": null,
+        "issue_number": "151",
+        "series": {
+          "id": "91697757-c5b4-5114-a000-862b113d3a41",
+          "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "Auto Legends of the USSR and Socialist Countries"
+        },
+        "prototype_model": null,
+        "colour_name": null,
+        "public_image_path": "{repository}/work/ist-models-pilot-20261126/media-audit-public/3f3da8cd-d3f7-4512-8534-192cbcc68293.webp",
+        "public_image_sha256": "9741b513feeb177d18a94022d6b45e11281ea866824db74430a3d0268034c44a",
+        "public_content_kind": "prototype_illustration",
+        "source_public_granularity": "exact_modification",
+        "local_sha256_rechecked": "9741b513feeb177d18a94022d6b45e11281ea866824db74430a3d0268034c44a",
+        "visually_inspected": true
+      },
+      "actual_official_photos_facts_only": [
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST083-1-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 52242,
+          "sha256": "902dc34896ba3a1f22b7d98fff8db4481d0b2058fe1a0f26536000dc1611a792",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST083-2-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 52995,
+          "sha256": "df4a738fdd304641fec70e00764ddeaa0f377e596399567dd09046572af30fb6",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-3-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST083-3-1-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 63693,
+          "sha256": "86a83f2907962e1da5da78dadaeabea710fa50b455be44a637f547846f747d77",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        }
+      ],
+      "actual_product_page": {
+        "article": "IST083",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2497&page=4",
+        "html_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST083-official-product.html",
+        "http_status": 200,
+        "html_sha256": "8c40608a0faef8f2787ac980c8cc400f550752005cab85afa35b9a202752807d",
+        "actual_page_linked_full_photo_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST083-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST083-2-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST083-3-1-800x509.jpg"
+        ]
+      }
+    },
+    {
+      "article": "IST113",
+      "decision": "REJECT_ALL_THREE_AVAILABLE_CLOSED_BODY_DONORS_NO_ADEQUATE_CURRENT_MATCH",
+      "requires_new_generation_for_this_card_with_current_best_donor": true,
+      "observed_source_geometry": [
+        "OfficialIST113400closed4door sedan shows a dark narrow grille broken by a few broad horizontal bright bars; no corresponding small round front-wing indicator is apparent on the photographed leftfront fender.",
+        "Threeactualviews also establish closedroof, door/window layout and rear spare; this is not the400cabriolet."
+      ],
+      "observed_donor_geometry": [
+        "Chosen401-420raster has a visibly dense multi-slat grille treatment and a distinct small round lamp/indicator mounted on the front fender, along with different detailed hood/fascia trim."
+      ],
+      "rationale": "The400/401model labels alone are not the rejection. Basic420sedanbody family is similar, but this actual raster depicts visible front details not matched by actualIST113miniature photos. The owner relaxed paint, not front-fascia/equipment differences. Do not assume all400and401changes were hidden engine changes. Keep this target imageless pending compatible imagery; do not alter old401item or its public asset.",
+      "primary_factual_context": {
+        "url": "https://ar.culture.ru/ru/subject/moskvich-401-420",
+        "institution": "Omsk Museum of History and Local Lore via Ministry of Culture ARTEFACT",
+        "at_utc": "2026-11-26T21:14:27.782619+00:00",
+        "http_status": 200,
+        "html_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/museum-moskvich-401.html",
+        "sha256": "e9402aa320031a94fd576820d1839279c23a3a6dd3a006d362330f4ffa76abe1",
+        "bounded_paraphrase": "Museum describes401 as successor with minor body trim changes, front-wing turn indicators and a stronger engine. It does not support a universal engine-only/no-visible-change claim. The page also has internally inconsistent displayed creation year, so no date value is adopted.",
+        "scope": "Primary collection-page factual context, not an image source for generation or upload; visual donor comparison is the decisive test."
+      },
+      "no_historical_universal_claim": "This receipt does not say every400has one grille and every401another. It judges these exact two rasters/miniature photographs and avoids adopting disputed year claims.",
+      "candidate_donor": {
+        "item_id": "0df2f8bc-cd21-4422-95d9-a97d2d94c108",
+        "media_id": "af892045-95b4-5175-9826-458fac5ff68f",
+        "title": "Moskvich-401-420",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "manufacturer_name": "DeAgostini",
+        "article_number": null,
+        "issue_number": "64",
+        "series": {
+          "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "Auto Legends of the USSR"
+        },
+        "prototype_model": null,
+        "colour_name": null,
+        "public_image_path": "{repository}/work/ist-models-pilot-20261126/media-audit-public/0df2f8bc-cd21-4422-95d9-a97d2d94c108.webp",
+        "public_image_sha256": "b65b73d12b6a06ecd55c563682fa5325e587e72fc58e9f70a2e5dcbf088af10b",
+        "public_content_kind": "prototype_illustration",
+        "source_public_granularity": "exact_modification",
+        "local_sha256_rechecked": "b65b73d12b6a06ecd55c563682fa5325e587e72fc58e9f70a2e5dcbf088af10b",
+        "visually_inspected": true
+      },
+      "actual_official_photos_facts_only": [
+        {
+          "article": "IST113",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST113-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST113-1-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 51636,
+          "sha256": "7e0869a9015fff57f4c62d400e823e0d0442c27572f61dc26e3e8741e65ac769",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST113",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST113-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST113-2-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 48196,
+          "sha256": "e127a3f8c139a1d8135f1eeb09fd312c47bca3ea35835ec5ecc826fcf14aa65f",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        },
+        {
+          "article": "IST113",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST113-3-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST113-3-800x509.jpg",
+          "http_status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 51277,
+          "sha256": "1f357e7fb494d8ac0d57a01d1437257b67842c2097b1da2af16a5581bac793d5",
+          "role": "FACTS_ONLY_NEVER_FOR_UPLOAD_OR_GENERATION",
+          "visually_inspected": true
+        }
+      ],
+      "actual_product_page": {
+        "article": "IST113",
+        "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2518&page=5",
+        "html_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/IST113-official-product.html",
+        "http_status": 200,
+        "html_sha256": "f8db87fe7f6a31499970bfadf77028609d74ba34e883c28f92254bdde13c74ed",
+        "actual_page_linked_full_photo_urls": [
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST113-1-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST113-2-800x509.jpg",
+          "https://www.ixomodels.com/image/cache/catalog/ist/IST113-3-800x509.jpg"
+        ]
+      },
+      "all_available_closed_sedan_donors_in_frozen_public_census": [
+        {
+          "item_id": "0df2f8bc-cd21-4422-95d9-a97d2d94c108",
+          "name": "Moskvich-401-420",
+          "media_id": "af892045-95b4-5175-9826-458fac5ff68f",
+          "issue_number": "64"
+        },
+        {
+          "item_id": "3beb75a7-9f2d-59cc-8e74-6a5a17b96fee",
+          "name": "Moskvich-401-420",
+          "media_id": "6ea29451-f71e-517d-9d03-cfd709ad569f",
+          "issue_number": "53"
+        },
+        {
+          "item_id": "cc945188-fd25-4733-a783-bc71d74a36b5",
+          "name": "Москвич 401 ОРУД",
+          "media_id": "18fe5931-dbdd-59ba-81e7-58ce0d897242",
+          "issue_number": "6"
+        }
+      ],
+      "additional_fresh_anonymous_public_reads": {
+        "at_utc": "2026-11-26T21:15:36.946558+00:00",
+        "rows": [
+          {
+            "item_id": "3beb75a7-9f2d-59cc-8e74-6a5a17b96fee",
+            "name": "Moskvich-401-420",
+            "article_number": null,
+            "issue_number": "53",
+            "prototype_model": "Москвич-401-420",
+            "api_url": "https://omaverstas.com/api/v1/catalogue/items/3beb75a7-9f2d-59cc-8e74-6a5a17b96fee",
+            "api_response_sha256": "df3fb7d237231dbf24e00b9a04205cd6b4448e4cabf5a6a0ec474838e81b6722",
+            "media_id": "6ea29451-f71e-517d-9d03-cfd709ad569f",
+            "image_dimensions": [
+              1536,
+              1024
+            ],
+            "image_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/PUBLIC-DONOR-3beb75a7-9f2d-59cc-8e74-6a5a17b96fee.webp",
+            "image_sha256": "b65b73d12b6a06ecd55c563682fa5325e587e72fc58e9f70a2e5dcbf088af10b",
+            "image_bytes": 59048,
+            "http_status": 200,
+            "content_type": "image/webp",
+            "signed_url_persisted": false
+          },
+          {
+            "item_id": "cc945188-fd25-4733-a783-bc71d74a36b5",
+            "name": "Москвич 401 ОРУД",
+            "article_number": null,
+            "issue_number": "6",
+            "prototype_model": null,
+            "api_url": "https://omaverstas.com/api/v1/catalogue/items/cc945188-fd25-4733-a783-bc71d74a36b5",
+            "api_response_sha256": "3e0ff6de47b6b388c0e7da64d0965a5228160dc52f0376a53d622351e326f727",
+            "media_id": "18fe5931-dbdd-59ba-81e7-58ce0d897242",
+            "image_dimensions": [
+              1536,
+              1024
+            ],
+            "image_path": "{repository}/work/ist-models-pilot-20261126/final-three-facts-only/PUBLIC-DONOR-cc945188-fd25-4733-a783-bc71d74a36b5.webp",
+            "image_sha256": "4ea45195b320adc57a437863279ffd631a62d2b273fb8ba7eec454ad5c38c6ea",
+            "image_bytes": 62796,
+            "http_status": 200,
+            "content_type": "image/webp",
+            "signed_url_persisted": false
+          }
+        ],
+        "production_mutations": false
+      },
+      "additional_donor_visual_findings": [
+        {
+          "item_id": "3beb75a7-9f2d-59cc-8e74-6a5a17b96fee",
+          "media_id": "6ea29451-f71e-517d-9d03-cfd709ad569f",
+          "public_detail_sha256": "b65b73d12b6a06ecd55c563682fa5325e587e72fc58e9f70a2e5dcbf088af10b",
+          "decision": "REJECT_SAME_IMAGE_AS_INITIAL_DONOR",
+          "byte_identical_to_item_id": "0df2f8bc-cd21-4422-95d9-a97d2d94c108",
+          "reason": "Distinct mediaUUID but byte-identical1536x1024 publicdetailWebP, so exactly the same visible grille/fender-lamp mismatch; no independent alternative image."
+        },
+        {
+          "item_id": "cc945188-fd25-4733-a783-bc71d74a36b5",
+          "media_id": "18fe5931-dbdd-59ba-81e7-58ce0d897242",
+          "public_detail_sha256": "4ea45195b320adc57a437863279ffd631a62d2b273fb8ba7eec454ad5c38c6ea",
+          "decision": "REJECT_PHYSICAL_EQUIPMENT_DIFFERENCE",
+          "visually_inspected": true,
+          "reason": "Actual full-size publicraster has a large horn loudspeaker mounted on roof and different grille/bumperoverriders. This is physical policeequipment, not only redbluepaint orletters; ordinaryIST113400has no roofspeaker."
+        }
+      ],
+      "closed_sedan_candidates_exhausted": true,
+      "unique_actual_closed_body_public_rasters_checked": 2,
+      "other_family_candidates_excluded_by_physical_body": [
+        {
+          "item_id": "0df3f4a4-2bda-542c-a0df-0706130c257a",
+          "name": "Москвич-400-420А",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "4b3f9308-e260-4828-b3f2-05ce70c64b44",
+          "name": "МОСКВИЧ 400-420А, бежевый",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "66d81011-9049-4006-99f7-17019997f79e",
+          "name": "APA-7 (Moskvich-400) Airport Service",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "6ed78026-ea65-4579-8533-484c90324974",
+          "name": "Moskvich-400-420A",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "848ca915-545c-4bc8-a59d-6d7beac4c9af",
+          "name": "МОСКВИЧ 400-420А, серый",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "9e3b1573-8929-49d5-af6a-f6af7cceeefb",
+          "name": "APA-7 (Moskvich-400)",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "d69aaa9e-ccd3-4ab5-8e96-5c224edb973f",
+          "name": "Moskvich-400-422",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        },
+        {
+          "item_id": "e0e18601-5295-53f3-89e2-8ef59c8d83d9",
+          "name": "Москвич-400-422",
+          "reason": "Different body:400-420Acabriolet,400-422van,orAPA7airportservicebody; not a closed420sedan."
+        }
+      ],
+      "scope_limit": "Exhaustive for all3closed400/401sedan candidates identified in frozen1247itempublicbaseline; no claim to private unpublishedmedia. Fresh2detailGETresponses independently rechecked both alternate publicmedia bindings andactualbodies."
+    }
+  ],
+  "summary": {
+    "accept": 1,
+    "reject": 2,
+    "unresolved": 0,
+    "accepted_articles": [
+      "IST040"
+    ],
+    "rejected_articles": [
+      "IST083",
+      "IST113"
+    ]
+  },
+  "plan_queue_verifier_git_or_production_mutations": false,
+  "existing_public_assets_changed": false,
+  "generation_performed": false,
+  "root_explicit_adoption_required_before_any_new_binding": true,
+  "updated_at_utc": "2026-11-26T21:16:33.452722+00:00",
+  "closed_body_additional_public_body_downloads": 2,
+  "unique_closed400401_rasters": 2,
+  "root040_adoption_reported_in_coordination": true
+}

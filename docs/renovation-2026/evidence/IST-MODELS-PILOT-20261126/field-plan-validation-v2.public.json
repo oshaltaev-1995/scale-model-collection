@@ -1,0 +1,29 @@
+{
+  "schema": "ist150-field-plan-validation-v2",
+  "at_utc": "2026-11-26T20:50:10.264796+00:00",
+  "status": "PASS",
+  "rows": 150,
+  "unique_articles": 150,
+  "json_csv_bilingual_and_brand_field_parity": "PASS",
+  "sealed_v1_plan_sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5",
+  "effective_v2_plan_sha256": "851510927c7e5ef42b3732cff9c6fcf7d47358bb6ad3a544a65b8f7e4464c1e8",
+  "sealed_v1_receipt_preserved": "field-plan-validation.json",
+  "sole_catalogue_field_amendment": {
+    "article": "IST095",
+    "field": "brand_id",
+    "old": null,
+    "new": "70d693fe-0f48-4333-a75d-e150ff24caa8"
+  },
+  "all_other150_catalogue_fields_unchanged": true,
+  "missing_brand_rows": 18,
+  "nine_1_18_and_forty_secondary_holds_excluded": "PASS",
+  "unknown_series_dates_and_prototype_years_remain_null": "PASS",
+  "owner_colour_only_media_override_recorded": true,
+  "no_new_generations": true,
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "csv_sha256": "e49b1493f2d5815ac1594ffb43d481a24afb11030a2db18d6aea54de0e7b890d",
+  "verifier_sha256": "5fca63e2731afc0f33139fb327c1f0f02c79d5d6ba5b7b082cdb534c1b1792bd",
+  "verifier_ast_parse": "PASS",
+  "verifier_network_executed": false,
+  "production_or_git_mutations": false
+}

@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-11-26T20:21:35.969780+00:00",
+  "method": "Normal authenticated Chrome visible GET; no auth material extracted",
+  "target_manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+  "all_state_items_total": 0,
+  "all_state_items": [],
+  "manufacturer_state": {
+    "name": "IST Models",
+    "display_name_en": "IST Models",
+    "display_name_ru": "IST Models",
+    "description_en": "Catalogue section prepared for future verified records.",
+    "description_ru": "Раздел Catalogue подготовлен для будущих проверенных записей.",
+    "official_website_url": null,
+    "display_order": 900,
+    "is_catalogue_placeholder": true,
+    "editorial_state": "published",
+    "lock_version": 1
+  },
+  "production_mutation": false
+}

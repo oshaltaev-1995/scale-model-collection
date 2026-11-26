@@ -1,0 +1,122 @@
+{
+  "schema": "IST_VERIFIER_INDEPENDENT_REVIEW_V1",
+  "at_utc": "2026-11-26T21:29:54.962177+00:00",
+  "status": "PASS_FINAL63_DTO_COUNTS_AND_FRESH_GRANTS_OFFLINE20",
+  "reviewed_script": "{repository}/work/ist-models-pilot-20261126/verify_public_result.py",
+  "reviewed_script_sha256": "68d7ab603c6c1d9c2eaf1cb244aa77d18ebc3161e8ae196d28022e060cf74a38",
+  "execution_scope": {
+    "full_verifier_executed": false,
+    "network_calls": 0,
+    "production_writes": 0,
+    "browser_calls": 0,
+    "git_mutations": 0,
+    "offline_import_only": true,
+    "network_guard": "urlopen replaced with a throwing stub before invoking local-only helpers"
+  },
+  "checks": {
+    "syntax_and_import": "PASS",
+    "read_only_network_design": "PASS: Request(method=GET); no auth/cookies/database/browser/subprocess or archive code execution",
+    "secret_output_design": "PASS: signed grants kept in memory; report projections exclude URLs; transport exceptions sanitize URLs",
+    "output_write_boundary": "PASS: only a new output path under IST workdir; no source overwrite",
+    "frozen_source_archive_and_all_15_declared_checksums": "PASS_OFFLINE",
+    "public_item_projection_versus_baseline_keys": "PASS_STATIC",
+    "ru_en_check_item_public_schema_fixtures": "PASS_OFFLINE",
+    "techno_logo_receipt_schema": "PASS_OFFLINE",
+    "ledger_completion_guard": "PASS_OFFLINE: current partial22 ledger rejected against final63; complete63 in-memory fixture accepted; missing/unpublished/incorrect target/donor/SHA/duplicate media rejected",
+    "derivative_dimensions_guard": "PASS: explicit gallery960x640 anddetail1536x1024 constants; mismatched existing detail body rejected as gallery",
+    "final_generic_manufacturer_UUID_set": "PASS_STATIC: final paginated/manufacturers set compared exactly to frozen generic listing; private all-state creation explicitly not audited",
+    "media_plan_v1_v2_seals": "PASS_STATIC: exact current and sealedv1 SHA pins; onlyIST016 isadded and all prior61 rows must remain byte-value-identical; approved ledgerhash/counts and end-of-run currentseal rechecked",
+    "media_plan_v1_v2_v3_seals": "PASS_OFFLINE/STATIC: pinned original61, sealedv2 62 and currentfinal63 SHAs. v1→v2 permits only016 and no prior row changes; v2→v3 permits only040 and no prior row changes.016 must share007 exactsourceUUID/mediaUUID/originalSHA/path/bytes;040 must share017 exactsourceUUID/mediaUUID/originalSHA/path/bytes.",
+    "authoritative_manufacturer_counts": "PASS_OFFLINE: realDTOshape nesteditem_count0/topitem_count150 accepted; wrongtop149 rejected; actual detail.series array must be empty.",
+    "media_grant_freshness": "PASS_OFFLINE_ORDER: four independent target workers; each actual documented article-scoped/items query immediately followed by gallery body decode, then fresh/items/{UUID} immediately followed by detail body decode. Every refresh rechecks exact UUID/media binding and item facts. Old census/detail grants are not consumed.",
+    "no_guessed_variant_URLs": "PASS_STATIC: only actual URL from fresh public API response is fetched. No variant URL construction or private grant endpoint."
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "line": 206,
+      "issue": "Missing binding to the approved media-upload plan permits a partial illustration run to pass.",
+      "evidence": "Offline ledger_targets accepted current published ledger.media count10 while media-upload-plan target_count is62.",
+      "required_fix": "Load current media-upload-plan.json, verify its SHA against ledger.approved_media_plan, validate its unique targets/counts, and require ledger.media exact article membership and target/source UUID/originalSHA equality. Require all media rows finally published. Counts must derive from this frozen approved plan, not fixed61/62.",
+      "resolution": "FIXED_IN_REVIEWED_LOCAL_VERIFIER"
+    },
+    {
+      "id": "R2",
+      "priority": "P2",
+      "line": 350,
+      "issue": "Image sizes are verified only against self-reported API dimensions.",
+      "required_fix": "Require gallery metadata and decoded bodies960x640; detail metadata and decoded bodies1536x1024. Keep thumbnail coverage explicitly unverified.",
+      "resolution": "FIXED_IN_REVIEWED_LOCAL_VERIFIER"
+    },
+    {
+      "id": "R3",
+      "priority": "P2",
+      "line": 394,
+      "issue": "The report asserts zero new manufacturers without a final manufacturer-list census.",
+      "required_fix": "Compare final generic manufacturer IDs to the frozen generic listing, retaining known grouped maker checks; or report zero as a ledger expectation with an explicit public coverage limitation.",
+      "resolution": "FIXED_IN_REVIEWED_LOCAL_VERIFIER"
+    }
+  ],
+  "coverage_limits_accepted": [
+    "Anonymous item API does not expose descriptions, internal canonical names, original PNGSHA or authenticated thumbnail bodies; actual Owner readback remains separate.",
+    "Paginated public census is not an atomic database snapshot.",
+    "Only TechnoPark has a pre-baseline public logo bytehash; other logo byte preservation is not proved from a presence-only baseline."
+  ],
+  "future_colour_selector": {
+    "feasibility": "Prepared colour variants are a moderate addition: currentCatalogueItem has onecolour_name and one active primary media selection, with no colour-to-asset mapping.",
+    "needed_extension": "Add reviewed colour/asset associations, publicAPI variant lookup and a frontend selector; preserve original catalogue facts separately from preview colour.",
+    "runtime_recolour": "AI recolouring at runtime is a larger workflow requiring generation jobs, cache and visualQA; switching prepared assets does not require runtime generation.",
+    "code_basis": [
+      "backend/src/scale_model_collection/models.py:2053",
+      "backend/src/scale_model_collection/models.py:2092",
+      "backend/src/scale_model_collection/models.py:3910",
+      "backend/src/scale_model_collection/models.py:4101"
+    ]
+  },
+  "original_reviewed_script_sha256": "5fca63e2731afc0f33139fb327c1f0f02c79d5d6ba5b7b082cdb534c1b1792bd",
+  "final_execution_requires_root_completion_and_review": true,
+  "full_verifier_executed": false,
+  "offline_guard_checks": {
+    "path": "{repository}/work/ist-models-pilot-20261126/verifier-offline-guard-checks.json",
+    "sha256": "eca8dbaceea3bf340cd6d8ce34e87615d1b405f1dba7fc206e1aed3ff50ed2a1",
+    "passed": 20,
+    "network_calls": 0,
+    "production_writes": 0,
+    "complete_fixture_is_not_production_evidence": true
+  },
+  "preserved_original_verifier": {
+    "path": "{repository}/work/ist-models-pilot-20261126/verify_public_result-v1-pre-independent-review.py",
+    "sha256": "5fca63e2731afc0f33139fb327c1f0f02c79d5d6ba5b7b082cdb534c1b1792bd"
+  },
+  "authoring_note": "This reviewer authored the three local verifier fixes after finding the gaps; root will independently read the patched whole script before final execution. No application code, plan, ledger, browser, Git or production changed.",
+  "approved_target_count": 63,
+  "approved_unique_original_sha_count": 53,
+  "actual_in_progress_ledger_count_at_review": 42,
+  "final_media_scope_frozen": true,
+  "media_plan_seals": {
+    "current_media_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc",
+    "sealed_v2_media_plan_sha256": "f7a8f7f4c6f2ad7f7536ed7ec710f7dd91ef28ab081804302e8dcbc9ff5bc6fb",
+    "sealed_v1_media_plan_sha256": "88890435a68a1c1573eca7dcaa95d0dba6573cb6c2bf220458e516ef549d6386"
+  },
+  "preserved_media62_verifier": {
+    "path": "{repository}/work/ist-models-pilot-20261126/verify_public_result-v2-media62.py",
+    "sha256": "b140cdca02ea8e449ed035bb50a50338539c0186bacd25a574c5fefe6b545740"
+  },
+  "root_identified_followup_fixes": [
+    {
+      "issue": "Nested manufacturer item_count is a DTO default, not authoritative.",
+      "resolution": "Use top-level item_count and actual published series array.",
+      "status": "FIXED"
+    },
+    {
+      "issue": "Old signed media grants may expire during300detailGETs and serialbodydownloads.",
+      "resolution": "Refresh and consume gallery/detail grants just in time in four target workers.",
+      "status": "FIXED"
+    }
+  ],
+  "preserved_pre_dto_script": {
+    "path": "{repository}/work/ist-models-pilot-20261126/verify_public_result-v3-before-count-dto-fix.py",
+    "sha256": "a2a0dfbe94aa741dcdb1f33d1dfe6928a22b906ef2ddb3402f7cd73bcbfddbc4"
+  }
+}

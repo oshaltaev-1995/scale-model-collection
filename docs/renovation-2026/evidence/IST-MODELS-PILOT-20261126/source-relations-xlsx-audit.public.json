@@ -1,0 +1,85 @@
+{
+  "table_partitions": "PASS",
+  "official_source_page_counts": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 20,
+    "8": 13
+  },
+  "xlsx_checks": [
+    {
+      "sheet": "Сводка",
+      "rows": 19,
+      "columns_first": 6,
+      "matches_csv": [],
+      "formula_count": 0
+    },
+    {
+      "sheet": "IST 1-43 (144)",
+      "rows": 145,
+      "columns_first": 14,
+      "matches_csv": [
+        "IST_OFFICIAL_1_43_144.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "Доп. релизы (6)",
+      "rows": 7,
+      "columns_first": 14,
+      "matches_csv": [
+        "IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "HOLD (40)",
+      "rows": 41,
+      "columns_first": 14,
+      "matches_csv": [
+        "IST_SECONDARY_HOLD_40.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "IST 1-18 (9)",
+      "rows": 10,
+      "columns_first": 14,
+      "matches_csv": [
+        "IST_OFFICIAL_1_18_9.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "Все записи (199)",
+      "rows": 200,
+      "columns_first": 14,
+      "matches_csv": [
+        "IST_MASTER_REGISTER.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "Конфликты (23)",
+      "rows": 24,
+      "columns_first": 6,
+      "matches_csv": [
+        "CONFLICTS_23.csv"
+      ],
+      "formula_count": 0
+    },
+    {
+      "sheet": "Источники (22)",
+      "rows": 23,
+      "columns_first": 6,
+      "matches_csv": [
+        "SOURCE_INDEX_22.csv"
+      ],
+      "formula_count": 0
+    }
+  ]
+}

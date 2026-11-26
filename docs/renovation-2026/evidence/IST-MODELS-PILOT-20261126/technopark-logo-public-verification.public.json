@@ -1,0 +1,65 @@
+{
+  "schema": "TECHNOPARK_PUBLIC_LOGO_ANONYMOUS_VERIFICATION_V1",
+  "at_utc": "2026-11-26T20:17:29.983376+00:00",
+  "status": "PASS",
+  "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+  "root_owner_ui_reported_operation": "7cdcab0f-865b-44db-86f8-f93c819769ce",
+  "root_owner_ui_reported_logo_id": "b43cedf4-9cc3-43c6-8aef-e44fd41f6aad",
+  "root_reported_source_png_sha256": "9a14560b440ccdebc910341a98e2dbc141d30d651dedd34a23bf6a9e600aae7a",
+  "original_binding_authenticated_by_this_anonymous_script": false,
+  "same_public_logo_bytes_ru_en": true,
+  "locales": [
+    {
+      "locale": "ru",
+      "name": "Технопарк",
+      "item_count": 2,
+      "logo_present": true,
+      "public_logo": {
+        "sha256": "45242131cc337242dcc826228b860907fd76800a99ca25ded956b91e593e9436",
+        "bytes": 40956,
+        "http_mime": "image/webp",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false
+      }
+    },
+    {
+      "locale": "en",
+      "name": "Technopark",
+      "item_count": 2,
+      "logo_present": true,
+      "public_logo": {
+        "sha256": "45242131cc337242dcc826228b860907fd76800a99ca25ded956b91e593e9436",
+        "bytes": 40956,
+        "http_mime": "image/webp",
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false
+      }
+    }
+  ],
+  "production_mutations": false,
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "public_image_downloads_saved_to_disk": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "IST_VERIFIER_OFFLINE_GUARD_CHECKS_FINAL63_DTO_AND_FRESH_GRANTS",
+  "at_utc": "2026-11-26T21:29:32.813054+00:00",
+  "status": "PASS",
+  "script_sha256": "68d7ab603c6c1d9c2eaf1cb244aa77d18ebc3161e8ae196d28022e060cf74a38",
+  "approved_target_count": 63,
+  "approved_unique_original_sha_count": 53,
+  "actual_partial_ledger_count_at_review": 42,
+  "current_media_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc",
+  "sealed_v2_media_plan_sha256": "f7a8f7f4c6f2ad7f7536ed7ec710f7dd91ef28ab081804302e8dcbc9ff5bc6fb",
+  "sealed_v1_media_plan_sha256": "88890435a68a1c1573eca7dcaa95d0dba6573cb6c2bf220458e516ef549d6386",
+  "tests": [
+    {
+      "name": "actual_partial_ledger_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "Ledger media must contain exactly every approved media-plan target"
+    },
+    {
+      "name": "sealed61_to62_to63_chronology_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "040_wrong_original_chronology_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST040: approved addition must reuse the exact traced IST017 original"
+    },
+    {
+      "name": "changed_sealed_row_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "Media-plan chronology exceeds the sole approved addition IST040"
+    },
+    {
+      "name": "complete63_fixture_accepted_not_production_evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_donor_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST040: media lineage differs source_media_id"
+    },
+    {
+      "name": "wrong_originalSHA_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST040: Owner-recorded original SHA differs from authorized donor"
+    },
+    {
+      "name": "wrong_target_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST040: approved-plan/ledger media target mismatch"
+    },
+    {
+      "name": "unpublished_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST040: media is not finally published"
+    },
+    {
+      "name": "duplicate_media_UUID_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "Each target must have its own unique registered media UUID"
+    },
+    {
+      "name": "missing_target_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "Ledger media must contain exactly every approved media-plan target"
+    },
+    {
+      "name": "actual_existing1536_detail_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "1536_detail_cannot_pass_as960_gallery",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "fixture wrong gallery: dimensions mismatch"
+    },
+    {
+      "name": "originalZIP_all15checksums_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_DTO_nested0_top150_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "top149_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST authoritative top-level item count differs"
+    },
+    {
+      "name": "actual_nonempty_series_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST unexpectedly has published series"
+    },
+    {
+      "name": "fresh_grants_consumed_immediately_before_next_grant",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh_wrong_gallery_media_binding_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST002: media binding mismatch"
+    },
+    {
+      "name": "fresh_wrong_detail_media_binding_rejected",
+      "status": "PASS_EXPECTED_REJECTION",
+      "guard": "IST002: media binding mismatch"
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "network_calls": 0,
+  "full_verifier_executed": false,
+  "production_writes": 0,
+  "fixture_limitation": "Complete ledger and just-in-time GET order are in-memory fixtures, not production completion/network evidence; real existing1536WebP bytes separately decoded for size guards."
+}

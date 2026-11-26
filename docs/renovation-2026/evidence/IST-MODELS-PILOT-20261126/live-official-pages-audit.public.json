@@ -1,0 +1,1458 @@
+{
+  "schema": "ist-live-official-eight-pages-readonly-audit-v1",
+  "at_utc": "2026-11-26T20:19:02.523046+00:00",
+  "method": "Anonymous HTTPS GET via urllib after web browser fetch tool returned inaccessible; no auth/cookies, no image bodies fetched",
+  "pages": [
+    {
+      "page": 1,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 138975,
+      "sha256": "12aa0a5b75e8e6673dec5431d33c9f30f5ba32aa42ac78a145a135581f2146c6",
+      "checked_at_utc": "2026-11-26T20:18:58.834516+00:00",
+      "listing_count": 20,
+      "footer": "Showing 1 to 20 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST001",
+          "title_source": "Trabant 1.1 - Bali Yellow - 1991",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2422&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST001-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST002",
+          "title_source": "Gaz M20 Pobieda - Beige - 1950",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2423&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST002-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST002B",
+          "title_source": "Gaz M20 Pobieda - Green - 1950",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2424&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST002B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST003",
+          "title_source": "Barkas B1000 Van Closed - Light Grey - 1956",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2425&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST003-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST004",
+          "title_source": "Wartburg 311 Cabrio - Green & off White - 1954",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2426&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST004-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST005",
+          "title_source": "Melkus RS1000 - Silver - 1972",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2427&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST005-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST006",
+          "title_source": "Gaz 3110 - Dark Red - 1997",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2428&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST006-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST007",
+          "title_source": "EMW 30-2 LIMOUSINE - Bordeaux - 1950",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2429&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST007-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST008",
+          "title_source": "Trabant P50 Kombi - Orange & Beige - 1959",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2430&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST008-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST009",
+          "title_source": "Gaz Volga M24 - Dark Blue - 1967",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2431&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST009-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST009B",
+          "title_source": "Gaz Volga M24 - Black - 1970",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2432&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST009B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST010",
+          "title_source": "Wartburg 311-1 Kombi - Red & white - 1962",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2433&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST010-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST011",
+          "title_source": "Sachsenring P240 - Light blue & off white - 1958",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2434&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST011-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST012",
+          "title_source": "Gaz 69 - Olive green - 1954",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2435&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST012-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST012B",
+          "title_source": "Gaz 69 - Sand - 1954",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2436&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST012B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST013",
+          "title_source": "Volga M21 - Off White & Red (new front grill) - 1956",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2437&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST013-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST014",
+          "title_source": "Wartburg 353 - Red - 1987",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2438&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST014-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST015",
+          "title_source": "Trabant 601 Kombi - Pastel Green & White - 1965",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2439&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST015-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST016",
+          "title_source": "EMW 340-2 Volkspolizei - White - 1952",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2440&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST016-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST017",
+          "title_source": "UAZ 469 JEEP - Beige - 1975",
+          "source_page": "1",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2441&page=1",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST017-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-1.html"
+    },
+    {
+      "page": 2,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 139635,
+      "sha256": "d9b10d499ffdbea590fc34193920ba189c9df6ca1c605f2d31a0857b5f778e92",
+      "checked_at_utc": "2026-11-26T20:19:00.063202+00:00",
+      "listing_count": 20,
+      "footer": "Showing 21 to 40 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST018",
+          "title_source": "Lada VAZ 2103 - Dark Red - 1982",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2442&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST018-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST019",
+          "title_source": "IFA F9 Cabrio - White & Red - 1953",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2443&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST019-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST020",
+          "title_source": "AWZ P70 Limousine - Green & Cream - 1955",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2444&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST020-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST021",
+          "title_source": "UAZ 452 Minibus (39625) - Light Grey - 1980",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2445&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST021-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST022",
+          "title_source": "Trabant 601 Cabrio Kubel - Olive green - 1968",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2446&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST022-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST023",
+          "title_source": "Wartburg 313 Sport - Blue & Cream - 1957",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2447&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST023-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST024",
+          "title_source": "Gaz 12 ZIM - Black - 1952",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2448&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST024-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST025",
+          "title_source": "Barkas B1000 Minibus - Green & Light Grey - 1965",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2449&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST025-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST026",
+          "title_source": "Wartburg 312 Limousine - Grey and Off White - 1964",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2450&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST026-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST027",
+          "title_source": "Moskwitch 407 - Light Green and White - 1958",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2451&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST027-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST028",
+          "title_source": "Zaz 966 - Light Grey (Bordeaux interiors) - 1967",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2452&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST028-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST032",
+          "title_source": "Wartburg 353 - Cream - 1967",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2453&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST032-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST032B",
+          "title_source": "Wartburg 353 - Yellow - 1967",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2454&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST032B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST033",
+          "title_source": "Gaz 3110 - White - 1997",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2455&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST033-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST034",
+          "title_source": "Framo V901 Pick-up - Red and Black - 1957",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2456&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST034-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST035",
+          "title_source": "Zaz 968 - Red with brown interiors - 1973",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2457&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST035-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST037",
+          "title_source": "Moskwitch 402 - Blue - 1962",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2458&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST037-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST038",
+          "title_source": "Wartburg 353 Kombi - Light Blue 1972",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2459&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST038-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST039",
+          "title_source": "Aro M59 Pompiers de tours - Red - 1954",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2460&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST039-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST040",
+          "title_source": "UAZ 469 BG Russian Medical Services - Sand and White Roof - 1977",
+          "source_page": "2",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2461&page=2",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST040-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-2.html"
+    },
+    {
+      "page": 3,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 140196,
+      "sha256": "19542e9b65f82e46c6734610add5b18e20f8e83756b3c1c443f81c978addcf12",
+      "checked_at_utc": "2026-11-26T20:19:00.125724+00:00",
+      "listing_count": 20,
+      "footer": "Showing 41 to 60 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST041",
+          "title_source": "Gaz Volga M24 Volkspolizei - White & Green - 1969",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2462&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST041-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST042",
+          "title_source": "AWZ P70 Coupe - Dark Bordeaux and Whte - 1958",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2463&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST042-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST043",
+          "title_source": "Sachsenring P3 - Sand with Green Roof - 1960",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2464&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST043-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST044",
+          "title_source": "Barkas B1000 Pritschenwagen (pick-up) - Dark Beige - 1968",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2465&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST044-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST045",
+          "title_source": "Moskwitch 407 - Budapest Police (Hungary) = 1959",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2466&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST045-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST046",
+          "title_source": "Trabant P50 Kombi - Blue & Beige - 1959",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2467&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST046-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST047",
+          "title_source": "UAZ 469 Czechoslovakia Airfield Army - Military green - 2003",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2468&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST047-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST048",
+          "title_source": "Barkas B1000 Volkspolizei - Red and Green - 1968",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2469&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST048-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST049",
+          "title_source": "BARKAS B1000 - VB Czech Police - 1970",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2470&page=3",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST050",
+          "title_source": "Volga M24-10 - Light Blue - 1985",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2471&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST050-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST051",
+          "title_source": "IFA Framo V901/2 Kastenwagen (Van) - Red - 1954",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2472&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST051-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST052",
+          "title_source": "Wartburg 311 Coupe - Orange and Cream - 1958",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2473&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST052-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST053",
+          "title_source": "IFA Framo V901/2 Kastenwagen (Van) - Deutsche Post (Yellow and Black) - 1954",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2474&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST053-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST054",
+          "title_source": "IFA F8 Cabrio - Red and Off-White - 1953",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2475&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST054-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST055",
+          "title_source": "EMW 340 Kombi - Black - 1953",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2476&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST055-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST056",
+          "title_source": "Wartburg 311 Camping 4-Doors - Dark Blue and Off White - 1960",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2477&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST056-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST057",
+          "title_source": "IFA F9 Limousine - Blue - 1952",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2478&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST057-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST058",
+          "title_source": "EMW 340 Kombi - Ambulance - 1953",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2479&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST058-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST059",
+          "title_source": "IFA F8 Limousine - Green & Black - 1949",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2480&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST059-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST062",
+          "title_source": "Wartburg 353 W Kombi 1985 (New Grill) - Yellow - 1985",
+          "source_page": "3",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2482&page=3",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST062-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-3.html"
+    },
+    {
+      "page": 4,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 139370,
+      "sha256": "953d9f69ebb773772602c3335a24b3bf34b1a2823744a820d4ed99ec84c3e517",
+      "checked_at_utc": "2026-11-26T20:19:00.125871+00:00",
+      "listing_count": 20,
+      "footer": "Showing 61 to 80 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST063",
+          "title_source": "Warszawa 201 - Dark Red - 1960",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2483&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST063-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST065",
+          "title_source": "Syrena 102 - Orange - 1962",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2484&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST065-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST069",
+          "title_source": "FSO Polonez - Red - 1978",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2485&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST069-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST070",
+          "title_source": "Polski FIAT 125P",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2486&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST070-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST072",
+          "title_source": "Polski FIAT 126P (Maluch) - Light Yellow (Metal Bumpers) - 1973",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2487&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST072-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST073",
+          "title_source": "ZUK A-07 Van - Blue - 1976",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2488&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST073-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST075",
+          "title_source": "Lada Niva (Vaz 2121) - Blue - 1981",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2489&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST075-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST076",
+          "title_source": "UAZ 452 (39625) - Russian Mail - 2005",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2490&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST076-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST077",
+          "title_source": "Barkas B1000 Minol Kastenwagen - Red & Yellow - 1960",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2491&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST077-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST078",
+          "title_source": "Barkas B1000 Ambulance - Beige - 1963",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2492&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST078-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST079",
+          "title_source": "Barkas B1000 Military Ambulance - Dark Green - 1964",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2493&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST079-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST080",
+          "title_source": "Barkas B1000 Feuerwher - Red with White Stripe - 1970",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2494&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST080-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST081",
+          "title_source": "Warszawa 203 Kombi - Dark Red - 1960",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2495&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST081-1-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST082",
+          "title_source": "Polski Fiat 125P Kombi - Light Grey - 1973",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2496&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST082-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST083",
+          "title_source": "Trabant 601 #96 E.Fresquet-V.Fresquet Rally Monte Carlo - Cream - 1992",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2497&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST085",
+          "title_source": "Gaz 13 Tchaika - White - 1965",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2498&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST085-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST086",
+          "title_source": "ZIS 101A - Dark Red - 1936",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2499&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST086-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST088",
+          "title_source": "SYRENA 105 BOSTO 1972 Grey (red interiors and wheels on the roof))",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2626&page=4",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST091",
+          "title_source": "Yugo 45 - Red with brown interiors - 1980",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2502&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST091-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST093",
+          "title_source": "ZIS 110 - Russian Taxi - 1948",
+          "source_page": "4",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2503&page=4",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST093-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-4.html"
+    },
+    {
+      "page": 5,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 138967,
+      "sha256": "23277815b4d50ca179e6191d4d90fc627ecff32c7eb6c1d3b3fb7622b4d4cf22",
+      "checked_at_utc": "2026-11-26T20:19:01.357660+00:00",
+      "listing_count": 20,
+      "footer": "Showing 81 to 100 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST094",
+          "title_source": "ZIS 110 - White - 1947",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2504&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST094-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST095",
+          "title_source": "Zastava 1100 - Green with brown interiors - 1977",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2505&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST095-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST096",
+          "title_source": "Lada Samara 2 Doors (Vaz 2108) - Red - 1986",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2506&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST096-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST097",
+          "title_source": "SMZ S3A - Light Blue - 1967",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2507&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST097-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST102",
+          "title_source": "Moskwitch 408 - Off White - 1968",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2509&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST102-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST103",
+          "title_source": "Trabant Tramp Cabrio - Cream - 1978",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2510&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST103-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST104",
+          "title_source": "Moskwitch 412 - Light Green - 1971",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2511&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST104-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST107",
+          "title_source": "Gaz Volga M22 - Black - 1964",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2512&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST107-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST108",
+          "title_source": "Gaz Volga M22G (export version) - 2-Tone Light Grey/Off White - 1964",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2513&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST108-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST109",
+          "title_source": "Lada Vaz 2101 (Jiguli) - Green - 1971",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2514&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST109-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST110",
+          "title_source": "Lada Vaz 2102 - Blue - 1973",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2515&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST110-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST111",
+          "title_source": "Tarpan 237 - Red - 1977",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2516&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST111-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST112",
+          "title_source": "Gaz 11-73 - Black - 1942",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2517&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST112-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST113",
+          "title_source": "Moskwitch 400 - Light Blue - 1954",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2518&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST113-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST116",
+          "title_source": "FSO Polonez Caro - Red 1991",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2519&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST116-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST118",
+          "title_source": "Lada Niva (Vaz 2121) - Slovak Republik Police - 1993",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2520&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST118-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST119",
+          "title_source": "Warszawa 203 - Beige - 1964",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2521&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST119-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST120",
+          "title_source": "Dacia 1310 Sedan MSL - Red - 1984",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2522&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST120-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST121",
+          "title_source": "GAZ 3102 Volga - Grey - 1983",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2523&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST121-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST123",
+          "title_source": "Moskwitch 2140 - Orange - 1977",
+          "source_page": "5",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2524&page=5",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST123-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-5.html"
+    },
+    {
+      "page": 6,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 139452,
+      "sha256": "b36f50a1b135826141afb2dcc9fdd6bdefe770740150186cdcda7225af7dc039",
+      "checked_at_utc": "2026-11-26T20:19:01.388347+00:00",
+      "listing_count": 20,
+      "footer": "Showing 101 to 120 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST124",
+          "title_source": "ZIL 118 Unost - Tricolor: White, Red and Black - 1964",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2525&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST124-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST125",
+          "title_source": "ZIL 111G - Black - 1965",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2526&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST125-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST130",
+          "title_source": "Gaz M20 Pobieda (1st Series) - Light Green (RAL6019) - 1949",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2527&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST130-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST132",
+          "title_source": "ZIL 414047 - Black - 1985",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2528&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST132-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST136",
+          "title_source": "Lada Vaz 2107 - White - 1986",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2529&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST136-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST138",
+          "title_source": "Tatra 613 - Champagne Metallic - 1976",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2530&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST138-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST146",
+          "title_source": "Gaz 14 Tschaika - White - 1978",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2531&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST146-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST148",
+          "title_source": "LADA VAZ 2106 (JIGULI) 1984 Dark Red",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2627&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST148-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST152",
+          "title_source": "Gaz M1 - Dark Red - 1942",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2533&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST152-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST158",
+          "title_source": "Lada VAZ 2104 - Blue - 1985",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2534&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST158-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST159",
+          "title_source": "Lada Vaz 2105 - Cream - 1981",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2535&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST159-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST160",
+          "title_source": "IFA F8 Kombi - Green and Black - 1955",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2536&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST160-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST165",
+          "title_source": "Wartburg 311-4 Kubel - Green - 1957",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2537&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST165-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST166T",
+          "title_source": "IFA W50L - Green - 1965",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2538&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST166T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST168T",
+          "title_source": "Robur LO 3000 Fr 2 M-B 21 - Green Lower / Off White Top - 1956",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2539&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST168T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST169T",
+          "title_source": "Barkas B1000 SMH-3 Feuerwehr - Salzwedel - 1984",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2540&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST169T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST172",
+          "title_source": "AWZ P70 Kombi - Blue and Black roof - 1957",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2541&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST172-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST177T",
+          "title_source": "Robur LO 3000 Fr 2 M-B 21 - White & Yellow - 1972",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2542&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST177T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST179A",
+          "title_source": "Trabant 1.1 Pick-Up Closed - Light Blue - 1990",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2543&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST179A-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST179B",
+          "title_source": "Trabant 1.1 Pick-Up Open - White 0 1990",
+          "source_page": "6",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2544&page=6",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST179B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-6.html"
+    },
+    {
+      "page": 7,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 138153,
+      "sha256": "3d62fcee145e65145d91538558338acd0732bb3907a70d635171b418e55599c1",
+      "checked_at_utc": "2026-11-26T20:19:01.360239+00:00",
+      "listing_count": 20,
+      "footer": "Showing 121 to 140 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST180",
+          "title_source": "Moskwithch 401 Green - 1955",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2545&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST180-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18000SPSO",
+          "title_source": "SEAT 124 - Red - 1969",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2564&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST1800SPSO-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001",
+          "title_source": "Lada Vaz 1200 (2101) - Red - 1971",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2565&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST1801-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001B",
+          "title_source": "Lada Vaz 1200 (2101) - Cream - 1971",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2566&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18001B-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001FI",
+          "title_source": "FIAT 124 - Green - 1970",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2567&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18001FI-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001FIB",
+          "title_source": "FIAT 124 - Blue - 1970",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2568&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18001FIB-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001SE",
+          "title_source": "SEAT 124 - Light Green - 1972",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2569&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18001SE-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18001SEB",
+          "title_source": "SEAT 124 - Dark Off White - 1972",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2570&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18001SEB-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18002BL",
+          "title_source": "Gaz 21 R Volga (Scale: 1/18)- Blue (RAL5021) Green Interiors -1966",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2571&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18002BL-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST18003BL",
+          "title_source": "Gaz 22 V Volga - Light Blue (RAL5012) Interior on RAL5024 and RAL6021 - 1967",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2572&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST18003BL-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST181",
+          "title_source": "Dacia 1300 - Blue - 1969",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2546&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST182",
+          "title_source": "Aro 240 - Grey - 1970",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2547&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST183",
+          "title_source": "Dacia 1300 Militia - Romanian Police - 1970",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2548&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST184",
+          "title_source": "Supernova Clima - Metallic Blue - 1999",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2549&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST186",
+          "title_source": "Warszawa 203 Kombi - Snow Covered (Limited edition: 480 pcs) - 1960",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2550&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST187",
+          "title_source": "Dacia 1310 Sedan MSL - Snow Covered Red - Limited Edition - 432 pcs - 1984",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2551&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST188R",
+          "title_source": "Trabant 601S Limousine (Camping) with Roof Tent in Resin - Light Grey - 1980",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2556&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST188R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST189R",
+          "title_source": "Trabant 601 Wohnmobil - White - 1980",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2557&page=7",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST189R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST190",
+          "title_source": "Trabant 601S - Follow Me - DHL Hub Leipzig - 2001",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2552&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST191",
+          "title_source": "Trabant 601S - Follow-Me Leipzig-Altenburg Airport - 2001",
+          "source_page": "7",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2553&page=7",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-7.html"
+    },
+    {
+      "page": 8,
+      "url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "status": 200,
+      "bytes": 124191,
+      "sha256": "784584a9b3e5c5d248e42a780c90f358e6b185ea35c74990fe37936261bf6ae6",
+      "checked_at_utc": "2026-11-26T20:19:02.522733+00:00",
+      "listing_count": 13,
+      "footer": "Showing 141 to 153 of 153 (8 Pages)",
+      "rows": [
+        {
+          "article": "IST192T",
+          "title_source": "IFA W50L",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2554&page=8",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST193R",
+          "title_source": "Trabant 601S Universal (Camping) with Roof Tent in resin - Cream - 1980",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2558&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST193R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST236",
+          "title_source": "TATRA 603-1 - Blue & White - 1958",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2555&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/products/IST236-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST288R",
+          "title_source": "MULTICAR M25 Snowplow 1980 - Orange",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2763&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/products/IST288R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST289R",
+          "title_source": "MULTICAR M22  “With canvas cover” 1965",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2635&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/products/IST289R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST293R",
+          "title_source": "Trabant 601 Wohnmobil - White - 1980",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2559&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST293R-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST295MR",
+          "title_source": "Lada Niva with Roof Tent - Red - 1981",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2560&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST295MR-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST296MR",
+          "title_source": "Lada Niva with Roof Tent - Green - 1981",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2561&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST296MR-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST297MR",
+          "title_source": "BARKAS B1000 Wohnmobil - Off White - 1973",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2562&page=8",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST298MR",
+          "title_source": "BARKAS B1000 Wohnmobil - Yellow - 1973",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2563&page=8",
+          "image_url_facts_only": null,
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST301T",
+          "title_source": "PHANOMEN GRANIT  27 (with rear barrels) 1950",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2637&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/products/IST301T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST302T",
+          "title_source": "IFA H6 1957 Blue and Red",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2638&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/products/IST302-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        },
+        {
+          "article": "IST303T",
+          "title_source": "TATRA 141 - Blue and White - 1959",
+          "source_page": "8",
+          "product_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2591&page=8",
+          "image_url_facts_only": "https://www.ixomodels.com/image/cache/catalog/ist/IST303T-1-246x157.jpg",
+          "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo"
+        }
+      ],
+      "raw_html_path": "{repository}/work/ist-models-pilot-20261126/live-official-pages/page-8.html"
+    }
+  ],
+  "errors": [],
+  "archive_official_count": 153,
+  "current_live_count": 153,
+  "unique_article_count": 153,
+  "duplicate_article_count": 0,
+  "archive_missing_live": [],
+  "new_live_not_in_archive": [],
+  "changed_titles": [
+    {
+      "article": "IST038",
+      "archive_title": "Wartburg 353 Kombi - Light Blue - 1972",
+      "live_title": "Wartburg 353 Kombi - Light Blue 1972"
+    },
+    {
+      "article": "IST042",
+      "archive_title": "AWZ P70 Coupe - Dark Bordeaux and White - 1958",
+      "live_title": "AWZ P70 Coupe - Dark Bordeaux and Whte - 1958"
+    },
+    {
+      "article": "IST045",
+      "archive_title": "Moskwitch 407 - Budapest Police (Hungary) - 1959",
+      "live_title": "Moskwitch 407 - Budapest Police (Hungary) = 1959"
+    },
+    {
+      "article": "IST080",
+      "archive_title": "Barkas B1000 Feuerwehr - Red with White Stripe - 1970",
+      "live_title": "Barkas B1000 Feuerwher - Red with White Stripe - 1970"
+    },
+    {
+      "article": "IST088",
+      "archive_title": "Syrena 105 Bosto - Grey (red interiors and wheels on the roof) - 1972",
+      "live_title": "SYRENA 105 BOSTO 1972 Grey (red interiors and wheels on the roof))"
+    },
+    {
+      "article": "IST116",
+      "archive_title": "FSO Polonez Caro - Red - 1991",
+      "live_title": "FSO Polonez Caro - Red 1991"
+    },
+    {
+      "article": "IST121",
+      "archive_title": "Gaz 3102 Volga - Grey - 1983",
+      "live_title": "GAZ 3102 Volga - Grey - 1983"
+    },
+    {
+      "article": "IST148",
+      "archive_title": "LADA VAZ 2106 (JIGULI) - Dark Red - 1984",
+      "live_title": "LADA VAZ 2106 (JIGULI) 1984 Dark Red"
+    },
+    {
+      "article": "IST179B",
+      "archive_title": "Trabant 1.1 Pick-Up Open - White - 1990",
+      "live_title": "Trabant 1.1 Pick-Up Open - White 0 1990"
+    },
+    {
+      "article": "IST180",
+      "archive_title": "Moskwitch 401 - Green - 1955",
+      "live_title": "Moskwithch 401 Green - 1955"
+    },
+    {
+      "article": "IST18002BL",
+      "archive_title": "Gaz 21 R Volga - Blue (RAL5021) Green Interiors - 1966",
+      "live_title": "Gaz 21 R Volga (Scale: 1/18)- Blue (RAL5021) Green Interiors -1966"
+    },
+    {
+      "article": "IST18003BL",
+      "archive_title": "Gaz 22 V Volga - Light Blue (RAL5012) - 1967",
+      "live_title": "Gaz 22 V Volga - Light Blue (RAL5012) Interior on RAL5024 and RAL6021 - 1967"
+    },
+    {
+      "article": "IST187",
+      "archive_title": "Dacia 1310 Sedan MSL - Snow Covered Red (Limited edition: 432 pcs) - 1984",
+      "live_title": "Dacia 1310 Sedan MSL - Snow Covered Red - Limited Edition - 432 pcs - 1984"
+    },
+    {
+      "article": "IST192T",
+      "archive_title": "IFA W50L ADK70 - 1968",
+      "live_title": "IFA W50L"
+    },
+    {
+      "article": "IST236",
+      "archive_title": "Tatra 603-1 - Blue & White - 1958",
+      "live_title": "TATRA 603-1 - Blue & White - 1958"
+    },
+    {
+      "article": "IST288R",
+      "archive_title": "Multicar M25 Snowplow - Orange - 1980",
+      "live_title": "MULTICAR M25 Snowplow 1980 - Orange"
+    },
+    {
+      "article": "IST289R",
+      "archive_title": "Multicar M22 with Canvas Cover - 1965",
+      "live_title": "MULTICAR M22  “With canvas cover” 1965"
+    },
+    {
+      "article": "IST297MR",
+      "archive_title": "Barkas B1000 Wohnmobil - Off White - 1973",
+      "live_title": "BARKAS B1000 Wohnmobil - Off White - 1973"
+    },
+    {
+      "article": "IST298MR",
+      "archive_title": "Barkas B1000 Wohnmobil - Yellow - 1973",
+      "live_title": "BARKAS B1000 Wohnmobil - Yellow - 1973"
+    },
+    {
+      "article": "IST301T",
+      "archive_title": "Phanomen Granit 27 (rear barrels) - 1950",
+      "live_title": "PHANOMEN GRANIT  27 (with rear barrels) 1950"
+    },
+    {
+      "article": "IST302T",
+      "archive_title": "IFA H6 - Blue and Red - 1957",
+      "live_title": "IFA H6 1957 Blue and Red"
+    },
+    {
+      "article": "IST303T",
+      "archive_title": "Tatra 141 - Blue and White - 1959",
+      "live_title": "TATRA 141 - Blue and White - 1959"
+    }
+  ],
+  "current_titles_and_article_membership_match_archive": false,
+  "scale_scope_limit": "This audit verifies the eight list pages and exact article/title membership. Listing HTML does not expose scale for every card; source CSV scale values are preserved and not relabelled as individually re-read product-detail scale attestations.",
+  "production_mutations": false,
+  "image_generation": false
+}

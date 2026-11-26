@@ -1,0 +1,69 @@
+{
+  "schema": "ist-models-complete-readonly-source-and-field-plan-audit-v1",
+  "at_utc": "2026-11-26T20:34:21.410829+00:00",
+  "source_archive_path": "{local-user}/Desktop/Каталог/Новые датасеты с лого/Датасеты по производителям/IST_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "source_archive_unchanged": true,
+  "declared_checksums_verified": 15,
+  "table_counts": {
+    "CONFLICTS_23.csv": 23,
+    "IST_ADDITIONAL_CANDIDATES.csv": 46,
+    "IST_ADDITIONAL_RELEASE_EVIDENCE_6.csv": 6,
+    "IST_MASTER_REGISTER.csv": 199,
+    "IST_OFFICIAL_153.csv": 153,
+    "IST_OFFICIAL_1_18_9.csv": 9,
+    "IST_OFFICIAL_1_43_144.csv": 144,
+    "IST_SECONDARY_HOLD_40.csv": 40,
+    "SOURCE_INDEX_22.csv": 22
+  },
+  "partition_relationships": "PASS",
+  "xlsx_exact_csv_sheet_matches": 7,
+  "xlsx_summary_formulas": 0,
+  "provided_python_files_are_builders_not_readonly_validators": true,
+  "archive_scripts_executed": false,
+  "archive_builder_side_effects": "build.py andpackage.py writeCSV/Markdown/outputpackages; notexecuted/extracted; staticASTimport/call summariesinresearch-intake-audit.json.",
+  "full_read_assignment_path": "{repository}/work/ist-models-pilot-20261126/research-input/README_FOR_CODEX.md",
+  "full_read_source_report_path": "{repository}/work/ist-models-pilot-20261126/research-input/IST_MODELS_SOURCE_REPORT.md",
+  "live_official_read": {
+    "pages": 8,
+    "successful_pages": 8,
+    "official_article_count": 153,
+    "missing_articles": [],
+    "extra_articles": [],
+    "duplicate_articles": 0,
+    "source_title_differences_count": 22,
+    "exact_title_parity": false,
+    "difference_limit": "Mostlyformat/case/typo normalization; materialIST192Tgenericheadline narrowedbyrootphoto/PCT/retailer evidence. Neither temporalwebsitechange nor verbatimarchivefaithfulness is assumed.",
+    "per_product_scale_limit": "This audit verifies the eight list pages and exact article/title membership. Listing HTML does not expose scale for every card; source CSV scale values are preserved and not relabelled as individually re-read product-detail scale attestations."
+  },
+  "live_additional_release_review": {
+    "path": "{repository}/work/ist-models-pilot-20261126/additional-six-live-review.json",
+    "sha256": "4f99a2e2aeb0061d5988acbfa78a370e3ef1bfb7e8412c848c80e98375dfbad2",
+    "release_count": 6
+  },
+  "root_factual_receipts": [
+    "conflict-review-root-five.json",
+    "conflict-review-039-083-189R-293R.json",
+    "additional-six-live-review.json"
+  ],
+  "current_owner_media_override": {
+    "paint_only_difference_allowed_for_existing_base_vehicle_media_reuse": true,
+    "actual_ist_paint_kept_in_metadata": true,
+    "do_not_merge_different_physical_release_cards": true,
+    "body_modification_lamps_canopy_equipment_still_match": true,
+    "confirmed_cards_may_publish_without_images": true,
+    "no_new_generations": true
+  },
+  "publication_plan_path": "{repository}/work/ist-models-pilot-20261126/publication-plan.json",
+  "publication_plan_sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5",
+  "create_plan_csv_path": "{repository}/work/ist-models-pilot-20261126/IST_CREATE_PLAN.csv",
+  "create_plan_csv_sha256": "54d25a99bbff51bcfea8f7d6e7cbe024d31af69a188f22b5510c767536c41d67",
+  "eligible1_43_after_rootpreflight": 150,
+  "excluded1_18": 9,
+  "excluded_secondary_HOLD": 40,
+  "series_invented": false,
+  "production_dates_invented": false,
+  "new_brands_created": false,
+  "no_image_generation": true,
+  "browser_git_or_production_mutations_by_this_agent": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "IST_ANONYMOUS_PUBLIC_BASELINE_V1",
+  "started_at_utc": "2026-11-26T20:18:45.314295+00:00",
+  "completed_at_utc": "2026-11-26T20:18:52.668229+00:00",
+  "status": "PASS_PAGINATED_PUBLIC_CENSUS",
+  "is_atomic_database_snapshot": false,
+  "total": 1247,
+  "primary_media_reference_count": 1244,
+  "missing_primary_item_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+    "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+    "f632f813-0e4c-4219-b165-f916f8f49230"
+  ],
+  "ist_manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+  "technopark_manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+  "technopark_logo_changed_by_authorized_root_before_this_baseline": true,
+  "public_scope_limit": "Generic maker listing omits grouped makers; known IDs plus actual published-item maker IDs are independently fetched. This is not a private all-state inventory.",
+  "signed_urls_persisted": false,
+  "cookies_or_authorization_used": false,
+  "private_database_access": false,
+  "production_mutations": false,
+  "original_full_baseline_sha256": "aeed56c97b7395503fe3f5460826d314d2b05e5a829c44de1644ae60258e02e5",
+  "raw_census_omitted": true,
+  "items_canonical_sorted_json_sha256": "15f875dbd066884a27a964dc66f2da95635aafbeb2b95108feedfb87e2430faf",
+  "items_ru_canonical_sorted_json_sha256": "c13b5a5ff1d19fe6e04e2973b9154a7a0df0a17a8bfa5ca97fadeac86e8ddf5e"
+}

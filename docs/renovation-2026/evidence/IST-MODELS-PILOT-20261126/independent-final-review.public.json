@@ -1,0 +1,61 @@
+{
+  "schema": "IST150_INDEPENDENT_FINAL_REVIEW_V1",
+  "at_utc": "2026-11-26T21:44:24.541189+00:00",
+  "status": "PASS",
+  "method": "Local independent recomputation from exact sealed plans, baseline and final receipt; guarded local-only verifier helpers. No second live census or network call.",
+  "full_public_verification_sha256": "4417fe7d127306289f029deb53e4ae5d30332fed79703293d09303c77262a612",
+  "ledger_at_final_verification_sha256": "168405eb45f107d0302426cbab1804e2e63f94dfa4dfc596d8aed0619da64cbd",
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "plan_sha256": "851510927c7e5ef42b3732cff9c6fcf7d47358bb6ad3a544a65b8f7e4464c1e8",
+  "media_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc",
+  "counts": {
+    "published_new_items": 150,
+    "published_new_primary_bindings": 63,
+    "distinct_exact_source_PNG_SHA256": 53,
+    "unillustrated_new_items": 87,
+    "future_master_planning_groups": 82,
+    "old_items_unchanged_RU_and_EN": 1247,
+    "global_public_items": 1397,
+    "global_public_primary_references": 1307,
+    "decoded_new_public_derivative_bodies": 126,
+    "brand_null": 18,
+    "secondary_HOLD_excluded": 40,
+    "scale1_18_excluded": 9,
+    "new_generation_calls": 0
+  },
+  "old_item_recomputation": {
+    "en": {
+      "old_items_exactly_equal": 1247,
+      "new_items_checked": 150,
+      "stable_old_fields_per_item": 19
+    },
+    "ru": {
+      "old_items_exactly_equal": 1247,
+      "new_items_checked": 150,
+      "stable_old_fields_per_item": 19
+    }
+  },
+  "ledger_status_after_review": "COMPLETE_PRODUCTION_PUBLIC_SCOPE_VERIFIED",
+  "scope_limits": [
+    "Paginated HTTPS capture is not an atomic database snapshot; pagination endpoints are checked again.",
+    "Localized titles are public; item description fields and internal canonical names are not exposed by the anonymous API and need actual Owner UI evidence.",
+    "Public catalogue exposes gallery/detail derivatives, not authenticated thumbnails or original-media SHA. No thumbnail body hash or original PNG/WebP hash equality is claimed.",
+    "Old item preservation covers exactly the frozen public projection in both languages, including timestamps, metadata, and primary media bindings; it does not inspect a private database.",
+    "Known manufacturer detail fields/logo presence are compared. Only TechnoPark has a pre-baseline logo-body hash; unchanged original bytes of other old logos cannot be asserted anonymously from this baseline.",
+    "18 unresolved marque lookups intentionally keep brand null and the full marque in the localized title; this is not a missing title or an invented brand."
+  ],
+  "actual_owner_150_description_witness": {
+    "at_utc": "2026-11-26T21:06:45.550614+00:00",
+    "method": "CUA normal authenticated GET /api/v1/catalogue/authoring/items/page scopedIST, pages1+2; visiblebodyJSON only",
+    "unique_uuid_count": 150,
+    "unique_article_count": 150,
+    "all150_exact_creation_receipt_uuid_bindings_and_published_state": true,
+    "all150_saved_ru_en_descriptions_match_expected_template": true,
+    "errors": [],
+    "auth_material_extracted": false
+  },
+  "network_calls": 0,
+  "production_writes": 0,
+  "browser_calls": 0,
+  "git_mutations": 0
+}

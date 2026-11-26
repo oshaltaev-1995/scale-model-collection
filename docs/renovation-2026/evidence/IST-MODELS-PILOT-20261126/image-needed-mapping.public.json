@@ -1,0 +1,2304 @@
+{
+  "schema": "IST_IMAGE_GAP_QUEUE_V2_FINAL87",
+  "at_utc": "2026-11-26T21:17:41.503916+00:00",
+  "status": "SEALED_PLANNING_ONLY_NO_GENERATION",
+  "counts": {
+    "confirmed_cards": 150,
+    "adopted_existing_image_cards": 63,
+    "image_gap_cards": 87,
+    "definite_new_image_cards": 87,
+    "uncertain_existing_donor_review_cards": 0,
+    "distinct_future_image_jobs_for_87_definite_cards": 82,
+    "generation_jobs_saved_by_confirmed_grouping": 5,
+    "multi_card_future_groups": 5,
+    "unresolved_review_jobs": 0,
+    "jobs_are_planning_counts_not_generation_authorisation": true,
+    "job_count_is_conservative_plan_not_proven_absolute_minimum": true
+  },
+  "amendment": "FINAL63-target plan frozen. IST040 adopted after full-photo flexible-canvas/no-exterior-medical-equipment review; IST083 rollcage and IST113 exact-fascia/equipment donor mismatches finally rejected. Previous88-gap queue/mapping/validation remain chronologicalv1-sealed artifacts. No unresolved reviews remain.",
+  "previous_queue": {
+    "csv": "image-needed-queue-v1-sealed.csv",
+    "mapping": "image-needed-mapping-v1-sealed.json",
+    "validation": "image-needed-queue-validation-v1-sealed.json"
+  },
+  "resolved_final_three": {
+    "IST040": "ACCEPT_EXISTING_DONOR_AS_BASE_VEHICLE",
+    "IST083": "REJECT_CURRENT_PLAIN_601_DONOR_PHYSICAL_RALLY_EQUIPMENT_DIFFERENCE",
+    "IST113": "REJECT_ALL_THREE_AVAILABLE_CLOSED_BODY_DONORS_NO_ADEQUATE_CURRENT_MATCH"
+  },
+  "input_pins": [
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/media-reuse-visual-audit-v2.json",
+      "sha256": "8909d116f478b53ce87b9c6d1a5b400c4c5ae5af1613a7d7567391723f25277f"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/publication-plan-v1-sealed.json",
+      "sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/media-upload-plan.json",
+      "sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/root-media-livery-adoption.json",
+      "sha256": "3470dab760353aa41853eb13d1b5391926fcabcb98342c8c5660e041ded14a36"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/final-three-media-review.json",
+      "sha256": "bd97013b975ca64a38e223ef36d7f55f977d8545cb8cb7f852215ab3d37c75a2"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-image-groups-independent-review.json",
+      "sha256": "f3d79a97c8f17c7c71599baf97f03bb256f6037fc29690083f1bdae816540731"
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/future-grouping-facts-only/download-receipt.json",
+      "sha256": "9a3c31841e9a02cbfef587e89805fb08bcf529a88ceba798e063e918e598062a"
+    }
+  ],
+  "conservative_separations": [
+    "021 versus076: different side glazing, front roof vent and tyre tread.",
+    "190 versus191: amber beacon versus roof lightbar.",
+    "188R versus193R: sedan versus Universal estate, both with rooftop tent.",
+    "179A versus179B: closed versus open cargo configuration.",
+    "168T versus177T: hooded Garant bus versus cab-over LO3000 bus.",
+    "051 versus053: glazed cargo/combi sidewindow versus solid cargo-side panel.",
+    "055 versus058: plain estate roof versus ambulance roof medical lamp.",
+    "078 versus079: rear roof service-light equivalence not proven, so retained as separate jobs.",
+    "003 versus077: broad panel-van body matches but fine fascia/wheel execution is not proven equivalent, so retained as separate jobs.",
+    "081 versus186 and120 versus187: snow surface detail is not an expressly waived paint difference."
+  ],
+  "future_groups": [
+    {
+      "future_group_id": "IST-FUTURE-001",
+      "articles": [
+        "IST001"
+      ],
+      "physical_prototype_group": "Trabant 1.1",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-003",
+      "articles": [
+        "IST003"
+      ],
+      "physical_prototype_group": "Barkas B1000 Van Closed",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-004",
+      "articles": [
+        "IST004"
+      ],
+      "physical_prototype_group": "Wartburg 311 Cabrio",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-005",
+      "articles": [
+        "IST005"
+      ],
+      "physical_prototype_group": "Melkus RS1000",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-008",
+      "articles": [
+        "IST008",
+        "IST046"
+      ],
+      "physical_prototype_group": "Trabant P50 Kombi estate",
+      "grouping_basis": "Actual page-linked800x509photos show the same P50Kombi body, glazing, fascia and visible equipment; two-tone paint differs only."
+    },
+    {
+      "future_group_id": "IST-FUTURE-010",
+      "articles": [
+        "IST010"
+      ],
+      "physical_prototype_group": "Wartburg 311-1 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-011",
+      "articles": [
+        "IST011"
+      ],
+      "physical_prototype_group": "Sachsenring P240",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-015",
+      "articles": [
+        "IST015"
+      ],
+      "physical_prototype_group": "Trabant 601 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-019",
+      "articles": [
+        "IST019"
+      ],
+      "physical_prototype_group": "IFA F9 Cabrio",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-020",
+      "articles": [
+        "IST020"
+      ],
+      "physical_prototype_group": "AWZ P70 Limousine",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-021",
+      "articles": [
+        "IST021"
+      ],
+      "physical_prototype_group": "UAZ 452 Minibus (39625)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-022",
+      "articles": [
+        "IST022"
+      ],
+      "physical_prototype_group": "Trabant 601 Cabrio Kubel",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-023",
+      "articles": [
+        "IST023"
+      ],
+      "physical_prototype_group": "Wartburg 313 Sport",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-030",
+      "articles": [
+        "IST030"
+      ],
+      "physical_prototype_group": "Wartburg 353 W Trans Pickup with Canopy",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-032",
+      "articles": [
+        "IST032",
+        "IST032B"
+      ],
+      "physical_prototype_group": "Wartburg 353, 1967 early chrome-front sedan",
+      "grouping_basis": "Same article family/year/front; B is a paint variant. Both source photos were reviewed in the original visual audit."
+    },
+    {
+      "future_group_id": "IST-FUTURE-034",
+      "articles": [
+        "IST034"
+      ],
+      "physical_prototype_group": "Framo V901 Pick-up",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-036",
+      "articles": [
+        "IST036"
+      ],
+      "physical_prototype_group": "EMW 327 Cabriolet",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-038",
+      "articles": [
+        "IST038"
+      ],
+      "physical_prototype_group": "Wartburg 353 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-039",
+      "articles": [
+        "IST039"
+      ],
+      "physical_prototype_group": "Aro M59 Pompiers de tours",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-041",
+      "articles": [
+        "IST041"
+      ],
+      "physical_prototype_group": "GAZ-24 Volga Volkspolizei",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-042",
+      "articles": [
+        "IST042"
+      ],
+      "physical_prototype_group": "AWZ P70 Coupe",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-043",
+      "articles": [
+        "IST043"
+      ],
+      "physical_prototype_group": "Sachsenring P3",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-044",
+      "articles": [
+        "IST044"
+      ],
+      "physical_prototype_group": "Barkas B1000 Pritschenwagen (pick-up)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-045",
+      "articles": [
+        "IST045"
+      ],
+      "physical_prototype_group": "Moskvich 407",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-047",
+      "articles": [
+        "IST047"
+      ],
+      "physical_prototype_group": "UAZ 469 Czechoslovakia Airfield Army",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-048",
+      "articles": [
+        "IST048"
+      ],
+      "physical_prototype_group": "Barkas B1000 Volkspolizei",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-049",
+      "articles": [
+        "IST049"
+      ],
+      "physical_prototype_group": "Barkas B1000",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-051",
+      "articles": [
+        "IST051"
+      ],
+      "physical_prototype_group": "IFA Framo V901/2 Kastenwagen (Van)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-052",
+      "articles": [
+        "IST052"
+      ],
+      "physical_prototype_group": "Wartburg 311 Coupe",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-053",
+      "articles": [
+        "IST053"
+      ],
+      "physical_prototype_group": "IFA Framo V901/2 Kastenwagen (Van)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-054",
+      "articles": [
+        "IST054"
+      ],
+      "physical_prototype_group": "IFA F8 Cabrio",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-055",
+      "articles": [
+        "IST055"
+      ],
+      "physical_prototype_group": "EMW 340 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-056",
+      "articles": [
+        "IST056"
+      ],
+      "physical_prototype_group": "Wartburg 311 Camping 4-Doors",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-057",
+      "articles": [
+        "IST057"
+      ],
+      "physical_prototype_group": "IFA F9 Limousine",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-058",
+      "articles": [
+        "IST058"
+      ],
+      "physical_prototype_group": "EMW 340 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-059",
+      "articles": [
+        "IST059"
+      ],
+      "physical_prototype_group": "IFA F8 Limousine",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-062",
+      "articles": [
+        "IST062"
+      ],
+      "physical_prototype_group": "Wartburg 353 W Kombi 1985 (New Grill)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-063",
+      "articles": [
+        "IST063"
+      ],
+      "physical_prototype_group": "Warszawa 201",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-065",
+      "articles": [
+        "IST065"
+      ],
+      "physical_prototype_group": "Syrena 102",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-076",
+      "articles": [
+        "IST076"
+      ],
+      "physical_prototype_group": "UAZ 452 (39625)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-077",
+      "articles": [
+        "IST077"
+      ],
+      "physical_prototype_group": "Barkas B1000 Minol Kastenwagen",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-078",
+      "articles": [
+        "IST078"
+      ],
+      "physical_prototype_group": "Barkas B1000 Ambulance",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-079",
+      "articles": [
+        "IST079"
+      ],
+      "physical_prototype_group": "Barkas B1000 Military Ambulance",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-080",
+      "articles": [
+        "IST080"
+      ],
+      "physical_prototype_group": "Barkas B1000 Feuerwehr",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-081",
+      "articles": [
+        "IST081"
+      ],
+      "physical_prototype_group": "Warszawa 203 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-082",
+      "articles": [
+        "IST082"
+      ],
+      "physical_prototype_group": "Polski Fiat 125P Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-083",
+      "articles": [
+        "IST083"
+      ],
+      "physical_prototype_group": "Trabant 601 #96 E.Fresquet-V.Fresquet Rally Monte Carlo",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-088",
+      "articles": [
+        "IST088"
+      ],
+      "physical_prototype_group": "Syrena 105 Bosto",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-091",
+      "articles": [
+        "IST091"
+      ],
+      "physical_prototype_group": "Yugo 45",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-095",
+      "articles": [
+        "IST095"
+      ],
+      "physical_prototype_group": "Zastava 1100",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-103",
+      "articles": [
+        "IST103"
+      ],
+      "physical_prototype_group": "Trabant Tramp Cabrio",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-105",
+      "articles": [
+        "IST105"
+      ],
+      "physical_prototype_group": "Moskvich 408E, Four Headlights and Roof Rack",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-113",
+      "articles": [
+        "IST113"
+      ],
+      "physical_prototype_group": "Moskvich 400",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-116",
+      "articles": [
+        "IST116"
+      ],
+      "physical_prototype_group": "FSO Polonez Caro",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-120",
+      "articles": [
+        "IST120"
+      ],
+      "physical_prototype_group": "Dacia 1310 Sedan MSL",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-160",
+      "articles": [
+        "IST160"
+      ],
+      "physical_prototype_group": "IFA F8 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-165",
+      "articles": [
+        "IST165"
+      ],
+      "physical_prototype_group": "Wartburg 311-4 Kubel",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-166T",
+      "articles": [
+        "IST166T"
+      ],
+      "physical_prototype_group": "IFA W50L",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-168T",
+      "articles": [
+        "IST168T"
+      ],
+      "physical_prototype_group": "Robur Garant 30K VW/B18 Bus",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-169T",
+      "articles": [
+        "IST169T"
+      ],
+      "physical_prototype_group": "Barkas B1000 SMH-3 Feuerwehr",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-172",
+      "articles": [
+        "IST172"
+      ],
+      "physical_prototype_group": "AWZ P70 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-177T",
+      "articles": [
+        "IST177T"
+      ],
+      "physical_prototype_group": "Robur LO 3000 Fr 2 M-B 21",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-179A",
+      "articles": [
+        "IST179A"
+      ],
+      "physical_prototype_group": "Trabant 1.1 Pick-Up Closed",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-179B",
+      "articles": [
+        "IST179B"
+      ],
+      "physical_prototype_group": "Trabant 1.1 Pick-Up Open",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-182",
+      "articles": [
+        "IST182"
+      ],
+      "physical_prototype_group": "Aro 240",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-183",
+      "articles": [
+        "IST183"
+      ],
+      "physical_prototype_group": "Dacia 1300 Militia",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-184",
+      "articles": [
+        "IST184"
+      ],
+      "physical_prototype_group": "Dacia SuperNova Clima",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-186",
+      "articles": [
+        "IST186"
+      ],
+      "physical_prototype_group": "Warszawa 203 Kombi",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-187",
+      "articles": [
+        "IST187"
+      ],
+      "physical_prototype_group": "Dacia 1310 Sedan MSL",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-188R",
+      "articles": [
+        "IST188R"
+      ],
+      "physical_prototype_group": "Trabant 601S Limousine (Camping) with Roof Tent in Resin",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-189R",
+      "articles": [
+        "IST189R",
+        "IST293R"
+      ],
+      "physical_prototype_group": "Trabant 601 motorhome conversion",
+      "grouping_basis": "Independent three-view comparison confirms the same visible camper body/equipment; paint/stripes differ only."
+    },
+    {
+      "future_group_id": "IST-FUTURE-190",
+      "articles": [
+        "IST190"
+      ],
+      "physical_prototype_group": "Trabant 601S",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-191",
+      "articles": [
+        "IST191"
+      ],
+      "physical_prototype_group": "Trabant 601S",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-192T",
+      "articles": [
+        "IST192T"
+      ],
+      "physical_prototype_group": "IFA W50L ADK70 Crane",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-193R",
+      "articles": [
+        "IST193R"
+      ],
+      "physical_prototype_group": "Trabant 601S Universal (Camping) with Roof Tent in resin",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-288R",
+      "articles": [
+        "IST288R"
+      ],
+      "physical_prototype_group": "Multicar M25 Snowplow",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-289R",
+      "articles": [
+        "IST289R"
+      ],
+      "physical_prototype_group": "Multicar M22 with Canvas Cover",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-295MR",
+      "articles": [
+        "IST295MR",
+        "IST296MR"
+      ],
+      "physical_prototype_group": "Lada Niva 2121 with erected rooftop tent",
+      "grouping_basis": "Independent actual three-view comparison per article confirms the same body, tent platform, forward struts and erected tent/flap/window geometry; paint differs only."
+    },
+    {
+      "future_group_id": "IST-FUTURE-297MR",
+      "articles": [
+        "IST297MR",
+        "IST298MR"
+      ],
+      "physical_prototype_group": "Barkas B1000 motorhome conversion",
+      "grouping_basis": "Independent actual official visible-side comparison confirms the same camper pod, glazing, vents, curtains and roof perimeter rack; paint differs only. Rear/right view not independently provided."
+    },
+    {
+      "future_group_id": "IST-FUTURE-301T",
+      "articles": [
+        "IST301T"
+      ],
+      "physical_prototype_group": "Phanomen Granit 27 (rear barrels)",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-302T",
+      "articles": [
+        "IST302T"
+      ],
+      "physical_prototype_group": "IFA H6",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    },
+    {
+      "future_group_id": "IST-FUTURE-303T",
+      "articles": [
+        "IST303T"
+      ],
+      "physical_prototype_group": "Tatra 141",
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted."
+    }
+  ],
+  "rows": [
+    {
+      "article": "IST001",
+      "title_ru": "Trabant 1.1 — жёлтый Bali",
+      "canonical_prototype": "Trabant 1.1",
+      "actual_ist_colour": "Bali Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant 1.1",
+      "equipment_tags": "closed_sedan;trabant_1_1_front_and_rear_not_601",
+      "future_group_id": "IST-FUTURE-001",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST003",
+      "title_ru": "Barkas B1000 закрытый фургон — светло-серый",
+      "canonical_prototype": "Barkas B1000 Van Closed",
+      "actual_ist_colour": "Light Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Official closed Barkas panel van has no passenger glazing; existing public B1000 is a fully glazed minibus.",
+      "physical_prototype_group": "Barkas B1000 Van Closed",
+      "equipment_tags": "panel_van;closed_cargo_sides;stock_roof",
+      "future_group_id": "IST-FUTURE-003",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST004",
+      "title_ru": "Wartburg 311 кабриолет — зелёный / молочно-белый",
+      "canonical_prototype": "Wartburg 311 Cabrio",
+      "actual_ist_colour": "Green / Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 311 Cabrio",
+      "equipment_tags": "cabriolet;roof_configuration_source_preflight",
+      "future_group_id": "IST-FUTURE-004",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST005",
+      "title_ru": "Melkus RS1000 — серебристый",
+      "canonical_prototype": "Melkus RS1000",
+      "actual_ist_colour": "Silver",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Melkus RS1000",
+      "equipment_tags": "sports_coupe;closed_roof",
+      "future_group_id": "IST-FUTURE-005",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST008",
+      "title_ru": "Trabant P50 универсал — оранжевый / бежевый",
+      "canonical_prototype": "Trabant P50 Kombi",
+      "actual_ist_colour": "Orange / Beige",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant P50 Kombi estate",
+      "equipment_tags": "estate;kombi_body",
+      "future_group_id": "IST-FUTURE-008",
+      "future_group_card_count": 2,
+      "grouping_basis": "Actual page-linked800x509photos show the same P50Kombi body, glazing, fascia and visible equipment; two-tone paint differs only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST010",
+      "title_ru": "Wartburg 311-1 универсал — красный / белый",
+      "canonical_prototype": "Wartburg 311-1 Kombi",
+      "actual_ist_colour": "Red / White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 311-1 Kombi",
+      "equipment_tags": "estate;311_1_body",
+      "future_group_id": "IST-FUTURE-010",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST011",
+      "title_ru": "Sachsenring P240 — голубой / молочно-белый",
+      "canonical_prototype": "Sachsenring P240",
+      "actual_ist_colour": "Light Blue / Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Sachsenring P240",
+      "equipment_tags": "closed_sedan;p240_body",
+      "future_group_id": "IST-FUTURE-011",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST015",
+      "title_ru": "Trabant 601 универсал — пастельно-зелёный / белый",
+      "canonical_prototype": "Trabant 601 Kombi",
+      "actual_ist_colour": "Pastel Green / White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant 601 Kombi",
+      "equipment_tags": "estate;601_universal_body;no_rooftop_tent",
+      "future_group_id": "IST-FUTURE-015",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=1&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST019",
+      "title_ru": "IFA F9 кабриолет — белый / красный",
+      "canonical_prototype": "IFA F9 Cabrio",
+      "actual_ist_colour": "White / Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA F9 Cabrio",
+      "equipment_tags": "cabriolet;open_body",
+      "future_group_id": "IST-FUTURE-019",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST020",
+      "title_ru": "AWZ P70 седан — зелёный / кремовый",
+      "canonical_prototype": "AWZ P70 Limousine",
+      "actual_ist_colour": "Green / Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "AWZ P70 Limousine",
+      "equipment_tags": "closed_sedan;p70_limousine_body",
+      "future_group_id": "IST-FUTURE-020",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST021",
+      "title_ru": "УАЗ-452 (39625), микроавтобус — светло-серый",
+      "canonical_prototype": "UAZ 452 Minibus (39625)",
+      "actual_ist_colour": "Light Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Official minibus has a blank panel immediately behind driver and two large side windows. Existing452V has an extra small side window; ambulance alternative has roof spotlight/redcross. No adequate exact body/equipment donor.",
+      "physical_prototype_group": "UAZ 452 Minibus (39625)",
+      "equipment_tags": "minibus;blank_panel_after_cab;two_rear_side_windows;smooth_road_tyres",
+      "future_group_id": "IST-FUTURE-021",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST022",
+      "title_ru": "Trabant 601 открытый Kübel — оливково-зелёный",
+      "canonical_prototype": "Trabant 601 Cabrio Kubel",
+      "actual_ist_colour": "Olive Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant 601 Cabrio Kubel",
+      "equipment_tags": "kubel_open_utility_body;roof_configuration_source_preflight",
+      "future_group_id": "IST-FUTURE-022",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST023",
+      "title_ru": "Wartburg 313 Sport — синий / кремовый",
+      "canonical_prototype": "Wartburg 313 Sport",
+      "actual_ist_colour": "Blue / Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 313 Sport",
+      "equipment_tags": "313_sport_body;roof_configuration_source_preflight",
+      "future_group_id": "IST-FUTURE-023",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST030",
+      "title_ru": "Wartburg 353 W Trans, пикап с тентом — песочно-жёлтый / светло-серый",
+      "canonical_prototype": "Wartburg 353 W Trans Pickup with Canopy",
+      "actual_ist_colour": "Sand Yellow / Light Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Wartburg353Trans pickup with LIGHTGREY cargo CANOPY, not an open pickup or353 sedan.",
+      "physical_prototype_group": "Wartburg 353 W Trans Pickup with Canopy",
+      "equipment_tags": "353_w_trans_pickup;light_grey_cargo_canopy",
+      "future_group_id": "IST-FUTURE-030",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://automodelle-hoeing.de/online-shop/produktarchiv/9976/wartburg-353-w-trans-zweituerig-pick-up-mit-plane-baujahr-1977-modell-1975-1988-sandgelb-plane",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST032",
+      "title_ru": "Wartburg 353 — кремовый",
+      "canonical_prototype": "Wartburg 353",
+      "actual_ist_colour": "Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "1967 Wartburg353 chrome/early front differs from the available late black/plastic-front donor.",
+      "physical_prototype_group": "Wartburg 353, 1967 early chrome-front sedan",
+      "equipment_tags": "closed_sedan;1967_early_chrome_front",
+      "future_group_id": "IST-FUTURE-032",
+      "future_group_card_count": 2,
+      "grouping_basis": "Same article family/year/front; B is a paint variant. Both source photos were reviewed in the original visual audit.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST032B",
+      "title_ru": "Wartburg 353 — жёлтый",
+      "canonical_prototype": "Wartburg 353",
+      "actual_ist_colour": "Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Same1967 early chrome-front mismatch as032.",
+      "physical_prototype_group": "Wartburg 353, 1967 early chrome-front sedan",
+      "equipment_tags": "closed_sedan;1967_early_chrome_front",
+      "future_group_id": "IST-FUTURE-032",
+      "future_group_card_count": 2,
+      "grouping_basis": "Same article family/year/front; B is a paint variant. Both source photos were reviewed in the original visual audit.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST034",
+      "title_ru": "Framo V901 пикап — красный / чёрный",
+      "canonical_prototype": "Framo V901 Pick-up",
+      "actual_ist_colour": "Red / Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Framo V901 Pick-up",
+      "equipment_tags": "pickup;separate_cargo_bed",
+      "future_group_id": "IST-FUTURE-034",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST036",
+      "title_ru": "EMW 327, кабриолет — чёрный / светло-жёлтый",
+      "canonical_prototype": "EMW 327 Cabriolet",
+      "actual_ist_colour": "Black / Light Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "EMW 327 Cabriolet",
+      "equipment_tags": "327_cabriolet;open_roof",
+      "future_group_id": "IST-FUTURE-036",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://ritmonexx.ru/product/emw-327-cabriolet-1955-black-and-light-yellow-4383",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST038",
+      "title_ru": "Wartburg 353 универсал — голубой",
+      "canonical_prototype": "Wartburg 353 Kombi",
+      "actual_ist_colour": "Light Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 353 Kombi",
+      "equipment_tags": "estate;1972_early_front",
+      "future_group_id": "IST-FUTURE-038",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST039",
+      "title_ru": "АРО М59 «Пожарная служба Тура»",
+      "canonical_prototype": "Aro M59 Pompiers de tours",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Root confirms ARO M59 firefighter/Tours with side spare, canvas and bluebeacon. Never substitute visually similar GAZ69.",
+      "physical_prototype_group": "Aro M59 Pompiers de tours",
+      "equipment_tags": "aro_m59_not_gaz69;canvas_roof;side_spare;blue_beacon",
+      "future_group_id": "IST-FUTURE-039",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=2&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST041",
+      "title_ru": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+      "canonical_prototype": "GAZ-24 Volga Volkspolizei",
+      "actual_ist_colour": "White / Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Official Volkspolizei GAZ24 has a roof installation with beacons/loudspeakers; ordinary white24 omits physical equipment.",
+      "physical_prototype_group": "GAZ-24 Volga Volkspolizei",
+      "equipment_tags": "closed_sedan;roof_beacons;roof_loudspeaker_installation",
+      "future_group_id": "IST-FUTURE-041",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST042",
+      "title_ru": "AWZ P70 купе — тёмно-бордовый / белый",
+      "canonical_prototype": "AWZ P70 Coupe",
+      "actual_ist_colour": "Dark Bordeaux / White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "AWZ P70 Coupe",
+      "equipment_tags": "coupe;p70_coupe_body",
+      "future_group_id": "IST-FUTURE-042",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST043",
+      "title_ru": "Sachsenring P3 — песочный, зелёная крыша",
+      "canonical_prototype": "Sachsenring P3",
+      "actual_ist_colour": "Sand / Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Sachsenring P3",
+      "equipment_tags": "p3_offroad_body;canvas_roof_source_preflight",
+      "future_group_id": "IST-FUTURE-043",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST044",
+      "title_ru": "Barkas B1000 бортовой пикап — тёмно-бежевый",
+      "canonical_prototype": "Barkas B1000 Pritschenwagen (pick-up)",
+      "actual_ist_colour": "Dark Beige",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Barkas B1000 Pritschenwagen (pick-up)",
+      "equipment_tags": "pickup;open_flatbed",
+      "future_group_id": "IST-FUTURE-044",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST045",
+      "title_ru": "Москвич-407 — полиция Будапешта, Венгрия",
+      "canonical_prototype": "Moskvich 407",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Full title/photo is BudapestPolice407, with BLUE BEACON and ROOF LOUDSPEAKER; ordinary407 is insufficient.",
+      "physical_prototype_group": "Moskvich 407",
+      "equipment_tags": "closed_sedan;blue_roof_beacon;roof_loudspeaker",
+      "future_group_id": "IST-FUTURE-045",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST046",
+      "title_ru": "Trabant P50 универсал — синий / бежевый",
+      "canonical_prototype": "Trabant P50 Kombi",
+      "actual_ist_colour": "Blue / Beige",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant P50 Kombi estate",
+      "equipment_tags": "estate;kombi_body",
+      "future_group_id": "IST-FUTURE-008",
+      "future_group_card_count": 2,
+      "grouping_basis": "Actual page-linked800x509photos show the same P50Kombi body, glazing, fascia and visible equipment; two-tone paint differs only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST047",
+      "title_ru": "УАЗ-469 аэродромная служба армии Чехословакии — защитный зелёный",
+      "canonical_prototype": "UAZ 469 Czechoslovakia Airfield Army",
+      "actual_ist_colour": "Military Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "AirfieldArmy469 has a visible amber roofbeacon; ordinary469 is not an unqualified equipment match.",
+      "physical_prototype_group": "UAZ 469 Czechoslovakia Airfield Army",
+      "equipment_tags": "uaz_469_airfield;canvas_roof;amber_roof_beacon",
+      "future_group_id": "IST-FUTURE-047",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST048",
+      "title_ru": "Barkas B1000 Volkspolizei — красный / зелёный",
+      "canonical_prototype": "Barkas B1000 Volkspolizei",
+      "actual_ist_colour": "Red / Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Police Barkas has roofbeacons/loudspeaker/rack equipment beyond ordinary minibus.",
+      "physical_prototype_group": "Barkas B1000 Volkspolizei",
+      "equipment_tags": "minibus_police;roof_beacons;roof_loudspeaker_rack",
+      "future_group_id": "IST-FUTURE-048",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST049",
+      "title_ru": "BARKAS B1000 — полиция VB",
+      "canonical_prototype": "Barkas B1000",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "VBpoliceBarkas has a large bluebeacon/black roof mount in actual linked fullsize photo; ordinary minibus omits this.",
+      "physical_prototype_group": "Barkas B1000",
+      "equipment_tags": "minibus_vb_police;large_blue_beacon;black_roof_mount",
+      "future_group_id": "IST-FUTURE-049",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST051",
+      "title_ru": "IFA Framo V901/2 фургон — красный",
+      "canonical_prototype": "IFA Framo V901/2 Kastenwagen (Van)",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA Framo V901/2 Kastenwagen (Van)",
+      "equipment_tags": "glazed_cargo_combi;v901_2_body;large_side_cargo_window",
+      "future_group_id": "IST-FUTURE-051",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST052",
+      "title_ru": "Wartburg 311 купе — оранжевый / кремовый",
+      "canonical_prototype": "Wartburg 311 Coupe",
+      "actual_ist_colour": "Orange / Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 311 Coupe",
+      "equipment_tags": "coupe;311_coupe_body",
+      "future_group_id": "IST-FUTURE-052",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST053",
+      "title_ru": "IFA Framo V901/2 фургон — Deutsche Post, жёлтый / чёрный",
+      "canonical_prototype": "IFA Framo V901/2 Kastenwagen (Van)",
+      "actual_ist_colour": "Yellow / Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA Framo V901/2 Kastenwagen (Van)",
+      "equipment_tags": "closed_panel_van;v901_2_body;blank_cargo_side_panel",
+      "future_group_id": "IST-FUTURE-053",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST054",
+      "title_ru": "IFA F8 кабриолет — красный / молочно-белый",
+      "canonical_prototype": "IFA F8 Cabrio",
+      "actual_ist_colour": "Red / Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA F8 Cabrio",
+      "equipment_tags": "cabriolet;open_body",
+      "future_group_id": "IST-FUTURE-054",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST055",
+      "title_ru": "EMW 340 универсал — чёрный",
+      "canonical_prototype": "EMW 340 Kombi",
+      "actual_ist_colour": "Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "EMW 340 Kombi",
+      "equipment_tags": "estate;340_kombi_body",
+      "future_group_id": "IST-FUTURE-055",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST056",
+      "title_ru": "Wartburg 311 Camping, четырёхдверный — тёмно-синий / молочно-белый",
+      "canonical_prototype": "Wartburg 311 Camping 4-Doors",
+      "actual_ist_colour": "Dark Blue / Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 311 Camping 4-Doors",
+      "equipment_tags": "estate;311_camping_body;four_doors",
+      "future_group_id": "IST-FUTURE-056",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST057",
+      "title_ru": "IFA F9 седан — синий",
+      "canonical_prototype": "IFA F9 Limousine",
+      "actual_ist_colour": "Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA F9 Limousine",
+      "equipment_tags": "closed_sedan;f9_limousine_body",
+      "future_group_id": "IST-FUTURE-057",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST058",
+      "title_ru": "EMW 340 универсал — скорая помощь",
+      "canonical_prototype": "EMW 340 Kombi",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "EMW 340 Kombi",
+      "equipment_tags": "ambulance_estate;340_kombi_body;roof_medical_lamp",
+      "future_group_id": "IST-FUTURE-058",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST059",
+      "title_ru": "IFA F8 седан — зелёный / чёрный",
+      "canonical_prototype": "IFA F8 Limousine",
+      "actual_ist_colour": "Green / Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA F8 Limousine",
+      "equipment_tags": "closed_sedan;f8_limousine_body",
+      "future_group_id": "IST-FUTURE-059",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST062",
+      "title_ru": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+      "canonical_prototype": "Wartburg 353 W Kombi 1985 (New Grill)",
+      "actual_ist_colour": "Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 353 W Kombi 1985 (New Grill)",
+      "equipment_tags": "estate;1985_late_new_grille",
+      "future_group_id": "IST-FUTURE-062",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=3&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST063",
+      "title_ru": "Warszawa 201 — тёмно-красный",
+      "canonical_prototype": "Warszawa 201",
+      "actual_ist_colour": "Dark Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Warszawa 201",
+      "equipment_tags": "closed_sedan;201_modification",
+      "future_group_id": "IST-FUTURE-063",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST065",
+      "title_ru": "Syrena 102 — оранжевый",
+      "canonical_prototype": "Syrena 102",
+      "actual_ist_colour": "Orange",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Syrena 102",
+      "equipment_tags": "closed_sedan;102_modification",
+      "future_group_id": "IST-FUTURE-065",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST076",
+      "title_ru": "УАЗ-452 (39625) — «Почта России»",
+      "canonical_prototype": "UAZ 452 (39625)",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Official RussianMail39625 has mixed glazed/blank cargo-side panels; current postal3741 raster has ALL blank cargo panels, and452V is over-glazed.",
+      "physical_prototype_group": "UAZ 452 (39625)",
+      "equipment_tags": "postal_van;narrow_window_after_cab;large_middle_window;blank_rear_panel;raised_front_roof_vent;coarse_tread_tyres",
+      "future_group_id": "IST-FUTURE-076",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST077",
+      "title_ru": "Barkas B1000 Minol фургон — красный / жёлтый",
+      "canonical_prototype": "Barkas B1000 Minol Kastenwagen",
+      "actual_ist_colour": "Red / Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Minol Kastenwagen is a PANEL VAN, not existing glazed minibus.",
+      "physical_prototype_group": "Barkas B1000 Minol Kastenwagen",
+      "equipment_tags": "panel_van;closed_cargo_sides;stock_roof",
+      "future_group_id": "IST-FUTURE-077",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST078",
+      "title_ru": "Barkas B1000 Ambulance — бежевый",
+      "canonical_prototype": "Barkas B1000 Ambulance",
+      "actual_ist_colour": "Beige",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Ambulance has different passenger-side glazing and roofservice lights; ordinary minibus body is not adequate.",
+      "physical_prototype_group": "Barkas B1000 Ambulance",
+      "equipment_tags": "ambulance;special_side_glazing;front_and_rear_roof_service_lights",
+      "future_group_id": "IST-FUTURE-078",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST079",
+      "title_ru": "Barkas B1000 военная скорая помощь — тёмно-зелёный",
+      "canonical_prototype": "Barkas B1000 Military Ambulance",
+      "actual_ist_colour": "Dark Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Military ambulance shares the special glazing/service configuration; existing ordinary minibus is insufficient.",
+      "physical_prototype_group": "Barkas B1000 Military Ambulance",
+      "equipment_tags": "military_ambulance;special_side_glazing;front_beacon;rear_roof_equipment_preflight",
+      "future_group_id": "IST-FUTURE-079",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST080",
+      "title_ru": "Barkas B1000 пожарный — красный с белой полосой",
+      "canonical_prototype": "Barkas B1000 Feuerwehr",
+      "actual_ist_colour": "Red / White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "FireBarkas has roofhorns/beacons and added front service treatment; not ordinary minibus.",
+      "physical_prototype_group": "Barkas B1000 Feuerwehr",
+      "equipment_tags": "fire_minibus;roof_horns;roof_beacons;service_front_treatment",
+      "future_group_id": "IST-FUTURE-080",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST081",
+      "title_ru": "Warszawa 203 универсал — тёмно-красный",
+      "canonical_prototype": "Warszawa 203 Kombi",
+      "actual_ist_colour": "Dark Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Warszawa 203 Kombi",
+      "equipment_tags": "estate;203_kombi_body;no_snow_detail",
+      "future_group_id": "IST-FUTURE-081",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST082",
+      "title_ru": "Polski Fiat 125P универсал — светло-серый",
+      "canonical_prototype": "Polski Fiat 125P Kombi",
+      "actual_ist_colour": "Light Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Polski Fiat 125P Kombi",
+      "equipment_tags": "estate;125p_kombi_body",
+      "future_group_id": "IST-FUTURE-082",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST083",
+      "title_ru": "Трабант 601 №96, Э. Фреске — В. Фреске, Ралли Монте-Карло 1992",
+      "canonical_prototype": "Trabant 601 #96 E.Fresquet-V.Fresquet Rally Monte Carlo",
+      "actual_ist_colour": "Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Ignoring paint/livery does not authorize deleting visible roll-cage equipment. Plain601body family alone is insufficient. Keep card without image unless a physically compatible existing rally601 image is found. No new generation is authorized by this receipt.",
+      "physical_prototype_group": "Trabant 601 #96 E.Fresquet-V.Fresquet Rally Monte Carlo",
+      "equipment_tags": "closed_601_rally_sedan;visible_interior_rollcage;number_96_graphics",
+      "future_group_id": "IST-FUTURE-083",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST088",
+      "title_ru": "Syrena 105 Bosto — серый, красный салон и колёса на крыше",
+      "canonical_prototype": "Syrena 105 Bosto",
+      "actual_ist_colour": "Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Syrena 105 Bosto",
+      "equipment_tags": "bosto_van_body;roof_spare_wheels",
+      "future_group_id": "IST-FUTURE-088",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST091",
+      "title_ru": "Yugo 45 — красный, коричневый салон",
+      "canonical_prototype": "Yugo 45",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Yugo 45",
+      "equipment_tags": "closed_hatchback;yugo_45_body",
+      "future_group_id": "IST-FUTURE-091",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=4&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST095",
+      "title_ru": "Zastava 1100 — зелёный, коричневый салон",
+      "canonical_prototype": "Zastava 1100",
+      "actual_ist_colour": "Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Zastava 1100",
+      "equipment_tags": "closed_hatchback;1100_body",
+      "future_group_id": "IST-FUTURE-095",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST103",
+      "title_ru": "Trabant Tramp кабриолет — кремовый",
+      "canonical_prototype": "Trabant Tramp Cabrio",
+      "actual_ist_colour": "Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant Tramp Cabrio",
+      "equipment_tags": "tramp_cabriolet_body;open_roof",
+      "future_group_id": "IST-FUTURE-103",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST105",
+      "title_ru": "Москвич-408Э, четыре фары и багажник на крыше — синий",
+      "canonical_prototype": "Moskvich 408E, Four Headlights and Roof Rack",
+      "actual_ist_colour": "Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Independent retailer photo shows FOUR headlamps plus METAL ROOFRACK. Ordinary two-headlamp408 or four-lamp408Elite without rack does not match equipment.",
+      "physical_prototype_group": "Moskvich 408E, Four Headlights and Roof Rack",
+      "equipment_tags": "408e_body;four_round_headlamps;metal_roof_rack",
+      "future_group_id": "IST-FUTURE-105",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.modelcarsheritage.ru/model/ist-models2.php",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST113",
+      "title_ru": "Москвич-400 — голубой",
+      "canonical_prototype": "Moskvich 400",
+      "actual_ist_colour": "Light Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "The400/401model labels alone are not the rejection. Basic420sedanbody family is similar, but this actual raster depicts visible front details not matched by actualIST113miniature photos. The owner relaxed paint, not front-fascia/equipment differences. Do not assume all400and401changes were hidden engine changes. Keep this target imageless pending compatible imagery; do not alter old401item or its public asset. All3 available closed-body donors were checked:2 public rasters are byte-identical with the same fascia/fender-marker mismatch; the ORUD alternative adds a physical roof loudspeaker and different overriders.",
+      "physical_prototype_group": "Moskvich 400",
+      "equipment_tags": "closed_400_420_sedan;source_fascia_and_fender_details_required;no_roof_loudspeaker",
+      "future_group_id": "IST-FUTURE-113",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST116",
+      "title_ru": "FSO Polonez Caro — красный",
+      "canonical_prototype": "FSO Polonez Caro",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "FSO Polonez Caro",
+      "equipment_tags": "caro_hatchback;1991_front_treatment",
+      "future_group_id": "IST-FUTURE-116",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST120",
+      "title_ru": "Dacia 1310 седан MSL — красный",
+      "canonical_prototype": "Dacia 1310 Sedan MSL",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Dacia 1310 Sedan MSL",
+      "equipment_tags": "closed_sedan;1310_msl_front;no_snow_detail",
+      "future_group_id": "IST-FUTURE-120",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=5&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST160",
+      "title_ru": "IFA F8 универсал — зелёный / чёрный",
+      "canonical_prototype": "IFA F8 Kombi",
+      "actual_ist_colour": "Green / Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA F8 Kombi",
+      "equipment_tags": "estate;f8_kombi_body",
+      "future_group_id": "IST-FUTURE-160",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST165",
+      "title_ru": "Wartburg 311-4 Kubel — зелёный",
+      "canonical_prototype": "Wartburg 311-4 Kubel",
+      "actual_ist_colour": "Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Wartburg 311-4 Kubel",
+      "equipment_tags": "311_4_kubel_open_utility_body",
+      "future_group_id": "IST-FUTURE-165",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST166T",
+      "title_ru": "IFA W50L — зелёный",
+      "canonical_prototype": "IFA W50L",
+      "actual_ist_colour": "Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA W50L",
+      "equipment_tags": "w50l_truck;canvas_covered_cargo_bed;not_adk70_crane",
+      "future_group_id": "IST-FUTURE-166T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST168T",
+      "title_ru": "Robur Garant 30K VW/B18, автобус — зелёный низ / молочно-белый верх",
+      "canonical_prototype": "Robur Garant 30K VW/B18 Bus",
+      "actual_ist_colour": "Green / Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Root confirms OLD HOODED Robur/Garant30K VW/B18 bus. Existing cab-over LD3000 goods van is wrong vehicle/body.",
+      "physical_prototype_group": "Robur Garant 30K VW/B18 Bus",
+      "equipment_tags": "bonnet_type_garant_30k_vw_b18_bus;not_cabover_lo3000",
+      "future_group_id": "IST-FUTURE-168T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST169T",
+      "title_ru": "Barkas B1000 SMH-3 пожарный — пожарная служба Зальцведеля",
+      "canonical_prototype": "Barkas B1000 SMH-3 Feuerwehr",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Barkas B1000 SMH-3 Feuerwehr",
+      "equipment_tags": "smh3_emergency_superstructure;fire_service_roof_equipment",
+      "future_group_id": "IST-FUTURE-169T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST172",
+      "title_ru": "AWZ P70 универсал — синий, чёрная крыша",
+      "canonical_prototype": "AWZ P70 Kombi",
+      "actual_ist_colour": "Blue / Black",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "AWZ P70 Kombi",
+      "equipment_tags": "estate;p70_kombi_body",
+      "future_group_id": "IST-FUTURE-172",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST177T",
+      "title_ru": "Robur LO 3000 Fr 2 M-B 21 — белый / жёлтый",
+      "canonical_prototype": "Robur LO 3000 Fr 2 M-B 21",
+      "actual_ist_colour": "White / Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Robur LO 3000 Fr 2 M-B 21",
+      "equipment_tags": "lo3000_cabover_bus;fr2_m_b21_body;not_hooded_garant",
+      "future_group_id": "IST-FUTURE-177T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST179A",
+      "title_ru": "Trabant 1.1 закрытый пикап — голубой",
+      "canonical_prototype": "Trabant 1.1 Pick-Up Closed",
+      "actual_ist_colour": "Light Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant 1.1 Pick-Up Closed",
+      "equipment_tags": "trabant_1_1_pickup;closed_cargo_configuration",
+      "future_group_id": "IST-FUTURE-179A",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST179B",
+      "title_ru": "Trabant 1.1 открытый пикап — белый",
+      "canonical_prototype": "Trabant 1.1 Pick-Up Open",
+      "actual_ist_colour": "White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Trabant 1.1 Pick-Up Open",
+      "equipment_tags": "trabant_1_1_pickup;open_cargo_configuration",
+      "future_group_id": "IST-FUTURE-179B",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=6&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST182",
+      "title_ru": "Aro 240 — серый",
+      "canonical_prototype": "Aro 240",
+      "actual_ist_colour": "Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Full official ARO240 photo has FOUR ROUND headlamps; current ARO240 raster has RECTANGULAR lamps. Same model label is insufficient.",
+      "physical_prototype_group": "Aro 240",
+      "equipment_tags": "aro240_body;four_round_headlamps;not_rectangular_headlamps",
+      "future_group_id": "IST-FUTURE-182",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST183",
+      "title_ru": "Dacia 1300 Militia — полиция Румынии",
+      "canonical_prototype": "Dacia 1300 Militia",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Dacia 1300 Militia",
+      "equipment_tags": "dacia1300_police;blue_roof_beacon;roof_loudspeaker",
+      "future_group_id": "IST-FUTURE-183",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST184",
+      "title_ru": "Dacia SuperNova Clima — синий металлик",
+      "canonical_prototype": "Dacia SuperNova Clima",
+      "actual_ist_colour": "Metallic Blue",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Dacia SuperNova Clima",
+      "equipment_tags": "supernova_clima_hatchback",
+      "future_group_id": "IST-FUTURE-184",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST186",
+      "title_ru": "Warszawa 203 универсал — снежное покрытие, ограниченная серия 480 шт.",
+      "canonical_prototype": "Warszawa 203 Kombi",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Warszawa 203 Kombi",
+      "equipment_tags": "estate;203_kombi_body;snow_surface_detail_not_covered_by_paint_waiver",
+      "future_group_id": "IST-FUTURE-186",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST187",
+      "title_ru": "Dacia 1310 седан MSL — красный со снежным покрытием, ограниченная серия 432 шт.",
+      "canonical_prototype": "Dacia 1310 Sedan MSL",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Dacia 1310 Sedan MSL",
+      "equipment_tags": "closed_sedan;1310_msl_front;snow_surface_detail_not_covered_by_paint_waiver",
+      "future_group_id": "IST-FUTURE-187",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST188R",
+      "title_ru": "Trabant 601S седан (Camping) с палаткой на крыше — светло-серый",
+      "canonical_prototype": "Trabant 601S Limousine (Camping) with Roof Tent in Resin",
+      "actual_ist_colour": "Light Grey",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Roof tent is physical superstructure; plain601 sedan cannot substitute.",
+      "physical_prototype_group": "Trabant 601S Limousine (Camping) with Roof Tent in Resin",
+      "equipment_tags": "601s_closed_sedan;rooftop_tent",
+      "future_group_id": "IST-FUTURE-188R",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST189R",
+      "title_ru": "Трабант 601 «Жилой автомобиль», бело-красный",
+      "canonical_prototype": "Trabant 601 Wohnmobil",
+      "actual_ist_colour": "White / Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Actual camper conversion; plain601 sedan/estate cannot substitute. Distinct from293R release.",
+      "physical_prototype_group": "Trabant 601 motorhome conversion",
+      "equipment_tags": "601_motorhome_conversion;raised_camping_body",
+      "future_group_id": "IST-FUTURE-189R",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent three-view comparison confirms the same visible camper body/equipment; paint/stripes differ only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST190",
+      "title_ru": "Trabant 601S — Follow Me, DHL Hub Leipzig",
+      "canonical_prototype": "Trabant 601S",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Actual DHL601S photo depicts a HIGHROOF modified body and amberbeacon; not ordinary601 sedan.",
+      "physical_prototype_group": "Trabant 601S",
+      "equipment_tags": "601s_high_roof_conversion;amber_beacon",
+      "future_group_id": "IST-FUTURE-190",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST191",
+      "title_ru": "Trabant 601S — Follow Me, аэропорт Лейпциг-Альтенбург",
+      "canonical_prototype": "Trabant 601S",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Actual FollowMe601S photo depicts HIGHROOF modification and roof lightbar; ordinary601 sedan is wrong.",
+      "physical_prototype_group": "Trabant 601S",
+      "equipment_tags": "601s_high_roof_conversion;roof_lightbar",
+      "future_group_id": "IST-FUTURE-191",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=7&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST192T",
+      "title_ru": "IFA W50L ADK70, автокран",
+      "canonical_prototype": "IFA W50L ADK70 Crane",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Root/official photolabel confirm ADK70 CRANE, not ordinary W50L flatbed.",
+      "physical_prototype_group": "IFA W50L ADK70 Crane",
+      "equipment_tags": "w50l_adk70_crane;crane_superstructure;not_flatbed",
+      "future_group_id": "IST-FUTURE-192T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST193R",
+      "title_ru": "Trabant 601S Universal (Camping) с палаткой на крыше — кремовый",
+      "canonical_prototype": "Trabant 601S Universal (Camping) with Roof Tent in resin",
+      "actual_ist_colour": "Cream",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Universal estate with roof tent; ordinary sedan/estate without tent is insufficient.",
+      "physical_prototype_group": "Trabant 601S Universal (Camping) with Roof Tent in resin",
+      "equipment_tags": "601s_universal_estate;rooftop_tent",
+      "future_group_id": "IST-FUTURE-193R",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST288R",
+      "title_ru": "Multicar M25 снегоочиститель — оранжевый",
+      "canonical_prototype": "Multicar M25 Snowplow",
+      "actual_ist_colour": "Orange",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Multicar M25 Snowplow",
+      "equipment_tags": "m25_body;front_snowplow",
+      "future_group_id": "IST-FUTURE-288R",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST289R",
+      "title_ru": "Multicar M22 с тентом",
+      "canonical_prototype": "Multicar M22 with Canvas Cover",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Multicar M22 with Canvas Cover",
+      "equipment_tags": "m22_body;cargo_canvas_cover",
+      "future_group_id": "IST-FUTURE-289R",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST293R",
+      "title_ru": "Трабант 601 «Жилой автомобиль», кремовый с синими и оранжевыми полосами",
+      "canonical_prototype": "Trabant 601 Wohnmobil",
+      "actual_ist_colour": "Cream / Dark Blue / Orange",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Separate cream/striped camper release; do not collapse into189R or use ordinary601.",
+      "physical_prototype_group": "Trabant 601 motorhome conversion",
+      "equipment_tags": "601_motorhome_conversion;raised_camping_body",
+      "future_group_id": "IST-FUTURE-189R",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent three-view comparison confirms the same visible camper body/equipment; paint/stripes differ only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST295MR",
+      "title_ru": "Лада «Нива» с палаткой на крыше — красный",
+      "canonical_prototype": "Lada Niva with Roof Tent",
+      "actual_ist_colour": "Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Niva with rooftop tent; ordinary Niva cannot substitute.",
+      "physical_prototype_group": "Lada Niva 2121 with erected rooftop tent",
+      "equipment_tags": "niva_2121_body;rooftop_tent",
+      "future_group_id": "IST-FUTURE-295MR",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent actual three-view comparison per article confirms the same body, tent platform, forward struts and erected tent/flap/window geometry; paint differs only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST296MR",
+      "title_ru": "Лада «Нива» с палаткой на крыше — зелёный",
+      "canonical_prototype": "Lada Niva with Roof Tent",
+      "actual_ist_colour": "Green",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Niva with rooftop tent; ordinary Niva cannot substitute.",
+      "physical_prototype_group": "Lada Niva 2121 with erected rooftop tent",
+      "equipment_tags": "niva_2121_body;rooftop_tent",
+      "future_group_id": "IST-FUTURE-295MR",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent actual three-view comparison per article confirms the same body, tent platform, forward struts and erected tent/flap/window geometry; paint differs only.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST297MR",
+      "title_ru": "Barkas B1000 автодом — молочно-белый",
+      "canonical_prototype": "Barkas B1000 Wohnmobil",
+      "actual_ist_colour": "Off White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Barkas camper body/highroof; ordinary minibus does not match.",
+      "physical_prototype_group": "Barkas B1000 motorhome conversion",
+      "equipment_tags": "b1000_camper_body;high_roof_camping_superstructure",
+      "future_group_id": "IST-FUTURE-297MR",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent actual official visible-side comparison confirms the same camper pod, glazing, vents, curtains and roof perimeter rack; paint differs only. Rear/right view not independently provided.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST298MR",
+      "title_ru": "Barkas B1000 автодом — жёлтый",
+      "canonical_prototype": "Barkas B1000 Wohnmobil",
+      "actual_ist_colour": "Yellow",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "Barkas camper body/highroof; ordinary minibus does not match.",
+      "physical_prototype_group": "Barkas B1000 motorhome conversion",
+      "equipment_tags": "b1000_camper_body;high_roof_camping_superstructure",
+      "future_group_id": "IST-FUTURE-297MR",
+      "future_group_card_count": 2,
+      "grouping_basis": "Independent actual official visible-side comparison confirms the same camper pod, glazing, vents, curtains and roof perimeter rack; paint differs only. Rear/right view not independently provided.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST301T",
+      "title_ru": "Phanomen Granit 27 (бочки на грузовой платформе)",
+      "canonical_prototype": "Phanomen Granit 27 (rear barrels)",
+      "actual_ist_colour": "",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Phanomen Granit 27 (rear barrels)",
+      "equipment_tags": "granit27_truck;barrel_load_on_rear_bed",
+      "future_group_id": "IST-FUTURE-301T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST302T",
+      "title_ru": "IFA H6 — синий / красный",
+      "canonical_prototype": "IFA H6",
+      "actual_ist_colour": "Blue / Red",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "IFA H6",
+      "equipment_tags": "h6_truck;cargo_body_source_preflight",
+      "future_group_id": "IST-FUTURE-302T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    },
+    {
+      "article": "IST303T",
+      "title_ru": "Tatra 141 — синий / белый",
+      "canonical_prototype": "Tatra 141",
+      "actual_ist_colour": "Blue / White",
+      "gap_category": "NEW_IMAGE_NEEDED_NO_ADEQUATE_EXISTING_DONOR",
+      "reason": "No adequate public body/modification/equipment donor was identified in the bounded fresh census. Publish the confirmed IST release without an image. No generation is authorised.",
+      "physical_prototype_group": "Tatra 141",
+      "equipment_tags": "tatra141_body;rear_tractor_equipment_source_preflight",
+      "future_group_id": "IST-FUTURE-303T",
+      "future_group_card_count": 1,
+      "grouping_basis": "Separate provisional job. No cross-card physical-equipment equivalence asserted.",
+      "future_action": "Factual source preflight and exact body/equipment QA before a separately authorised generation run.",
+      "image_scope": "prototype_illustration/base_vehicle",
+      "colour_policy": "Ignore paint/graphics only. Preserve actual IST colour metadata. Never merge different bodies, glazing, lamps, roof equipment, racks, tents or cargo configurations.",
+      "source_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&page=8&route=product%2Fmanufacturer%2Finfo",
+      "generation_authorised": false
+    }
+  ],
+  "production_changes": false,
+  "new_generation": false
+}

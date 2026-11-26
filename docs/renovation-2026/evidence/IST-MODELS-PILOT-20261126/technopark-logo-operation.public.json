@@ -1,0 +1,20 @@
+{
+  "schema": "technopark-logo-production-witness-v1",
+  "at_utc": "2026-11-26T20:17:16.715612+00:00",
+  "status": "SUCCEEDED",
+  "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+  "operation_id": "7cdcab0f-865b-44db-86f8-f93c819769ce",
+  "logo_id": "b43cedf4-9cc3-43c6-8aef-e44fd41f6aad",
+  "result_code": "CATALOGUE_LOGO_ACTIVATED",
+  "completed_at": "2026-11-26T20:16:23.816452Z",
+  "source_path": "{local-user}/Desktop/Каталог/Новые датасеты с лого/Лого/технопарк.png",
+  "source_sha256": "9a14560b440ccdebc910341a98e2dbc141d30d651dedd34a23bf6a9e600aae7a",
+  "rights_basis": "generated",
+  "owner_confirmed_generated_for_oma_verstas": true,
+  "expected_prior_active_logo": null,
+  "history_before": 0,
+  "source_transforms": [],
+  "blind_retry_performed": false,
+  "actual_readback": "Same operation succeeded via normal logged-in Chrome visible GET; RU public logo loaded 960x640; EN target page correct name +twoexistingitems",
+  "existing_item_records_or_media_changed": false
+}

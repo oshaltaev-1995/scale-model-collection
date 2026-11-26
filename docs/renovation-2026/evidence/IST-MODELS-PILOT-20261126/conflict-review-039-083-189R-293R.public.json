@@ -1,0 +1,330 @@
+{
+  "schema": "ist-conflict-factual-review-v1",
+  "at_utc": "2026-11-26T20:24:14.857304+00:00",
+  "reviewer": "independent codex_footprint_audit",
+  "status": "PASS_RECOMMENDATIONS_READY_NO_PRODUCTION_MUTATION",
+  "method": {
+    "official_html": "Existing fresh HTTP200 product-detail captures with recorded SHA256.",
+    "photographs": "All12 actual article-linked800x509JPEGs fetchedHTTP200 and visually inspected with view_image,3perarticle.",
+    "corroboration": "Public web pages plus bounded localHTMLcaptures whereavailable. A failed directHTTPdownload is explicitly distinguished from successfulwebtoolreading.",
+    "limitations": "No physical box/chassis inscriptions inspected.189/293unsuffixed legacy codes are not treated as independently proven additional releases. ExactM59A/Bsubtype remainsuncertain."
+  },
+  "totals": {
+    "articles": 4,
+    "official_photos_viewed": 12,
+    "official_photo_bytes": 589787,
+    "create_recommendations": 4,
+    "fully_resolved": 3,
+    "create_with_uncertain_fields_omitted": 1,
+    "generated_or_uploaded_images": 0,
+    "production_writes": 0
+  },
+  "rows": [
+    {
+      "article": "IST039",
+      "recommendation": "CREATE_WITH_UNCERTAIN_YEAR_AND_SUBTYPE_OMITTED",
+      "identity_status": "RELEASE_AND_GENERIC_M59_IDENTITY_CONFIRMED_EXACT_YEAR_AND_A_B_SUBTYPE_UNRESOLVED",
+      "title_en": "ARO M59 “Pompiers de Tours”",
+      "title_ru": "АРО М59 «Пожарная служба Тура»",
+      "brand": "ARO",
+      "prototype_model": "ARO M59",
+      "colour_name": "Красный",
+      "model_year": null,
+      "exact_subtype": null,
+      "visual_observations": [
+        "Three official photos depict the same red canvas-roof fire-service off-road vehicle, with tan full rear canopy, left-side spare wheel and blue beacon near the left windshield pillar.",
+        "No box, plinth label, chassis inscription or exact-year proof appears in these three photos."
+      ],
+      "conflict_resolution": "Keep the official generic M59 identification. Do not promote the official 1954 claim or reseller 1962/M59A claim to established facts; preserve both in research provenance. The documented M59 family chronology begins in 1959, making 1954 unsuitable as an unqualified prototype year.",
+      "prohibited_inferences": [
+        "Do not merge with or relabel as GAZ-69 on visual resemblance.",
+        "Do not infer M59 A versus B or a precise year from these exterior photos."
+      ],
+      "reuse_recommendation": "NO_AUTOMATIC_GAZ69_REUSE; only an independently verified matching ARO M59 fire-service body is eligible; otherwise publish without illustration.",
+      "corroboration": [
+        {
+          "url": "https://arom461.ro/m59.html",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/aro-m59-history.html",
+          "status": 200,
+          "bytes": 12299,
+          "sha256": "df695190460b6b05ae6b8501b3fddff2cb7061a2d9628c49d0cbeae33e74081f",
+          "role": "FACTUAL_CORROBORATION_ONLY",
+          "kind": "marque_club_first_party_history",
+          "claims": "The official ARO M461 Club Romania history describes M59 production in 1959–1964 and A/B variants; this does not date this miniature."
+        },
+        {
+          "url": "https://www.minichamps.co.it/IST_MODELS.html",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/ist-minichamps-register.html",
+          "status": 200,
+          "bytes": 46026,
+          "sha256": "ded7ca4834907aa66fcb36032c6115713e773f38faf0b925f9b5d81474b4e588",
+          "role": "FACTUAL_CORROBORATION_ONLY",
+          "kind": "secondary_conflicting_register",
+          "claims": "The reseller register calls IST039 M59A/1962; retained as conflicting attribution, not used to prove the subtype/year."
+        }
+      ],
+      "official_product_detail": {
+        "official_product_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2460&page=2",
+        "product_detail_html": "{repository}/work/ist-models-pilot-20261126/live-official-pages/IST039-product-detail.html",
+        "product_detail_sha256": "f792c31904f6cc93727afe99a3b520ee15a92baf360713fda723ed268177b6e9",
+        "product_detail_text": "Brand: IST Models Ref.: IST039 Description: Aro M59 Pompiers de tours - Red - 1954 Send to a friend"
+      },
+      "official_photographs": [
+        {
+          "article": "IST039",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST039-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST039-1-800x509.jpg",
+          "http_status": 200,
+          "bytes": 51226,
+          "sha256": "143fdd1ad9563aed25b63ad614b828a9fc0683ff4688a5c5073f0a08fcf3cbeb",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST039",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST039-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST039-2-800x509.jpg",
+          "http_status": 200,
+          "bytes": 40856,
+          "sha256": "0a9ff6c5187dc70fe6df2cf76562bf063d939b04f5df519d03c4b5f8d2f22e90",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST039",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST039-3-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST039-3-800x509.jpg",
+          "http_status": 200,
+          "bytes": 46197,
+          "sha256": "43dbf093963d7dee91cb74d5fe7f120cd111fe3433327c8d5e67201fb0e9ee1c",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        }
+      ],
+      "production_preconditions": [
+        "Reconcile against live target-manufacturer article identities before create.",
+        "Use existing IST manufacturer UUID 36be965d-6008-5df4-9d2c-872123272b57.",
+        "Keep existing catalogue UUIDs and records unchanged."
+      ],
+      "image_policy": "Factual source images were only inspected; not published, reused as assets, or supplied to any generator."
+    },
+    {
+      "article": "IST083",
+      "recommendation": "CREATE",
+      "identity_status": "RESOLVED_BY_OFFICIAL_PHOTOGRAPH_TAMPOGRAPHY",
+      "title_en": "Trabant 601 #96 E. Fresquet – V. Fresquet, Rallye Monte-Carlo 1992",
+      "title_ru": "Трабант 601 №96, Э. Фреске — В. Фреске, Ралли Монте-Карло 1992",
+      "brand": "Trabant",
+      "prototype_model": "Trabant 601",
+      "colour_name": "Кремовый",
+      "model_year": 1992,
+      "year_semantics": "depicted_rally_event_not_model_release_or_production_start",
+      "visual_observations": [
+        "The large black number 96 is directly legible on both doors across the official front, side and rear three-quarter views.",
+        "Cream two-door sedan with rally markings and visible white interior crossbracing/roll cage. No extra auxiliary front lamp bank is visible."
+      ],
+      "conflict_resolution": "The secondary #98 text contradicts the actual official model photographs. Use #96; do not create a second #98 variant from this typo.",
+      "reuse_recommendation": "REVIEW physical rally equipment before reusing an ordinary 601 sedan donor; colour alone is waived, equipment is not automatically waived.",
+      "corroboration": [
+        {
+          "url": "https://scalecar.ru/models/ist-trabant-601-96-efresquet-vfresquet-rally-monte-carlo-1992.html",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/ist083-scalecar.html",
+          "status": 200,
+          "bytes": 217435,
+          "sha256": "f1727d315f50a0f40067f196d4a905576ebfbae46a3ea84e3a04c6f81c48ef66",
+          "role": "FACTUAL_CORROBORATION_ONLY",
+          "kind": "secondary_retail_article_record",
+          "claims": "Article IST083 is identified as #96, consistent with the official photos."
+        },
+        {
+          "url": "https://www.minichamps.co.it/IST_MODELS.html",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/ist-minichamps-register.html",
+          "status": 200,
+          "bytes": 46026,
+          "sha256": "ded7ca4834907aa66fcb36032c6115713e773f38faf0b925f9b5d81474b4e588",
+          "role": "FACTUAL_CORROBORATION_ONLY",
+          "kind": "secondary_conflicting_register",
+          "claims": "The register says #98; this conflicts with directly readable #96 photographs."
+        }
+      ],
+      "official_product_detail": {
+        "official_product_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2497&page=4",
+        "product_detail_html": "{repository}/work/ist-models-pilot-20261126/live-official-pages/IST083-product-detail.html",
+        "product_detail_sha256": "8c40608a0faef8f2787ac980c8cc400f550752005cab85afa35b9a202752807d",
+        "product_detail_text": "Brand: IST Models Ref.: IST083 Description: Trabant 601 #96 E.Fresquet-V.Fresquet Rally Monte Carlo - Cream - 1992 Send to a friend"
+      },
+      "official_photographs": [
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST083-1-800x509.jpg",
+          "http_status": 200,
+          "bytes": 52242,
+          "sha256": "902dc34896ba3a1f22b7d98fff8db4481d0b2058fe1a0f26536000dc1611a792",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST083-2-800x509.jpg",
+          "http_status": 200,
+          "bytes": 52995,
+          "sha256": "df4a738fdd304641fec70e00764ddeaa0f377e596399567dd09046572af30fb6",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST083",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST083-3-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST083-3-1-800x509.jpg",
+          "http_status": 200,
+          "bytes": 63693,
+          "sha256": "86a83f2907962e1da5da78dadaeabea710fa50b455be44a637f547846f747d77",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        }
+      ],
+      "production_preconditions": [
+        "Reconcile against live target-manufacturer article identities before create.",
+        "Use existing IST manufacturer UUID 36be965d-6008-5df4-9d2c-872123272b57.",
+        "Keep existing catalogue UUIDs and records unchanged."
+      ],
+      "image_policy": "Factual source images were only inspected; not published, reused as assets, or supplied to any generator."
+    },
+    {
+      "article": "IST189R",
+      "recommendation": "CREATE_SEPARATE_ARTICLE",
+      "identity_status": "DISTINCT_RELEASE_CONFIRMED_PHOTO_AND_ARTICLE",
+      "title_en": "Trabant 601 Wohnmobil, white/red, 1980",
+      "title_ru": "Трабант 601 «Жилой автомобиль», бело-красный, 1980",
+      "brand": "Trabant",
+      "prototype_model": "Trabant 601 Wohnmobil",
+      "colour_name": "Белый с красным оформлением",
+      "model_year": 1980,
+      "year_semantics": "manufacturer_depicted_prototype_year",
+      "visual_observations": [
+        "White camper conversion with cab-over sleeping compartment, red angular graphics and red front bumper.",
+        "Side lettering Linder Reisemobile-chemnitz and Trabicamp 601 is visible."
+      ],
+      "conflict_resolution": "Keep current official IST189R as its own article. Its white/red finish differs from IST293R; similar generic titles do not establish duplicate records. Do not additionally create legacy IST189 from the 2014 printed spelling without separate release evidence.",
+      "reuse_recommendation": "No ordinary Trabant sedan/wagon donor: camper superstructure is a physical modification. A matching camper-body donor could be shared across189R/293R under owner colour policy.",
+      "corroboration": [
+        {
+          "url": "https://www.lastdodo.de/de/items/4974057-trabant-601-wohnmobil",
+          "error_type": "HTTPError",
+          "status": "FETCH_FAILED",
+          "kind": "collector_record",
+          "claims": "A collector-owned article record identifies IST189R and the white/red finish; corroboration only.",
+          "read_via": "web tool page opened successfully",
+          "saved_bytes_available": false
+        }
+      ],
+      "official_product_detail": {
+        "official_product_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2557&page=7",
+        "product_detail_html": "{repository}/work/ist-models-pilot-20261126/live-official-pages/IST189R-product-detail.html",
+        "product_detail_sha256": "1c5543cabbe079b5b992f2ce2671dd055a710a1dcfac893e572e86edeb992b09",
+        "product_detail_text": "Brand: IST Models Ref.: IST189R Description: Trabant 601 Wohnmobil - White - 1980 Send to a friend"
+      },
+      "official_photographs": [
+        {
+          "article": "IST189R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST189R-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST189R-1-800x509.jpg",
+          "http_status": 200,
+          "bytes": 49673,
+          "sha256": "8702cee154ab024484a581408d6cfed8149e68c45db89d22d7639bf462ed599e",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST189R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST189R-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST189R-2-800x509.jpg",
+          "http_status": 200,
+          "bytes": 51811,
+          "sha256": "8798fe28987ae90a81313ccf1dbf32a935bea6458575807978d608a9764be034",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST189R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST189R-3-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST189R-3-800x509.jpg",
+          "http_status": 200,
+          "bytes": 46593,
+          "sha256": "a0fdb44fe551d50c1a2384a9ffc6fa5610e5ad4954277c11862f15c37027c0a2",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        }
+      ],
+      "production_preconditions": [
+        "Reconcile against live target-manufacturer article identities before create.",
+        "Use existing IST manufacturer UUID 36be965d-6008-5df4-9d2c-872123272b57.",
+        "Keep existing catalogue UUIDs and records unchanged."
+      ],
+      "image_policy": "Factual source images were only inspected; not published, reused as assets, or supplied to any generator."
+    },
+    {
+      "article": "IST293R",
+      "recommendation": "CREATE_SEPARATE_ARTICLE_WITH_CORRECTED_VISIBLE_COLOUR",
+      "identity_status": "DISTINCT_RELEASE_CONFIRMED_OFFICIAL_TITLE_COLOUR_ERROR",
+      "title_en": "Trabant 601 Wohnmobil, cream with blue/orange stripes, 1980",
+      "title_ru": "Трабант 601 «Жилой автомобиль», кремовый с синими и оранжевыми полосами, 1980",
+      "brand": "Trabant",
+      "prototype_model": "Trabant 601 Wohnmobil",
+      "colour_name": "Кремовый с тёмно-синими и оранжевыми полосами",
+      "model_year": 1980,
+      "year_semantics": "manufacturer_depicted_prototype_year",
+      "visual_observations": [
+        "Three official photos show a cream/beige camper, with thin dark-blue and orange horizontal striping and a cream bumper.",
+        "Its livery and base colour differ visibly from IST189R while the camper conversion has the same visible general body form."
+      ],
+      "conflict_resolution": "Official product text says white, but its own three article-specific photographs show cream/beige. Use the observed colour, preserve original raw title in source provenance, and retain IST293R separately. Do not create an additional unsuffixed IST293 from printed spelling alone.",
+      "reuse_recommendation": "No plain Trabant sedan/wagon reuse. A matching camper conversion may share a base_vehicle donor with189R if body details fit.",
+      "corroboration": [
+        {
+          "url": "https://www.1999.co.jp/10286587",
+          "error_type": "HTTPError",
+          "status": "FETCH_FAILED",
+          "kind": "secondary_retail_article_record",
+          "claims": "The retailer article has exact code IST293R and labels the depicted 1980 camper beige; corroborates the visible official photos.",
+          "read_via": "web tool page opened successfully",
+          "saved_bytes_available": false
+        }
+      ],
+      "official_product_detail": {
+        "official_product_detail_url": "https://www.ixomodels.com/index.php?route=product/product&manufacturer_id=5&product_id=2559&page=8",
+        "product_detail_html": "{repository}/work/ist-models-pilot-20261126/live-official-pages/IST293R-product-detail.html",
+        "product_detail_sha256": "f8956af80790427d6fe52f2c7f23630771abbb61a1cff85fb81e64371f64bd0e",
+        "product_detail_text": "Brand: IST Models Ref.: IST293R Description: Trabant 601 Wohnmobil (Scale: 1/43) - White - 1980 Send to a friend"
+      },
+      "official_photographs": [
+        {
+          "article": "IST293R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST293R-1-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST293R-1-800x509.jpg",
+          "http_status": 200,
+          "bytes": 37732,
+          "sha256": "b54fde2bf93fae6859be86498c46af1fcdbff498d08ffb609103d45cb4917cda",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST293R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST293R-2-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST293R-2-800x509.jpg",
+          "http_status": 200,
+          "bytes": 49212,
+          "sha256": "eaf8e77da51109bdee38785088b448c855846a528245a5cf6b1945b3f473a31c",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "IST293R",
+          "url": "https://www.ixomodels.com/image/cache/catalog/ist/IST293R-3-800x509.jpg",
+          "path": "{repository}/work/ist-models-pilot-20261126/conflict-factual-images/IST293R-3-800x509.jpg",
+          "http_status": 200,
+          "bytes": 47557,
+          "sha256": "b9700a546f160729d9c41d8f54b797051fa9d2bfaacbc2125ae842e10c9c9d36",
+          "role": "FACTUAL_VERIFICATION_ONLY_NOT_REUSE_OR_GENERATOR_INPUT"
+        }
+      ],
+      "production_preconditions": [
+        "Reconcile against live target-manufacturer article identities before create.",
+        "Use existing IST manufacturer UUID 36be965d-6008-5df4-9d2c-872123272b57.",
+        "Keep existing catalogue UUIDs and records unchanged."
+      ],
+      "image_policy": "Factual source images were only inspected; not published, reused as assets, or supplied to any generator."
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "IST_MODELS_PRODUCTION_EVIDENCE_PACKET_V1",
+  "at_utc": "2026-11-26T21:47:16.898191+00:00",
+  "status": "PASS_PRODUCTION_PUBLIC_SCOPE",
+  "counts": {
+    "new_cards": 150,
+    "new_primary_bindings": 63,
+    "distinct_exact_original_PNGs": 53,
+    "new_image_gaps": 87,
+    "future_master_planning_groups": 82,
+    "new_generation_calls": 0,
+    "brand_null": 18,
+    "secondary_HOLD_excluded": 40,
+    "scale1_18_excluded": 9,
+    "old_public_cards_unchanged": 1247,
+    "final_public_cards": 1397,
+    "final_primary_references": 1307
+  },
+  "original_full_public_verification_sha256": "4417fe7d127306289f029deb53e4ae5d30332fed79703293d09303c77262a612",
+  "source_archive_sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+  "scope": "Textual factual reports and bounded metadata only; no image binaries or fullglobalcensus. Public copies disclose redactions and source/derived SHA.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 236,
+      "sha256": "6fbff3671d0c9cb192455c40137f37407ce986880150fad1a4d046bfb46da14f"
+    },
+    {
+      "path": "IST_CREATE_PLAN.public.csv",
+      "bytes": 127632,
+      "sha256": "e49b1493f2d5815ac1594ffb43d481a24afb11030a2db18d6aea54de0e7b890d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1340,
+      "sha256": "f8b820aa9ff8c084449c9f6e3b3b8353787a98c5fdeb53e9c9c9f4b1983a53ef"
+    },
+    {
+      "path": "additional-six-live-review.public.json",
+      "bytes": 22514,
+      "sha256": "c43f6174c720f21205b520e3622da247386cf8c67e2a218fe72e5915e4f06c7c"
+    },
+    {
+      "path": "brand-and-colour-followup.public.json",
+      "bytes": 9752,
+      "sha256": "090279c8a7440175d5191cc9adb92eab4eb907fd40f51c9793709afff4c7c1fa"
+    },
+    {
+      "path": "conflict-review-039-083-189R-293R.public.json",
+      "bytes": 19711,
+      "sha256": "06b307b7d23a77d389390b70438e94504236b8cd19ce756106cacdfea0399567"
+    },
+    {
+      "path": "conflict-review-root-five.public.json",
+      "bytes": 11192,
+      "sha256": "f6d755bbd3927976c3b7d4a639b1fd530d330102f364540fdd2ce1cc99cfa6ee"
+    },
+    {
+      "path": "field-plan-validation-v2.public.json",
+      "bytes": 1294,
+      "sha256": "fa3545818620407aad8e1cfe77016b70efdd159b636cde0c5690b96c771b9f6b"
+    },
+    {
+      "path": "field-plan-validation.public.json",
+      "bytes": 977,
+      "sha256": "78baa98152bb469a11138d7fa4eb97b920ac629055a237c396bfc4bd0a66b1be"
+    },
+    {
+      "path": "final-public-verification-summary.json",
+      "bytes": 428798,
+      "sha256": "95f9218ed9c5596da6cf5e89840b191f7e6e16d18e1ce7b932aa4cb87ef086d0"
+    },
+    {
+      "path": "final-three-media-review.public.json",
+      "bytes": 23272,
+      "sha256": "980fba77dd7bc76000975f634e259bffc00921f90aab304aea4df2b8c1a71913"
+    },
+    {
+      "path": "future-image-groups-independent-review.public.json",
+      "bytes": 12974,
+      "sha256": "ac295373243012f58aa9cf99c53e63cecae5ac0e85f26b5fa88b26b51ac71e98"
+    },
+    {
+      "path": "image-needed-mapping.public.json",
+      "bytes": 141261,
+      "sha256": "a5833a2fd003d76ae4871e596e154e525ed355ec4bf0014735d45110b24431f1"
+    },
+    {
+      "path": "image-needed-queue-validation.public.json",
+      "bytes": 2140,
+      "sha256": "522aa4ca63859a8edf762387058982abbfe905d02c15d4e7489b452388e282ad"
+    },
+    {
+      "path": "image-needed-queue.public.csv",
+      "bytes": 77005,
+      "sha256": "17ef71e6d652888fef4eb3c5d210d2033190f5a6f059b1f4d627ee656f8392ac"
+    },
+    {
+      "path": "independent-final-review.public.json",
+      "bytes": 3273,
+      "sha256": "e91e7c1fa85757ce8a81176eb4d0d9bc569776be62589b4545331205e4dbce8f"
+    },
+    {
+      "path": "ledger-finalization-receipt.public.json",
+      "bytes": 656,
+      "sha256": "329d7bd70a1cbd1f70fe9773ff427b72fc5a37e5d1e12ea271ca35375d981089"
+    },
+    {
+      "path": "live-official-pages-audit.public.json",
+      "bytes": 86105,
+      "sha256": "9ec48e652e8428580669cb22d48c57999c5340e46ca12f996d071bd19b71cbc2"
+    },
+    {
+      "path": "media-reuse-visual-audit-v2.public.json",
+      "bytes": 235165,
+      "sha256": "24778d51730b7a7afd53b0abb99a29fbccd0c7c8eb90bddb29a9546342d7c6c1"
+    },
+    {
+      "path": "media-upload-plan-v1-sealed.public.json",
+      "bytes": 73042,
+      "sha256": "d25e49be45928f62fba105ff4fda9cc3bc603a1d73698ea2b26171036d81f6a9"
+    },
+    {
+      "path": "media-upload-plan-v2-sealed.public.json",
+      "bytes": 74489,
+      "sha256": "ed5d3c89d04107ccf9cd8a0ccb46221f77ed212280b4506223f22b26daff139d"
+    },
+    {
+      "path": "media-upload-plan.public.json",
+      "bytes": 75669,
+      "sha256": "1207f5a1605dc4c2f5abf3b02ca3aa621d8087fa89c84d5ad87161c9b4c81515"
+    },
+    {
+      "path": "owner-ist-preflight.public.json",
+      "bytes": 789,
+      "sha256": "dbf1c808f27004266f928b4409a424ba0e3e1dcc5cd4f7a6f41104722403fae3"
+    },
+    {
+      "path": "preflight-public-baseline-summary.json",
+      "bytes": 1372,
+      "sha256": "3721feca2208ef6c0183f849c32f00e74fb6594ea09207e711dea1924e045086"
+    },
+    {
+      "path": "production-mutation-ledger-at-final-verification.public.json",
+      "bytes": 88103,
+      "sha256": "168405eb45f107d0302426cbab1804e2e63f94dfa4dfc596d8aed0619da64cbd"
+    },
+    {
+      "path": "production-mutation-ledger.public.json",
+      "bytes": 88688,
+      "sha256": "95139798353cbe5c845185e209e0fdb70e4eff8528673c4f093c1730d4a96311"
+    },
+    {
+      "path": "public-copy-provenance.json",
+      "bytes": 15699,
+      "sha256": "5b869b6905f838a9a5941c714f1410b181d69f04d8571179a9e01c8101abbc2e"
+    },
+    {
+      "path": "publication-plan-v1-sealed.public.json",
+      "bytes": 725105,
+      "sha256": "c1350fe25d7c32fb5b763282e61f29802289a5960735394f84d5732443e11262"
+    },
+    {
+      "path": "publication-plan.public.json",
+      "bytes": 725908,
+      "sha256": "836d1289fbdca54a90319f615ac7f3216bf2189faf823f6db30744f64993a316"
+    },
+    {
+      "path": "research-audit.public.json",
+      "bytes": 3673,
+      "sha256": "2079eb6aad5b3c7974a06ff600833c9ae0687c7c6a061023e694e21254382934"
+    },
+    {
+      "path": "research-intake-audit.public.json",
+      "bytes": 8858,
+      "sha256": "32d6125406769bef760a317cdac41214e8500369bdae5100bcb59d31eeb6f59a"
+    },
+    {
+      "path": "root-media-livery-adoption.public.json",
+      "bytes": 4317,
+      "sha256": "3470dab760353aa41853eb13d1b5391926fcabcb98342c8c5660e041ded14a36"
+    },
+    {
+      "path": "root-preflight-review.public.json",
+      "bytes": 1125,
+      "sha256": "169c5fb5f475db17cd78898500919534af1478ed3aa7dca00e77e08635eb3c26"
+    },
+    {
+      "path": "selected-original-png-lineage.json",
+      "bytes": 214886,
+      "sha256": "e21b7f377530539ef2498371c1734563cff8e622f02c0a3275066cd2ca962654"
+    },
+    {
+      "path": "source-exclusions/IST_OFFICIAL_1_18_9.public.csv",
+      "bytes": 3254,
+      "sha256": "44c66f4b9e48944d53f6f1914917a72c1627ed1954fbe2c81a32ffb35f5833a6"
+    },
+    {
+      "path": "source-exclusions/IST_SECONDARY_HOLD_40.public.csv",
+      "bytes": 18973,
+      "sha256": "8ac93b1960ed5fe15a1f8d97ce2f5f96e2e5abbd704fcf3be3483381bc7ba24f"
+    },
+    {
+      "path": "source-relations-xlsx-audit.public.json",
+      "bytes": 1649,
+      "sha256": "bd8f30fc13009fbac22cac83577f2c100af77c54e061c85f4b56a7d11b81f4a8"
+    },
+    {
+      "path": "technopark-logo-operation.public.json",
+      "bytes": 1034,
+      "sha256": "4bde11539cfcb41bf423b55035cce3a60b1e0f26a6a4b14f99f85b5f5f5146ad"
+    },
+    {
+      "path": "technopark-logo-public-verification.public.json",
+      "bytes": 1876,
+      "sha256": "98808404424b0a3805f02fc06577d709ea0a5df862525307a3ffd9633a5a55b9"
+    },
+    {
+      "path": "verifier-independent-review.public.json",
+      "bytes": 8414,
+      "sha256": "6408d234bc0bd9fcfa65dc07a912c35ae198347d7fcbcefc46454f9c2cf8fa97"
+    },
+    {
+      "path": "verifier-offline-guard-checks.public.json",
+      "bytes": 3954,
+      "sha256": "eca8dbaceea3bf340cd6d8ce34e87615d1b405f1dba7fc206e1aed3ff50ed2a1"
+    },
+    {
+      "path": "verify_public_result.py",
+      "bytes": 35691,
+      "sha256": "68d7ab603c6c1d9c2eaf1cb244aa77d18ebc3161e8ae196d28022e060cf74a38"
+    }
+  ],
+  "report": {
+    "path": "docs/renovation-2026/reports/2026-11-26-IST-MODELS-PRODUCTION-IMPORT.md",
+    "bytes": 12422,
+    "sha256": "9f145299979fd0c0f974a288e8f0482859fe9ad9e7b44133b229624db3bd69de"
+  },
+  "manifest_self_hash_scope": "Manifest itself excluded to avoid recursive digest; report its SHA separately."
+}

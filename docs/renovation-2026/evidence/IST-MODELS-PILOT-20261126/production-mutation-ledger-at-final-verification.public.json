@@ -1,0 +1,2074 @@
+{
+  "schema": "ist-models-production-mutation-ledger-v1",
+  "at_utc": "2026-11-26T20:31:55.138703+00:00",
+  "state": "ALL_150_RECORDS_AND_63_IMAGES_PUBLIC_AWAITING_FINAL_VERIFICATION",
+  "production_origin": "https://omaverstas.com",
+  "code_baseline": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "git_branch": "codex/ist-models-pilot-20261126",
+  "public_baseline_sha256": "aeed56c97b7395503fe3f5460826d314d2b05e5a829c44de1644ae60258e02e5",
+  "old_public_item_count": 1247,
+  "old_primary_media_references": 1244,
+  "target_manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+  "target_owner_all_state_items_before": 0,
+  "generation_calls": 0,
+  "new_items": {
+    "IST001": {
+      "item_id": "aed70d9d-4f79-4097-aab2-320d4775df74",
+      "state": "published",
+      "method": "Owner UI save draft then explicit confirmation publish",
+      "media_state": "none_yet"
+    },
+    "IST002": {
+      "item_id": "4ef49b35-2a65-4ac6-82ea-b76d450173e3",
+      "state": "published",
+      "method": "Owner UI save draft then explicit confirmation publish",
+      "media_state": "published"
+    },
+    "IST002B": {
+      "item_id": "7db02e74-1b1b-4ef0-8b9a-d5213f604366",
+      "state": "published",
+      "method": "Owner UI save draft then explicit confirmation publish",
+      "media_state": "published"
+    },
+    "IST003": {
+      "item_id": "09f54d55-994e-4d1e-80d5-2a0908fa4e79",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST004": {
+      "item_id": "748ba7c4-fc08-49ef-9431-fa2c0b6fcaa5",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST005": {
+      "item_id": "01f376a1-1e97-4401-9566-f4cffb7bd717",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST006": {
+      "item_id": "92674657-92ad-481c-8594-58965c0eab32",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST007": {
+      "item_id": "ed57b2a1-b285-433a-ac9d-6b62b771ce4f",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST008": {
+      "item_id": "249c3c63-0754-4369-84b1-ee68fd31066e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST009": {
+      "item_id": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST009B": {
+      "item_id": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST010": {
+      "item_id": "de9d1a85-1c82-4830-85c9-3506b69875c3",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST011": {
+      "item_id": "f209ae0b-5307-4e2a-a0e1-055b8413bc4e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST012": {
+      "item_id": "46277b97-4e62-4718-a03a-37ec1865e5c7",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST012B": {
+      "item_id": "4d65fe6b-197f-4b03-9065-9b8f8fed4a6e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST013": {
+      "item_id": "bf2aadde-3dc0-43de-85a2-aeaaf2bb0172",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST014": {
+      "item_id": "67a74471-3dad-48d3-86fc-d74d9632951e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST015": {
+      "item_id": "81a416e4-6e61-49a6-986a-871e6976b50a",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST016": {
+      "item_id": "2dd866d3-d23d-420f-8699-8013ee043018",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST017": {
+      "item_id": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST018": {
+      "item_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST019": {
+      "item_id": "84a0151a-e393-4d14-8abb-14e9a21c8fdd",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST020": {
+      "item_id": "a544e998-eeeb-49b3-b9a6-43050bf106ce",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST021": {
+      "item_id": "fc0126d7-2714-4233-8492-0d0e061e2461",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST022": {
+      "item_id": "10038e3c-e07d-4d9d-a080-beeca07227a6",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST023": {
+      "item_id": "08eaf269-cc67-407f-8008-110dffd91349",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST024": {
+      "item_id": "8b2deed1-1732-41f1-ab48-79b8886fc544",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST025": {
+      "item_id": "0973c070-6442-4427-81c6-7a2156ff7ea0",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST026": {
+      "item_id": "2ee793ce-42d8-472d-8f97-6278f84c8ec3",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST027": {
+      "item_id": "20dd47e7-b8f6-4e57-9e8e-63946e1a3c46",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST028": {
+      "item_id": "776394e9-7b18-4bde-bc61-5a48d78e0cfc",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST032": {
+      "item_id": "38acafa5-a693-47cb-bf46-c205e5a736ec",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST032B": {
+      "item_id": "3b65559f-8b8c-4941-bd77-037fbda57064",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST033": {
+      "item_id": "8ef78518-5512-46e5-bb20-0e5cacc32a03",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST034": {
+      "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST035": {
+      "item_id": "a5ccefb8-dacc-4183-982d-1a81a44ffc18",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST037": {
+      "item_id": "27dafd2e-1fdd-4265-b892-bd94440ef22a",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST038": {
+      "item_id": "15bac74c-f984-41c1-811c-867ca0657902",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST039": {
+      "item_id": "3f5b7fc9-c607-49bc-8e0d-a5a4b14b1c3d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST040": {
+      "item_id": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST041": {
+      "item_id": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST042": {
+      "item_id": "55a158f4-e094-48cd-863d-95c43115c628",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST043": {
+      "item_id": "4ea2fcec-c3ce-4a3f-bcd6-c89a51cc4351",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST044": {
+      "item_id": "fd0ba63c-1b27-4dbc-99aa-68063eaa709d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST045": {
+      "item_id": "883e178d-bba0-4542-952c-c4fe5c260d8e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST046": {
+      "item_id": "2aa16504-a6eb-4f80-b6fd-632012623f65",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST047": {
+      "item_id": "abcb0288-24f6-4aec-97af-29bb4ba559b9",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST048": {
+      "item_id": "0a5b9cde-b21b-4228-9351-e0b650e0cd89",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST049": {
+      "item_id": "35170948-ac07-40c0-a096-1650d1a372de",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST050": {
+      "item_id": "d9a5f5d7-65c9-48dd-8e28-9861425aa85a",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST051": {
+      "item_id": "dae81abb-2d23-433b-be86-d69538cddc45",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST052": {
+      "item_id": "59c6d8ee-ce36-43d1-b562-c469f78b8627",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST053": {
+      "item_id": "59e216cd-2f63-4f80-8c93-79006448bbc0",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST054": {
+      "item_id": "c0a595d7-2af4-4277-a90a-07d6a89b83b0",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST055": {
+      "item_id": "bd5fd5a1-e674-4bea-93b4-a86115c5f0e8",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST056": {
+      "item_id": "73f78ac9-532e-434a-91ca-ce047acfde3c",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST057": {
+      "item_id": "8232a398-4a0b-4417-85d3-ed232adc9ebf",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST058": {
+      "item_id": "29446881-c48e-4119-9b3a-ae73545d2b2d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST059": {
+      "item_id": "7196ddcb-5eaa-4c43-8371-6016a5753d62",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST062": {
+      "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST063": {
+      "item_id": "82611662-60be-48c1-a781-27ffe7641a69",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST065": {
+      "item_id": "cbdf29e7-e08e-4af0-8bff-be6df73213e1",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST069": {
+      "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST070": {
+      "item_id": "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST072": {
+      "item_id": "b53c4d50-64be-4a06-a314-4e242898b3d8",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST073": {
+      "item_id": "ba702de4-12fa-4e42-a20f-bf99e13efa07",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST075": {
+      "item_id": "5fede7fd-efa5-48fa-9178-ddbd2f0b435b",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST076": {
+      "item_id": "b0360edb-a8c1-465f-8296-a3467de627d0",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST077": {
+      "item_id": "39257901-b605-4bd4-9e38-0284ce235eac",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST078": {
+      "item_id": "2212ff6e-e0ca-4c11-81fc-3b1682492c0d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST079": {
+      "item_id": "d9dfa107-3c3d-4ca5-ba4f-24e262aa010c",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST080": {
+      "item_id": "c0002916-7e2f-43e0-b7cb-a0b091e82dc6",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST081": {
+      "item_id": "1901354a-7b9e-4d1f-8506-950ed40087e1",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST082": {
+      "item_id": "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST083": {
+      "item_id": "6ce9cb84-a138-4d9a-8349-a53aaacbb0fe",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST085": {
+      "item_id": "3aeffd5b-81d7-4d61-8b19-a3e6033389e1",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST086": {
+      "item_id": "824c3b29-9620-463a-9c58-102be1fbff5d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST088": {
+      "item_id": "f6055d8d-3eed-4b91-a63d-db7a36921dfc",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST091": {
+      "item_id": "cc8ca69f-9a49-4f62-8935-f01c5a642ffe",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST093": {
+      "item_id": "4f2303dd-bb6d-47f3-abbe-11755169dec7",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST094": {
+      "item_id": "12859de9-a6f4-4d86-a72b-f24748a2727e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST095": {
+      "item_id": "ae0d5942-8a07-4012-9731-74d1b510ca1a",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST096": {
+      "item_id": "ea6c5f2b-90f4-48cc-95c6-5a10626fca03",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST097": {
+      "item_id": "b3d9e94f-71d6-4521-ba67-332b46e5509f",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST102": {
+      "item_id": "691db3db-7ce0-4f61-970b-d8d1e3fe75e5",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST103": {
+      "item_id": "048903e2-854e-4fc5-a863-a90056c5810e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST104": {
+      "item_id": "477131aa-74bd-42cc-8387-1ed4c340682d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST107": {
+      "item_id": "90d2a357-9f72-4663-a8e7-5508c56b60b4",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST108": {
+      "item_id": "8567cd68-604a-4f0e-8f15-e35e86fa0058",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST109": {
+      "item_id": "75002447-57d5-48a3-8c72-887338614767",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST110": {
+      "item_id": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST111": {
+      "item_id": "2c98005f-3191-42f4-8b83-4cf91a22a6d3",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST112": {
+      "item_id": "322aa8b4-3708-4d6e-aca9-5cf76bc8eaea",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST113": {
+      "item_id": "e13281ab-d7a9-4f3f-ba6d-64e7b50fde58",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST116": {
+      "item_id": "1ee0a669-3df1-4435-a196-b00981810a0c",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST118": {
+      "item_id": "032406c6-f52c-40f6-b520-a6d8c59aa54a",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST119": {
+      "item_id": "19c01e71-bfa2-4a8c-bbb8-95deb269bb38",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST120": {
+      "item_id": "facdb918-1716-45da-8b56-02f6a23b4588",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST121": {
+      "item_id": "0603b36e-e4ec-409a-a050-aa0a684be4cf",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST123": {
+      "item_id": "48f43ed7-4b06-4011-be9f-71e705b08202",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST124": {
+      "item_id": "307c0e48-fa18-40a2-881b-3e0cfc6e3df9",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST125": {
+      "item_id": "607c6684-6b93-4bd6-a0a0-27a4ab6d70cc",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST130": {
+      "item_id": "8bca0941-a090-4048-b05f-e6d92e566e29",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST132": {
+      "item_id": "076e99f4-4b6c-4347-af8d-f50ee49b6d63",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST136": {
+      "item_id": "cb2acd3f-5401-4b9b-a04c-35f618440032",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST138": {
+      "item_id": "628066b4-23bd-4e14-8810-7e41ccc9184f",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST146": {
+      "item_id": "a2e93552-79bc-491b-b18f-a5c8112df14d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST148": {
+      "item_id": "9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST152": {
+      "item_id": "28cb73bd-aaa6-4896-ad4a-1abe4eb37ba5",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST158": {
+      "item_id": "df1be038-cf3a-4010-852f-ba11ce3aa4af",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST159": {
+      "item_id": "8524d98d-3b85-4038-b59c-9229fd1be6be",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST160": {
+      "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST165": {
+      "item_id": "0645eb61-ad21-4501-94ea-24f105648f92",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST166T": {
+      "item_id": "9d4f1254-73e0-48e7-a2c8-8c9a29fdf330",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST168T": {
+      "item_id": "d3f004c7-412c-4d5e-bb53-cbea4b55bee1",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST169T": {
+      "item_id": "a45888e7-222a-4776-97f9-de614494b4e9",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST172": {
+      "item_id": "dc38e389-53c8-4977-8248-467882eca254",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST177T": {
+      "item_id": "f5d9fe64-0172-4bf3-85e9-a721c67075af",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST179A": {
+      "item_id": "3edc9c07-c229-4d02-89c4-c74cf966fab3",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST179B": {
+      "item_id": "52f6ad39-ee6a-412f-ae98-b9d2c6a2dd76",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST180": {
+      "item_id": "87c47f2c-4269-4136-8ae7-32340a14c9b2",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST181": {
+      "item_id": "d4c64932-e060-45bc-b0f5-45c9f38c9f97",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST182": {
+      "item_id": "2034dd46-6d37-42e5-a217-d82e24ddf8e4",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST183": {
+      "item_id": "f477b3f7-169a-43ca-86ea-02db331915d0",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST184": {
+      "item_id": "e4aecd05-aaf0-4f99-8ec3-1eb34da729ff",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST186": {
+      "item_id": "e0400098-8946-4f19-8988-a49a9090e70e",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST187": {
+      "item_id": "df786a36-8dbe-4361-85ae-79323cfe85ec",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST188R": {
+      "item_id": "7ef27556-e688-4ee7-b9d2-d4d8c3c7f124",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST189R": {
+      "item_id": "2ccca128-2d32-48f9-b78b-137c7e118927",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST190": {
+      "item_id": "896b6d75-56a8-49b6-b267-2c4b761714ff",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST191": {
+      "item_id": "2cdac501-2e44-44e2-ac72-9b582fdfb0a4",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST192T": {
+      "item_id": "9da58ab6-c519-47ac-bf70-ea8942062237",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST193R": {
+      "item_id": "a66caf11-a545-46a7-897d-291df3956469",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST236": {
+      "item_id": "7e9f4e2d-bda3-436a-9a3c-61632d223790",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST288R": {
+      "item_id": "7c10d4a8-3e3c-4735-b998-1f926a2a7eb8",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST289R": {
+      "item_id": "0bfc4e43-c7c7-4712-88c0-e40de3d3f26d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST293R": {
+      "item_id": "35a5b6ec-3401-4a5f-85f4-6d09e17c9b49",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST295MR": {
+      "item_id": "08d04bad-7076-4a34-88e8-764960d5614d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST296MR": {
+      "item_id": "c03a59e2-984c-4450-bd5f-61c1ea7a0647",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST297MR": {
+      "item_id": "14bad736-83ec-4c34-8d5d-5cce2ffecb24",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST298MR": {
+      "item_id": "502adefa-bd72-4e16-9d05-86035325d8eb",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST301T": {
+      "item_id": "2f1c0765-1a41-4f98-bd63-b69eb5875d78",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST302T": {
+      "item_id": "0e3224e0-29df-44cf-8fd9-98d7b99bb317",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST303T": {
+      "item_id": "ae339c74-e5fd-4d65-b8e6-95838c06ff1d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST029": {
+      "item_id": "9a1e09ca-fa4f-4455-a439-8524a6dc0fe1",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST030": {
+      "item_id": "9f23d778-a9c4-475f-b185-ff8ad5f7240b",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST031": {
+      "item_id": "e65bca42-4f2d-4895-8dbd-8823fd857846",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    },
+    "IST036": {
+      "item_id": "c09425af-6425-4c2d-9446-54544494ab5d",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST105": {
+      "item_id": "102d48f9-2f15-420e-b024-9e186a3b11c6",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "none_yet"
+    },
+    "IST299": {
+      "item_id": "f08dda78-80aa-4e7d-9ab9-c7131de80073",
+      "state": "published",
+      "method": "Owner UI save+explicit publish confirmation",
+      "media_state": "published"
+    }
+  },
+  "media": {
+    "IST002": {
+      "article": "IST002",
+      "item_id": "4ef49b35-2a65-4ac6-82ea-b76d450173e3",
+      "media_id": "78c6105e-39dd-544d-ac02-c38ab08e98e9",
+      "sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+      "selection_fingerprint": "c55d2778abba645b72d4d6b83a6bc490d74215c679251c8bd7b46904829cfab2",
+      "publication_fingerprint": "a8bd00e5c045b7458b074d3733d96a1efde5503e1aba3cf85346bea59007bc0f",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+      "source_media_id": "9656f15a-9786-5927-b658-435095a849c8",
+      "source_original_sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true
+    },
+    "IST002B": {
+      "article": "IST002B",
+      "item_id": "7db02e74-1b1b-4ef0-8b9a-d5213f604366",
+      "media_id": "3570f3ee-08ce-5847-bb7a-e59a13e40a02",
+      "sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+      "selection_fingerprint": "b2f67411c8618ef9121010dc2bac4b98c57a150370ded6d9d77344301db9a0f1",
+      "publication_fingerprint": "1f685bf0cd127e18ca820844248540ca9d1b5b51e949e582327fb95748bc8754",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+      "source_media_id": "9656f15a-9786-5927-b658-435095a849c8",
+      "source_original_sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true
+    },
+    "IST006": {
+      "article": "IST006",
+      "item_id": "92674657-92ad-481c-8594-58965c0eab32",
+      "media_id": "eebb20f3-bbcf-59ce-8841-30e7c6dbf8c5",
+      "sha256": "306e95c95830d40e8eb5abc3eb1fd09dc37f6b2dafec40deac2de03b7cf5bfc8",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "576d9d04-30a8-4f00-86a6-53b085f641ca",
+      "source_media_id": "25ad87cb-8384-5d23-9ec2-d06e3ab1ce19",
+      "source_original_sha256": "306e95c95830d40e8eb5abc3eb1fd09dc37f6b2dafec40deac2de03b7cf5bfc8",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST007": {
+      "article": "IST007",
+      "item_id": "ed57b2a1-b285-433a-ac9d-6b62b771ce4f",
+      "media_id": "6ed00c78-9bff-5740-9f6e-98d2b4265bae",
+      "sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "485a733a-af68-4cc8-86dd-ec4ce72df778",
+      "source_media_id": "8eab0e8c-d11a-59a3-92b3-f094e21eea31",
+      "source_original_sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST009": {
+      "article": "IST009",
+      "item_id": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+      "media_id": "bbdfee29-11ce-5596-9638-7d8ba21ea0de",
+      "sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+      "source_media_id": "133b8c76-df72-5a6c-ba4e-454d82f0d4fc",
+      "source_original_sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST009B": {
+      "article": "IST009B",
+      "item_id": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+      "media_id": "0eef9eb5-95c3-56e2-b495-d32019dbedf5",
+      "sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+      "source_media_id": "133b8c76-df72-5a6c-ba4e-454d82f0d4fc",
+      "source_original_sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST012": {
+      "article": "IST012",
+      "item_id": "46277b97-4e62-4718-a03a-37ec1865e5c7",
+      "media_id": "b0c7b2ec-d7e8-5453-9743-34574c352383",
+      "sha256": "80bf236899212fed5275e38914bafc8a2c90286dc4061be20705b20f506cbd83",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c4c63aba-a4d9-4510-95d7-bd16dd7638f5",
+      "source_media_id": "71239e7b-9a14-5fe7-80a8-d496d41e80a1",
+      "source_original_sha256": "80bf236899212fed5275e38914bafc8a2c90286dc4061be20705b20f506cbd83",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST012B": {
+      "article": "IST012B",
+      "item_id": "4d65fe6b-197f-4b03-9065-9b8f8fed4a6e",
+      "media_id": "91040f51-4784-5197-8d35-1bc1b4263c9e",
+      "sha256": "80bf236899212fed5275e38914bafc8a2c90286dc4061be20705b20f506cbd83",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c4c63aba-a4d9-4510-95d7-bd16dd7638f5",
+      "source_media_id": "71239e7b-9a14-5fe7-80a8-d496d41e80a1",
+      "source_original_sha256": "80bf236899212fed5275e38914bafc8a2c90286dc4061be20705b20f506cbd83",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST013": {
+      "article": "IST013",
+      "item_id": "bf2aadde-3dc0-43de-85a2-aeaaf2bb0172",
+      "media_id": "47a3c1c1-8175-55bb-919f-421d65eaf396",
+      "sha256": "edd72c260acd82c2d4c85a53c395d9bb9e0aac129d112cffc322dbc39a2652c5",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "cf2b6062-c464-4fbd-a2d7-5c60ef7ca7e9",
+      "source_media_id": "4229657f-193e-5068-bc48-28776c820f6c",
+      "source_original_sha256": "edd72c260acd82c2d4c85a53c395d9bb9e0aac129d112cffc322dbc39a2652c5",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST014": {
+      "article": "IST014",
+      "item_id": "67a74471-3dad-48d3-86fc-d74d9632951e",
+      "media_id": "99af03a9-b983-5475-acd6-96c8b1c02aac",
+      "sha256": "b2276e3c70a997dbf598e6bea3e19403f872bd72143f3cdd36c53ad8bb9e086a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "befa6c51-c96d-4999-aa2c-a6328c8f37f2",
+      "source_media_id": "8e735e2a-2957-542a-b5ac-3f3c9abe1981",
+      "source_original_sha256": "b2276e3c70a997dbf598e6bea3e19403f872bd72143f3cdd36c53ad8bb9e086a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST016": {
+      "article": "IST016",
+      "item_id": "2dd866d3-d23d-420f-8699-8013ee043018",
+      "media_id": "3e4c7b52-58f7-5449-91d7-a43fc7d132c5",
+      "sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "485a733a-af68-4cc8-86dd-ec4ce72df778",
+      "source_media_id": "8eab0e8c-d11a-59a3-92b3-f094e21eea31",
+      "source_original_sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST017": {
+      "article": "IST017",
+      "item_id": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+      "media_id": "6b61f7a7-4f5b-5933-80cf-0ac4268dc8ab",
+      "sha256": "3a4db9a168d39b9354161e9da1a453023a563fb01df06edd806e4ff95f866823",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+      "source_media_id": "08d5460b-5f19-58cc-8fdc-f75b8d1c93cf",
+      "source_original_sha256": "3a4db9a168d39b9354161e9da1a453023a563fb01df06edd806e4ff95f866823",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST018": {
+      "article": "IST018",
+      "item_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+      "media_id": "d7b35ed1-79e3-5daa-a0df-8407abaaed92",
+      "sha256": "6cd2dc55d79f2539ce5911a7673ccae28b822f1fec5138399e5e6bb8d6db677a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "080f2fba-3a64-4ae9-8210-8c5447576be2",
+      "source_media_id": "94f41115-99d8-58da-b446-ae079b18034b",
+      "source_original_sha256": "6cd2dc55d79f2539ce5911a7673ccae28b822f1fec5138399e5e6bb8d6db677a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST024": {
+      "article": "IST024",
+      "item_id": "8b2deed1-1732-41f1-ab48-79b8886fc544",
+      "media_id": "6d2e01b0-9d70-5a7d-9148-380fd8148d32",
+      "sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST025": {
+      "article": "IST025",
+      "item_id": "0973c070-6442-4427-81c6-7a2156ff7ea0",
+      "media_id": "49ada506-909d-5a1c-813c-72b8348a4494",
+      "sha256": "48be5dc1fc110d947f542143280a2a8f59a81640abba96db81027845ad0fec1a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "6db42126-911f-496c-8a5d-8ec7ad2aff6b",
+      "source_media_id": "f2e2f2da-0efe-557f-a3a7-07eb388ce454",
+      "source_original_sha256": "48be5dc1fc110d947f542143280a2a8f59a81640abba96db81027845ad0fec1a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST026": {
+      "article": "IST026",
+      "item_id": "2ee793ce-42d8-472d-8f97-6278f84c8ec3",
+      "media_id": "640f4ebe-1ff6-5ca7-8140-82134ac7fb65",
+      "sha256": "90b23b1d4f1953677b1f4542c30c01b58e31425d06fb3999f23a43b043dc8f4a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "9db2c4ae-da50-40f5-be8e-eeb7775c9cc8",
+      "source_media_id": "022693bd-0cd0-5d1c-9a18-32ba4a5cbe8d",
+      "source_original_sha256": "90b23b1d4f1953677b1f4542c30c01b58e31425d06fb3999f23a43b043dc8f4a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST027": {
+      "article": "IST027",
+      "item_id": "20dd47e7-b8f6-4e57-9e8e-63946e1a3c46",
+      "media_id": "208f31b4-4d7c-51a6-9c25-70bbb7406dbd",
+      "sha256": "0463c7558bcf2a208f38f51cd9bff1a1eb357e0475ae47e0907f0f266ebdaf0c",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "4755cf0f-9953-4884-930d-6effb040da1d",
+      "source_media_id": "d1d88a84-7cc1-52de-9b9a-d4dfb64d6f74",
+      "source_original_sha256": "0463c7558bcf2a208f38f51cd9bff1a1eb357e0475ae47e0907f0f266ebdaf0c",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST028": {
+      "article": "IST028",
+      "item_id": "776394e9-7b18-4bde-bc61-5a48d78e0cfc",
+      "media_id": "9b83f476-b93d-511f-9b22-9eef3b044154",
+      "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+      "source_media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+      "source_original_sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST029": {
+      "article": "IST029",
+      "item_id": "9a1e09ca-fa4f-4455-a439-8524a6dc0fe1",
+      "media_id": "6abd1610-9705-5062-ac3f-920279bd0d82",
+      "sha256": "76633dbb79d6fd5ddfcaf685919ec380c23fb5c94b7d6417dc7bbdafe51908ce",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "230f8693-d031-45b6-90b7-9c2b579e38f0",
+      "source_media_id": "75f9de59-c8dc-5c43-b313-9735b8db3bdc",
+      "source_original_sha256": "76633dbb79d6fd5ddfcaf685919ec380c23fb5c94b7d6417dc7bbdafe51908ce",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST031": {
+      "article": "IST031",
+      "item_id": "e65bca42-4f2d-4895-8dbd-8823fd857846",
+      "media_id": "cd8e6e68-8b02-5069-9fe6-2693c8e5a15c",
+      "sha256": "846d779522df71278a8bc2b69ad27df13536940431a2730e38308447aff5d884",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "6ed78026-ea65-4579-8533-484c90324974",
+      "source_media_id": "f2372bfa-5417-5109-a59b-8d6c35f33915",
+      "source_original_sha256": "846d779522df71278a8bc2b69ad27df13536940431a2730e38308447aff5d884",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST033": {
+      "article": "IST033",
+      "item_id": "8ef78518-5512-46e5-bb20-0e5cacc32a03",
+      "media_id": "3ef2ad78-572d-58d8-8c01-09af5efd5d7b",
+      "sha256": "306e95c95830d40e8eb5abc3eb1fd09dc37f6b2dafec40deac2de03b7cf5bfc8",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "576d9d04-30a8-4f00-86a6-53b085f641ca",
+      "source_media_id": "25ad87cb-8384-5d23-9ec2-d06e3ab1ce19",
+      "source_original_sha256": "306e95c95830d40e8eb5abc3eb1fd09dc37f6b2dafec40deac2de03b7cf5bfc8",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST035": {
+      "article": "IST035",
+      "item_id": "a5ccefb8-dacc-4183-982d-1a81a44ffc18",
+      "media_id": "c4c131b0-223d-5b89-ae3e-a32d5d64c9c1",
+      "sha256": "3d3ca2d82b9dd20f091e116ff3cf79a40a67ee548d25e7f0ba9b7f1690e9dc57",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "92be517d-ffd7-4ff0-b073-b9171fccad1b",
+      "source_media_id": "039f1352-49a2-5526-b4b8-2acdffe412b6",
+      "source_original_sha256": "3d3ca2d82b9dd20f091e116ff3cf79a40a67ee548d25e7f0ba9b7f1690e9dc57",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST037": {
+      "article": "IST037",
+      "item_id": "27dafd2e-1fdd-4265-b892-bd94440ef22a",
+      "media_id": "7cd959eb-8e9e-519a-ae1f-0af8bdea17b8",
+      "sha256": "f2ab9838d6d4c60c5d99e08bbb5ddac689f0347835c7983bf6ae0fdeafcc6bc2",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c39e6354-a40d-4312-8b57-19a4088cc378",
+      "source_media_id": "ab7a3c25-8de0-58f0-a882-d4fe21e2c78d",
+      "source_original_sha256": "f2ab9838d6d4c60c5d99e08bbb5ddac689f0347835c7983bf6ae0fdeafcc6bc2",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST040": {
+      "article": "IST040",
+      "item_id": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+      "media_id": "4fb9dea9-beb3-58b5-8051-1d67aa860b51",
+      "sha256": "3a4db9a168d39b9354161e9da1a453023a563fb01df06edd806e4ff95f866823",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+      "source_media_id": "08d5460b-5f19-58cc-8fdc-f75b8d1c93cf",
+      "source_original_sha256": "3a4db9a168d39b9354161e9da1a453023a563fb01df06edd806e4ff95f866823",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST050": {
+      "article": "IST050",
+      "item_id": "d9a5f5d7-65c9-48dd-8e28-9861425aa85a",
+      "media_id": "09d0cc35-02bc-54ed-bb99-f9d6a9a16134",
+      "sha256": "448ff3c772b0e5b6c0906ff8a37289abbb7b90bc803dbbd7f27fcdc3306fd38e",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "95abcace-b548-4e51-bd50-480641bc86e6",
+      "source_media_id": "91ada9c5-944e-5b8d-9ab8-575d5973c492",
+      "source_original_sha256": "448ff3c772b0e5b6c0906ff8a37289abbb7b90bc803dbbd7f27fcdc3306fd38e",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST069": {
+      "article": "IST069",
+      "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+      "media_id": "f5eaf15e-12d8-5423-ac71-1711d1ff9f9e",
+      "sha256": "edcdf40beb859d3be1f541671839120c55a11bc16bdef19fd7d79c1a0954f5e2",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "f3c53698-f9cf-445f-9887-1984e6cb2e91",
+      "source_media_id": "68ebca71-b2ff-5af6-a881-5756518c8b3a",
+      "source_original_sha256": "edcdf40beb859d3be1f541671839120c55a11bc16bdef19fd7d79c1a0954f5e2",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST070": {
+      "article": "IST070",
+      "item_id": "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+      "media_id": "c80fa2f2-7b68-5176-8b09-21f983a448a1",
+      "sha256": "563b2729c2eb40c4597f623543d82bda7f745a689922cd1c738734610bac9291",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+      "source_media_id": "a8394820-8890-5c40-9897-340e87d613c9",
+      "source_original_sha256": "563b2729c2eb40c4597f623543d82bda7f745a689922cd1c738734610bac9291",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST072": {
+      "article": "IST072",
+      "item_id": "b53c4d50-64be-4a06-a314-4e242898b3d8",
+      "media_id": "62349cce-d027-5fc7-b1a8-27033ca1fbe2",
+      "sha256": "9a7ae31d1266eacc18d59a8bff43d98f4e0b60f46d4948c30f89813a8c81be60",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "176b9cb8-d89d-419e-952e-a87078cf39dc",
+      "source_media_id": "f4e04839-1986-5c6e-afd9-f230a9026fa1",
+      "source_original_sha256": "9a7ae31d1266eacc18d59a8bff43d98f4e0b60f46d4948c30f89813a8c81be60",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST073": {
+      "article": "IST073",
+      "item_id": "ba702de4-12fa-4e42-a20f-bf99e13efa07",
+      "media_id": "ed0b874d-d829-5f22-9909-77e2bc90d9c9",
+      "sha256": "b834fce0ea464b759b8d8a572ab74a3279dad5062bb176e626a26a4b5511df5d",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "0c636bef-9772-4ecd-92e0-0614365f376c",
+      "source_media_id": "0c460459-d528-545b-9404-3565524fcef5",
+      "source_original_sha256": "b834fce0ea464b759b8d8a572ab74a3279dad5062bb176e626a26a4b5511df5d",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST075": {
+      "article": "IST075",
+      "item_id": "5fede7fd-efa5-48fa-9178-ddbd2f0b435b",
+      "media_id": "566e101a-edb7-5f92-b51a-d61ce1edaa03",
+      "sha256": "ad2fe6f5b6358fa01cdd30c2ad17d1161cb9e1352691bacb09ce3c74e221455c",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+      "source_media_id": "b5cea0bc-93df-5add-a1c6-8c15622f4ecf",
+      "source_original_sha256": "ad2fe6f5b6358fa01cdd30c2ad17d1161cb9e1352691bacb09ce3c74e221455c",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST085": {
+      "article": "IST085",
+      "item_id": "3aeffd5b-81d7-4d61-8b19-a3e6033389e1",
+      "media_id": "86808a61-1c22-591a-b3ab-7ee08364ff9f",
+      "sha256": "6f44f5a18e310b012743541ad828d038b18975bf2e49d52a3ef672806beaa286",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "4a97c7f7-19d6-48c9-81ac-3fa84c51557e",
+      "source_media_id": "3045cc90-f77a-56a7-84b6-ba853cbc3d7a",
+      "source_original_sha256": "6f44f5a18e310b012743541ad828d038b18975bf2e49d52a3ef672806beaa286",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST086": {
+      "article": "IST086",
+      "item_id": "824c3b29-9620-463a-9c58-102be1fbff5d",
+      "media_id": "bfdb316f-aeda-5631-a53e-a0ee8a00d345",
+      "sha256": "56c6024bcb9cdae07a40a727a238bfc409301b6e35d1e161a4bc0c15f9bafa8d",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "80540b10-dfa9-4451-936e-f6da1f07a0b9",
+      "source_media_id": "c61489b9-f385-5274-b2c9-c78be6358f87",
+      "source_original_sha256": "56c6024bcb9cdae07a40a727a238bfc409301b6e35d1e161a4bc0c15f9bafa8d",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST093": {
+      "article": "IST093",
+      "item_id": "4f2303dd-bb6d-47f3-abbe-11755169dec7",
+      "media_id": "dd4485ed-31f1-5eba-aa23-a41cefe3e624",
+      "sha256": "64f3b75860e471b07b8912156d72a27385a2b03be0bce48a3072d63f7f146738",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c008b112-9c79-4406-a582-bd2a559a823c",
+      "source_media_id": "fc43f0a9-6232-52b9-9384-5f4fe6ededdb",
+      "source_original_sha256": "64f3b75860e471b07b8912156d72a27385a2b03be0bce48a3072d63f7f146738",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST094": {
+      "article": "IST094",
+      "item_id": "12859de9-a6f4-4d86-a72b-f24748a2727e",
+      "media_id": "2a1a021b-bcd2-54d8-a509-5148ca74e611",
+      "sha256": "64f3b75860e471b07b8912156d72a27385a2b03be0bce48a3072d63f7f146738",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c008b112-9c79-4406-a582-bd2a559a823c",
+      "source_media_id": "fc43f0a9-6232-52b9-9384-5f4fe6ededdb",
+      "source_original_sha256": "64f3b75860e471b07b8912156d72a27385a2b03be0bce48a3072d63f7f146738",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST096": {
+      "article": "IST096",
+      "item_id": "ea6c5f2b-90f4-48cc-95c6-5a10626fca03",
+      "media_id": "e1bcbd77-cc92-597e-afef-ba4155e29ffe",
+      "sha256": "ef91a35981ee7c82d31c62bce780c2048156a0fbd6664300ebbd22780cd3bd13",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "9b4d46d5-d57c-4d39-87d6-29b294cdac0f",
+      "source_media_id": "46314cb3-5f70-571e-b4d2-82d8ac28462f",
+      "source_original_sha256": "ef91a35981ee7c82d31c62bce780c2048156a0fbd6664300ebbd22780cd3bd13",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST097": {
+      "article": "IST097",
+      "item_id": "b3d9e94f-71d6-4521-ba67-332b46e5509f",
+      "media_id": "d6fcf7ea-e2d1-5827-8a13-6e6eaeb1c954",
+      "sha256": "382ea02a6e2cbb3fe40b63a4be250aac7afffeffc59b4fd2f972e19b094cd082",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "20010873-5fe9-47ff-beb8-2bd5eeb197d3",
+      "source_media_id": "7533007e-67d2-59ef-a242-47b9de192cb2",
+      "source_original_sha256": "382ea02a6e2cbb3fe40b63a4be250aac7afffeffc59b4fd2f972e19b094cd082",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST102": {
+      "article": "IST102",
+      "item_id": "691db3db-7ce0-4f61-970b-d8d1e3fe75e5",
+      "media_id": "83cfabc9-d2a0-5593-bca0-3a3f51824c81",
+      "sha256": "d53c40eec7908003b571b2ad96df55bc0048018f3421c570b156c918bb4c289e",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "db63dcee-f7e8-42fa-8d84-8a4403eccb85",
+      "source_media_id": "42a12a9a-3b11-54d2-814d-2cda2938c828",
+      "source_original_sha256": "d53c40eec7908003b571b2ad96df55bc0048018f3421c570b156c918bb4c289e",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST104": {
+      "article": "IST104",
+      "item_id": "477131aa-74bd-42cc-8387-1ed4c340682d",
+      "media_id": "3e1b1ada-1ee0-5ba2-a62d-2112a76f13c8",
+      "sha256": "6707e544f7f7946505b454194061937bb2546c406bcc2fc0a10bfa431b3bdabd",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "0218a9a9-9098-4d9b-9003-c3775ab24789",
+      "source_media_id": "5c1df912-2883-5574-b067-af3b2708a7c5",
+      "source_original_sha256": "6707e544f7f7946505b454194061937bb2546c406bcc2fc0a10bfa431b3bdabd",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST107": {
+      "article": "IST107",
+      "item_id": "90d2a357-9f72-4663-a8e7-5508c56b60b4",
+      "media_id": "394a44c5-7fd3-55aa-a2af-93b1d24ace0c",
+      "sha256": "9f6f3a6950d56160209052ac0a43e1163bcb40d6dfc635c3c4d41f496f5a9e2d",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "8f2a350e-fac9-4129-affd-46869dbc8a36",
+      "source_media_id": "79fab551-9fe3-5b41-9202-575556ae0d23",
+      "source_original_sha256": "9f6f3a6950d56160209052ac0a43e1163bcb40d6dfc635c3c4d41f496f5a9e2d",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST108": {
+      "article": "IST108",
+      "item_id": "8567cd68-604a-4f0e-8f15-e35e86fa0058",
+      "media_id": "fc600c4a-1335-5248-bf72-8c88112cacfe",
+      "sha256": "9f6f3a6950d56160209052ac0a43e1163bcb40d6dfc635c3c4d41f496f5a9e2d",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "8f2a350e-fac9-4129-affd-46869dbc8a36",
+      "source_media_id": "79fab551-9fe3-5b41-9202-575556ae0d23",
+      "source_original_sha256": "9f6f3a6950d56160209052ac0a43e1163bcb40d6dfc635c3c4d41f496f5a9e2d",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST109": {
+      "article": "IST109",
+      "item_id": "75002447-57d5-48a3-8c72-887338614767",
+      "media_id": "d504d2b6-ef0e-574d-b239-e7ab9d8e2597",
+      "sha256": "7b5edf1dfc1cacdfe6ff5c4bc367c043d0f1d79ed81a5e71a89f173efdd70879",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c0e330f3-180b-48e5-91d9-30b496e5bf37",
+      "source_media_id": "085e32a8-b073-562e-80d9-513dbe09c594",
+      "source_original_sha256": "7b5edf1dfc1cacdfe6ff5c4bc367c043d0f1d79ed81a5e71a89f173efdd70879",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST110": {
+      "article": "IST110",
+      "item_id": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+      "media_id": "24fd88df-5fd0-5996-b1a9-a54cef5cc5f7",
+      "sha256": "9f2c1c014431dddc3304c3d20218455dfe4d514832a4280c6989c85d60a4011b",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "e1edfcdd-0417-4c4b-ab79-3a7093bade3c",
+      "source_media_id": "905b353d-b85d-57f4-a8e6-cb1e377527ae",
+      "source_original_sha256": "9f2c1c014431dddc3304c3d20218455dfe4d514832a4280c6989c85d60a4011b",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST111": {
+      "article": "IST111",
+      "item_id": "2c98005f-3191-42f4-8b83-4cf91a22a6d3",
+      "media_id": "2c0bd478-837d-5940-94f3-32c64782244f",
+      "sha256": "8a6bb1870b57a61976377ced676be05303456aac84638569b3b5b81a6b49176b",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "2d88b530-b9f4-4136-a768-5d65e8f379a9",
+      "source_media_id": "111705ac-6669-565c-8b09-54159862d2cd",
+      "source_original_sha256": "8a6bb1870b57a61976377ced676be05303456aac84638569b3b5b81a6b49176b",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST112": {
+      "article": "IST112",
+      "item_id": "322aa8b4-3708-4d6e-aca9-5cf76bc8eaea",
+      "media_id": "b1d3ea13-43da-52b2-a64f-51f3988c8e58",
+      "sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+      "source_original_sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST118": {
+      "article": "IST118",
+      "item_id": "032406c6-f52c-40f6-b520-a6d8c59aa54a",
+      "media_id": "e9a03f0f-c032-59c1-a7d4-34d884902df6",
+      "sha256": "ad2fe6f5b6358fa01cdd30c2ad17d1161cb9e1352691bacb09ce3c74e221455c",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+      "source_media_id": "b5cea0bc-93df-5add-a1c6-8c15622f4ecf",
+      "source_original_sha256": "ad2fe6f5b6358fa01cdd30c2ad17d1161cb9e1352691bacb09ce3c74e221455c",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST119": {
+      "article": "IST119",
+      "item_id": "19c01e71-bfa2-4a8c-bbb8-95deb269bb38",
+      "media_id": "da4b1a2c-ad80-59c2-9d5d-30166e9d0201",
+      "sha256": "d6b1a7a1dded90ee4a0a442f7ad3de1a30bd3c514fd8a2794801d21c28825cad",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "a316b833-cacb-4f3c-9a88-f112f7e78e98",
+      "source_media_id": "e0a9a662-f523-551f-a7e4-223eab64ea03",
+      "source_original_sha256": "d6b1a7a1dded90ee4a0a442f7ad3de1a30bd3c514fd8a2794801d21c28825cad",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST121": {
+      "article": "IST121",
+      "item_id": "0603b36e-e4ec-409a-a050-aa0a684be4cf",
+      "media_id": "a9178a77-cf3c-59d5-b4fd-21f1b7633942",
+      "sha256": "5a853170ed0835a3487fd516f73a45981b2a57a96ac753cb049f3d264666fc9a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "43eead7a-c949-4e00-925b-f7e5041d92d6",
+      "source_media_id": "c742d679-7e96-59ea-b12b-0c2aec75ddaa",
+      "source_original_sha256": "5a853170ed0835a3487fd516f73a45981b2a57a96ac753cb049f3d264666fc9a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST123": {
+      "article": "IST123",
+      "item_id": "48f43ed7-4b06-4011-be9f-71e705b08202",
+      "media_id": "f1614985-6bfd-5553-9113-a2997838e972",
+      "sha256": "9e77274b926e26fa0e73d524702477a73d139a1fe42b84c076192df8a3388738",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "148816ab-794f-4736-9313-a5e2f1d28c00",
+      "source_media_id": "2733a69f-e36a-5e2b-96a7-3326f97d29df",
+      "source_original_sha256": "9e77274b926e26fa0e73d524702477a73d139a1fe42b84c076192df8a3388738",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST124": {
+      "article": "IST124",
+      "item_id": "307c0e48-fa18-40a2-881b-3e0cfc6e3df9",
+      "media_id": "f71b8662-4363-5b78-b9ce-ed3346f3a0ab",
+      "sha256": "ff8787316a701b6f30432cf3c5e770ca8ab6cc1c3bb88943e98688624977c588",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "17179e27-0de0-4f1d-aea8-f7a630ad6e93",
+      "source_media_id": "17fba7e4-d7e2-5903-9a77-037e0390ed23",
+      "source_original_sha256": "ff8787316a701b6f30432cf3c5e770ca8ab6cc1c3bb88943e98688624977c588",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST125": {
+      "article": "IST125",
+      "item_id": "607c6684-6b93-4bd6-a0a0-27a4ab6d70cc",
+      "media_id": "d783d391-dfdb-5650-82f0-2d10e3dd12d2",
+      "sha256": "a72d4abe6df380ddd27072cef1d7d10f965cc9e8969be5a4c862a893fcd8a7e6",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "547378b0-4e79-4b54-85fb-057f23d0c480",
+      "source_media_id": "55ca7c97-55b7-5223-9c31-166b0dde5447",
+      "source_original_sha256": "a72d4abe6df380ddd27072cef1d7d10f965cc9e8969be5a4c862a893fcd8a7e6",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST130": {
+      "article": "IST130",
+      "item_id": "8bca0941-a090-4048-b05f-e6d92e566e29",
+      "media_id": "737702fa-cb33-5953-8d36-19a270907193",
+      "sha256": "5239df8ce59f53e5674c0baff13256202b4226c900d57735e7d8d438c2067b12",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "6e4ef8c6-b925-4317-b972-da905486419d",
+      "source_media_id": "922f75a7-a11d-51f1-9e5c-861aa5f95983",
+      "source_original_sha256": "5239df8ce59f53e5674c0baff13256202b4226c900d57735e7d8d438c2067b12",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST132": {
+      "article": "IST132",
+      "item_id": "076e99f4-4b6c-4347-af8d-f50ee49b6d63",
+      "media_id": "3376e8d0-b07a-5015-863b-9528e2c06928",
+      "sha256": "1f64bee2f3fea19a2c66e12c41d616c6c8ce2048f0570ac7ceef5e2b3596304a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "a6ccd70d-a256-414e-892e-979e69856c5e",
+      "source_media_id": "0146699e-b81b-5482-bc6d-c997bf9e0476",
+      "source_original_sha256": "1f64bee2f3fea19a2c66e12c41d616c6c8ce2048f0570ac7ceef5e2b3596304a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST136": {
+      "article": "IST136",
+      "item_id": "cb2acd3f-5401-4b9b-a04c-35f618440032",
+      "media_id": "0ff3de1b-7261-58a3-b02f-53f428ae3b83",
+      "sha256": "2dc4b43629eadb838a56c9e4e0e0fad9f1bcd13596a159e5503656740291e783",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "a15db85d-a3fb-470e-9cb5-df9a16789fae",
+      "source_media_id": "504746bf-6b0b-5ecb-ae91-370ae19b06b3",
+      "source_original_sha256": "2dc4b43629eadb838a56c9e4e0e0fad9f1bcd13596a159e5503656740291e783",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST138": {
+      "article": "IST138",
+      "item_id": "628066b4-23bd-4e14-8810-7e41ccc9184f",
+      "media_id": "12a801d2-40db-5ec9-9b7e-d7f3d12e9c4e",
+      "sha256": "ada1e77f3cfbed79d6463218ffdb67ebefd4f89156c3a740b45b76644cff51e2",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "d4078228-933c-4bd2-bf18-a4ede223dc65",
+      "source_media_id": "a7570793-01e8-534e-ba5f-94a883caf5b8",
+      "source_original_sha256": "ada1e77f3cfbed79d6463218ffdb67ebefd4f89156c3a740b45b76644cff51e2",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST146": {
+      "article": "IST146",
+      "item_id": "a2e93552-79bc-491b-b18f-a5c8112df14d",
+      "media_id": "ae823416-3e2f-5883-98b5-669147c04be0",
+      "sha256": "d1e9bedbf747b454703e793b9d9c26a2fb8fa4b4b79cb0ecd9325fe09a456d13",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "3a39f6f6-1c94-4c87-8f6e-3ef99f3a96d1",
+      "source_media_id": "0ebc036c-b699-5765-83fc-fa3191e3570f",
+      "source_original_sha256": "d1e9bedbf747b454703e793b9d9c26a2fb8fa4b4b79cb0ecd9325fe09a456d13",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST148": {
+      "article": "IST148",
+      "item_id": "9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+      "media_id": "c27e1570-68df-572c-a959-a89da136dc46",
+      "sha256": "1e89513b7cc8a89ab45e7ebf143d8673694d06c0feb7ae80d7045b3bc63f31ee",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "e76611a4-af0e-4916-8f37-a2e2c9ecf82c",
+      "source_media_id": "c70dbed4-0858-5b6e-ab87-f9c6c091d12f",
+      "source_original_sha256": "1e89513b7cc8a89ab45e7ebf143d8673694d06c0feb7ae80d7045b3bc63f31ee",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST152": {
+      "article": "IST152",
+      "item_id": "28cb73bd-aaa6-4896-ad4a-1abe4eb37ba5",
+      "media_id": "38f29205-88fd-5dd1-8421-586f08361423",
+      "sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+      "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+      "source_original_sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST158": {
+      "article": "IST158",
+      "item_id": "df1be038-cf3a-4010-852f-ba11ce3aa4af",
+      "media_id": "500d4f95-6428-5d6b-beb8-db5c7f529671",
+      "sha256": "079990a8aebb1502fb306ec106c6c3640d244f623f416df1fab0a2af8fbb8107",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "16863473-e4a0-4e8f-bbe8-e2bd8013ad3e",
+      "source_media_id": "23631b64-0d1c-5420-b775-830ada57a7bd",
+      "source_original_sha256": "079990a8aebb1502fb306ec106c6c3640d244f623f416df1fab0a2af8fbb8107",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST159": {
+      "article": "IST159",
+      "item_id": "8524d98d-3b85-4038-b59c-9229fd1be6be",
+      "media_id": "48d80bd4-b25f-5092-9286-aa56271647c3",
+      "sha256": "5e3f78f4a920d5a0a94247cb47548699d32714cfc99a9c8b1d0e521781da300a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "74739917-d9be-4692-8bbc-cdf0026550d9",
+      "source_media_id": "06967829-3a79-55bb-875d-db1b49093138",
+      "source_original_sha256": "5e3f78f4a920d5a0a94247cb47548699d32714cfc99a9c8b1d0e521781da300a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST180": {
+      "article": "IST180",
+      "item_id": "87c47f2c-4269-4136-8ae7-32340a14c9b2",
+      "media_id": "54dd93fb-c3a5-529b-8100-bee3c81c721b",
+      "sha256": "8cadae1622a9aed78f60b6de04a0efb7eb80d053be12e0040616db00ed41e33a",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "0df2f8bc-cd21-4422-95d9-a97d2d94c108",
+      "source_media_id": "af892045-95b4-5175-9826-458fac5ff68f",
+      "source_original_sha256": "8cadae1622a9aed78f60b6de04a0efb7eb80d053be12e0040616db00ed41e33a",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST181": {
+      "article": "IST181",
+      "item_id": "d4c64932-e060-45bc-b0f5-45c9f38c9f97",
+      "media_id": "e961dee3-8b0e-521a-a755-ab61d5237786",
+      "sha256": "c56edfb472e3a9cf9a1aea1f4ead05e4378f511fe25638f98a3cab18c1c3a217",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "7fb43a1f-b836-45f9-840b-d32623917bcb",
+      "source_media_id": "7887f642-ed77-5565-a35f-dc3708390137",
+      "source_original_sha256": "c56edfb472e3a9cf9a1aea1f4ead05e4378f511fe25638f98a3cab18c1c3a217",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST236": {
+      "article": "IST236",
+      "item_id": "7e9f4e2d-bda3-436a-9a3c-61632d223790",
+      "media_id": "ba056d8a-9d62-5fde-8e78-009499c6a29f",
+      "sha256": "e9627984e91a7ca023e358bb6ea01493ecd4795a3ebbe6e23c32d76d06886970",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "be75a8c7-ff27-499f-8074-e69d86224d30",
+      "source_media_id": "dcee1929-c7e2-501c-885b-3f666648cfb5",
+      "source_original_sha256": "e9627984e91a7ca023e358bb6ea01493ecd4795a3ebbe6e23c32d76d06886970",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    },
+    "IST299": {
+      "article": "IST299",
+      "item_id": "f08dda78-80aa-4e7d-9ab9-c7131de80073",
+      "media_id": "48f24330-c470-597a-b4db-24c40960301d",
+      "sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "state": "published",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "source_item_id": "485a733a-af68-4cc8-86dd-ec4ce72df778",
+      "source_media_id": "8eab0e8c-d11a-59a3-92b3-f094e21eea31",
+      "source_original_sha256": "425d7a7c5deaed51722043cf6b094a3ba0f39197c640f13747f9cc9bb204c000",
+      "transforms": [],
+      "new_generation": false,
+      "owner_server_original_sha_verified": true,
+      "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+    }
+  },
+  "technopark_logo_receipt": "technopark-logo-operation.json",
+  "manufacturer_update": {
+    "method": "Existing Owner UI explicit save/readback",
+    "canonical_identity_and_existing_logo_preserved": true,
+    "fields_changed": [
+      "description_en",
+      "description_ru",
+      "official_website_url"
+    ],
+    "description_ru": "Коллекционные модели IST Models в масштабе 1:43. Каталожные артикулы и исполнения сверены с архивом производителя IXO/PCT и дополнительными свидетельствами реальных моделей.",
+    "description_en": "IST Models collectible scale models in 1:43. Catalogue articles and variants are checked against the IXO/PCT manufacturer archive and additional evidence of released models.",
+    "official_website_url": "https://www.ixomodels.com/index.php?manufacturer_id=5&route=product%2Fmanufacturer%2Finfo",
+    "is_catalogue_placeholder_preserved": true,
+    "display_order_preserved": 900
+  },
+  "owner_policy": {
+    "publish_cards_without_images": true,
+    "reuse_existing_prototype_illustrations_across_paint_colours": true,
+    "keep_actual_ist_colour_metadata": true,
+    "body_and_equipment_compatibility_required": true,
+    "generation_forbidden_this_task": true
+  },
+  "other_old_catalogue_items_must_remain_unchanged": true,
+  "events": [
+    {
+      "at_utc": "2026-11-26T20:31:55.138857+00:00",
+      "action": "Update existingIST manufacturer description RU/EN andofficial website viaOwnerUI",
+      "id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "readback": "Record saved; canonicalname/labels/logo/placeholderflag/order preserved"
+    },
+    {
+      "at_utc": "2026-11-26T20:35:23.226463+00:00",
+      "action": "Create+publish first3 IST cards viaOwnerUI",
+      "codes": [
+        "IST001",
+        "IST002",
+        "IST002B"
+      ],
+      "readback": "Saved actualserverUUIDs; explicitpublicationsuccessstatus; noimageyet"
+    }
+  ],
+  "last_updated_at_utc": "2026-11-26T20:36:56.253594+00:00",
+  "publication_field_plan_sha256": "851510927c7e5ef42b3732cff9c6fcf7d47358bb6ad3a544a65b8f7e4464c1e8",
+  "publication_field_plan_v1_sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5",
+  "plan_amendments": [
+    {
+      "at_utc": "2026-11-26T20:48:35.336797+00:00",
+      "article": "IST095",
+      "field": "brand_id",
+      "before": null,
+      "after": "70d693fe-0f48-4333-a75d-e150ff24caa8",
+      "reason": "Resolve spelling alias against same existingvehiclebrand; preserve150item identities andallotherfacts.",
+      "v1_plan_sha256": "81edd7aa10a1954d67d3ffb3896a194b8d5f9c6e70900f307811704a510663a5",
+      "applied_before_item_creation": true,
+      "previous75_created_rows_unchanged": true
+    }
+  ],
+  "approved_media_plan": {
+    "path": "media-upload-plan.json",
+    "sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc",
+    "target_count": 63,
+    "unique_original_sha_count": 53
+  },
+  "owner_150_readback": {
+    "at_utc": "2026-11-26T21:06:45.550614+00:00",
+    "method": "CUA normal authenticated GET /api/v1/catalogue/authoring/items/page scopedIST, pages1+2; visiblebodyJSON only",
+    "unique_uuid_count": 150,
+    "unique_article_count": 150,
+    "all150_exact_creation_receipt_uuid_bindings_and_published_state": true,
+    "all150_saved_ru_en_descriptions_match_expected_template": true,
+    "errors": [],
+    "auth_material_extracted": false
+  },
+  "browser_final_check": {
+    "at_utc": "2026-11-26T21:38:22.170801+00:00",
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "manufacturer_page_item_count_each": 150,
+    "actual_RU_and_EN_route_render_confirmed": true,
+    "existing_IST_logo_preserved": true
+  }
+}

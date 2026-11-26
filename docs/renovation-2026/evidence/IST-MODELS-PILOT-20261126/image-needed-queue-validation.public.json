@@ -1,0 +1,65 @@
+{
+  "schema": "IST_IMAGE_NEEDED_QUEUE_VALIDATION_V2_FINAL87",
+  "at_utc": "2026-11-26T21:18:38.266082+00:00",
+  "status": "PASS",
+  "counts": {
+    "confirmed_cards": 150,
+    "adopted_existing_image_cards": 63,
+    "image_gap_cards": 87,
+    "definite_new_image_cards": 87,
+    "uncertain_existing_donor_review_cards": 0,
+    "distinct_future_image_jobs_for_87_definite_cards": 82,
+    "generation_jobs_saved_by_confirmed_grouping": 5,
+    "multi_card_future_groups": 5,
+    "unresolved_review_jobs": 0,
+    "jobs_are_planning_counts_not_generation_authorisation": true,
+    "job_count_is_conservative_plan_not_proven_absolute_minimum": true
+  },
+  "csv_utf8_bom": true,
+  "csv_rows": 87,
+  "distinct_articles": 87,
+  "exact_partition_150_eq_63_plus_87": true,
+  "all_review_cases_resolved": true,
+  "all_input_pins_unchanged": true,
+  "csv_matches_json_cell_values": true,
+  "generation_authorised_in_any_row": false,
+  "confirmed_multicard_groups": [
+    [
+      "IST008",
+      "IST046"
+    ],
+    [
+      "IST032",
+      "IST032B"
+    ],
+    [
+      "IST189R",
+      "IST293R"
+    ],
+    [
+      "IST295MR",
+      "IST296MR"
+    ],
+    [
+      "IST297MR",
+      "IST298MR"
+    ]
+  ],
+  "previous88_v1_artifacts_byte_unchanged": {
+    "{repository}/work/ist-models-pilot-20261126/image-needed-queue-v1-sealed.csv": "cb8381b713914635e881634dd5375fa0252aab1815ea03796ae7dc53d1cbecdb",
+    "{repository}/work/ist-models-pilot-20261126/image-needed-mapping-v1-sealed.json": "ebd498bacc821a8e17d30e71f918f2a4d58a26bbe71455e4527dfa8bc27c7d27",
+    "{repository}/work/ist-models-pilot-20261126/image-needed-queue-validation-v1-sealed.json": "f04fbc541dcbdd4a975d85c6b6854f2fde34e5da61ab7120e1c71f07dc59d7dc"
+  },
+  "artifacts": [
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/image-needed-queue.csv",
+      "sha256": "17ef71e6d652888fef4eb3c5d210d2033190f5a6f059b1f4d627ee656f8392ac",
+      "bytes": 77005
+    },
+    {
+      "path": "{repository}/work/ist-models-pilot-20261126/image-needed-mapping.json",
+      "sha256": "8cddfef067fedf0929e77a2ae2832463d33c360903398805c4f08e50a20774cd",
+      "bytes": 141506
+    }
+  ]
+}

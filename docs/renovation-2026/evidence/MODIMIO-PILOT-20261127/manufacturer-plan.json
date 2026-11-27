@@ -1,0 +1,14 @@
+{
+  "status": "REVIEWED_MANUFACTURER_METADATA",
+  "canonical_name": "MODIMIO",
+  "display_name_ru": "MODIMIO",
+  "display_name_en": "MODIMIO",
+  "description_ru": "Издатель журнальных коллекций масштабных моделей. В каталоге представлены серии «Легендарные грузовики СССР» и «Наши автобусы», включая автобусные спецвыпуски.",
+  "description_en": "Publisher of scale model partwork collections. The catalogue includes Legendary Trucks of the USSR and Our Buses, including bus special issues.",
+  "display_order": 110,
+  "editorial_state": "published",
+  "source_archive_sha256": "be2d1a1ab3791efc7c61af52be5f235ce2d94c2150a3d4265023098fd97ce3f2",
+  "logo_native_sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+  "logo_source": "Own generated logo supplied by user, shared RU/EN",
+  "reviewed_at_utc": "2026-11-27T16:19:47.900026+00:00"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "MODIMIO_REAL_CAPTURE_ADAPTER_INDEPENDENT_OFFLINE_GUARDS_V1",
+  "status": "PASS_REAL_ADAPTER_FULL_MOCK_TERMINAL_PATH",
+  "tests": [
+    {
+      "name": "unbound_adapter_refuses_before_network",
+      "status": "PASS"
+    },
+    {
+      "name": "positive_FULL_REAL_ADAPTER_terminal_pipeline_232_actualUUIDs_3native_local_proofs_mockGET_bodies",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_owner_proof_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_input_SHA_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_guard_source_code_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_new_UUID_cannot_match_actual_Owner_hash",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary19_and_special19_cross_namespace_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "partial_actual_media_not_accepted_as_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "old_public_fields_changed_rejected_by_REAL_capture",
+      "status": "PASS"
+    },
+    {
+      "name": "code_change_at_END_rejected_after_complete_mock_capture",
+      "status": "PASS"
+    }
+  ],
+  "tests_passed": 10,
+  "adapter_sha256": "03c5f6c0410cd4f3146424df0870b82b42a61f5c809ee350b86c926b31be31c5",
+  "framework_sha256": "6522198997b2f9ae77e404298d729c104d9f22ca5e76609f9fef88e8f05823cd",
+  "test_script_sha256": "910b05c9605b4115858c9c2057397d973dbcb3288886a1d76743226a161f2556",
+  "actual_sealed_source_rows": 232,
+  "actual_created_UUIDs_and_actual_Owner232_hash_used": true,
+  "prefinal_binding_and_frozen_ledger_state_are_explicit_in_memory_fixtures": true,
+  "accepted_actual_native_local_files_checked": 3,
+  "public_HTTP_and_item_image_bodies_are_mocks": true,
+  "own_logo_exact_native_processor_body_reproduced_only_in_memory": true,
+  "network_requests": 0,
+  "production_mutations": false,
+  "final_actual_inputs_bound": false,
+  "final_NET_run_performed": false
+}

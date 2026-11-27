@@ -1,0 +1,24 @@
+{
+  "schema": "MODIMIO_INDEPENDENT_SOURCE4_BUILDER_STATIC_REVIEW_V1",
+  "status": "PASS_STATIC_REVIEW_NO_EXECUTION",
+  "at_utc": "2026-11-27T17:13:57.848467+00:00",
+  "builder_sha256": "6926161003b30fcc34705a6245e263917021dbb93dd2c78e130c99568bb77eda",
+  "actual_NET_sha256": "35d4574c380874fe9f10d5a5e369915e24a21cbe19e1b2a8ea11cfc4667cdcab",
+  "complete_ledger_sha256": "62a3e921b7e5c06ef13c523eef70db2e19ae84726adc04bb3e6ed68e6c0c553b",
+  "frozen_ledger_sha256": "b97d45eb51c58876a889a4aa6f7ecba04cc4f9504e2e5e82369b92cd526bf58e",
+  "review_scope": [
+    "Wholebuilder058dc9read;692616deltaonlypreciseprimary-referencewordingverified.",
+    "FailclosedexactactualNET232/5/5/227/0+2791/1356/2559/1351, runtimecodeSHA/bindingSHA/configpins/COMPLETEexactreceiptcode.",
+    "Frozennew_items/mediaidenticaltocloseout; actual232Owner19hashandall5nativeoriginaltarget/SHAwitnessesbound.",
+    "Original235issue+11reissuerawrecordsretained;235CSV+11CSV+232cards/246observationssnapshot,16realarticles/216NULL.",
+    "Source235metadata/photosseparatedfromphysicalbodyQA;publisherfirstcoversunclassified,not232FULLminiatureclaims.",
+    "Noarchivecodeexecution;readonlylocalproofload;writeslimited4sourceoutputs+validationwithrefuseoverwrite.",
+    "UTF8/LF+BOMpolicyandnohome/signedgrant/binary/globalcensusguardpresent.",
+    "Report1356meansrecordswithprimaryimage,not1356independentoriginalmasters."
+  ],
+  "future_queue_policy_assessment": "Conservative227singletons(212planning+15body/equipmentREVIEW)isadoptableasanunexecutedplanningqueue;doesnotassertminimumoriginals/calls/exhaustivebodycomparisonandconfersnogenerationpermission. Sourceagentindependentexactcomplementreview55a9alreadyPASS;notrepeated.",
+  "production_mutations": false,
+  "network_requests": 0,
+  "source_outputs_executed_by_this_review": false,
+  "blockers": []
+}

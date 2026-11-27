@@ -1,0 +1,65 @@
+{
+  "schema": "MODIMIO_OWN_LOGOS_AND_NAMES_PREFLIGHT_V1",
+  "status": "PASS_OWN_SHARED_BYTE_IDENTICAL_SOURCE",
+  "at_utc": "2026-11-27T16:20:25.009595+00:00",
+  "dictionary": {
+    "path": "work/ssm-pilot-20261127/names-input/OMA-VERSTAS-RU-EN-NAMES-20261124/ru-en-names.json",
+    "sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+    "source_number": 20,
+    "canonical_name": "MODIMIO",
+    "label_ru": "MODIMIO",
+    "recommended_display_name_en": "MODIMIO",
+    "logo_action": "reuse_shared",
+    "original_relative_path": "Лого/modimo.png",
+    "recommended_output_filename": "modimio.shared.png",
+    "file_name_typo_only": "modimo.png omits i; actual image text is correctly MODIMIO."
+  },
+  "source_assets": [
+    {
+      "role": "RU_shared_original",
+      "path": "$HOME/Desktop/Каталог/Новые датасеты с лого/Лого/modimo.png",
+      "sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+      "bytes": 995224,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_exif": true,
+      "no_xmp": true,
+      "FULL_actually_visually_viewed": true
+    },
+    {
+      "role": "EN_shared_copy",
+      "path": "$HOME/Desktop/Каталог/Новые датасеты с лого/Лого/en/modimio.shared.png",
+      "sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+      "bytes": 995224,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_exif": true,
+      "no_xmp": true,
+      "FULL_actually_visually_viewed": true
+    }
+  ],
+  "RU_EN_byte_identical": true,
+  "visual_observations_ru": "Текст MODIMIO читается полностью; кремовые буквы с тёмно-зелёной обводкой и свечением, красная нижняя полоса. Буквы не обрезаны. Файл имеет прозрачность. Текст одинаково подходит обоим локалям.",
+  "provenance": "Owner explicitly states supplied logos are their own previously generated assets; no official brandmark authenticity claimed.",
+  "proposed_current_single_asset_policy": "Use this exact shared asset for RU/EN under existing one-active-logo implementation. No generation, editing or duplicated upload needed. Root publication policy authoritative.",
+  "expected_body_proof_sha256": "150bc44466c1da8a5ff34e42169d84118fbb529248c4e2dbf4fa714a6648ab76",
+  "generation_calls": 0,
+  "image_edits": 0,
+  "production_mutations": false
+}

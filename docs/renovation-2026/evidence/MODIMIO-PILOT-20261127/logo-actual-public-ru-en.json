@@ -1,0 +1,76 @@
+{
+  "schema": "MODIMIO_ACTUAL_ANONYMOUS_RU_EN_LOGO_BODY_V1",
+  "at_utc": "2026-11-27T16:35:43.110499+00:00",
+  "status": "PASS_EXACT_INDEPENDENT_EXPECTED_PUBLIC_RU_EN_BYTES",
+  "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+  "expected_proof_sha256": "150bc44466c1da8a5ff34e42169d84118fbb529248c4e2dbf4fa714a6648ab76",
+  "expected_logo_sha256": "a6c9e0726d744be00cab49d1747a18ed965a7a4c0652684650e747f7952ec61e",
+  "rows": [
+    {
+      "locale": "ru",
+      "http_status": 200,
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name": "MODIMIO",
+      "display_name": "MODIMIO",
+      "authoritative_item_count": 0,
+      "public_logo_present": true,
+      "metadata_sha256": "04e34e68e3a54ea965c81566ee089ecdd47e21579a336e5ef35833d089a119c2",
+      "body": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "sha256": "a6c9e0726d744be00cab49d1747a18ed965a7a4c0652684650e747f7952ec61e",
+        "bytes": 40854,
+        "format": "WEBP",
+        "dimensions": [
+          960,
+          622
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false,
+        "image_body_saved": false
+      }
+    },
+    {
+      "locale": "en",
+      "http_status": 200,
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name": "MODIMIO",
+      "display_name": "MODIMIO",
+      "authoritative_item_count": 0,
+      "public_logo_present": true,
+      "metadata_sha256": "c25b1d3a5ed87d65d083bf2daa1b3879ce5d795d5da3c1d9fe162bc5fc6567c7",
+      "body": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "sha256": "a6c9e0726d744be00cab49d1747a18ed965a7a4c0652684650e747f7952ec61e",
+        "bytes": 40854,
+        "format": "WEBP",
+        "dimensions": [
+          960,
+          622
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false,
+        "image_body_saved": false
+      }
+    }
+  ],
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "image_bodies_saved": false,
+  "retries": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

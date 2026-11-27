@@ -1,0 +1,42 @@
+{
+  "status": "SEALED_ACTUAL_FINAL_INPUTS",
+  "at_utc": "2026-11-27T17:09:06.122074+00:00",
+  "pin_sha256": {
+    "preflight-public-catalogue.json": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+    "preflight-old-series-ru-en.json": "891223aa625832cba3dd7d6b17b7e78663bafa19611e2cb8b57a5acf70061985",
+    "source-review.json": "8f4e524c24920bfee256423337a33f0f8f291be5b0b2c1868c146ca6e08dcb4d",
+    "series-actual-publication.json": "849fd48cfc186a01078cd51c7b8b04cd3d4a4f9818658d43c74b9192da12283c",
+    "owner-final232-readback.json": "05488913018b6a92a3702ec4cda2439f09a478a7037312d325b71738f753de44",
+    "ledger-for-final-verification.json": "b97d45eb51c58876a889a4aa6f7ecba04cc4f9504e2e5e82369b92cd526bf58e",
+    "publication-plan-final232.json": "81cfb4a5bf5dd6537732056381270de30e674c9058dc7cca1618eadbc709f418",
+    "media-plan-final5.json": "afbdc253d455e71b5668d172af772f75971aecf0e54d70ca2cd61ecb4b68699c",
+    "logo-independent-expected-body.json": "150bc44466c1da8a5ff34e42169d84118fbb529248c4e2dbf4fa714a6648ab76",
+    "logo-actual-owner-activation.json": "8981196841e43f3ba6698df7c6a8ca96a761e265b45a4c5f5b569a511ddf15fb",
+    "logo-actual-public-ru-en.json": "de33014db7db1ce664537bcf945fae90ef488320feb8ba9d141c28b858dd510e",
+    "root-media-batch01-actual.json": "cd882c0ef7c1ab2a5862313725b75f910dbc150df2064d7b981ebf2ae3d04609",
+    "production-media-receipts-batch02.json": "cfd716d8ae6234376ff790684ce11318cf172d2d21abdc1dfd687e08f2d5127d",
+    "production-media-receipts-batch03.json": "bc751e1d5b890b4ccd7251e9361688b94d8efac245631a8b7649654af9a61223",
+    "production-media-receipts-batch04.json": "31637fc2f192780c6320dd943ddb6f961fcc611e77fdba078fd031c8307b363c",
+    "capture-adapter-independent-offline-guards.json": "149ac055b255ec8d2d7283d11d02a37eccc3614b409dccf0316c358a64a14e77"
+  },
+  "media_plan_filename": "media-plan-final5.json",
+  "media_count": 5,
+  "native_count": 5,
+  "generation_calls": 0,
+  "manufacturer_fields": {
+    "status": "REVIEWED_MANUFACTURER_METADATA",
+    "canonical_name": "MODIMIO",
+    "display_name_ru": "MODIMIO",
+    "display_name_en": "MODIMIO",
+    "description_ru": "Издатель журнальных коллекций масштабных моделей. В каталоге представлены серии «Легендарные грузовики СССР» и «Наши автобусы», включая автобусные спецвыпуски.",
+    "description_en": "Publisher of scale model partwork collections. The catalogue includes Legendary Trucks of the USSR and Our Buses, including bus special issues.",
+    "display_order": 110,
+    "editorial_state": "published",
+    "source_archive_sha256": "be2d1a1ab3791efc7c61af52be5f235ce2d94c2150a3d4265023098fd97ce3f2",
+    "logo_native_sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+    "logo_source": "Own generated logo supplied by user, shared RU/EN",
+    "reviewed_at_utc": "2026-11-27T16:19:47.900026+00:00"
+  },
+  "reviewed_unbound_adapter_sha256": "03c5f6c0410cd4f3146424df0870b82b42a61f5c809ee350b86c926b31be31c5",
+  "public_scope": "Fresh anonymous RU/EN final verification; actual Owner metadata+originalSHA proofs pinned separately."
+}

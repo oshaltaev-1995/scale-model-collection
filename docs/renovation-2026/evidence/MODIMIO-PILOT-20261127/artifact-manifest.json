@@ -1,0 +1,266 @@
+{
+  "schema": "MODIMIO_CURATED_RAW_COMMITTED_BYTE_MANIFEST_V1",
+  "at_utc": "2026-11-27T17:17:10.267712+00:00",
+  "counts": {
+    "published_cards": 232,
+    "existing_image_bindings": 5,
+    "unique_originals": 5,
+    "image_gaps": 227,
+    "generation_calls": 0,
+    "numbered_source_rows": 235,
+    "reissue_observations": 11,
+    "announced_main_holds": 3
+  },
+  "actual_NET_receipt_sha256": "35d4574c380874fe9f10d5a5e369915e24a21cbe19e1b2a8ea11cfc4667cdcab",
+  "actual_runtime_code_sha256": "39a5f4925d19c0399625c93203a3a37f767f057cf8d7c3867e9be6a985ecc435",
+  "manifest_excludes_itself": true,
+  "files": {
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/MODIMIO_IMPORT_GAP_REPORT.md": {
+      "sha256": "2f53156f5978ec06cd69c2515e182ef36fea1eb7ecefb0fb9a8c759201d63aa1",
+      "bytes": 4121,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/MODIMIO_MATCH_MATRIX.csv": {
+      "sha256": "839f7700d2f3a6c892254f645a098235c83b51a35634461a2a3c4e34a1cb695f",
+      "bytes": 63939,
+      "utf8_BOM": true
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/MODIMIO_REISSUE_DECISIONS.csv": {
+      "sha256": "babfa7f2185a353e71a67fbf1c22341eee8babc3e59de279d74320df2f8035af",
+      "bytes": 6751,
+      "utf8_BOM": true
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/MODIMIO_UNIFIED_DATASET_SNAPSHOT.json": {
+      "sha256": "4ac6afe2f4088510e11e6f5ba2b8ede11cd4a008d11954633bc5c66bccbe8457",
+      "bytes": 2154790,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/source-output-validation.json": {
+      "sha256": "23a02d43618502fa026ef5db93a47f760bf519e1da0e03cd46a3c1b5fd03d75c",
+      "bytes": 2271,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/input-integrity.json": {
+      "sha256": "06a75b36af25c03b959b8fc30d2b5ae2ba3a1e9217b4d17c6af91f5fa104bebb",
+      "bytes": 1938,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/structural-validation.json": {
+      "sha256": "ea74e9b66245a19c38a7dfb99b4d11fae4eb432f5fba1c0eeb7ac16c684fdc50",
+      "bytes": 178487,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/source-review.json": {
+      "sha256": "8f4e524c24920bfee256423337a33f0f8f291be5b0b2c1868c146ca6e08dcb4d",
+      "bytes": 1124792,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/manufacturer-plan.json": {
+      "sha256": "b34a2d3d085da54baaca9fc76f7c6509630550353087b5747ab232436cacde95",
+      "bytes": 1005,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/manufacturer-actual-publication.json": {
+      "sha256": "c2ac1e6d7bf740853da67e877c1252de5acd70d20ec2b8b001ddcb2faa5c3606",
+      "bytes": 374,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/series-actual-publication.json": {
+      "sha256": "849fd48cfc186a01078cd51c7b8b04cd3d4a4f9818658d43c74b9192da12283c",
+      "bytes": 3870,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/owner-final232-readback.json": {
+      "sha256": "05488913018b6a92a3702ec4cda2439f09a478a7037312d325b71738f753de44",
+      "bytes": 11946,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/media-plan-final5.json": {
+      "sha256": "5aab852651a29ea8b9d30338068b35a91e57cbdd434094d478521d98dd9ede6c",
+      "bytes": 31903,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "afbdc253d455e71b5668d172af772f75971aecf0e54d70ca2cd61ecb4b68699c"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/root-media-batch01-actual.json": {
+      "sha256": "cd882c0ef7c1ab2a5862313725b75f910dbc150df2064d7b981ebf2ae3d04609",
+      "bytes": 809,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/production-media-receipts-batch02.json": {
+      "sha256": "a0425ab6dc265ee5a65badf9f4d36eed960f8143713b449f919b1477cc522a13",
+      "bytes": 4691,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "cfd716d8ae6234376ff790684ce11318cf172d2d21abdc1dfd687e08f2d5127d"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/production-media-receipts-batch03.json": {
+      "sha256": "6a7de77d72f810ad90043d2c8023087c10945ac8b027ace04da7fa327063df69",
+      "bytes": 2647,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "bc751e1d5b890b4ccd7251e9361688b94d8efac245631a8b7649654af9a61223"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/production-media-receipts-batch04.json": {
+      "sha256": "42cd8db5871e459069d859a5acfccdc1cabaf37b2bcebcba0d45f0dd66286cf3",
+      "bytes": 2640,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "31637fc2f192780c6320dd943ddb6f961fcc611e77fdba078fd031c8307b363c"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/own-logos-and-names-preflight.json": {
+      "sha256": "e2b42bb976715c5c1010b57d6f5e36b679066f68620be76ecdd9674e25986601",
+      "bytes": 2741,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "a75f67a931021d9d1aa9d361206cb33868a03f8b97eacf41dc217727b09c61bd"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/logo-independent-expected-body.json": {
+      "sha256": "150bc44466c1da8a5ff34e42169d84118fbb529248c4e2dbf4fa714a6648ab76",
+      "bytes": 1448,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/logo-actual-owner-activation.json": {
+      "sha256": "289bf882c4c2df8d8586c4191cdfacdca439674326be7c9bed3ffd969bd658ca",
+      "bytes": 2924,
+      "utf8_BOM": false,
+      "original_runtime_sha256_before_path_redaction": "8981196841e43f3ba6698df7c6a8ca96a761e265b45a4c5f5b569a511ddf15fb"
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/logo-actual-public-ru-en.json": {
+      "sha256": "de33014db7db1ce664537bcf945fae90ef488320feb8ba9d141c28b858dd510e",
+      "bytes": 2323,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/existing-media-audit-final.json": {
+      "sha256": "714e88d9990214b57a54b91844ae36d8aacdda3012baaabed0e9ae58aeef27ac",
+      "bytes": 403632,
+      "utf8_BOM": false,
+      "curation_note": "Wording clarifies that 346 counts donor/source records with retained native files, not 346 distinct files. Machine counts and source observations unchanged."
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/MODEL_IMAGE_AUDIT_MATRIX_235.csv": {
+      "sha256": "3ded2078e88ec8afe1523d9c98475b509de4b842e8148e0cd2297dc83c0b5b9f",
+      "bytes": 107824,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/image-needed-queue.csv": {
+      "sha256": "6fbd865470221d1d5901ad71f6da882aa27498ed8838c6603f3c9ff16c5cbe07",
+      "bytes": 159426,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/future-image-group-mapping.json": {
+      "sha256": "dd5e9fcd3ae77f6ffe9680db20658c65c4bace225c821bcc342fb0c1f5343244",
+      "bytes": 108255,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/image-needed-queue-validation.json": {
+      "sha256": "37dc36ee9ed7810574da16a94ac80b3af96d314835f59151b3db21d5d10d3421",
+      "bytes": 2147,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/root-future-image-policy-adoption.json": {
+      "sha256": "a476722e0cb74442428ebf0ec4f2ca1b915df0819f61fd57442bc33dcd4788df",
+      "bytes": 848,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/queue-independent-source-agent-review.json": {
+      "sha256": "55a9b0541280e19f5add3bc134994002835838614c4410ee7c9a83bf178b4707",
+      "bytes": 2248,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/root-media-pair-reviews.json": {
+      "sha256": "1f540ef43efb564d872b903e24109a05f1dcf550cfc81366ef4353319ed2c601",
+      "bytes": 2247,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/root232-field-review.json": {
+      "sha256": "b9c8f1bfa1fc63d238c985e62cd672c9535e68d65d5ec34c5eb8f5128d2f8872",
+      "bytes": 706,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/independent-current-source-fields-review.json": {
+      "sha256": "0ee29e9b7c6c22d77e4d4de8b071de9f7e155c6eab36998d01b6d55afcb14741",
+      "bytes": 2415,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/root-baseline-redaction.json": {
+      "sha256": "70484e64a1fe8161e7598aaacc654203399e081ecd5b0e85be940f37efb7573e",
+      "bytes": 884,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/final-local-inputs-verification.json": {
+      "sha256": "b267f491ee825684e38bb23302343a6e67b3a95bf4d361ea6dede9a15978ce1b",
+      "bytes": 685,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/verifier-framework-offline-guards.json": {
+      "sha256": "86318e53555fc3feb27481fa546e3add54c05d8e47fb9fdb13ebf4ea43a65ece",
+      "bytes": 1836,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/capture-adapter-independent-offline-guards.json": {
+      "sha256": "149ac055b255ec8d2d7283d11d02a37eccc3614b409dccf0316c358a64a14e77",
+      "bytes": 1941,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/independent-final-binding-review.json": {
+      "sha256": "2bcb680c781210d83dd12749363d04fd2696d47c9d086f50a47f99143e8788de",
+      "bytes": 2800,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/independent-source4-builder-review.json": {
+      "sha256": "026b5356088bdf4c33e9dfceeebd1215a8dad89d30a8ed92453e15e89987567c",
+      "bytes": 1835,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/final-verifier-binding.json": {
+      "sha256": "213454f99a6522f27c22e7fa7c15a3e5099d794579d20a2a6b169aaa8a3e4793",
+      "bytes": 3245,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/verify_public_result.py": {
+      "sha256": "6522198997b2f9ae77e404298d729c104d9f22ca5e76609f9fef88e8f05823cd",
+      "bytes": 11216,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/capture_and_verify_public.py": {
+      "sha256": "39a5f4925d19c0399625c93203a3a37f767f057cf8d7c3867e9be6a985ecc435",
+      "bytes": 16258,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/test_verify_public_result_framework.py": {
+      "sha256": "0af21e42ca61752bea47a87670354d7d6e6e1737f96cacb78ed6f6ff1a478696",
+      "bytes": 5377,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/test_capture_and_verify_public_offline.py": {
+      "sha256": "910b05c9605b4115858c9c2057397d973dbcb3288886a1d76743226a161f2556",
+      "bytes": 14740,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/build-final-source-outputs.py": {
+      "sha256": "6926161003b30fcc34705a6245e263917021dbb93dd2c78e130c99568bb77eda",
+      "bytes": 18298,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/final-public-verification-summary.json": {
+      "sha256": "79c2eba902cd51f5d647a2d30b70d99f64bcf40889de6dbcc4e38153dc8f4fbe",
+      "bytes": 44579,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/README.md": {
+      "sha256": "3c46bb970bad101c1e85fb5aa8d2a15941cfd05f7de8033e6bd6ce2b870a40d6",
+      "bytes": 2093,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/reports/2026-11-27-MODIMIO-PRODUCTION-IMPORT.md": {
+      "sha256": "be9b094766bd23a61691970fc58e965e389f58236377f5ed101200f7463d6630",
+      "bytes": 5254,
+      "utf8_BOM": false,
+      "curation_note": "Wording clarifies that 346 counts donor/source records with retained native files, not 346 distinct files. Machine counts and source observations unchanged."
+    }
+  },
+  "content_bytes": 4527199,
+  "wording_delta_review": {
+    "previous_manifest_sha256": "d111cf20d84b4d8a93e25b6335552055dae0aa3904321fd4f961ae88fef3f61f",
+    "changed_content_files": [
+      "docs/renovation-2026/reports/2026-11-27-MODIMIO-PRODUCTION-IMPORT.md",
+      "docs/renovation-2026/evidence/MODIMIO-PILOT-20261127/existing-media-audit-final.json"
+    ],
+    "all_other_44_content_hashes_unchanged": true
+  }
+}

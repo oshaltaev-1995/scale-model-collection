@@ -1,0 +1,70 @@
+{
+  "schema": "MODIMIO_SOURCE_OUTPUT_VALIDATION_V1",
+  "status": "PASS_ACTUAL_PUBLIC_SCOPE_SOURCE235_REISSUE11_CARDS232_MEDIA5",
+  "at_utc": "2026-11-27T17:14:25.325188+00:00",
+  "builder_sha256": "6926161003b30fcc34705a6245e263917021dbb93dd2c78e130c99568bb77eda",
+  "final_net": {
+    "path": "final-public-verification-actual.json",
+    "sha256": "35d4574c380874fe9f10d5a5e369915e24a21cbe19e1b2a8ea11cfc4667cdcab"
+  },
+  "complete_ledger": {
+    "path": "production-mutation-ledger.json",
+    "sha256": "62a3e921b7e5c06ef13c523eef70db2e19ae84726adc04bb3e6ed68e6c0c553b"
+  },
+  "frozen_ledger": {
+    "path": "ledger-for-final-verification.json",
+    "sha256": "b97d45eb51c58876a889a4aa6f7ecba04cc4f9504e2e5e82369b92cd526bf58e"
+  },
+  "owner": {
+    "path": "owner-final232-readback.json",
+    "sha256": "05488913018b6a92a3702ec4cda2439f09a478a7037312d325b71738f753de44"
+  },
+  "counts": {
+    "numbered_source_rows": 235,
+    "reissue_observations": 11,
+    "source_observations": 246,
+    "published_cards": 232,
+    "announced_holds": 3,
+    "held_additional_reissue_items": 11,
+    "actual_media_bindings": 5,
+    "distinct_original_PNGs": 5,
+    "image_gaps": 227,
+    "verified_articles": 16,
+    "null_articles": 216,
+    "generation_calls": 0
+  },
+  "output_rows": {
+    "match_matrix": 235,
+    "reissue_decisions": 11,
+    "snapshot_cards": 232,
+    "snapshot_numbered_observations": 235,
+    "snapshot_reissue_observations": 11
+  },
+  "privacy_scan_pass": true,
+  "utf8_LF_pass": true,
+  "csv_UTF8_BOM": true,
+  "foreign_binary_copied": false,
+  "global_census_copied": false,
+  "outputs": [
+    {
+      "path": "MODIMIO_IMPORT_GAP_REPORT.md",
+      "sha256": "2f53156f5978ec06cd69c2515e182ef36fea1eb7ecefb0fb9a8c759201d63aa1",
+      "bytes": 4121
+    },
+    {
+      "path": "MODIMIO_MATCH_MATRIX.csv",
+      "sha256": "839f7700d2f3a6c892254f645a098235c83b51a35634461a2a3c4e34a1cb695f",
+      "bytes": 63939
+    },
+    {
+      "path": "MODIMIO_REISSUE_DECISIONS.csv",
+      "sha256": "babfa7f2185a353e71a67fbf1c22341eee8babc3e59de279d74320df2f8035af",
+      "bytes": 6751
+    },
+    {
+      "path": "MODIMIO_UNIFIED_DATASET_SNAPSHOT.json",
+      "sha256": "4ac6afe2f4088510e11e6f5ba2b8ede11cd4a008d11954633bc5c66bccbe8457",
+      "bytes": 2154790
+    }
+  ]
+}

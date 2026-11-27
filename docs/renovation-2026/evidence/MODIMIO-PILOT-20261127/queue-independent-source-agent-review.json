@@ -1,0 +1,54 @@
+{
+  "schema": "MODIMIO_QUEUE_SOURCE_AGENT_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_EXACT_ACTUAL232_FIVE_ADOPTED_227_GAP_COMPLEMENT",
+  "at_utc": "2026-11-27T17:12:35.868293+00:00",
+  "input_sha256": {
+    "publication-plan-final232.json": "81cfb4a5bf5dd6537732056381270de30e674c9058dc7cca1618eadbc709f418",
+    "image-needed-queue.csv": "6fbd865470221d1d5901ad71f6da882aa27498ed8838c6603f3c9ff16c5cbe07",
+    "future-image-group-mapping.json": "dd5e9fcd3ae77f6ffe9680db20658c65c4bace225c821bcc342fb0c1f5343244",
+    "image-needed-queue-validation.json": "37dc36ee9ed7810574da16a94ac80b3af96d314835f59151b3db21d5d10d3421",
+    "future-image-policy-adoption.json": "171028715f7714b1cd7725a508ea7add1c76456af4d4d98ae45797bb2176d399",
+    "existing-media-audit-final.json": "1f88531f8c7ea205346061e856a58315ecb3f4269487911d6a4bab50507f2109"
+  },
+  "checks": {
+    "actual232UUIDs_unique": true,
+    "exact5approved_actual_ledger_media": true,
+    "exact227_complement": true,
+    "source_fields_colours_articles_preserved": true,
+    "all227groups_singleton_actual_UUID_exact": true,
+    "source_photohashes_valid_SHA256_strings": true,
+    "all_queue_validation_output_hashes_recomputed": true,
+    "no_generation_permission": true,
+    "no_claim_of_all232_miniature_FULL_QA_or_all1351_pairwise_exhaustion": true
+  },
+  "counts": {
+    "published_cards": 232,
+    "current_adopted_actual_media": 5,
+    "gap_cards": 227,
+    "planning_statuses": {
+      "ILLUSTRATION_PLANNING": 212,
+      "BODY_EQUIPMENT_REVIEW": 15
+    },
+    "planning_slots_not_generator_calls": 227
+  },
+  "review_candidate_ids": [
+    "MODIMIO/TRUCK-MAIN/018",
+    "MODIMIO/TRUCK-MAIN/020",
+    "MODIMIO/TRUCK-MAIN/029",
+    "MODIMIO/TRUCK-MAIN/035",
+    "MODIMIO/TRUCK-MAIN/039",
+    "MODIMIO/TRUCK-MAIN/056",
+    "MODIMIO/TRUCK-MAIN/067",
+    "MODIMIO/TRUCK-MAIN/079",
+    "MODIMIO/TRUCK-MAIN/084",
+    "MODIMIO/TRUCK-MAIN/092",
+    "MODIMIO/TRUCK-MAIN/105",
+    "MODIMIO/TRUCK-MAIN/111",
+    "MODIMIO/TRUCK-MAIN/114",
+    "MODIMIO/TRUCK-MAIN/116",
+    "MODIMIO/TRUCK-MAIN/128"
+  ],
+  "privacy_note": "Queue/mapping are bounded current MODIMIO metadata; historical donor absolute paths must be curated separately.",
+  "production_mutations": false,
+  "network_requests": 0
+}

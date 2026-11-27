@@ -1,0 +1,7545 @@
+{
+  "schema": "MODIMIO_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_STRUCTURAL_ONLY_LIVE_RELEASE_IDENTITY_REVIEW_REQUIRED",
+  "at_utc": "2026-11-27T16:20:50.935154+00:00",
+  "input_sha256": {
+    "MODIMIO_SOURCE_INDEX.csv": "63420ba6cdce622e4c8c8e358530dae61f92955bc6e7d520defdfdff2bb2b18b",
+    "README_FOR_CODEX.md": "d2100ff43dabd99994508a1aee90cc175f39fa71720d222988280452eb07941f",
+    "build_workbook.py": "db9d894a3693c094ab0e4c57d3525ff3518e1a3593b4c57b23513f11fe50fef5",
+    "build_modimio.py": "6f7deba0afd8e46887f93d0b8c6213db15a0dd94dbbbd4ab1d71b34bcb5d81dd",
+    "official_schedule_dates.tsv": "d13e662af47c4f3a37b699188b628b29e5def2aa43ce1b1ca3e0305d40677ca2",
+    "MODIMIO_PRIOR_SEED_235.csv": "c24ec60d311eb4e6e3c6f41f0e610b129c564e6b3950ef5aac5ace08c22238a1",
+    "MODIMIO_REISSUES_11_CANDIDATES.csv": "a03b3b343379e128f38d120d83eac2102ca48a4b47a1b16cf59e4e3b7f952a47",
+    "MODIMIO_MAIN_ISSUES_235.csv": "5c4b1e0b9222eca0382838115e65c4cd8752555a050a8a72dea1fd3aef291403",
+    "manifest.json": "ce756913fa0e8636dba23f392a5cea0ae8647bb4dc9bdd3f9e994b8a1a27feae",
+    "MODIMIO_SOURCE_REPORT.md": "b74cc3a3380d40887f72c85e0f1bc3ceb9e3f4c6cf9ba54d1c6fa13bb1eac047",
+    "MODIMIO_CONFLICTS_AND_DECISIONS.csv": "0a808c09e5d5c609e158a0e67921f4214de768995da74c3a8a00c2152a2ce286",
+    "SHA256SUMS.txt": "6552a5849b223ceb9b0b63ab3a2540cba6e77e7e658c768c490fc8bb3da5fd5a",
+    "MODIMIO_VERIFIED_RESEARCH_2026-11-18.xlsx": "36a1fa9dfd3e422fcb36a79ef285d22f69b2c0cc30b4f2d3fdf9318b6fdd522a"
+  },
+  "checks_passed": 1694,
+  "checks": [
+    {
+      "check": "CSV exact rectangular string fields MODIMIO_MAIN_ISSUES_235.csv",
+      "passed": true
+    },
+    {
+      "check": "CSV exact rectangular string fields MODIMIO_PRIOR_SEED_235.csv",
+      "passed": true
+    },
+    {
+      "check": "CSV exact rectangular string fields MODIMIO_REISSUES_11_CANDIDATES.csv",
+      "passed": true
+    },
+    {
+      "check": "CSV exact rectangular string fields MODIMIO_CONFLICTS_AND_DECISIONS.csv",
+      "passed": true
+    },
+    {
+      "check": "CSV exact rectangular string fields MODIMIO_SOURCE_INDEX.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_SOURCE_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member README_FOR_CODEX.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_VERIFIED_RESEARCH_2026-11-18.xlsx",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_MAIN_ISSUES_235.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_REISSUES_11_CANDIDATES.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_CONFLICTS_AND_DECISIONS.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_SOURCE_INDEX.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member MODIMIO_PRIOR_SEED_235.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member official_schedule_dates.tsv",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member manifest.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member build_modimio.py",
+      "passed": true
+    },
+    {
+      "check": "SHA256 source member build_workbook.py",
+      "passed": true
+    },
+    {
+      "check": "Archive13 files and12 declared member checksums",
+      "passed": true
+    },
+    {
+      "check": "235 distinct original issue keys",
+      "passed": true
+    },
+    {
+      "check": "235 distinct prior seed namespaced identities",
+      "passed": true
+    },
+    {
+      "check": "Prior and current235 exact namespaced key set",
+      "passed": true
+    },
+    {
+      "check": "Exact129 truck /86 bus /20 special partitions",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG001",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG001/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG001/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG002",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG002/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG002/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG003",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG003/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG003/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG004",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG004/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG004/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG005",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG005/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG005/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG006",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG006/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG006/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG007",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG007/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG007/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG008",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG008/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG008/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG009",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG009/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG009/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG010",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG010/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG010/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG011",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG011/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG011/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG012",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG012/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG012/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG013",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG013/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG013/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG014",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG014/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG014/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG015",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG015/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG015/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG016",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG016/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG016/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG017",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG017/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG017/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG018",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG018/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG018/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG019",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG019/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG019/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG020",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG020/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG020/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG021",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG021/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG021/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG022",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG022/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG022/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG023",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG023/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG023/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG024",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG024/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG024/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG025",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG025/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG025/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG026",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG026/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG026/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG027",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG027/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG027/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG028",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG028/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG028/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG029",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG029/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG029/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG030",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG030/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG030/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG031",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG031/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG031/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG032",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG032/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG032/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG033",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG033/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG033/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG034",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG034/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG034/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG035",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG035/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG035/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG036",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG036/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG036/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG037",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG037/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG037/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG038",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG038/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG038/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG039",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG039/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG039/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG040",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG040/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG040/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG041",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG041/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG041/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG042",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG042/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG042/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG043",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG043/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG043/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG044",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG044/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG044/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG045",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG045/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG045/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG046",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG046/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG046/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG047",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG047/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG047/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG048",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG048/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG048/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG049",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG049/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG049/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG050",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG050/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG050/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG051",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG051/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG051/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG052",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG052/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG052/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG053",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG053/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG053/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG054",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG054/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG054/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG055",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG055/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG055/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG056",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG056/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG056/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG057",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG057/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG057/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG058",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG058/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG058/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG059",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG059/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG059/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG060",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG060/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG060/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG061",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG061/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG061/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG062",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG062/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG062/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG063",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG063/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG063/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG064",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG064/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG064/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG065",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG065/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG065/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG066",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG066/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG066/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG067",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG067/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG067/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG068",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG068/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG068/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG069",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG069/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG069/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG070",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG070/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG070/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG071",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG071/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG071/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG072",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG072/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG072/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG073",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG073/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG073/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG074",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG074/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG074/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG075",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG075/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG075/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG076",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG076/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG076/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG077",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG077/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG077/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG078",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG078/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG078/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG079",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG079/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG079/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG080",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG080/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG080/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG081",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG081/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG081/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG082",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG082/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG082/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG083",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG083/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG083/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG084",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG084/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG084/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG085",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG085/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG085/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG086",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG086/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG087",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG087/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG087/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG088",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG088/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG089",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG089/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG089/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG090",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG090/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG090/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG091",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG091/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG091/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG092",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG092/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG092/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG093",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG093/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG093/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG094",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG094/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG094/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG095",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG095/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG095/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG096",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG096/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG096/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG097",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG097/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG097/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG098",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG098/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG098/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG099",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG099/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG099/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG100",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG100/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG100/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG101",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG101/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG101/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG102",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG102/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG102/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG103",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG103/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG103/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG104",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG104/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG104/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG105",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG105/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG105/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG106",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG106/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG106/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG107",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG107/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG107/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG108",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG108/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG108/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG109",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG109/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG109/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG110",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG110/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG110/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG111",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG111/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG111/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG112",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG112/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG112/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG113",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG113/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG113/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG114",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG114/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG114/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG115",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG115/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG115/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG116",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG116/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG116/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG117",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG117/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG117/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG118",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG118/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG118/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG119",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG119/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG119/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG120",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG120/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG120/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG121",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG121/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG121/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG122",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG122/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG122/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG123",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG123/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG123/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG124",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG124/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG124/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG125",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG125/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG125/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG126",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG126/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG126/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG127",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG127/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG127/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG128",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG128/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG128/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact LG129",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG129/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax LG129/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA001",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA001/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA002",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA002/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA003",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA003/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA003/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA004",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA004/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA004/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA005",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA005/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA005/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA006",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA006/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA006/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA007",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA007/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA008",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA008/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA008/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA009",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA009/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA009/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA010",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA010/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA010/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA011",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA011/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA011/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA012",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA012/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA012/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA013",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA013/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA013/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA014",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA014/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA014/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA015",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA015/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA015/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA016",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA016/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA016/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA017",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA017/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA017/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA018",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA018/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA019",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA019/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA019/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA020",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA020/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA020/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA021",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA021/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA021/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA022",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA022/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA022/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA023",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA023/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA023/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA024",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA024/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA024/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA025",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA025/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA025/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA026",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA026/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA027",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA027/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA027/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA028",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA028/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA028/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA029",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA029/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA029/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA030",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA030/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA030/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA031",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA031/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA031/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA032",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA032/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA032/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA033",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA033/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA033/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA034",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA034/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA034/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA035",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA035/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA035/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA036",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA036/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA036/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA037",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA037/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA037/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA038",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA038/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA038/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA039",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA039/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA039/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA040",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA040/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA040/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA041",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA041/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA041/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA042",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA042/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA042/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA043",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA043/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA043/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA044",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA044/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA044/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA045",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA045/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA045/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA046",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA046/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA046/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA047",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA047/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA047/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA048",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA048/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA048/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA049",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA049/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA049/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA050",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA050/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA050/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA051",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA051/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA051/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA052",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA052/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA052/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA053",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA053/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA053/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA054",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA054/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA054/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA055",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA055/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA055/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA056",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA056/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA056/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA057",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA057/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA057/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA058",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA058/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA058/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA059",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA059/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA059/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA060",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA060/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA060/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA061",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA061/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA061/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA062",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA062/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA062/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA063",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA063/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA063/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA064",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA064/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA064/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA065",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA065/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA065/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA066",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA066/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA066/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA067",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA067/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA067/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA068",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA068/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA068/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA069",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA069/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA069/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA070",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA070/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA070/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA071",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA071/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA071/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA072",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA072/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA072/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA073",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA073/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA073/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA074",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA074/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA074/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA075",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA075/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA075/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA076",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA076/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA076/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA077",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA077/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA077/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA078",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA078/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA078/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA079",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA079/secondary_date_unverified",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA080",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA080/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA080/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA081",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA081/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA081/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA082",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA082/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA082/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA083",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA083/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA083/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA084",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA084/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA084/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA085",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA085/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA085/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact NA086",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA086/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax NA086/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA001",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA001/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA001/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA002",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA002/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA002/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA003",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA003/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA003/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA004",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA004/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA004/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA005",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA005/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA005/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA006",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA006/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA006/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA007",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA007/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA007/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA008",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA008/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA008/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA009",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA009/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA009/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA010",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA010/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA010/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA011",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA011/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA011/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA012",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA012/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA012/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA013",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA013/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA013/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA014",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA014/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA014/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA015",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA015/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA016",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA016/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA016/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA017",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA017/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA017/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA018",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA018/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA019",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA019/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA019/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Prior number/scale/raw-name exact SNA020",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA020/official_web_sale_date",
+      "passed": true
+    },
+    {
+      "check": "ISO date syntax SNA020/official_kiosk_sale_date",
+      "passed": true
+    },
+    {
+      "check": "Historical18Nov232 released /3 announced flags",
+      "passed": true
+    },
+    {
+      "check": "Exact historical three announcements",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line3",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG129",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG129",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG129",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line4",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG128",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG128",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG128",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line5",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG127",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG127",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG127",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line6",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG126",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG126",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG126",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line7",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG125",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG125",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG125",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line8",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG124",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG124",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG124",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line9",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG123",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG123",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG123",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line10",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG122",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG122",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG122",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line11",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG121",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG121",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG121",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line12",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG120",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG120",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG120",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line13",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG119",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG119",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG119",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line14",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG118",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG118",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG118",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line15",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG117",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG117",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG117",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line16",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG116",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG116",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG116",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line17",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG114",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG114",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG114",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line18",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG115",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG115",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG115",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line19",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG113",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG113",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG113",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line20",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG112",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG112",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG112",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line21",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG111",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG111",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG111",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line22",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG110",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG110",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG110",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line23",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG109",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG109",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG109",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line24",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG108",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG108",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG108",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line25",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG107",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG107",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG107",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line26",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG106",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG106",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG106",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line27",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG105",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG105",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG105",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line28",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG103",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG103",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG103",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line29",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG102",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG102",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG102",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line30",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG104",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG104",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG104",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line31",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG101",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG101",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG101",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line32",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG100",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG100",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG100",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line33",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG099",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG099",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG099",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line34",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG098",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG098",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG098",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line35",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG097",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG097",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG097",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line36",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG096",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG096",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG096",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line37",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG095",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG095",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG095",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line38",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG094",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG094",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG094",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line39",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG093",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG093",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG093",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line40",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG092",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG092",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG092",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line41",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG091",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG091",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG091",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line42",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG090",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG090",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG090",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line43",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG089",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG089",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG089",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line44",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG088",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG088",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG088",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line45",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG087",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG087",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG087",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line46",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG085",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG085",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG085",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line47",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG084",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG084",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG084",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line48",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG083",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG083",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG083",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line49",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG082",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG082",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG082",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line50",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG081",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG081",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG081",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line51",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG080",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG080",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG080",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line52",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG079",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG079",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG079",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line53",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG078",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG078",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG078",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line54",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG077",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG077",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG077",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line55",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG076",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG076",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG076",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line56",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG075",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG075",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG075",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line57",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG074",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG074",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG074",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line58",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG073",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG073",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG073",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line59",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG072",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG072",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG072",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line60",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG071",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG071",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG071",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line61",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG070",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG070",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG070",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line62",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG069",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG069",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG069",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line63",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG068",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG068",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG068",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line64",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG067",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG067",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG067",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line65",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG066",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG066",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG066",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line66",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG065",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG065",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG065",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line67",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG064",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG064",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG064",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line68",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG063",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG063",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG063",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line69",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG062",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG062",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG062",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line70",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG061",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG061",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG061",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line71",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG060",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG060",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG060",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line72",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG059",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG059",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG059",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line73",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG058",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG058",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG058",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line74",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG057",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG057",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG057",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line75",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG056",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG056",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG056",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line76",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG055",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG055",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG055",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line77",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG054",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG054",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG054",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line78",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG053",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG053",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG053",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line79",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG052",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG052",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG052",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line80",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG051",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG051",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG051",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line81",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG050",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG050",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG050",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line82",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG049",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG049",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG049",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line83",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG048",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG048",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG048",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line84",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG047",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG047",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG047",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line85",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG046",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG046",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG046",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line86",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG045",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG045",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG045",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line87",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG044",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG044",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG044",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line88",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG043",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG043",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG043",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line89",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG042",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG042",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG042",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line90",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG041",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG041",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG041",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line91",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG040",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG040",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG040",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line92",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG039",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG039",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG039",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line93",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG038",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG038",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG038",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line94",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG037",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG037",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG037",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line95",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG036",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG036",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG036",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line96",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG035",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG035",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG035",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line97",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG034",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG034",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG034",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line98",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG033",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG033",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG033",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line99",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG032",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG032",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG032",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line100",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG031",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG031",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG031",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line101",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG030",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG030",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG030",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line102",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG029",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG029",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG029",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line103",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG028",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG028",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG028",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line104",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG027",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG027",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG027",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line105",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG026",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG026",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG026",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line106",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG025",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG025",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG025",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line107",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG024",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG024",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG024",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line108",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG023",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG023",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG023",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line109",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG022",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG022",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG022",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line110",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG021",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG021",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG021",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line111",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG020",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG020",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG020",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line112",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG019",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG019",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG019",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line113",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG018",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG018",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG018",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line114",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG017",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG017",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG017",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line115",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG016",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG016",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG016",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line116",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG015",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG015",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG015",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line117",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG014",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG014",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG014",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line118",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG013",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG013",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG013",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line119",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG012",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG012",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG012",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line120",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG011",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG011",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG011",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line121",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG010",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG010",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG010",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line122",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG009",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG009",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG009",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line123",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG008",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG008",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG008",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line124",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG007",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG007",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG007",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line125",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG006",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG006",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG006",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line126",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG005",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG005",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG005",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line127",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG004",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG004",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG004",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line128",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG003",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG003",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG003",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line129",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG002",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG002",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG002",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line130",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 LG001",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact LG001",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound LG001",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line132",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA086",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA086",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA086",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line133",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA020",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA020",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA020",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line134",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA085",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA085",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA085",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line135",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA084",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA084",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA084",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line136",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA083",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA083",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA083",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line137",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA082",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA082",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA082",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line138",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA019",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA019",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA019",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line139",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA080",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA080",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA080",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line140",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA081",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA081",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA081",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line141",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA018",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA018",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA018",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line142",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA078",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA078",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA078",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line143",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA017",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA017",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA017",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line144",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA077",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA077",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA077",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line145",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA076",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA076",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA076",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line146",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA075",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA075",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA075",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line147",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA074",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA074",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA074",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line148",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA016",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA016",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA016",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line149",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA073",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA073",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA073",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line150",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA072",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA072",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA072",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line151",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA071",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA071",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA071",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line152",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA015",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA015",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA015",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line153",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA070",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA070",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA070",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line154",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA069",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA069",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA069",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line155",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA068",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA068",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA068",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line156",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA014",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA014",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA014",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line157",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA066",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA066",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA066",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line158",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA065",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA065",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA065",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line159",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA067",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA067",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA067",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line160",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA013",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA013",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA013",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line161",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA064",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA064",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA064",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line162",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA063",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA063",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA063",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line163",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA062",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA062",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA062",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line164",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA012",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA012",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA012",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line165",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA061",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA061",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA061",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line166",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA060",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA060",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA060",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line167",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA011",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA011",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA011",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line168",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA059",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA059",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA059",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line169",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA058",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA058",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA058",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line170",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA057",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA057",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA057",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line171",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA056",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA056",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA056",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line172",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA055",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA055",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA055",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line173",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA010",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA010",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA010",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line174",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA054",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA054",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA054",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line175",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA053",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA053",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA053",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line176",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA009",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA009",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA009",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line177",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA051",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA051",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA051",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line178",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA052",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA052",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA052",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line179",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA050",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA050",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA050",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line180",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA008",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA008",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA008",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line181",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA049",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA049",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA049",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line182",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA048",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA048",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA048",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line183",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA047",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA047",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA047",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line184",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA046",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA046",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA046",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line185",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA007",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA007",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA007",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line186",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA045",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA045",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA045",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line187",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA044",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA044",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA044",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line188",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA006",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA006",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA006",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line189",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA043",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA043",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA043",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line190",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA042",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA042",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA042",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line191",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA041",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA041",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA041",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line192",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA040",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA040",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA040",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line193",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA039",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA039",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA039",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line194",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA038",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA038",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA038",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line195",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA005",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA005",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA005",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line196",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA037",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA037",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA037",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line197",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA036",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA036",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA036",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line198",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA035",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA035",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA035",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line199",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA034",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA034",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA034",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line200",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA033",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA033",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA033",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line201",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA004",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA004",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA004",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line202",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA032",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA032",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA032",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line203",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA031",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA031",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA031",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line204",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA030",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA030",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA030",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line205",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA003",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA003",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA003",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line206",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA029",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA029",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA029",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line207",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA028",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA028",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA028",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line208",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA027",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA027",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA027",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line209",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA026",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA026",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA026",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line210",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA025",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA025",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA025",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line211",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA002",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA002",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA002",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line212",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA024",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA024",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA024",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line213",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA023",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA023",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA023",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line214",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA022",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA022",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA022",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line215",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA021",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA021",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA021",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line216",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA020",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA020",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA020",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line217",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 SNA001",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact SNA001",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound SNA001",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line218",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA019",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA019",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA019",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line219",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA017",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA017",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA017",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line220",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA016",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA016",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA016",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line221",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA015",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA015",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA015",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line222",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA014",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA014",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA014",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line223",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA013",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA013",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA013",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line224",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA012",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA012",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA012",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line225",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA011",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA011",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA011",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line226",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA010",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA010",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA010",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line227",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA009",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA009",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA009",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line228",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA008",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA008",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA008",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line229",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA007",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA007",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA007",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line230",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA006",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA006",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA006",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line231",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA005",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA005",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA005",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line232",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA004",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA004",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA004",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line233",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA003",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA003",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA003",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line234",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA002",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA002",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA002",
+      "passed": true
+    },
+    {
+      "check": "Pipe schedule width at line235",
+      "passed": true
+    },
+    {
+      "check": "Schedule key belongs to235 NA001",
+      "passed": true
+    },
+    {
+      "check": "Schedule raw DD.MM.YYYY→CSV ISO exact NA001",
+      "passed": true
+    },
+    {
+      "check": "Observed schedule page bound NA001",
+      "passed": true
+    },
+    {
+      "check": "232 distinct schedule observations",
+      "passed": true
+    },
+    {
+      "check": "Exact three missing schedule issues supplemented separately",
+      "passed": true
+    },
+    {
+      "check": "11 reissue candidates map to existing issue namespaces, not extra approved releases",
+      "passed": true
+    },
+    {
+      "check": "All11 reissue factory SKUs historically unproved",
+      "passed": true
+    },
+    {
+      "check": "13 conflict rows refer to existing issue/reissue or ALL",
+      "passed": true
+    },
+    {
+      "check": "35 indexed HTTPS source observations",
+      "passed": true
+    },
+    {
+      "check": "XLSX ZIP CRC/integrity",
+      "passed": true
+    },
+    {
+      "check": "XLSX no duplicate ZIP members",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/workbook.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/styles.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/theme/theme1.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/sharedStrings.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet1.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet2.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet3.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet4.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet5.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet6.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet7.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/worksheets/sheet8.xml",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member _rels/.rels",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member xl/_rels/workbook.xml.rels",
+      "passed": true
+    },
+    {
+      "check": "XLSX bounded package member [Content_Types].xml",
+      "passed": true
+    },
+    {
+      "check": "Eight source worksheets",
+      "passed": true
+    },
+    {
+      "check": "No source workbook formulas/external targets/macros",
+      "passed": true
+    },
+    {
+      "check": "No source defined-name formulas",
+      "passed": true
+    },
+    {
+      "check": "No external-link/connection package parts",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Выпуски 235",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Выпуски 235",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Грузовики 129",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Грузовики 129",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Автобусы 86",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Автобусы 86",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Спецвыпуски 20",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Спецвыпуски 20",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Перевыпуски 11",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Перевыпуски 11",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Конфликты",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Конфликты",
+      "passed": true
+    },
+    {
+      "check": "XLSX declared source header subset Источники",
+      "passed": true
+    },
+    {
+      "check": "Exact original CSV projection all selected fields/rows Источники",
+      "passed": true
+    },
+    {
+      "check": "All8 overview count controls equal raw CSV counts",
+      "passed": true
+    },
+    {
+      "check": "20 main/special issue collisions under only2names",
+      "passed": true
+    },
+    {
+      "check": "Three namespaced series make all235issue keys unique",
+      "passed": true
+    },
+    {
+      "check": "MODIMIO and2exact series naming dictionary entries",
+      "passed": true
+    },
+    {
+      "check": "Seven historical individual publisher article assertions, not235patterncodes",
+      "passed": true
+    },
+    {
+      "check": "All13 input bytes and source workbook unchanged after readonly review",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "main235": 235,
+    "prior235": 235,
+    "schedule232": 232,
+    "historical_released232": 232,
+    "historical_announced3": 3,
+    "trucks129": 129,
+    "buses86": 86,
+    "bus_specials20": 20,
+    "reissue_candidates11": 11,
+    "conflicts13": 13,
+    "source_index35": 35
+  },
+  "historical_announced_keys_requiring_fresh_status": [
+    "LG129",
+    "NA086",
+    "SNA020"
+  ],
+  "historical_verified_article_assertions": {
+    "LG001": "LG001",
+    "LG002": "LG002",
+    "LG086": "LG086",
+    "LG120": "LG120",
+    "NA018": "NA018",
+    "NA085": "NA085",
+    "SNA019": "SNA19"
+  },
+  "unverified_pattern_fields_not_public_articles": true,
+  "schedule_transcript_format": {
+    "extension": ".tsv",
+    "actual_delimiter": "|",
+    "comments_preserved": [
+      {
+        "line": 1,
+        "raw": "# Official publisher schedule, transcribed 2026-11-18; format key|site sale|kiosk sale|schedule page"
+      },
+      {
+        "line": 2,
+        "raw": "# Special date 0000-00-00 denotes not stated; no dates guessed."
+      },
+      {
+        "line": 131,
+        "raw": "# LG086 is absent from the publisher schedule, but official product LG086 sold, kiosk date 21.10.2023."
+      },
+      {
+        "line": 236,
+        "raw": "# NA018 and NA079 absent from publisher schedule; see official collection/store or independent sources."
+      }
+    ],
+    "raw_date_format": "DD.MM.YYYY or empty; declared0000placeholder",
+    "date_columns_mapped_to_ISO_exactly": true,
+    "three_missing_schedule_keys": [
+      "LG086",
+      "NA018",
+      "NA079"
+    ]
+  },
+  "workbook": {
+    "path_relative_to_work": "research-input/MODIMIO_RESEARCH_2026-11-18/MODIMIO_VERIFIED_RESEARCH_2026-11-18.xlsx",
+    "sha256_before": "36a1fa9dfd3e422fcb36a79ef285d22f69b2c0cc30b4f2d3fdf9318b6fdd522a",
+    "sha256_after": "36a1fa9dfd3e422fcb36a79ef285d22f69b2c0cc30b4f2d3fdf9318b6fdd522a",
+    "sheets": {
+      "Обзор": {
+        "rows": 16,
+        "columns": 7,
+        "data_rows_after_header": 15,
+        "xml_cell_types": {
+          "str": 19,
+          "n": 21
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet1.xml"
+      },
+      "Выпуски 235": {
+        "rows": 236,
+        "columns": 16,
+        "data_rows_after_header": 235,
+        "xml_cell_types": {
+          "str": 3776
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet2.xml"
+      },
+      "Грузовики 129": {
+        "rows": 130,
+        "columns": 10,
+        "data_rows_after_header": 129,
+        "xml_cell_types": {
+          "str": 1300
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet3.xml"
+      },
+      "Автобусы 86": {
+        "rows": 87,
+        "columns": 10,
+        "data_rows_after_header": 86,
+        "xml_cell_types": {
+          "str": 870
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet4.xml"
+      },
+      "Спецвыпуски 20": {
+        "rows": 21,
+        "columns": 10,
+        "data_rows_after_header": 20,
+        "xml_cell_types": {
+          "str": 210
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet5.xml"
+      },
+      "Перевыпуски 11": {
+        "rows": 12,
+        "columns": 10,
+        "data_rows_after_header": 11,
+        "xml_cell_types": {
+          "str": 120
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet6.xml"
+      },
+      "Конфликты": {
+        "rows": 14,
+        "columns": 5,
+        "data_rows_after_header": 13,
+        "xml_cell_types": {
+          "str": 70
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet7.xml"
+      },
+      "Источники": {
+        "rows": 36,
+        "columns": 5,
+        "data_rows_after_header": 35,
+        "xml_cell_types": {
+          "str": 180
+        },
+        "hidden_state": "visible",
+        "xml_part": "xl/worksheets/sheet8.xml"
+      }
+    },
+    "formulas": [],
+    "external_relationships": [],
+    "macros": [],
+    "declared_name_formulas": [],
+    "CSV_projections": {
+      "Выпуски 235": {
+        "rows": 235,
+        "columns": [
+          "issue_key",
+          "series",
+          "issue_type",
+          "issue_number",
+          "normalized_model_name",
+          "release_state_2026_11_18",
+          "official_web_sale_date",
+          "official_kiosk_sale_date",
+          "factory_article_verified_on_publisher",
+          "expected_article_pattern_NOT_VERIFIED",
+          "article_status",
+          "evidence_class",
+          "official_schedule_or_store_url",
+          "manufacturer_article_source_url",
+          "discrepancy_note",
+          "codex_instruction"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": [
+          "name_from_prior_register",
+          "scale",
+          "secondary_date_unverified",
+          "source_asof",
+          "supplemental_evidence_urls"
+        ]
+      },
+      "Грузовики 129": {
+        "rows": 129,
+        "columns": [
+          "issue_key",
+          "issue_number",
+          "normalized_model_name",
+          "release_state_2026_11_18",
+          "official_web_sale_date",
+          "official_kiosk_sale_date",
+          "factory_article_verified_on_publisher",
+          "evidence_class",
+          "official_schedule_or_store_url",
+          "discrepancy_note"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": [
+          "article_status",
+          "codex_instruction",
+          "expected_article_pattern_NOT_VERIFIED",
+          "issue_type",
+          "manufacturer_article_source_url",
+          "name_from_prior_register",
+          "scale",
+          "secondary_date_unverified",
+          "series",
+          "source_asof",
+          "supplemental_evidence_urls"
+        ]
+      },
+      "Автобусы 86": {
+        "rows": 86,
+        "columns": [
+          "issue_key",
+          "issue_number",
+          "normalized_model_name",
+          "release_state_2026_11_18",
+          "official_web_sale_date",
+          "official_kiosk_sale_date",
+          "factory_article_verified_on_publisher",
+          "evidence_class",
+          "official_schedule_or_store_url",
+          "discrepancy_note"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": [
+          "article_status",
+          "codex_instruction",
+          "expected_article_pattern_NOT_VERIFIED",
+          "issue_type",
+          "manufacturer_article_source_url",
+          "name_from_prior_register",
+          "scale",
+          "secondary_date_unverified",
+          "series",
+          "source_asof",
+          "supplemental_evidence_urls"
+        ]
+      },
+      "Спецвыпуски 20": {
+        "rows": 20,
+        "columns": [
+          "issue_key",
+          "issue_number",
+          "normalized_model_name",
+          "release_state_2026_11_18",
+          "official_web_sale_date",
+          "official_kiosk_sale_date",
+          "factory_article_verified_on_publisher",
+          "evidence_class",
+          "official_schedule_or_store_url",
+          "discrepancy_note"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": [
+          "article_status",
+          "codex_instruction",
+          "expected_article_pattern_NOT_VERIFIED",
+          "issue_type",
+          "manufacturer_article_source_url",
+          "name_from_prior_register",
+          "scale",
+          "secondary_date_unverified",
+          "series",
+          "source_asof",
+          "supplemental_evidence_urls"
+        ]
+      },
+      "Перевыпуски 11": {
+        "rows": 11,
+        "columns": [
+          "candidate_id",
+          "base_issue_key",
+          "model",
+          "reissue_or_variant_label",
+          "seller_claimed_codes",
+          "status",
+          "uncertainty",
+          "seller_source_url",
+          "supporting_source_url",
+          "production_action"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": [
+          "publisher_factory_sku_verified",
+          "series"
+        ]
+      },
+      "Конфликты": {
+        "rows": 13,
+        "columns": [
+          "key",
+          "type",
+          "evidence",
+          "required_resolution",
+          "source_url"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": []
+      },
+      "Источники": {
+        "rows": 35,
+        "columns": [
+          "source_class",
+          "scope",
+          "page",
+          "url",
+          "supports"
+        ],
+        "exact_values": true,
+        "source_has_additional_columns_not_displayed": []
+      }
+    },
+    "all_source_table_values_stored_as_text": true,
+    "cell_type_counts": {
+      "str": 6545,
+      "n": 21
+    },
+    "overview8counts_reconciled": true,
+    "visual_layout_not_changed_or_rendered": true,
+    "recalculation_not_required_no_formulas_and_readonly": true,
+    "method": "Direct zipfile+OOXML XML extraction; no formula evaluation, workbook authoring, package code or archive script execution."
+  },
+  "CSV_formula_prefix_cells_preserved_raw": [],
+  "XLSX_formula_prefix_text_cells": [],
+  "raw_to_source_normalized_name_changes": [
+    {
+      "issue_key": "LG052",
+      "raw_prior": "ГАЗ-63 (в графике «63»)",
+      "source_normalized": "ГАЗ-63"
+    },
+    {
+      "issue_key": "LG065",
+      "raw_prior": "ГАЗ-51А (в графике «51А»)",
+      "source_normalized": "ГАЗ-51А"
+    },
+    {
+      "issue_key": "NA085",
+      "raw_prior": "Škoda 14Tr",
+      "source_normalized": "Skoda 14Tr"
+    }
+  ],
+  "prior_issue_number_presentation_changes": [
+    {
+      "issue_key": "SNA001",
+      "main_raw": "1",
+      "prior_raw": "001"
+    },
+    {
+      "issue_key": "SNA002",
+      "main_raw": "2",
+      "prior_raw": "002"
+    },
+    {
+      "issue_key": "SNA003",
+      "main_raw": "3",
+      "prior_raw": "003"
+    },
+    {
+      "issue_key": "SNA004",
+      "main_raw": "4",
+      "prior_raw": "004"
+    },
+    {
+      "issue_key": "SNA005",
+      "main_raw": "5",
+      "prior_raw": "005"
+    },
+    {
+      "issue_key": "SNA006",
+      "main_raw": "6",
+      "prior_raw": "006"
+    },
+    {
+      "issue_key": "SNA007",
+      "main_raw": "7",
+      "prior_raw": "007"
+    },
+    {
+      "issue_key": "SNA008",
+      "main_raw": "8",
+      "prior_raw": "008"
+    },
+    {
+      "issue_key": "SNA009",
+      "main_raw": "9",
+      "prior_raw": "009"
+    },
+    {
+      "issue_key": "SNA010",
+      "main_raw": "10",
+      "prior_raw": "010"
+    },
+    {
+      "issue_key": "SNA011",
+      "main_raw": "11",
+      "prior_raw": "011"
+    },
+    {
+      "issue_key": "SNA012",
+      "main_raw": "12",
+      "prior_raw": "012"
+    },
+    {
+      "issue_key": "SNA013",
+      "main_raw": "13",
+      "prior_raw": "013"
+    },
+    {
+      "issue_key": "SNA014",
+      "main_raw": "14",
+      "prior_raw": "014"
+    },
+    {
+      "issue_key": "SNA015",
+      "main_raw": "15",
+      "prior_raw": "015"
+    },
+    {
+      "issue_key": "SNA016",
+      "main_raw": "16",
+      "prior_raw": "016"
+    },
+    {
+      "issue_key": "SNA017",
+      "main_raw": "17",
+      "prior_raw": "017"
+    },
+    {
+      "issue_key": "SNA018",
+      "main_raw": "18",
+      "prior_raw": "018"
+    },
+    {
+      "issue_key": "SNA019",
+      "main_raw": "19",
+      "prior_raw": "019"
+    },
+    {
+      "issue_key": "SNA020",
+      "main_raw": "20",
+      "prior_raw": "020"
+    }
+  ],
+  "main_URLs_absent_from_source_index_exactmatch": {
+    "NA079": [
+      "https://modimio.ru/store/nashi-avtobusy-13?_al=25a60e1c&page=5",
+      "https://moyakollektsiya.ru/model/volzhanin-6270-nashi-avtobusy-%E2%84%9679-istoriya-gigantskogo-avtobusa/ | https://uraligrushka.ru/nashi-avtobusy-vypusk-79-sovetskij-otechestvennyj-avtobus-modimio-zhurnalnaya-seriya-kupit-besplatnaya-dostavka-po-rossii-detail | https://avtomix143.ru/shop/folder/nashi-avtobusy"
+    ]
+  },
+  "modeling_recommendation": {
+    "basis": "DOMAIN_MODEL.md6.1/6.3; unique(series_id,issue_number) whenbothpresent; no article/name identity shortcut",
+    "three_series_namespaces": [
+      "MODIMIO/TRUCK-MAIN",
+      "MODIMIO/BUS-MAIN",
+      "MODIMIO/BUS-SPECIAL"
+    ],
+    "two_named_series_collisions": [
+      {
+        "series": "Наши автобусы",
+        "issue_number": "1",
+        "issue_keys": [
+          "NA001",
+          "SNA001"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "2",
+        "issue_keys": [
+          "NA002",
+          "SNA002"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "3",
+        "issue_keys": [
+          "NA003",
+          "SNA003"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "4",
+        "issue_keys": [
+          "NA004",
+          "SNA004"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "5",
+        "issue_keys": [
+          "NA005",
+          "SNA005"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "6",
+        "issue_keys": [
+          "NA006",
+          "SNA006"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "7",
+        "issue_keys": [
+          "NA007",
+          "SNA007"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "8",
+        "issue_keys": [
+          "NA008",
+          "SNA008"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "9",
+        "issue_keys": [
+          "NA009",
+          "SNA009"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "10",
+        "issue_keys": [
+          "NA010",
+          "SNA010"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "11",
+        "issue_keys": [
+          "NA011",
+          "SNA011"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "12",
+        "issue_keys": [
+          "NA012",
+          "SNA012"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "13",
+        "issue_keys": [
+          "NA013",
+          "SNA013"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "14",
+        "issue_keys": [
+          "NA014",
+          "SNA014"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "15",
+        "issue_keys": [
+          "NA015",
+          "SNA015"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "16",
+        "issue_keys": [
+          "NA016",
+          "SNA016"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "17",
+        "issue_keys": [
+          "NA017",
+          "SNA017"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "18",
+        "issue_keys": [
+          "NA018",
+          "SNA018"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "19",
+        "issue_keys": [
+          "NA019",
+          "SNA019"
+        ]
+      },
+      {
+        "series": "Наши автобусы",
+        "issue_number": "20",
+        "issue_keys": [
+          "NA020",
+          "SNA020"
+        ]
+      }
+    ],
+    "not_a_new_product_feature_or_schema": true,
+    "RU_EN_series": [
+      {
+        "namespace": "MODIMIO/TRUCK-MAIN",
+        "ru": "Легендарные грузовики СССР",
+        "en": "Legendary Trucks of the USSR",
+        "English_name_basis": "exact adopted names dictionary"
+      },
+      {
+        "namespace": "MODIMIO/BUS-MAIN",
+        "ru": "Наши автобусы",
+        "en": "Our Buses",
+        "English_name_basis": "exact adopted names dictionary"
+      },
+      {
+        "namespace": "MODIMIO/BUS-SPECIAL",
+        "ru": "Наши автобусы — спецвыпуски",
+        "en": "Our Buses — Special Issues",
+        "English_name_basis": "proposed explicit editorial qualifier; not present as a separate exact dictionary entry; root adoption required"
+      }
+    ],
+    "preserve_main_vs_special_issue_identity": true,
+    "namespaceIDs_are_source_keys_not_factorySKUs_or_actualUUIDs": true
+  },
+  "names_dictionary": {
+    "sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+    "entries": [
+      {
+        "source_number": 26,
+        "delivery_key": "legendary-trucks-ussr",
+        "entity_category": "series",
+        "parent_brand_or_group": "MODIMIO",
+        "label_ru": "Легендарные грузовики СССР",
+        "recommended_display_name_en": "Legendary Trucks of the USSR",
+        "recommended_logo_lines_en": [
+          "LEGENDARY TRUCKS",
+          "OF THE USSR"
+        ],
+        "logo_action": "create_en_variant",
+        "recommended_output_filename": "legendary-trucks-ussr.en.png",
+        "original_relative_path": "Лого/легендарные грузовики ссср.png",
+        "original_logo_lines": [
+          "ЛЕГЕНДАРНЫЕ",
+          "ГРУЗОВИКИ СССР"
+        ],
+        "original_sha256": "06e4f4060f4e494ff85a87cca77d067c7f3ed127aafcb0648ed3da8ac3344352",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "source_has_transparency": true,
+        "naming_basis": "OMA editorial English localization; not asserted to be an official English-edition title",
+        "search_aliases_to_preserve": [
+          "Легендарные грузовики СССР"
+        ],
+        "production": null,
+        "note_ru": ""
+      },
+      {
+        "source_number": 29,
+        "delivery_key": "our-buses",
+        "entity_category": "series",
+        "parent_brand_or_group": "MODIMIO",
+        "label_ru": "Наши автобусы",
+        "recommended_display_name_en": "Our Buses",
+        "recommended_logo_lines_en": [
+          "OUR",
+          "BUSES"
+        ],
+        "logo_action": "create_en_variant",
+        "recommended_output_filename": "our-buses.en.png",
+        "original_relative_path": "Лого/наши автобусы.png",
+        "original_logo_lines": [
+          "НАШИ",
+          "АВТОБУСЫ"
+        ],
+        "original_sha256": "8ac1bbda39c87b94666fe93014e79f75802dc9af8c3d9a59d710c74017dde5e2",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "source_has_transparency": true,
+        "naming_basis": "OMA editorial English localization; not asserted to be an official English-edition title",
+        "search_aliases_to_preserve": [
+          "Наши автобусы"
+        ],
+        "production": null,
+        "note_ru": ""
+      },
+      {
+        "source_number": 20,
+        "delivery_key": "modimio",
+        "entity_category": "brand",
+        "parent_brand_or_group": null,
+        "label_ru": "MODIMIO",
+        "recommended_display_name_en": "MODIMIO",
+        "recommended_logo_lines_en": [
+          "MODIMIO"
+        ],
+        "logo_action": "reuse_shared",
+        "recommended_output_filename": "modimio.shared.png",
+        "original_relative_path": "Лого/modimo.png",
+        "original_logo_lines": [
+          "MODIMIO"
+        ],
+        "original_sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "source_has_transparency": true,
+        "naming_basis": "Existing Latin brand spelling, corroborated by archive and named sources where listed",
+        "search_aliases_to_preserve": [
+          "MODIMIO"
+        ],
+        "production": null,
+        "note_ru": "В имени файла modimo.png пропущена буква i; сам текст изображения правильный."
+      }
+    ]
+  },
+  "raw_snapshot_sha256": "0c14dfd01d833bb933a3a5eefa8da6033b2dc191ab28d3ffcce3e8521fd0c00d",
+  "production_mutations": false,
+  "archive_scripts_executed": false,
+  "generation_calls": 0,
+  "limits": [
+    "Historical18Novflags do not determine actual27Nov release status.",
+    "235issue keys are not235approved physical factory variants;11reissue candidates separate.",
+    "Source index supports provenance; current URLs/pages/photos not requested by this structural-only review.",
+    "No source workbook edits/exports/rendering/recalculation performed."
+  ]
+}

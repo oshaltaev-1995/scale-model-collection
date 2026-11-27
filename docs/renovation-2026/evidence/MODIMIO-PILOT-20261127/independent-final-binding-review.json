@@ -1,0 +1,59 @@
+{
+  "schema": "MODIMIO_INDEPENDENT_FINAL_BINDING_DELTA_REVIEW_V1",
+  "status": "PASS_EXACT_FINAL_BINDING_AND_ACTUAL232_5_227",
+  "at_utc": "2026-11-27T17:10:57.390953+00:00",
+  "runtime_code_sha256": "39a5f4925d19c0399625c93203a3a37f767f057cf8d7c3867e9be6a985ecc435",
+  "reviewed_unbound_code_sha256": "03c5f6c0410cd4f3146424df0870b82b42a61f5c809ee350b86c926b31be31c5",
+  "code_delta_exactly_binding_SHA_and_review_flag": true,
+  "binding_sha256": "213454f99a6522f27c22e7fa7c15a3e5099d794579d20a2a6b169aaa8a3e4793",
+  "all_config_pin_files_rehashed": 16,
+  "frozen_ledger_sha256": "b97d45eb51c58876a889a4aa6f7ecba04cc4f9504e2e5e82369b92cd526bf58e",
+  "actual_owner232_sha256": "05488913018b6a92a3702ec4cda2439f09a478a7037312d325b71738f753de44",
+  "Owner19_hash_independently_recomputed": "1e4d9ed6ef2869a192c76c73a8baac0c16b99a13bb90e9750887e4ba446dcd54",
+  "counts": {
+    "cards": 232,
+    "actual_media": 5,
+    "distinct_originals": 5,
+    "new_image_gaps": 227,
+    "expected_global_items": 2791,
+    "expected_primary_media_refs": 1356
+  },
+  "five_actual_bindings_originals_and_historical_lineage_checked": [
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/004",
+      "target_uuid": "2b8eacab-e7cb-4979-992b-b5e6cabf2724",
+      "media_uuid": "3eb8a1c9-fbc6-5d2c-8f9b-06a60223bfc5",
+      "original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0"
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/034",
+      "target_uuid": "c90262cd-2b9e-4433-a631-1b49b5a28c86",
+      "media_uuid": "9f3d521b-93cf-5fa0-9437-47ff06fafcd8",
+      "original_sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81"
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/052",
+      "target_uuid": "8272065e-9355-4c0f-9cab-49e2d68a5b58",
+      "media_uuid": "285b20dd-b72c-5a6c-8a26-436fec9a6c24",
+      "original_sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc"
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/126",
+      "target_uuid": "5112f7fe-4bb5-44f3-b3c9-c7a150f09637",
+      "media_uuid": "726f7dd7-ea8a-5acf-92af-6649b9986046",
+      "original_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c"
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/036",
+      "target_uuid": "9cb02433-6b1b-45da-91c5-0e4de193b327",
+      "media_uuid": "91d9a9dd-1cc2-5208-832f-4bec6be84ecd",
+      "original_sha256": "c2d2afe0a5b5a31a7b851e30e5bbf2d04f91c419bcf7ac7b56077c309d4ddd88"
+    }
+  ],
+  "native_source_item_and_baseline_media_binding_exact": true,
+  "final_local_input_receipt_sha256": "b267f491ee825684e38bb23302343a6e67b3a95bf4d361ea6dede9a15978ce1b",
+  "live_HTTP_performed_by_this_review": false,
+  "production_mutations": false,
+  "code_or_bound_inputs_modified": false,
+  "blockers": []
+}

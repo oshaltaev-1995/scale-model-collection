@@ -1,0 +1,17 @@
+{
+  "schema": "MODIMIO_ROOT_AUTHORIZED_BASELINE_SERIES_GRANT_REDACTION_V1",
+  "status": "PASS_REDACTED_IN_PLACE_NO_RAW_COPY",
+  "at_utc": "2026-11-27T16:28:38.750694+00:00",
+  "original_baseline_sha256": "ff09e55b1e252fd6e4256713bfa678892d5d0729d5ef15845c07885181717c6b",
+  "sanitized_baseline_sha256": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+  "series_entries": 10,
+  "removed_logo_url_keys": 10,
+  "removed_nonempty_temporary_grant_values": 10,
+  "replacement_field": "public_logo_present",
+  "all_other_decoded_baseline_values_unchanged": true,
+  "original_claim_signed_urls_persisted_false_was_inaccurate_before_repair": true,
+  "original_grant_bytes_retained_in_new_file": false,
+  "original_item_census_not_rerun": true,
+  "capture_script_sha256": "7591c568218f91635114ab21bdc6906736404f2436bb9e747d394fe9984cf535",
+  "production_mutations": false
+}

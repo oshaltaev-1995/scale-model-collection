@@ -1,0 +1,474 @@
+{
+  "status": "SEALED_FINAL_FIVE_ROOT_APPROVED_EXISTING_NATIVE_IMAGES",
+  "full_publication_plan_sha256": "81cfb4a5bf5dd6537732056381270de30e674c9058dc7cca1618eadbc709f418",
+  "baseline_sha256": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+  "items": [
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/004",
+      "source_issue_key": "LG004",
+      "target_actual_uuid": "2b8eacab-e7cb-4979-992b-b5e6cabf2724",
+      "source_item_id": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+      "source_media_id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+      "source_registered_title": "5337 (бортовой) - хаки/зелёный",
+      "source_original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "upload_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2080-v2.png",
+      "byte_size": 1476399,
+      "native": {
+        "path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2080-v2.png",
+        "sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+        "byte_size": 1476399,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true
+      },
+      "native_lineage": [
+        {
+          "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+          "pointer": "/rows/68/media/0",
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "fields": {
+            "id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+            "original_target": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+            "sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+            "width": 1536,
+            "height": 1024,
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "factual_source_product_url": "https://modimio.ru/store/legendarnye-gruzoviki-sssr-12/legendarnye-gruzoviki-sssr-4-maz5337-74003?catalog_id=74003",
+      "factual_source_html_sha256": "6f131f1f96b701d556511d2457a0f6be1bcd25cf8fdb7d95d231ac6247041e33",
+      "actual_source_photos": [
+        {
+          "observed_url": "https://modimio.ru/upload/icms/images/1024x1024/catalog_gallery/catalog_gallery_1213.jpg?76928260f3a15c1122ac98ae51635ca3",
+          "path": "target-model-extra-facts-only/LG004-observed-photo-3.native",
+          "sha256": "4aa6e7714ba4032dd6832a0717ec5594f3ea45676af5d78abf77d760bfc7c390",
+          "bytes": 69823,
+          "dimensions": [
+            1000,
+            750
+          ],
+          "format": "JPEG",
+          "http_status": 200,
+          "actual_personally_FULL_viewed": false,
+          "role": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT",
+          "FULL_actually_visually_reviewed": true
+        }
+      ],
+      "physical_QA_ru": "Лично FULL просмотрены native H2080 и реальная миниатюра LG004 с правой передней стороны: двухосная ранняя кабина5337, гладкая верхняя передняя панель, три нижних сетчатых секции между круглыми поворотниками, прямоугольные фары в бампере, обычная открытая бортовая платформа, три кабинных габарита. Конфигурация совместима как базовый автомобиль.",
+      "scope_limits_ru": "Окраска/полиграфия и исполнение мелких креплений, досок/петель, нижней подножки/защитной скобы миниатюры не обещаются. Не распространять на позднюю крупную решётку5337 или специальные кузова. Сторонний снимок используется только для фактов, не для ассета/генератора.",
+      "native_FULL_actually_visually_reviewed": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_adopted": true,
+      "status": "ROOT_APPROVED_REUSE_EXISTING_NATIVE",
+      "new_generation_allowed": false,
+      "source_original_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2080-v2.png",
+      "root_FULL_native_and_actual_miniature_viewed_at_utc": "2026-11-27T16:47:56.552413+00:00",
+      "root_review_ru": "FULL: ранняя кабина5337 с тремя нижними сетчатыми секциями, фары в бампере, двухосная открытая бортовая платформа. Принято как иллюстрация базового автомобиля с отличием цвета и мелкого исполнения миниатюры.",
+      "alt_text": "МАЗ-5337, бортовой грузовик с ранней кабиной — иллюстрация базового автомобиля",
+      "source_description": "Существующая собственная иллюстрация OMA VERSTAS; повторно используется исходный PNG без изменения. Окраска и мелкие детали могут отличаться от миниатюры MODIMIO."
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/034",
+      "source_issue_key": "LG034",
+      "target_actual_uuid": "c90262cd-2b9e-4433-a631-1b49b5a28c86",
+      "source_item_id": "9cbe976e-e09f-4b44-96fe-8bbabd467318",
+      "source_media_id": "4fa53b9d-606b-5998-91c9-8fd7e88886d9",
+      "source_registered_title": "КрАЗ-255Б1 бортовой тент - хаки",
+      "source_original_sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81",
+      "upload_path": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H289C-readiness-v2.png",
+      "byte_size": 1635907,
+      "native": {
+        "path": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H289C-readiness-v2.png",
+        "sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81",
+        "byte_size": 1635907,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true
+      },
+      "native_lineage": [
+        {
+          "file": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/live-inventory-final.json",
+          "pointer": "/rows/189/media/0",
+          "file_sha256": "c3cd72b9f4bb12e17422e5fb0e71346ab1674685f3a551e7f3e0312a9aa590cc",
+          "fields": {
+            "id": "4fa53b9d-606b-5998-91c9-8fd7e88886d9",
+            "original_target": "9cbe976e-e09f-4b44-96fe-8bbabd467318",
+            "sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81",
+            "width": 1536,
+            "height": 1024,
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "factual_source_product_url": "https://gruzoviki.modimio.ru/",
+      "factual_source_html_sha256": "ee5f3fe0745096e3153f2fa9f49a5166a521e7419600920b8565ae5122f0c8ed",
+      "actual_source_photos": [
+        {
+          "issue_key": "LG034",
+          "official_source_url": "https://gruzoviki.modimio.ru/",
+          "official_source_html": "official-live/trucks-home-detail.html",
+          "official_source_html_sha256": "ee5f3fe0745096e3153f2fa9f49a5166a521e7419600920b8565ae5122f0c8ed",
+          "observed_photo_url": "https://gruzoviki.modimio.ru/upload/icms/images/574x430/catalog_gallery/catalog_gallery_3365_1607321051.jpg?1524fb5af1f1abca5288528c1b88a128",
+          "role": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT",
+          "actual_personal_visual_review": true,
+          "status": "CAPTURED_PENDING_VISUAL_QA",
+          "http_status": 200,
+          "sha256": "c700e0909911f576df7c0fc04202f39d71dcfd04cf5edfdfa01684cc0f3e8bd7",
+          "path": "source-photo-facts-only/LG034-official-model.native",
+          "bytes": 26470,
+          "dimensions": [
+            573,
+            430
+          ],
+          "format": "JPEG",
+          "FULL_actually_visually_reviewed": true
+        }
+      ],
+      "physical_QA_ru": "Лично FULL просмотрены native H289C и реальная миниатюра LG034. Трёхосный капотный КрАЗ255Б1, отдельные круглые фары в передних крыльях, узкая вертикальная решётка, близкая компоновка боковых жалюзи, три кабинных габарита, высокий обычный глухой тент и крупные внедорожные колёса. Основная кабина/ходовая/тип кузова совместимы как base_vehicle.",
+      "scope_limits_ru": "Не обещаются точная окраска/маркировки, форма складок тента и мелкая светотехника/крепёж. На native явно красный огнетушитель за кабиной, на данной стороне миниатюры он не различим: требуется root оценка допустимости generic исполнения; не заявляю доказанное отсутствие этого элемента на реальном прототипе. Не распространять на тягач, лесовоз, экскаватор.",
+      "native_FULL_actually_visually_reviewed": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_adopted": true,
+      "status": "ROOT_APPROVED_REUSE_EXISTING_NATIVE",
+      "new_generation_allowed": false,
+      "source_original_path": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H289C-readiness-v2.png",
+      "root_FULL_native_and_actual_miniature_viewed_at_utc": "2026-11-27T16:57:41.119688+00:00",
+      "root_review_ru": "FULL: кабина, вертикальная решётка, одиночные фары в крыльях, три оси с широкими одиночными шинами и тентованный грузовой кузов совпадают по типу КрАЗ-255Б1. Дополнительный малый огнетушитель и окраска не обещают точность исполнения миниатюры.",
+      "alt_text": "КрАЗ-255Б1 с тентованным грузовым кузовом — иллюстрация базового автомобиля",
+      "source_description": "Существующая собственная иллюстрация OMA VERSTAS, повторно использован исходный PNG. Окраска и мелкие детали исполнения могут отличаться от миниатюры MODIMIO."
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/052",
+      "source_issue_key": "LG052",
+      "target_actual_uuid": "8272065e-9355-4c0f-9cab-49e2d68a5b58",
+      "source_item_id": "ed115fb6-6f5f-419c-b93c-318eef2a3ebc",
+      "source_media_id": "a9970fba-9e80-5b7b-ad9c-a1d461135214",
+      "source_registered_title": "63А высокий борт, хаки, матовый",
+      "source_original_sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc",
+      "upload_path": "artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/mechanical5/H2621/masters/NAP-H2621-recovery3.png",
+      "byte_size": 1431750,
+      "native": {
+        "path": "artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/mechanical5/H2621/masters/NAP-H2621-recovery3.png",
+        "sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc",
+        "byte_size": 1431750,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true
+      },
+      "native_lineage": [
+        {
+          "file": "artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/ownnap-inventory/pre-pub-H921-v2/all-nap-inventory-before.json",
+          "pointer": "/rows/136/media/2",
+          "file_sha256": "4b1373734a08af3699302d6a960ce04dfb975efc68682c78cb6489f03169c354",
+          "fields": {
+            "id": "a9970fba-9e80-5b7b-ad9c-a1d461135214",
+            "original_target": "ed115fb6-6f5f-419c-b93c-318eef2a3ebc",
+            "sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc",
+            "width": 1536,
+            "height": 1024,
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "factual_source_product_url": "https://modimio.ru/store/legendarnye-gruzoviki-sssr-12/legendarnye-gruzoviki-sssr-52-63-89805?catalog_id=89805",
+      "factual_source_html_sha256": "c99e476e2cd2082d689924703b145cb97d752eaaaa932c1a6698c52749a7b2da",
+      "actual_source_photos": [
+        {
+          "issue_key": "LG052",
+          "official_source_url": "https://modimio.ru/store/legendarnye-gruzoviki-sssr-12/legendarnye-gruzoviki-sssr-52-63-89805?catalog_id=89805",
+          "official_source_html": "official-live/LG052-detail.html",
+          "official_source_html_sha256": "c99e476e2cd2082d689924703b145cb97d752eaaaa932c1a6698c52749a7b2da",
+          "observed_photo_url": "https://modimio.ru/upload/icms/images/1024x1024/catalog_gallery/catalog_gallery_122686_1636954833.jpg?666ff398a3c1b09346b74dc3cb051ebe",
+          "role": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT",
+          "actual_personal_visual_review": true,
+          "status": "CAPTURED_PENDING_VISUAL_QA",
+          "http_status": 200,
+          "sha256": "e4f1166ee6145cf7f7a7b60d8e094fd08698d80d48dcaa2e9feb357c8ffb2e04",
+          "path": "source-photo-facts-only/LG052-official-model.native",
+          "bytes": 57491,
+          "dimensions": [
+            1000,
+            750
+          ],
+          "format": "JPEG",
+          "FULL_actually_visually_reviewed": true
+        }
+      ],
+      "physical_QA_ru": "Лично FULL просмотрены native H2621 и реальная миниатюра LG052. Двухосный капотный ГАЗ63, раздельное лобовое стекло, круглые фары в крыльях, открытые высокие решётчатые деревянные борта, внедорожные шины. Основная конфигурация совместима как base_vehicle.",
+      "scope_limits_ru": "У native четыре открытых горизонтальных промежутка/реек выше сплошного низа, у миниатюры три; количество досок и форма мелких зеркал/габаритов не обещаются, но root должен принять эту границу generic исполнения. Историческая подпись донора63А не переносится в новую карточку63; скрытая лебёдка/модификация не утверждается. Окраска/печать не обещаются.",
+      "native_FULL_actually_visually_reviewed": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_adopted": true,
+      "status": "ROOT_APPROVED_REUSE_EXISTING_NATIVE",
+      "new_generation_allowed": false,
+      "source_original_path": "artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/mechanical5/H2621/masters/NAP-H2621-recovery3.png",
+      "root_FULL_native_and_actual_miniature_viewed_at_utc": "2026-11-27T16:57:41.119978+00:00",
+      "root_review_ru": "FULL: ГАЗ-63 с двухосной полноприводной ходовой, округлой кабиной и высокой открытой решётчатой платформой. Число горизонтальных планок отличается (native4, miniature3); принято для базового автомобиля без точности заводского исполнения борта.",
+      "alt_text": "ГАЗ-63 с высокой открытой бортовой платформой — иллюстрация базового автомобиля",
+      "source_description": "Существующая собственная иллюстрация OMA VERSTAS, повторно использован исходный PNG. Окраска и мелкие детали исполнения могут отличаться от миниатюры MODIMIO."
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/126",
+      "source_issue_key": "LG126",
+      "target_actual_uuid": "5112f7fe-4bb5-44f3-b3c9-c7a150f09637",
+      "source_item_id": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+      "source_media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+      "source_registered_title": "5551 самосвал - серый/жёлтый",
+      "source_original_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+      "upload_path": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+      "byte_size": 1466920,
+      "native": {
+        "path": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+        "sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+        "byte_size": 1466920,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true
+      },
+      "native_lineage": [
+        {
+          "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+          "pointer": "/rows/300/media/1",
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "fields": {
+            "id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+            "original_target": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+            "sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+            "width": 1536,
+            "height": 1024,
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "factual_source_product_url": "https://modimio.ru/store/legendarnye-gruzoviki-sssr-12/legendarnye-gruzoviki-sssr-126-maz-5551-667537?catalog_id=667537",
+      "factual_source_html_sha256": "3418b37b9437f105905fbefbfc2ea777f6d469bf9d76215dc764d26fde854e57",
+      "actual_source_photos": [
+        {
+          "observed_photo_url": "https://modimio.ru/upload/icms/images/1024x1024/catalog_gallery/catalog_gallery_535551_1788959448.jpg?8b5056b7cb8d67bb9ce975db6db59952",
+          "path": "target-model-extra-facts-only/LG126-observed-photo-8.native",
+          "sha256": "1b14db5ec4cb4d5910f55bb0972cc6809dfc85c5d75cec2620db3d406c1f23b9",
+          "dimensions": [
+            1024,
+            768
+          ],
+          "role": "FACTS_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT",
+          "actualFULLviewed": false,
+          "FULL_actually_visually_reviewed": true
+        },
+        {
+          "observed_photo_url": "https://modimio.ru/upload/icms/images/1024x1024/catalog_gallery/catalog_gallery_535552_1788959448.jpg?036de36fb9d87b66181eff0cd18f4e7a",
+          "path": "target-model-extra-facts-only/LG126-observed-photo-9.native",
+          "sha256": "cc9d5a44806edf2c7c9999b841aeebd9beba12cf0580a801d44015bc31bbff89",
+          "dimensions": [
+            1024,
+            768
+          ],
+          "role": "FACTS_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT",
+          "actualFULLviewed": false,
+          "FULL_actually_visually_reviewed": true
+        },
+        {
+          "observed_url": "https://modimio.ru/upload/icms/images/1024x1024/catalog_gallery/catalog_gallery_535553_1788959453.jpg?d65c72a1462ed55f1356b1ba37675609",
+          "path": "target-model-extra-facts-only/LG126-observed-photo-10.native",
+          "sha256": "c9073424a1f2d876c86c9b73cb8c7dea0367f15276139b868422c982276b5ac2",
+          "bytes": 80725,
+          "dimensions": [
+            1024,
+            768
+          ],
+          "format": "JPEG",
+          "actual_personally_FULL_viewed": false,
+          "FULL_actually_visually_reviewed": true,
+          "role": "FACTS_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "physical_QA_ru": "FULL просмотрены H7040v5 и actual LG126 front/rear views8/9/10. Поздний двухосный MAZ5551, цельное широкое лобовое стекло, большая чёрная решётка с горизонтальными полосами/центральным значком, прямоугольные фары в бампере, короткая самосвальная платформа с двумя продольными рёбрами и задним шарнирным бортом, обычные перфорированные диски. Совместимо как базовый автомобиль.",
+      "scope_limits_ru": "Цвет/полиграфия не обещаются. На native три стеклоочистителя против двух на миниатюре, отсутствуют её три малых крышевых габарита, рисунок шин/мелкие крепления отличается; это явно передано root для границы generic исполнения. Не переносить на ранний5551 с трёхсекционной передней решёткой и круглымі поворотниками.",
+      "native_FULL_actually_visually_reviewed": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_adopted": true,
+      "status": "ROOT_APPROVED_REUSE_EXISTING_NATIVE",
+      "new_generation_allowed": false,
+      "source_original_path": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+      "root_FULL_native_and_actual_miniature_viewed_at_utc": "2026-11-27T17:03:17.363559+00:00",
+      "root_review_ru": "FULL: поздняя крупная горизонтальная решётка и бампер, две оси и короткий самосвальный кузов с двумя продольными рёбрами соответствуют базовой конфигурации. Число дворников и малые крышевые габариты отличаются; мелкое исполнение миниатюры не обещается.",
+      "alt_text": "МАЗ-5551, самосвал с поздней кабиной — иллюстрация базового автомобиля",
+      "source_description": "Существующая собственная иллюстрация OMA VERSTAS, повторно использован исходный PNG. Окраска, мелкие световые приборы, дворники и другие детали исполнения могут отличаться от миниатюры MODIMIO."
+    },
+    {
+      "candidate_id": "MODIMIO/TRUCK-MAIN/036",
+      "source_issue_key": "LG036",
+      "target_actual_uuid": "9cb02433-6b1b-45da-91c5-0e4de193b327",
+      "source_item_id": "dd41987f-b13d-40e2-9c82-ab904ef75e6e",
+      "source_media_id": "8cf283f4-de9f-5028-95d9-44f4aec87bae",
+      "source_registered_title": "самосвал 510 (1962)",
+      "source_original_sha256": "c2d2afe0a5b5a31a7b851e30e5bbf2d04f91c419bcf7ac7b56077c309d4ddd88",
+      "upload_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H982-readiness-v2.png",
+      "byte_size": 1436881,
+      "native": {
+        "path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H982-readiness-v2.png",
+        "sha256": "c2d2afe0a5b5a31a7b851e30e5bbf2d04f91c419bcf7ac7b56077c309d4ddd88",
+        "byte_size": 1436881,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "native_lineage": [
+        {
+          "file": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/publication-guards-v2-draft/b1b47af9-effd-408d-accb-98991f4c2c95-20261119T114506232359Z-snapshot.json",
+          "pointer": "/rows/143/media/0",
+          "file_sha256": "1c5262667629d6863bb4c1f430acaa29b727078b24fa8f08ad454a2db3ee832a",
+          "fields": {
+            "id": "8cf283f4-de9f-5028-95d9-44f4aec87bae",
+            "original_target": "dd41987f-b13d-40e2-9c82-ab904ef75e6e",
+            "sha256": "c2d2afe0a5b5a31a7b851e30e5bbf2d04f91c419bcf7ac7b56077c309d4ddd88",
+            "width": 1536,
+            "height": 1024,
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "factual_source_product_url": "https://gruzoviki.modimio.ru/",
+      "factual_source_html_sha256": "ee5f3fe0745096e3153f2fa9f49a5166a521e7419600920b8565ae5122f0c8ed",
+      "actual_source_photos": [
+        {
+          "issue_key": "LG036",
+          "official_source_url": "https://gruzoviki.modimio.ru/",
+          "official_source_html": "official-live/trucks-home-detail.html",
+          "official_source_html_sha256": "ee5f3fe0745096e3153f2fa9f49a5166a521e7419600920b8565ae5122f0c8ed",
+          "observed_photo_url": "https://gruzoviki.modimio.ru/upload/icms/images/574x430/catalog_gallery/catalog_gallery_3481_1609331332.jpg?58719198c71825de4f06733074404f6b",
+          "role": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT",
+          "actual_personal_visual_review": false,
+          "status": "CAPTURED_PENDING_VISUAL_QA",
+          "http_status": 200,
+          "sha256": "dfb6fd20796573e206f018e66cd14ad98df94f7dab1882e252b8ed027c3d06fa",
+          "path": "source-photo-facts-only/LG036-official-model.native",
+          "bytes": 24087,
+          "dimensions": [
+            573,
+            430
+          ],
+          "format": "JPEG",
+          "FULL_actually_visually_reviewed": true
+        }
+      ],
+      "physical_QA_ru": "FULL просмотрены H982v2 и actual LG036. Двухосный экспериментальный MAZ510 с одиночной узкой смещённой кабиной/одним ветровым стеклом, наклонной закрытой боковой передней частью, низкими круглыми фарами, короткой прямоугольной самосвальной платформой с высоким защитным козырьком. Такая общая физическая конфигурация совместима как base_vehicle.",
+      "scope_limits_ru": "Native четыре боковых поля платформы против пяти на actual и более крупный блочный протектор вместо дорожного рисунка модели; точное исполнение шин, количество рёбер/креплений и окраска не обещаются. Это конкретный предел для root FULL решения, не автоматически принятая только цветовая разница. Не переносить на 510Б с иной одноосной кабиной/кузовом без QA.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_adopted": true,
+      "status": "ROOT_APPROVED_REUSE_EXISTING_NATIVE",
+      "new_generation_allowed": false,
+      "native_FULL_actually_visually_reviewed": true,
+      "source_original_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H982-readiness-v2.png",
+      "root_FULL_native_and_actual_miniature_viewed_at_utc": "2026-11-27T17:06:03.500268+00:00",
+      "root_review_ru": "FULL: опытный двухосный самосвал МАЗ-510 с узкой смещённой одноместной кабиной, низким моторным отсеком и короткой опрокидывающейся платформой. Окраска, рисунок шин и число/исполнение полей борта не обещают точность миниатюры.",
+      "alt_text": "МАЗ-510, самосвал с одноместной кабиной — иллюстрация базового автомобиля",
+      "source_description": "Существующая собственная иллюстрация OMA VERSTAS, повторно использован исходный PNG. Окраска, рисунок шин и мелкие детали исполнения кузова могут отличаться от миниатюры MODIMIO."
+    }
+  ],
+  "executed_media_batches": [
+    {
+      "file": "media-plan-batch-01.json",
+      "sha256": "93b559aa8b316349a6bc1ac3a463fc06a1b6ad74f2d4509d5240b81097680b8e",
+      "count": 1
+    },
+    {
+      "file": "media-plan-batch-02.json",
+      "sha256": "fe63625ddba1b51f086e3de6f1ac2c2ddde4929f7ade615982aa7dffa7edf2a5",
+      "count": 2
+    },
+    {
+      "file": "media-plan-batch-03.json",
+      "sha256": "3623a4f41c976f675dfe6bb32aec937cbe21bf8732acd02b777cda20478a0d07",
+      "count": 1
+    },
+    {
+      "file": "media-plan-batch-04.json",
+      "sha256": "ee5c1f5f7359c69dab91e24aa594bb0296e45958066d213875ed3374bc0d3067",
+      "count": 1
+    }
+  ],
+  "count": 5,
+  "unique_originals": 5,
+  "image_gaps": 227,
+  "generation_calls": 0,
+  "scope_limit": "Specific FULL root-reviewed target miniature/native pairs. Colour and disclosed small execution differences allowed; finite donor search is not exhaustive catalogue cross-product QA."
+}

@@ -1,0 +1,3652 @@
+{
+  "schema": "MODIMIO_FUTURE_IMAGE_GROUP_MAPPING_V1",
+  "at_utc": "2026-11-27T17:10:26.662252+00:00",
+  "baseline_sha256": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+  "publication_plan_sha256": "81cfb4a5bf5dd6537732056381270de30e674c9058dc7cca1618eadbc709f418",
+  "native_pool_sha256": "65049121ad4e700d69c89b07bffb0adc87d7b3ac1187707c7ad80d92d2452af7",
+  "root_sealed_media_batches": {
+    "media-plan-batch-01.json": "93b559aa8b316349a6bc1ac3a463fc06a1b6ad74f2d4509d5240b81097680b8e",
+    "media-plan-batch-02.json": "fe63625ddba1b51f086e3de6f1ac2c2ddde4929f7ade615982aa7dffa7edf2a5",
+    "media-plan-batch-03.json": "3623a4f41c976f675dfe6bb32aec937cbe21bf8732acd02b777cda20478a0d07",
+    "media-plan-batch-04.json": "ee5c1f5f7359c69dab91e24aa594bb0296e45958066d213875ed3374bc0d3067"
+  },
+  "gap_cards": 227,
+  "group_count": 227,
+  "groups": [
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG001",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/001"
+      ],
+      "source_issue_keys": [
+        "LG001"
+      ],
+      "target_actual_uuids": [
+        "367ec3d7-31ad-4ad4-8255-f59b661de951"
+      ],
+      "prototype_model": "ATs-40(131)-137",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG002",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/002"
+      ],
+      "source_issue_keys": [
+        "LG002"
+      ],
+      "target_actual_uuids": [
+        "540f12f5-8792-4137-a723-d340319d5c7f"
+      ],
+      "prototype_model": "ZIL-MMZ-4502",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG003",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/003"
+      ],
+      "source_issue_keys": [
+        "LG003"
+      ],
+      "target_actual_uuids": [
+        "748d8a2d-9748-48eb-bcf7-c7344eb253d7"
+      ],
+      "prototype_model": "K-66",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG005",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/005"
+      ],
+      "source_issue_keys": [
+        "LG005"
+      ],
+      "target_actual_uuids": [
+        "39746713-46e8-450b-9dbf-ae25a27dc801"
+      ],
+      "prototype_model": "KO-520",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG006",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/006"
+      ],
+      "source_issue_keys": [
+        "LG006"
+      ],
+      "target_actual_uuids": [
+        "7c0c6aab-fed5-41a3-8b7b-ce9c08f22dc1"
+      ],
+      "prototype_model": "ATs-9-5320",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG007",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/007"
+      ],
+      "source_issue_keys": [
+        "LG007"
+      ],
+      "target_actual_uuids": [
+        "04597969-78d5-4347-9fd9-3dd02cd65773"
+      ],
+      "prototype_model": "KAZ-608",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG008",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/008"
+      ],
+      "source_issue_keys": [
+        "LG008"
+      ],
+      "target_actual_uuids": [
+        "8a472afa-fe5a-4df3-a278-ce77532c5f69"
+      ],
+      "prototype_model": "ZIL-131NV",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG009",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/009"
+      ],
+      "source_issue_keys": [
+        "LG009"
+      ],
+      "target_actual_uuids": [
+        "13d00427-6edf-4b18-a4e9-78569e6581c4"
+      ],
+      "prototype_model": "AT-2 (157K)-TA",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG010",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/010"
+      ],
+      "source_issue_keys": [
+        "LG010"
+      ],
+      "target_actual_uuids": [
+        "b564dc31-89c1-4e53-b904-ec4220700ab4"
+      ],
+      "prototype_model": "TZ-5-375",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG011",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/011"
+      ],
+      "source_issue_keys": [
+        "LG011"
+      ],
+      "target_actual_uuids": [
+        "68f00222-ec60-4b46-b31b-c0101415ab29"
+      ],
+      "prototype_model": "VSZ-66",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG012",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/012"
+      ],
+      "source_issue_keys": [
+        "LG012"
+      ],
+      "target_actual_uuids": [
+        "eafc102a-d64d-427a-ae8e-a13d218c995f"
+      ],
+      "prototype_model": "ATsPT-3,3",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG013",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/013"
+      ],
+      "source_issue_keys": [
+        "LG013"
+      ],
+      "target_actual_uuids": [
+        "fa783423-f45c-4655-882d-2c3ac6d354bf"
+      ],
+      "prototype_model": "KrAZ-214",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG014",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/014"
+      ],
+      "source_issue_keys": [
+        "LG014"
+      ],
+      "target_actual_uuids": [
+        "e5a45ea6-a572-461c-b16d-d8ecb10563b2"
+      ],
+      "prototype_model": "APA-35-2",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG015",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/015"
+      ],
+      "source_issue_keys": [
+        "LG015"
+      ],
+      "target_actual_uuids": [
+        "05ec37b4-3004-446b-9e3b-280bd7a7fe71"
+      ],
+      "prototype_model": "ZSK-10,0",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG016",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/016"
+      ],
+      "source_issue_keys": [
+        "LG016"
+      ],
+      "target_actual_uuids": [
+        "6830fa58-4732-43b9-96fd-6c3acc145932"
+      ],
+      "prototype_model": "ZIL-4333",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG017",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/017"
+      ],
+      "source_issue_keys": [
+        "LG017"
+      ],
+      "target_actual_uuids": [
+        "cf1b416e-c4a2-415b-8809-7e1ba53e34da"
+      ],
+      "prototype_model": "ZIS-6",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG018",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/018"
+      ],
+      "source_issue_keys": [
+        "LG018"
+      ],
+      "target_actual_uuids": [
+        "c74f19a5-388e-4333-93d2-0f1b7d0ffe7d"
+      ],
+      "prototype_model": "MAZ-503B",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG019",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/019"
+      ],
+      "source_issue_keys": [
+        "LG019"
+      ],
+      "target_actual_uuids": [
+        "db606ece-ee7e-4d9d-be5b-87cb4a46a9ce"
+      ],
+      "prototype_model": "ATs-30(66)-146",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG020",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/020"
+      ],
+      "source_issue_keys": [
+        "LG020"
+      ],
+      "target_actual_uuids": [
+        "d0f191d8-870a-464a-9208-afced8deee58"
+      ],
+      "prototype_model": "MAZ-5335",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG021",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/021"
+      ],
+      "source_issue_keys": [
+        "LG021"
+      ],
+      "target_actual_uuids": [
+        "b482cc4e-7009-4248-9d9a-a44b2d5d6df1"
+      ],
+      "prototype_model": "KO-503V (GAZ-3307)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG022",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/022"
+      ],
+      "source_issue_keys": [
+        "LG022"
+      ],
+      "target_actual_uuids": [
+        "9f8add95-e5f4-445e-b7ab-c432c23e75fd"
+      ],
+      "prototype_model": "KrAZ-6322",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG023",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/023"
+      ],
+      "source_issue_keys": [
+        "LG023"
+      ],
+      "target_actual_uuids": [
+        "2afd0161-8e36-4571-9ac9-7066d3169c96"
+      ],
+      "prototype_model": "YaAZ-210",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG024",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/024"
+      ],
+      "source_issue_keys": [
+        "LG024"
+      ],
+      "target_actual_uuids": [
+        "556e3aa7-e521-475e-9951-bc655541e3ce"
+      ],
+      "prototype_model": "ZIL-MMZ-4505",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG025",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/025"
+      ],
+      "source_issue_keys": [
+        "LG025"
+      ],
+      "target_actual_uuids": [
+        "1ace19a6-4245-4641-906a-b22c07222d11"
+      ],
+      "prototype_model": "GZSA-3711 (GAZ-53A)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG026",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/026"
+      ],
+      "source_issue_keys": [
+        "LG026"
+      ],
+      "target_actual_uuids": [
+        "a6e7889e-4315-4633-972c-afd742515564"
+      ],
+      "prototype_model": "MAZ-6422",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG027",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/027"
+      ],
+      "source_issue_keys": [
+        "LG027"
+      ],
+      "target_actual_uuids": [
+        "1f7a2bbb-8bc9-44ab-a859-03e0befb6e03"
+      ],
+      "prototype_model": "K4320",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG028",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/028"
+      ],
+      "source_issue_keys": [
+        "LG028"
+      ],
+      "target_actual_uuids": [
+        "56c423b6-a0ac-451d-af2f-1c799085603a"
+      ],
+      "prototype_model": "ZIL-133G1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG029",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/029"
+      ],
+      "source_issue_keys": [
+        "LG029"
+      ],
+      "target_actual_uuids": [
+        "d422cfc1-002a-45af-8d59-d3aa574a6a9a"
+      ],
+      "prototype_model": "MAZ-520",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG030",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/030"
+      ],
+      "source_issue_keys": [
+        "LG030"
+      ],
+      "target_actual_uuids": [
+        "06a09bdc-22c1-4d25-b690-5b6099417f8b"
+      ],
+      "prototype_model": "ATZ-4,4-131",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG031",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/031"
+      ],
+      "source_issue_keys": [
+        "LG031"
+      ],
+      "target_actual_uuids": [
+        "08486806-ab5c-45a3-a45f-cdb3edf088e1"
+      ],
+      "prototype_model": "KAZ-608V",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG032",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/032"
+      ],
+      "source_issue_keys": [
+        "LG032"
+      ],
+      "target_actual_uuids": [
+        "8e15f22e-578b-477b-b465-dc36030183c3"
+      ],
+      "prototype_model": "ZIL-MMZ-2502",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG033",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/033"
+      ],
+      "source_issue_keys": [
+        "LG033"
+      ],
+      "target_actual_uuids": [
+        "bcb7a532-d0d8-482c-ac32-bb061d93392c"
+      ],
+      "prototype_model": "D-251",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG035",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/035"
+      ],
+      "source_issue_keys": [
+        "LG035"
+      ],
+      "target_actual_uuids": [
+        "2cbc01c0-662a-4c96-8510-6b4e0c299d1e"
+      ],
+      "prototype_model": "YaAZ-205",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG037",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/037"
+      ],
+      "source_issue_keys": [
+        "LG037"
+      ],
+      "target_actual_uuids": [
+        "ee800079-3656-46ba-8eda-3355c674b94d"
+      ],
+      "prototype_model": "ZIL-130G-AZ",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG038",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/038"
+      ],
+      "source_issue_keys": [
+        "LG038"
+      ],
+      "target_actual_uuids": [
+        "b57994a0-ac6f-4105-90b7-ce37b3af8a14"
+      ],
+      "prototype_model": "ZIL-MMZ-4508",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG039",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/039"
+      ],
+      "source_issue_keys": [
+        "LG039"
+      ],
+      "target_actual_uuids": [
+        "232e77ee-f70a-4fcc-a292-59c928267068"
+      ],
+      "prototype_model": "MAZ-505",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG040",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/040"
+      ],
+      "source_issue_keys": [
+        "LG040"
+      ],
+      "target_actual_uuids": [
+        "a2d4d846-3a26-4d01-96a3-d5d44d5c8ba5"
+      ],
+      "prototype_model": "YaAZ-210G",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG041",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/041"
+      ],
+      "source_issue_keys": [
+        "LG041"
+      ],
+      "target_actual_uuids": [
+        "697263c6-3570-4756-99ef-93e834e14f51"
+      ],
+      "prototype_model": "ZIL-133GYa",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG042",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/042"
+      ],
+      "source_issue_keys": [
+        "LG042"
+      ],
+      "target_actual_uuids": [
+        "350be7eb-17da-4e34-95c6-5c05f5ad9152"
+      ],
+      "prototype_model": "GZSA-893A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG043",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/043"
+      ],
+      "source_issue_keys": [
+        "LG043"
+      ],
+      "target_actual_uuids": [
+        "924c8173-3873-4bf1-a201-47589113fb6b"
+      ],
+      "prototype_model": "ZIS-MMZ-05",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG044",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/044"
+      ],
+      "source_issue_keys": [
+        "LG044"
+      ],
+      "target_actual_uuids": [
+        "fd5e6b4c-17b3-4774-b861-87fbe3d5751e"
+      ],
+      "prototype_model": "AMUR-53131",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG045",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/045"
+      ],
+      "source_issue_keys": [
+        "LG045"
+      ],
+      "target_actual_uuids": [
+        "f246e86d-eaa0-4b95-b989-17dce0e385b0"
+      ],
+      "prototype_model": "MAZ-509",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG046",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/046"
+      ],
+      "source_issue_keys": [
+        "LG046"
+      ],
+      "target_actual_uuids": [
+        "1af6ee3e-fa58-4f0f-8ad5-080f177666dc"
+      ],
+      "prototype_model": "KrAZ-222",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG047",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/047"
+      ],
+      "source_issue_keys": [
+        "LG047"
+      ],
+      "target_actual_uuids": [
+        "2378b154-c0c9-42bb-b2e8-fc0afd04096c"
+      ],
+      "prototype_model": "KO-431 (ZIL-130)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG048",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/048"
+      ],
+      "source_issue_keys": [
+        "LG048"
+      ],
+      "target_actual_uuids": [
+        "3cfdadbe-74f7-48a7-975d-81a7ac6824ba"
+      ],
+      "prototype_model": "ZIS-MMZ-585",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG049",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/049"
+      ],
+      "source_issue_keys": [
+        "LG049"
+      ],
+      "target_actual_uuids": [
+        "c212249e-db35-4e58-9f35-9c7d6102d7b4"
+      ],
+      "prototype_model": "ZIL-131 “Grad-1”",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG050",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/050"
+      ],
+      "source_issue_keys": [
+        "LG050"
+      ],
+      "target_actual_uuids": [
+        "4dfbbced-60fe-4635-964c-127e5ae1d7f1"
+      ],
+      "prototype_model": "KrAZ-6510",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG051",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/051"
+      ],
+      "source_issue_keys": [
+        "LG051"
+      ],
+      "target_actual_uuids": [
+        "3f075561-6f6f-44e9-a2f4-f3f9be2a4aea"
+      ],
+      "prototype_model": "D-470",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG053",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/053"
+      ],
+      "source_issue_keys": [
+        "LG053"
+      ],
+      "target_actual_uuids": [
+        "6508e8ab-0de5-4a74-94b6-448fe7a2e2e6"
+      ],
+      "prototype_model": "ASM (ZIS-5)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG054",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/054"
+      ],
+      "source_issue_keys": [
+        "LG054"
+      ],
+      "target_actual_uuids": [
+        "8a0b9353-296b-4677-8327-d42399b026a9"
+      ],
+      "prototype_model": "KrAZ-255L1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG055",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/055"
+      ],
+      "source_issue_keys": [
+        "LG055"
+      ],
+      "target_actual_uuids": [
+        "35a1cc47-586f-482d-925f-cc99f6379a1e"
+      ],
+      "prototype_model": "APM-90M (ZIL-130)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG056",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/056"
+      ],
+      "source_issue_keys": [
+        "LG056"
+      ],
+      "target_actual_uuids": [
+        "0a530059-cd25-48cf-8751-aae01e8bbe3e"
+      ],
+      "prototype_model": "MAZ-515",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG057",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/057"
+      ],
+      "source_issue_keys": [
+        "LG057"
+      ],
+      "target_actual_uuids": [
+        "96de421a-2803-42b4-9eca-89d43f821d98"
+      ],
+      "prototype_model": "UralZIS-355M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG058",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/058"
+      ],
+      "source_issue_keys": [
+        "LG058"
+      ],
+      "target_actual_uuids": [
+        "1cc0c377-879f-4a22-ad06-f09b25eaad2d"
+      ],
+      "prototype_model": "KrAZ-251B",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG059",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/059"
+      ],
+      "source_issue_keys": [
+        "LG059"
+      ],
+      "target_actual_uuids": [
+        "79935995-22b3-4bf4-a8d2-0a757971e49f"
+      ],
+      "prototype_model": "KSP-2001",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG060",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/060"
+      ],
+      "source_issue_keys": [
+        "LG060"
+      ],
+      "target_actual_uuids": [
+        "7189ec87-48d1-41f5-ab50-8d6594206147"
+      ],
+      "prototype_model": "ATs-8-500A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG061",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/061"
+      ],
+      "source_issue_keys": [
+        "LG061"
+      ],
+      "target_actual_uuids": [
+        "7371c11c-3cb5-4dc4-98ef-7d73bc86623f"
+      ],
+      "prototype_model": "ZIL-133G40",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG062",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/062"
+      ],
+      "source_issue_keys": [
+        "LG062"
+      ],
+      "target_actual_uuids": [
+        "fdb2f358-c556-40d8-a731-f127fddde48b"
+      ],
+      "prototype_model": "MAZ-200D",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG063",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/063"
+      ],
+      "source_issue_keys": [
+        "LG063"
+      ],
+      "target_actual_uuids": [
+        "f4c7ab05-f738-4e4f-a93c-5347f8739884"
+      ],
+      "prototype_model": "KrAZ-250",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG064",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/064"
+      ],
+      "source_issue_keys": [
+        "LG064"
+      ],
+      "target_actual_uuids": [
+        "c508edc4-0c21-405f-abe0-5a73806be125"
+      ],
+      "prototype_model": "ZIL-UAMZ-4505",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG065",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/065"
+      ],
+      "source_issue_keys": [
+        "LG065"
+      ],
+      "target_actual_uuids": [
+        "4c8a70bd-dd6a-4156-a4d3-535671a0ab64"
+      ],
+      "prototype_model": "GAZ-51A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG066",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/066"
+      ],
+      "source_issue_keys": [
+        "LG066"
+      ],
+      "target_actual_uuids": [
+        "186ee369-86b0-4068-b6a7-164088e33eff"
+      ],
+      "prototype_model": "Studebaker US6 U3",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG067",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/067"
+      ],
+      "source_issue_keys": [
+        "LG067"
+      ],
+      "target_actual_uuids": [
+        "d58c8490-b86c-41c7-9105-e2417c652470"
+      ],
+      "prototype_model": "KrAZ-257",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG068",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/068"
+      ],
+      "source_issue_keys": [
+        "LG068"
+      ],
+      "target_actual_uuids": [
+        "2ca0a2c3-4375-421e-af83-7bf49b74c115"
+      ],
+      "prototype_model": "GZSA-3704",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG069",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/069"
+      ],
+      "source_issue_keys": [
+        "LG069"
+      ],
+      "target_actual_uuids": [
+        "2f0007b8-2123-4c71-b1ef-5a0dbae1c028"
+      ],
+      "prototype_model": "ARS-14 (ZIL-131)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG070",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/070"
+      ],
+      "source_issue_keys": [
+        "LG070"
+      ],
+      "target_actual_uuids": [
+        "f6564dbf-abb4-4086-8f55-200f1e34824d"
+      ],
+      "prototype_model": "KAZ-608V",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG071",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/071"
+      ],
+      "source_issue_keys": [
+        "LG071"
+      ],
+      "target_actual_uuids": [
+        "9397210f-a786-4a7c-8121-500605b4f9d2"
+      ],
+      "prototype_model": "ZIL-130GU",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG072",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/072"
+      ],
+      "source_issue_keys": [
+        "LG072"
+      ],
+      "target_actual_uuids": [
+        "dbfb37d1-8e74-4b29-a685-9e53f2633b42"
+      ],
+      "prototype_model": "MAZ-5432",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG073",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/073"
+      ],
+      "source_issue_keys": [
+        "LG073"
+      ],
+      "target_actual_uuids": [
+        "f933b6dd-8bbb-4fc8-b41d-3e4e2621f46b"
+      ],
+      "prototype_model": "KrAZ-6437",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG074",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/074"
+      ],
+      "source_issue_keys": [
+        "LG074"
+      ],
+      "target_actual_uuids": [
+        "9c8e21e5-5bc8-4cd7-8525-9a1e7e81b9d4"
+      ],
+      "prototype_model": "KUNG-1 (ZIS-151)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG075",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/075"
+      ],
+      "source_issue_keys": [
+        "LG075"
+      ],
+      "target_actual_uuids": [
+        "8b388679-1d2a-456a-b235-c5baddc26879"
+      ],
+      "prototype_model": "ATsPT-1,8 (GAZ-51A)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG076",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/076"
+      ],
+      "source_issue_keys": [
+        "LG076"
+      ],
+      "target_actual_uuids": [
+        "4c17c0f9-73c6-4155-95e2-249bfe3252f5"
+      ],
+      "prototype_model": "MAZ-511",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG077",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/077"
+      ],
+      "source_issue_keys": [
+        "LG077"
+      ],
+      "target_actual_uuids": [
+        "e1e7f382-445c-4441-ac30-e9847161b351"
+      ],
+      "prototype_model": "TS-3964",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG078",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/078"
+      ],
+      "source_issue_keys": [
+        "LG078"
+      ],
+      "target_actual_uuids": [
+        "14622bd4-8757-4b0d-9b8c-5d96efc9c398"
+      ],
+      "prototype_model": "ATsM-4-150",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG079",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/079"
+      ],
+      "source_issue_keys": [
+        "LG079"
+      ],
+      "target_actual_uuids": [
+        "9482d2e4-8a6d-4949-83ff-33e8d641977d"
+      ],
+      "prototype_model": "KrAZ-255V",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG080",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/080"
+      ],
+      "source_issue_keys": [
+        "LG080"
+      ],
+      "target_actual_uuids": [
+        "2b0cf7a5-0a92-4738-8730-3e28fb8288dc"
+      ],
+      "prototype_model": "TZ-200",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG081",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/081"
+      ],
+      "source_issue_keys": [
+        "LG081"
+      ],
+      "target_actual_uuids": [
+        "a04ff4f9-e9ce-43c4-85ca-03f837b94903"
+      ],
+      "prototype_model": "Model 5702 (ZIL-133GYa)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG082",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/082"
+      ],
+      "source_issue_keys": [
+        "LG082"
+      ],
+      "target_actual_uuids": [
+        "6898c6b7-6f1e-40b8-8d8c-a08925ec87ab"
+      ],
+      "prototype_model": "MZ-51M (GAZ-51A)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG083",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/083"
+      ],
+      "source_issue_keys": [
+        "LG083"
+      ],
+      "target_actual_uuids": [
+        "9db488df-5104-4083-a0de-a0bcd219d3a9"
+      ],
+      "prototype_model": "KO-450 (ZIL-4333)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG084",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/084"
+      ],
+      "source_issue_keys": [
+        "LG084"
+      ],
+      "target_actual_uuids": [
+        "02ce3146-4573-42f0-b02b-614c1216bc7a"
+      ],
+      "prototype_model": "ATsPT-6,2 (MAZ-5334)",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG085",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/085"
+      ],
+      "source_issue_keys": [
+        "LG085"
+      ],
+      "target_actual_uuids": [
+        "20e1540d-1354-412e-b0b8-37f2756ddac9"
+      ],
+      "prototype_model": "U-165 (ZIL-130)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG086",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/086"
+      ],
+      "source_issue_keys": [
+        "LG086"
+      ],
+      "target_actual_uuids": [
+        "10f62a73-7fb9-4211-85e7-6ec85a89b957"
+      ],
+      "prototype_model": "KrAZ-6446",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG087",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/087"
+      ],
+      "source_issue_keys": [
+        "LG087"
+      ],
+      "target_actual_uuids": [
+        "9fa490f3-5c59-4afc-91c1-5c82f58bb9b7"
+      ],
+      "prototype_model": "GZSA-947 (GAZ-66)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG088",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/088"
+      ],
+      "source_issue_keys": [
+        "LG088"
+      ],
+      "target_actual_uuids": [
+        "736da372-7e01-4282-8b2d-e80868f32a49"
+      ],
+      "prototype_model": "Chevrolet G7117",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG089",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/089"
+      ],
+      "source_issue_keys": [
+        "LG089"
+      ],
+      "target_actual_uuids": [
+        "62117a44-4d8e-432f-8130-b3b71d344666"
+      ],
+      "prototype_model": "ANM-53 (GAZ-53A)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG090",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/090"
+      ],
+      "source_issue_keys": [
+        "LG090"
+      ],
+      "target_actual_uuids": [
+        "bfb0d5d7-2b69-48b0-8a17-7aeeb45f9502"
+      ],
+      "prototype_model": "MA-4A (ZIL-131)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG091",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/091"
+      ],
+      "source_issue_keys": [
+        "LG091"
+      ],
+      "target_actual_uuids": [
+        "cb977303-679b-49d2-85f4-9f180facdc7b"
+      ],
+      "prototype_model": "KShM R-142N (GAZ-66)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG092",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/092"
+      ],
+      "source_issue_keys": [
+        "LG092"
+      ],
+      "target_actual_uuids": [
+        "892e9d42-6dab-4f2f-a3e5-50e1001f3099"
+      ],
+      "prototype_model": "MAZ-516B",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG093",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/093"
+      ],
+      "source_issue_keys": [
+        "LG093"
+      ],
+      "target_actual_uuids": [
+        "f856bf28-6f1f-4d9a-bc69-8bfc12fd7a64"
+      ],
+      "prototype_model": "YaAZ-210E",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG094",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/094"
+      ],
+      "source_issue_keys": [
+        "LG094"
+      ],
+      "target_actual_uuids": [
+        "bf4a355e-5d77-4674-8d82-574297b1f23f"
+      ],
+      "prototype_model": "DDA-2 (ZIL-130)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG095",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/095"
+      ],
+      "source_issue_keys": [
+        "LG095"
+      ],
+      "target_actual_uuids": [
+        "841c9ed0-618a-46bb-9c8f-dd31546a9c1b"
+      ],
+      "prototype_model": "KAZ-600V",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG096",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/096"
+      ],
+      "source_issue_keys": [
+        "LG096"
+      ],
+      "target_actual_uuids": [
+        "c65b3a4e-7b8b-4700-9c95-5d1e55da4856"
+      ],
+      "prototype_model": "KKhA-2-57",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG097",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/097"
+      ],
+      "source_issue_keys": [
+        "LG097"
+      ],
+      "target_actual_uuids": [
+        "2eaa6349-b97f-4adc-965f-dacc4f33b12e"
+      ],
+      "prototype_model": "MAZ-200G",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG098",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/098"
+      ],
+      "source_issue_keys": [
+        "LG098"
+      ],
+      "target_actual_uuids": [
+        "313f9e11-232a-4484-8f7d-f15bb8b25c2a"
+      ],
+      "prototype_model": "ATZ-3-157K",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG099",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/099"
+      ],
+      "source_issue_keys": [
+        "LG099"
+      ],
+      "target_actual_uuids": [
+        "27c20cab-5455-4abd-af14-bb4294e15846"
+      ],
+      "prototype_model": "TSV-6 (ZIL-130)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG100",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/100"
+      ],
+      "source_issue_keys": [
+        "LG100"
+      ],
+      "target_actual_uuids": [
+        "3c16fe2c-d85a-45f4-8079-2e5da088e348"
+      ],
+      "prototype_model": "KrAZ-255B BRO-200",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG101",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/101"
+      ],
+      "source_issue_keys": [
+        "LG101"
+      ],
+      "target_actual_uuids": [
+        "12d7e2d2-b632-4805-853b-7bd4e28f11c8"
+      ],
+      "prototype_model": "PUM-1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG102",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/102"
+      ],
+      "source_issue_keys": [
+        "LG102"
+      ],
+      "target_actual_uuids": [
+        "f83a7907-34c7-4623-8663-c6699cdbfc4f"
+      ],
+      "prototype_model": "APA-50M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG103",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/103"
+      ],
+      "source_issue_keys": [
+        "LG103"
+      ],
+      "target_actual_uuids": [
+        "8c72c9d7-2878-409d-bc1a-a4c330385dbd"
+      ],
+      "prototype_model": "AS-3",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG104",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/104"
+      ],
+      "source_issue_keys": [
+        "LG104"
+      ],
+      "target_actual_uuids": [
+        "7f0ae02b-9e4c-42ef-b683-9ee9068b6e85"
+      ],
+      "prototype_model": "ZIL-MMZ-4510",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG105",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/105"
+      ],
+      "source_issue_keys": [
+        "LG105"
+      ],
+      "target_actual_uuids": [
+        "68c8ebb0-4513-4d99-82e7-d1985036863d"
+      ],
+      "prototype_model": "MAZ-500",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG106",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/106"
+      ],
+      "source_issue_keys": [
+        "LG106"
+      ],
+      "target_actual_uuids": [
+        "151be143-0412-4958-bf5f-73d35c7b4595"
+      ],
+      "prototype_model": "V1-ATA-1,8",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG107",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/107"
+      ],
+      "source_issue_keys": [
+        "LG107"
+      ],
+      "target_actual_uuids": [
+        "e3bfa1be-1faa-4c84-b7e5-27cb80bf9e51"
+      ],
+      "prototype_model": "MAZ-6422",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG108",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/108"
+      ],
+      "source_issue_keys": [
+        "LG108"
+      ],
+      "target_actual_uuids": [
+        "099fc8a6-7c2f-4a16-a5ea-91c2ee6f7328"
+      ],
+      "prototype_model": "ATsZhR-130",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG109",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/109"
+      ],
+      "source_issue_keys": [
+        "LG109"
+      ],
+      "target_actual_uuids": [
+        "f167884a-9585-45a6-81d7-e6fab164e7d2"
+      ],
+      "prototype_model": "PMM (ZIS)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG110",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/110"
+      ],
+      "source_issue_keys": [
+        "LG110"
+      ],
+      "target_actual_uuids": [
+        "b12c8d16-4f76-4f47-87c5-786e9eda41b7"
+      ],
+      "prototype_model": "AKTs-4-214M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG111",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/111"
+      ],
+      "source_issue_keys": [
+        "LG111"
+      ],
+      "target_actual_uuids": [
+        "089975ca-2f5c-4c40-b3e5-918798ddbf1a"
+      ],
+      "prototype_model": "MAZ-5549",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG112",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/112"
+      ],
+      "source_issue_keys": [
+        "LG112"
+      ],
+      "target_actual_uuids": [
+        "258cf5f4-9085-4b5d-af44-2fc303fc193f"
+      ],
+      "prototype_model": "BM-13N (Studebaker US6)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG113",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/113"
+      ],
+      "source_issue_keys": [
+        "LG113"
+      ],
+      "target_actual_uuids": [
+        "d0cf52e6-3d79-449b-b99b-d096de32156e"
+      ],
+      "prototype_model": "ZIL-4514",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG114",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/114"
+      ],
+      "source_issue_keys": [
+        "LG114"
+      ],
+      "target_actual_uuids": [
+        "dacd8e66-74c9-4806-9d8c-598b9779ab30"
+      ],
+      "prototype_model": "KrAZ-257B1",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG115",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/115"
+      ],
+      "source_issue_keys": [
+        "LG115"
+      ],
+      "target_actual_uuids": [
+        "f6561e3e-9c12-4a0a-bc14-1853b0752869"
+      ],
+      "prototype_model": "ATs-4,2-53A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG116",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/116"
+      ],
+      "source_issue_keys": [
+        "LG116"
+      ],
+      "target_actual_uuids": [
+        "e0acacae-2190-4b65-bc9d-c492e4ba5dd3"
+      ],
+      "prototype_model": "MAZ-509A",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG117",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/117"
+      ],
+      "source_issue_keys": [
+        "LG117"
+      ],
+      "target_actual_uuids": [
+        "74c5aff0-98b0-4214-a985-9526d4b075de"
+      ],
+      "prototype_model": "KO-442",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG118",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/118"
+      ],
+      "source_issue_keys": [
+        "LG118"
+      ],
+      "target_actual_uuids": [
+        "0cea1586-09ff-4d7a-b391-f4753777d9d6"
+      ],
+      "prototype_model": "ZIS-21A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG119",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/119"
+      ],
+      "source_issue_keys": [
+        "LG119"
+      ],
+      "target_actual_uuids": [
+        "1a7b0989-dd89-41be-9f3e-ba46bf8b5c35"
+      ],
+      "prototype_model": "LuAZ-37031",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG120",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/120"
+      ],
+      "source_issue_keys": [
+        "LG120"
+      ],
+      "target_actual_uuids": [
+        "0dcf9002-e4e9-43b0-b08a-2cb25b4e892c"
+      ],
+      "prototype_model": "Ural-377",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG121",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/121"
+      ],
+      "source_issue_keys": [
+        "LG121"
+      ],
+      "target_actual_uuids": [
+        "189c588f-2eec-4f5e-b84d-a2a15294519d"
+      ],
+      "prototype_model": "53M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG122",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/122"
+      ],
+      "source_issue_keys": [
+        "LG122"
+      ],
+      "target_actual_uuids": [
+        "338c12a6-14bf-458e-a03c-f49c26ade861"
+      ],
+      "prototype_model": "TA-37601",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG123",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/123"
+      ],
+      "source_issue_keys": [
+        "LG123"
+      ],
+      "target_actual_uuids": [
+        "eeeed6db-e3ce-44c8-93b2-eeb09c95e519"
+      ],
+      "prototype_model": "KrAZ-260",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG124",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/124"
+      ],
+      "source_issue_keys": [
+        "LG124"
+      ],
+      "target_actual_uuids": [
+        "4141a774-ce7f-42f6-bf0d-46582a16e228"
+      ],
+      "prototype_model": "PAZ-653 (51)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG125",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/125"
+      ],
+      "source_issue_keys": [
+        "LG125"
+      ],
+      "target_actual_uuids": [
+        "d07440d1-b752-432a-ac3b-57686b17b3fc"
+      ],
+      "prototype_model": "ZIL-4331",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG127",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/127"
+      ],
+      "source_issue_keys": [
+        "LG127"
+      ],
+      "target_actual_uuids": [
+        "5d103267-bedd-4922-8925-437e80e13200"
+      ],
+      "prototype_model": "RZ-VTsP-3,3 (GAZ-53A)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-LG128",
+      "candidate_ids": [
+        "MODIMIO/TRUCK-MAIN/128"
+      ],
+      "source_issue_keys": [
+        "LG128"
+      ],
+      "target_actual_uuids": [
+        "aed78b71-ea01-4094-a790-28f04e4ae5d6"
+      ],
+      "prototype_model": "MAZ-503A",
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA001",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/001"
+      ],
+      "source_issue_keys": [
+        "NA001"
+      ],
+      "target_actual_uuids": [
+        "74d7e455-8312-431e-9b67-36fd23f86c8e"
+      ],
+      "prototype_model": "LAZ-695N",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA002",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/002"
+      ],
+      "source_issue_keys": [
+        "NA002"
+      ],
+      "target_actual_uuids": [
+        "6ac3b7f8-ef3b-4c74-a0a3-641cb99569cb"
+      ],
+      "prototype_model": "PAZ-3205",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA003",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/003"
+      ],
+      "source_issue_keys": [
+        "NA003"
+      ],
+      "target_actual_uuids": [
+        "71cbb99f-64d3-4498-818d-55f79c90ab82"
+      ],
+      "prototype_model": "Kuban-G1A1-02",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA004",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/004"
+      ],
+      "source_issue_keys": [
+        "NA004"
+      ],
+      "target_actual_uuids": [
+        "bf6cb571-e7fe-4f25-a4ee-18563fb674bf"
+      ],
+      "prototype_model": "Ikarus 260",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA005",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/005"
+      ],
+      "source_issue_keys": [
+        "NA005"
+      ],
+      "target_actual_uuids": [
+        "64255868-80f5-4998-933b-caf9d73f7864"
+      ],
+      "prototype_model": "ZIS-154",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA006",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/006"
+      ],
+      "source_issue_keys": [
+        "NA006"
+      ],
+      "target_actual_uuids": [
+        "d3797bb9-75e7-4d19-9a18-9cb53824aab6"
+      ],
+      "prototype_model": "Ikarus 66",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA007",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/007"
+      ],
+      "source_issue_keys": [
+        "NA007"
+      ],
+      "target_actual_uuids": [
+        "7c73ef6f-2cb1-4de0-a399-6aabd35ea27f"
+      ],
+      "prototype_model": "PAZ-672M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA008",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/008"
+      ],
+      "source_issue_keys": [
+        "NA008"
+      ],
+      "target_actual_uuids": [
+        "236dc79d-d126-40c3-af9d-b3426e05bc7e"
+      ],
+      "prototype_model": "LiAZ-677M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA009",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/009"
+      ],
+      "source_issue_keys": [
+        "NA009"
+      ],
+      "target_actual_uuids": [
+        "e166c19b-94e6-4156-beeb-ced2e8725cf9"
+      ],
+      "prototype_model": "ZIS-8",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA010",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/010"
+      ],
+      "source_issue_keys": [
+        "NA010"
+      ],
+      "target_actual_uuids": [
+        "aa1b6eed-2524-4ea1-927a-6adc7f2f731e"
+      ],
+      "prototype_model": "KAvZ-3976",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA011",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/011"
+      ],
+      "source_issue_keys": [
+        "NA011"
+      ],
+      "target_actual_uuids": [
+        "aa195067-05f4-411a-bfa7-23f06c62b6ea"
+      ],
+      "prototype_model": "ZIL-158",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA012",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/012"
+      ],
+      "source_issue_keys": [
+        "NA012"
+      ],
+      "target_actual_uuids": [
+        "a76edfc8-9c23-4ca6-95ca-a8724e4d2c1d"
+      ],
+      "prototype_model": "LAZ-4202",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA013",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/013"
+      ],
+      "source_issue_keys": [
+        "NA013"
+      ],
+      "target_actual_uuids": [
+        "7108b2f9-125a-4f81-8da4-23b5453c5d6d"
+      ],
+      "prototype_model": "Ikarus 620",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA014",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/014"
+      ],
+      "source_issue_keys": [
+        "NA014"
+      ],
+      "target_actual_uuids": [
+        "ae91ff32-37e3-4c79-9bc0-3d0c6f3ee2e0"
+      ],
+      "prototype_model": "YaTB-1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA015",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/015"
+      ],
+      "source_issue_keys": [
+        "NA015"
+      ],
+      "target_actual_uuids": [
+        "00a5fae1-b7a0-4de8-b52f-6138314fd7e4"
+      ],
+      "prototype_model": "LAZ-699R",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA016",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/016"
+      ],
+      "source_issue_keys": [
+        "NA016"
+      ],
+      "target_actual_uuids": [
+        "812e1373-9e95-48ce-92a3-ae773eb5b807"
+      ],
+      "prototype_model": "LiAZ-5256",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA017",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/017"
+      ],
+      "source_issue_keys": [
+        "NA017"
+      ],
+      "target_actual_uuids": [
+        "3b19aaf8-744f-4596-b249-a5cebc08e685"
+      ],
+      "prototype_model": "APP-66",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA018",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/018"
+      ],
+      "source_issue_keys": [
+        "NA018"
+      ],
+      "target_actual_uuids": [
+        "a0840286-f768-4096-903d-8a62361107aa"
+      ],
+      "prototype_model": "Ikarus 250.59",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA019",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/019"
+      ],
+      "source_issue_keys": [
+        "NA019"
+      ],
+      "target_actual_uuids": [
+        "6b64816c-91b9-44eb-b02f-8f7e339a4b0a"
+      ],
+      "prototype_model": "ZIS-155",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA020",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/020"
+      ],
+      "source_issue_keys": [
+        "NA020"
+      ],
+      "target_actual_uuids": [
+        "85f83af3-fad2-44ae-9def-c2d8b2155014"
+      ],
+      "prototype_model": "KAvZ-3270",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA021",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/021"
+      ],
+      "source_issue_keys": [
+        "NA021"
+      ],
+      "target_actual_uuids": [
+        "1815e1a8-355e-4bcc-af62-279c52c0dd72"
+      ],
+      "prototype_model": "ZIS-127",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA022",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/022"
+      ],
+      "source_issue_keys": [
+        "NA022"
+      ],
+      "target_actual_uuids": [
+        "f4fc3cb5-85f7-48f4-abf8-f6be2c1398fe"
+      ],
+      "prototype_model": "RAF-976",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA023",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/023"
+      ],
+      "source_issue_keys": [
+        "NA023"
+      ],
+      "target_actual_uuids": [
+        "3e27a7ff-150f-4d1d-b04e-b165062d84cb"
+      ],
+      "prototype_model": "LAZ-695M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA024",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/024"
+      ],
+      "source_issue_keys": [
+        "NA024"
+      ],
+      "target_actual_uuids": [
+        "6c3073ec-871f-42fc-9894-cc159aac2629"
+      ],
+      "prototype_model": "LK-1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA025",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/025"
+      ],
+      "source_issue_keys": [
+        "NA025"
+      ],
+      "target_actual_uuids": [
+        "c67018ec-bbb7-4856-a9bf-2cd581657e30"
+      ],
+      "prototype_model": "Ikarus 260.06",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA026",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/026"
+      ],
+      "source_issue_keys": [
+        "NA026"
+      ],
+      "target_actual_uuids": [
+        "423c01b9-963d-4c9d-b8b8-631436f52082"
+      ],
+      "prototype_model": "PAZ-4230",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA027",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/027"
+      ],
+      "source_issue_keys": [
+        "NA027"
+      ],
+      "target_actual_uuids": [
+        "b2f2cf9f-bb63-4791-94e8-8226e0d5bfff"
+      ],
+      "prototype_model": "38AS",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA028",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/028"
+      ],
+      "source_issue_keys": [
+        "NA028"
+      ],
+      "target_actual_uuids": [
+        "86e0d2d7-c5dd-49a6-a38c-0b926d5bcaeb"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA029",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/029"
+      ],
+      "source_issue_keys": [
+        "NA029"
+      ],
+      "target_actual_uuids": [
+        "bed52f03-9c6a-43dc-be01-165c397875d3"
+      ],
+      "prototype_model": "LAZ-695E",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA030",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/030"
+      ],
+      "source_issue_keys": [
+        "NA030"
+      ],
+      "target_actual_uuids": [
+        "90fa20ad-4d0f-4f06-b244-c02c0e97d0d3"
+      ],
+      "prototype_model": "PAZ-651",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA031",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/031"
+      ],
+      "source_issue_keys": [
+        "NA031"
+      ],
+      "target_actual_uuids": [
+        "efc03a3b-723c-445d-b332-7be0913f6447"
+      ],
+      "prototype_model": "Ikarus 256",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA032",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/032"
+      ],
+      "source_issue_keys": [
+        "NA032"
+      ],
+      "target_actual_uuids": [
+        "03182319-0dce-4602-ab8c-05b543b9bff3"
+      ],
+      "prototype_model": "PAZ-3201S",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA033",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/033"
+      ],
+      "source_issue_keys": [
+        "NA033"
+      ],
+      "target_actual_uuids": [
+        "fb179c25-8164-449c-b3eb-cbded25a4563"
+      ],
+      "prototype_model": "LAZ-695R",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA034",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/034"
+      ],
+      "source_issue_keys": [
+        "NA034"
+      ],
+      "target_actual_uuids": [
+        "453ddbeb-c67a-4476-bb12-30c2f1649617"
+      ],
+      "prototype_model": "MTB-82D",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA035",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/035"
+      ],
+      "source_issue_keys": [
+        "NA035"
+      ],
+      "target_actual_uuids": [
+        "29c5ea98-15a7-4919-99c7-20d4010bb69e"
+      ],
+      "prototype_model": "Škoda 706 RTO",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA036",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/036"
+      ],
+      "source_issue_keys": [
+        "NA036"
+      ],
+      "target_actual_uuids": [
+        "3202cd99-024c-4177-8832-61a0fed11deb"
+      ],
+      "prototype_model": "LiAZ-677E",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA037",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/037"
+      ],
+      "source_issue_keys": [
+        "NA037"
+      ],
+      "target_actual_uuids": [
+        "77fbb86c-034e-444f-9395-7ee5c65ca375"
+      ],
+      "prototype_model": "Ya-6",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA038",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/038"
+      ],
+      "source_issue_keys": [
+        "NA038"
+      ],
+      "target_actual_uuids": [
+        "7c4f9cfd-c157-4e9a-b342-27217f6435b7"
+      ],
+      "prototype_model": "Ikarus 556",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA039",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/039"
+      ],
+      "source_issue_keys": [
+        "NA039"
+      ],
+      "target_actual_uuids": [
+        "36b5acce-0f4b-46a7-9538-c7046ad14c14"
+      ],
+      "prototype_model": "ZIS-16",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA040",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/040"
+      ],
+      "source_issue_keys": [
+        "NA040"
+      ],
+      "target_actual_uuids": [
+        "a3455e89-a636-4e52-869f-4754598b93c5"
+      ],
+      "prototype_model": "KAvZ-685",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA041",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/041"
+      ],
+      "source_issue_keys": [
+        "NA041"
+      ],
+      "target_actual_uuids": [
+        "4a8a1252-fb40-4c1f-b1a3-260d4b639021"
+      ],
+      "prototype_model": "GolAZ-4242",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA042",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/042"
+      ],
+      "source_issue_keys": [
+        "NA042"
+      ],
+      "target_actual_uuids": [
+        "3d37db4f-49ab-418f-aee5-54587f568269"
+      ],
+      "prototype_model": "MAZ-203",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA043",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/043"
+      ],
+      "source_issue_keys": [
+        "NA043"
+      ],
+      "target_actual_uuids": [
+        "be6adf03-a2e1-4d3c-b44c-14efe091cb79"
+      ],
+      "prototype_model": "PAZ-32051",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA044",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/044"
+      ],
+      "source_issue_keys": [
+        "NA044"
+      ],
+      "target_actual_uuids": [
+        "cb0cbc0c-bdc0-4d09-aaca-f93343ef2d11"
+      ],
+      "prototype_model": "SVARZ-MTBES",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA045",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/045"
+      ],
+      "source_issue_keys": [
+        "NA045"
+      ],
+      "target_actual_uuids": [
+        "2b7ab8e9-5407-4bac-8e72-093c23d24e17"
+      ],
+      "prototype_model": "PAZ-672",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA046",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/046"
+      ],
+      "source_issue_keys": [
+        "NA046"
+      ],
+      "target_actual_uuids": [
+        "39a3164e-d6bd-44d3-8263-a531f903e260"
+      ],
+      "prototype_model": "Ikarus 55",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA047",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/047"
+      ],
+      "source_issue_keys": [
+        "NA047"
+      ],
+      "target_actual_uuids": [
+        "c7728772-d462-49ad-a512-69f993deaeb0"
+      ],
+      "prototype_model": "Tajikistan-3205",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA048",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/048"
+      ],
+      "source_issue_keys": [
+        "NA048"
+      ],
+      "target_actual_uuids": [
+        "624aa0f6-bfbe-4032-b8b8-6b01214aad49"
+      ],
+      "prototype_model": "LiAZ-677V",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA049",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/049"
+      ],
+      "source_issue_keys": [
+        "NA049"
+      ],
+      "target_actual_uuids": [
+        "517f6a4f-521a-4229-9ad7-e644630dea81"
+      ],
+      "prototype_model": "Karosa B732",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA050",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/050"
+      ],
+      "source_issue_keys": [
+        "NA050"
+      ],
+      "target_actual_uuids": [
+        "5920b727-8d07-4281-a3b3-a95364b62915"
+      ],
+      "prototype_model": "LAZ-697N",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA051",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/051"
+      ],
+      "source_issue_keys": [
+        "NA051"
+      ],
+      "target_actual_uuids": [
+        "96c18559-2ecf-4158-8198-75aa06812809"
+      ],
+      "prototype_model": "MAN SL200",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA052",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/052"
+      ],
+      "source_issue_keys": [
+        "NA052"
+      ],
+      "target_actual_uuids": [
+        "252d480c-6fe0-436a-a49b-4ed6a42085d7"
+      ],
+      "prototype_model": "Ikarus 60",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA053",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/053"
+      ],
+      "source_issue_keys": [
+        "NA053"
+      ],
+      "target_actual_uuids": [
+        "c38005aa-5c3a-45d4-b595-562bf8c6d0e2"
+      ],
+      "prototype_model": "PAZ-652",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA054",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/054"
+      ],
+      "source_issue_keys": [
+        "NA054"
+      ],
+      "target_actual_uuids": [
+        "8145fbcb-c80d-47bf-bdb6-e23b074e0d61"
+      ],
+      "prototype_model": "Kiev-4",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA055",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/055"
+      ],
+      "source_issue_keys": [
+        "NA055"
+      ],
+      "target_actual_uuids": [
+        "526318f2-efb7-41ab-b243-1fd3cdaaf388"
+      ],
+      "prototype_model": "LAZ-695",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA056",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/056"
+      ],
+      "source_issue_keys": [
+        "NA056"
+      ],
+      "target_actual_uuids": [
+        "f4523427-3d4f-4dc1-9b97-b0424ced0861"
+      ],
+      "prototype_model": "SVARZ TBE-S",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA057",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/057"
+      ],
+      "source_issue_keys": [
+        "NA057"
+      ],
+      "target_actual_uuids": [
+        "2cb3ed29-1b2a-494a-ba42-97a9c2ef32fe"
+      ],
+      "prototype_model": "PAG-2M",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA058",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/058"
+      ],
+      "source_issue_keys": [
+        "NA058"
+      ],
+      "target_actual_uuids": [
+        "705a5ab8-be53-48cd-9b2d-37869449d70d"
+      ],
+      "prototype_model": "ZIS-129",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA059",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/059"
+      ],
+      "source_issue_keys": [
+        "NA059"
+      ],
+      "target_actual_uuids": [
+        "36d4abd9-c4b3-42d0-8a06-12335c811199"
+      ],
+      "prototype_model": "PAZ-3206",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA060",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/060"
+      ],
+      "source_issue_keys": [
+        "NA060"
+      ],
+      "target_actual_uuids": [
+        "35c026d7-e42c-44e4-beab-a08a933ec5a6"
+      ],
+      "prototype_model": "LAZ-695N",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA061",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/061"
+      ],
+      "source_issue_keys": [
+        "NA061"
+      ],
+      "target_actual_uuids": [
+        "7fc23b8c-f23b-420b-8143-0b5c66e5d95e"
+      ],
+      "prototype_model": "ZiU-682B",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA062",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/062"
+      ],
+      "source_issue_keys": [
+        "NA062"
+      ],
+      "target_actual_uuids": [
+        "d5787c88-9ba3-449c-ba1e-67532cc0c2b2"
+      ],
+      "prototype_model": "LAZ-699A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA063",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/063"
+      ],
+      "source_issue_keys": [
+        "NA063"
+      ],
+      "target_actual_uuids": [
+        "2e2fd279-949c-48da-8e4d-2fe42c8ee7c5"
+      ],
+      "prototype_model": "KAvZ-3275",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA064",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/064"
+      ],
+      "source_issue_keys": [
+        "NA064"
+      ],
+      "target_actual_uuids": [
+        "3db26aef-66ec-4e52-9abd-e0d6d51406d8"
+      ],
+      "prototype_model": "Škoda 9Tr",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA065",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/065"
+      ],
+      "source_issue_keys": [
+        "NA065"
+      ],
+      "target_actual_uuids": [
+        "1fc5633a-6f9f-405e-b082-9fd12060a23b"
+      ],
+      "prototype_model": "ZIL-325000",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA066",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/066"
+      ],
+      "source_issue_keys": [
+        "NA066"
+      ],
+      "target_actual_uuids": [
+        "ddebfe69-d24a-4a29-8817-c8eaaa4b13fd"
+      ],
+      "prototype_model": "MAZ-103",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA067",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/067"
+      ],
+      "source_issue_keys": [
+        "NA067"
+      ],
+      "target_actual_uuids": [
+        "29bce837-7287-4413-91f5-4f2ec433a064"
+      ],
+      "prototype_model": "Uralets-66",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA068",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/068"
+      ],
+      "source_issue_keys": [
+        "NA068"
+      ],
+      "target_actual_uuids": [
+        "fe349889-abc2-48a4-a73c-8e71f95ed1d6"
+      ],
+      "prototype_model": "LAZ-52523",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA069",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/069"
+      ],
+      "source_issue_keys": [
+        "NA069"
+      ],
+      "target_actual_uuids": [
+        "d56a9d1b-81d8-4cc5-b8fe-8952197e5030"
+      ],
+      "prototype_model": "Mercedes-Benz O345",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA070",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/070"
+      ],
+      "source_issue_keys": [
+        "NA070"
+      ],
+      "target_actual_uuids": [
+        "1beb946a-ddbd-4b1f-9783-938329da934e"
+      ],
+      "prototype_model": "PAZ “Turist-Lyuks 8,5”",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA071",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/071"
+      ],
+      "source_issue_keys": [
+        "NA071"
+      ],
+      "target_actual_uuids": [
+        "91f9ebb6-6576-4357-8557-a7ac8733e665"
+      ],
+      "prototype_model": "TBU-1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA072",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/072"
+      ],
+      "source_issue_keys": [
+        "NA072"
+      ],
+      "target_actual_uuids": [
+        "57b7db0c-b219-416c-a14a-ffe3da7adfb9"
+      ],
+      "prototype_model": "LAZ-4207",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA073",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/073"
+      ],
+      "source_issue_keys": [
+        "NA073"
+      ],
+      "target_actual_uuids": [
+        "9d29f583-e42f-4454-a06d-7728142c616c"
+      ],
+      "prototype_model": "Ikarus 55.14",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA074",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/074"
+      ],
+      "source_issue_keys": [
+        "NA074"
+      ],
+      "target_actual_uuids": [
+        "de7752a8-6ddf-41a2-92d6-bd15a57b2b9a"
+      ],
+      "prototype_model": "Alterna-4216",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA075",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/075"
+      ],
+      "source_issue_keys": [
+        "NA075"
+      ],
+      "target_actual_uuids": [
+        "81c0e8fd-eb72-46bb-9238-369786c15242"
+      ],
+      "prototype_model": "LAZ-697E",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA076",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/076"
+      ],
+      "source_issue_keys": [
+        "NA076"
+      ],
+      "target_actual_uuids": [
+        "e777c68f-ec65-46be-9189-3757fd7b7529"
+      ],
+      "prototype_model": "ZIS-8A",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA077",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/077"
+      ],
+      "source_issue_keys": [
+        "NA077"
+      ],
+      "target_actual_uuids": [
+        "6098940f-8413-4b84-9989-43968f9f8e5e"
+      ],
+      "prototype_model": "Ikarus 415.33",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA078",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/078"
+      ],
+      "source_issue_keys": [
+        "NA078"
+      ],
+      "target_actual_uuids": [
+        "0d8b6b8e-df9a-4f83-8e15-1c85e06c54b6"
+      ],
+      "prototype_model": "MArZ-52661",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA079",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/079"
+      ],
+      "source_issue_keys": [
+        "NA079"
+      ],
+      "target_actual_uuids": [
+        "a818ddbd-5b12-4dae-90c1-1c2d84ec7114"
+      ],
+      "prototype_model": "Volzhanin-6270",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA080",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/080"
+      ],
+      "source_issue_keys": [
+        "NA080"
+      ],
+      "target_actual_uuids": [
+        "d9446b74-876d-4799-b828-2c3a57079257"
+      ],
+      "prototype_model": "KAvZ-39766",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA081",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/081"
+      ],
+      "source_issue_keys": [
+        "NA081"
+      ],
+      "target_actual_uuids": [
+        "dc2a29fc-3f11-4c61-b00f-79afcc034b67"
+      ],
+      "prototype_model": "Ikarus 260.51",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA082",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/082"
+      ],
+      "source_issue_keys": [
+        "NA082"
+      ],
+      "target_actual_uuids": [
+        "3f355227-de40-4d73-b1a4-7ed06c57d875"
+      ],
+      "prototype_model": "LAZ-695BT",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA083",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/083"
+      ],
+      "source_issue_keys": [
+        "NA083"
+      ],
+      "target_actual_uuids": [
+        "0cd22e22-f777-418a-850d-9d7048d84eb4"
+      ],
+      "prototype_model": "ZiU-5G",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA084",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/084"
+      ],
+      "source_issue_keys": [
+        "NA084"
+      ],
+      "target_actual_uuids": [
+        "0cf1fc75-53f9-438c-a3e1-a89d38425d30"
+      ],
+      "prototype_model": "Setra S215UL",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-NA085",
+      "candidate_ids": [
+        "MODIMIO/BUS-MAIN/085"
+      ],
+      "source_issue_keys": [
+        "NA085"
+      ],
+      "target_actual_uuids": [
+        "5f4142e4-d7be-4c50-9654-22338a913448"
+      ],
+      "prototype_model": "Skoda 14Tr",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA001",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/001"
+      ],
+      "source_issue_keys": [
+        "SNA001"
+      ],
+      "target_actual_uuids": [
+        "818fdac0-685a-4674-a872-7517c55ad74e"
+      ],
+      "prototype_model": "LAZ-695B",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA002",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/002"
+      ],
+      "source_issue_keys": [
+        "SNA002"
+      ],
+      "target_actual_uuids": [
+        "8944ba9a-d6b7-4ae3-a136-ecb31b551652"
+      ],
+      "prototype_model": "AG-12 (PAZ-3205)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA003",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/003"
+      ],
+      "source_issue_keys": [
+        "SNA003"
+      ],
+      "target_actual_uuids": [
+        "01b2ad8c-f979-468f-bc61-e8eb1b7c8e1c"
+      ],
+      "prototype_model": "KAvZ-3976-AZ",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA004",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/004"
+      ],
+      "source_issue_keys": [
+        "SNA004"
+      ],
+      "target_actual_uuids": [
+        "449b4547-5707-4b10-a168-92a49942eeee"
+      ],
+      "prototype_model": "PTS-TsT “Magnoliya” (5932)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA005",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/005"
+      ],
+      "source_issue_keys": [
+        "SNA005"
+      ],
+      "target_actual_uuids": [
+        "ff66f54d-7015-4ce5-ab5b-5ce21f8ffff5"
+      ],
+      "prototype_model": "AS-5 (LAZ-695N)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA006",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/006"
+      ],
+      "source_issue_keys": [
+        "SNA006"
+      ],
+      "target_actual_uuids": [
+        "c8cf7b29-8e27-4ea2-81b1-f93e0f318f40"
+      ],
+      "prototype_model": "ZIL-158V",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA007",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/007"
+      ],
+      "source_issue_keys": [
+        "SNA007"
+      ],
+      "target_actual_uuids": [
+        "ff2f5a71-dc5d-4bea-a60c-17882880786a"
+      ],
+      "prototype_model": "PAZ-3742",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA008",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/008"
+      ],
+      "source_issue_keys": [
+        "SNA008"
+      ],
+      "target_actual_uuids": [
+        "d755185c-7f73-4c6f-8efc-beeb769c3edc"
+      ],
+      "prototype_model": "ZIS-155",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA009",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/009"
+      ],
+      "source_issue_keys": [
+        "SNA009"
+      ],
+      "target_actual_uuids": [
+        "3dacc6b6-a566-4162-841a-bac777656e8f"
+      ],
+      "prototype_model": "LAZ-4969",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA010",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/010"
+      ],
+      "source_issue_keys": [
+        "SNA010"
+      ],
+      "target_actual_uuids": [
+        "5765abde-01ef-4193-9449-ba9d7d7d5623"
+      ],
+      "prototype_model": "LiAZ-5919",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA011",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/011"
+      ],
+      "source_issue_keys": [
+        "SNA011"
+      ],
+      "target_actual_uuids": [
+        "ae9d288e-8035-48fe-b9f3-fb55ffc307d0"
+      ],
+      "prototype_model": "TG-3",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA012",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/012"
+      ],
+      "source_issue_keys": [
+        "SNA012"
+      ],
+      "target_actual_uuids": [
+        "f71f366a-63f2-4f65-8363-ffb9050bf2e9"
+      ],
+      "prototype_model": "PAZ-659",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA013",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/013"
+      ],
+      "source_issue_keys": [
+        "SNA013"
+      ],
+      "target_actual_uuids": [
+        "2d202854-25d4-45f6-ac73-660b340c8799"
+      ],
+      "prototype_model": "LAZ-699P",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA014",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/014"
+      ],
+      "source_issue_keys": [
+        "SNA014"
+      ],
+      "target_actual_uuids": [
+        "8695981f-ef0c-4140-8909-3037070a1550"
+      ],
+      "prototype_model": "KAvZ-685",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA015",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/015"
+      ],
+      "source_issue_keys": [
+        "SNA015"
+      ],
+      "target_actual_uuids": [
+        "ee8d2ef1-8052-45e9-b063-f41f9298d40c"
+      ],
+      "prototype_model": "LiAZ-677P",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA016",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/016"
+      ],
+      "source_issue_keys": [
+        "SNA016"
+      ],
+      "target_actual_uuids": [
+        "3f414820-9152-4c86-803b-52c5364f3530"
+      ],
+      "prototype_model": "PAZ-3916 (PVS-4)",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA017",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/017"
+      ],
+      "source_issue_keys": [
+        "SNA017"
+      ],
+      "target_actual_uuids": [
+        "6d74eb31-5cee-458c-ade5-19e503deed4b"
+      ],
+      "prototype_model": "Ikarus 630",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA018",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/018"
+      ],
+      "source_issue_keys": [
+        "SNA018"
+      ],
+      "target_actual_uuids": [
+        "9a5bb943-227a-4812-a67b-54f03f828df4"
+      ],
+      "prototype_model": "PAZ-3205-30K",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MODIMIO-FUTURE-SNA019",
+      "candidate_ids": [
+        "MODIMIO/BUS-SPECIAL/019"
+      ],
+      "source_issue_keys": [
+        "SNA019"
+      ],
+      "target_actual_uuids": [
+        "989b6a18-b66d-4cdb-a47c-d9f50535c580"
+      ],
+      "prototype_model": "KTG-1",
+      "status": "ILLUSTRATION_PLANNING",
+      "sharing_policy": "SINGLETON_CONSERVATIVE_NO_UNPROVEN_CROSS_ISSUE_BODY_MERGE",
+      "new_generation_allowed": false
+    }
+  ],
+  "conservative_planning_not_minimum_or_generation_calls": true,
+  "generation_permission": false,
+  "no_physical_group_merge_invented": true
+}

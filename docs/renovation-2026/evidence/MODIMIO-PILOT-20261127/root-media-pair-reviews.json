@@ -1,0 +1,38 @@
+{
+  "status": "ROOT_FULL_VISUAL_REVIEW",
+  "observed_at_utc": "2026-11-27T16:53:15.942660+00:00",
+  "rows": [
+    {
+      "source_issue_key": "LG026",
+      "native_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave2/masters/NAP-H796-v2.png",
+      "native_sha256": "dde8f8c1104bd46e57fe58194eb2d2e7eb54ac8bae4c830f858c16054da27766",
+      "actual_model_photo_path": "source-photo-facts-only/LG026-official-model.native",
+      "actual_model_photo_sha256": "d894702dac19d6b624c347df9c9a67a90bfc3275e4adef49e570090e028e53a7",
+      "root_FULL_viewed_both": true,
+      "decision": "REJECT_THIS_DONOR_PAIR",
+      "reason": "Target has late full-width horizontal black grille and roof aerodynamic fairing; native has narrow vertical grille, early front and no roof fairing."
+    },
+    {
+      "source_issue_key": "LG076",
+      "native_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H975-readiness-v1.png",
+      "native_sha256": "e8f94568a44dff8f0811a1a6425a0192779f70f3341f5eb7954427a9c3250d55",
+      "actual_model_photo_path": "source-photo-facts-only/LG076-official-model.native",
+      "actual_model_photo_sha256": "99690d4dfa065ccd06aaa4e46002394a124934d33fd9088dbf8483b34c2af60f",
+      "root_FULL_viewed_both": true,
+      "decision": "REJECT_THIS_DONOR_PAIR",
+      "reason": "Target is MAZ511 side-dump high platform with robust front/side structure; native ordinary lower flatbed does not establish tipper body identity."
+    },
+    {
+      "source_issue_key": "LG073",
+      "native_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave1/masters/NAP-H729-v1.png",
+      "native_sha256": "1340cdedb81a0cbae757488079de85076a61d347df43ab8a34486466a16269b9",
+      "actual_model_photo_path": "source-photo-facts-only/LG073-official-model.native",
+      "actual_model_photo_sha256": "e6cf38d8e6287c0032f99c929616a7113ee6082024bbad0b36752b9ec71f76c1",
+      "root_FULL_viewed_both": true,
+      "decision": "REJECT_THIS_DONOR_PAIR",
+      "reason": "Target has single headlamps in front wings and different hood/front; native has paired headlamps in bumper and later hood configuration."
+    }
+  ],
+  "generation_calls": 0,
+  "production_mutations": false
+}

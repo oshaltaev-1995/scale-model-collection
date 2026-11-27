@@ -1,0 +1,54 @@
+{
+  "schema": "MODIMIO_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS_EXACT235_232_5_227_PARTITION",
+  "at_utc": "2026-11-27T17:10:26.662252+00:00",
+  "baseline_sha256": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+  "publication_plan_sha256": "81cfb4a5bf5dd6537732056381270de30e674c9058dc7cca1618eadbc709f418",
+  "native_pool_sha256": "65049121ad4e700d69c89b07bffb0adc87d7b3ac1187707c7ad80d92d2452af7",
+  "root_sealed_media_batches": {
+    "media-plan-batch-01.json": "93b559aa8b316349a6bc1ac3a463fc06a1b6ad74f2d4509d5240b81097680b8e",
+    "media-plan-batch-02.json": "fe63625ddba1b51f086e3de6f1ac2c2ddde4929f7ade615982aa7dffa7edf2a5",
+    "media-plan-batch-03.json": "3623a4f41c976f675dfe6bb32aec937cbe21bf8732acd02b777cda20478a0d07",
+    "media-plan-batch-04.json": "ee5c1f5f7359c69dab91e24aa594bb0296e45958066d213875ed3374bc0d3067"
+  },
+  "raw235": 235,
+  "adopted232": 232,
+  "adopted_media5": 5,
+  "gaps227": 227,
+  "actual_uuid_count": 232,
+  "gap_actual_uuid_count": 227,
+  "future_excluded": [
+    "LG129",
+    "NA086",
+    "SNA020"
+  ],
+  "exact_complement": true,
+  "no_duplicate_candidate_or_uuid": true,
+  "five_distinct_native_originals_rehashed": true,
+  "source_plan_and_ledger_not_mutated": true,
+  "source_media_upload_success_claimed": false,
+  "planning_count_not_absolute_minimum_or_calls": true,
+  "generation_calls": 0,
+  "outputs": {
+    "MODEL_IMAGE_AUDIT_MATRIX_235.csv": {
+      "sha256": "3ded2078e88ec8afe1523d9c98475b509de4b842e8148e0cd2297dc83c0b5b9f",
+      "bytes": 107824
+    },
+    "image-needed-queue.csv": {
+      "sha256": "6fbd865470221d1d5901ad71f6da882aa27498ed8838c6603f3c9ff16c5cbe07",
+      "bytes": 159426
+    },
+    "future-image-group-mapping.json": {
+      "sha256": "dd5e9fcd3ae77f6ffe9680db20658c65c4bace225c821bcc342fb0c1f5343244",
+      "bytes": 108255
+    },
+    "future-image-policy-adoption.json": {
+      "sha256": "171028715f7714b1cd7725a508ea7add1c76456af4d4d98ae45797bb2176d399",
+      "bytes": 1293
+    },
+    "existing-media-audit-final.json": {
+      "sha256": "1f88531f8c7ea205346061e856a58315ecb3f4269487911d6a4bab50507f2109",
+      "bytes": 403542
+    }
+  }
+}

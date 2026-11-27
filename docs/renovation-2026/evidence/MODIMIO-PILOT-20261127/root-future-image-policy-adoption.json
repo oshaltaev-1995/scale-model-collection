@@ -1,0 +1,14 @@
+{
+  "status": "ROOT_ADOPTED_CONSERVATIVE_QUEUE_POLICY",
+  "adopted_at_utc": "2026-11-27T17:13:38.937739+00:00",
+  "original_policy_sha256": "171028715f7714b1cd7725a508ea7add1c76456af4d4d98ae45797bb2176d399",
+  "queue_sha256": "6fbd865470221d1d5901ad71f6da882aa27498ed8838c6603f3c9ff16c5cbe07",
+  "source_agent_review_sha256": "55a9b0541280e19f5add3bc134994002835838614c4410ee7c9a83bf178b4707",
+  "actual_published_UUIDs": 232,
+  "actual_media_bindings": 5,
+  "actual_missing_image_complement": 227,
+  "singleton_planning_slots_are_not_minimum_generator_calls": true,
+  "generation_calls": 0,
+  "new_generation_allowed": false,
+  "root_limits": "Only scoped finite existing-native search; colour and explicitly reviewed minor execution differences allowed. New future generation and combining slots require separate factual compatibility review."
+}

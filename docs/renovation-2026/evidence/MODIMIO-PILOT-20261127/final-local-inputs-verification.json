@@ -1,0 +1,15 @@
+{
+  "status": "PASS_FINAL_ACTUAL_LOCAL_INPUTS_NO_HTTP",
+  "at_utc": "2026-11-27T17:09:37.302022+00:00",
+  "runtime_code_sha256": "39a5f4925d19c0399625c93203a3a37f767f057cf8d7c3867e9be6a985ecc435",
+  "reviewed_unbound_code_sha256": "03c5f6c0410cd4f3146424df0870b82b42a61f5c809ee350b86c926b31be31c5",
+  "delta_only_binding_SHA_and_review_flag": true,
+  "binding_sha256": "213454f99a6522f27c22e7fa7c15a3e5099d794579d20a2a6b169aaa8a3e4793",
+  "actual_owner232_projection_sha256": "1e4d9ed6ef2869a192c76c73a8baac0c16b99a13bb90e9750887e4ba446dcd54",
+  "approved_items": 232,
+  "actual_UUIDs": 232,
+  "actual_media": 5,
+  "exact_native_originals": 5,
+  "gaps": 227,
+  "network_requests": 0
+}

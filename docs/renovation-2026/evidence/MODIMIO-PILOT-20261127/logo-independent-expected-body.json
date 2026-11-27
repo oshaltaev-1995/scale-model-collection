@@ -1,0 +1,38 @@
+{
+  "schema": "MODIMIO_SHARED_LOGO_EXPECTED_BODY_V1",
+  "status": "PASS_INDEPENDENT_LOCAL_MEMORY_REPRODUCTION_PENDING_ACTUAL_PUBLIC_BODY",
+  "at_utc": "2026-11-27T16:20:25.009595+00:00",
+  "source_sha256": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "processor_file": "backend/src/scale_model_collection/media_processing.py",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "processor_callsite": "backend/src/scale_model_collection/api/catalogue_logos.py:1265",
+  "processor_matches_prior_independently_verified_deployed_code": true,
+  "prior_verified_deployed_application_SHA": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "gallery_dimensions": [
+    960,
+    640
+  ],
+  "expected_logo_dimensions": [
+    960,
+    622
+  ],
+  "expected_logo_byte_size": 40854,
+  "expected_logo_sha256": "a6c9e0726d744be00cab49d1747a18ed965a7a4c0652684650e747f7952ec61e",
+  "format": "WEBP",
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "no_exif": true,
+  "no_xmp": true,
+  "settings_source": "Documented resource-limit defaults in SimpleNamespace; no Settings/env/auth/privateDB loaded. Actual processing algorithm and quality constants.",
+  "output_image_files_written": 0,
+  "production_mutations": false,
+  "generation_calls": 0,
+  "actual_public_byte_equality": "PENDING_ROOT_UI_SUCCESS_AND_FRESH_ANONYMOUS_RU_EN_BODY_GET"
+}

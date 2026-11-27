@@ -1,0 +1,59 @@
+{
+  "schema": "MODIMIO_INDEPENDENT_CURRENT_SOURCE_AND_FIELDS_REVIEW_V1",
+  "status": "PASS_PROPOSED232_FIELDS_METADATA_RECEIPT_REBIND_REQUIRED_AT_SEAL",
+  "at_utc": "2026-11-27T16:31:25.759185+00:00",
+  "input_sha256": {
+    "source-review.json": "8f4e524c24920bfee256423337a33f0f8f291be5b0b2c1868c146ca6e08dcb4d",
+    "publication-plan-proposed232.json": "794d37c9aadba12d6611fde5f6de423623469107d11be2a24c1924dcdad2f872",
+    "publication-field-proposal-unbound.json": "c599f07933e5b4dd93b9b4e18a7f79734fba70ace7871d03adf5107598d13778",
+    "names235-field-draft.json": "021750af938c7580acd8721ff8466433589392a6ca80aec3133a0ddbb5ab676b",
+    "series-actual-publication.json": "849fd48cfc186a01078cd51c7b8b04cd3d4a4f9818658d43c74b9192da12283c",
+    "preflight-public-catalogue.json": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8"
+  },
+  "counts": {
+    "source_issue_keys": 235,
+    "recommended_fields": 232,
+    "future_hold": 3,
+    "reissue_observations_not_new_cards": 11,
+    "verified_publisher_articles": 16,
+    "article_null": 216,
+    "brand_null": 115,
+    "known_release_dates": 231,
+    "release_date_null": 1,
+    "distinct_proposed_series_issue_pairs": 232,
+    "rehash_unique_source_HTMLs": 31
+  },
+  "source_raw235_exact": true,
+  "fresh9Dec15Dec_announcements_not_promoted": true,
+  "official_article_labels_independently_reparsed_from16_HTMLs": {
+    "LG001": "LG001",
+    "LG002": "LG002",
+    "LG021": "LG021",
+    "LG025": "LG025",
+    "LG047": "LG047",
+    "LG049": "LG049",
+    "LG052": "LG052",
+    "LG065": "LG065",
+    "LG069": "LG069",
+    "LG086": "LG086",
+    "LG120": "LG120",
+    "LG128": "LG128",
+    "NA018": "NA018",
+    "NA080": "NA080",
+    "NA085": "NA085",
+    "SNA019": "SNA19"
+  },
+  "SNA19_not_invented_SNA019": true,
+  "NA079_NB079_one_issue_no_factoryarticle_no_secondary_date_promoted": true,
+  "webfirst_kioskfallback_two_dates_semantics_preserved": true,
+  "two_crossed_bad_brand_attributes_NOT_copied": true,
+  "all235_draftEnglish_names_read_previously": true,
+  "source_inputs_not_changed": true,
+  "live_HTTP_performed_by_this_review": false,
+  "production_mutations": false,
+  "blockers": [],
+  "required_before_publication": [
+    "Rootmustrebind oldb3b169seriesreceiptpin to corrected849fd48 atseal; actualUUIDs/232fields alreadyexactandunchanged.",
+    "Rootmustauthorize exactbatches; currentreviewisnotanexecutionauthorization."
+  ]
+}

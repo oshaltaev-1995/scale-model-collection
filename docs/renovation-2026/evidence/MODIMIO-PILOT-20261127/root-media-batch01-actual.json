@@ -1,0 +1,19 @@
+{
+  "candidate_id": "MODIMIO/TRUCK-MAIN/004",
+  "target_item_id": "2b8eacab-e7cb-4979-992b-b5e6cabf2724",
+  "media_id": "3eb8a1c9-fbc6-5d2c-8f9b-06a60223bfc5",
+  "original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+  "selection_fingerprint": "6b25e346b3861c159e35fd06cdbeaf188b3a7a18e6219fc8258b8c4dc23cd00c",
+  "publication_fingerprint": "d9821425fa799ac99e62a5684e025950c8ca74b01d9704572caa8ebf53e799f5",
+  "state": "published",
+  "actual_owner_original_sha_witness": true,
+  "actual_image_count": 1,
+  "observed_at_utc": "2026-11-27T16:56:22.268Z",
+  "save_publish_clicks": 1,
+  "file_selections": 1,
+  "actual_Owner_UI": true,
+  "content_kind": "prototype_illustration",
+  "prototype_granularity": "base_vehicle",
+  "rights_basis": "generated",
+  "generation_calls": 0
+}

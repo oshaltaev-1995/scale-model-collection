@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ROOT232_FIELDS_SOURCE_IDENTITY_AND_TYPED_INVARIANTS",
+  "at_utc": "2026-11-27T16:31:24.615407+00:00",
+  "proposed_plan_sha256": "794d37c9aadba12d6611fde5f6de423623469107d11be2a24c1924dcdad2f872",
+  "items_reviewed": 232,
+  "fields_per_item": 19,
+  "unique_series_issue_pairs": 232,
+  "verified_articles": 16,
+  "canonical_source_dates": 231,
+  "all235_source_rows_accounted": true,
+  "raw_source_dict_equality": true,
+  "current_baseline_sha256": "e1646c03b8e518d58c84f1f77954d2351f3dca34e3e8d0bbed2ab2362b3299d8",
+  "actual_series_receipt_sha256": "849fd48cfc186a01078cd51c7b8b04cd3d4a4f9818658d43c74b9192da12283c",
+  "extra_reissue_base_creates": 0,
+  "production_mutations": false
+}

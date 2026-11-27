@@ -1,0 +1,68 @@
+{
+  "schema": "MODIMIO_FINAL_VERIFIER_FRAMEWORK_OFFLINE_GUARDS_V1",
+  "status": "PASS_FRAMEWORK_MOCK_ONLY_FINAL_INPUTS_UNBOUND",
+  "tests": [
+    {
+      "name": "positive_complete_mock_pipeline_232_and3series_bothlocales",
+      "status": "PASS"
+    },
+    {
+      "name": "final_network_gate_remains_false",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_Ownerproof_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_actual_UUID_not_hidden_by_valid19fields",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_source_issue_key_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_pin_change_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "code_changed_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "partial_actual_231cards_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified_pattern_article_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "main019_special019_cannot_cross_series",
+      "status": "PASS"
+    },
+    {
+      "name": "old_item_timestamp_change_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "old_series_RU_timestamp_change_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "partial_media_not_silently_zeroed",
+      "status": "PASS"
+    }
+  ],
+  "tests_passed": 13,
+  "verifier_sha256": "6522198997b2f9ae77e404298d729c104d9f22ca5e76609f9fef88e8f05823cd",
+  "test_helper_sha256": "0af21e42ca61752bea47a87670354d7d6e6e1737f96cacb78ed6f6ff1a478696",
+  "actual_proposed_source_field_scope_checked": 232,
+  "actual_final_owner_or_actual_complete_media_proof_checked": false,
+  "UUID_and_Owner_witnesses_are_explicit_synthetic_fixtures": true,
+  "final_actual_inputs_bound": false,
+  "final_public_capture_implemented": false,
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

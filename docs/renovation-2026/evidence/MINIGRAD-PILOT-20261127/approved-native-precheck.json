@@ -1,0 +1,15 @@
+{
+  "schema": "MINIGRAD_ROOT_ADOPTED_NATIVE_TECHNICAL_PRECHECK_V1",
+  "status": "PASS_2_UNCHANGED_NATIVE_PNG_CURRENT_SOURCE_LINEAGE_AND_ACTUAL_TARGETS",
+  "plan_sha256": "63a16ddfd3dee9d71bf5a780b0c9fd95f993a360b9edcfaec53a62da6ddeed7b",
+  "native_trace_sha256": "5220fdf38228c3c8fa09c765360d721a286097addaedd81e14456d926f888b11",
+  "root_adoption_sha256": "2784575f37c2882605a755d6362a532d8f05f18af54e1d6213ae4675574f5ebf",
+  "approved_candidates": [
+    "MIN-C0014",
+    "MIN-C0007"
+  ],
+  "exact_native_originals": 2,
+  "actual_upload_success_claimed": false,
+  "generation_calls": 0,
+  "production_mutations": false
+}

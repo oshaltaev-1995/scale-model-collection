@@ -1,0 +1,23 @@
+{
+  "schema": "MINIGRAD_ORDINARY_OWNER_ALL_STATES_PREFLIGHT_V1",
+  "at_utc": "2026-11-27T20:51:59.222917+00:00",
+  "browser": "Chrome3",
+  "actual_ui": true,
+  "manufacturer_searches": [
+    {
+      "q": "Миниград",
+      "count": 0
+    },
+    {
+      "q": "Minigrad",
+      "count": 0
+    }
+  ],
+  "series_searches": [
+    {
+      "q": "Миниград",
+      "count": 0
+    }
+  ],
+  "production_mutations": false
+}

@@ -1,0 +1,68 @@
+{
+  "original_trace_sha256": "5220fdf38228c3c8fa09c765360d721a286097addaedd81e14456d926f888b11",
+  "finite_prefilter_donor_records": 36,
+  "selected_traced_current_donor_records": 4,
+  "selected_trace_unique_native_SHA": 3,
+  "selected_body_approved_originals": 2,
+  "proof_scope": "Lineage is not body adoption. Current GAZ13S Owner root pointer resolves old held-record gap; historical v1 remains local.",
+  "accepted_sources": [
+    {
+      "candidate_id": "MIN-C0014",
+      "target_actual_uuid": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "source_item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "source_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+      "source_original_sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+      "byte_size": 813952,
+      "native_technical": {
+        "sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+        "byte_size": 813952,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "historical_proof_hashes": [
+        {
+          "original_file_sha256": "226a8ee715d86f983e285c5214c2ca451ef60eb1971783dd0bc0fca5b0aa3659",
+          "proof_kind": "RETAINED_RAW_REGISTERED_MEDIA_RECORD_TO_CURRENT_MEDIA_UUID",
+          "proof_fields_sha256": "37c3663229efc6eb76d0b06393dae0e275da7cc75fec22a62b031bcc463a4dda"
+        }
+      ]
+    },
+    {
+      "candidate_id": "MIN-C0007",
+      "target_actual_uuid": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "source_item_id": "4d29d1dc-70cf-4acd-b225-f37165632acd",
+      "source_media_id": "f982ecb5-941c-520a-b98e-38f200a620a6",
+      "source_original_sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+      "byte_size": 578635,
+      "native_technical": {
+        "sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+        "byte_size": 578635,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "historical_proof_hashes": [
+        {
+          "original_file_sha256": "186ba1dc2371f8b13fe8f5a539e3104bb451cc25c034bd67b0c23c37bd86b644",
+          "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+          "proof_fields_sha256": "46618f65a3f734dc95e885b9e0bcd5587013d8df8ffdc2c31937b602d8e72bb6"
+        }
+      ]
+    }
+  ]
+}

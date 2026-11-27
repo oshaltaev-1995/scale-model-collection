@@ -1,0 +1,186 @@
+{
+  "schema": "MINIGRAD_ROOT_FINAL_SOURCE47_DISPOSITION_V1",
+  "status": "SEALED_ROOT_38CARDS_9HOLD_NO_ALIASES",
+  "source_rows": 47,
+  "approved_candidate_ids": [
+    "MIN-C0006",
+    "MIN-C0007",
+    "MIN-C0008",
+    "MIN-C0010",
+    "MIN-C0011",
+    "MIN-C0012",
+    "MIN-C0013",
+    "MIN-C0014",
+    "MIN-C0015",
+    "MIN-C0016",
+    "MIN-C0017",
+    "MIN-C0018",
+    "MIN-C0019",
+    "MIN-C0020",
+    "MIN-C0021",
+    "MIN-C0022",
+    "MIN-C0023",
+    "MIN-C0024",
+    "MIN-C0025",
+    "MIN-C0026",
+    "MIN-C0027",
+    "MIN-C0028",
+    "MIN-C0029",
+    "MIN-C0030",
+    "MIN-C0031",
+    "MIN-C0032",
+    "MIN-C0034",
+    "MIN-C0035",
+    "MIN-C0036",
+    "MIN-C0037",
+    "MIN-C0038",
+    "MIN-C0039",
+    "MIN-C0040",
+    "MIN-C0041",
+    "MIN-C0042",
+    "MIN-C0043",
+    "MIN-C0044",
+    "MIN-C0045"
+  ],
+  "source_to_cards": {
+    "MIN-C0001": [],
+    "MIN-C0002": [],
+    "MIN-C0003": [],
+    "MIN-C0004": [],
+    "MIN-C0005": [],
+    "MIN-C0006": [
+      "MIN-C0006"
+    ],
+    "MIN-C0007": [
+      "MIN-C0007"
+    ],
+    "MIN-C0008": [
+      "MIN-C0008"
+    ],
+    "MIN-C0009": [],
+    "MIN-C0010": [
+      "MIN-C0010"
+    ],
+    "MIN-C0011": [
+      "MIN-C0011"
+    ],
+    "MIN-C0012": [
+      "MIN-C0012"
+    ],
+    "MIN-C0013": [
+      "MIN-C0013"
+    ],
+    "MIN-C0014": [
+      "MIN-C0014"
+    ],
+    "MIN-C0015": [
+      "MIN-C0015"
+    ],
+    "MIN-C0016": [
+      "MIN-C0016"
+    ],
+    "MIN-C0017": [
+      "MIN-C0017"
+    ],
+    "MIN-C0018": [
+      "MIN-C0018"
+    ],
+    "MIN-C0019": [
+      "MIN-C0019"
+    ],
+    "MIN-C0020": [
+      "MIN-C0020"
+    ],
+    "MIN-C0021": [
+      "MIN-C0021"
+    ],
+    "MIN-C0022": [
+      "MIN-C0022"
+    ],
+    "MIN-C0023": [
+      "MIN-C0023"
+    ],
+    "MIN-C0024": [
+      "MIN-C0024"
+    ],
+    "MIN-C0025": [
+      "MIN-C0025"
+    ],
+    "MIN-C0026": [
+      "MIN-C0026"
+    ],
+    "MIN-C0027": [
+      "MIN-C0027"
+    ],
+    "MIN-C0028": [
+      "MIN-C0028"
+    ],
+    "MIN-C0029": [
+      "MIN-C0029"
+    ],
+    "MIN-C0030": [
+      "MIN-C0030"
+    ],
+    "MIN-C0031": [
+      "MIN-C0031"
+    ],
+    "MIN-C0032": [
+      "MIN-C0032"
+    ],
+    "MIN-C0033": [],
+    "MIN-C0034": [
+      "MIN-C0034"
+    ],
+    "MIN-C0035": [
+      "MIN-C0035"
+    ],
+    "MIN-C0036": [
+      "MIN-C0036"
+    ],
+    "MIN-C0037": [
+      "MIN-C0037"
+    ],
+    "MIN-C0038": [
+      "MIN-C0038"
+    ],
+    "MIN-C0039": [
+      "MIN-C0039"
+    ],
+    "MIN-C0040": [
+      "MIN-C0040"
+    ],
+    "MIN-C0041": [
+      "MIN-C0041"
+    ],
+    "MIN-C0042": [
+      "MIN-C0042"
+    ],
+    "MIN-C0043": [
+      "MIN-C0043"
+    ],
+    "MIN-C0044": [
+      "MIN-C0044"
+    ],
+    "MIN-C0045": [
+      "MIN-C0045"
+    ],
+    "MIN-C0046": [],
+    "MIN-C0047": []
+  },
+  "no_new_card_source_ids": [
+    "MIN-C0001",
+    "MIN-C0002",
+    "MIN-C0003",
+    "MIN-C0004",
+    "MIN-C0005",
+    "MIN-C0009",
+    "MIN-C0033",
+    "MIN-C0046",
+    "MIN-C0047"
+  ],
+  "actual_HOLD_count": 9,
+  "confirmed_aliases": [],
+  "raw_C43_two_paint_photos": "One neutral camouflage body card, no unproven split",
+  "C47": "GAI source unresolved; independently seen civilian station wagon not imported in its place",
+  "all47_explained": true
+}

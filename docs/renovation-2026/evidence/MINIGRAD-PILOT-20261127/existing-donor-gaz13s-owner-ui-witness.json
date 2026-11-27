@@ -1,0 +1,18 @@
+{
+  "schema": "MINIGRAD_EXISTING_DONOR_OWNER_UI_ORIGINAL_SHA_WITNESS_V1",
+  "observed_at_utc": "2026-11-27T21:05:35.788951+00:00",
+  "source_item_title": "ГАЗ-13С «Чайка»",
+  "source_manufacturer": "DeAgostini",
+  "source_series": "Автолегенды СССР",
+  "media_id": "f982ecb5-941c-520a-b98e-38f200a620a6",
+  "target_item_id": "4d29d1dc-70cf-4acd-b225-f37165632acd",
+  "original_sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+  "state": "published",
+  "actual_owner_original_sha_witness": true,
+  "selection_fingerprint": "7da4329c788764d4ecb0b7da8fd11e4aa1acef6ccd6761e6ea10114ccb734bf6",
+  "publication_fingerprint": "c2f54cfcb843e1705698098314c0644ad56f5162a176a2349023c1ef9ef223df",
+  "rights_basis": "generated",
+  "publication_blockers": [],
+  "read_only": true,
+  "production_mutations": false
+}

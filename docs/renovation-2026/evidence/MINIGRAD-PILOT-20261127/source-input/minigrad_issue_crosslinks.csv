@@ -1,0 +1,11 @@
+﻿reference_source,reference_identifier,issue_or_crosslink,status
+MCH,M-T180BGP,Catalogue code T180 but displayed model description T-108; check real model T-180/T-108; do not silently correct,REVIEW_ONLY
+MC1,mng24,"MAZ-7910 flatbed (khaki) vs UNOMAG mng0001 tube carrier (beige) — distinct bodies, codes unverified",REVIEW_ONLY
+MC1,K-700 D-661,Generic K-700 bulldozer may be same series or different equipment; hold generic until photos,REVIEW_ONLY
+MK110,mkaut0411,Mini-Koleso shop SKU for KrAZ-255 crane is NOT a manufacturer article; compare KS-3575A-1 KrAZ-255B,REVIEW_ONLY
+RITEO,EO-3322,Description attributes maker Kempal-Models within MiniGrad group; keep final maker provenance,REVIEW_ONLY
+MC1,T-170G,T-170G is not automatically T-170BGP from MCH; different modifications,REVIEW_ONLY
+MESHSPEC,ZIL-131 tanker,Generic special tanker might be same object as Aeroflot or Tatneft; do not invent variant,REVIEW_ONLY
+SMODK,KAMAZ-4326 AL-30-160,"Collector search-year 1979 is likely a prototype-year error, do not store as verified year",REVIEW_ONLY
+MC1,Studebaker,US-manufactured prototype; handle Soviet service/Lend-Lease boundary by product scope decision,REVIEW_ONLY
+FORUM05,2005 list,Both MiniGrad and AB named in heading; none of the 13 can be authoritatively assigned to MiniGrad from this post alone,REVIEW_ONLY

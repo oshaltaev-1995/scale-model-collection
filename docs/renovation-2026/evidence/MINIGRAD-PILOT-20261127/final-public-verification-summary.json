@@ -1,0 +1,955 @@
+{
+  "schema": "MINIGRAD_COMPLETED_FINAL_ANONYMOUS_SCOPE_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-27T21:12:40.154114+00:00",
+  "completed_at_utc": "2026-11-27T21:13:07.374256+00:00",
+  "new_item_count": 38,
+  "new_primary_media_count": 2,
+  "remaining_image_gap_candidate_ids": [
+    "MIN-C0006",
+    "MIN-C0008",
+    "MIN-C0010",
+    "MIN-C0011",
+    "MIN-C0012",
+    "MIN-C0013",
+    "MIN-C0015",
+    "MIN-C0016",
+    "MIN-C0017",
+    "MIN-C0018",
+    "MIN-C0019",
+    "MIN-C0020",
+    "MIN-C0021",
+    "MIN-C0022",
+    "MIN-C0023",
+    "MIN-C0024",
+    "MIN-C0025",
+    "MIN-C0026",
+    "MIN-C0027",
+    "MIN-C0028",
+    "MIN-C0029",
+    "MIN-C0030",
+    "MIN-C0031",
+    "MIN-C0032",
+    "MIN-C0034",
+    "MIN-C0035",
+    "MIN-C0036",
+    "MIN-C0037",
+    "MIN-C0038",
+    "MIN-C0039",
+    "MIN-C0040",
+    "MIN-C0041",
+    "MIN-C0042",
+    "MIN-C0043",
+    "MIN-C0044",
+    "MIN-C0045"
+  ],
+  "logo_checks": [
+    {
+      "locale": "en",
+      "body": {
+        "at_utc": "2026-11-27T21:12:58.573322+00:00",
+        "http_status": 200,
+        "bytes": 35726,
+        "content_type": "image/webp",
+        "sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          588
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "body": {
+        "at_utc": "2026-11-27T21:12:58.563476+00:00",
+        "http_status": 200,
+        "bytes": 35726,
+        "content_type": "image/webp",
+        "sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          588
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  ],
+  "detail_checks": [
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0031",
+      "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0031",
+      "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0028",
+      "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0028",
+      "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0015",
+      "item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0015",
+      "item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0041",
+      "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0041",
+      "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0045",
+      "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0045",
+      "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0011",
+      "item_id": "206d2e64-76d0-4dce-9573-6606ea308431",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0011",
+      "item_id": "206d2e64-76d0-4dce-9573-6606ea308431",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0037",
+      "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0037",
+      "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0042",
+      "item_id": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0042",
+      "item_id": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0022",
+      "item_id": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0022",
+      "item_id": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0024",
+      "item_id": "3240647e-c820-4399-9e0b-57064a6c5e74",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0024",
+      "item_id": "3240647e-c820-4399-9e0b-57064a6c5e74",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0040",
+      "item_id": "342af8e7-9909-45fd-988f-050707b9326e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0040",
+      "item_id": "342af8e7-9909-45fd-988f-050707b9326e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0039",
+      "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0039",
+      "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0017",
+      "item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0017",
+      "item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0027",
+      "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0027",
+      "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0043",
+      "item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0043",
+      "item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0029",
+      "item_id": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0029",
+      "item_id": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0016",
+      "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0016",
+      "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0007",
+      "item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T21:13:03.137474+00:00",
+          "http_status": 200,
+          "bytes": 24868,
+          "content_type": "image/webp",
+          "sha256": "6f8fba21946bdc4f01e9ebc7ae7272207747413d59d8b7ff7502d8bf4043b7c0",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T21:13:03.645411+00:00",
+          "http_status": 200,
+          "bytes": 49748,
+          "content_type": "image/webp",
+          "sha256": "332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T21:13:02.235154+00:00",
+            "http_status": 200,
+            "bytes": 2040,
+            "content_type": "application/json",
+            "sha256": "89e9ec7be87f1f3658cd0cf17e0496c323b554bc296790287d84d2766bc132c0",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=GAZ-13S+Black+Doctor+ambulance&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-27T21:13:02.539716+00:00",
+            "http_status": 200,
+            "bytes": 2040,
+            "content_type": "application/json",
+            "sha256": "56e2262e697e9abc40f366f2c018953c569b6de8e92a47d6589f94af60d06538",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=GAZ-13S+Black+Doctor+ambulance&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0007",
+      "item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T21:13:03.135109+00:00",
+          "http_status": 200,
+          "bytes": 24868,
+          "content_type": "image/webp",
+          "sha256": "6f8fba21946bdc4f01e9ebc7ae7272207747413d59d8b7ff7502d8bf4043b7c0",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T21:13:03.656481+00:00",
+          "http_status": 200,
+          "bytes": 49748,
+          "content_type": "image/webp",
+          "sha256": "332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T21:13:02.227165+00:00",
+            "http_status": 200,
+            "bytes": 2298,
+            "content_type": "application/json",
+            "sha256": "91f2bd88358fda307af83cd9590249a5d225526ec1c91463fb676871ebbf07b2",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=%D0%93%D0%90%D0%97-13%D0%A1+%C2%AB%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9+%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%C2%BB%2C+%D1%81%D0%B0%D0%BD%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-27T21:13:02.536035+00:00",
+            "http_status": 200,
+            "bytes": 2298,
+            "content_type": "application/json",
+            "sha256": "6e25d3a73314a7c24d3d27722e547710075fb66f7155af336a07bd18b67ccb6d",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=%D0%93%D0%90%D0%97-13%D0%A1+%C2%AB%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9+%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%C2%BB%2C+%D1%81%D0%B0%D0%BD%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0038",
+      "item_id": "7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0038",
+      "item_id": "7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0025",
+      "item_id": "8438d184-a46e-409f-8724-6f3117821c73",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0025",
+      "item_id": "8438d184-a46e-409f-8724-6f3117821c73",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0030",
+      "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0030",
+      "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0019",
+      "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0019",
+      "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0034",
+      "item_id": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0034",
+      "item_id": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0012",
+      "item_id": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0012",
+      "item_id": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0036",
+      "item_id": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0036",
+      "item_id": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0032",
+      "item_id": "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0032",
+      "item_id": "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0006",
+      "item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0006",
+      "item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0020",
+      "item_id": "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0020",
+      "item_id": "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0008",
+      "item_id": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0008",
+      "item_id": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0026",
+      "item_id": "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0026",
+      "item_id": "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0035",
+      "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0035",
+      "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0013",
+      "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0013",
+      "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0021",
+      "item_id": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0021",
+      "item_id": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0010",
+      "item_id": "e81c9a69-4540-44ad-b127-94516ba9a988",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0010",
+      "item_id": "e81c9a69-4540-44ad-b127-94516ba9a988",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0018",
+      "item_id": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0018",
+      "item_id": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0023",
+      "item_id": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0023",
+      "item_id": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0014",
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T21:13:06.259348+00:00",
+          "http_status": 200,
+          "bytes": 25476,
+          "content_type": "image/webp",
+          "sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T21:13:07.261752+00:00",
+          "http_status": 200,
+          "bytes": 51818,
+          "content_type": "image/webp",
+          "sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T21:13:05.561179+00:00",
+            "http_status": 200,
+            "bytes": 2027,
+            "content_type": "application/json",
+            "sha256": "1160551e1fbe041d7ca0c3bf901302df21d6b9d3fac3ddd9e580892d568ddc90",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=VAZ-1111+Oka%2C+red&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-27T21:13:05.847195+00:00",
+            "http_status": 200,
+            "bytes": 2027,
+            "content_type": "application/json",
+            "sha256": "e9bb80f73ff0279fe913f6fcee770fe8b57aeb923a245462679f9414e5728007",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=VAZ-1111+Oka%2C+red&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0014",
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T21:13:06.404708+00:00",
+          "http_status": 200,
+          "bytes": 25476,
+          "content_type": "image/webp",
+          "sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T21:13:07.265830+00:00",
+          "http_status": 200,
+          "bytes": 51818,
+          "content_type": "image/webp",
+          "sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T21:13:05.558914+00:00",
+            "http_status": 200,
+            "bytes": 2219,
+            "content_type": "application/json",
+            "sha256": "6a050f27e755d2e7bd7b7844f3c3023b2672dfbae383fc5cba1977016695f213",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=%D0%92%D0%90%D0%97-1111+%C2%AB%D0%9E%D0%BA%D0%B0%C2%BB%2C+%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-27T21:13:05.852600+00:00",
+            "http_status": 200,
+            "bytes": 2219,
+            "content_type": "application/json",
+            "sha256": "e00185953b65e7cd5c3f09c77b5f9bed76d74a63f047d4036d1f45254d725b7f",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&q=%D0%92%D0%90%D0%97-1111+%C2%AB%D0%9E%D0%BA%D0%B0%C2%BB%2C+%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "MIN-C0044",
+      "item_id": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "MIN-C0044",
+      "item_id": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "image_bodies": null
+    }
+  ],
+  "transient_transport_recoveries": [],
+  "input_pins": {
+    "preflight-public-catalogue.json": "bfded27ef4396513a8d13ada4cb0525c441b2bfa3c093b27390e7c61b27ad732",
+    "manufacturer-plan.json": "f195069536c9453750d0c67cd3d70d5930e54e1c2e52689572842e75aee35141",
+    "sealed-final-fields.json": "e88cf0429c19ea25f52aaacf5b87f5ba69635fd005b59c14304aab2be0a8da4d",
+    "root-final-source-disposition.json": "6ac7b86b7a73d2271eae47cdf4516bccb9754317474761de143423b5ab75a6b9",
+    "owner-final-readback.json": "10b37d68bc5b5324c31446380d45149f3eb4b40ffc7748da0b114c9cadb2c322",
+    "approved-existing-image-plan.json": "63a16ddfd3dee9d71bf5a780b0c9fd95f993a360b9edcfaec53a62da6ddeed7b",
+    "root-media-visual-adoptions.json": "2784575f37c2882605a755d6362a532d8f05f18af54e1d6213ae4675574f5ebf",
+    "existing-native-source-trace-final.json": "5220fdf38228c3c8fa09c765360d721a286097addaedd81e14456d926f888b11",
+    "own-logos-and-names-preflight.json": "92706c7ed4b312b701ac4f7eedf355caeb3e72483338f93d09ec884f63bb54c6",
+    "logo-actual-owner-activation.json": "a84d9bb3c0c955476189b34cc9d83f7caafe2775d0dcc8107b81fe40ee1fd1ae",
+    "logo-actual-public-ru-en.json": "305c9a3bef7751699ba20711cc63ad2a8b90d42fadd7482d159f80ab8ff9f149",
+    "verify_public_result.py": "b30f553076c0d55a1d605ebe802574059daed9fb963546496ce0dc0a96817a84",
+    "input-integrity.json": "080c77c6595db7385e59449dfbc5d64d6bc121b5fdafa4e6bcaa5e8e65ad7dd8",
+    "structural-validation.json": "b7fa60bb00520ade2da30c40a1ad1e0dae5688bd7d9ff5ffb7cd367548f097cb",
+    "source47-final-factual-review.json": "71301ca4e70e912af6ccd142a7a90fe3ff07baf7b8636b3672779e7cb7a8073d",
+    "existing-media-audit-final.json": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013",
+    "verifier-offline-guards.json": "24c9ed15cc602ed615c997ea12cdb3ad1f7098769cf30d0b59798f777fe69026",
+    "capture-adapter-independent-review.json": "6e9e7546019859e83328c98e3b2807618c7b3e654b9355247a863c35b32e9190",
+    "media-actual-owner-receipts.json": "9dbbb31dd5872d6ea66ec5c1888bb96d528848781505d95be9241bddb8110ee0",
+    "image-needed-queue.csv": "c943861bfcee8e359ac9219276e7e172092ab44aa8cdeb8c2427dbc9f8bb33d1",
+    "future-image-group-mapping.json": "1b4555674abdfc49b0211e4c70e487ca1d3ab3aca16a8aae72e925e3964a8915",
+    "image-needed-queue-validation.json": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4",
+    "future-image-policy-adoption.json": "a3882377532d9cadb58663a4649481bb2f662646c02443502e1ed816dd3e9376",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/CODEX_TASK.md": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/README.md": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SHA256SUMS.txt": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SOURCE_CAPTURE_METHOD.md": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATE_DATASET.py": "612ed80eb4235c1f2ef0ec65eeb1a8d473f3b4a1ae34241980c36902aa66d5e6",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATION_REPORT.md": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_ambiguous_ab_attribution.csv": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.csv": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.jsonl": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_hold_candidates.csv": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_issue_crosslinks.csv": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_kits_excluded.csv": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.csv": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.jsonl": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_review_candidates.csv": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_scope_review.csv": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_sources.csv": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/summary.json": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e"
+  },
+  "owner19_projection_sha256": "a0ce9714a6c995e89e2eca6e8576329e6bba0e60f06e88341ba433005b51759a",
+  "runtime_sha256": "96228718632bacf60339aab5de6ff8872f27976024f4851d7d923050ca029694",
+  "ledger_sha256_at_capture": "1d8f06c9205cb32cc50cd0a2eb6ff66cdf7c141e1b87ab4e7a3b3f73912c9916",
+  "framework_sha256": "b30f553076c0d55a1d605ebe802574059daed9fb963546496ce0dc0a96817a84",
+  "old_2970_items_exact_RU_EN": true,
+  "old_23_known_makers_exact_RU_EN": true,
+  "old_14_series_exact_RU_EN": true,
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "is_atomic_database_snapshot": false,
+  "original_full_capture_sha256": "1b3b0161d0c917dee5c166a36bb297a8fb098475294ffe6639bfaaf036773d20",
+  "global_items": 3008,
+  "global_primary_media_references": 1362,
+  "known_makers": 24,
+  "series_count": 14,
+  "request_count": 198,
+  "raw_global_census_omitted": true
+}

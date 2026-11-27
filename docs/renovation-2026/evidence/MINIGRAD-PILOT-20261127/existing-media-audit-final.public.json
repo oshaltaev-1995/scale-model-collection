@@ -1,0 +1,2280 @@
+{
+  "schema": "MINIGRAD_FINAL38_FINITE_EXISTING_MEDIA_AUDIT_V1",
+  "status": "COMPLETE_FINITE_AUDIT_38CARDS_2ACTUAL_IMAGES_36GAPS",
+  "at_utc": "2026-11-27T21:09:24.431093+00:00",
+  "counts": {
+    "source_hypotheses": 47,
+    "actual_published_cards": 38,
+    "actual_reused_media_bindings": 2,
+    "distinct_reused_native_originals": 2,
+    "gap_cards": 36,
+    "future_conservative_slots": 36,
+    "future_planning_slots": 34,
+    "future_body_review_slots": 2,
+    "metadata_family_donor_records": 36,
+    "selected_traced_current_donor_records": 4,
+    "selected_trace_unique_native_SHA": 3,
+    "actual_HOLD_source_rows": 9
+  },
+  "coverage_ru": "Все47 исходных групп прошли конечный поиск по названиям/семействам в текущем срезе2970 карточек/1360 основных иллюстраций. Отобрано36 различных записей потенциальных доноров; это не36 визуальных приёмок. Для4 текущих донорских записей проверена конкретная цепочка к3 уникальным PNG;2 разных оригинала приняты ROOT после FULL сравнения и фактически опубликованы. Подробные FULL пары ограничены явно отмеченными случаями. Поиск не доказывает полного отсутствия любого подходящего изображения в библиотеке.",
+  "raw47_source_disposition": {
+    "MIN-C0001": [],
+    "MIN-C0002": [],
+    "MIN-C0003": [],
+    "MIN-C0004": [],
+    "MIN-C0005": [],
+    "MIN-C0006": [
+      "MIN-C0006"
+    ],
+    "MIN-C0007": [
+      "MIN-C0007"
+    ],
+    "MIN-C0008": [
+      "MIN-C0008"
+    ],
+    "MIN-C0009": [],
+    "MIN-C0010": [
+      "MIN-C0010"
+    ],
+    "MIN-C0011": [
+      "MIN-C0011"
+    ],
+    "MIN-C0012": [
+      "MIN-C0012"
+    ],
+    "MIN-C0013": [
+      "MIN-C0013"
+    ],
+    "MIN-C0014": [
+      "MIN-C0014"
+    ],
+    "MIN-C0015": [
+      "MIN-C0015"
+    ],
+    "MIN-C0016": [
+      "MIN-C0016"
+    ],
+    "MIN-C0017": [
+      "MIN-C0017"
+    ],
+    "MIN-C0018": [
+      "MIN-C0018"
+    ],
+    "MIN-C0019": [
+      "MIN-C0019"
+    ],
+    "MIN-C0020": [
+      "MIN-C0020"
+    ],
+    "MIN-C0021": [
+      "MIN-C0021"
+    ],
+    "MIN-C0022": [
+      "MIN-C0022"
+    ],
+    "MIN-C0023": [
+      "MIN-C0023"
+    ],
+    "MIN-C0024": [
+      "MIN-C0024"
+    ],
+    "MIN-C0025": [
+      "MIN-C0025"
+    ],
+    "MIN-C0026": [
+      "MIN-C0026"
+    ],
+    "MIN-C0027": [
+      "MIN-C0027"
+    ],
+    "MIN-C0028": [
+      "MIN-C0028"
+    ],
+    "MIN-C0029": [
+      "MIN-C0029"
+    ],
+    "MIN-C0030": [
+      "MIN-C0030"
+    ],
+    "MIN-C0031": [
+      "MIN-C0031"
+    ],
+    "MIN-C0032": [
+      "MIN-C0032"
+    ],
+    "MIN-C0033": [],
+    "MIN-C0034": [
+      "MIN-C0034"
+    ],
+    "MIN-C0035": [
+      "MIN-C0035"
+    ],
+    "MIN-C0036": [
+      "MIN-C0036"
+    ],
+    "MIN-C0037": [
+      "MIN-C0037"
+    ],
+    "MIN-C0038": [
+      "MIN-C0038"
+    ],
+    "MIN-C0039": [
+      "MIN-C0039"
+    ],
+    "MIN-C0040": [
+      "MIN-C0040"
+    ],
+    "MIN-C0041": [
+      "MIN-C0041"
+    ],
+    "MIN-C0042": [
+      "MIN-C0042"
+    ],
+    "MIN-C0043": [
+      "MIN-C0043"
+    ],
+    "MIN-C0044": [
+      "MIN-C0044"
+    ],
+    "MIN-C0045": [
+      "MIN-C0045"
+    ],
+    "MIN-C0046": [],
+    "MIN-C0047": []
+  },
+  "source47_all_accounted": true,
+  "excluded_reference_photographs": [
+    {
+      "candidate_id": "MIN-C0037",
+      "path": "hold-research/MIN-C0037-2c3d404-PHOTO02.native",
+      "sha256": "7f77fb47da2c9ca0a3340cadfb9083a99b27e68a0415f0d114c0217c55d0f6ac",
+      "reason": "FULL_SIZE_REFERENCE_NOT_FINISHED_MODEL"
+    },
+    {
+      "candidate_id": "MIN-C0037",
+      "path": "hold-research/MIN-C0037-2c3d404-PHOTO02.native",
+      "sha256": "7f77fb47da2c9ca0a3340cadfb9083a99b27e68a0415f0d114c0217c55d0f6ac",
+      "reason": "FULL_SIZE_REFERENCE_NOT_FINISHED_MODEL"
+    }
+  ],
+  "scope_limits": [
+    "9 исходных HOLD не являются изображениями к опубликованным карточкам и не включены в очередь.",
+    "36 одиночных мест — консервативный план, а не доказанный минимум мастеров или вызовов генератора.",
+    "Навесные плуги, отвалы, грейдеры, снегоочистители и расположение оборудования не объединены по имени трактора.",
+    "ГАЗ-13С: конечная цепочка использует текущий Owner originalSHA; старый held e7cd не является доказательством текущего f982.",
+    "Новая генерация, редактирование и публикация сторонних фотографий не разрешены этим аудитом."
+  ],
+  "new_generation_allowed": false,
+  "audit_production_mutations": false,
+  "original_full_audit_sha256": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013",
+  "rows": [
+    {
+      "candidate_id": "MIN-C0006",
+      "target_actual_uuid": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Т-100МГП, трактор с отвалом и рыхлителем",
+        "display_name_ru": "Т-100МГП, трактор с отвалом и рыхлителем",
+        "display_name_en": "T-100MGP tractor with blade and ripper",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Т-100МГП, трактор с отвалом и рыхлителем.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. T-100MGP tractor with blade and ripper.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-100MGP",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0006-MC-angle01-3121cbe197db.native",
+          "sha256": "15cd39b10f295ddb915cb5121a330eebdd233377a4b9e370a590a9332ce8399b",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_100_ihl_with_buldozerno_rykhlitelnym_device/",
+          "source_html_sha256": "9f326a4489d2f592acb381da6fff555f6de235a1aee9ff72d37b9043972aa571",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0006-MC-angle02-f46a51752382.native",
+          "sha256": "3bed050b02604bb67bf36041f773e16e413b108c099ca171891f05c8515f69a2",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_100_ihl_with_buldozerno_rykhlitelnym_device/",
+          "source_html_sha256": "9f326a4489d2f592acb381da6fff555f6de235a1aee9ff72d37b9043972aa571",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0007",
+      "target_actual_uuid": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ГАЗ-13С «Чёрный доктор», санитарный автомобиль",
+        "display_name_ru": "ГАЗ-13С «Чёрный доктор», санитарный автомобиль",
+        "display_name_en": "GAZ-13S Black Doctor ambulance",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ГАЗ-13С «Чёрный доктор», санитарный автомобиль.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. GAZ-13S Black Doctor ambulance.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-13S",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0007-MC-angle01-2649ed8261bb.native",
+          "sha256": "b3cd93820d865d5de71782b778d719513e6fbf20b42c5574d9d72c410ff72a24",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/gorkiy_13s_chernyy_doktor_minigrad/",
+          "source_html_sha256": "17fddcac0ac9f1a18a714b6b6a12ca9e038b94295d5ec50f61f43070108bd1b0",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0007-MC-angle02-c56a85525ec8.native",
+          "sha256": "508e3006aa91c4135ed8b2fc023df2fa44fe74768ed17b04015270579a4d6b05",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/gorkiy_13s_chernyy_doktor_minigrad/",
+          "source_html_sha256": "17fddcac0ac9f1a18a714b6b6a12ca9e038b94295d5ec50f61f43070108bd1b0",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": true,
+      "actual_published_media": {
+        "target_item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+        "media_id": "f9b88f5f-4d33-528e-bf43-0e7665ab13fe",
+        "original_sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+        "selection_fingerprint": "600b8111dd84583c4f9fe2e8e9147a6d4a3cfb3b7099d699b161be1c33e6708d",
+        "publication_fingerprint": "e436fe2f2e743588a39efbc05244d403ff29a14faa10300c2fb20e87246eadab",
+        "source_item_id": "4d29d1dc-70cf-4acd-b225-f37165632acd",
+        "source_media_id": "f982ecb5-941c-520a-b98e-38f200a620a6",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "retries": 0,
+        "publication_blockers": [],
+        "root_visual_adopted": true
+      },
+      "new_generation_allowed": false,
+      "status": "REUSED_EXACT_NATIVE_OWNER_UI_PUBLISHED",
+      "reason": "ROOT FULL принял совместимость базового кузова, кабины, окон и оборудования; окраска и мелкая отделка миниатюры не обещаются."
+    },
+    {
+      "candidate_id": "MIN-C0008",
+      "target_actual_uuid": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — МАЗ-7910, бортовой грузовик, хаки",
+        "display_name_ru": "МАЗ-7910, бортовой грузовик, хаки",
+        "display_name_en": "MAZ-7910 flatbed truck, khaki",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. МАЗ-7910, бортовой грузовик, хаки.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. MAZ-7910 flatbed truck, khaki.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-7910",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0008-MC-angle01-4ef507ee6891.native",
+          "sha256": "77ddfc8ee1f1b8d9c16e2fafe95b45fb273cf9c29e0fbaf90ddf49ca2806d46c",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/maz_7910_bortovoy_khaki/",
+          "source_html_sha256": "868526dd75b71089b031a78eed1064ee00d8fc34d1af94bee8c6552633323f5c",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0008-MC-angle02-3608d1b6f5d1.native",
+          "sha256": "a4b80cc2b7190e823e49b6063acd688651ccaf16124d40cc2cb5c2aeea955afd",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/maz_7910_bortovoy_khaki/",
+          "source_html_sha256": "868526dd75b71089b031a78eed1064ee00d8fc34d1af94bee8c6552633323f5c",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0010",
+      "target_actual_uuid": "e81c9a69-4540-44ad-b127-94516ba9a988",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-701, трактор, жёлтый",
+        "display_name_ru": "К-701, трактор, жёлтый",
+        "display_name_en": "K-701 tractor, yellow",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-701, трактор, жёлтый.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-701 tractor, yellow.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-701",
+        "colour_name": "жёлтый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0010-MC-angle01-bffdc9523d02.native",
+          "sha256": "22b928fc5896f073e2f2a981a1c06ed5a31439dfb596669eb97b8137cd18c846",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/k_701_zheltyy/",
+          "source_html_sha256": "00c9fc67829a8688957d96fc60ea3da888e90c310eff4786512be1bf1ee6c4bf",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0010-MC-angle02-4a144e2c2844.native",
+          "sha256": "eb22976fb00740dcc69a067f2f0c8a580777d93d827498708c6d7272b43ba00b",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/k_701_zheltyy/",
+          "source_html_sha256": "00c9fc67829a8688957d96fc60ea3da888e90c310eff4786512be1bf1ee6c4bf",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0011",
+      "target_actual_uuid": "206d2e64-76d0-4dce-9573-6606ea308431",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-700 «Кировец», трактор",
+        "display_name_ru": "К-700 «Кировец», трактор",
+        "display_name_en": "K-700 Kirovets tractor",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-700 «Кировец», трактор.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-700 Kirovets tractor.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-700",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0011-MC-angle01-f28b575cfcce.native",
+          "sha256": "141179ae4cf19afa43c398af7c6b286123a706f5fc39c98fc49e0a942aeaad69",
+          "dimensions": [
+            750,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/k_700_kirovets/",
+          "source_html_sha256": "69798f917f58ddb51cffced6810495f5b28d548aa6b5d1ba7ceb0473fcc37d4d",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0011-MC-angle02-2afb5e7c004b.native",
+          "sha256": "4bffe96ccd52b8a715e3d471dac649cd2e9ba4b21bdbd08ced1a78637ba24a3c",
+          "dimensions": [
+            750,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/k_700_kirovets/",
+          "source_html_sha256": "69798f917f58ddb51cffced6810495f5b28d548aa6b5d1ba7ceb0473fcc37d4d",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0012",
+      "target_actual_uuid": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ГАЗ-33081 «Садко», грузовик с тентом, хаки",
+        "display_name_ru": "ГАЗ-33081 «Садко», грузовик с тентом, хаки",
+        "display_name_en": "GAZ-33081 Sadko canvas truck, khaki",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ГАЗ-33081 «Садко», грузовик с тентом, хаки.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. GAZ-33081 Sadko canvas truck, khaki.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-33081",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0012-MC-angle01-464bf732d00c.native",
+          "sha256": "7412bed82739b1e8392deaffe1e3a4909c345ccf26efef7f911eb20722f3129c",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/gaz_33081_sadko/",
+          "source_html_sha256": "97e5ea7a61af95e5f9b6c15fae80576aa6838d5630bca7419864faed8d9226b9",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0012-MC-angle02-2c081d960d03.native",
+          "sha256": "b9b2de3d0422b36e7fb71fc2559ae3cc01bf8c8161d842dd6da3987b6b6d8c5b",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/gaz_33081_sadko/",
+          "source_html_sha256": "97e5ea7a61af95e5f9b6c15fae80576aa6838d5630bca7419864faed8d9226b9",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0012-SMOD809-angle01-498d7743bcfd.native",
+          "sha256": "75264eaba1464e389b3f2fe642f5c3fcb0dbb25400c929c1d6bc9824b8135361",
+          "dimensions": [
+            600,
+            450
+          ],
+          "source_product_url": "https://smodels.kz/catalog/see_model.php?id=809",
+          "source_html_sha256": "5a15a95001b4cc68772bb9b7fbe509208301bb04378256e88985d3d7664d9ab9",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0012-SMOD809-angle02-e5963d1cd4a8.native",
+          "sha256": "d2b777d1e67d443a0b6df4b6500e90c5565538843b954f29ca0877c957324248",
+          "dimensions": [
+            600,
+            450
+          ],
+          "source_product_url": "https://smodels.kz/catalog/see_model.php?id=809",
+          "source_html_sha256": "5a15a95001b4cc68772bb9b7fbe509208301bb04378256e88985d3d7664d9ab9",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "reason": "FULL actual/native: у MiniGrad видимая длинная горизонтальная труба воздухозаборника у капота и переднее центральное оборудование; у собственного PNG вертикальный цилиндрический корпус у крыла. ROOT не принял текущую привязку; конфигурация остаётся предметом проверки."
+    },
+    {
+      "candidate_id": "MIN-C0013",
+      "target_actual_uuid": "d446709e-518b-422b-be9c-5ff07445393e",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — УАЗ-452В, пожарный автомобиль",
+        "display_name_ru": "УАЗ-452В, пожарный автомобиль",
+        "display_name_en": "UAZ-452V fire vehicle",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. УАЗ-452В, пожарный автомобиль.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. UAZ-452V fire vehicle.",
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-452V",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0013-MC-angle01-69c51ea6e92d.native",
+          "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/uaz_452v_fire/",
+          "source_html_sha256": "3d32c20b5135856fd3eb9bee18fe8624f1caa9766ca1139e96b71bb29ebbf8e0",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0013-MC-angle02-c261cbcce558.native",
+          "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/uaz_452v_fire/",
+          "source_html_sha256": "3d32c20b5135856fd3eb9bee18fe8624f1caa9766ca1139e96b71bb29ebbf8e0",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "Фактический пожарный УАЗ имеет крупную крышевую цистерну, ограждённую площадку, лафет и маяк. Обычные собственные УАЗ-452В не подтверждают эту наружную надстройку."
+    },
+    {
+      "candidate_id": "MIN-C0014",
+      "target_actual_uuid": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ВАЗ-1111 «Ока», красный",
+        "display_name_ru": "ВАЗ-1111 «Ока», красный",
+        "display_name_en": "VAZ-1111 Oka, red",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ВАЗ-1111 «Ока», красный.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. VAZ-1111 Oka, red.",
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-1111",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0014-MC-angle01-939f3f7af12b.native",
+          "sha256": "f033d180b727b4233814753f03c68991887ba1070d0d7da0b6800f45d1fcf7cb",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/price_reduction_vaz_1111_oka_minigrad/",
+          "source_html_sha256": "2931d8c23976f2b91d0272011dc759910d8d4e1a91ffd3acd3ff52935ae66ee6",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0014-MC-angle02-c5c797763c9d.native",
+          "sha256": "94461aa50eec0a14362b878bfce4c2122e78619f8168f28618c7272b73074b29",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/price_reduction_vaz_1111_oka_minigrad/",
+          "source_html_sha256": "2931d8c23976f2b91d0272011dc759910d8d4e1a91ffd3acd3ff52935ae66ee6",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0014-SMOD808-angle01-27a61e8344b2.native",
+          "sha256": "2c3daac9f1230c18cd56645b9dac8b59eb9f11abf625ff517893db1c975c4736",
+          "dimensions": [
+            600,
+            450
+          ],
+          "source_product_url": "https://smodels.kz/catalog/see_model.php?id=808",
+          "source_html_sha256": "cd9d2c705e35309a584df5161e4522bd0343fa7c28e539cfe056bd1259d66a5e",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0014-SMOD808-angle02-78b85df85e3f.native",
+          "sha256": "68b458e6ca3817a06f7dcf53e00c21b411de13f0006812d5e71a3bb68a90e42f",
+          "dimensions": [
+            600,
+            450
+          ],
+          "source_product_url": "https://smodels.kz/catalog/see_model.php?id=808",
+          "source_html_sha256": "cd9d2c705e35309a584df5161e4522bd0343fa7c28e539cfe056bd1259d66a5e",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": true,
+      "actual_published_media": {
+        "target_item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+        "media_id": "4ad68d79-69a5-5a4e-8898-4e498889c01f",
+        "original_sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+        "selection_fingerprint": "1858bc12b2e964fb80b3396b833d857bf5e54a67155aaefcfa5cd68e45e27dcd",
+        "publication_fingerprint": "561cdea8ae09cb0ccea7193c8552b101372f6f637ff51034a7d8cb3cafd96899",
+        "source_item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+        "source_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "retries": 0,
+        "publication_blockers": [],
+        "root_visual_adopted": true
+      },
+      "new_generation_allowed": false,
+      "status": "REUSED_EXACT_NATIVE_OWNER_UI_PUBLISHED",
+      "reason": "ROOT FULL принял совместимость базового кузова, кабины, окон и оборудования; окраска и мелкая отделка миниатюры не обещаются."
+    },
+    {
+      "candidate_id": "MIN-C0015",
+      "target_actual_uuid": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-131 АР-1, рукавный автомобиль",
+        "display_name_ru": "ЗИЛ-131 АР-1, рукавный автомобиль",
+        "display_name_en": "ZIL-131 AR-1 hose vehicle",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-131 АР-1, рукавный автомобиль.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-131 AR-1 hose vehicle.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131 AR-1",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0015-MC-angle01-a33df4f2b098.native",
+          "sha256": "159d9c5dbb110ed49a545524e7c9d19de52549bd8b81b028c9e79972496b60a3",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/zil_131_ar_1/",
+          "source_html_sha256": "2354fe2ba33bfedd3e9a242de707cb81a9fba2bee5afc23b03b2a06f3a32bcb6",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0015-MC-angle02-35c8a7279ca8.native",
+          "sha256": "a31bf5bed970a7fdc4fb54f8ece433ad648e14367ebd92de4a014e681deafaff",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/zil_131_ar_1/",
+          "source_html_sha256": "2354fe2ba33bfedd3e9a242de707cb81a9fba2bee5afc23b03b2a06f3a32bcb6",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "Фактический АР-1 имеет высокий рукавный кузов с верхними наклонными люками, крышевым оборудованием и парой маяков. Собственные изображения других рукавных/тентованных машин не подтверждают эту конфигурацию."
+    },
+    {
+      "candidate_id": "MIN-C0016",
+      "target_actual_uuid": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-133-05А, седельный тягач",
+        "display_name_ru": "ЗИЛ-133-05А, седельный тягач",
+        "display_name_en": "ZIL-133-05A tractor unit",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-133-05А, седельный тягач.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-133-05A tractor unit.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-133-05A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0016-MC-angle01-9b31b4b59a8e.native",
+          "sha256": "5da615e7f50076cfbbcbb674e835c8ce5e073a73bff8236832a41ac8418db107",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/zil_133_05a_sedelnyy_tyagach_/",
+          "source_html_sha256": "769a04a5a26dd37ce4390bc66f719fab9a76ce689309f5623f4a08160b93c1b3",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0016-MC-angle02-15035b634f7b.native",
+          "sha256": "29a313286627f13d60e84651d0a3656c58b95d9e49bd83427d930deab1833b51",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/zil_133_05a_sedelnyy_tyagach_/",
+          "source_html_sha256": "769a04a5a26dd37ce4390bc66f719fab9a76ce689309f5623f4a08160b93c1b3",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0017",
+      "target_actual_uuid": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Т-170Г, бульдозер",
+        "display_name_ru": "Т-170Г, бульдозер",
+        "display_name_en": "T-170G bulldozer",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Т-170Г, бульдозер.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. T-170G bulldozer.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-170G",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0017-MC-angle01-309b04eaae85.native",
+          "sha256": "36340d6c78a30d2a0c877cfddf19730fd78a721ecc296b920c611d9f07c7a131",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/buddozer_t_170_g/",
+          "source_html_sha256": "4ee96d36134cc8135842ce028e0d15b57632e0b69164666a91d1ccb3a37d1021",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0017-MC-angle02-06f71ab1596c.native",
+          "sha256": "aeb4320dbcb3cff72f35d4b09a6caafd415459549f917c1157cbeeb4c4e383ad",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/buddozer_t_170_g/",
+          "source_html_sha256": "4ee96d36134cc8135842ce028e0d15b57632e0b69164666a91d1ccb3a37d1021",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0018",
+      "target_actual_uuid": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ТО-16 на базе Т-130, трубоукладчик",
+        "display_name_ru": "ТО-16 на базе Т-130, трубоукладчик",
+        "display_name_en": "TO-16 pipelayer on T-130 chassis",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ТО-16 на базе Т-130, трубоукладчик.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. TO-16 pipelayer on T-130 chassis.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "TO-16 (T-130)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0018-MC-angle01-dc655278695c.native",
+          "sha256": "881db6a4b886d427b55422f526b61a3e82210d666d1e2c2cbbb32ef3096df254",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/pipelay_then_16_on_the_basis_of_t_130_chtz/",
+          "source_html_sha256": "c8ab09082eea2b7c8f84df575a192d8f042b1f8150da051dc88249b307bd9033",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0018-MC-angle02-408d83f9c32a.native",
+          "sha256": "8e83eefdc63b30f3d85cd49b77bf5e1067da7a26fe53be57fc8fc00cf784c0b5",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/pipelay_then_16_on_the_basis_of_t_130_chtz/",
+          "source_html_sha256": "c8ab09082eea2b7c8f84df575a192d8f042b1f8150da051dc88249b307bd9033",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0019",
+      "target_actual_uuid": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Кировец-9450, трактор",
+        "display_name_ru": "Кировец-9450, трактор",
+        "display_name_en": "Kirovets-9450 tractor",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Кировец-9450, трактор.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Kirovets-9450 tractor.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Kirovets-9450",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0019-MC-angle01-2f24514ae39e.native",
+          "sha256": "807a4ba6dc138be7c072dd4b3620a5d021f5cb8628e5dd14e9f6fe823e802642",
+          "dimensions": [
+            640,
+            476
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_kirovets_9450/",
+          "source_html_sha256": "6e7da46648be7b71df9ce11e44235ec8e5bcee1ad94fce6a2e3b11ec27726766",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0019-MC-angle02-5bdf86cafcde.native",
+          "sha256": "284839b8a4abcc8307785e8b538acc9c5c95e93d0c1d8803667741c12f7f56d1",
+          "dimensions": [
+            640,
+            408
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_kirovets_9450/",
+          "source_html_sha256": "6e7da46648be7b71df9ce11e44235ec8e5bcee1ad94fce6a2e3b11ec27726766",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0020",
+      "target_actual_uuid": "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-700 со снегоочистителем ДЭ-214",
+        "display_name_ru": "К-700 со снегоочистителем ДЭ-214",
+        "display_name_en": "K-700 tractor with DE-214 snow-clearing attachment",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-700 со снегоочистителем ДЭ-214.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-700 tractor with DE-214 snow-clearing attachment.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-700 DE-214",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0020-MC-angle01-74fb17fe06a5.native",
+          "sha256": "5bfdfff3480d4db81625fbf01e5d05783f8328234be008f86947102cd09cd98a",
+          "dimensions": [
+            640,
+            424
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_k_700_snowplow_de_214/",
+          "source_html_sha256": "aa239c64379bda198b5d7eeaeaf1588aa3346230a5134fc31d881b3288c0f1c1",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0020-MC-angle02-7ce34ba3cb57.native",
+          "sha256": "b2fe755d8375998102ad98857a48916e4465f0ed4cbdbf6dbf0c1dcc9dd2ea73",
+          "dimensions": [
+            640,
+            334
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_k_700_snowplow_de_214/",
+          "source_html_sha256": "aa239c64379bda198b5d7eeaeaf1588aa3346230a5134fc31d881b3288c0f1c1",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0021",
+      "target_actual_uuid": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Урал-4320, пожарная автолестница АЛ-30/40",
+        "display_name_ru": "Урал-4320, пожарная автолестница АЛ-30/40",
+        "display_name_en": "Ural-4320 AL-30/40 fire ladder truck",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Урал-4320, пожарная автолестница АЛ-30/40.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Ural-4320 AL-30/40 fire ladder truck.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4320 AL-30/40",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0021-MC-angle01-e852fdc83f04.native",
+          "sha256": "4607d869e2d0b5e0caa35bd079285d50dcb86be46635d44ada73e578aea4f7ca",
+          "dimensions": [
+            640,
+            361
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/ural_4320_staircase_al_30_40/",
+          "source_html_sha256": "d5b379fbb7b2af863de01cf6ccb5b34cec9e1d25af7a127888d8fcf4fa6cf6d5",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0021-MC-angle02-79681cc516cb.native",
+          "sha256": "0664f0b5c0aecf48072d3af4fd7cd4b992cd26b2cb0be1c62a32a597d375ded6",
+          "dimensions": [
+            640,
+            280
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/ural_4320_staircase_al_30_40/",
+          "source_html_sha256": "d5b379fbb7b2af863de01cf6ccb5b34cec9e1d25af7a127888d8fcf4fa6cf6d5",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0022",
+      "target_actual_uuid": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Т-125 с плугом ПН-5-35",
+        "display_name_ru": "Т-125 с плугом ПН-5-35",
+        "display_name_en": "T-125 tractor with PN-5-35 plough",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Т-125 с плугом ПН-5-35.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. T-125 tractor with PN-5-35 plough.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-125 PN-5-35",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0022-MC-angle01-1b3d61dc53d5.native",
+          "sha256": "308820f9f96886a69df999457721c700a5964871cae92a7b6ea5d2e0041f54f8",
+          "dimensions": [
+            640,
+            247
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/farm_tractor_t_125_with_a_plough_tu_5_35/",
+          "source_html_sha256": "1e0b62dc3f355219775bb081154a8f011e3ba9824c75c27a8d4fe89528bbd709",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0022-MC-angle02-d15bb4be678b.native",
+          "sha256": "1089fcd32b0fed7cd35c66d918e9a8ac60384c9e6579fa69291c4a02d3a4ee6e",
+          "dimensions": [
+            640,
+            291
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/farm_tractor_t_125_with_a_plough_tu_5_35/",
+          "source_html_sha256": "1e0b62dc3f355219775bb081154a8f011e3ba9824c75c27a8d4fe89528bbd709",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0023",
+      "target_actual_uuid": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-700, бульдозер Д-661",
+        "display_name_ru": "К-700, бульдозер Д-661",
+        "display_name_en": "K-700 D-661 bulldozer",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-700, бульдозер Д-661.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-700 D-661 bulldozer.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-700 D-661",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0023-MC-angle01-874cd44c4c2e.native",
+          "sha256": "47bfc436e7e106ecdc6c589c8fd63426a4ad5ab55c3b89c19e25a72d4925d96a",
+          "dimensions": [
+            640,
+            438
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_k_700_bulldozer_d_661/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0024",
+      "target_actual_uuid": "3240647e-c820-4399-9e0b-57064a6c5e74",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Т-150К, трактор",
+        "display_name_ru": "Т-150К, трактор",
+        "display_name_en": "T-150K tractor",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Т-150К, трактор.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. T-150K tractor.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-150K",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0024-MC-angle01-3bc07924c121.native",
+          "sha256": "7454871bab8befbd2a175d3931317da34602afeaf1c834f65e55d3426539090a",
+          "dimensions": [
+            640,
+            474
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_150k/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0009-MC-angle02-a90880f48d18.native",
+          "sha256": "5c1c18712e3cfeef58e49f8c389eed3722fe2f0e88f637dd9368668dc42fe1e5",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/traktor_t_125k_siniy_seryy/",
+          "source_html_sha256": "dca42f4b4e56c863a7b6f8bf370b59898c97b17acdc7ad71f90d4fc17075d7de",
+          "role": "INDIVIDUAL_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0025",
+      "target_actual_uuid": "8438d184-a46e-409f-8724-6f3117821c73",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-700, бульдозер с отвалом со стороны капота",
+        "display_name_ru": "К-700, бульдозер с отвалом со стороны капота",
+        "display_name_en": "K-700 bulldozer with bonnet-end blade",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-700, бульдозер с отвалом со стороны капота.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-700 bulldozer with bonnet-end blade.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-700",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0025-6ed3528-PHOTO01.native",
+          "sha256": "e49d85f1ee0269495a7f02efd2acfc853cc03ad92d5d91b165c7b4a801c309b4",
+          "dimensions": [
+            640,
+            393
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/bulldozer_on_the_basis_of_tractor_k_700/",
+          "source_html_sha256": "a0d3e3bb7530267b4960f2cd8cbaaea78b4a907b8571cbdd674c9ec110f25f6f",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/MIN-C0025-6ed3528-PHOTO02.native",
+          "sha256": "38c38531f4dd5319e590bf881278f93d1c2ad34c096aa13d94bb7694d6742d82",
+          "dimensions": [
+            640,
+            450
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/bulldozer_on_the_basis_of_tractor_k_700/",
+          "source_html_sha256": "a0d3e3bb7530267b4960f2cd8cbaaea78b4a907b8571cbdd674c9ec110f25f6f",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0026",
+      "target_actual_uuid": "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-701 с прицепным грейдером",
+        "display_name_ru": "К-701 с прицепным грейдером",
+        "display_name_en": "K-701 tractor with towed grader",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-701 с прицепным грейдером.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-701 tractor with towed grader.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-701 with towed grader",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0026-MC-angle01-ad7a6c0bc1a1.native",
+          "sha256": "4a68dfb3f2a7eb0b955795f4d8305cedfd5e494f8ed4834b053cec81acb00be5",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/k_701_with_the_trailer_grader/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0027",
+      "target_actual_uuid": "55016575-90db-4621-9d3a-e818b60ff1d0",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Studebaker US6, самосвал",
+        "display_name_ru": "Studebaker US6, самосвал",
+        "display_name_en": "Studebaker US6 dump truck",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Studebaker US6, самосвал.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Studebaker US6 dump truck.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Studebaker US6",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0027-MC-angle01-1d126e45f744.native",
+          "sha256": "1402d5b3001110a004b04c46c6573f12a0f7e5059a58e12fd4710dd5a6a214a7",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0028",
+      "target_actual_uuid": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Studebaker US6 ТЗ-200, топливозаправщик",
+        "display_name_ru": "Studebaker US6 ТЗ-200, топливозаправщик",
+        "display_name_en": "Studebaker US6 TZ-200 fuel tanker",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Studebaker US6 ТЗ-200, топливозаправщик.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Studebaker US6 TZ-200 fuel tanker.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Studebaker US6 TZ-200",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0028-MC-angle01-ad2cf849ce7f.native",
+          "sha256": "9102cd9858409ae159905a964420d3df2f942b595a89862f6b8a4dc4e05e07b6",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0029",
+      "target_actual_uuid": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Урал-43204-31, трубовоз с прицепом-роспуском, оранжевый",
+        "display_name_ru": "Урал-43204-31, трубовоз с прицепом-роспуском, оранжевый",
+        "display_name_en": "Ural-43204-31 pipe carrier with pole trailer, orange",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Урал-43204-31, трубовоз с прицепом-роспуском, оранжевый.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Ural-43204-31 pipe carrier with pole trailer, orange.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-43204-31",
+        "colour_name": "оранжевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0029-MC-angle01-fb3360c0ef86.native",
+          "sha256": "aa3ab9d16a9bcf8896207cea7dd6e777410b752aaaa6c9279725201b85c47e19",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/ural_43204_31_trabajos_of_the_dissolution_of_the/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0030",
+      "target_actual_uuid": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Урал-6361, бортовой грузовик",
+        "display_name_ru": "Урал-6361, бортовой грузовик",
+        "display_name_en": "Ural-6361 flatbed truck",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Урал-6361, бортовой грузовик.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Ural-6361 flatbed truck.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-6361",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0030-MC-angle01-904e1e5c7d27.native",
+          "sha256": "13edcb6b341bcf6c8ed2882ccfb7766079633b29644f7c59eecfbf443ddceb3e",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/ural_6361_side/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0031",
+      "target_actual_uuid": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-5301 «Бычок», фургон, бежевый",
+        "display_name_ru": "ЗИЛ-5301 «Бычок», фургон, бежевый",
+        "display_name_en": "ZIL-5301 Bychok box van, beige",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-5301 «Бычок», фургон, бежевый.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-5301 Bychok box van, beige.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-5301",
+        "colour_name": "бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0031-MC-angle01-1087e88d935c.native",
+          "sha256": "1973928b6789e09bf53b351797e213a34ee4ec32ec16116d76ea4b543895d1d0",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/zil_5301_bull_van_beige/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "FULL actual/native: закрытый высокий прямоугольный фургон MiniGrad отличается от обычной бортовой платформы под тентом собственного ЗИЛ-5301. Текущий PNG не принят."
+    },
+    {
+      "candidate_id": "MIN-C0032",
+      "target_actual_uuid": "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — К-700 с плугом ПН-8-35",
+        "display_name_ru": "К-700 с плугом ПН-8-35",
+        "display_name_en": "K-700 tractor with PN-8-35 plough",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. К-700 с плугом ПН-8-35.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. K-700 tractor with PN-8-35 plough.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-700 PN-8-35",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0032-MC-angle01-2ca281269691.native",
+          "sha256": "af883d53e8bf25645d88bb89ae07ea588d3d5047cb567be8497b2764b967a7e5",
+          "dimensions": [
+            1024,
+            728
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/selskokhozyaystvennyy_traktor_k_700_s_plugom_pn_8_35/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0034",
+      "target_actual_uuid": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — МАЗ-525, самосвал, хаки",
+        "display_name_ru": "МАЗ-525, самосвал, хаки",
+        "display_name_en": "MAZ-525 dump truck, khaki",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. МАЗ-525, самосвал, хаки.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. MAZ-525 dump truck, khaki.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-525",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0034-MC-angle01-43eb4d913a46.native",
+          "sha256": "ab13694d267b6ed0cd61cf6cc8d40ab4ca7e29e959a8aadf98bcd10b8b611dfd",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/maz_525_khaki/",
+          "source_html_sha256": null,
+          "role": "LISTING_ONLY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0035",
+      "target_actual_uuid": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — КамАЗ-4326, автолестница АЛ-30-160",
+        "display_name_ru": "КамАЗ-4326, автолестница АЛ-30-160",
+        "display_name_en": "KamAZ-4326 AL-30-160 turntable ladder",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. КамАЗ-4326, автолестница АЛ-30-160.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. KamAZ-4326 AL-30-160 turntable ladder.",
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-4326 AL-30-160",
+        "colour_name": "красный с белыми полосами",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0035-13c5740-PHOTO01.native",
+          "sha256": "4654a09e760821ac1e4631422c7e52a90b9d12eccca0f9ff31023abfdb7430ca",
+          "dimensions": [
+            640,
+            352
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/kamaz_4326_avtolestnitsa_al_30_160/",
+          "source_html_sha256": "579ba7c03323a27b98349e7b07bd06035fa309508c40ccf39417af485e25dd64",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/MIN-C0035-13c5740-PHOTO02.native",
+          "sha256": "6cdca16f4d6a5714340be0633f7032628ceb184a200711415333751a010026ed",
+          "dimensions": [
+            640,
+            960
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/kamaz_4326_avtolestnitsa_al_30_160/",
+          "source_html_sha256": "579ba7c03323a27b98349e7b07bd06035fa309508c40ccf39417af485e25dd64",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0036",
+      "target_actual_uuid": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЭО-3322, экскаватор",
+        "display_name_ru": "ЭО-3322, экскаватор",
+        "display_name_en": "EO-3322 excavator",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЭО-3322, экскаватор. По описанию продавца модель выполнена Kempal-Models, участником группы «Миниград».",
+        "description_en": "MiniGrad collectible model in 1:43 scale. EO-3322 excavator. The retailer description credits Kempal-Models, a participant of the MiniGrad group.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "EO-3322",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0036-7f16939-PHOTO01.native",
+          "sha256": "2a59ca6045cf7d39517aea29207a73373d7aa76a8ae086ee4d2122a3c10dca99",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ekskavator-eo-33221970g-3143",
+          "source_html_sha256": "22246bde4772bc7d96d17ed41173c919232c057d9d8cbe3d00006934130c96d7",
+          "role": "EXACT_CURRENT_RITMONEXX_PRODUCT_SLIDER",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/MIN-C0036-7f16939-PHOTO02.native",
+          "sha256": "de5a441f0434d01fcface49b1f11debef030ea20cc7e3baa16329cf0883252fa",
+          "dimensions": [
+            640,
+            426
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ekskavator-eo-33221970g-3143",
+          "source_html_sha256": "22246bde4772bc7d96d17ed41173c919232c057d9d8cbe3d00006934130c96d7",
+          "role": "EXACT_CURRENT_RITMONEXX_PRODUCT_SLIDER",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0037",
+      "target_actual_uuid": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — 5846 (ЕА-17), экскаватор в военном исполнении",
+        "display_name_ru": "5846 (ЕА-17), экскаватор в военном исполнении",
+        "display_name_en": "5846 (EA-17) excavator, military version",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. 5846 (ЕА-17), экскаватор в военном исполнении. В описании продавца указано использование модельного шасси «Элекон».",
+        "description_en": "MiniGrad collectible model in 1:43 scale. 5846 (EA-17) excavator, military version. The retailer description identifies the model chassis as Elecon.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "5846 (EA-17)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0037-2c3d404-PHOTO01.native",
+          "sha256": "b9dd6e0ae863eaa28a6cab70ebafc7be7ba8a0a60fb86cb24d3dad86a34a24b8",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/model-ekskavatora-5846ea-17-v-voennom-ispolnenii-4132",
+          "source_html_sha256": "153c00ccdd6bd2e6a762387fd3ae87673546b0fef302dbd945140b3f3e6ac24a",
+          "role": "EXACT_CURRENT_RITMONEXX_PRODUCT_SLIDER",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0038",
+      "target_actual_uuid": "7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Т-180, бульдозер ДЗ-24А",
+        "display_name_ru": "Т-180, бульдозер ДЗ-24А",
+        "display_name_en": "T-180 DZ-24A bulldozer",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Т-180, бульдозер ДЗ-24А.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. T-180 DZ-24A bulldozer.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-180 DZ-24A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0038-SEVEN-angle01-206d2bd62880.native",
+          "sha256": "64d59c2df2b0521a2fd47f9e2c3b8373fbaae8fe4f955a4858cb11864dfdb908",
+          "dimensions": [
+            750,
+            563
+          ],
+          "source_product_url": "https://7models.ru/product/1-43-t-180-buldozer-dz-24a/",
+          "source_html_sha256": "d6eac6dc28a137fd6c0fc840523e000d45e7f966a21dd1c6b58b7bdb9795b890",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0039",
+      "target_actual_uuid": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-133ГЯ, автокран КС-3575А",
+        "display_name_ru": "ЗИЛ-133ГЯ, автокран КС-3575А",
+        "display_name_en": "ZIL-133GYa KS-3575A mobile crane",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-133ГЯ, автокран КС-3575А.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-133GYa KS-3575A mobile crane.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-133GYa KS-3575A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0039-SCALE102482-angle01-6b9e427dfe00.native",
+          "sha256": "bf76e48bd8614488e88027c7c81c7ff6564a449b6e4b5b8a1ff19585a8b1a389",
+          "dimensions": [
+            1217,
+            900
+          ],
+          "source_product_url": "https://scalebay.ru/listing/102482",
+          "source_html_sha256": "d7ac25cbc30d1189da1612c22f254983e4c21320513f656418854e6ff074f32e",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0039-SCALE102482-angle02-f9b84b39e0b0.native",
+          "sha256": "dbaf38b330678dc5ce7b1f9ef16188134430ad5691ddf2fae732059cf1d2547b",
+          "dimensions": [
+            905,
+            900
+          ],
+          "source_product_url": "https://scalebay.ru/listing/102482",
+          "source_html_sha256": "d7ac25cbc30d1189da1612c22f254983e4c21320513f656418854e6ff074f32e",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0040",
+      "target_actual_uuid": "342af8e7-9909-45fd-988f-050707b9326e",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-131, автоцистерна «Аэрофлот»",
+        "display_name_ru": "ЗИЛ-131, автоцистерна «Аэрофлот»",
+        "display_name_en": "ZIL-131 Aeroflot tanker",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-131, автоцистерна «Аэрофлот».",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-131 Aeroflot tanker.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0040-SCALE6673271-angle01-d22a3a465562.native",
+          "sha256": "0c85b2eef2546302523137d66adb4d8766dae33b9cda23d6bb682c4a3e1b5324",
+          "dimensions": [
+            1443,
+            900
+          ],
+          "source_product_url": "https://scalebay.ru/listing/6673271",
+          "source_html_sha256": "868d46912a0407cb9c83f229cdc8dd2e3b6b1d2e3f4d950388f3a67a1e26a773",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0040-SCALE6673271-angle02-73ef9b701d4a.native",
+          "sha256": "2086381a53c3eda101fe9f1d336fa9b21b1afb78ce5a6c96f6ade085524c9a84",
+          "dimensions": [
+            1487,
+            900
+          ],
+          "source_product_url": "https://scalebay.ru/listing/6673271",
+          "source_html_sha256": "868d46912a0407cb9c83f229cdc8dd2e3b6b1d2e3f4d950388f3a67a1e26a773",
+          "role": "PROVIDED_INDIVIDUAL_TARGET_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "Специальная цистерна «Аэрофлот»: в конечном пуле нет подтверждённой собственной цистерновой надстройки с нужной конфигурацией и принятой служебной маркировкой."
+    },
+    {
+      "candidate_id": "MIN-C0041",
+      "target_actual_uuid": "19e0a12a-9378-4760-94a2-5419d0077c03",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — МАЗ-7910, трубовоз, бежевый",
+        "display_name_ru": "МАЗ-7910, трубовоз, бежевый",
+        "display_name_en": "MAZ-7910 pipe carrier, beige",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. МАЗ-7910, трубовоз, бежевый.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. MAZ-7910 pipe carrier, beige.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-7910",
+        "colour_name": "бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0041-c6cc978-PHOTO01.native",
+          "sha256": "5c50df93fe191c41ef2e201c591930ba16bf5df30434078d53b02fed8bbb79d5",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/maz_7910_the_pipe_transporter/",
+          "source_html_sha256": "c1f3e86d133ad1d9d403e5c6fb965237acde08885a299eec04f716d42cd82783",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/MIN-C0041-c6cc978-PHOTO02.native",
+          "sha256": "d0791c6368bcbbbafcc99a05d5dd439aa658cd6dac541c142155f3d812ad1f48",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/minigrad/maz_7910_the_pipe_transporter/",
+          "source_html_sha256": "c1f3e86d133ad1d9d403e5c6fb965237acde08885a299eec04f716d42cd82783",
+          "role": "EXACT_CURRENT_MODELCAR_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0042",
+      "target_actual_uuid": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-131, автоцистерна «Татнефтепродукт»",
+        "display_name_ru": "ЗИЛ-131, автоцистерна «Татнефтепродукт»",
+        "display_name_en": "ZIL-131 Tatnefteprodukt tanker",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-131, автоцистерна «Татнефтепродукт».",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-131 Tatnefteprodukt tanker.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/MIN-C0042-AH-angle01.native",
+          "sha256": "8ef4da3c8d0574e92de5bd97b11b2beb1864c984aa9c81812b40bee74e1d2e85",
+          "dimensions": [
+            2024,
+            1252
+          ],
+          "source_product_url": null,
+          "source_html_sha256": "c05dc9898f8a8cc1604d5e6dc467edca4a8573f8981d8421f406e5b6db0057ee",
+          "role": null,
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0042-AH-angle02.native",
+          "sha256": "8ef4da3c8d0574e92de5bd97b11b2beb1864c984aa9c81812b40bee74e1d2e85",
+          "dimensions": [
+            2024,
+            1252
+          ],
+          "source_product_url": null,
+          "source_html_sha256": "c05dc9898f8a8cc1604d5e6dc467edca4a8573f8981d8421f406e5b6db0057ee",
+          "role": null,
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/MIN-C0042-AH-angle03.native",
+          "sha256": "083e8d6df39c989acc8ff29477407d81a79d45f60c408cd0d3823804d9642671",
+          "dimensions": [
+            2080,
+            1236
+          ],
+          "source_product_url": null,
+          "source_html_sha256": "c05dc9898f8a8cc1604d5e6dc467edca4a8573f8981d8421f406e5b6db0057ee",
+          "role": null,
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "Специальная цистерна «Татнефтепродукт»: generic шасси/тент не заменяют цистерновую надстройку и её маркировку; собственного принятого соответствия нет."
+    },
+    {
+      "candidate_id": "MIN-C0043",
+      "target_actual_uuid": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-131, бортовой с тентом, камуфляж",
+        "display_name_ru": "ЗИЛ-131, бортовой с тентом, камуфляж",
+        "display_name_en": "ZIL-131 canvas truck, camouflage",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-131, бортовой с тентом, камуфляж.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-131 canvas truck, camouflage.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": "камуфляж",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0043-4d0ced2-PHOTO01.native",
+          "sha256": "1c18219319a4cbc71b9129f82e5aa0b6190c0a82d646b811bd7556567615d6eb",
+          "dimensions": [
+            2008,
+            1268
+          ],
+          "source_product_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/minigrad_1_43/zil_131_6x6_voennyy_kamuflyazh_sssr_minigrad_1_43/",
+          "source_html_sha256": "dc9012c0ce2a5f2bd558a20dd2fd882f7f5108c77175cb5311341ac647a52165",
+          "role": "EXACT_CURRENT_AUTOHOBBY_PRODUCT_PRIMARY_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/MIN-C0043-93b707c-PHOTO01.native",
+          "sha256": "c7f38cf5ddf3daa46b199652c4fe8a9ce5e706d0b39315ed0bcf319d7a52e4cf",
+          "dimensions": [
+            2084,
+            1324
+          ],
+          "source_product_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/minigrad_1_43/zil_131_6x6_kamuflyazh_sssr_minigrad_1_43/",
+          "source_html_sha256": "c9c3953f510937426b01976928144a94dcf4bb7b1d788ed77d00c8d3c0a65141",
+          "role": "EXACT_CURRENT_AUTOHOBBY_PRODUCT_PRIMARY_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "reason": "FULL actual/native: у PNG крупная открытая запаска за видимой стороной кабины; на двух фактических камуфляжных миниатюрах в этой зоне показан ящик/просвет, у одной также огнетушитель. Совпадение тентованного семейства не устраняет вопрос оборудования; ROOT не принял привязку."
+    },
+    {
+      "candidate_id": "MIN-C0044",
+      "target_actual_uuid": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — ЗИЛ-131, специальная цистерна",
+        "display_name_ru": "ЗИЛ-131, специальная цистерна",
+        "display_name_en": "ZIL-131 special tanker",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. ЗИЛ-131, специальная цистерна.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. ZIL-131 special tanker.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0044-2799160-PHOTO01.native",
+          "sha256": "2eeb469768180ab90756d03f019014dfe5cfd3cb55c4b5a527f2582448f69452",
+          "dimensions": [
+            2088,
+            1340
+          ],
+          "source_product_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/minigrad_1_43/zil_131_6x6_spets_tsisterna_minigrad_1_43/",
+          "source_html_sha256": "b659a1b1ae92a530f7cece6673463edc13a517b85308e0513338e74d6ec6fff4",
+          "role": "EXACT_CURRENT_AUTOHOBBY_PRODUCT_PRIMARY_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    },
+    {
+      "candidate_id": "MIN-C0045",
+      "target_actual_uuid": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "fields": {
+        "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград — Урал-4320, самосвал",
+        "display_name_ru": "Урал-4320, самосвал",
+        "display_name_en": "Ural-4320 dump truck",
+        "description_ru": "Коллекционная модель «Миниград» в масштабе 1:43. Урал-4320, самосвал.",
+        "description_en": "MiniGrad collectible model in 1:43 scale. Ural-4320 dump truck.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4320",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/MIN-C0045-7d90a8c-PHOTO01.native",
+          "sha256": "8acaadd4098d5458acb48cf80a0586ce553aee29c0672f993fd8bf4b4931683d",
+          "dimensions": [
+            1836,
+            1180
+          ],
+          "source_product_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/minigrad_1_43/ural_4320_6kh6_samosval_sssr_minigrad_1_43/",
+          "source_html_sha256": "bfa53d21193d2714c9333da06053b5428861830a21bf40e6dc19cae7383ea888",
+          "role": "EXACT_CURRENT_AUTOHOBBY_PRODUCT_PRIMARY_PHOTO",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FINITE_NAME_FAMILY_BODY_EQUIPMENT_GATE_NOT_FULL_VISUAL_CENSUS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле текущих собственных изображений не подтверждён подходящий прототип с этим кузовом, шасси и существенным оборудованием. Одно совпадение названия/семейства не является визуальной приёмкой."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "PASS_ACTUAL_TARGET_NO_LOGO_ZERO_ITEMS_ZERO_SERIES",
+  "at_utc": "2026-11-27T20:54:27.907403+00:00",
+  "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+  "rows": [
+    {
+      "locale": "ru",
+      "manufacturer": {
+        "id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград",
+        "created_at": "2026-11-27T20:53:59.043127Z",
+        "updated_at": "2026-11-27T20:54:04.014931Z",
+        "description": "Производитель коллекционных моделей автомобилей и специальной техники «Миниград». В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "Миниград",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T20:54:27.624981+00:00",
+        "http_status": 200,
+        "bytes": 658,
+        "content_type": "application/json",
+        "sha256": "50837e7dfc42e5d30fb5a0feeb0baa9b61d38b539e1149111507f479b5dd24b8",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "locale": "ru"
+      }
+    },
+    {
+      "locale": "en",
+      "manufacturer": {
+        "id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "MiniGrad",
+        "created_at": "2026-11-27T20:53:59.043127Z",
+        "updated_at": "2026-11-27T20:54:04.014931Z",
+        "description": "Manufacturer of collectible models of vehicles and special-purpose equipment. This section contains verified MiniGrad models and their variants.",
+        "display_name": "MiniGrad",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T20:54:27.907351+00:00",
+        "http_status": 200,
+        "bytes": 508,
+        "content_type": "application/json",
+        "sha256": "50c4c8ba7ff3fc97673a96c3dc313d325cb14bf3a23fe618ce1bf4c1f6087471",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "locale": "en"
+      }
+    }
+  ],
+  "production_mutations": false,
+  "signed_URLs_persisted": false
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "MINIGRAD_ACTUAL_LOGO_RU_EN_V1",
+  "status": "PASS_BOTH_LOCALES_EXACT_EXPECTED_LOGO_BODY",
+  "at_utc": "2026-11-27T20:57:46.862451+00:00",
+  "source_sha256": "f33c232953d4103940eae049150840501489ee7230c31fc2025b361ce7c42ad4",
+  "expected_body_sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+  "source_preflight_sha256": "92706c7ed4b312b701ac4f7eedf355caeb3e72483338f93d09ec884f63bb54c6",
+  "target_preflight_sha256": "22200851dd1c98166b632e39035379a266bba2be39574b447d289bdbe1636816",
+  "rows": [
+    {
+      "locale": "ru",
+      "target_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "current_item_count_observed": 0,
+      "public_projection": {
+        "id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "Миниград",
+        "created_at": "2026-11-27T20:53:59.043127Z",
+        "updated_at": "2026-11-27T20:54:04.014931Z",
+        "description": "Производитель коллекционных моделей автомобилей и специальной техники «Миниград». В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "Миниград",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+      "body_bytes": 35726,
+      "dimensions": [
+        960,
+        588
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T20:57:45.577785+00:00",
+        "http_status": 200,
+        "bytes": 1064,
+        "content_type": "application/json",
+        "sha256": "c0fb8a85624a5e8b1358257bc84fce340c5e475209043ce606d0b99e55996d15",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "locale": "ru"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T20:57:46.121956+00:00",
+        "http_status": 200,
+        "bytes": 35726,
+        "content_type": "image/webp",
+        "sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "locale": "en",
+      "target_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "current_item_count_observed": 0,
+      "public_projection": {
+        "id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "name": "MiniGrad",
+        "created_at": "2026-11-27T20:53:59.043127Z",
+        "updated_at": "2026-11-27T20:54:04.014931Z",
+        "description": "Manufacturer of collectible models of vehicles and special-purpose equipment. This section contains verified MiniGrad models and their variants.",
+        "display_name": "MiniGrad",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+      "body_bytes": 35726,
+      "dimensions": [
+        960,
+        588
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T20:57:46.390777+00:00",
+        "http_status": 200,
+        "bytes": 914,
+        "content_type": "application/json",
+        "sha256": "c5b1afa73830d598db964f2a25731b5b7c6bdc39269de789486ff5ed56921b5e",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+        "locale": "en"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T20:57:46.851571+00:00",
+        "http_status": 200,
+        "bytes": 35726,
+        "content_type": "image/webp",
+        "sha256": "9861e19081ae6133a149c66138dd287ceb16897c5cb4bf15260894a3c6c7790f",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    }
+  ],
+  "scope_limit": "Root may resume separately authorized card publication after terminal logo success. Current counts and timestamps are observed, not asserted to remain zero. This receipt does not verify final card fields.",
+  "authorization_or_cookies_used": false,
+  "signed_URLs_persisted": false,
+  "body_files_saved": false,
+  "additional_production_mutations": false,
+  "generation_calls": 0
+}

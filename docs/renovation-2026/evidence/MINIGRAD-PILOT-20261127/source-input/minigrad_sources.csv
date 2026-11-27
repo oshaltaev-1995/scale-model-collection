@@ -1,0 +1,30 @@
+﻿source_id,organization,source_type,source_url,coverage_method,model_observations,kit_observations,unattributed_leads,source_note
+MCH,ModelCarsHeritage,RETAIL_CATALOGUE,https://www.modelcarsheritage.ru/model/minigrad.php,FIVE_VISIBLE_ROWS,5,0,0,"5 displayed model entries, catalogue codes not maker-authenticated"
+MC1,Model-Car,RETAIL_CATALOGUE,https://model-car.ru/catalog/builders/minigrad/,FIRST_PAGE_OF_THREE_ONLY,20,0,0,20 visible first-page products; page 2 and 3 inaccessible at extraction time
+MCC28,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/constructions/?PAGEN_1=28&order=desc&sort=ID,SELECTED_ROWS,3,0,0,Construction category: only brand-attributed Minigrad rows
+MCC30,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/constructions/?PAGEN_1=30&order=desc&sort=ID,SELECTED_ROWS,2,0,0,Construction category: only brand-attributed Minigrad rows
+MCC35,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/constructions/?PAGEN_1=35&display=list,KIT_ONLY,0,4,0,Four clearly designated conversion kits (not finished models)
+MC2383,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/?PAGEN_1=2383&display=list,SELECTED_ROWS,2,0,0,Two Studebaker model types under Minigrad
+MC3039,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/index.php?PAGEN_1=3039&brand=4&order=desc&set_filter=y&sort=shows,SELECTED_ROWS,2,0,0,Two Ural trucks under Minigrad
+MC2340,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/?OPTIMUS_SMART_FILTER_240=4033496702&PAGEN_1=2340&del_url=&search_articul=&search_name=&set_filter=y,SELECTED_ROWS,1,0,0,ZIL-5301 van among several unrelated manufacturers
+MC2808,Model-Car,RETAIL_CATEGORY,https://model-car.ru/catalog/diecast/?PAGEN_1=2808&display=list&order=desc&sort=ID&view=gride,SELECTED_ROWS,1,0,0,Agricultural K-700 plough variant
+MK110,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/110/,SELECTED_ROWS,1,0,0,One KrAZ-255 crane with merchant code mkaut0411
+MK83,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/21/83/,SELECTED_ROWS,1,0,0,One MAZ-525 dump truck with merchant code mkaut1420
+SMOD808,smodels.kz,COLLECTOR_CATALOGUE,https://smodels.kz/catalog/see_model.php?id=808,SINGLE_ENTRY,1,0,0,"VAZ-1111 red MiniGrad, manually verified by user in 2014"
+SMOD809,smodels.kz,COLLECTOR_CATALOGUE,https://smodels.kz/catalog/see_model.php?id=809,SINGLE_ENTRY,1,0,0,"GAZ-33081 Sadko khaki, manually verified by user in 2014"
+SMODK,smodels.kz,COLLECTOR_SEARCH,https://www.smodels.kz/catalog/search.php?author=&buttonsearch=%D0%98%D1%81%D0%BA%D0%B0%D1%82%D1%8C&count=100&manufacturer=&scale=&section=1&service=0&smallsection=0&sort_result=date&sort_result=relevance&text=%D0%9C%D0%90%D0%97&type=advanced_search,SEARCH_SNIPPET,1,0,0,Search result explicitly names KAMAZ-4326 AL-30-160 MiniGrad; prototype-year claimed by collector
+RITEO,Ritmonexx,RETAIL_ARCHIVE,https://ritmonexx.ru/product/ekskavator-eo-33221970g-3143,SINGLE_ENTRY,1,0,0,"EO-3322, description explicitly says Kempal-Models participated in GMM MiniGrad"
+RITM,Ritmonexx,RETAIL_ARCHIVE,https://ritmonexx.ru/catalog/archive-items?availability=all&catalog_category_id=374,SELECTED_ROWS,1,0,0,EA-17 (5846) military excavator attributed to MiniGrad; brand archive total 8 is not an exhaustive register
+SEVEN,7Models,RETAIL_PRODUCT,https://7models.ru/product/1-43-t-180-buldozer-dz-24a/,SINGLE_ENTRY,1,0,0,T-180 DZ-24A and MIN-M-02 displayed as shop article
+SCALE102482,ScaleBay,AUCTION_LISTING,https://scalebay.ru/listing/102482,SINGLE_ENTRY,1,0,0,ZIL-133GYa KS-3575A attributed by seller
+SCALE6673271,ScaleBay,AUCTION_LISTING,https://scalebay.ru/listing/6673271,SINGLE_ENTRY,1,0,0,ZIL-131 Aeroflot tanker attributed by seller
+UNOMAG,UnoMag,RETAIL_CATALOGUE,https://unomag.ru/tematika_modeley/kollekcionnye-modeli?category_id=Array&language=en&order=desc&page=120&sort=pd.name,SINGLE_ENTRY,1,0,0,"MAZ-7910 tube carrier, mng0001 retailer-displayed code"
+AHHOME,AutoHobbi,RETAIL_HOME,https://www.autohobbi.com/,INDEXED_SNAPSHOT,1,0,0,ZIL-131 Tatneft tanker attributed by retailer; site homepage changes often
+MESHCAMO,Meshok,MARKETPLACE_SEARCH,https://meshok.net/listing?good=2189&related=%D0%97%D0%B8%D0%BB+131&ut%5B%5D=%D0%BC%D0%B0%D1%81%D1%88%D1%82%D0%B0%D0%B1%D0%BD%D1%8B%D0%B5+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8,SEARCH_RESULT_ONLY,1,0,0,"ZIL-131 camouflage, seller attribution only"
+MESHSPEC,Meshok,AUCTION_LISTING,https://meshok.net/item/92049755_%D0%97%D0%B8%D0%BB_131_6x6_%D0%A1%D0%BF%D0%B5%D1%86_%D0%A6%D0%B8%D1%81%D1%82%D0%B5%D1%80%D0%BD%D0%B0_%D0%9C%D0%B8%D0%BD%D0%B8%D0%B3%D1%80%D0%B0%D0%B4_1_43,SINGLE_ENTRY,1,0,0,"ZIL-131 special tanker, unspecified operator, possible overlap with Tatneft/Aeroflot"
+MESHURAL,Meshok,MARKETPLACE_SEARCH,https://meshok.net/listing?pN=150&related=%D0%91%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D0%B8%D0%BB%D0%B5%D1%82+6%D0%9143&ut%5B%5D=%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0,SEARCH_RESULT_ONLY,1,0,0,Ural-4320 dump truck attributed by seller; indexed search snippet
+MESHKRAZ,Meshok,MARKETPLACE_SEARCH,https://meshok.net/listing?opt=2&related=%D0%9A%D1%80%D0%B0%D0%B7+255,SEARCH_RESULT_ONLY,1,0,0,"KrAZ-255B KS-3575A-1 crane as Minigrad (Kempal), likely variant of generic KrAZ-255 crane listing"
+FORUM05,ForumUUU,COLLECTOR_FORUM,https://forumuuu.com/showthread.php?s=REDACTED_SESSION&t=368909,DUAL_BRAND_UNASSIGNED,0,0,13,2005 post jointly announces Minigrad AND AB workshops with no per-model attribution; do not count as MiniGrad releases
+MODELCARFOTO,ModelCarFoto,COLLECTOR_INDEX,https://modelcarfoto.ru/chassi/6/,INDEX_ONLY,1,0,0,GAZ-31022 Volga (MiniGrad) index mention without precise issue evidence
+BRAND_RIT,Ritmonexx,COVERAGE_ONLY,https://ritmonexx.ru/manufacturer/minigrad-19,COUNT_ONLY,0,0,0,Archive count 8 only; NOT 8 confirmed unique releases
+HISTORY,GruzoVikPress,BRAND_HISTORY,https://www.gruzovikpress.ru/article/23011-masshtabnye-modeli-ruchnoy-raboty-studii-spbm-voennye-kopii-v-mirnyh-tselyah/,ARTICLE_ONLY,0,0,0,"History of MiniGrad workshops, donor conversions from Elecon/Promtraktor and later separate workshops SCALE/SPBM"

@@ -1,0 +1,543 @@
+{
+  "schema": "MINIGRAD_BOUNDED_TEXT_EVIDENCE_MANIFEST_V1",
+  "status": "PASS_ACTUAL38_MEDIA2_GAPS36_COMPLETE",
+  "builder_sha256": "fe9d3dfde3505c9aa698ab8a0a761104fe0d9e428e71eb2c314fa996639ab019",
+  "at_utc": "2026-11-27T21:15:18.685938+00:00",
+  "counts": {
+    "source_groups": 47,
+    "observations": 53,
+    "published_cards": 38,
+    "actual_media": 2,
+    "distinct_native_originals": 2,
+    "gaps": 36,
+    "source_HOLD": 9,
+    "future_planning": 34,
+    "future_body_review": 2,
+    "source_text_members": 17
+  },
+  "original_inputs_sha256": {
+    "preflight-public-catalogue.json": "bfded27ef4396513a8d13ada4cb0525c441b2bfa3c093b27390e7c61b27ad732",
+    "manufacturer-plan.json": "f195069536c9453750d0c67cd3d70d5930e54e1c2e52689572842e75aee35141",
+    "sealed-final-fields.json": "e88cf0429c19ea25f52aaacf5b87f5ba69635fd005b59c14304aab2be0a8da4d",
+    "root-final-source-disposition.json": "6ac7b86b7a73d2271eae47cdf4516bccb9754317474761de143423b5ab75a6b9",
+    "owner-final-readback.json": "10b37d68bc5b5324c31446380d45149f3eb4b40ffc7748da0b114c9cadb2c322",
+    "approved-existing-image-plan.json": "63a16ddfd3dee9d71bf5a780b0c9fd95f993a360b9edcfaec53a62da6ddeed7b",
+    "root-media-visual-adoptions.json": "2784575f37c2882605a755d6362a532d8f05f18af54e1d6213ae4675574f5ebf",
+    "existing-native-source-trace-final.json": "5220fdf38228c3c8fa09c765360d721a286097addaedd81e14456d926f888b11",
+    "own-logos-and-names-preflight.json": "92706c7ed4b312b701ac4f7eedf355caeb3e72483338f93d09ec884f63bb54c6",
+    "logo-actual-owner-activation.json": "a84d9bb3c0c955476189b34cc9d83f7caafe2775d0dcc8107b81fe40ee1fd1ae",
+    "logo-actual-public-ru-en.json": "305c9a3bef7751699ba20711cc63ad2a8b90d42fadd7482d159f80ab8ff9f149",
+    "verify_public_result.py": "b30f553076c0d55a1d605ebe802574059daed9fb963546496ce0dc0a96817a84",
+    "input-integrity.json": "080c77c6595db7385e59449dfbc5d64d6bc121b5fdafa4e6bcaa5e8e65ad7dd8",
+    "structural-validation.json": "b7fa60bb00520ade2da30c40a1ad1e0dae5688bd7d9ff5ffb7cd367548f097cb",
+    "source47-final-factual-review.json": "71301ca4e70e912af6ccd142a7a90fe3ff07baf7b8636b3672779e7cb7a8073d",
+    "existing-media-audit-final.json": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013",
+    "verifier-offline-guards.json": "24c9ed15cc602ed615c997ea12cdb3ad1f7098769cf30d0b59798f777fe69026",
+    "capture-adapter-independent-review.json": "6e9e7546019859e83328c98e3b2807618c7b3e654b9355247a863c35b32e9190",
+    "media-actual-owner-receipts.json": "9dbbb31dd5872d6ea66ec5c1888bb96d528848781505d95be9241bddb8110ee0",
+    "image-needed-queue.csv": "c943861bfcee8e359ac9219276e7e172092ab44aa8cdeb8c2427dbc9f8bb33d1",
+    "future-image-group-mapping.json": "1b4555674abdfc49b0211e4c70e487ca1d3ab3aca16a8aae72e925e3964a8915",
+    "image-needed-queue-validation.json": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4",
+    "future-image-policy-adoption.json": "a3882377532d9cadb58663a4649481bb2f662646c02443502e1ed816dd3e9376",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/CODEX_TASK.md": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/README.md": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SHA256SUMS.txt": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SOURCE_CAPTURE_METHOD.md": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATE_DATASET.py": "612ed80eb4235c1f2ef0ec65eeb1a8d473f3b4a1ae34241980c36902aa66d5e6",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATION_REPORT.md": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_ambiguous_ab_attribution.csv": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.csv": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.jsonl": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_hold_candidates.csv": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_issue_crosslinks.csv": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_kits_excluded.csv": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.csv": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.jsonl": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_review_candidates.csv": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_scope_review.csv": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_sources.csv": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2",
+    "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/summary.json": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e",
+    "final-public-verification-actual.json": "1b3b0161d0c917dee5c166a36bb297a8fb098475294ffe6639bfaaf036773d20",
+    "production-mutation-ledger.json": "d20f1bf503721c056f3e2381eb9326a774a75ecad78753218808ba0119d52af6",
+    "production-mutation-ledger-frozen.json": "1d8f06c9205cb32cc50cd0a2eb6ff66cdf7c141e1b87ab4e7a3b3f73912c9916",
+    "test_final_guards_offline.py": "0144feea3c042d6d0cf958e5f43b3cab16efa550dc76f2173ac91d9016824782"
+  },
+  "derived_forum_session_redactions": [
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_ambiguous_ab_attribution.csv",
+      "pre_redaction_sha256": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8",
+      "post_redaction_sha256": "3e6b25f4206b133b162c5fc41cf516524400341a1b39a27bf57bf87248e71d18",
+      "kind": "FORUM_SESSION_QUERY_VALUE_REMOVED_ONLY_IN_DERIVED_COPY"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_sources.csv",
+      "pre_redaction_sha256": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2",
+      "post_redaction_sha256": "4448aa4d7b8e2f277f68291bc6b5d629035d10c46248ea5ecc6cee1695caa64f",
+      "kind": "FORUM_SESSION_QUERY_VALUE_REMOVED_ONLY_IN_DERIVED_COPY"
+    }
+  ],
+  "not_standalone_replay_kit": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/.gitattributes",
+      "bytes": 78,
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "role": "Preserve original source/verification byte policy"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/README.md",
+      "bytes": 724,
+      "sha256": "65d5aad0d8be5ff993fa4707a6a7150a4d1c46f1b81f24d1a963ab4f570d9efb",
+      "role": "Finite scope and replay limits"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/approved-native-precheck.json",
+      "bytes": 622,
+      "sha256": "254a680df51ec718e65539c89ea4a45bb940fa5287b690f34cd8c9f991497d98",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "approved-native-precheck.json",
+      "original_input_sha256": "254a680df51ec718e65539c89ea4a45bb940fa5287b690f34cd8c9f991497d98"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/baseline-bounded-summary.json",
+      "bytes": 441,
+      "sha256": "af0058e0f260acbcf8d25982fd16926336a53dfeab64e7b32ca8421a5b561762",
+      "role": "Fresh baseline SHA and finite counts"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/capture-adapter-independent-review.json",
+      "bytes": 2018,
+      "sha256": "6e9e7546019859e83328c98e3b2807618c7b3e654b9355247a863c35b32e9190",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "capture-adapter-independent-review.json",
+      "original_input_sha256": "6e9e7546019859e83328c98e3b2807618c7b3e654b9355247a863c35b32e9190"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/capture_and_verify_public.py",
+      "bytes": 12089,
+      "sha256": "96228718632bacf60339aab5de6ff8872f27976024f4851d7d923050ca029694",
+      "role": "Exact final reviewed runtime/test source",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "96228718632bacf60339aab5de6ff8872f27976024f4851d7d923050ca029694"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/existing-donor-gaz13s-owner-ui-witness.json",
+      "bytes": 857,
+      "sha256": "186ba1dc2371f8b13fe8f5a539e3104bb451cc25c034bd67b0c23c37bd86b644",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "existing-donor-gaz13s-owner-ui-witness.json",
+      "original_input_sha256": "186ba1dc2371f8b13fe8f5a539e3104bb451cc25c034bd67b0c23c37bd86b644"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/existing-media-audit-final.public.json",
+      "bytes": 117440,
+      "sha256": "681c3a2705f8d8cbec3687c5beb74251c7c8c773c635bfabe853fcf303acfc28",
+      "role": "All38 body dispositions/facts, omitted native/history paths",
+      "original_input": "existing-media-audit-final.json",
+      "original_input_sha256": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/final-public-verification-summary.json",
+      "bytes": 31650,
+      "sha256": "a9491ba0bf418b3e2de2db67a62024884b42156941b453e41e2e7f88b7cbd402",
+      "role": "Actual complete NET/code/frozen coupling and scoped decoded image bodies"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/future-image-group-mapping.json",
+      "bytes": 28495,
+      "sha256": "1b4555674abdfc49b0211e4c70e487ca1d3ab3aca16a8aae72e925e3964a8915",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "future-image-group-mapping.json",
+      "original_input_sha256": "1b4555674abdfc49b0211e4c70e487ca1d3ab3aca16a8aae72e925e3964a8915"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/future-image-policy-adoption.json",
+      "bytes": 544,
+      "sha256": "a3882377532d9cadb58663a4649481bb2f662646c02443502e1ed816dd3e9376",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "future-image-policy-adoption.json",
+      "original_input_sha256": "a3882377532d9cadb58663a4649481bb2f662646c02443502e1ed816dd3e9376"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/image-needed-queue-validation.json",
+      "bytes": 1481,
+      "sha256": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "image-needed-queue-validation.json",
+      "original_input_sha256": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/image-needed-queue.csv",
+      "bytes": 23310,
+      "sha256": "c943861bfcee8e359ac9219276e7e172092ab44aa8cdeb8c2427dbc9f8bb33d1",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "c943861bfcee8e359ac9219276e7e172092ab44aa8cdeb8c2427dbc9f8bb33d1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/input-integrity.json",
+      "bytes": 7576,
+      "sha256": "080c77c6595db7385e59449dfbc5d64d6bc121b5fdafa4e6bcaa5e8e65ad7dd8",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "080c77c6595db7385e59449dfbc5d64d6bc121b5fdafa4e6bcaa5e8e65ad7dd8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/logo-actual-owner-activation.json",
+      "bytes": 1697,
+      "sha256": "a84d9bb3c0c955476189b34cc9d83f7caafe2775d0dcc8107b81fe40ee1fd1ae",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "a84d9bb3c0c955476189b34cc9d83f7caafe2775d0dcc8107b81fe40ee1fd1ae"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/logo-actual-public-ru-en.json",
+      "bytes": 4989,
+      "sha256": "305c9a3bef7751699ba20711cc63ad2a8b90d42fadd7482d159f80ab8ff9f149",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "305c9a3bef7751699ba20711cc63ad2a8b90d42fadd7482d159f80ab8ff9f149"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/logo-target-preflight.json",
+      "bytes": 2718,
+      "sha256": "22200851dd1c98166b632e39035379a266bba2be39574b447d289bdbe1636816",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "logo-target-preflight.json",
+      "original_input_sha256": "22200851dd1c98166b632e39035379a266bba2be39574b447d289bdbe1636816"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/manufacturer-plan.json",
+      "bytes": 727,
+      "sha256": "f195069536c9453750d0c67cd3d70d5930e54e1c2e52689572842e75aee35141",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "f195069536c9453750d0c67cd3d70d5930e54e1c2e52689572842e75aee35141"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/media-actual-owner-receipts.json",
+      "bytes": 2114,
+      "sha256": "9dbbb31dd5872d6ea66ec5c1888bb96d528848781505d95be9241bddb8110ee0",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "media-actual-owner-receipts.json",
+      "original_input_sha256": "9dbbb31dd5872d6ea66ec5c1888bb96d528848781505d95be9241bddb8110ee0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/native-lineage-bounded-summary.json",
+      "bytes": 2629,
+      "sha256": "25605bbcb6b661771da8ba3eefdef353480f78df6bac172a73ce158dcbb71f20",
+      "role": "Current source/target IDs, nativeSHA and hashed proof fields; no raw history paths"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/normal-C0023-private-body-note-correction.json",
+      "bytes": 1194,
+      "sha256": "ccd0e07c509a9b78cac91820f2a39dc92b6fa673c4d53aef0fa53bd193bac869",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "normal-C0023-private-body-note-correction.json",
+      "original_input_sha256": "ccd0e07c509a9b78cac91820f2a39dc92b6fa673c4d53aef0fa53bd193bac869"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/own-logos-and-names-preflight.json",
+      "bytes": 4824,
+      "sha256": "dffccfe8d73698a624b95b039199c7ac815f96e6a560e5ffd7c1dcc430d8b7fc",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "92706c7ed4b312b701ac4f7eedf355caeb3e72483338f93d09ec884f63bb54c6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/owner-final-readback.json",
+      "bytes": 4778,
+      "sha256": "10b37d68bc5b5324c31446380d45149f3eb4b40ffc7748da0b114c9cadb2c322",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "10b37d68bc5b5324c31446380d45149f3eb4b40ffc7748da0b114c9cadb2c322"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/owner-target-preflight.json",
+      "bytes": 427,
+      "sha256": "a036a095416b9a4ca4311f3630b4cc5f827ed9d30c115e7ada16178617a8521e",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "owner-target-preflight.json",
+      "original_input_sha256": "a036a095416b9a4ca4311f3630b4cc5f827ed9d30c115e7ada16178617a8521e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/production-mutation-ledger-summary.json",
+      "bytes": 18531,
+      "sha256": "e804681f6f35241fdfda6f70abd32527184b05c4dc1b7f974c14a18a486c9078",
+      "role": "Actual38/2 COMPLETE ledger, no unrelated global rows"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/root-final-source-disposition.json",
+      "bytes": 3158,
+      "sha256": "6ac7b86b7a73d2271eae47cdf4516bccb9754317474761de143423b5ab75a6b9",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "6ac7b86b7a73d2271eae47cdf4516bccb9754317474761de143423b5ab75a6b9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/root-full-visual-adoption-source-record.json",
+      "bytes": 5031,
+      "sha256": "4cab55ca4f4169e394c6dd7e4ca6d21b69810b3e33dc13b99df04f5a8dba266a",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "root-full-visual-adoption-source-record.json",
+      "original_input_sha256": "4cab55ca4f4169e394c6dd7e4ca6d21b69810b3e33dc13b99df04f5a8dba266a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/root-media-visual-adoptions.json",
+      "bytes": 1569,
+      "sha256": "2784575f37c2882605a755d6362a532d8f05f18af54e1d6213ae4675574f5ebf",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "2784575f37c2882605a755d6362a532d8f05f18af54e1d6213ae4675574f5ebf"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/sealed-final-fields.json",
+      "bytes": 45107,
+      "sha256": "e88cf0429c19ea25f52aaacf5b87f5ba69635fd005b59c14304aab2be0a8da4d",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "e88cf0429c19ea25f52aaacf5b87f5ba69635fd005b59c14304aab2be0a8da4d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/selected38-factual-source-evidence.json",
+      "bytes": 360562,
+      "sha256": "0093f80e20100ca96607f0ee459a72228b289b4e08d5d935c618d3848b541601",
+      "role": "Actual38 factual source/page/photo metadata; no image pixels"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-agent-final-image-queue-review.json",
+      "bytes": 1691,
+      "sha256": "70f07c95e6a152ce04037e33e54cbd9dd1395df8200d38d3b00237c5be92fd4e",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "source-agent-final-image-queue-review.json",
+      "original_input_sha256": "70f07c95e6a152ce04037e33e54cbd9dd1395df8200d38d3b00237c5be92fd4e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/CODEX_TASK.md",
+      "bytes": 3635,
+      "sha256": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/CODEX_TASK.md",
+      "original_input_sha256": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/README.md",
+      "bytes": 4952,
+      "sha256": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/README.md",
+      "original_input_sha256": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/SHA256SUMS.txt",
+      "bytes": 1643,
+      "sha256": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SHA256SUMS.txt",
+      "original_input_sha256": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1503,
+      "sha256": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/VALIDATION_REPORT.md",
+      "bytes": 664,
+      "sha256": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATION_REPORT.md",
+      "original_input_sha256": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_ambiguous_ab_attribution.csv",
+      "bytes": 2733,
+      "sha256": "3e6b25f4206b133b162c5fc41cf516524400341a1b39a27bf57bf87248e71d18",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_ambiguous_ab_attribution.csv",
+      "original_input_sha256": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_candidates.csv",
+      "bytes": 19634,
+      "sha256": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.csv",
+      "original_input_sha256": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_candidates.jsonl",
+      "bytes": 45668,
+      "sha256": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.jsonl",
+      "original_input_sha256": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_hold_candidates.csv",
+      "bytes": 5975,
+      "sha256": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_hold_candidates.csv",
+      "original_input_sha256": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_issue_crosslinks.csv",
+      "bytes": 1335,
+      "sha256": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_issue_crosslinks.csv",
+      "original_input_sha256": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_kits_excluded.csv",
+      "bytes": 1126,
+      "sha256": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_kits_excluded.csv",
+      "original_input_sha256": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_observations.csv",
+      "bytes": 12849,
+      "sha256": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.csv",
+      "original_input_sha256": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_observations.jsonl",
+      "bytes": 25449,
+      "sha256": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.jsonl",
+      "original_input_sha256": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_review_candidates.csv",
+      "bytes": 14086,
+      "sha256": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_review_candidates.csv",
+      "original_input_sha256": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_scope_review.csv",
+      "bytes": 10273,
+      "sha256": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_scope_review.csv",
+      "original_input_sha256": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/minigrad_sources.csv",
+      "bytes": 6107,
+      "sha256": "4448aa4d7b8e2f277f68291bc6b5d629035d10c46248ea5ecc6cee1695caa64f",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_sources.csv",
+      "original_input_sha256": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-input/summary.json",
+      "bytes": 526,
+      "sha256": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e",
+      "role": "Bounded retained text; forum session values redacted if present",
+      "original_input": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/summary.json",
+      "original_input_sha256": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/MINIGRAD_RECONCILIATION_REPORT.md",
+      "bytes": 7783,
+      "sha256": "0408036d08b81fed7498babfb9b10aedf9ad16108bcc7dda834c619919e37320",
+      "role": "Final six-output execution report"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/mini_brand_provenance.csv",
+      "bytes": 17722,
+      "sha256": "88f907b680e956c8aa3c3df53c91f13a7db3a6d266d465a6da44420d77d0f4e1",
+      "role": "Actual38 UUID/2media derivative; original draft hash retained",
+      "original_input": "report-proposal/mini_brand_provenance.csv",
+      "original_input_sha256": "85e984caa499d369f5f61695fae622d888c27021de0f74b5fee853d54f916095"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/mini_catalogue_reconciliation.csv",
+      "bytes": 30240,
+      "sha256": "667d6e104e42b3559ed4f3e0f93262ad805d34fedb59f64f654bf164ccff8627",
+      "role": "Actual38 UUID/2media derivative; original draft hash retained",
+      "original_input": "report-proposal/mini_catalogue_reconciliation.csv",
+      "original_input_sha256": "36740c5a6b895af621cbb2a2718e893c87b5c757789564b21d3a52d10bc8a0f5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/mini_hold_disputes.csv",
+      "bytes": 5549,
+      "sha256": "4fe60beb41960880d17b7f5054cb1493fcd6eee37aa9dc99cf29db923e492728",
+      "role": "Actual38 UUID/2media derivative; original draft hash retained",
+      "original_input": "report-proposal/mini_hold_disputes.csv",
+      "original_input_sha256": "5c3006695360a2e6430d02b18a751bcbe895454eb684e2bce91cd1792597d5a0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/mini_media_gap.csv",
+      "bytes": 10075,
+      "sha256": "47dd485445cf2bbfdfa744a7c9f14be915018e904ea52df1ec23a9ed83c34e32",
+      "role": "Actual38 UUID/2media derivative; original draft hash retained",
+      "original_input": "report-proposal/mini_media_gap.csv",
+      "original_input_sha256": "f9988d34434a4a6be490331e14b11b92b56282204309f4230fcc900aed4f58b4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/source-reconciliation/mini_scope_decisions.md",
+      "bytes": 6445,
+      "sha256": "87117eb3a91584764793c4196888ae7832c834538956f35b7f6f297e043332b0",
+      "role": "Historical scope decisions with explicit actual-completion addendum",
+      "original_input": "report-proposal/mini_scope_decisions.md",
+      "original_input_sha256": "fc64a19899560933ed6c7cc701417e850ee704de60d638e4564f9675ef68476c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/structural-validation.json",
+      "bytes": 86694,
+      "sha256": "b7fa60bb00520ade2da30c40a1ad1e0dae5688bd7d9ff5ffb7cd367548f097cb",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "b7fa60bb00520ade2da30c40a1ad1e0dae5688bd7d9ff5ffb7cd367548f097cb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/test_final_guards_offline.py",
+      "bytes": 20989,
+      "sha256": "0144feea3c042d6d0cf958e5f43b3cab16efa550dc76f2173ac91d9016824782",
+      "role": "Exact final reviewed runtime/test source",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "0144feea3c042d6d0cf958e5f43b3cab16efa550dc76f2173ac91d9016824782"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/verification-helpers/aist-verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "role": "Exact imported definitions-only transport/image helper"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/verifier-offline-guards.json",
+      "bytes": 6651,
+      "sha256": "24c9ed15cc602ed615c997ea12cdb3ad1f7098769cf30d0b59798f777fe69026",
+      "role": "Curated JSON; raw original hash retained",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "24c9ed15cc602ed615c997ea12cdb3ad1f7098769cf30d0b59798f777fe69026"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MINIGRAD-PILOT-20261127/verify_public_result.py",
+      "bytes": 14633,
+      "sha256": "b30f553076c0d55a1d605ebe802574059daed9fb963546496ce0dc0a96817a84",
+      "role": "Exact final reviewed runtime/test source",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "b30f553076c0d55a1d605ebe802574059daed9fb963546496ce0dc0a96817a84"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-27-MINIGRAD-PRODUCTION-IMPORT.md",
+      "bytes": 7816,
+      "sha256": "ca3f6e0a513bfb9ea116ca8f0dfac3b062bfd973f2b252e3a5687a38850fd4ff",
+      "role": "Main actual final report"
+    }
+  ]
+}

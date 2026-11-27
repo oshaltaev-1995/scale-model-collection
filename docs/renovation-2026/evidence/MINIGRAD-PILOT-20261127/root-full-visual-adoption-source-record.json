@@ -1,0 +1,102 @@
+{
+  "schema": "MINIGRAD_ROOT_FULL_SOURCE_CONFLICT_REVIEW_V1",
+  "at_utc": "2026-11-27T20:50:19.064280+00:00",
+  "root_personally_viewed_FULL": [
+    {
+      "candidate_id": "MIN-C0009",
+      "angle": 1,
+      "image_url": "https://model-car.ru/upload/resize_cache/iblock/d4d/1024_682_1d98e13e52cf08fb758edfe663bf3a2bf/d4d0dcaec22ae8388d53afd6939a6b82.jpg",
+      "product_url": "https://model-car.ru/catalog/builders/minigrad/traktor_t_125k_siniy_seryy/",
+      "source_html_sha256": "dca42f4b4e56c863a7b6f8bf370b59898c97b17acdc7ad71f90d4fc17075d7de",
+      "evidence_role": "INDIVIDUAL_GALLERY",
+      "at_utc": "2026-11-27T20:43:29.888062+00:00",
+      "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+      "status": 200,
+      "final_url": "https://model-car.ru/upload/resize_cache/iblock/d4d/1024_682_1d98e13e52cf08fb758edfe663bf3a2bf/d4d0dcaec22ae8388d53afd6939a6b82.jpg",
+      "path": "normal-source-facts-only/MIN-C0009-MC-angle01-b213f0d75c96.native",
+      "sha256": "88c59d6eed7aa66f5be56751bff2a446a127d52f9ff298f02b24162dd19c6186",
+      "bytes": 56042,
+      "dimensions": [
+        1024,
+        682
+      ],
+      "format": "JPEG"
+    },
+    {
+      "candidate_id": "MIN-C0009",
+      "angle": 2,
+      "image_url": "https://model-car.ru/upload/resize_cache/iblock/977/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/977dacbf796905b1e1b101cc8c14e754.jpg",
+      "product_url": "https://model-car.ru/catalog/builders/minigrad/traktor_t_125k_siniy_seryy/",
+      "source_html_sha256": "dca42f4b4e56c863a7b6f8bf370b59898c97b17acdc7ad71f90d4fc17075d7de",
+      "evidence_role": "INDIVIDUAL_GALLERY",
+      "at_utc": "2026-11-27T20:43:29.939395+00:00",
+      "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+      "status": 200,
+      "final_url": "https://model-car.ru/upload/resize_cache/iblock/977/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/977dacbf796905b1e1b101cc8c14e754.jpg",
+      "path": "normal-source-facts-only/MIN-C0009-MC-angle02-a90880f48d18.native",
+      "sha256": "5c1c18712e3cfeef58e49f8c389eed3722fe2f0e88f637dd9368668dc42fe1e5",
+      "bytes": 82912,
+      "dimensions": [
+        1024,
+        683
+      ],
+      "format": "JPEG"
+    },
+    {
+      "candidate_id": "MIN-C0022",
+      "angle": 1,
+      "image_url": "https://model-car.ru/upload/resize_cache/iblock/c71/640_247_1139f6f9153b1ca557eaff807dba7d0bd/c7170d72293004041ee31b0b68a1495c.jpg",
+      "product_url": "https://model-car.ru/catalog/builders/minigrad/farm_tractor_t_125_with_a_plough_tu_5_35/",
+      "source_html_sha256": "1e0b62dc3f355219775bb081154a8f011e3ba9824c75c27a8d4fe89528bbd709",
+      "evidence_role": "INDIVIDUAL_GALLERY",
+      "at_utc": "2026-11-27T20:43:33.400204+00:00",
+      "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+      "status": 200,
+      "final_url": "https://model-car.ru/upload/resize_cache/iblock/c71/640_247_1139f6f9153b1ca557eaff807dba7d0bd/c7170d72293004041ee31b0b68a1495c.jpg",
+      "path": "normal-source-facts-only/MIN-C0022-MC-angle01-1b3d61dc53d5.native",
+      "sha256": "308820f9f96886a69df999457721c700a5964871cae92a7b6ea5d2e0041f54f8",
+      "bytes": 25865,
+      "dimensions": [
+        640,
+        247
+      ],
+      "format": "JPEG"
+    },
+    {
+      "candidate_id": "MIN-C0024",
+      "angle": 1,
+      "image_url": "https://model-car.ru/upload/iblock/e5c/e5c169f964014a0313ecdebe4b5a788c.jpg",
+      "product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_150k/",
+      "source_html_sha256": null,
+      "evidence_role": "LISTING_ONLY",
+      "at_utc": "2026-11-27T20:43:33.689285+00:00",
+      "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+      "status": 200,
+      "final_url": "https://model-car.ru/upload/iblock/e5c/e5c169f964014a0313ecdebe4b5a788c.jpg",
+      "path": "normal-source-facts-only/MIN-C0024-MC-angle01-3bc07924c121.native",
+      "sha256": "7454871bab8befbd2a175d3931317da34602afeaf1c834f65e55d3426539090a",
+      "bytes": 47987,
+      "dimensions": [
+        640,
+        474
+      ],
+      "format": "JPEG"
+    }
+  ],
+  "decision": "C0009 HOLD exact T-125K identity due explicit T-150K box and same base body as C0024. C0024 remains T-150K anchor; C0022 T-125 with plough has distinct cab/body/equipment. No authenticated alias/reissue or factory SKU inferred.",
+  "foreign_pixels_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT",
+  "production_mutations": false,
+  "K700_root_FULL_equipment_review": {
+    "files": [
+      {
+        "path": "hold-research/MIN-C0025-6ed3528-PHOTO01.native",
+        "sha256": "e49d85f1ee0269495a7f02efd2acfc853cc03ad92d5d91b165c7b4a801c309b4"
+      },
+      {
+        "path": "normal-source-facts-only/MIN-C0023-MC-angle01-874cd44c4c2e.native",
+        "sha256": "47bfc436e7e106ecdc6c589c8fd63426a4ad5ab55c3b89c19e25a72d4925d96a"
+      }
+    ],
+    "decision": "Two distinct photographed K-700 bulldozer configurations: C0025 blade at engine/grille end; C0023 D-661 blade at cab end. Do not merge as colour variants."
+  }
+}

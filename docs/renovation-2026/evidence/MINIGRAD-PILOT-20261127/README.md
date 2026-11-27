@@ -1,0 +1,3 @@
+# MiniGrad bounded production evidence
+
+Actual38 cards,2 reused own native originals,36 image gaps,9 source HOLD groups. The19-member intake remains immutable locally;17 text members are archived as derivatives only if forum session values need removal, with exact original SHA. No binary photographs/workbook/source validator are included. Large catalogues and raw historical native proofs are represented by bounded coupling summaries. Runtime/test/helper scripts are exact reviewed bytes but need the ignored original input files, PNGs, historical proofs and original directory layout. This is not a standalone replay kit. Offline fixtures and pure-framework flags preserve their chronology; actual NET PASS is separate.

@@ -1,0 +1,3814 @@
+{
+  "schema": "MINIGRAD_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_WITH_NONBLOCKING_SOURCE_NOTES",
+  "at_utc": "2026-11-27T20:32:53.740220+00:00",
+  "method": "Python stdlib csv/json/zipfile/XML independent parser, no source scripts, no workbook authoring/recalculation/export.",
+  "input_integrity_sha256": "080c77c6595db7385e59449dfbc5d64d6bc121b5fdafa4e6bcaa5e8e65ad7dd8",
+  "source_file_hashes": {
+    "CODEX_TASK.md": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79",
+    "minigrad_observations.csv": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f",
+    "summary.json": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e",
+    "SOURCE_CAPTURE_METHOD.md": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b",
+    "minigrad_observations.jsonl": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02",
+    "VALIDATE_DATASET.py": "612ed80eb4235c1f2ef0ec65eeb1a8d473f3b4a1ae34241980c36902aa66d5e6",
+    "minigrad_candidates.jsonl": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc",
+    "MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38",
+    "minigrad_issue_crosslinks.csv": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92",
+    "minigrad_scope_review.csv": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085",
+    "minigrad_kits_excluded.csv": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e",
+    "README.md": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c",
+    "minigrad_sources.csv": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2",
+    "minigrad_review_candidates.csv": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf",
+    "minigrad_ambiguous_ab_attribution.csv": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8",
+    "SHA256SUMS.txt": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381",
+    "VALIDATION_REPORT.md": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b",
+    "minigrad_hold_candidates.csv": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b",
+    "minigrad_candidates.csv": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b"
+  },
+  "counts": {
+    "candidates": 47,
+    "review": 36,
+    "hold": 11,
+    "observations": 53,
+    "sources": 29,
+    "observation_organizations": 11,
+    "registry_organizations_including_background": 13,
+    "excluded_kits": 4,
+    "ambiguous_AB_leads": 13,
+    "issue_crosslinks": 10,
+    "scope_subset": 24,
+    "workbook_sheets": 9
+  },
+  "source_status_counts": {
+    "REVIEW": 36,
+    "HOLD": 11
+  },
+  "scope_status_counts": {
+    "PASS_1_43_VEHICLE": 23,
+    "SCOPE_REVIEW_OFFROAD": 20,
+    "PASS_IF_POLICY_APPROVES_HEAVY": 2,
+    "SCOPE_REVIEW": 2
+  },
+  "manufacturer_attribution_counts": {
+    "Миниград / MiniGrad": 47
+  },
+  "identifier_type_counts": {
+    "CATALOG_DISPLAYED_ARTICLE_UNAUTHENTICATED": 5,
+    "SELLER_DISPLAYED_ARTICLE_UNAUTHENTICATED": 8,
+    "NONE": 32,
+    "RETAILER_SKU_MINI_KOLESO": 2
+  },
+  "factory_authentication_counts": {
+    "NOT_VERIFIED_ORIGINAL_BOX": 47
+  },
+  "jsonl_types": {
+    "candidate_counts": [
+      "observation_count:int",
+      "independent_source_count:int"
+    ],
+    "all_other_values": "string"
+  },
+  "xlsx": {
+    "sha256": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38",
+    "sheets": [
+      {
+        "name": "Сводка",
+        "path": "xl/worksheets/sheet1.xml",
+        "row_count_including_header": 13,
+        "column_count": 3,
+        "cell_types": {
+          "str": 39
+        }
+      },
+      {
+        "name": "Кандидаты",
+        "path": "xl/worksheets/sheet2.xml",
+        "row_count_including_header": 48,
+        "column_count": 24,
+        "cell_types": {
+          "str": 1152
+        }
+      },
+      {
+        "name": "REVIEW",
+        "path": "xl/worksheets/sheet3.xml",
+        "row_count_including_header": 37,
+        "column_count": 24,
+        "cell_types": {
+          "str": 888
+        }
+      },
+      {
+        "name": "HOLD",
+        "path": "xl/worksheets/sheet4.xml",
+        "row_count_including_header": 12,
+        "column_count": 24,
+        "cell_types": {
+          "str": 288
+        }
+      },
+      {
+        "name": "Наблюдения",
+        "path": "xl/worksheets/sheet5.xml",
+        "row_count_including_header": 54,
+        "column_count": 12,
+        "cell_types": {
+          "str": 648
+        }
+      },
+      {
+        "name": "Источники",
+        "path": "xl/worksheets/sheet6.xml",
+        "row_count_including_header": 30,
+        "column_count": 9,
+        "cell_types": {
+          "str": 270
+        }
+      },
+      {
+        "name": "Спорные связи",
+        "path": "xl/worksheets/sheet7.xml",
+        "row_count_including_header": 11,
+        "column_count": 4,
+        "cell_types": {
+          "str": 44
+        }
+      },
+      {
+        "name": "Киты",
+        "path": "xl/worksheets/sheet8.xml",
+        "row_count_including_header": 5,
+        "column_count": 9,
+        "cell_types": {
+          "str": 45
+        }
+      },
+      {
+        "name": "Форум АБ",
+        "path": "xl/worksheets/sheet9.xml",
+        "row_count_including_header": 14,
+        "column_count": 7,
+        "cell_types": {
+          "str": 98
+        }
+      }
+    ],
+    "summary_cells": [
+      [
+        "ПОКАЗАТЕЛЬ",
+        "ЗНАЧЕНИЕ",
+        "ПОЯСНЕНИЕ"
+      ],
+      [
+        "Производитель",
+        "Миниград / MiniGrad",
+        "Исследовательский набор, не фабричная номенклатура"
+      ],
+      [
+        "Дата",
+        "2026-11-23",
+        "Источники могут изменяться"
+      ],
+      [
+        "Кандидатов",
+        "47",
+        "Объединены лишь доказуемые совпадения по одинаковым названиям"
+      ],
+      [
+        "REVIEW",
+        "36",
+        "Сверка, не автоматический импорт"
+      ],
+      [
+        "HOLD",
+        "11",
+        "Дополнительные вопросы/неоднозначность"
+      ],
+      [
+        "Наблюдений",
+        "53",
+        "С URL источников"
+      ],
+      [
+        "Ссылок на источники",
+        "29",
+        "Включая справочные страницы"
+      ],
+      [
+        "Китов отдельно",
+        "4",
+        "Исключены из готовых моделей"
+      ],
+      [
+        "Форумных лидов АБ/Миниград",
+        "13",
+        "Нет разделения по мастерской"
+      ],
+      [
+        "Исходные артикулы",
+        "Не подтверждены",
+        "Не считать магазинные SKU заводскими"
+      ],
+      [
+        "Статус OMA DB",
+        "НЕ ПРОВЕРЕНО",
+        "Codex должен провести read-only сверку"
+      ],
+      [
+        "Релиз",
+        "ЗАПРЕЩЁН",
+        "Без импорта, публикации и генерации медиа"
+      ]
+    ],
+    "formula_count": 0,
+    "formulas": [],
+    "formula_error_cells": [],
+    "external_relationship_counts_by_type": {},
+    "external_workbook_or_data_relationships": [],
+    "macros": false,
+    "source_unchanged": true
+  },
+  "checks": [
+    {
+      "check": "minigrad_ambiguous_ab_attribution.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_ambiguous_ab_attribution.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_hold_candidates.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_hold_candidates.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_issue_crosslinks.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_issue_crosslinks.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_kits_excluded.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_kits_excluded.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_review_candidates.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_review_candidates.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_scope_review.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_scope_review.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "minigrad_sources.csv: unique nonempty headers",
+      "pass": true
+    },
+    {
+      "check": "minigrad_sources.csv: complete rows",
+      "pass": true
+    },
+    {
+      "check": "candidate IDs unique/sequential",
+      "pass": true
+    },
+    {
+      "check": "observation IDs unique/sequential",
+      "pass": true
+    },
+    {
+      "check": "source IDs unique",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: JSONL ordered row count",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 1",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 1",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 2",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 2",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 3",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 3",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 4",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 4",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 5",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 5",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 6",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 6",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 7",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 7",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 8",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 8",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 9",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 9",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 10",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 10",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 11",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 11",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 12",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 12",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 13",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 13",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 14",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 14",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 15",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 15",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 16",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 16",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 17",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 17",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 18",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 18",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 19",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 19",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 20",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 20",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 21",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 21",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 22",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 22",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 23",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 23",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 24",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 24",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 25",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 25",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 26",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 26",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 27",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 27",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 28",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 28",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 29",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 29",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 30",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 30",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 31",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 31",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 32",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 32",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 33",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 33",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 34",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 34",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 35",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 35",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 36",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 36",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 37",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 37",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 38",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 38",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 39",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 39",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 40",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 40",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 41",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 41",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 42",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 42",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 43",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 43",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 44",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 44",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 45",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 45",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 46",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 46",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact typed CSV JSONL row 47",
+      "pass": true
+    },
+    {
+      "check": "minigrad_candidates: exact JSONL types row 47",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: JSONL ordered row count",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 1",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 1",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 2",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 2",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 3",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 3",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 4",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 4",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 5",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 5",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 6",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 6",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 7",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 7",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 8",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 8",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 9",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 9",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 10",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 10",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 11",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 11",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 12",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 12",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 13",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 13",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 14",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 14",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 15",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 15",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 16",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 16",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 17",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 17",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 18",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 18",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 19",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 19",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 20",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 20",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 21",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 21",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 22",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 22",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 23",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 23",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 24",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 24",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 25",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 25",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 26",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 26",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 27",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 27",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 28",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 28",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 29",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 29",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 30",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 30",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 31",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 31",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 32",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 32",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 33",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 33",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 34",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 34",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 35",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 35",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 36",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 36",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 37",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 37",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 38",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 38",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 39",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 39",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 40",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 40",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 41",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 41",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 42",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 42",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 43",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 43",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 44",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 44",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 45",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 45",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 46",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 46",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 47",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 47",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 48",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 48",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 49",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 49",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 50",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 50",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 51",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 51",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 52",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 52",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact typed CSV JSONL row 53",
+      "pass": true
+    },
+    {
+      "check": "minigrad_observations: exact JSONL types row 53",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0001: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0001: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0001: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0002: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0002: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0002: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0003: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0003: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0003: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0004: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0004: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0004: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0005: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0005: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0005: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0006: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0006: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0006: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0007: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0007: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0007: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0008: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0008: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0008: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0009: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0009: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0009: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0010: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0010: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0010: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0011: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0011: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0011: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0012: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0012: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0012: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0013: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0013: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0013: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0014: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0014: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0014: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0015: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0015: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0015: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0016: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0016: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0016: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0017: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0017: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0017: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0018: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0018: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0018: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0019: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0019: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0019: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0020: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0020: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0020: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0021: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0021: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0021: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0022: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0022: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0022: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0023: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0023: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0023: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0024: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0024: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0024: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0025: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0025: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0025: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0026: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0026: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0026: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0027: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0027: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0027: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0028: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0028: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0028: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0029: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0029: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0029: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0030: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0030: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0030: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0031: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0031: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0031: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0032: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0032: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0032: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0033: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0033: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0033: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0034: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0034: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0034: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0035: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0035: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0035: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0036: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0036: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0036: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0037: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0037: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0037: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0038: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0038: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0038: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0039: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0039: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0039: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0040: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0040: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0040: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0041: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0041: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0041: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0042: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0042: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0042: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0043: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0043: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0043: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0044: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0044: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0044: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0045: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0045: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0045: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0046: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0046: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0046: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0047: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0047: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0047: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0048: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0048: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0048: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0049: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0049: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0049: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0050: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0050: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0050: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0051: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0051: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0051: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0052: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0052: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0052: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0053: valid candidate",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0053: valid source",
+      "pass": true
+    },
+    {
+      "check": "MIN-O0053: registered exact source URL",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0001: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0002: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0003: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0004: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0005: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0006: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0007: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0008: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0009: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0010: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0011: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0012: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0013: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0014: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0015: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0016: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0017: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0018: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0019: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0020: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0021: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0022: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0023: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0024: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0025: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0026: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0027: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0028: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0029: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0030: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0031: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0032: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0033: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0034: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0035: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0036: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0037: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0038: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0039: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0040: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0041: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0042: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0043: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0044: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0045: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0046: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: observation count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: source organization count",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: exact observation references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: exact source references",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: exact source URLs",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: raw unknown OMA/media untouched",
+      "pass": true
+    },
+    {
+      "check": "MIN-C0047: source-claimed scale 43",
+      "pass": true
+    },
+    {
+      "check": "MCH: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MCH: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MCH: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MC1: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MC1: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MC1: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MCC28: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MCC28: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MCC28: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MCC30: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MCC30: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MCC30: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MCC35: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MCC35: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MCC35: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MC2383: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MC2383: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MC2383: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MC3039: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MC3039: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MC3039: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MC2340: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MC2340: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MC2340: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MC2808: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MC2808: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MC2808: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MK110: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MK110: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MK110: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MK83: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MK83: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MK83: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD808: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD808: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD808: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD809: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD809: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SMOD809: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SMODK: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SMODK: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SMODK: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "RITEO: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "RITEO: kit tally",
+      "pass": true
+    },
+    {
+      "check": "RITEO: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "RITM: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "RITM: kit tally",
+      "pass": true
+    },
+    {
+      "check": "RITM: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SEVEN: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SEVEN: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SEVEN: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE102482: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE102482: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE102482: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE6673271: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE6673271: kit tally",
+      "pass": true
+    },
+    {
+      "check": "SCALE6673271: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "UNOMAG: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "UNOMAG: kit tally",
+      "pass": true
+    },
+    {
+      "check": "UNOMAG: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "AHHOME: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "AHHOME: kit tally",
+      "pass": true
+    },
+    {
+      "check": "AHHOME: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MESHCAMO: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MESHCAMO: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MESHCAMO: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MESHSPEC: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MESHSPEC: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MESHSPEC: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MESHURAL: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MESHURAL: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MESHURAL: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MESHKRAZ: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MESHKRAZ: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MESHKRAZ: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "FORUM05: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "FORUM05: kit tally",
+      "pass": true
+    },
+    {
+      "check": "FORUM05: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "MODELCARFOTO: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "MODELCARFOTO: kit tally",
+      "pass": true
+    },
+    {
+      "check": "MODELCARFOTO: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "BRAND_RIT: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "BRAND_RIT: kit tally",
+      "pass": true
+    },
+    {
+      "check": "BRAND_RIT: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "HISTORY: model-observation tally",
+      "pass": true
+    },
+    {
+      "check": "HISTORY: kit tally",
+      "pass": true
+    },
+    {
+      "check": "HISTORY: ambiguous lead tally",
+      "pass": true
+    },
+    {
+      "check": "minigrad_review_candidates.csv: exact ordered source subset",
+      "pass": true
+    },
+    {
+      "check": "minigrad_hold_candidates.csv: exact ordered source subset",
+      "pass": true
+    },
+    {
+      "check": "scope24 exact ordered policy-review subset",
+      "pass": true
+    },
+    {
+      "check": "candidate status partition36/11",
+      "pass": true
+    },
+    {
+      "check": "kits4 separate ID namespace",
+      "pass": true
+    },
+    {
+      "check": "ambiguousAB13 separate namespace",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-K001",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-K002",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-K003",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-K004",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A001",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A002",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A003",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A004",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A005",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A006",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A007",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A008",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A009",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A010",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A011",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A012",
+      "pass": true
+    },
+    {
+      "check": "excluded row source FK MIN-A013",
+      "pass": true
+    },
+    {
+      "check": "summary counts",
+      "pass": true
+    },
+    {
+      "check": "observed organizations count11",
+      "pass": true
+    },
+    {
+      "check": "XLSX zip CRC",
+      "pass": true
+    },
+    {
+      "check": "XLSX package unique names",
+      "pass": true
+    },
+    {
+      "check": "XLSX no macro/embedded executable/external data parts",
+      "pass": true
+    },
+    {
+      "check": "xl/workbook.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/styles.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/theme/theme1.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/sharedStrings.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet1.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet2.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table1.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet3.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table2.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet4.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table3.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet5.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table4.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet6.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table5.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet7.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table6.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet8.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table7.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/sheet9.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/tables/table8.xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "_rels/.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/_rels/workbook.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet2.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet3.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet4.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet5.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet6.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet7.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet8.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "xl/worksheets/_rels/sheet9.xml.rels: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "[Content_Types].xml: no DTD/entities",
+      "pass": true
+    },
+    {
+      "check": "XLSX no external workbook/data relationships",
+      "pass": true
+    },
+    {
+      "check": "XLSX nine expected sheet names",
+      "pass": true
+    },
+    {
+      "check": "Кандидаты: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 47,
+        "columns": 24
+      }
+    },
+    {
+      "check": "REVIEW: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 36,
+        "columns": 24
+      }
+    },
+    {
+      "check": "HOLD: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 11,
+        "columns": 24
+      }
+    },
+    {
+      "check": "Наблюдения: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 53,
+        "columns": 12
+      }
+    },
+    {
+      "check": "Источники: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 29,
+        "columns": 9
+      }
+    },
+    {
+      "check": "Спорные связи: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 10,
+        "columns": 4
+      }
+    },
+    {
+      "check": "Киты: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 4,
+        "columns": 9
+      }
+    },
+    {
+      "check": "Форум АБ: all cells exact CSV",
+      "pass": true,
+      "detail": {
+        "csv_rows": 13,
+        "columns": 7
+      }
+    },
+    {
+      "check": "XLSX no formulas",
+      "pass": true
+    },
+    {
+      "check": "XLSX no formula error cells",
+      "pass": true
+    },
+    {
+      "check": "XLSX summary has 13 rows",
+      "pass": true
+    },
+    {
+      "check": "XLSX summary numeric controls",
+      "pass": true
+    },
+    {
+      "check": "source bytes preserved",
+      "pass": true
+    }
+  ],
+  "checks_total": 873,
+  "checks_passed": 873,
+  "blocking_findings": [],
+  "reader_contract_clarifications": [
+    "Trim separator-adjacent whitespace only for FK/URL membership comparisons; immutable raw source strings and workbook cells remain exact.",
+    "Scope24 includes 22 SCOPE_REVIEW rows and two PASS_IF_POLICY_APPROVES_HEAVY rows.",
+    "The stated 11 organizations counts actual model-observation sources, not all registry organizations including background."
+  ],
+  "nonblocking_notes": [
+    {
+      "kind": "MISLEADING_SUMMARY_KEY",
+      "field": "summary.source_page_count",
+      "raw_value": 70,
+      "measured_source_registry_records": 29,
+      "measured_model_observations": 53,
+      "kits": 4,
+      "ambiguous_leads": 13,
+      "explanation": "70 equals 53 model observations +4 excluded kits +13 ambiguous workshop leads. It is not evidence of 70 individually captured source pages. source_pages_total=29 matches the registry."
+    },
+    {
+      "kind": "INDEPENDENCE_NOT_AUTHENTICATED",
+      "explanation": "independent_source_count is a distinct source_name count. Names do not establish independence of photographs, provenance or copied facts."
+    },
+    {
+      "kind": "ORGANIZATION_SCOPE",
+      "measured_registry_organizations": 13,
+      "measured_observation_organizations": 11,
+      "explanation": "The stated 11 organizations matches actual model observations. The full registry also includes two background-only organizations, so its organization count is 13."
+    },
+    {
+      "kind": "SOURCE_SCOPE_VIEW_NOT_XLSX_TAB",
+      "explanation": "Scope24 is preserved as a CSV exact subset but has no standalone workbook tab; the documented workbook consists of summary plus eight CSV views."
+    },
+    {
+      "kind": "SOURCE_FUTURE_CURATED_PRIVACY",
+      "records": [
+        {
+          "source_id": "FORUM05",
+          "query_parameter_names": [
+            "s"
+          ],
+          "handling": "Preserve immutable local source; redact session-like values in any later derived publishable evidence, without altering the observed base URL identity."
+        }
+      ]
+    }
+  ],
+  "literal_csv_formula_prefix_cells": [],
+  "limitations": {
+    "source_claims_physically_validated": false,
+    "scale_measured": false,
+    "factory_articles_authenticated": 0,
+    "source_code_executed": false,
+    "production_mutations": 0,
+    "network_requests": 0,
+    "workbook_modified": false,
+    "visual_layout_audited": false
+  }
+}

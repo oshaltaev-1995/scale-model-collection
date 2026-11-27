@@ -1,0 +1,37 @@
+{
+  "schema": "MINIGRAD_SOURCE_AGENT_INDEPENDENT_FINAL_IMAGE_QUEUE_REVIEW_V1",
+  "status": "PASS_BOUNDED_EXACT_FIELDS_UUID_COMPLEMENT_NO_NETWORK",
+  "at_utc": "2026-11-27T21:10:54.929404+00:00",
+  "counts": {
+    "actual_cards": 38,
+    "root_ledger_actual_media_bindings": 2,
+    "distinct_native_originals": 2,
+    "gaps": 36,
+    "planning": 34,
+    "body_equipment_review": 2,
+    "source_HOLD_not_queue": 9,
+    "distinct_rehashed_factual_photo_SHA": 67
+  },
+  "review_candidates": [
+    "MIN-C0012",
+    "MIN-C0043"
+  ],
+  "input_sha256": {
+    "sealed-final-fields.json": "e88cf0429c19ea25f52aaacf5b87f5ba69635fd005b59c14304aab2be0a8da4d",
+    "production-mutation-ledger.json": "bfea2241c053265362aad774d03ba1812abb15faa0aa416c9241014cf37e3977",
+    "approved-existing-image-plan.json": "63a16ddfd3dee9d71bf5a780b0c9fd95f993a360b9edcfaec53a62da6ddeed7b",
+    "existing-media-audit-final.json": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013",
+    "image-needed-queue.csv": "c943861bfcee8e359ac9219276e7e172092ab44aa8cdeb8c2427dbc9f8bb33d1",
+    "future-image-group-mapping.json": "1b4555674abdfc49b0211e4c70e487ca1d3ab3aca16a8aae72e925e3964a8915",
+    "image-needed-queue-validation.json": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4"
+  },
+  "limits": [
+    "Local exact-complement and metadata review, no replacement of final public NET.",
+    "36 conservative slots are not minimum calls or generation authorization.",
+    "C037 full-size reference excluded from model proof.",
+    "Finite donor pass does not establish exhaustive absence in the whole library."
+  ],
+  "HTTP_GETs": 0,
+  "production_mutations": 0,
+  "generation_calls": 0
+}

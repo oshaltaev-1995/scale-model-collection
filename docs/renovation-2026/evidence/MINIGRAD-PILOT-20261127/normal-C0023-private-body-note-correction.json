@@ -1,0 +1,19 @@
+{
+  "status": "PASS_NOTES_ONLY_ALL30_PUBLIC_FIELDS19_UNCHANGED",
+  "at_utc": "2026-11-27T20:54:55.027403+00:00",
+  "candidate_id": "MIN-C0023",
+  "old_private_fact": "front bulldozer blade",
+  "corrected_private_fact": "Orange articulated tractor with a bulldozer blade at the cab end, opposite the radiator-grille/long-bonnet end. This differs from the currently observed C025 blade at the grille end. No automatic duplicate or colour-only merge is asserted.",
+  "basis": "Own normal contact05 plus all3 held contacts viewed; peer FULL comparison C025 front/grille-end blade vs C023 cab-end blade.",
+  "input_sha256": {
+    "normal36-finite-factual-review.json": "c238d361b3362c2bd67156b568cf4f975afcf368de54c86fb2206b4c117eb7a4",
+    "normal30-field-review-proposal.json": "e7d71bc7e4db25398d5ead86d2cdf225eced6f701c195a0d777ef79a6dcd5cf3"
+  },
+  "output_sha256": {
+    "normal36-finite-factual-review-v2.json": "31b65bffc2e64d2c007e5d8f6afd668769d80475668b849272ca430592b5ec0e",
+    "normal30-field-review-proposal-v2.json": "7017b780f18d539ea2254d5027819b7ff8b537cb0641177e210823a1dc6b62e5"
+  },
+  "public_fields_changed": 0,
+  "source_candidates_changed": 0,
+  "production_mutations": 0
+}

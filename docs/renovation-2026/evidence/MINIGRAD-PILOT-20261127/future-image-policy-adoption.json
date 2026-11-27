@@ -1,0 +1,13 @@
+{
+  "schema": "MINIGRAD_ROOT_FUTURE_IMAGE_POLICY_ADOPTION_V1",
+  "status": "ADOPTED_CONSERVATIVE_36_GAP_PLANNING_ONLY",
+  "at_utc": "2026-11-27T21:10:02.586913+00:00",
+  "source_audit_sha256": "310f4b6f0e5d279da02f5e8faeb8713a40e28c8b185fdf0bf63b443d9d421013",
+  "queue_validation_sha256": "c8034b9086d3bc62e450d23ba6633a163c15ff093f35b4eecf493bf3f5d99dd4",
+  "gap_cards": 36,
+  "planning_slots": 34,
+  "configuration_review_slots": 2,
+  "not_proven_minimal_generation_calls": true,
+  "new_generation_allowed": false,
+  "generation_calls": 0
+}

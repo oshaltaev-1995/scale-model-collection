@@ -1,0 +1,16 @@
+{
+  "research_date": "2026-11-23",
+  "project": "OMA VERSTAS",
+  "brand": "Миниград / MiniGrad",
+  "review_only": true,
+  "candidate_count": 47,
+  "review_count": 36,
+  "hold_count": 11,
+  "observation_count": 53,
+  "kits_excluded": 4,
+  "ambiguous_brand_leads_excluded": 13,
+  "source_page_count": 70,
+  "source_pages_total": 29,
+  "independent_organisations": 11,
+  "data_limit": "NOT COMPLETE maker catalogue. Several marketplace seller claims; no factory packaging validation; Model-Car pages 2/3 not retrieved."
+}

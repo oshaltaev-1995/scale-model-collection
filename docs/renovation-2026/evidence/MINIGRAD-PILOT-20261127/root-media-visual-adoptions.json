@@ -1,0 +1,27 @@
+{
+  "schema": "MINIGRAD_ROOT_FINAL_VISUAL_ADOPTIONS_V1",
+  "adoptions": {
+    "MIN-C0014": {
+      "source_item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "source_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+      "source_original_sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+      "accepted": true,
+      "root_viewed_FULL_actual_target_and_native": true,
+      "reason": "Root FULL viewed two actual target photos and exact native. Same base body/cab/windows/doors/roof and vehicle configuration. Colour and fine miniature trim/interior curtains not promised; no claim of exact collectible reproduction."
+    },
+    "MIN-C0007": {
+      "source_item_id": "4d29d1dc-70cf-4acd-b225-f37165632acd",
+      "source_media_id": "f982ecb5-941c-520a-b98e-38f200a620a6",
+      "source_original_sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+      "accepted": true,
+      "root_viewed_FULL_actual_target_and_native": true,
+      "reason": "Root FULL viewed two actual target photos and exact native. Same base body/cab/windows/doors/roof and vehicle configuration. Colour and fine miniature trim/interior curtains not promised; no claim of exact collectible reproduction."
+    }
+  },
+  "final_media_scope_not_yet_sealed": false,
+  "review_not_adopted": {
+    "MIN-C0012": "Peer full comparison flags hood/intake/front equipment differences; no binding accepted.",
+    "MIN-C0043": "Peer full comparison flags rear-of-cab spare/equipment differences; no binding accepted."
+  },
+  "generation_calls": 0
+}

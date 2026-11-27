@@ -1,0 +1,47 @@
+{
+  "schema": "MINIGRAD_ACTUAL_OWNER_UI_MEDIA_RECEIPTS_V1",
+  "observed_at_utc": "2026-11-27T21:09:00.292754+00:00",
+  "media": {
+    "MIN-C0014": {
+      "target_item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "media_id": "4ad68d79-69a5-5a4e-8898-4e498889c01f",
+      "original_sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+      "selection_fingerprint": "1858bc12b2e964fb80b3396b833d857bf5e54a67155aaefcfa5cd68e45e27dcd",
+      "publication_fingerprint": "561cdea8ae09cb0ccea7193c8552b101372f6f637ff51034a7d8cb3cafd96899",
+      "source_item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "source_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "filechooser_setFiles_calls": 1,
+      "save_publish_clicks": 1,
+      "retries": 0,
+      "publication_blockers": [],
+      "root_visual_adopted": true
+    },
+    "MIN-C0007": {
+      "target_item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "media_id": "f9b88f5f-4d33-528e-bf43-0e7665ab13fe",
+      "original_sha256": "92157a6bf06201652e0e29bc950f8e590e4cad8d49bfdb1c1b6bb69a7146d94d",
+      "selection_fingerprint": "600b8111dd84583c4f9fe2e8e9147a6d4a3cfb3b7099d699b161be1c33e6708d",
+      "publication_fingerprint": "e436fe2f2e743588a39efbc05244d403ff29a14faa10300c2fb20e87246eadab",
+      "source_item_id": "4d29d1dc-70cf-4acd-b225-f37165632acd",
+      "source_media_id": "f982ecb5-941c-520a-b98e-38f200a620a6",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "filechooser_setFiles_calls": 1,
+      "save_publish_clicks": 1,
+      "retries": 0,
+      "publication_blockers": [],
+      "root_visual_adopted": true
+    }
+  },
+  "generation_calls": 0
+}

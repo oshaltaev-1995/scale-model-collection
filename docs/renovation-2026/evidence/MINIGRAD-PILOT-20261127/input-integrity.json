@@ -1,0 +1,205 @@
+{
+  "schema": "MINIGRAD_SAFE_READ_ONLY_INTAKE_V1",
+  "status": "PASS_SAFE_EXTRACTION_AND_ALL_MANIFEST_HASHES",
+  "at_utc": "2026-11-27T20:29:20.875899+00:00",
+  "archive_filename": "MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+  "archive_sha256": "13b2e273a38c525adf899395c390e028643bcd118e08641cd041c2a8c211e4db",
+  "archive_bytes": 80800,
+  "archive_member_count": 19,
+  "uncompressed_bytes": 206667,
+  "crc_pass": true,
+  "path_traversal_symlink_encryption_duplicate_checks_pass": true,
+  "files": [
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/CODEX_TASK.md",
+      "size": 3635,
+      "sha256": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx",
+      "size": 46184,
+      "sha256": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/README.md",
+      "size": 4952,
+      "sha256": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SHA256SUMS.txt",
+      "size": 1643,
+      "sha256": "c0dfb71385883218ada97bf325b1cca9ce31a8e92143640c7e72b6551085e381"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/SOURCE_CAPTURE_METHOD.md",
+      "size": 1503,
+      "sha256": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATE_DATASET.py",
+      "size": 2101,
+      "sha256": "612ed80eb4235c1f2ef0ec65eeb1a8d473f3b4a1ae34241980c36902aa66d5e6"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATION_REPORT.md",
+      "size": 664,
+      "sha256": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_ambiguous_ab_attribution.csv",
+      "size": 2941,
+      "sha256": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.csv",
+      "size": 19634,
+      "sha256": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_candidates.jsonl",
+      "size": 45668,
+      "sha256": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_hold_candidates.csv",
+      "size": 5975,
+      "sha256": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_issue_crosslinks.csv",
+      "size": 1335,
+      "sha256": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_kits_excluded.csv",
+      "size": 1126,
+      "sha256": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.csv",
+      "size": 12849,
+      "sha256": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_observations.jsonl",
+      "size": 25449,
+      "sha256": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_review_candidates.csv",
+      "size": 14086,
+      "sha256": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_scope_review.csv",
+      "size": 10273,
+      "sha256": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/minigrad_sources.csv",
+      "size": 6123,
+      "sha256": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2"
+    },
+    {
+      "path": "research-input/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23/summary.json",
+      "size": 526,
+      "sha256": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "path": "CODEX_TASK.md",
+      "sha256": "e15525a1c63c952c3add97759f1f0607d0bb2e4bc11a3464aa819371cc860e79",
+      "pass": true
+    },
+    {
+      "path": "MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx",
+      "sha256": "dda0e619c2f4cb3d22326f9199ca7a96e9e13192a0ae57cf20284682fe216d38",
+      "pass": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "1b9ccb20bbf458eeaec2938759141fe5f7dc6dcfb11b3e3ce4d17f081fd6978c",
+      "pass": true
+    },
+    {
+      "path": "SOURCE_CAPTURE_METHOD.md",
+      "sha256": "2ad5af2a6ad84ebcf856ed28a51610f66e22a4c683e843aea4e88f376e06e90b",
+      "pass": true
+    },
+    {
+      "path": "VALIDATE_DATASET.py",
+      "sha256": "612ed80eb4235c1f2ef0ec65eeb1a8d473f3b4a1ae34241980c36902aa66d5e6",
+      "pass": true
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "sha256": "7ca6fddc2b05ac286ed4e9bceae67dc95d8c9482a0a6852d2dc71ced4c694d8b",
+      "pass": true
+    },
+    {
+      "path": "minigrad_ambiguous_ab_attribution.csv",
+      "sha256": "ad5de1a0c464ba0f0804c424f195d83126b9c174dc8935aa5b6cf07d2cd83de8",
+      "pass": true
+    },
+    {
+      "path": "minigrad_candidates.csv",
+      "sha256": "694428d471a4ed96a849012acc78e28e186437a56f56fd9902bdbaca674cd89b",
+      "pass": true
+    },
+    {
+      "path": "minigrad_candidates.jsonl",
+      "sha256": "17bd290df5e79a6e7b9ccfff361e5a180fe3a1ac2d951795030aa037dfe594dc",
+      "pass": true
+    },
+    {
+      "path": "minigrad_hold_candidates.csv",
+      "sha256": "666237e36fae1968095ad56abc266e5b111b0790bfbdd6850cb334b0df97867b",
+      "pass": true
+    },
+    {
+      "path": "minigrad_issue_crosslinks.csv",
+      "sha256": "4d7867f854fc87fce1bbc6a741597aa408a3bef715b5b8c9089de36cf7cf6a92",
+      "pass": true
+    },
+    {
+      "path": "minigrad_kits_excluded.csv",
+      "sha256": "a4d7fe2cb64ca8ac29dd9635cb54273e45e1b73d47dd8d175d337bc373dd1a6e",
+      "pass": true
+    },
+    {
+      "path": "minigrad_observations.csv",
+      "sha256": "ac25038ef93eb9a45f9187a725b4d372eda58c6b43d5c79b84c8458df56dce6f",
+      "pass": true
+    },
+    {
+      "path": "minigrad_observations.jsonl",
+      "sha256": "be03a924dfa19e0ee0e55f1ab0380bee0ce87f0becbc7e268537aae14c72ad02",
+      "pass": true
+    },
+    {
+      "path": "minigrad_review_candidates.csv",
+      "sha256": "1f7c14a08ab27b1bd926755de9f96dd3980c99c2a95dcf3a4cfe7798ff440eaf",
+      "pass": true
+    },
+    {
+      "path": "minigrad_scope_review.csv",
+      "sha256": "e28e0c09a2e253518a2385579211cc42a327f07579906152464d560bdad87085",
+      "pass": true
+    },
+    {
+      "path": "minigrad_sources.csv",
+      "sha256": "d5b3371d38870cae76b95afe5592a3a863c44571e1364383c7f5e4cf6da764c2",
+      "pass": true
+    },
+    {
+      "path": "summary.json",
+      "sha256": "8e30712932e61404e4bb07c540587b5e75c03d42069d496152f01dab14c6bd5e",
+      "pass": true
+    }
+  ],
+  "source_code_executed": false,
+  "source_workbook_modified": false,
+  "production_mutations": 0,
+  "network_requests": 0
+}

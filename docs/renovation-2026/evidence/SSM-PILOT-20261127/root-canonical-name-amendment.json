@@ -1,0 +1,61 @@
+{
+  "schema": "SSM_ROOT_EXACT_CANONICAL_NAME_AMENDMENT_V1",
+  "at_utc": "2026-11-27T08:34:41.255087+00:00",
+  "status": "ROOT_ADOPTED_BEFORE_ANY_TARGETED_PUBLICATION",
+  "authority": "Two explicit root instructions authorized exactly these5canonical-name corrections before the affectedrows arepublished. No additionalconfirmationrequired.",
+  "original_sealed_plan_sha256": {
+    "publication-plan-batch-14.json": "c0affed29783f0f629dd18022ca75c0df4d2931d22332d1f625a4d78211d289f",
+    "publication-plan-batch-90.json": "23a8d149c3e85295af54a5607ec3e59ef63bddd351dcc2fa139278c9366f9c6c",
+    "publication-plan-batch-91.json": "38288e1046f01f476351063a1c9485b7245fc2c83652caad41404ddb3509cf0b",
+    "publication-plan-batch-92.json": "b4151308ad387cccc8981d6e01c6888974cf2c6c5c1c67ac78eea3acdc37903a"
+  },
+  "changes": [
+    {
+      "candidate_id": "SSM7029",
+      "batch": 92,
+      "field": "name",
+      "old_value": "SSM7029 — KAMAZ-5230 with GKB-8350 flatbed trailer tent /blue/",
+      "new_value": "SSM7029 — KamAZ canvas truck with GKB-8350 trailer, blue"
+    },
+    {
+      "candidate_id": "SSM1483",
+      "batch": 90,
+      "field": "name",
+      "old_value": "SSM1483 — Praga V3S R-3Amp /beige/",
+      "new_value": "SSM1483 — Praga V3S R-3Amp workshop, khaki"
+    },
+    {
+      "candidate_id": "SSM1484",
+      "batch": 90,
+      "field": "name",
+      "old_value": "SSM1484 — Praga V3S AV-3 /khaki/",
+      "new_value": "SSM1484 — Praga V3S AV-3 crane, orange"
+    },
+    {
+      "candidate_id": "SSM1488",
+      "batch": 90,
+      "field": "name",
+      "old_value": "SSM1488 — Praga V3S AV-3 /beige/",
+      "new_value": "SSM1488 — Praga V3S AV-3 crane, khaki"
+    },
+    {
+      "candidate_id": "SSM2001",
+      "batch": 14,
+      "field": "name",
+      "old_value": "SSM2001 — GAZ-233001 Tiger pickup",
+      "new_value": "SSM2001 — GAZ-233001 Tigr closed-body SUV"
+    }
+  ],
+  "change_count": 5,
+  "only_field_changed": "catalogue_fields.name",
+  "all_other_fields_unchanged": true,
+  "new_name_derivation": "candidate_id + \" — \" + originalcorrectedcatalogue_fields.display_name_en",
+  "raw_archive_records_preserved": true,
+  "original_sealed_plans_preserved": true,
+  "original_UI_tuple_files_preserved": true,
+  "affected_rows_not_yet_published_when_root_adopted": true,
+  "no_added_removed_candidates": true,
+  "no_automatic_alias_or_merge": true,
+  "production_mutations_by_this_child": false,
+  "generation_calls": 0
+}

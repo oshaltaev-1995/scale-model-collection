@@ -1,0 +1,48 @@
+{
+  "schema": "SSM_INDEPENDENT_FINAL_RECEIPT_REVIEW_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-27T09:34:48.841796+00:00",
+  "review_method": "Fresh local independent JSON/CSV recomputation; no HTTP, no verifier rerun, no production or ledger mutation.",
+  "final_net_receipt_sha256": "e31283555487c1b31a179519d4155e159cd277bb20f5f075919164f6e176c030",
+  "at_final_snapshot_sha256": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+  "complete_ledger_sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+  "owner_receipt_sha256": "c75c4498bbf971066e23cf07a807afc563839141267d62fae83502b1c077cc17",
+  "baseline_sha256": "2f085aa9f095225edd4de10cd1e0c4bde6e2de88a38ac1501491b9239eb85682",
+  "source_master554": 554,
+  "road525": 525,
+  "published524": 524,
+  "held_road1": [
+    "SSM1024"
+  ],
+  "outside_road_scope29": 29,
+  "old1689_both_locales_exact": true,
+  "old_projection_changed_count": {
+    "en": 0,
+    "ru": 0
+  },
+  "global_items2213": 2213,
+  "primary_media_refs1327": 1327,
+  "new_bindings3": [
+    "SSM1026",
+    "SSM1054",
+    "SSM1174"
+  ],
+  "distinct_native_sha2": 2,
+  "unillustrated521": 521,
+  "new_generation0": 0,
+  "owner19_field_projection_independently_recomputed_sha256": "f11a3af0ca90fb3075369338333ecf501ad772c73a5a468c8fab1e9b328c69e6",
+  "canonical_name_only_amendments5": 5,
+  "actual_gallery_detail_body_receipts_checked6": 6,
+  "actual_logo_body_receipts_checked2": 2,
+  "json_api_receipts1138": 1138,
+  "request_count_note": "1138 JSON API receipts plus6 gallery/detail body receipts plus2 logo body receipts; no claim that1138 is all HTTP requests.",
+  "coverage_limits": [
+    "Only3 new image bindings approved;521 new cards still need images.",
+    "Public gallery/detail derivatives are bytes-tested; authenticated thumbnail bodies not part of this anonymous scope.",
+    "Public DTO omits canonical authoring names/descriptions and original media SHA; full actualOwner19-field and originalSHA witnesses are separately bound.",
+    "COMPLETE ledger is chronological closeout after frozen d600 NET input; frozen at-final snapshot remains unchanged."
+  ],
+  "report_and_git_packet_review": "PENDING_SOURCE_PACKET_READY",
+  "production_mutations": false,
+  "network_calls": 0
+}

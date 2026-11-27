@@ -1,0 +1,179 @@
+{
+  "schema": "SSM_BOUNDED_FINAL_PUBLIC_VERIFICATION_SUMMARY_V1",
+  "full_ignored_receipt_sha256": "e31283555487c1b31a179519d4155e159cd277bb20f5f075919164f6e176c030",
+  "full_ignored_receipt_bytes": 6661350,
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-27T09:30:58.266380+00:00",
+  "completed_at_utc": "2026-11-27T09:32:46.283860+00:00",
+  "verified_published_items": 524,
+  "illustrated": 3,
+  "unillustrated": 521,
+  "global_public_census": {
+    "status": "PASS",
+    "total": 2213,
+    "old_ids_preserved": 1689,
+    "old_item_projection_changed_fields": [],
+    "primary_media_reference_count": 1327,
+    "both_locales_compared": [
+      "ru",
+      "en"
+    ]
+  },
+  "source_preservation": {
+    "status": "PASS",
+    "archives": [
+      {
+        "archive_sha256": "7d4dab91fd1258403a577688ddfd5f72636a7afcd714a089a969196a82db5dac",
+        "declared_checksums_recomputed": 18,
+        "original_archive_and_extracted_members_unchanged": true
+      },
+      {
+        "archive_sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+        "declared_checksums_recomputed": 4,
+        "original_archive_and_extracted_members_unchanged": true
+      }
+    ],
+    "source_declared_checksums": 18,
+    "names_declared_checksums": 4,
+    "archive_builder_code_executed": false,
+    "untrusted_archive_scripts_executed": false
+  },
+  "owner_readback": {
+    "status": "PASS_BOUND_ACTUAL_OWNER_19_FIELD_READBACK",
+    "unique_target_ids": 524,
+    "receipt": "owner-final524-readback.json",
+    "receipt_sha256": "c75c4498bbf971066e23cf07a807afc563839141267d62fae83502b1c077cc17",
+    "checked_fields": [
+      "manufacturer_id",
+      "name",
+      "display_name_ru",
+      "display_name_en",
+      "description_ru",
+      "description_en",
+      "brand_id",
+      "scale_id",
+      "series_id",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "colour_name",
+      "prototype_production_years",
+      "prototype_production_years_source",
+      "release_date",
+      "aliases",
+      "display_order",
+      "editorial_state"
+    ],
+    "owner_projection_sha256_independently_recomputed": "f11a3af0ca90fb3075369338333ecf501ad772c73a5a468c8fab1e9b328c69e6",
+    "independently_exposed_anonymously": false
+  },
+  "logo_independent_expected_body": {
+    "status": "PASS_BOUND_NATIVE_AND_INDEPENDENT_PROCESSOR_REPRODUCTION",
+    "native_sha256": "d413541f1dfde0f926a86f4f397ffd27e6f707fe5c3e9ac57cc0d9c682864e6d",
+    "expected_body_sha256": "466584db717aeea12061ea1cebc51522408a4c8f059da4deaa353059f48b50ae",
+    "expected_dimensions": [
+      960,
+      614
+    ],
+    "expected_bytes": 56156,
+    "expected_proof_sha256": "dfe0413f977c7444ea6057941834fb34388461fa1f12ea802102963397f655cd",
+    "previous_actual_body_receipt_sha256": "984299a2093db0d7a2ff6264d3e9cc9f51fca0b8c52e3615d66117b18c61fae0",
+    "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44"
+  },
+  "new_SSM_logo": {
+    "status": "PASS_EXACT_INDEPENDENT_EXPECTED_BYTES",
+    "locales": {
+      "ru": {
+        "at_utc": "2026-11-27T09:32:43.973734+00:00",
+        "http_status": 200,
+        "bytes": 56156,
+        "content_type": "image/webp",
+        "sha256": "466584db717aeea12061ea1cebc51522408a4c8f059da4deaa353059f48b50ae",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          614
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      },
+      "en": {
+        "at_utc": "2026-11-27T09:32:44.692683+00:00",
+        "http_status": 200,
+        "bytes": 56156,
+        "content_type": "image/webp",
+        "sha256": "466584db717aeea12061ea1cebc51522408a4c8f059da4deaa353059f48b50ae",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          614
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  },
+  "item_descriptions": {
+    "status": "NOT_EXPOSED_PUBLIC_API_ACTUAL_OWNER_WITNESS_BOUND",
+    "actual_owner_ui_witness_covered": 524
+  },
+  "known_manufacturer_checks": {
+    "count": 15,
+    "added_public_ids": [
+      "0268042b-96f1-4b37-9dae-681535d84003"
+    ],
+    "all_rows_pass": true
+  },
+  "brand_and_scale_lookups_unchanged": true,
+  "coverage_limits": [
+    "Paginated HTTPS capture is not an atomic private database snapshot; first pages are checked again.",
+    "Item descriptions/canonical authoring names and original media SHA are not exposed anonymously; actual Owner19-field and original-SHA witnesses remain required.",
+    "Original donor SHA lineage uses retained historical Owner records or guarded successful publication events; current anonymous donor UUID binding does not expose original SHA.",
+    "Old preservation compares exact frozen RU/EN public fields, timestamps and primary media references.",
+    "All14 known existing maker fields/logo presence are compared; the new SSM logo has an independent source/code-derived expected body hash.",
+    "Generic listing plus published item maker IDs and frozen known IDs do not enumerate unknown empty grouped/private makers.",
+    "Gallery/detail WebP hashes are not compared with original PNG hashes. Authenticated thumbnail bodies are outside this anonymous scope."
+  ],
+  "source_and_snapshot_pins": {
+    "final-public-verification-actual.json": "e31283555487c1b31a179519d4155e159cd277bb20f5f075919164f6e176c030",
+    "production-mutation-ledger-at-final-verification.json": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+    "production-mutation-ledger.json": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+    "owner-final524-readback.json": "c75c4498bbf971066e23cf07a807afc563839141267d62fae83502b1c077cc17",
+    "owner-all524-actual-field-observation.json": "08fc2ab120217807bc8b9b99bfc2bcb56533fc56622f45a6e3f578162540f1cc",
+    "root-canonical-name-amendment.json": "05bb899c89a5616fed64d116fc96aec28b61c214904de2ba16016ae9e2c98e28",
+    "verify_public_result.py": "de41fdbae175c9f011f54bd8b2ddbe1f66c306118847edfbab17c614727aa736",
+    "verifier-offline-guards-final.json": "488fe7d42bbad63d20ddced4a6037ca3460020e0e08d2e6e9fc4ba2789eabbe7",
+    "image-needed-queue.csv": "a541bb77e4a8628c25dd4b76296df1856c83a1572ad8bcf7fccba0d6e5362aee",
+    "future-image-group-mapping.json": "a26e1530e97654bdb83f86cfb91257748cf5301f6ac2db239f2467e43b16cc9a",
+    "image-needed-queue-validation.json": "77cc07b667ab7ebda6a6c91662ca830ed4ed6dde7df863b476e7c5bf899a95d5",
+    "future-image-policy-adoption.json": "078e904f8ce08c792a57854c5eb4646572ef49a57a1b37e05883ab47fecb6967"
+  }
+}

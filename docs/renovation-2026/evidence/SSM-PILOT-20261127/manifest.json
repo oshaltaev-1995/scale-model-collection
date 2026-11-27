@@ -1,0 +1,163 @@
+{
+  "schema": "SSM_BOUNDED_TEXT_EVIDENCE_MANIFEST_V1",
+  "generated_at_utc": "2026-11-27T09:48:02.000481+00:00",
+  "source_scope_count": 524,
+  "raw_global_census_copied": false,
+  "foreign_binaries_copied": false,
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "e945db30e7ebdd6e6fbcef2fa9b3f2c5a2c325457634cc00b7f349da0bf3cb27",
+      "bytes": 2436
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "b42a87ec4b6787bb0ef111f7d332a0e64cbff3a149536883194c04ce73db926f",
+      "bytes": 4896
+    },
+    {
+      "path": "SSM_HOLD_DECISIONS.csv",
+      "sha256": "d8c83af3c51b3468e2ab8be6ed4d885765ac89e0168219946291aff762af5811",
+      "bytes": 7388
+    },
+    {
+      "path": "SSM_IMAGE_DONOR_MATRIX.csv",
+      "sha256": "b784ff5c6019df61de5ff777a34ef6f07960abd4255482a814e24ce47713b5e8",
+      "bytes": 55209
+    },
+    {
+      "path": "SSM_IMPORT_GAP_REPORT.md",
+      "sha256": "4789487c3e21061d4d69d2ed4411bf91cbe1ab27139a9d8186a541152cefe7ed",
+      "bytes": 4551
+    },
+    {
+      "path": "SSM_MATCH_MATRIX.csv",
+      "sha256": "79082d6f77e9ebf6b2e30ac000e7400859febe6d315a5859ff645a1f772b9715",
+      "bytes": 290449
+    },
+    {
+      "path": "bounded-existing-donor-review-summary.json",
+      "sha256": "f001933e0fc3e2954751f107bf3bd8c1f771874f7b52ae91560c139ecdbfdf2d",
+      "bytes": 22926
+    },
+    {
+      "path": "build-source-reconciliation.py",
+      "sha256": "6e34027094a2e1ea68377955e950ba3b9f7b32063807e045372334391fd829b3",
+      "bytes": 13380
+    },
+    {
+      "path": "future-image-group-mapping.json",
+      "sha256": "a26e1530e97654bdb83f86cfb91257748cf5301f6ac2db239f2467e43b16cc9a",
+      "bytes": 293964
+    },
+    {
+      "path": "future-image-policy-adoption.json",
+      "sha256": "078e904f8ce08c792a57854c5eb4646572ef49a57a1b37e05883ab47fecb6967",
+      "bytes": 1946
+    },
+    {
+      "path": "groups96-123-independent-review.json",
+      "sha256": "7faf984a5dd2cd310796ead85575ae2d7a066bcb6327bc1fdc987e849e043c82",
+      "bytes": 66691
+    },
+    {
+      "path": "image-needed-queue-validation.json",
+      "sha256": "77cc07b667ab7ebda6a6c91662ca830ed4ed6dde7df863b476e7c5bf899a95d5",
+      "bytes": 2060
+    },
+    {
+      "path": "image-needed-queue.csv",
+      "sha256": "2a424981f90a6c8773fa4e578fb117883520e845685e5192c10a2a4f7bbd2b8e",
+      "bytes": 232955
+    },
+    {
+      "path": "independent-final-receipt-review.json",
+      "sha256": "89c16e1c23d1840b708a32d2fc4b5e4815134cbd4573b7863fe83a3ee23010d2",
+      "bytes": 2261
+    },
+    {
+      "path": "input-integrity-and-baseline-summary.json",
+      "sha256": "94e46e12c8fb203f44c6d8dd7000ed0435c8c1d540949e15d63bfdc4e83e7337",
+      "bytes": 8860
+    },
+    {
+      "path": "media-agent-groups01-50-review-v3.json",
+      "sha256": "478df3fb1b51480812f9a82a89a7079ce8b7828a1cb43538ea96a607625ce09b",
+      "bytes": 64435
+    },
+    {
+      "path": "owner-all524-actual-field-observation.json",
+      "sha256": "08fc2ab120217807bc8b9b99bfc2bcb56533fc56622f45a6e3f578162540f1cc",
+      "bytes": 3238
+    },
+    {
+      "path": "owner-final524-readback.json",
+      "sha256": "c75c4498bbf971066e23cf07a807afc563839141267d62fae83502b1c077cc17",
+      "bytes": 28352
+    },
+    {
+      "path": "owner-readback-delegated-batches07-to14.json",
+      "sha256": "3ea12dc532730e9cfe95b8f060aa13a3c9ac6f1c1655cd2f083380415d6aacea",
+      "bytes": 15595
+    },
+    {
+      "path": "production-summary.json",
+      "sha256": "19f97735cc9a0d7ce2f167b506e50b674c3d5c897be6f39910264c64a7ecb5ee",
+      "bytes": 3547
+    },
+    {
+      "path": "public-verification-summary.json",
+      "sha256": "e44544141cb269e118a8729c2d81a3b654fff98e54f22595c990a15d8a8e4f97",
+      "bytes": 7182
+    },
+    {
+      "path": "published-records-524.json",
+      "sha256": "482d5cb088b5cfb7b89e291499ca53eb7a7f584aca830cdef916dafda8da7a05",
+      "bytes": 1326818
+    },
+    {
+      "path": "queue-independent-review.json",
+      "sha256": "596f011414321c6942357b08824767c121f1342313b6373e1c60e8426b074825",
+      "bytes": 1933
+    },
+    {
+      "path": "root-canonical-name-amendment.json",
+      "sha256": "05bb899c89a5616fed64d116fc96aec28b61c214904de2ba16016ae9e2c98e28",
+      "bytes": 2470
+    },
+    {
+      "path": "source-agent-groups51-95-review.json",
+      "sha256": "98800ac4d945b2fb35846a95e522cc21453b7fa72fa1ae3ccc26e960402bf1b7",
+      "bytes": 67979
+    },
+    {
+      "path": "source-output-validation.json",
+      "sha256": "d5386aa60efccf0f790134337bfd4a123a3559cf9b7c0fffabf086a39e09c7a4",
+      "bytes": 4902
+    },
+    {
+      "path": "verifier-final-independent-review.json",
+      "sha256": "4ab9a739b27f86c349d1ae9ec8f86a46a85224fc73bfa1d70a6ce65c8bcc0de4",
+      "bytes": 1160
+    },
+    {
+      "path": "verifier-offline-guards-final.json",
+      "sha256": "488fe7d42bbad63d20ddced4a6037ca3460020e0e08d2e6e9fc4ba2789eabbe7",
+      "bytes": 3537
+    },
+    {
+      "path": "verify_public_result.py",
+      "sha256": "de41fdbae175c9f011f54bd8b2ddbe1f66c306118847edfbab17c614727aa736",
+      "bytes": 50479
+    },
+    {
+      "path": "verify_public_result_offline_tests.py",
+      "sha256": "b4b8cba36500f37a2e5a4b37e46212c029b46be31de7de210ad94276020c659f",
+      "bytes": 9248
+    }
+  ],
+  "entry_count": 30,
+  "total_entry_bytes": 2600847,
+  "builder_sha256": "5ea2d0b11c939def3b6ed0aff82894a79bcb19638cdade198b39df78f19f2c08",
+  "curated_editorial_note": "The bounded gap report clarifies that the five approved name corrections were adopted during root acceptance within the authorized task; this is not a separate direct owner statement naming all five corrections. Original work proofs and sealed inputs remain unchanged."
+}

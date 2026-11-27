@@ -1,0 +1,95 @@
+{
+  "schema": "SSM_ACTUAL_OWNER_ALL524_19FIELD_OBSERVATION_V1",
+  "status": "ACTUAL_ALL_524_OBSERVED_PENDING_ROOT_INDEPENDENT_EXPECTED_HASH_COMPARISON",
+  "actual_browser_authenticated_GET": true,
+  "at_utc": "2026-11-27T09:20:43.415Z",
+  "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+  "observed_records": 524,
+  "distinct_observed_UUIDs": 524,
+  "all_published": true,
+  "checked_fields": [
+    "manufacturer_id",
+    "name",
+    "display_name_ru",
+    "display_name_en",
+    "description_ru",
+    "description_en",
+    "brand_id",
+    "scale_id",
+    "series_id",
+    "article_number",
+    "issue_number",
+    "prototype_model",
+    "colour_name",
+    "prototype_production_years",
+    "prototype_production_years_source",
+    "release_date",
+    "aliases",
+    "display_order",
+    "editorial_state"
+  ],
+  "field_count": 19,
+  "actual_projection_sha256": "f11a3af0ca90fb3075369338333ecf501ad772c73a5a468c8fab1e9b328c69e6",
+  "page_counts": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    24
+  ],
+  "page_proofs": [
+    {
+      "page": 1,
+      "count": 100,
+      "total": 524,
+      "raw_dom_sha256": "2f5f104794119711ec02a6652683ef2ed8ef47758689858d157330c1a5cd8412"
+    },
+    {
+      "page": 2,
+      "count": 100,
+      "total": 524,
+      "raw_dom_sha256": "bf4f56e4987641ecc767ab090faffdc639e191148c0c018b66b806a4365fccc3"
+    },
+    {
+      "page": 3,
+      "count": 100,
+      "total": 524,
+      "raw_dom_sha256": "c5d767fe70f1e4d2af5540395e3c45aabae8377f0c3f7f7da8240ab81d9e6ab8"
+    },
+    {
+      "page": 4,
+      "count": 100,
+      "total": 524,
+      "raw_dom_sha256": "96b629d2c6d4206b36a2796f04fa7322f95d9ec9603c04cfb032f784d06e2235"
+    },
+    {
+      "page": 5,
+      "count": 100,
+      "total": 524,
+      "raw_dom_sha256": "3ed902137762bbddcad7562abf5f7960b9cf350a3669c3c01533856ee9fa3e59"
+    },
+    {
+      "page": 6,
+      "count": 24,
+      "total": 524,
+      "raw_dom_sha256": "0fd18dd4e0b393d2d2b4da72e2ffe8022d2fb5a09c1defd7429026fef135f7af"
+    }
+  ],
+  "provenance": {
+    "method": "Ordinary authenticated browser tab navigation GET to authoring/items/page, DOM document.body.innerText JSON.parse. No fetch/cookies/CLI HTTP/auth extraction. Exactly six pages 1..6, page_size100, each reported total524. IDs unique524. All19 keys present.",
+    "normal_GET_endpoint": "https://omaverstas.com/api/v1/catalogue/authoring/items/page?manufacturer_id=0268042b-96f1-4b37-9dae-681535d84003&page=1&page_size=100",
+    "browser_tab_id": "575504892",
+    "observer": "source-agent/site_webp_backup_audit",
+    "raw_payload_persisted": false,
+    "actual_projection_includes_UUIDs": true,
+    "serialization": "Sorted lowercase UUID rows [id,...checked_fields values]; JSON UTF-8 ensure_ascii=False compact separators, no newline. Browser actual JSON.stringify and crypto.subtle SHA256; CLI independent Python json/hashlib.",
+    "chronology_source_receipt": "owner-readback-delegated-batches07-to14.json",
+    "chronology_source_sha256": "3ea12dc532730e9cfe95b8f060aa13a3c9ac6f1c1655cd2f083380415d6aacea",
+    "same_capture_not_new_GETs": true,
+    "browser_tab_closed_after_capture": true
+  },
+  "is_atomic_database_snapshot": false,
+  "production_mutations": false,
+  "generation_calls": 0
+}

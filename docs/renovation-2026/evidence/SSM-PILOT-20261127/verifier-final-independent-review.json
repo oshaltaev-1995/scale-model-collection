@@ -1,0 +1,26 @@
+{
+  "schema": "SSM_FINAL_BOUND_VERIFIER_INDEPENDENT_DELTA_REVIEW_V1",
+  "at_utc": "2026-11-27T09:31:14.374474+00:00",
+  "status": "PASS_READY_FOR_ROOT_ANONYMOUS_NET_ONLY",
+  "script_sha256": "de41fdbae175c9f011f54bd8b2ddbe1f66c306118847edfbab17c614727aa736",
+  "prior_framework_review_sha256": "eaaf3d59008443bba79b49e4fcd35b0011c035922da309d67f73a189e3e07548",
+  "actual_final_guard_sha256": "488fe7d42bbad63d20ddced4a6037ca3460020e0e08d2e6e9fc4ba2789eabbe7",
+  "offline_cases": 27,
+  "final_ledger_sha256": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+  "actual_owner524_receipt_sha256": "c75c4498bbf971066e23cf07a807afc563839141267d62fae83502b1c077cc17",
+  "delta": "Exact header/final-binding constants only; full framework previously reviewed.",
+  "actual_local_inputs_checked": {
+    "new_items": 524,
+    "Owner19fields_exact": true,
+    "media_targets": 3,
+    "native_PNG_originals": 2,
+    "old_baseline_items": 1689,
+    "source_checksums": 18,
+    "names_checksums": 4,
+    "new_logo_expected": "466584…960x614"
+  },
+  "blockers": [],
+  "network_calls": 0,
+  "production_mutations": false,
+  "public_PASS_claimed": false
+}

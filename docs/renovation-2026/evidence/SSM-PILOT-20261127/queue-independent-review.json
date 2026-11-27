@@ -1,0 +1,38 @@
+{
+  "schema": "SSM_QUEUE_INDEPENDENT_REVIEW_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-27T09:47:20.425973+00:00",
+  "review_method": "Independent local source/ledger/CSV/JSON set and field recomputation; no builder,HTTP,production,visual expansion or queue changes.",
+  "input_sha256": {
+    "image-needed-queue.csv": "a541bb77e4a8628c25dd4b76296df1856c83a1572ad8bcf7fccba0d6e5362aee",
+    "future-image-group-mapping.json": "a26e1530e97654bdb83f86cfb91257748cf5301f6ac2db239f2467e43b16cc9a",
+    "future-image-policy-adoption.json": "078e904f8ce08c792a57854c5eb4646572ef49a57a1b37e05883ab47fecb6967",
+    "image-needed-queue-validation.json": "77cc07b667ab7ebda6a6c91662ca830ed4ed6dde7df863b476e7c5bf899a95d5",
+    "production-mutation-ledger-at-final-verification.json": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+    "media-upload-plan.json": "054c8eb8828285a0148a75749a3c5d808f8b32e8aa946a9f2d2ad530287a50d4"
+  },
+  "actual_published_cohort": 524,
+  "illustrated_excluded_from_queue": 3,
+  "distinct_unchanged_native_originals": 2,
+  "exact_unique_gap_articles_and_UUIDs": 521,
+  "exact_review_input_provisional_groups": 123,
+  "source_multi_group_cards": 307,
+  "conservative_slots": 403,
+  "planning_only_groups": 401,
+  "existing_donor_review_slots": 2,
+  "existing_donor_review_articles": [
+    "SSM1016",
+    "SSM1406"
+  ],
+  "reviewed96_to123_partitions_preserved": true,
+  "all_three_review_partition_sets_exact_with_only_root31_override": true,
+  "factory_article_nulls_and_actual_colours_preserved": true,
+  "illustrated_partitions_have_no_leftover_gap_members": true,
+  "no_absolute_paths_or_signed_urls_in_queue_mapping_policy": true,
+  "foreign_source_pixels": "SHA_ONLY_FACTUAL_REFERENCE_NEVER_ASSET_OR_GENERATOR_INPUT",
+  "no_generation_or_publication_authorization": true,
+  "generation_calls": 0,
+  "network_calls": 0,
+  "production_mutations": false,
+  "queue_files_changed": false
+}

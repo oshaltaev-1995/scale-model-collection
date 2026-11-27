@@ -1,0 +1,1772 @@
+{
+  "schema": "SSM_SOURCE_AGENT_FUTURE_GROUPS51_95_INDEPENDENT_REVIEW_V1",
+  "status": "COMPLETE_BOUNDED_VISUAL_REVIEW_ROOT_ADOPTION_PENDING",
+  "at_utc": "2026-11-27T09:31:49.141407+00:00",
+  "source_contact_index_sha256": "9beb11bd652adcc45310cd8286d3724dd9abec32f57ffa9d41ad741a80f13262",
+  "reviewed_provisional_name_groups": 45,
+  "reviewed_source_photo_count": 108,
+  "all_contact_and_source_hashes_verified": true,
+  "proposed_partition_slots": 72,
+  "shared_partitions": 31,
+  "groups_with_unresolved_possible_merges": [
+    53,
+    54,
+    60
+  ],
+  "unresolved_possible_merge_cards": 6,
+  "scope": "Existing saved factual source photos only; no HTTP, no new prototype research, no changes to plans/queue/ledger/public assets. Paint and printed graphics can be ignored only under root adoption; physical body/cab/lamps/spoilers/beacons/canvas/equipment remain gates. Pose alone is not a split. Conservative slots are not a mathematical minimum or generation-call budget.",
+  "groups": [
+    {
+      "group_number": 51,
+      "prototype": "MAN 630",
+      "articles": [
+        "SSM1433",
+        "SSM1434"
+      ],
+      "partitions": [
+        [
+          "SSM1433",
+          "SSM1434"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same high-roof MAN van, cab, bumper rods, mirrors and side panels. Red cross is printed graphics; no separate external medical hardware visible.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-051.jpg",
+      "actual_contact_sha256": "b1adf37fdc85c3b41238ae7a8780a95b99fd9a8d39ed8a0f93b1bcd08f183493",
+      "actual_source_photos": [
+        {
+          "article": "SSM1433",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1433-official-photo.jpg",
+          "sha256": "fd40f4106b940146fc07b09c19b61a507cbf7ac90a35b0ee45a7b5d987b521ab"
+        },
+        {
+          "article": "SSM1434",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1434-official-photo.jpg",
+          "sha256": "baa5b0451389720cf2fc7925a56f8dafb57ac4cda12794dbc37d0110b2a050c0"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 52,
+      "prototype": "MAZ-200",
+      "articles": [
+        "SSM1008",
+        "SSM1009",
+        "SSM1078",
+        "SSM1084"
+      ],
+      "partitions": [
+        [
+          "SSM1008",
+          "SSM1009"
+        ],
+        [
+          "SSM1078",
+          "SSM1084"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_VS_TANKER",
+      "rationale": "Native1078/1084 photos establish the same cylinder, top filler/guard arrangement, ladder, low side pipes and cab. Tankers may share; open flatbeds are a separate configuration.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-052.jpg",
+      "actual_contact_sha256": "db5c634dd69a179e1a1bb389eb0114cf13bf6709179558b10bddaf7b085fde5f",
+      "actual_source_photos": [
+        {
+          "article": "SSM1008",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1008-official-photo.jpeg",
+          "sha256": "97366c4b91139399e436fabf8292ac222a9bff8f608071398260f51b4b3fb8a3"
+        },
+        {
+          "article": "SSM1009",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1009-official-photo.jpeg",
+          "sha256": "c3519fc0eb78e70c8891634f471ecce8e2dd1c40e4f4b8f9018506a5e2c92575"
+        },
+        {
+          "article": "SSM1078",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1078-official-photo.jpeg",
+          "sha256": "1c1a5b0955b0cf5018e482ae11b6e9802c484d1ad65248260a6ea44754b13744"
+        },
+        {
+          "article": "SSM1084",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1084-official-photo.jpeg",
+          "sha256": "4ebf275ef997ef15b514a84ed83b43d8ccc63aab8f57eb5dd82490d1e54485b2"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1078",
+        "SSM1084"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 53,
+      "prototype": "MAZ-200 K-51",
+      "articles": [
+        "SSM1164",
+        "SSM1165"
+      ],
+      "partitions": [
+        [
+          "SSM1164"
+        ],
+        [
+          "SSM1165"
+        ]
+      ],
+      "status": "REVIEW_UPPER_CRANE_CAB_AND_BOOM",
+      "rationale": "Native photos establish very similar upper cabin/boom, but the hook-block face/profile appears different; camera/block rotation could explain it. Keep two REVIEW slots instead of claiming identical equipment.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-053.jpg",
+      "actual_contact_sha256": "d6a0214a0cdeb46cb544e25075c3b3b23ec83556fb38611c83c3137c23960239",
+      "actual_source_photos": [
+        {
+          "article": "SSM1164",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1164-official-photo.jpeg",
+          "sha256": "a2479a889678bfcf154109b1a312ee2a807bdb0631fbc4ef4e4444935c64c335"
+        },
+        {
+          "article": "SSM1165",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1165-official-photo.jpeg",
+          "sha256": "3084e57cfd2723edeed3cf583d004c641676aaa28ba00a9cb8d7be97c478588c"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "unresolved_possible_merge_articles": [
+        "SSM1164",
+        "SSM1165"
+      ],
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1164",
+        "SSM1165"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 54,
+      "prototype": "MAZ-205",
+      "articles": [
+        "SSM1052",
+        "SSM1053",
+        "SSM1128"
+      ],
+      "partitions": [
+        [
+          "SSM1052"
+        ],
+        [
+          "SSM1053"
+        ],
+        [
+          "SSM1128"
+        ]
+      ],
+      "status": "SPLIT_BEACON_AND_EARLY_CAB_REVIEW",
+      "rationale": "1053 has an additional roof beacon. Native1052/1128 photos show similar truck/dump structure but earlier hood-ornament/front-detail equivalence remains unclear; keep two ordinary REVIEW slots plus the distinct emergency slot.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-054.jpg",
+      "actual_contact_sha256": "8434df83404b00a2b23b77d3a48a9546ccd03edbc3d9de6dbee7fd01eab6e280",
+      "actual_source_photos": [
+        {
+          "article": "SSM1052",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1052-official-photo.jpeg",
+          "sha256": "1716fd6c27d8675a51acdd3224effe857b4f2f7c9dafdabb9aef1e5252a3f349"
+        },
+        {
+          "article": "SSM1053",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1053-official-photo.jpeg",
+          "sha256": "e1a7863a8cf48871fc603be7a22f1d7fe2cc3a4e21a33acbc5d6bd29ee81992f"
+        },
+        {
+          "article": "SSM1128",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1128-official-photo.jpeg",
+          "sha256": "26f3d97ea11e9067b2b5548c1eb83e8e25557fac39bdc8c9980afaf81b91fc5b"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "unresolved_possible_merge_articles": [
+        "SSM1052",
+        "SSM1128"
+      ],
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1052",
+        "SSM1128"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 55,
+      "prototype": "MAZ-205 ATs-30",
+      "articles": [
+        "SSM1132",
+        "SSM1133"
+      ],
+      "partitions": [
+        [
+          "SSM1132",
+          "SSM1133"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same long cab, closed fire body, ladder, round roof lamp and horns; white panels/round-lamp colour are paint.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-055.jpg",
+      "actual_contact_sha256": "eed929823b8228ad05499b2e8f6bdc68143a4abe467fe70aa04a1ed07b6bf90b",
+      "actual_source_photos": [
+        {
+          "article": "SSM1132",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1132-official-photo.jpeg",
+          "sha256": "0e6c98a9dff298c9aed91ecdb63ecbda7d93d7d881a2e47508f436de116f3a57"
+        },
+        {
+          "article": "SSM1133",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1133-official-photo.jpeg",
+          "sha256": "6170a9d5ce5c3f4318ab978872f91396864ea5780c731ebd73a1b28573647e93"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 56,
+      "prototype": "MAZ-500A",
+      "articles": [
+        "SSM1412",
+        "SSM1418"
+      ],
+      "partitions": [
+        [
+          "SSM1412",
+          "SSM1418"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same MAZ500A cab, horizontal grille, two-axle flatbed, mirrors and side tanks; wheel/body paint may differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-056.jpg",
+      "actual_contact_sha256": "2b04014cb565525582dc8a0beab31f395e5ad6a3a6b979d5a952921c9dc46ada",
+      "actual_source_photos": [
+        {
+          "article": "SSM1412",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1412.jpg",
+          "sha256": "eb696fc7daaf995cf51b1d9837bf3c933e9fd8262b5b587fce3e75784c0aa45d"
+        },
+        {
+          "article": "SSM1418",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1418.jpg",
+          "sha256": "a595ee6ac65c01a857a7c3028fdb4da35b243fbeafc51bfac5db69772efd9d47"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 57,
+      "prototype": "MAZ-502",
+      "articles": [
+        "SSM1123",
+        "SSM1124"
+      ],
+      "partitions": [
+        [
+          "SSM1123"
+        ],
+        [
+          "SSM1124"
+        ]
+      ],
+      "status": "SPLIT_CANVAS",
+      "rationale": "Open slatted flatbed versus full canvas enclosure.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-057.jpg",
+      "actual_contact_sha256": "a3153bca68bbff355043b7a0fa1410292577c745c91019845e096e71bd8a1a11",
+      "actual_source_photos": [
+        {
+          "article": "SSM1123",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1123-official-photo.jpeg",
+          "sha256": "aaa28e5bf591186cb47ce34bd6ba518a4559657adf4caaaf578d4b946a5532e7"
+        },
+        {
+          "article": "SSM1124",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1124-official-photo.jpeg",
+          "sha256": "9bccd91cf1553117aae92c8e95edd48d15825bc146887a5acf04a0b6ae9a6605"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 58,
+      "prototype": "MAZ-5215 semitrailer",
+      "articles": [
+        "SSM7004",
+        "SSM7010",
+        "SSM7011"
+      ],
+      "partitions": [
+        [
+          "SSM7004",
+          "SSM7010",
+          "SSM7011"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same single-axle slatted MAZ5215 semitrailer, curved front bulkhead/bracing and support legs.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-058.jpg",
+      "actual_contact_sha256": "bf6d5d025c3afcb2313166a2ce67b31077b20ff403abf3835210076108a1e759",
+      "actual_source_photos": [
+        {
+          "article": "SSM7004",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7004-official-photo.jpeg",
+          "sha256": "971a2a41d64d68155a5c7ee9f4ff112e3c6328b0a355965cfe26844a1c05ef2d"
+        },
+        {
+          "article": "SSM7010",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7010-official-photo.jpeg",
+          "sha256": "3b70b8df5a9e9b1c87cd96fd4eeb84bed5f1d78314986057659d46c0a1c86cf9"
+        },
+        {
+          "article": "SSM7011",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7011-official-photo.jpeg",
+          "sha256": "80a1107b18f5095ace310521e7af0d671e5ff52ba3246653992e80b26cde591b"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 59,
+      "prototype": "MAZ-5337",
+      "articles": [
+        "SSM1174",
+        "SSM1175"
+      ],
+      "partitions": [
+        [
+          "SSM1174"
+        ],
+        [
+          "SSM1175"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Native photos prove different cab fronts:1174 coarse three-section grille with inset small round lamps;1175 fine horizontal grille/badge and changed front/roof details. Never expand adopted1174 media by the5337 name alone.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-059.jpg",
+      "actual_contact_sha256": "6c72e91e87fabbc145c4b703801454c823cbb59dc266a70c30bc660461240474",
+      "actual_source_photos": [
+        {
+          "article": "SSM1174",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1174.jpg",
+          "sha256": "22966d81facd8246772369626872e01e609f922bee9a1ced82123114ea14e87e"
+        },
+        {
+          "article": "SSM1175",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1175.jpg",
+          "sha256": "b67612191c69b291861e8b2addc18ff756682ce7f90384a707fc2f517176f790"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1174",
+        "SSM1175"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 60,
+      "prototype": "MAZ-5337 KS-3577",
+      "articles": [
+        "SSM1347",
+        "SSM1348",
+        "SSM1349"
+      ],
+      "partitions": [
+        [
+          "SSM1347"
+        ],
+        [
+          "SSM1348"
+        ],
+        [
+          "SSM1349"
+        ]
+      ],
+      "status": "REVIEW_EARLY_CRANE_HOOK_BLOCK_PLUS_DEFINITE_LATE_CAB_SPLIT",
+      "rationale": "Native1347/1348 share early truck front, but hook-block shape/views differ and equivalence is not established. Keep separate REVIEW slots.1349 definitely has a different later grille/front and is separate.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-060.jpg",
+      "actual_contact_sha256": "593f9a5edd890d334d2b6904ff4dc0bed7eb1640cef416b53cd10d9849238d22",
+      "actual_source_photos": [
+        {
+          "article": "SSM1347",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1347-official-photo.jpg",
+          "sha256": "22bde65aa84ebaba2c74bc0f56dfb90f3d9847191f15cd00991b58a506bcd96e"
+        },
+        {
+          "article": "SSM1348",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1348-official-photo.jpg",
+          "sha256": "7b8a93629437cd12ecf9ce35d37383f3c4779274a2e28e9bf22406cbf748ba43"
+        },
+        {
+          "article": "SSM1349",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1349-official-photo.jpeg",
+          "sha256": "56c5fab7183778e5ca2f323f5c39a4d59b42ad923f4c3ec6c377f7711b3af4dc"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "unresolved_possible_merge_articles": [
+        "SSM1347",
+        "SSM1348"
+      ],
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1347",
+        "SSM1348",
+        "SSM1349"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 61,
+      "prototype": "MAZ-5340",
+      "articles": [
+        "SSM1212",
+        "SSM1215"
+      ],
+      "partitions": [
+        [
+          "SSM1212"
+        ],
+        [
+          "SSM1215"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Cab grille border, lower bumper and headlamp design differ between facelift1212 and1215.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-061.jpg",
+      "actual_contact_sha256": "bf2030f63b552ce203c3867eb0e7768a3a2dcd88c7a373ecf0ae348cd960bde3",
+      "actual_source_photos": [
+        {
+          "article": "SSM1212",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1212-official-photo.jpeg",
+          "sha256": "e9132c4b999ad717d7d16817e446a8c53a42add59ea620f89acad0dab448fbd8"
+        },
+        {
+          "article": "SSM1215",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1215-official-photo.jpeg",
+          "sha256": "e558988c47967b48f8dfd5d1a37bff59956d035a77d820b9ebf93a5a74964b4c"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 62,
+      "prototype": "MAZ-5432",
+      "articles": [
+        "SSM1171",
+        "SSM1173"
+      ],
+      "partitions": [
+        [
+          "SSM1171"
+        ],
+        [
+          "SSM1173"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "1173 has roof spoiler and different grille/front panel from1171.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-062.jpg",
+      "actual_contact_sha256": "f4556f3e16bc7fa18923714b442b9a03c3238b7667c5ced0e1e3f2a1b5e15c52",
+      "actual_source_photos": [
+        {
+          "article": "SSM1171",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1171.jpg",
+          "sha256": "fd7669c7c319c27926f427922a3ad78fa7ccf6762363e4f6297b10392c2a0fd9"
+        },
+        {
+          "article": "SSM1173",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1173.jpg",
+          "sha256": "d28ff428975ef95db3f107d80bfa8cda208df4e84b047f04b2db0352f2bdb8bc"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 63,
+      "prototype": "MAZ-5440",
+      "articles": [
+        "SSM1211",
+        "SSM1220"
+      ],
+      "partitions": [
+        [
+          "SSM1211"
+        ],
+        [
+          "SSM1220"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Modern framed grille/bumper1220 differs from broad-front1211.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-063.jpg",
+      "actual_contact_sha256": "219a8d58ee5fbe8bd238f4b87c062115c44746482c1970904e086ebdb80d8825",
+      "actual_source_photos": [
+        {
+          "article": "SSM1211",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1211-official-photo.jpeg",
+          "sha256": "0adf711096def58f0c15828ed57dc823220d23c1b48f234fe9c93569f0793d5a"
+        },
+        {
+          "article": "SSM1220",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1220-official-photo.jpeg",
+          "sha256": "518de1270cdf43b699c0bf7d684c7e17366ae55162023580bbc463e282da20dd"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 64,
+      "prototype": "MAZ-5516",
+      "articles": [
+        "SSM1168",
+        "SSM1169"
+      ],
+      "partitions": [
+        [
+          "SSM1168"
+        ],
+        [
+          "SSM1169"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Emergency1169 has a roof beacon absent on1168.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-064.jpg",
+      "actual_contact_sha256": "83bf12e97852cd319ae4990d98623c318400987f981ca7e9899ad6d4180b9ea3",
+      "actual_source_photos": [
+        {
+          "article": "SSM1168",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1168-official-photo.jpeg",
+          "sha256": "7b975df4f54a311a4c688f96da477885fc71be3c2df7e9297f92251e8aa998f1"
+        },
+        {
+          "article": "SSM1169",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1169-official-photo.jpeg",
+          "sha256": "e35f9cfc3da7f7da6328460d2c793fa5aeed458f8ab7d32bdb0be655c5b04d7e"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 65,
+      "prototype": "MAZ-5550",
+      "articles": [
+        "SSM1209",
+        "SSM1214"
+      ],
+      "partitions": [
+        [
+          "SSM1209"
+        ],
+        [
+          "SSM1214"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Facelift1214 has a framed smaller grille and changed lower headlamp/bumper shapes.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-065.jpg",
+      "actual_contact_sha256": "f979d92b6f145d116c613b7780c4d40b4f3234f6ba84f093279e0cf94124a8d1",
+      "actual_source_photos": [
+        {
+          "article": "SSM1209",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1209-official-photo.jpeg",
+          "sha256": "da877eeb76a8616c19bfe6e2698b55f889a45410c6b7fa5e23d351bc490b9f72"
+        },
+        {
+          "article": "SSM1214",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1214-official-photo.jpeg",
+          "sha256": "845f57a26c441aaf5465e6452fec494ce531648517d58ab929fe19f03024f98a"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 66,
+      "prototype": "MAZ-5551",
+      "articles": [
+        "SSM1166",
+        "SSM1167"
+      ],
+      "partitions": [
+        [
+          "SSM1166"
+        ],
+        [
+          "SSM1167"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "1166 has the old wide grille with coarse vertical divisions;1167 has the later fine grille/badge.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-066.jpg",
+      "actual_contact_sha256": "fc37bee9b04921dbbc9bbcbd8b25619e21e4934b1f1e9918623074eed4814d87",
+      "actual_source_photos": [
+        {
+          "article": "SSM1166",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1166-official-photo.jpeg",
+          "sha256": "e29579220c22c94d11af423b5c30643a940a0e79713781bc52b4e89fce884e41"
+        },
+        {
+          "article": "SSM1167",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1167-official-photo.jpeg",
+          "sha256": "864e9a61efbe7926e72fc3fa40eb677b27024f7665535f40e588257a2d473883"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 67,
+      "prototype": "MAZ-6312",
+      "articles": [
+        "SSM1216",
+        "SSM1217"
+      ],
+      "partitions": [
+        [
+          "SSM1216"
+        ],
+        [
+          "SSM1217"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Facelift1216 front/bumper differ from1217, despite similar covered bed.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-067.jpg",
+      "actual_contact_sha256": "b37557344ea22340ca68c0d6981104aee5baa783fb3c7ff189c56f57ab0761e4",
+      "actual_source_photos": [
+        {
+          "article": "SSM1216",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1216-official-photo.jpeg",
+          "sha256": "09bd75117a0bb71594b61040237e34d60d33081ca0f99c85b6e873f8624216cc"
+        },
+        {
+          "article": "SSM1217",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1217-official-photo.jpeg",
+          "sha256": "db95d82cfea5121c8247366c7972f04feac6ac924cd3c264e4e6f44ea2c7d750"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 68,
+      "prototype": "MAZ-6422",
+      "articles": [
+        "SSM1172",
+        "SSM1177"
+      ],
+      "partitions": [
+        [
+          "SSM1172"
+        ],
+        [
+          "SSM1177"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "1177 has spoiler and later grille,1172 has no spoiler/earlier front.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-068.jpg",
+      "actual_contact_sha256": "d984501f27d1c277946b6ebe8450350fd7e9349b4417ac1b57698a81694af6f6",
+      "actual_source_photos": [
+        {
+          "article": "SSM1172",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1172-official-photo.jpeg",
+          "sha256": "cbdb4a0d7925190682e8a2cbf6315507d950423f5e7c005185094bed706ccab8"
+        },
+        {
+          "article": "SSM1177",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1177-official-photo.jpeg",
+          "sha256": "701c0cfb9d4cf108d6f26891e1f832b72ed613b68b1206dda8aaf15baf31963f"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 69,
+      "prototype": "MAZ-6430",
+      "articles": [
+        "SSM1218",
+        "SSM1219"
+      ],
+      "partitions": [
+        [
+          "SSM1218"
+        ],
+        [
+          "SSM1219"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Facelift1218 grille, bumper and lamps differ from1219.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-069.jpg",
+      "actual_contact_sha256": "1b099a71eed06b82f5cfdda529e0ccfc2c06f7f491e668b5dd46200811e50322",
+      "actual_source_photos": [
+        {
+          "article": "SSM1218",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1218-official-photo.jpeg",
+          "sha256": "bac4fb8c89248cf150162635cf9974facad0ce60efc967b9536e3b9fb18f5d38"
+        },
+        {
+          "article": "SSM1219",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1219-official-photo.jpeg",
+          "sha256": "b66c5c890a3c32e30f3b7fb6aa191ebdf8d97913bf2409698b2f7db1c3fa9587"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 70,
+      "prototype": "MAZ-6501",
+      "articles": [
+        "SSM1204",
+        "SSM1205",
+        "SSM1206"
+      ],
+      "partitions": [
+        [
+          "SSM1204"
+        ],
+        [
+          "SSM1205"
+        ],
+        [
+          "SSM1206"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "1204 earlier grille/front;1205 facelift rectangular dump;1206 U-shaped dump body.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-070.jpg",
+      "actual_contact_sha256": "61a6fc1e6c4a66b722ebba7fde11da8f7d43f5e736a669e0b79dab5a0c52c201",
+      "actual_source_photos": [
+        {
+          "article": "SSM1204",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1204-official-photo.jpeg",
+          "sha256": "c573107c9e6e9079a2bcee226a625dc60eaed86ebd983dd7f98a31f9ee8fd819"
+        },
+        {
+          "article": "SSM1205",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1205-official-photo.jpeg",
+          "sha256": "15c46aaa85ab9d9fd9463982fac104a1ab709f4720ed4e4dd343f934c9eaf295"
+        },
+        {
+          "article": "SSM1206",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1206-official-photo.jpeg",
+          "sha256": "fc7c8266d74af267528f608c5d09575a6d6e426b4005001e37cf7dbd63675478"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 71,
+      "prototype": "MAZ-6516",
+      "articles": [
+        "SSM1207",
+        "SSM1208"
+      ],
+      "partitions": [
+        [
+          "SSM1207"
+        ],
+        [
+          "SSM1208"
+        ]
+      ],
+      "status": "SPLIT_VISIBLE_PHYSICAL_DIFFERENCE",
+      "rationale": "Earlier rectangular dump body and cab front versus curved U-section body/facelift front.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-071.jpg",
+      "actual_contact_sha256": "11bc8c86309271d605ffde4f360ceaf015f9fc56a03323c4ab5a27823fedbef4",
+      "actual_source_photos": [
+        {
+          "article": "SSM1207",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1207-official-photo.jpeg",
+          "sha256": "70f716509a6270a8f0090bd8fa8d88fdda82e758864d27d90e579737e1796c95"
+        },
+        {
+          "article": "SSM1208",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1208-official-photo.jpeg",
+          "sha256": "a757b212a45a7f25647495b6d92ee5b3257c92b07903e50424678b312d852cf3"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 72,
+      "prototype": "ODAZ-885 semitrailer",
+      "articles": [
+        "SSM7012",
+        "SSM7013"
+      ],
+      "partitions": [
+        [
+          "SSM7012",
+          "SSM7013"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same single-axle ODAZ885 platform, ribbed sides, front wall, support legs and wheel arrangement.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-072.jpg",
+      "actual_contact_sha256": "7fbccc9009426558a937de7bad61d0ee3a51d88c8920ad30c7e652c7f80de512",
+      "actual_source_photos": [
+        {
+          "article": "SSM7012",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7012-official-photo.jpeg",
+          "sha256": "abef21344a9609346d6fd2c2638379bcce9f6de4d5cfa121985d2f44154e395a"
+        },
+        {
+          "article": "SSM7013",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7013-official-photo.jpeg",
+          "sha256": "6386d428bddb44e479ce3a088c693b85472974df112b75479d20600483370b3d"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 73,
+      "prototype": "Praga S5T-3",
+      "articles": [
+        "SSM1425",
+        "SSM1426",
+        "SSM1429"
+      ],
+      "partitions": [
+        [
+          "SSM1425",
+          "SSM1426"
+        ],
+        [
+          "SSM1429"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_VS_DUMP",
+      "rationale": "1425/1426 open flatbeds match visibly;1429 has dump body and spare mounted behind cab.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-073.jpg",
+      "actual_contact_sha256": "8c8874d38c18549a3c639b17c10ddb42d928f917d591903fbe691a43eb111fff",
+      "actual_source_photos": [
+        {
+          "article": "SSM1425",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1425-official-photo.jpg",
+          "sha256": "51ca3f0194aac1bf70cb8f80ef9c8ef2597bbcc14346cbe7ed73fabc21033a08"
+        },
+        {
+          "article": "SSM1426",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1426-actual-photo.jpg",
+          "sha256": "768eb34932ffc69cb404ebd139b07c24a73f625fd384186e90d9ea1e3bb5bc34"
+        },
+        {
+          "article": "SSM1429",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1429-official-photo.jpg",
+          "sha256": "1a5b838d972c908c80909ee23c6c069fe22ccd825e7254bbafe2116131f849ed"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 74,
+      "prototype": "Praga V3S",
+      "articles": [
+        "SSM1480",
+        "SSM1481"
+      ],
+      "partitions": [
+        [
+          "SSM1480",
+          "SSM1481"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same PragaV3S cab, bumper, mirrors, high canvas and three-axle chassis.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-074.jpg",
+      "actual_contact_sha256": "04ef3f82950ae02f338d096a1a64893bc2d7f3ae106800563b82376afb1c9fdc",
+      "actual_source_photos": [
+        {
+          "article": "SSM1480",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1480-actual-photo.jpg",
+          "sha256": "6f24fb277a4b5b3690a57eadc616cf155164abb153f50d625f4f0664c9208fb8"
+        },
+        {
+          "article": "SSM1481",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1481-actual-photo.jpg",
+          "sha256": "91bab3992309d08aeb3554ef502ac1f6766d6c7e99d892d6f5ac29fed7ba7666"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 75,
+      "prototype": "Praga V3S AV-3",
+      "articles": [
+        "SSM1484",
+        "SSM1488"
+      ],
+      "partitions": [
+        [
+          "SSM1484",
+          "SSM1488"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same AV3 twin-arm crane, upper frame, sheaves, low rear platform and PragaV3S cab.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-075.jpg",
+      "actual_contact_sha256": "b8847aa6a2a761cd3539a1428cb5f57666517633d5bd08d2ccf55095eae24634",
+      "actual_source_photos": [
+        {
+          "article": "SSM1484",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1484-actual-photo.jpg",
+          "sha256": "4df15ba808163b91eb65e50870d34755772e55bcb8542af79ce1ccc4c636e5c7"
+        },
+        {
+          "article": "SSM1488",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1488-actual-photo.jpg",
+          "sha256": "ae0a02218eb36e0c2a73e61b23fe69f692fa7d2b3883d07d3cd2541cf6d9b1bb"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 76,
+      "prototype": "Skoda 706R",
+      "articles": [
+        "SSM1461",
+        "SSM1462"
+      ],
+      "partitions": [
+        [
+          "SSM1461",
+          "SSM1462"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same Skoda706R flatbed, grille, round fenders, bumper rods; wheel paint and CSAD graphics differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-076.jpg",
+      "actual_contact_sha256": "6683b5b24d10feacb33733bcdbd2c63f1e9863daac30afe563de5cf361f7f0fa",
+      "actual_source_photos": [
+        {
+          "article": "SSM1461",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1461-official-photo.jpg",
+          "sha256": "dc1f3434ff44765ce502b0cc490ebdcf0a9df09d36d0d714fe92b68482017add"
+        },
+        {
+          "article": "SSM1462",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1462-official-photo.jpg",
+          "sha256": "17603fa4ea60512985b0460694182c0ae2d41aa5525bdf6e61b7e21b506ba5a2"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 77,
+      "prototype": "Skoda-LIAZ 706 MTTN with ALKA N12CH semitrailer",
+      "articles": [
+        "SSM7045",
+        "SSM7058",
+        "SSM7059"
+      ],
+      "partitions": [
+        [
+          "SSM7045",
+          "SSM7058",
+          "SSM7059"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "All three native photos establish the same perforated central cab grille, lamp layout, cab glazing, single-axle ALKA body and front refrigeration unit. Different paint, lettering, wheel finish and photographic pose are not splits.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-077.jpg",
+      "actual_contact_sha256": "173da8ba9b88cc06ab941d45fa8217ba4c34ec38c5b556c41b1c28b2badcfb81",
+      "actual_source_photos": [
+        {
+          "article": "SSM7045",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7045-official-photo.jpeg",
+          "sha256": "7203f5c07a73714853121b928431e892278963489f5525c9286ba2b61afdbc8e"
+        },
+        {
+          "article": "SSM7058",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7058-official-photo.jpg",
+          "sha256": "75428f9fcbb3c164b32c730b6034ac1a12fdd804ca18ec2a8efedf1e26ce5fe3"
+        },
+        {
+          "article": "SSM7059",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7059-official-photo.jpg",
+          "sha256": "5df0c03eb0d8e545cc1ad079cf306ca471969abb196a562b274b2aaf14eb9a69"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [
+        "SSM7045",
+        "SSM7058",
+        "SSM7059"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 78,
+      "prototype": "Skoda-LIAZ 706 RTTN with ALKA N12CH semitrailer",
+      "articles": [
+        "SSM7044",
+        "SSM7060"
+      ],
+      "partitions": [
+        [
+          "SSM7044",
+          "SSM7060"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Both native photos establish the same tall vertically-slatted grille with crossbar, cab glazing, axle configuration, ribbed ALKA semitrailer and front refrigeration unit. Paint/graphics differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-078.jpg",
+      "actual_contact_sha256": "2402dda17e0efbb71aeb61b3ccd86d3487675bf9135f65ebb68924272606bb1f",
+      "actual_source_photos": [
+        {
+          "article": "SSM7044",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7044-official-photo.jpeg",
+          "sha256": "aac1a24f4abb755f264bf8c6a7517b78c99bed138c0ed937eb1a26f41870d0c2"
+        },
+        {
+          "article": "SSM7060",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7060-official-photo.jpg",
+          "sha256": "fa25494fb156707ba6317eddc6bcb924cebcc50c3b5586ae7bdd53e05754bf90"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [
+        "SSM7044",
+        "SSM7060"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 79,
+      "prototype": "Studebaker US6 U5",
+      "articles": [
+        "SSM1381",
+        "SSM1410"
+      ],
+      "partitions": [
+        [
+          "SSM1381",
+          "SSM1410"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same US6U5 tank arrangement, open rear deck, filler boxes and cab; star/lettering are graphics.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-079.jpg",
+      "actual_contact_sha256": "718c83d2a247d78a60aa32bbdcab5a6f190c4a84380e74ac6e48c6d3fb7b95c5",
+      "actual_source_photos": [
+        {
+          "article": "SSM1381",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1381-official-photo.jpg",
+          "sha256": "6f608f04f8e4eb49e6bdca2719f679a21901ea55891ccce8d36cfee22b88591b"
+        },
+        {
+          "article": "SSM1410",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1410-official-photo.jpg",
+          "sha256": "70113755479d4c429cd66eaa1fa276c9aba1715ff3c8952430ad43abe87df78c"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 80,
+      "prototype": "TC-4 cement semitrailer",
+      "articles": [
+        "SSM7008",
+        "SSM7009"
+      ],
+      "partitions": [
+        [
+          "SSM7008",
+          "SSM7009"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same cylindrical cement semitrailer, upper filler, side pipe, support leg and single axle.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-080.jpg",
+      "actual_contact_sha256": "474722da37e1515c61c5d15a02009df4fb236422e68b4df4cdb363987ed6322c",
+      "actual_source_photos": [
+        {
+          "article": "SSM7008",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7008-official-photo.jpeg",
+          "sha256": "e4a70352312d9f74e865963e3c202dcce4a9ebd75b12165388f5779d49735aa7"
+        },
+        {
+          "article": "SSM7009",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7009-official-photo.jpeg",
+          "sha256": "2ae8f128845f9f169f26a2f0747e43724fb755cd60d1622d3e3ae0054572f6fc"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 81,
+      "prototype": "Tatra 148 UDS-110",
+      "articles": [
+        "SSM1371",
+        "SSM1419",
+        "SSM1420"
+      ],
+      "partitions": [
+        [
+          "SSM1371",
+          "SSM1419",
+          "SSM1420"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same Tatra148 cab/chassis, UDS110 boom/bucket, glazed upper cab, body platform and stabilizers; boom pose and paint differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-081.jpg",
+      "actual_contact_sha256": "ead04721bd43fee1c3f2f02efdd9e62512a91264a2120973df77309f380d5b62",
+      "actual_source_photos": [
+        {
+          "article": "SSM1371",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1371-official-photo.jpg",
+          "sha256": "2f3c64fe65425aa73cc30c9d52ea7fc2266beecb2af54b5c0e70baa005a7243b"
+        },
+        {
+          "article": "SSM1419",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1419-official-photo.jpg",
+          "sha256": "f1fee986fbd9724e84b1511d552a26c3f0a5c3ecf25bfdcdb4532c3e600c8f71"
+        },
+        {
+          "article": "SSM1420",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1420-official-photo.jpg",
+          "sha256": "0b138274858d44511e3ea7bf9ad5d14dbb1ce530e686ee19c7db6cc87eecbe04"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 82,
+      "prototype": "Tatra 815 UDS-114A",
+      "articles": [
+        "SSM1342",
+        "SSM1421"
+      ],
+      "partitions": [
+        [
+          "SSM1342",
+          "SSM1421"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same Tatra815 chassis, UDS114A upper machinery, side cab glazing, stabilizers and bucket; fire graphics/paint differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-082.jpg",
+      "actual_contact_sha256": "6c910d035040aaba78a6adf5f0e489f91a63089a1d816287975c062cfaaf8e6e",
+      "actual_source_photos": [
+        {
+          "article": "SSM1342",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1342-official-photo.jpeg",
+          "sha256": "890cf73b50860bbd4ec6a26a9a34a145702264c48954479adbd31808cca206ef"
+        },
+        {
+          "article": "SSM1421",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1421-official-photo.jpg",
+          "sha256": "9425ba7b2a66727acc6e471adca7441fa77fe8311c2cf7021d09905c342ceb5e"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 83,
+      "prototype": "Tatra 815S1",
+      "articles": [
+        "SSM1285",
+        "SSM1297",
+        "SSM1298",
+        "SSM1537"
+      ],
+      "partitions": [
+        [
+          "SSM1285",
+          "SSM1297",
+          "SSM1537"
+        ],
+        [
+          "SSM1298"
+        ]
+      ],
+      "status": "SPLIT_EMERGENCY_ROOF_BEACON",
+      "rationale": "Ordinary S1 dump configuration matches across1285/1297/1537. Emergency1298 has an additional orange roof beacon.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-083.jpg",
+      "actual_contact_sha256": "fc35104ea642f317e20c1b95a95f84e4baccd1e9125f75490732c1f4ba2a259e",
+      "actual_source_photos": [
+        {
+          "article": "SSM1285",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1285-official-photo.jpeg",
+          "sha256": "b3d9795d6f96ff4365b30d9d81d59cd97807a0b04080da9710289f0032b9168f"
+        },
+        {
+          "article": "SSM1297",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1297-official-photo.jpeg",
+          "sha256": "3796ee8d0b4706244ac9b8c9649abf20fdc88a195871fdd3922028cff97b4643"
+        },
+        {
+          "article": "SSM1298",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1298-official-photo.jpeg",
+          "sha256": "8f665866bc31ed4e4135994c1aac0150f9c955dc07ba3ab1a7ace27d5eddc752"
+        },
+        {
+          "article": "SSM1537",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1537-actual-photo.jpg",
+          "sha256": "882458a22bbc36236a35bcdb5491c0089bc40d968bb4dfa89261407252c789b6"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 84,
+      "prototype": "Ural-375D",
+      "articles": [
+        "SSM1055",
+        "SSM1103",
+        "SSM1104"
+      ],
+      "partitions": [
+        [
+          "SSM1055"
+        ],
+        [
+          "SSM1103",
+          "SSM1104"
+        ]
+      ],
+      "status": "SPLIT_CANVAS",
+      "rationale": "Open slatted platform versus covered platform.1103/1104 share canvas shape/window layout and chassis.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-084.jpg",
+      "actual_contact_sha256": "184ef55a88b318087d26545adc2c2c861a2d4a19709ca41f7b5ebce5424e4b3e",
+      "actual_source_photos": [
+        {
+          "article": "SSM1055",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1055-official-photo.jpeg",
+          "sha256": "b577b4b07e1a00137346ad78eac8be03bd996e65be3f6d281d12e53131e57046"
+        },
+        {
+          "article": "SSM1103",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1103-official-photo.jpeg",
+          "sha256": "87792a696b36b946ed7b46048557d4d88bee372428767f3d139b4e5954f675ef"
+        },
+        {
+          "article": "SSM1104",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1104-official-photo.jpeg",
+          "sha256": "27a5883130aeeb2a71fb21d683c1f6828dce323450951a89df3f6a109771a0f0"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 85,
+      "prototype": "Ural-375N ATs-40",
+      "articles": [
+        "SSM1230",
+        "SSM1231"
+      ],
+      "partitions": [
+        [
+          "SSM1230",
+          "SSM1231"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same crew cab, fire-body compartments, monitor, hoses/ladders and wheels; white panels/number are graphics.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-085.jpg",
+      "actual_contact_sha256": "d63c411ce9b109a790600a479f66c7e3e8d98f4c27314bf4280e979ab9cdb74a",
+      "actual_source_photos": [
+        {
+          "article": "SSM1230",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1230-official-photo.jpeg",
+          "sha256": "18994c1c0877304526f6c7ef9ba11af965e8b84559fbb434581c40327c2a38fe"
+        },
+        {
+          "article": "SSM1231",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1231-official-photo.jpeg",
+          "sha256": "3abc93087bd5048dabd79ea5433b02c328afd24704187117a045c1759ceb0c9e"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 86,
+      "prototype": "Ural-4320 ATs-7.5-40",
+      "articles": [
+        "SSM1228",
+        "SSM1229"
+      ],
+      "partitions": [
+        [
+          "SSM1228",
+          "SSM1229"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same fire body, crew cab, large roof spare, monitor and ladder/stowage arrangement; wheel paint/lettering differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-086.jpg",
+      "actual_contact_sha256": "cc17963e1058d0a6cec2d3317466ccaf66475ec8c69bb994b9c191de99b9218f",
+      "actual_source_photos": [
+        {
+          "article": "SSM1228",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1228-official-photo.jpeg",
+          "sha256": "1ae90a40632e8c9d4eb36324dd60333aa856d1386a78be9ff8686a6b44860f1a"
+        },
+        {
+          "article": "SSM1229",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1229-official-photo.jpeg",
+          "sha256": "0ab22e6b0f815723a7b1aa70057401d401495b59fcf55cb6d8d3412ce84c953a"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 87,
+      "prototype": "Ural-43202 ATs-40",
+      "articles": [
+        "SSM1232",
+        "SSM1233"
+      ],
+      "partitions": [
+        [
+          "SSM1232",
+          "SSM1233"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same Ural43202 crew cab, body doors, roof monitor and ladders; khaki versus red/white is finish.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-087.jpg",
+      "actual_contact_sha256": "434cb97a32a62583bbbc862ce7aab62a444695b29d38d74ea3e88d53f547d8f6",
+      "actual_source_photos": [
+        {
+          "article": "SSM1232",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1232-official-photo.jpeg",
+          "sha256": "226d99bb7ff5487d84623e3d578f0e70e50ddb12434fd35189ad88c7557a9711"
+        },
+        {
+          "article": "SSM1233",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1233-official-photo.jpeg",
+          "sha256": "a1671fd2cbaab74540d56c85b98a6ffda0ee97fe55ed2cc9e059005d04c25184"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 88,
+      "prototype": "Ural-43206 PSA-2.0-40/2",
+      "articles": [
+        "SSM1235",
+        "SSM1236"
+      ],
+      "partitions": [
+        [
+          "SSM1235",
+          "SSM1236"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same two-axle rescue body, roller-shutter compartments, roof ladders and monitor; number/door paint differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-088.jpg",
+      "actual_contact_sha256": "4d6cacf8e91b8f74564a95f6347318e7199ebb33b86fe537a71c730c9dc37ad8",
+      "actual_source_photos": [
+        {
+          "article": "SSM1235",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1235-official-photo.jpeg",
+          "sha256": "0f9ceb346db398c2521c9282b9019eb6c49d296f9f46c2db606c473f9e83d6a8"
+        },
+        {
+          "article": "SSM1236",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1236-official-photo.jpeg",
+          "sha256": "e324338f244ac8bf485dc9b26677390d43b3c156ae6f7de8dd5c1fd88e6556ff"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 89,
+      "prototype": "UralZIS-355M ATsPT-2.2",
+      "articles": [
+        "SSM1027",
+        "SSM1049"
+      ],
+      "partitions": [
+        [
+          "SSM1027",
+          "SSM1049"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same ATsPT2.2 tank, two top hatch boxes, side can rack and cab. Water/milk title and paint do not change visible body.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-089.jpg",
+      "actual_contact_sha256": "6b5d7482822120f3d14cb5afa541d0f29df87df60b8dcc8f6006413c7d6bedc2",
+      "actual_source_photos": [
+        {
+          "article": "SSM1027",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1027-official-photo.jpeg",
+          "sha256": "3205c230d949d80619a89f22aa5fbaa5a971ae230e6041f552b4abf3f3de5189"
+        },
+        {
+          "article": "SSM1049",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1049-official-photo.jpeg",
+          "sha256": "5936e8437f01b1aed6a62f03e07067504baac17fe5a40df57edf3eccf6c20b3e"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 90,
+      "prototype": "YaAZ-200",
+      "articles": [
+        "SSM1022",
+        "SSM1023"
+      ],
+      "partitions": [
+        [
+          "SSM1022",
+          "SSM1023"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same YaAZ200 cab and flatbed sides/length; door/side lettering and paint differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-090.jpg",
+      "actual_contact_sha256": "3826fe3f725f9a684e6bb3a0384ebfa5c55ed790b04ae7239e6b722f8a6dce3a",
+      "actual_source_photos": [
+        {
+          "article": "SSM1022",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1022.jpg",
+          "sha256": "c4569d10d5f1992644e9a8f381cd41fbe0b3bc0818f1aed104346aa4885b5378"
+        },
+        {
+          "article": "SSM1023",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1023.jpg",
+          "sha256": "c0a912a92fe4358c885d8930b42d5ac8e0ab110511d88ee226da91b7b2e5616b"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 91,
+      "prototype": "YaAZ-205",
+      "articles": [
+        "SSM1125",
+        "SSM1127"
+      ],
+      "partitions": [
+        [
+          "SSM1125",
+          "SSM1127"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same YaAZ205 cab, grille, headlamps, dump body and chassis; colour/printing differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-091.jpg",
+      "actual_contact_sha256": "3a847b96078661208a7e642b3b136c02bd210d08fc7af0648c3452731772142f",
+      "actual_source_photos": [
+        {
+          "article": "SSM1125",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1125-official-photo.jpeg",
+          "sha256": "ce433bedd443a61cfd922721c31b9a5cdf0348a4fb508a98064b9d8bbbebedcb"
+        },
+        {
+          "article": "SSM1127",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1127-official-photo.jpeg",
+          "sha256": "513970d91e837b8bf7b342851402bd523306514ddf5997803cf00940e83d5118"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 92,
+      "prototype": "YaAZ-210",
+      "articles": [
+        "SSM1081",
+        "SSM1082",
+        "SSM1105"
+      ],
+      "partitions": [
+        [
+          "SSM1081",
+          "SSM1105"
+        ],
+        [
+          "SSM1082"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_VS_DUMP",
+      "rationale": "1081/1105 long flatbed platforms match;1082 has a high dump body with cab-protection canopy.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-092.jpg",
+      "actual_contact_sha256": "0a1c066d0359038fcd3ebf295a9c5e31f092098b29d4fe51881a327798ecf4fa",
+      "actual_source_photos": [
+        {
+          "article": "SSM1081",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1081.jpg",
+          "sha256": "c34f573eb1627bb4db7f777130e27327bd7ec88ebeb685c2879eba4249bd166f"
+        },
+        {
+          "article": "SSM1082",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1082-official-photo.jpeg",
+          "sha256": "a995e56fb7e597f1f93ecbe8adf0a475b6797138c40f9dafff9c5ad5b1767d20"
+        },
+        {
+          "article": "SSM1105",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1105.jpg",
+          "sha256": "4ca76fb79d45b1277b714f1a83fc46fc93fbe9620e1a1265dd7c865291b37fb1"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 93,
+      "prototype": "YaAZ-210E",
+      "articles": [
+        "SSM1140",
+        "SSM1141"
+      ],
+      "partitions": [
+        [
+          "SSM1140",
+          "SSM1141"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same YaAZ210E cab, dump ribs, canopy and wheel arrangement; grey versus terracotta finish.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-093.jpg",
+      "actual_contact_sha256": "bc6b486c94c37caa4a72eb6aba515e0d530b4539fb770f8d879d526d5513f626",
+      "actual_source_photos": [
+        {
+          "article": "SSM1140",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1140-official-photo.jpeg",
+          "sha256": "e388d84ba7496ed15d77982b92ce1f77e2cae679b94a4e22640b52cc93053ec0"
+        },
+        {
+          "article": "SSM1141",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1141-official-photo.jpeg",
+          "sha256": "142f386659f9008c264ab4ccafd06ae8d1dfa5b1075d86bf1a1885323b03f2f2"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 94,
+      "prototype": "ZIL-130",
+      "articles": [
+        "SSM1002",
+        "SSM1005",
+        "SSM1062",
+        "SSM1065",
+        "SSM1066",
+        "SSM1072"
+      ],
+      "partitions": [
+        [
+          "SSM1002",
+          "SSM1005"
+        ],
+        [
+          "SSM1062"
+        ],
+        [
+          "SSM1065",
+          "SSM1066"
+        ],
+        [
+          "SSM1072"
+        ]
+      ],
+      "status": "SPLIT_BODY_GRILLE_AND_BEACONS",
+      "rationale": "Early open flatbeds1002/1005; fish tank1062; tall vans1065/1066 have identical two beacons and later grille, with amber/blue paint difference;1072 has no beacons and an earlier grille.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-094.jpg",
+      "actual_contact_sha256": "f5dcd47b1d1a2202fa1209cfece19e676d5cad738ef4e46dc7c1a4015dbf3544",
+      "actual_source_photos": [
+        {
+          "article": "SSM1002",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1002-official-photo.jpeg",
+          "sha256": "7c25e33440279595aa80ad95304a967c5a69746cf75b2b085263b361499d8b7b"
+        },
+        {
+          "article": "SSM1005",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1005-official-photo.jpeg",
+          "sha256": "2118f12c0a67e1af532f0d2819a3d7474eeba7349443172d77c1dffbd3516ce0"
+        },
+        {
+          "article": "SSM1062",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1062-official-photo.jpeg",
+          "sha256": "9ac5b098e896fb654aa9d8a645e6e9995914e6a926d34f06b1d3118ce68ed3ee"
+        },
+        {
+          "article": "SSM1065",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1065-official-photo.jpeg",
+          "sha256": "b9a4701f8b92fd52d4010befdab1362bf4e76af53e39907213414f0e8e0a3814"
+        },
+        {
+          "article": "SSM1066",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1066-official-photo.jpeg",
+          "sha256": "d889834368816327f750aa3a65f0a23b078f46558959258deabd390ec4d992c2"
+        },
+        {
+          "article": "SSM1072",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1072-official-photo.jpeg",
+          "sha256": "3d5383267d25f07277ffdcafd9c212e644cf96efc54b2ffcf5aebb7ab2a8ab99"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [
+        "SSM1065",
+        "SSM1066",
+        "SSM1072"
+      ],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    },
+    {
+      "group_number": 95,
+      "prototype": "ZIL-130 AK-75V",
+      "articles": [
+        "SSM1098",
+        "SSM1099",
+        "SSM1100"
+      ],
+      "partitions": [
+        [
+          "SSM1098",
+          "SSM1099",
+          "SSM1100"
+        ]
+      ],
+      "status": "SAME_VISIBLE_CONFIGURATION_PAINT_GRAPHICS_ONLY",
+      "rationale": "Same AK75V lattice boom, upper cabin glazing, chassis and hook arrangement; colours differ.",
+      "actual_contact_path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-095.jpg",
+      "actual_contact_sha256": "ef3e859f42492ba8f4bae71c61a4a7bfb0a092c9ee1f64e36442e7aa45d8075d",
+      "actual_source_photos": [
+        {
+          "article": "SSM1098",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1098-official-photo.jpeg",
+          "sha256": "4e20eae6e88eb9adc3b520d755addafe76e32fd6534a350f8d1d9de07c33181f"
+        },
+        {
+          "article": "SSM1099",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1099-official-photo.jpeg",
+          "sha256": "5aae9f49bfd355e35644c6b0544d4606c128f13e7f3c095c8441a242744cf9c3"
+        },
+        {
+          "article": "SSM1100",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1100-official-photo.jpeg",
+          "sha256": "703b3cd96d76f8f2f99edd035ecd6a544a23d0a72683d9475d3bb552c8212557"
+        }
+      ],
+      "contact_visually_reviewed": true,
+      "native_full_image_visually_reviewed_articles": [],
+      "root_adoption_required_before_final_queue": true,
+      "generation_allowed": false
+    }
+  ],
+  "generation_calls": 0,
+  "production_mutations": false,
+  "foreign_pixels_as_generator_or_upload_input": false
+}

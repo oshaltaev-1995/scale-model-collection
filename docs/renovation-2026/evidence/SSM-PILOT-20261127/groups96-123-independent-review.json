@@ -1,0 +1,1721 @@
+{
+  "schema": "SSM_FUTURE_IMAGE_GROUPS96_TO123_INDEPENDENT_PHOTO_REVIEW_V1",
+  "status": "REVIEWED_PROPOSAL_NOT_GENERATION_AUTHORIZATION",
+  "at_utc": "2026-11-27T09:27:38.818924+00:00",
+  "source_index_sha256": "9beb11bd652adcc45310cd8286d3724dd9abec32f57ffa9d41ad741a80f13262",
+  "provisional_groups_reviewed": 28,
+  "source_article_count": 80,
+  "recommended_config_partitions_including_already_illustrated_group": 37,
+  "contacts_actually_viewed": 28,
+  "additional_full_resolution_article_views": [
+    "SSM1034",
+    "SSM1095",
+    "SSM1145",
+    "SSM1028",
+    "SSM1029",
+    "SSM1003",
+    "SSM1004",
+    "SSM7002",
+    "SSM7005",
+    "SSM7015",
+    "SSM7016",
+    "SSM1058",
+    "SSM1126",
+    "SSM1040",
+    "SSM1057",
+    "SSM1014",
+    "SSM1041",
+    "SSM1136",
+    "SSM1138",
+    "SSM1101",
+    "SSM1102",
+    "SSM1108",
+    "SSM1109",
+    "SSM1110",
+    "SSM1076",
+    "SSM1085",
+    "SSM1011",
+    "SSM1012",
+    "SSM1013"
+  ],
+  "generation_calls": 0,
+  "production_mutations": false,
+  "queue_or_sealed_plans_modified": false,
+  "scope": "Base-vehicle grouping proposals only. Actual release cards remain distinct. Paint/print waiver never changes cab optics, body, door/window layout, or equipment. No claim to exact hidden/rear geometry or fine clamp/bolt counts.",
+  "already_illustrated_do_not_create_jobs": [
+    "SSM1026",
+    "SSM1054"
+  ],
+  "groups": [
+    {
+      "provisional_group_number": 96,
+      "prototype_name_prefilter": "ZIL-130 ATs-40",
+      "articles": [
+        "SSM1034",
+        "SSM1095",
+        "SSM1143",
+        "SSM1144",
+        "SSM1145"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1034",
+          "SSM1095",
+          "SSM1143",
+          "SSM1144",
+          "SSM1145"
+        ]
+      ],
+      "visual_facts_and_limits": "Five double-cab ZIL130 fire tankers show compatible front main-lamp/upper-marker arrangement, double-cab glazing, rear equipment-box outline, hose tubes/ladders and roof searchlight/beacons. View direction and white/red/rim paint do not establish a body change. No precise hose clamp or hinge-count equivalence claimed.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-096.jpg",
+        "sha256": "4efed6055f34fd5186249682f572c83501a9d1d5fafbc6805daefe14107e7591",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1034",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1034-official-photo.jpeg",
+          "sha256": "6a4a7a19abe07e6bb965952bb6b29bbb0f2926959caeb790bea6fd9f456a0857",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1095",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1095-official-photo.jpeg",
+          "sha256": "6f5277cf09f90ffba08e9dfa0c2dc7584a26fb569e4c33b26979dd86cb3ef911",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1143",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1143-official-photo.jpeg",
+          "sha256": "1789f0936bfe3c7f38e6776cac21bfc12752d2caf5e3223735709e291674e18c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1144",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1144-official-photo.jpeg",
+          "sha256": "8e5ee8e56f3cdc02fa40c53989b762fe2dafb2aafcf4b7b6ded8341181a8489f",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1145",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1145-official-photo.jpg",
+          "sha256": "861c7913a4a7a342de83777b381340d6c95e2db5bff515110fc0df121b9f9e31",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 97,
+      "prototype_name_prefilter": "ZIL-130 TSV-6",
+      "articles": [
+        "SSM1028",
+        "SSM1029"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1028",
+          "SSM1029"
+        ]
+      ],
+      "visual_facts_and_limits": "Both full photos show the same tanker cylinder, top hatch, side ladder/hose tube, ordinary two-axle cab, main headlamps ABOVE small lower markers and same grille structure. White versus khaki grille paint must not be mistaken for different lamp hardware.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-097.jpg",
+        "sha256": "b4358c47913329a3aba6eaabf4ed9ae1a9dc28b8249753eea88bfe2c99cbffb1",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1028",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1028-official-photo.jpeg",
+          "sha256": "936660c44f8268c855af7755b5132413dac1af8f4c990b44d4f947b003f7701c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1029",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1029-official-photo.jpeg",
+          "sha256": "827c0ec77272fb5cd3b733cc65ae9952fd2a4a5e776c063d616e5f4b27bb3b4f",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 98,
+      "prototype_name_prefilter": "ZIL-130-76",
+      "articles": [
+        "SSM1003",
+        "SSM1004"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1003",
+          "SSM1004"
+        ]
+      ],
+      "visual_facts_and_limits": "Both full photos show main headlamps BELOW small upper markers and compatible ordinary two-axle flatbed structure. Blue/white versus khaki finish does not justify a split. Opposite/steeper views limit rear hinge-detail equivalence.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-098.jpg",
+        "sha256": "7d4bcdb78bf8eec30f1e320e246ad31bf3690d7000c73a5946f154a7714e52fd",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1003",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1003-official-photo.jpeg",
+          "sha256": "f779aada96e0c0d317f941a984ea82b9564eb955438832fb9e646da617f0cbdb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1004",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1004-official-photo.jpeg",
+          "sha256": "02f3840a153311f1573f61b6e85c0431ac3a98c59fa87656e887a1a2114fe637",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 99,
+      "prototype_name_prefilter": "ZIL-130G",
+      "articles": [
+        "SSM1020",
+        "SSM1021"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1020",
+          "SSM1021"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible elongated ZIL130G ordinary flatbed, long cab-to-rear-axle span, tall sideboard structure and two axles. Differences visible in the contact are colour, not separate physical configurations.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-099.jpg",
+        "sha256": "9c90f6997ecd5f8c458b59790856924e384fb63f5673c4002d0862530d20f684",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1020",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1020.jpg",
+          "sha256": "bd2b9ed1877d13ee1102c83aa4bd541cfc047e5db525b37ec5f66b1711942f5e",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1021",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1021.jpg",
+          "sha256": "b47d5ebda70d28ee190be572545457a9553fcbd3adf667d851cd32644d61e2bd",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 100,
+      "prototype_name_prefilter": "ZIL-130V1 with APPA-4 airport bus semitrailer",
+      "articles": [
+        "SSM7002",
+        "SSM7005"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM7002",
+          "SSM7005"
+        ]
+      ],
+      "visual_facts_and_limits": "Both full photos show the same articulated tractor/airport passenger semitrailer outline, door/window layout and tractor main headlamps above lower small markers. Yellow hazard bumper stripes versus black bumper are printed/paint differences, not demonstrated bumper geometry differences.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-100.jpg",
+        "sha256": "54107dd2b6c26a3197d4b10690b4eed5c6c0563e985433146ccdbc6ff0ee0648",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM7002",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7002-official-photo.jpeg",
+          "sha256": "5ba832a29c4d8815d754093f336734c3334ae3cf100acc7040628e12c871e574",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM7005",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7005-official-photo.jpeg",
+          "sha256": "9589f733279810855bd10aebd046a9a546b79948370d4ecdb8a0198f7b39d1e4",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 101,
+      "prototype_name_prefilter": "ZIL-130V1 with ODAZ-794 semitrailer",
+      "articles": [
+        "SSM7015",
+        "SSM7016"
+      ],
+      "decision": "BODY_EQUIPMENT_SPLIT_REQUIRED",
+      "recommended_partitions": [
+        [
+          "SSM7015"
+        ],
+        [
+          "SSM7016"
+        ]
+      ],
+      "visual_facts_and_limits": "SPLIT: full photos show SSM7015 tractor main headlamps BELOW small upper markers; SSM7016 main headlamps ABOVE small lower markers, with differing grille aperture layout. Riveted box semitrailer appears compatible, but a whole-train image must preserve the tractor front as well.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-101.jpg",
+        "sha256": "963b2b1df1cf7f1956da68bac606f1c04a56dcf42c5677e704240f7f1fea6ec9",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM7015",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7015-official-photo.jpeg",
+          "sha256": "0ea6eedf4529b4380608c59aa342d7e18ad55139e0089e4566e8d2d5fe0b76df",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM7016",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7016-official-photo.jpeg",
+          "sha256": "616e4421c72124acf217cfa65661b48b432ebb0d86264f1c705f79ecb63ffd6d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 102,
+      "prototype_name_prefilter": "ZIL-130V1 with TC-4 cement semitrailer",
+      "articles": [
+        "SSM7006",
+        "SSM7007"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM7006",
+          "SSM7007"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible two-axle ZIL130V1 tractor plus horizontal cylindrical TC4 cement semitrailer, single trailer axle, cylindrical front end, top fill hatch and side fittings. No visible body difference beyond finishes/print; fine hidden fittings remain unproven.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-102.jpg",
+        "sha256": "f68cf5a95cc441c5a145657fed699c607bb0f30c6b9935285806edd98644b801",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM7006",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7006-official-photo.jpeg",
+          "sha256": "aba4f86f720a0de2c5bc5d466c4bfa3b9db33b5e410e70efa37ca6d031d0d063",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM7007",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7007-official-photo.jpeg",
+          "sha256": "aef9be5d1329df98548635109c8cb8515fab64cd0994f02ebfa0d076d3721928",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 103,
+      "prototype_name_prefilter": "ZIL-131",
+      "articles": [
+        "SSM1014",
+        "SSM1041",
+        "SSM1056",
+        "SSM1059",
+        "SSM1060",
+        "SSM1074",
+        "SSM1089",
+        "SSM1091",
+        "SSM1101",
+        "SSM1102"
+      ],
+      "decision": "BODY_EQUIPMENT_SPLIT_REQUIRED",
+      "recommended_partitions": [
+        [
+          "SSM1014"
+        ],
+        [
+          "SSM1041"
+        ],
+        [
+          "SSM1056",
+          "SSM1059",
+          "SSM1060",
+          "SSM1074"
+        ],
+        [
+          "SSM1089",
+          "SSM1091"
+        ],
+        [
+          "SSM1101",
+          "SSM1102"
+        ]
+      ],
+      "visual_facts_and_limits": "SPLIT by actual body and external equipment: ordinary high-rail flatbed1014; export flatbed1041 with visibly projecting cab windscreen sunshade; round fuel tanker1056/1059/1060/1074; four-side-window crew bus1089/1091; elevated-window emergency van with roof plant and rear spare1101/1102. Do not merge all ZIL131 names. The 4-window crew bus must not use the old 3-window/additional-door donor, separately rejected by cache agent.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-103.jpg",
+        "sha256": "dc621acab31d7247a013dfadf41cafeeed5701582be2d4c1e29295facaf8acc2",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1014",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1014.jpg",
+          "sha256": "1574673ccb26db74d2ba78b14269ef5f951e19c1f8b0f955babb4b64c54bced7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1041",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1041-official-photo.jpeg",
+          "sha256": "483766f8fbe8e0b28a3a1aeec96fc6ffe63df680a3b1d87596a39c1e1ae6ba26",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1056",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1056-official-photo.jpeg",
+          "sha256": "cc05122530545ef8595e2f04298cf70ca6630afe341a14ce753cc82123faea44",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1059",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1059-official-photo.jpeg",
+          "sha256": "3f375d180ecf66fb83e4a8236594869be9dec27806c0ab8d045d5ee8d8c25d15",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1060",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1060-official-photo.jpeg",
+          "sha256": "fcfca95b6f523199632c300117ecd7a5ff2109d770daf6d00b6fe6fb122f85a2",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1074",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1074-official-photo.jpeg",
+          "sha256": "ee0c23562dea0048bc2d7208c7688466a9aa2db22003748864cd2636101a2310",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1089",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1089-official-photo.jpeg",
+          "sha256": "367f799319a1f530d8ca4b18b40a68d4054f657d1152ca40cde15c9656aac4ba",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1091",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1091-official-photo.jpeg",
+          "sha256": "1669e76f7db0952e3b3077b7d2d5e773872f0d691eedea767ab8b5aff31f3c5c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1101",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1101-official-photo.jpeg",
+          "sha256": "e55709d4c29c3e5ff5415c008a467d34614406a635a4177961272245a81f4e49",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1102",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1102-official-photo.jpeg",
+          "sha256": "b7f9a0525323671a2f0d395249e32f5ecd6844d9d0b4f413c63d1d04ec98b9c8",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 104,
+      "prototype_name_prefilter": "ZIL-131 AGVT-100",
+      "articles": [
+        "SSM1114",
+        "SSM1118"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1114",
+          "SSM1118"
+        ]
+      ],
+      "visual_facts_and_limits": "Both actual photographs show the same ZIL131 three-axle AGVT100 platform, behind-cab equipment enclosure and large rear jet/duct assembly. White tyre rings versus red wheel finish are paint only. No exact hidden-pipe claim.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-104.jpg",
+        "sha256": "6980681e8c4a34afe5af02955161613fc8a1d65d93577f36c7afe5251529fdd1",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1114",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1114-official-photo.jpeg",
+          "sha256": "ee22d1179e41080e67348e92fa5d9151a96bf648e77e319c79801368a4e9928f",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1118",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1118-official-photo.jpeg",
+          "sha256": "43af635850e240a0f3efe04da8d385a81271fe888202e96c43523ca98e9993b7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 105,
+      "prototype_name_prefilter": "ZIL-131 AL-30",
+      "articles": [
+        "SSM1160",
+        "SSM1161",
+        "SSM1162",
+        "SSM1163"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1160",
+          "SSM1161",
+          "SSM1162",
+          "SSM1163"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIL131 three-axle AL30 ladder, turntable/control box, telescoping ladder, rear support/outtrigger arrangement and cab. Ladder photographed pose/paint/print differences do not require a second body, but a future master must match a selected stable stowed pose.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-105.jpg",
+        "sha256": "96833b2dd0d91361d5f72d183f1d44c19b3b5b71dc590f26e299c94c6d2ddabc",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1160",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1160-official-photo.jpeg",
+          "sha256": "15c164d9cca4b758f4e691e2cffe5c88889940e0f79164bef5e284e9ab5cbb7d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1161",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1161-official-photo.jpeg",
+          "sha256": "9686bed1860fef13e0dab8d281997631a6d0432aecf342e69ddb1ef5354d2a5c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1162",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1162-official-photo.jpeg",
+          "sha256": "41709853a82dd39fd2d6c97c33388b41b8e821a62034ba2e52c0b94acc77bb5b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1163",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1163-official-photo.jpeg",
+          "sha256": "0b26a408b6d15c3b0b10a3bf8f6da2532b92de7e05f30b99f9b95548e3eb3b5b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 106,
+      "prototype_name_prefilter": "ZIL-131 ATs-40",
+      "articles": [
+        "SSM1136",
+        "SSM1138",
+        "SSM1139"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1136",
+          "SSM1138",
+          "SSM1139"
+        ]
+      ],
+      "visual_facts_and_limits": "All show the same double-cab ZIL131 fire tanker with roof monitor, hose tubes/ladders, beacons and rear box configuration. Full1136 and1138 show the blue beacon on the military vehicle as well: khaki equipment paint is not evidence of missing equipment.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-106.jpg",
+        "sha256": "ac761548685b50697bf4385685aa4273012880d088b771993f25599d2561e69e",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1136",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1136-official-photo.jpg",
+          "sha256": "e3f66ea705730f1b33a25d1214a8eaedb3ffc2b58b5af16b5d6f883df82fe188",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1138",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1138-official-photo.jpeg",
+          "sha256": "2f6f2aed9f1456bcc1d1037a0da55f017c840ef14f6c09c7632c1087c5c06cb2",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1139",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1139-official-photo.jpeg",
+          "sha256": "ee85843be8311ec98a75c7fbce3cc560d0cc0f858f4e6ad0f5955eab395d326a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 107,
+      "prototype_name_prefilter": "ZIL-131 ATs-40-137",
+      "articles": [
+        "SSM1075",
+        "SSM1077",
+        "SSM1079",
+        "SSM1083"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1075",
+          "SSM1077",
+          "SSM1079",
+          "SSM1083"
+        ]
+      ],
+      "visual_facts_and_limits": "Four compatible ZIL131 double-cab ATs40-137 tankers show the same side-box/roof-tube/monitor configuration. Fire brigade print, white wheel rings and white grille paint are not hardware differences. Keep distinct from group106 pending direct cross-subindex comparison rather than merging by similar names.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-107.jpg",
+        "sha256": "0fef6279a70dd2a139d104c95227ffb3b7e3fcb85a90d0845a7f6cb1f5ab71cf",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1075",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1075-official-photo.jpeg",
+          "sha256": "b7131bba87b6842f0f07892a8dc019d22f2f26874dafa93cae99598d7c84cca0",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1077",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1077-official-photo.jpeg",
+          "sha256": "ce5a338965d7292568907f154f945a9811d1a5a2e327420113b9ea1554de7823",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1079",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1079-official-photo.jpeg",
+          "sha256": "c0c8c617cd0c2c1312283afaf3ffc75b71d81e45b9d0fa8848010f4e0796e844",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1083",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1083-official-photo.jpeg",
+          "sha256": "78c22d28d9240317471ff301560c90d196ed11512eb8b92369bd23002624e347",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 108,
+      "prototype_name_prefilter": "ZIL-131NV",
+      "articles": [
+        "SSM1069",
+        "SSM1088"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1069",
+          "SSM1088"
+        ]
+      ],
+      "visual_facts_and_limits": "Two ZIL131V tractor photos show opposite sides of a three-axle short tractor, rear fifth wheel and behind-cab spare. No clear hardware contradiction from available views. Opposite sides mean hidden equipment equivalence is limited; group is a base-vehicle candidate, not exact-every-angle proof.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-108.jpg",
+        "sha256": "98b8be0a76add93baeb944e9ddf4897fe9e0ee54f872ff1097292b395e015b80",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1069",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1069-official-photo.jpeg",
+          "sha256": "6efb18af30632301c12127251eacc9ec3321024d84364c98bbfc2fa51a61b5c5",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1088",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1088-official-photo.jpeg",
+          "sha256": "3149f450723592ab607da02a58b136bc96b4d9ed5269106c17666d32f0b5d5f4",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 109,
+      "prototype_name_prefilter": "ZIL-133GYa",
+      "articles": [
+        "SSM1038",
+        "SSM1051"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1038",
+          "SSM1051"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIL133GYa long-hood three-axle ordinary flatbeds, same rectangular sideboards, long wheelbase and headlamp arrangement. White-painted versus black wheel finish is waived; no wheel-hardware split supported by these photos.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-109.jpg",
+        "sha256": "287f7bb006f353933a2bea195bcbc212b931d8a3b9bbde7b22b9d0eab1ed9160",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1038",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1038.jpg",
+          "sha256": "a20d27b9b1b93c325f72a0d99eb6c5e4f971a0be216483a18a7e17b17ab58ab0",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1051",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1051-actual-photo.jpg",
+          "sha256": "0bf976c3dc71e404f72cee824431c2b0c7e5173c87608adf9530b91c460bd19a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 110,
+      "prototype_name_prefilter": "ZIL-133GYa ATs-40",
+      "articles": [
+        "SSM1076",
+        "SSM1085",
+        "SSM1093"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1076",
+          "SSM1085",
+          "SSM1093"
+        ]
+      ],
+      "visual_facts_and_limits": "Three ZIL133GYa double-cab fire tankers show compatible cab glazing, extended rear box, roof monitor, tubes and ladder equipment. Full1076/1085 confirm the same lamp locations. City print, white tyre rings and body stripes are paint-only differences.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-110.jpg",
+        "sha256": "b5fccdb91137a2692e9cc170fa2ad1df1c13ecf82f72c45b54d3f392f880847d",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1076",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1076-official-photo.jpeg",
+          "sha256": "e7f876d40fbd403f9dbd080c39981292832fda0ca3401bbb6f4b1c881cf9199c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1085",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1085-official-photo.jpeg",
+          "sha256": "c9f461901d3338661aa02887582b0911b133d4a57bb4a9c076fcbf17cbc9a762",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1093",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1093-official-photo.jpeg",
+          "sha256": "764ababa0c2c2bd869be579f975f34ab38855418cab3a50e1668aec1ff764e00",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 111,
+      "prototype_name_prefilter": "ZIL-133GYa KS-3575A",
+      "articles": [
+        "SSM1108",
+        "SSM1109",
+        "SSM1110"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1108",
+          "SSM1109",
+          "SSM1110"
+        ]
+      ],
+      "visual_facts_and_limits": "All three full photographs show the same ZIL133GYa chassis, KS3575A boom/counterweight/operator-cab and front boom support arrangement; the main headlamps are below upper markers in all three. White/khaki/yellow grille paint is not a physical split.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-111.jpg",
+        "sha256": "7a0ac7771fac6e2509aadccbd5e85cc3ed4d8a351a09de8946555b95fd438303",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1108",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1108-official-photo.jpeg",
+          "sha256": "cb4d2e1904bf90720471b2cea03a70c410301ca395a1ffaf587ec63ea1106e4a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1109",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1109-official-photo.jpeg",
+          "sha256": "f0ed6fabefd6a8e67af4831b5b77c0044668c8d957fca2d9d14bab2fc01cd012",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1110",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1110-official-photo.jpeg",
+          "sha256": "93e9ae5d2f207dbae162dd4dd43c03b75245edfff376fda64e5525b7a3463086",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 112,
+      "prototype_name_prefilter": "ZIL-157",
+      "articles": [
+        "SSM1001",
+        "SSM1011",
+        "SSM1012",
+        "SSM1013",
+        "SSM1018"
+      ],
+      "decision": "BODY_EQUIPMENT_SPLIT_REQUIRED",
+      "recommended_partitions": [
+        [
+          "SSM1001"
+        ],
+        [
+          "SSM1011",
+          "SSM1012",
+          "SSM1013"
+        ],
+        [
+          "SSM1018"
+        ]
+      ],
+      "visual_facts_and_limits": "SPLIT ordinary high-side flatbed1001, cylindrical tanker1011/1012/1013, and covered-canvas cargo1018. All three tanker full views show matching top filler, side hose tube/ladder, front winch/cab and three axles; military/fire/airport print or paint alone does not require separate tanker geometry.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-112.jpg",
+        "sha256": "1a1b9b999ca0de0171692fb29de52ee3237e4987fa6ef475092e3be125b72f6b",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1001",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1001-official-photo.jpeg",
+          "sha256": "413cb9531d7c4ff7ea1ea8ed7829f371a331d1ff3d66c9f21b1ea6269c2db1fb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1011",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1011-official-photo.jpeg",
+          "sha256": "a4f3c46b58257a59e3156b6bf4b7dced14c273e6847c469521745690b55dba8a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1012",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1012-official-photo.jpeg",
+          "sha256": "f9cba754f644f839f79c772b9429658eba6a079f255a874a3057ec474ff19f17",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1013",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1013-official-photo.jpeg",
+          "sha256": "3b87ce9ca578b39485f3d8e3168e5a0c03b56a5fc90ef5ee99453391d97e22e9",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1018",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1018-official-photo.jpeg",
+          "sha256": "5abb655a71cc462f1427a711022c7c231913bdc0e9e68a37a3b3d600dc449444",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 113,
+      "prototype_name_prefilter": "ZIL-157E D-470",
+      "articles": [
+        "SSM1106",
+        "SSM1107"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1106",
+          "SSM1107"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIL157E D470 rotary snowplough: front rotary unit, three roof work lamps, rear engine/equipment box and three-axle chassis. Paint/striped hazard panels differ; fine rotor/casing details not fully resolved by contacts.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-113.jpg",
+        "sha256": "414a7bea8926e174befa92033e0529258b3a4b3fb4b145b6de32467b6e5b12ed",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1106",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1106-official-photo.jpeg",
+          "sha256": "8a0157edced10fb13bd5d7b6b6bec2c4e1576f06123d1a8927acf847516bd982",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1107",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1107-official-photo.jpeg",
+          "sha256": "2b03972dbf292790f21d9ad2379208e7be9bf967acfdcb24af727a62ac69fbde",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 114,
+      "prototype_name_prefilter": "ZIL-157K PMZ-27",
+      "articles": [
+        "SSM1067",
+        "SSM1111",
+        "SSM1112",
+        "SSM1113"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1067",
+          "SSM1111",
+          "SSM1112",
+          "SSM1113"
+        ]
+      ],
+      "visual_facts_and_limits": "Four compatible PMZ27 extended-cab fire vehicles show the same cabin side glazing, side lockers, roof hose/ladder arrangement and three axles. Collective-farm/city text, white side stripes and wheel paint may share a base image under root policy.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-114.jpg",
+        "sha256": "66196397486ddb0f2cc76fc865eed7aee1bf0b30da1df32c83ed9cb9da4fb726",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1067",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1067-official-photo.jpeg",
+          "sha256": "628c139492a85b324926bfbc44a84bff3341d0de77518fa4ae5174fd6fc234eb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1111",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1111-official-photo.jpeg",
+          "sha256": "d4405c71effe17b38048f739bba0d234c53f9ba174ce9615361280afd17ea446",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1112",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1112-official-photo.jpeg",
+          "sha256": "4a448d21319e0c6b21619dad24bfb6f0066b62cbea820a4e1fd518e9ec1145d7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1113",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1113-official-photo.jpeg",
+          "sha256": "2c48e8d8ff9c8e36c265891b74be3db7bb013832e8d9127404b0531f1273b9fb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 115,
+      "prototype_name_prefilter": "ZIL-157K PNS-100",
+      "articles": [
+        "SSM1134",
+        "SSM1135"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1134",
+          "SSM1135"
+        ]
+      ],
+      "visual_facts_and_limits": "Two compatible ZIL157K PNS100 pump bodies, side locker/pump-box arrangement, behind-cab spare and roof searchlights. White tyre rings/cab print differ only visibly in finish.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-115.jpg",
+        "sha256": "d52fb8136fbe4b820cd08b0ac2637d978b5f87c615fc6184ecb9d96279f4b9b6",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1134",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1134-official-photo.jpeg",
+          "sha256": "3bd6b67ee5c9c1f195503ccdcb13500963d968d5de07cdf5e3df416a1a92a2cf",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1135",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1135-official-photo.jpeg",
+          "sha256": "4b2d5811d80dd87e3369f2b6933a9e0ca3cd019e0be6a8cd1e41c2fd816abedd",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 116,
+      "prototype_name_prefilter": "ZIL-164 AK-75",
+      "articles": [
+        "SSM1129",
+        "SSM1130",
+        "SSM1131"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1129",
+          "SSM1130",
+          "SSM1131"
+        ]
+      ],
+      "visual_facts_and_limits": "Three compatible two-axle ZIL164 AK75 lattice-boom cranes show matching crane cab/counterweight, boom, front support struts and chassis layout. Colour and exhibition print do not establish a hardware difference.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-116.jpg",
+        "sha256": "5a8f2f03c5a9705b65301598ad6b6c8764a951450b4176348d8163db9188b6a4",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1129",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1129-official-photo.jpeg",
+          "sha256": "fc73892239a4ed0c1af055256d6efc1f57c6ad526ca18bc6abd87998c4b1bdca",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1130",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1130-official-photo.jpeg",
+          "sha256": "e4516140fea1fb2bef56c05e33b68b66083bd93a43747f8137409eb39ce5dc32",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1131",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1131-official-photo.jpeg",
+          "sha256": "b32aca16f2c5f2955ea905aac48ad9e6ae4e2ca0b995f1ecfbef9bf18435b551",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 117,
+      "prototype_name_prefilter": "ZIL-164 PMZ-17A",
+      "articles": [
+        "SSM1398",
+        "SSM1409"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1398",
+          "SSM1409"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible two-axle ZIL164 PMZ17A extended fire cab/body, vertical grille, rear wheel arch and roof hose tubes. White cab door/stripe versus plain red is paint.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-117.jpg",
+        "sha256": "71f8f88b72af728751faf3599a0b4f03029e02c97fac0b85cc62e820244cb6f1",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1398",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1398-official-photo.jpg",
+          "sha256": "0688e8541dfb954459d5f6f1266aa3e9db001d5582cd1cdd1e1169d9ef1566f9",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1409",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1409-official-photo.jpg",
+          "sha256": "1f96349fd58814d45fce684c0cb49fc20d3f2e369909bed2e45495452171af72",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 118,
+      "prototype_name_prefilter": "ZIL-4331",
+      "articles": [
+        "SSM1042",
+        "SSM1048"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1042",
+          "SSM1048"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIL4331 two-axle high-side metal flatbed and behind-cab headboard. Black versus white grille and red versus blue finish do not prove a grille geometry change at these views; no fine latch equivalence asserted.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-118.jpg",
+        "sha256": "d9b7f40c74e5fbcc00ffb8bbf4dc0d6ec4d9fdabef31b8bb58938f6d69746999",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1042",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1042.jpg",
+          "sha256": "0e5590d6dd54dc1d0b21129254b6fce382f981f27e04f7a7ea6eaf1524bcd982",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1048",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1048.jpg",
+          "sha256": "92369bf323962df01e480c797d1afb46b8aeab6d88da98c90341f1d5ab5ace66",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 119,
+      "prototype_name_prefilter": "ZIL-MMZ-4502",
+      "articles": [
+        "SSM1058",
+        "SSM1126"
+      ],
+      "decision": "BODY_EQUIPMENT_SPLIT_REQUIRED",
+      "recommended_partitions": [
+        [
+          "SSM1058"
+        ],
+        [
+          "SSM1126"
+        ]
+      ],
+      "visual_facts_and_limits": "SPLIT full photos: SSM1058 has main headlamps ABOVE small lower markers; SSM1126 has main headlamps BELOW upper small markers and different grille aperture layout. Similar MMZ4502 tipper body and paint waiver cannot erase a physical cab/front change.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-119.jpg",
+        "sha256": "18067600d3ca5ce9ed02f16d3d70d8817bfc2d95c21af77005dc39d63220a7dd",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1058",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1058-official-photo.jpeg",
+          "sha256": "a8377b81c700e7d8d7c03906b84bc4d5a8e0c18a86b1326fe35dea2258b37ed7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1126",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1126-official-photo.jpeg",
+          "sha256": "7ab12fc79b9a44387398005a914dfb3e1bdd67d0d420cb5ead6d943cc0280aff",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 120,
+      "prototype_name_prefilter": "ZIL-MMZ-45085",
+      "articles": [
+        "SSM1261",
+        "SSM1262"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1261",
+          "SSM1262"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIL-MMZ45085 two-axle square-cab tipper, tipping box front shield/side panel/hinges and rectangular front grille. Emergency-service livery versus plain colour does not itself add visible equipment.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-120.jpg",
+        "sha256": "7284d04652fe55d1c99609012fa76a32669fa04fb010e92cfb75ec7da9d5cf31",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1261",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1261-official-photo.jpg",
+          "sha256": "2a3b02fdd59ff087f96d97e51da45d6145975a3edcdbbbb015a76730a471b55e",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1262",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1262-official-photo.jpeg",
+          "sha256": "f27c4d958e85952732d0d81f8c6fa53bd57804c9ef616aac6c890342be2bbff1",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 121,
+      "prototype_name_prefilter": "ZIL-MMZ-555",
+      "articles": [
+        "SSM1040",
+        "SSM1057"
+      ],
+      "decision": "BODY_EQUIPMENT_SPLIT_REQUIRED",
+      "recommended_partitions": [
+        [
+          "SSM1040"
+        ],
+        [
+          "SSM1057"
+        ]
+      ],
+      "visual_facts_and_limits": "SPLIT full photos: SSM1040 main headlamps BELOW upper markers; SSM1057 main headlamps ABOVE lower markers, with differing grille apertures. Dump-box geometry looks compatible, and white wheel paint is waived, but the cab optics are a real difference.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-121.jpg",
+        "sha256": "d5f837286d00bacb1282be1410102f5a0d6dc1f46ab06417df0c817c2c1e3175",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1040",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1040.jpg",
+          "sha256": "7343e3289e59162326040a62e95e2601f3cb989d41c94f110fe986f66476f052",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1057",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1057.jpg",
+          "sha256": "4710b897fff5a400aca1142cbc7c6e1f75de638eafe8d39475107e638dc0a9cb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": true,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 122,
+      "prototype_name_prefilter": "ZIS-150",
+      "articles": [
+        "SSM1026",
+        "SSM1054"
+      ],
+      "decision": "ALREADY_ILLUSTRATED_NO_FUTURE_JOB",
+      "recommended_partitions": [
+        [
+          "SSM1026",
+          "SSM1054"
+        ]
+      ],
+      "visual_facts_and_limits": "Both actual SSM ZiS150 ordinary wooden flatbeds already have approved unchanged-native bindings. Do not schedule new generation for these illustrated cards; grouping only records their shared body relationship.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-122.jpg",
+        "sha256": "f7ee7d8b3bc2c6394803409e1ed68b23fdcb5fe43a9a6980abfc6a3306972d6d",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1026",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1026.jpg",
+          "sha256": "6ee15b1ced798d5a3442dd6a25ac1adaabea323cf4dfef3dc560508c5373f330",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1054",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1054.jpg",
+          "sha256": "2cd1ed7f437617215b175b9e96d1e15674c5b955fef029f6e01f33e976b157f8",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    },
+    {
+      "provisional_group_number": 123,
+      "prototype_name_prefilter": "ZIS-151",
+      "articles": [
+        "SSM1015",
+        "SSM1045"
+      ],
+      "decision": "BASE_VEHICLE_SHARING_CANDIDATE_WITH_STATED_LIMITS",
+      "recommended_partitions": [
+        [
+          "SSM1015",
+          "SSM1045"
+        ]
+      ],
+      "visual_facts_and_limits": "Compatible ZIS151 three-axle high slatted flatbeds, behind-cab spare and front vertical-grille cab. Two-tone emergency finish versus plain dark finish is paint. Rear/opposite-side fine equipment is not proven by the contacts.",
+      "contact_evidence": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-123.jpg",
+        "sha256": "3aa0f3f3d4e5cab20a5b50adbbd7b6d19cabdea1fdac48697f459206ed2c180a",
+        "actually_viewed": true
+      },
+      "source_evidence": [
+        {
+          "article": "SSM1015",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1015.jpg",
+          "sha256": "c42fb90b8bb70bcb4bec67b060e4f0db5a8a0bd588ed0201ed9684f5ca0ebb32",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        },
+        {
+          "article": "SSM1045",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1045-official-photo.jpeg",
+          "sha256": "54bc2d9c219e2c990de8a49463406e1d5c22e3fc79b903704effd0158facf565",
+          "dimensions": [
+            800,
+            600
+          ],
+          "viewed_in_full_contact": true,
+          "additional_full_resolution_view": false,
+          "pixels_use": "FACTS_ONLY_NEVER_PUBLIC_ASSET_OR_GENERATOR_INPUT"
+        }
+      ]
+    }
+  ]
+}

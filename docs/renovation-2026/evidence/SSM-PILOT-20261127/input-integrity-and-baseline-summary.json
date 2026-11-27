@@ -1,0 +1,277 @@
+{
+  "schema": "SSM_INPUT_BASELINE_CURATED_V1",
+  "baseline_sha256": "2f085aa9f095225edd4de10cd1e0c4bde6e2de88a38ac1501491b9239eb85682",
+  "baseline_count": 1689,
+  "baseline_primary_refs": 1324,
+  "source_archives": {
+    "status": "PASS",
+    "archives": [
+      {
+        "archive_sha256": "7d4dab91fd1258403a577688ddfd5f72636a7afcd714a089a969196a82db5dac",
+        "declared_checksums_recomputed": 18,
+        "original_archive_and_extracted_members_unchanged": true
+      },
+      {
+        "archive_sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+        "declared_checksums_recomputed": 4,
+        "original_archive_and_extracted_members_unchanged": true
+      }
+    ],
+    "source_declared_checksums": 18,
+    "names_declared_checksums": 4,
+    "archive_builder_code_executed": false,
+    "untrusted_archive_scripts_executed": false
+  },
+  "only_SSM_names_dictionary_adopted": true,
+  "source_relational_xlsx_validation": {
+    "schema": "SSM_READ_ONLY_INTAKE_RELATIONAL_XLSX_AUDIT_V1",
+    "at_utc": "2026-11-27T08:14:26.179147+00:00",
+    "archive_code_executed": false,
+    "spreadsheet_modified": false,
+    "checks": [
+      {
+        "original_zip": "SSM_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "7d4dab91fd1258403a577688ddfd5f72636a7afcd714a089a969196a82db5dac",
+        "zip_member_vs_extracted_bytes": "ALL_MATCH",
+        "member_count": 19
+      },
+      {
+        "original_zip": "OMA-VERSTAS-RU-EN-NAMES-20261124.zip",
+        "sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+        "zip_member_vs_extracted_bytes": "ALL_MATCH",
+        "member_count": 5
+      },
+      {
+        "master_unique": 554,
+        "road": 525,
+        "out_of_scope_review": 29,
+        "retail_subset": 61,
+        "partitions_and_exact_subrow_projection": "PASS",
+        "conflicts": 19
+      },
+      {
+        "sheet": "Реестр SSM",
+        "csv": "SSM_MASTER_REGISTER.csv",
+        "columns": 12,
+        "rows": 554,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Очередь 1-43",
+        "csv": "SSM_1_43_ROAD_QUEUE.csv",
+        "columns": 10,
+        "rows": 525,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Вне рамок",
+        "csv": "SSM_NON_143_AND_SCOPE_REVIEW.csv",
+        "columns": 10,
+        "rows": 29,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Только ретейл",
+        "csv": "SSM_RETAIL_ONLY.csv",
+        "columns": 10,
+        "rows": 61,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Конфликты",
+        "csv": "SSM_CONFLICTS.csv",
+        "columns": 3,
+        "rows": 19,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Исключения",
+        "csv": "SSM_EXCLUSIONS_AND_ALIASES.csv",
+        "columns": 3,
+        "rows": 9,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Источники",
+        "csv": "SSM_SOURCE_INDEX.csv",
+        "columns": 4,
+        "rows": 19,
+        "projection": "EXACT_PASS"
+      },
+      {
+        "sheet": "Обзор",
+        "checked_summary_counts": "PASS",
+        "all_sheets": 8,
+        "formula_count": 0
+      }
+    ],
+    "untrusted_builder_static_review": {
+      "path": "research-input/build_ssm.py",
+      "actions": "Reads /mnt/data seed text, derives CSV/JSON and formats/exports workbook. Imports artifact_tool. Writes /mnt/data and research root. Not a read-only validator; not executed.",
+      "executed": false
+    },
+    "status": "PASS"
+  },
+  "source_output_validation": {
+    "schema": "SSM_SOURCE_OUTPUT_VALIDATION_V1",
+    "status": "PASS_FINAL_SOURCE_RECONCILIATION",
+    "built_at_utc": "2026-11-27T09:40:41.373286+00:00",
+    "source_counts": {
+      "master": 554,
+      "road": 525,
+      "confirmed": 524,
+      "hold": 1,
+      "out_of_scope": 29
+    },
+    "actual_published": 524,
+    "actual_media": 3,
+    "canonical_name_amendments": 5,
+    "root_ledger_sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+    "sealed_batches": [
+      {
+        "batch": 1,
+        "path": "publication-plan-batch-01.json",
+        "sha256": "30ef891cb75df2739439d39c72420b9813e3a27cde771f3ffe9fe78fa301fb7f",
+        "count": 9
+      },
+      {
+        "batch": 2,
+        "path": "publication-plan-batch-02.json",
+        "sha256": "3444d0d51990cde5a7d5d4822cb1a1f010ae47b97d784dc2609637e26a64f559",
+        "count": 19
+      },
+      {
+        "batch": 3,
+        "path": "publication-plan-batch-03.json",
+        "sha256": "a53abebc3b470ddd2f967f8866e44dc42ef459344964f1c295dc3fbb87ff60d0",
+        "count": 30
+      },
+      {
+        "batch": 4,
+        "path": "publication-plan-batch-04.json",
+        "sha256": "c2e1461f4fcb98f272944b06b1377dab216afc520551444f1c53af726aec68ce",
+        "count": 40
+      },
+      {
+        "batch": 5,
+        "path": "publication-plan-batch-05.json",
+        "sha256": "93d3efd13ad1440fb757a2df8c9ec3e8fda9fe979ec990e11ce1b759f2378fa8",
+        "count": 30
+      },
+      {
+        "batch": 6,
+        "path": "publication-plan-batch-06.json",
+        "sha256": "875ac0c2373ed03acca06a2fbc455fb87d98deb5f8137f5e892cb4c1a70bf888",
+        "count": 31
+      },
+      {
+        "batch": 7,
+        "path": "publication-plan-batch-07.json",
+        "sha256": "67950bdb09eb3b39963477bee7fd7ca3463c414ed7d8aa66e898014fe10fc06f",
+        "count": 30
+      },
+      {
+        "batch": 8,
+        "path": "publication-plan-batch-08.json",
+        "sha256": "5549d244a4be63665a1f7e2f8af463f1280d084b5a032604341a301b8b244855",
+        "count": 30
+      },
+      {
+        "batch": 9,
+        "path": "publication-plan-batch-09.json",
+        "sha256": "67987e49854670f6295cfe108dc0d538fca7bad488c8b9b5a6c42a6d30f6dea3",
+        "count": 30
+      },
+      {
+        "batch": 10,
+        "path": "publication-plan-batch-10.json",
+        "sha256": "232843fa1a7d2bb71bb4fec2d56a132d5844a29a4404db229cda29a256e294fb",
+        "count": 30
+      },
+      {
+        "batch": 11,
+        "path": "publication-plan-batch-11.json",
+        "sha256": "2cec278fcf06f476024408b9f1207a02d0bb6da4080e2502d9e6eb0406e960f9",
+        "count": 30
+      },
+      {
+        "batch": 12,
+        "path": "publication-plan-batch-12.json",
+        "sha256": "9a1ced3c9af71d60b65af4f03be0639860414c1733d2101403157094ba9399b6",
+        "count": 30
+      },
+      {
+        "batch": 13,
+        "path": "publication-plan-batch-13.json",
+        "sha256": "fca451cb55316bf7e849eab2eb8356b06c95f5eaa2e948ddc82d7abe460abca5",
+        "count": 30
+      },
+      {
+        "batch": 14,
+        "path": "publication-plan-batch-14.json",
+        "sha256": "c0affed29783f0f629dd18022ca75c0df4d2931d22332d1f625a4d78211d289f",
+        "count": 36
+      },
+      {
+        "batch": 80,
+        "path": "publication-plan-batch-80.json",
+        "sha256": "b3ccbfb0b012ea29a5bf20b3b0907b435f70676cd5ebf33230b265a1ca781440",
+        "count": 20
+      },
+      {
+        "batch": 81,
+        "path": "publication-plan-batch-81.json",
+        "sha256": "8bbf7cbfb2b6d3f7b8342d40470711e83b118377052b0d31ada64384747d0310",
+        "count": 20
+      },
+      {
+        "batch": 82,
+        "path": "publication-plan-batch-82.json",
+        "sha256": "9818993a46e6a73c5f50548917ba5705da02fee4acf4ab11f084be075aceda79",
+        "count": 20
+      },
+      {
+        "batch": 90,
+        "path": "publication-plan-batch-90.json",
+        "sha256": "23a8d149c3e85295af54a5607ec3e59ef63bddd351dcc2fa139278c9366f9c6c",
+        "count": 20
+      },
+      {
+        "batch": 91,
+        "path": "publication-plan-batch-91.json",
+        "sha256": "38288e1046f01f476351063a1c9485b7245fc2c83652caad41404ddb3509cf0b",
+        "count": 20
+      },
+      {
+        "batch": 92,
+        "path": "publication-plan-batch-92.json",
+        "sha256": "b4151308ad387cccc8981d6e01c6888974cf2c6c5c1c67ac78eea3acdc37903a",
+        "count": 19
+      }
+    ],
+    "outputs": {
+      "publication-plan.json": {
+        "sha256": "af2c80a7174247b73b17c2c16fd3e9db361b510801105c0e163dd868504dd6d5",
+        "bytes": 2837577
+      },
+      "SSM_MATCH_MATRIX.csv": {
+        "sha256": "39dd81bffb67571c5751e3089133e4c663eb42e51fd768acf95dbd2b622bda7c",
+        "bytes": 291007
+      },
+      "SSM_HOLD_DECISIONS.csv": {
+        "sha256": "6b602cd5b495355695325c62625f60081c3bb283f3df2cd257f824e594446722",
+        "bytes": 7422
+      },
+      "SSM_IMAGE_DONOR_MATRIX.csv": {
+        "sha256": "9e4dcf29353e505749b40a26dd1f3a3a96ec0998660d58973a15e4b823d0e2bb",
+        "bytes": 55737
+      },
+      "SSM_IMPORT_GAP_REPORT.md": {
+        "sha256": "a212b327721a45999138b8b35b505acdd4e947322172ebb2ed03020ecfaaa35d",
+        "bytes": 4537
+      }
+    },
+    "network_calls": 0,
+    "production_mutations": false
+  }
+}

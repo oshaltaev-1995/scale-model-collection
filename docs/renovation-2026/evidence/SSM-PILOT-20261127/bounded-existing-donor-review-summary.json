@@ -1,0 +1,411 @@
+{
+  "schema": "SSM_BOUNDED_EXISTING_DONOR_COVERAGE_SUMMARY_V1",
+  "original_receipt_sha256": "77c8d6cf0999ef2b56a0d24d909227d52a968eb8ce6168fa8e90af8fe90d924e",
+  "status": "COMPLETE_NO_ADDITIONAL_ELIGIBLE_DONORS",
+  "additional_eligible_bindings": 0,
+  "families": [
+    {
+      "family": "ZIL157",
+      "target_candidates_considered": [
+        "SSM1001",
+        "SSM1010",
+        "SSM1018",
+        "SSM1064"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "Plain06 target1001 has projecting winch drum/frame extension versus native flush bumper/pintle configuration; no assertion about unseen hidden winch. Native06 openbed cannot fit canvas1018. KUNG41 round barrelroof/fourvents differs from1010 faceted sixwindow/roofrack body. AR2native33 adds cab beacons/speaker and omits roof hoops. No fit.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "0d4d2436-65b1-4ca6-aa79-2942aa8c7fce",
+          "source_media_id": "886fc53c-7e78-54f2-a0b1-4f5bc3ca4df0",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/33-master-v1.png",
+          "sha256": "e94dd1c256bd577ecde087715285c8f5afb18305d43c64e0216b00b8fe8b528c"
+        },
+        {
+          "source_item_id": "55c6f867-d1ae-4e5f-ae1d-f377766a1521",
+          "source_media_id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-06-v3-076725cb8eaa.png",
+          "sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303"
+        },
+        {
+          "source_item_id": "c8e4e2f2-925a-4019-b4de-2dd008217575",
+          "source_media_id": "d829bbbb-7a66-5f3b-a88c-3efa24be1548",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/41-master-v1.png",
+          "sha256": "56c628f0624755f5c1fd8502a383e4ee0201e0de40f5b551d416b5b99a4cf124"
+        }
+      ],
+      "files_checked_count": 3
+    },
+    {
+      "family": "GAZ51_52_53_flatbeds",
+      "target_candidates_considered": [
+        "SSM1338"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "No ordinary GAZ51 or52 flatbed release exists in adopted524; their source targets are vans,tankers,fire,tractor+trailer. Actual1338 lower-headlamp GAZ53A does not fit GAP035/036 upper-lamp fascia. ClosestH2600/GAP053 have a visible central glass division/mirror/bed geometry not proven equivalent; GAP053 lacks target external mirrors;48 has physical learner triangle. No unconditional new fit.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "33755647-8042-432e-96ea-1bcdad00c19d",
+          "source_media_id": "c4057753-dc8c-5318-b070-9a7c3cce127d",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP035-v1.png",
+          "sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d"
+        },
+        {
+          "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+          "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2600-v1.png",
+          "sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404"
+        },
+        {
+          "source_item_id": "dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+          "source_media_id": "2c129bd8-231a-5888-8826-45b636ce0969",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP053-v2.png",
+          "sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401"
+        },
+        {
+          "source_item_id": "e6de7b8b-2302-46d8-9666-05760300c369",
+          "source_media_id": "0339006a-ab1f-50c7-a14c-44554c0d9bdb",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP036-v1.png",
+          "sha256": "374344347f38473c7252577614e97085c26d3c6f1d0e4471aaaafc2d247093e5"
+        },
+        {
+          "source_item_id": "e75f5085-3ffa-4c3e-b90e-82fc127a1da3",
+          "source_media_id": "fa77ff3e-b37e-5cdb-9f60-c0f5a72a4af7",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/48-master-v3.png",
+          "sha256": "531934a5582d8239fac214869925b50f3483e6939f786d1aaad3fddabb74963e"
+        }
+      ],
+      "files_checked_count": 5
+    },
+    {
+      "family": "GAZ63",
+      "target_candidates_considered": [
+        "SSM1435"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "All four current ordinary63/63A natives actually show open wooden beds.1435 has fullcanvas and exposed frontwinch; no covered-body source in this current family.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "0e0dbe1f-6c17-4e20-94ce-55fe59e9c078",
+          "source_media_id": "f2a65ef8-1cc4-5526-a83b-2cdd28d76834",
+          "path": "repo/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/identity8/H262B-nov22-a2-native.png",
+          "sha256": "222e5cdd6e32966b49ac0440d5ab53caad7863fde4f9f36719310d5e5c8eace8"
+        },
+        {
+          "source_item_id": "ac8985e6-3253-44df-a9c9-3759a66a817a",
+          "source_media_id": "382bd0a5-f10e-5e39-883b-64b1ccc16ef4",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H261a-readiness-v2.png",
+          "sha256": "d4c21d4a14d287480f193515cfcb62b0dcd1c9668c60c862ee1542f833c3c7ab"
+        },
+        {
+          "source_item_id": "c0bb2887-bfd2-40fa-b558-0330112100a7",
+          "source_media_id": "586bfebf-6d55-5f43-b633-526fad40e726",
+          "path": "repo/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/identity8/H262A-nov22-a2-native.png",
+          "sha256": "8178debe8dcf53cb2d89b802941de5c23a1d527b3ee56ec45f9b0f3d78083083"
+        },
+        {
+          "source_item_id": "ed115fb6-6f5f-419c-b93c-318eef2a3ebc",
+          "source_media_id": "a9970fba-9e80-5b7b-ad9c-a1d461135214",
+          "path": "repo/artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/mechanical5/H2621/masters/NAP-H2621-recovery3.png",
+          "sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc"
+        }
+      ],
+      "files_checked_count": 4
+    },
+    {
+      "family": "GAZ3307_3308_3309",
+      "target_candidates_considered": [
+        "SSM1150",
+        "SSM1151",
+        "SSM1153",
+        "SSM1154",
+        "SSM1155",
+        "SSM1156"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "3309native21 has tall rear-cab intake, not3307plain cab or actual1153A-pillar snorkel/canvas. Fire35 andKO413native54 physically retain specialist bodies; not ordinary flatbeds despite broad family. Current3308publicdisplay additionally viewed as facts only: different fender mushroom/roof lamp/snorkel than actual1154policebeacon or1155/56A-pillar snorkel, original lineage unavailable, no WebP conversion.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "54c4eff8-3c5b-42ca-8fe2-85a20f98a644",
+          "source_media_id": "2817937f-f965-5ac5-aa2c-b6eadb37d031",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/54-master-v3.png",
+          "sha256": "3e313bbb446920850bf130b653bf2d4ed84d9d0362206f244f54df74a57f2f15"
+        },
+        {
+          "source_item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
+          "source_media_id": "d53889da-5798-5011-b699-617ca2a950d4",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/21-master-v1.png",
+          "sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4"
+        },
+        {
+          "source_item_id": "e03e7044-1fd9-4618-8259-ceed937decb8",
+          "source_media_id": "4b780b85-0b9e-53e8-839f-e3e5c82e6524",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/35-master-v1.png",
+          "sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd"
+        }
+      ],
+      "files_checked_count": 3
+    },
+    {
+      "family": "Ural375_4320",
+      "target_candidates_considered": [
+        "SSM1055",
+        "SSM1103",
+        "SSM1104",
+        "SSM1471",
+        "SSM1472"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "375native43 is canvas with3roof cones and no actual375fender searchlight;1055openbed notcovered.43202native29 is openbed, later SSM1471/1472 fullcanvas; cannot substitute open/covered or change short/longbonnet configuration.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "1c79a77f-5427-4612-a783-fb590306b097",
+          "source_media_id": "4e3ed5b1-97b4-5e4c-8532-bbaec87fa166",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/29-master-v1.png",
+          "sha256": "dec52180ebcdccb6dcf62ef51f39158e53d688a637497f34eb56a9b06c87f108"
+        },
+        {
+          "source_item_id": "b75cd2e2-2b15-41ac-9765-b3fb01ead989",
+          "source_media_id": "b6dfa133-755e-5401-93ae-caaad5e3a161",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/43-master-v1.png",
+          "sha256": "b244d992aeeea2bb0cda2a13abf9d61be27d12b071b332ce3381788e9d77d90f"
+        }
+      ],
+      "files_checked_count": 2
+    },
+    {
+      "family": "KrAZ214",
+      "target_candidates_considered": [
+        "SSM1321",
+        "SSM1322"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "Ordinarycanvas pair omits actual3small canvaswindows/guard arrangement; open7630 omits actual grille/headlampcage and differs bedheadboard.951 is an actually short canvas ballastbody, not target longcargo.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "06d3f005-e764-473e-b0ec-5559607938d2",
+          "source_media_id": "c1620102-f516-58ef-8ca1-712f307f665f",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H951-readiness-v3.png",
+          "sha256": "62776237212c9f0d61b320f3966dd10352a3c80066c85e21207805b13612deda"
+        },
+        {
+          "source_item_id": "5c819b75-cb5f-4c6e-ab8a-729c6fbebfe3",
+          "source_media_id": "cda229b6-2e72-5a59-854f-f2fadeb002aa",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2871-v1.png",
+          "sha256": "a9fdfb9af3d87b3c90deabe4bf6dc8835d664a5649001cc5952b673df8c2bb61"
+        },
+        {
+          "source_item_id": "c9151029-ce27-459f-94dc-b5e1f8e28947",
+          "source_media_id": "ed354502-ffdd-57b8-b2e4-815c1de9f53b",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2870-v1.png",
+          "sha256": "43b491b9fe4daa3c34ffdeba3e0b7fa78ee24d0aee968d0ba57704dfc9fff698"
+        },
+        {
+          "source_item_id": "f3b1a461-764b-4429-8d11-15bae7e1c4bf",
+          "source_media_id": "d1d73942-8435-5792-a235-3467279c7fa4",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7630-v2.png",
+          "sha256": "24e82919e662cc99c76198bba16ddd52bc038e846a6d7a5b6182507696bd3e66"
+        }
+      ],
+      "files_checked_count": 4
+    },
+    {
+      "family": "KrAZ255_canvas_dump",
+      "target_candidates_considered": [
+        "SSM1325",
+        "SSM1181",
+        "SSM1182"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "All six current canvas alternatives checked: differences include actual3small canvaswindows missing, roofcones missing/extra, whole front guard versus headlampboxes, sparecarrier/cabbox and long clearance rods. Dump723 adds roofmarkers and exposed spare while omitting actual grille guard/rods. No fit.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "1f993829-e87e-4a38-a4c6-4b02edbf8889",
+          "source_media_id": "300829a0-c5d0-5ea4-bd6a-a2c966f2168e",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H289B-readiness-v4.png",
+          "sha256": "6524196a980b5784a006ace01e3b98be1b93a66436e36907ed8cf820749d8dec"
+        },
+        {
+          "source_item_id": "62d8a79a-4eac-4b26-95f0-212abd98a048",
+          "source_media_id": "b10b98f8-579f-5b38-bbad-0758fa859efe",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H288C-readiness-v2.png",
+          "sha256": "f6956c9b424eff1ea1c55639a4b5942df5667d783f18aa2ebfab1bc5e125f671"
+        },
+        {
+          "source_item_id": "8681b24e-9fad-4add-b35b-babe7e0b9cd2",
+          "source_media_id": "52a64a54-2e6c-5f35-9972-b9ac96376ec8",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave1/masters/NAP-H723-v2.png",
+          "sha256": "b414c2e0ad74db9cff3c5e8dc2c886ec6f142b18c6644f951014cec2d301f44d"
+        },
+        {
+          "source_item_id": "98271447-a0bc-49c6-8365-daa8414672aa",
+          "source_media_id": "7590a355-ccfc-5e1f-9d5d-88edec3ca3cb",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H288B-readiness-v3.png",
+          "sha256": "4ae78a63893a0b935a3195c2e76bfc8d47cc92eb81a852e868472053f754c371"
+        },
+        {
+          "source_item_id": "9cbe976e-e09f-4b44-96fe-8bbabd467318",
+          "source_media_id": "4fa53b9d-606b-5998-91c9-8fd7e88886d9",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H289C-readiness-v2.png",
+          "sha256": "6be2eb3042eea48e92696a802fa0962490e45d25260664fd59f88e265a4d8d81"
+        },
+        {
+          "source_item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+          "source_media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2892-v1.png",
+          "sha256": "96b971526ae2864a54a91714234bd37e81746f1e5928017ff6d5f40157c1bc91"
+        },
+        {
+          "source_item_id": "df49f318-cabc-4a82-bf1c-5940b1e8a8fc",
+          "source_media_id": "69714687-3f72-512c-bac5-2b5eeb244e88",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2882-v1.png",
+          "sha256": "3d1cbe9ffded9a0e61be044af05ef736604881aea023ad49cc693a1efe3c4527"
+        }
+      ],
+      "files_checked_count": 7
+    },
+    {
+      "family": "KrAZ256_dump",
+      "target_candidates_considered": [
+        "SSM1025",
+        "SSM1033",
+        "SSM1035",
+        "SSM1086",
+        "SSM1087"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "All current selected ordinary dump alternatives, including Mimino/222 variant, differ actual front lamp platform/clearance rods, with some added extinguisher/guard/body configuration. None selected merely by orange paint.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "3dc17f60-af68-446c-a781-6a6a07e5afec",
+          "source_media_id": "4005c44d-f0e6-518e-b042-6fca7510dfd4",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave2/masters/NAP-H771-v2.png",
+          "sha256": "2b0cc1a2cc2330c7804f6cabfd25647ed6f174f1508fff9f1cc804d069392933"
+        },
+        {
+          "source_item_id": "634c24a5-ec30-4a92-b39a-6c7bdbc863a8",
+          "source_media_id": "2387ba12-ce8c-5895-b02e-91c9c0bb4e2a",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave2/masters/NAP-H772-v2.png",
+          "sha256": "7040074581a548cf1003ea1b11bc20af52a8fb610bc3fe11b4e54a65f9a9c067"
+        },
+        {
+          "source_item_id": "6b2dec81-1df8-45c0-ba8a-eba63c2e0140",
+          "source_media_id": "e8326ae2-2bcc-5225-aabf-a3603ad3e629",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7670-v1.png",
+          "sha256": "82d4e836653d40964ca91a1e3dd2dc08d8345f54f32c9823d6093204db8c2025"
+        },
+        {
+          "source_item_id": "8fd93f38-f711-40e4-90de-30701186ebb1",
+          "source_media_id": "451e8b6a-1145-53a7-9cac-a9f4f656f743",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap451-500/masters/NAP-H7810-v2.png",
+          "sha256": "cb9ae8f49c12998eca9731c2fd7ff6ad48a3235cfcf6e591e03b26044f7a6ffd"
+        },
+        {
+          "source_item_id": "d38ce75b-a448-4662-a880-699ffc46a772",
+          "source_media_id": "0734a212-450a-5977-8cd9-2cc758c70971",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7730-v2.png",
+          "sha256": "1d9c4fd246165524a030a52956d2380a3705f1357f9ad7840bd0e3a9648ec7e6"
+        },
+        {
+          "source_item_id": "f12be523-c6d3-42b1-86d9-2d1aaad24ba6",
+          "source_media_id": "cc4d30a0-fb2a-58e3-9a4b-b264e1a36e07",
+          "path": "repo/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7731-v1.png",
+          "sha256": "ae4b76f731e508b95a696feb6f56916505b13a6287e6920653bff88dae523897"
+        }
+      ],
+      "files_checked_count": 6
+    },
+    {
+      "family": "KrAZ257_flatbed",
+      "target_candidates_considered": [
+        "SSM1070",
+        "SSM1071"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "BothDeA30independent rejection and all four NAPflatbeds checked. NAPadds3roofcones, lacks long forward clearance rods; some alsowronglamp pods. DeA30offroadtyres/carrier mismatch. Container targets1148/1149 cannot use emptybed.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "03a7ab94-9ca1-421d-81a5-353f2b82e716",
+          "source_media_id": "e7ffcaff-6578-5786-90af-fbb43462923c",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2030-v2.png",
+          "sha256": "c7219d01f50da94ef14e89e86c677e3cabcc75d7ef9ed6f7fdd7801333adcb50"
+        },
+        {
+          "source_item_id": "2ac2c3e9-5fac-47a7-8f36-a5f89c55c5b9",
+          "source_media_id": "b24444c4-cbc0-5e12-a43e-7f0d8dc0e348",
+          "path": "repo/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/30-master-v2.png",
+          "sha256": "842edc39b4d060d722db77dcec413c5e7150b5672f6a4bb4fe350ab7fb3d2f3d"
+        },
+        {
+          "source_item_id": "790a8d4b-e5b0-4944-b473-627da0bf079a",
+          "source_media_id": "7d312680-b664-564c-adc7-c2a7d797892d",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2031-v2.png",
+          "sha256": "5e74bd181f9d9cc0320720b3362fae501b682b0d0b72db479697388707bf5993"
+        },
+        {
+          "source_item_id": "9eeebb93-6271-40e6-aad0-0567cca19b9b",
+          "source_media_id": "a8c26be0-8173-5efc-b881-af53c4d12bf0",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2020-v2.png",
+          "sha256": "b410d05a9bda31f6351717202c5fe661ff2bf08bac1494c9e099e06244e5c2c2"
+        },
+        {
+          "source_item_id": "d270b186-d9ee-4f17-aaa6-805bf820d125",
+          "source_media_id": "05b10cad-00d7-5286-aed5-c56ff15dfe8a",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2021-v2.png",
+          "sha256": "84b0e12263d9655d3138a0cb753685bb8fbad19188c2dd3f0d3341dc2d124f02"
+        }
+      ],
+      "files_checked_count": 5
+    },
+    {
+      "family": "KrAZ260_canvas",
+      "target_candidates_considered": [
+        "SSM1323",
+        "SSM1324"
+      ],
+      "outcome": "NO_ADDITIONAL_ELIGIBLE_NATIVE",
+      "observed_blocker": "All five current ordinary canvas alternatives checked: missing actual3roofmarkers/forward rods and differing sparecarrier/front lamp/hood layout. Laterfacelift1324 grille also not interchangeable with earlier1323.",
+      "actual_current_native_files": [
+        {
+          "source_item_id": "1a4f868b-03ec-4496-a54a-dbb7106a4b9c",
+          "source_media_id": "98fac79e-753d-5733-8935-da370044b9b2",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2902-v4.png",
+          "sha256": "82e2a72810cfac9f6f218d0fe93716b97d723df1f9b1d8ff6b85db39a9f6636f"
+        },
+        {
+          "source_item_id": "22f5e110-c8ca-45bb-a06f-3a0795be59ff",
+          "source_media_id": "47356743-8d50-5255-8c88-443f6bc0205b",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H291B-readiness-v2.png",
+          "sha256": "e90bc213bfc8c97e1d53ef15d9e50ccf299a7580ad550ea1496b3edf6143e9a7"
+        },
+        {
+          "source_item_id": "537ce87d-9234-4278-bdaa-5c5e32308062",
+          "source_media_id": "72cfa132-69ce-54ba-a59d-07dbe9e53f7c",
+          "path": "repo/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2911-v3.png",
+          "sha256": "09cb9c1b8fc6aa715bb36717748902392b001ab465ffd4c4d5418555b1aa41f8"
+        },
+        {
+          "source_item_id": "b92249d9-b234-4840-b6ba-29351c4a70a0",
+          "source_media_id": "e36e803e-8676-5864-87f9-2c82f5319a34",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H290A-readiness-v3.png",
+          "sha256": "5c43c8827ded4477f984e3f1b12b25f54f1260f7ff29b09e1002bd4c77af5f7d"
+        },
+        {
+          "source_item_id": "d3b4fc55-5161-49e5-a3de-0d3f7ffbaf5e",
+          "source_media_id": "406ca7bf-de2b-5f73-894b-d4bcd43c9f8d",
+          "path": "repo/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H290B-readiness-v2.png",
+          "sha256": "2693e408de886f50e40c25ae885ae051cd9ca07f6ec3317573f2bfcfa76caa8b"
+        }
+      ],
+      "files_checked_count": 5
+    }
+  ],
+  "limits": [
+    "Finite highest-probability ordinary families requested by root, not exhaustive pairwise visual comparison of497prefiltered images against524targets.",
+    "All listed current native files inspected at full resolution; most actual matching target sources inspected full, some unrelated body exclusions use sealed actual-release facts.",
+    "Minor unseen equipment not asserted absent; concrete visible front/body/roof differences drive decisions.",
+    "No rejects solely for paint or printed decoration.",
+    "No displayWebP converted or uploaded; no newgeneration; no old record repair; search ends after this finite pass."
+  ],
+  "pairwise_exhaustive_library_claim": false
+}

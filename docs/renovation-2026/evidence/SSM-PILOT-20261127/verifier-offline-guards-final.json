@@ -1,0 +1,128 @@
+{
+  "schema": "SSM_VERIFIER_OFFLINE_GUARDS_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-27T09:29:03.935776+00:00",
+  "script_sha256": "de41fdbae175c9f011f54bd8b2ddbe1f66c306118847edfbab17c614727aa736",
+  "cases_passed": 27,
+  "cases": [
+    {
+      "case": "actual20_sealed_plans_524_exact_five_name_amendments",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "actual_raw524_preserved_except_exact_five_name_slots",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "wrong_amendment_hash",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "unknown_amendment_field",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "amendment_wrong_name_derivation",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "unknown_update_action",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "original_plan_hash_changed",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "actual_complete_root_scope",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "synthetic_complete524_fixture_not_production_claim",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "partial523_cannot_pass_as524",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "duplicate_actual_uuid",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "one_unpublished_card_refused",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "sealed_three_media_two_actual_native_hashes_with_synthetic_registration_fixture",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "partial_two_of_three_media_refused",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "actual_owner_original_sha_mismatch",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "missing_actual_owner_original_sha_witness",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "wrong_registered_target_uuid",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "actual_source_and_names_archives_18_plus4_declared_checksums",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "actual_native_logo_and_independent_processor_proof",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "actual_top_level_maker524_nested_default0",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "wrong_top_level_maker523",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "synthetic_complete_owner524_projection_recomputed_from_effective_plans",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "wrong_actual_owner_projection_hash",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "owner_omits_english_description",
+      "status": "PASS_REJECTED"
+    },
+    {
+      "case": "bound_final_input_pins_present",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "actual_frozen524_ledger_owner19_media3_native2_sources22_and_logo_complete_local_preflight",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "case": "final_gate_false_still_refuses_before_http",
+      "status": "PASS_REJECTED"
+    }
+  ],
+  "network_calls": 0,
+  "production_mutations": false,
+  "actual20plan_scope": 524,
+  "actual_name_changes_only": 5,
+  "actual_root_ledger_count_when_tested": 524,
+  "actual_root_ledger_sha256_when_tested": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+  "FINAL_INPUTS_BOUND": true,
+  "synthetic_complete_scope_and_owner_media_fixtures_are_not_production_claims": true,
+  "actual_retained_native_png_hashes_recomputed": 2,
+  "actual_source_declared_checksums": 18,
+  "actual_names_declared_checksums": 4
+}

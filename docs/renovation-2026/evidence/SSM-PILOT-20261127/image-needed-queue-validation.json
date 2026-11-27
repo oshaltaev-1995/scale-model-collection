@@ -1,0 +1,56 @@
+{
+  "schema": "SSM_FINAL_IMAGE_QUEUE_VALIDATION_V1",
+  "at_utc": "2026-11-27T09:39:32.516202+00:00",
+  "status": "PASS",
+  "published_cohort": 524,
+  "illustrated": 3,
+  "gap_cards": 521,
+  "unique_gap_uuids": 521,
+  "conservative_slots": 403,
+  "planning_groups": 401,
+  "existing_donor_review_slots": 2,
+  "source_multi_groups_reviewed": 123,
+  "source_multi_group_cards": 307,
+  "no_missing_duplicate_extra_or_illustrated_targets": true,
+  "reuse_group_consistency": "PASS",
+  "all_524_actual_uuid_bindings_from_frozen_root_snapshot": true,
+  "preserved_factory_article_nulls": true,
+  "colour_metadata_unchanged": true,
+  "csv_exact_roundtrip": true,
+  "generation_calls": 0,
+  "production_mutations": false,
+  "outputs": [
+    {
+      "path": "image-needed-queue.csv",
+      "sha256": "a541bb77e4a8628c25dd4b76296df1856c83a1572ad8bcf7fccba0d6e5362aee",
+      "bytes": 233480
+    },
+    {
+      "path": "future-image-group-mapping.json",
+      "sha256": "a26e1530e97654bdb83f86cfb91257748cf5301f6ac2db239f2467e43b16cc9a",
+      "bytes": 293964
+    },
+    {
+      "path": "future-image-policy-adoption.json",
+      "sha256": "078e904f8ce08c792a57854c5eb4646572ef49a57a1b37e05883ab47fecb6967",
+      "bytes": 1946
+    }
+  ],
+  "review_inputs": [
+    {
+      "path": "future-image-group-audit/media-agent-groups01-50-review-v3.json",
+      "sha256": "33f83eafdd1c1f5f54dc7abe33872ad2744a20886ea70c660c3a732121d67197"
+    },
+    {
+      "path": "future-image-group-audit/source-agent-groups51-95-review.json",
+      "sha256": "dde35ae73214dcdb1f0a67d095255253e4f8491eaab21b6dc7b85401077f3814"
+    },
+    {
+      "path": "future-image-group-audit/groups96-123-independent-review.json",
+      "sha256": "f80714995ca65b247d0e7d511a987a45f5dbd47be2d7aaacfa41fbbbd4ab6707"
+    }
+  ],
+  "actual_uuid_snapshot_sha256": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+  "media_plan_sha256": "054c8eb8828285a0148a75749a3c5d808f8b32e8aa946a9f2d2ad530287a50d4",
+  "builder_sha256": "4cb2953e0c8774aed257aea51b2ce8902815a47aaccbb3b3daf2496468f6dbd2"
+}

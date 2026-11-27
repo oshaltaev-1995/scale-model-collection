@@ -1,0 +1,1610 @@
+{
+  "schema": "SSM_FUTURE_IMAGE_PHYSICAL_GROUP_REVIEW_PART1_V3",
+  "status": "COMPLETE_50_PROVISIONAL_GROUPS_PHYSICALLY_PARTITIONED_ROOT_ADOPTION_REQUIRED",
+  "input_contact_index_sha256": "9beb11bd652adcc45310cd8286d3724dd9abec32f57ffa9d41ad741a80f13262",
+  "policy": "Only paint and printed graphics may be omitted after root editorial adoption; body, equipment, canopy and chassis differences split. Invisible surfaces not claimed identical.",
+  "generation_calls": 0,
+  "rows": [
+    {
+      "input_group": 1,
+      "partitions": [
+        [
+          "SSM1157",
+          "SSM1158",
+          "SSM1396"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Closed BTR152K hull, same visible side glazing/hatches and bonnet guards; no visible added weapon or antenna separating the three. Colour/camouflage/printed insignia waived only. Contact review; unseen rear/interior not proven.",
+      "prototype": "BTR-152K",
+      "actual_source_photos": [
+        {
+          "article": "SSM1157",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1157-official-photo.jpeg",
+          "sha256": "3268c3b44dbba438237c9d833a1776e282ca61fc7088be57f92fd1500ebd4864"
+        },
+        {
+          "article": "SSM1158",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1158-official-photo.jpeg",
+          "sha256": "e10980b090338f241f15947d75aa950b34badeab77c8e60bb38777c66d520a9b"
+        },
+        {
+          "article": "SSM1396",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1396-official-photo.jpg",
+          "sha256": "788861adbc06cd0d776bf835eb7012cfaeb7b449b695c67ec5bc76bc1ba71bfb"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-001.jpg",
+        "sha256": "5b25535c24a96bb63e9f94235d07393398541fad14580c0bf2bfc5887b7992b3"
+      }
+    },
+    {
+      "input_group": 2,
+      "partitions": [
+        [
+          "SSM1444"
+        ],
+        [
+          "SSM1445"
+        ]
+      ],
+      "status": "SPLIT_PHYSICAL_DUMP_BODY",
+      "facts": "BelAZ1444 has low open dump sides;1445 has a tall ribbed dump body. Same truck number does not permit shared master.",
+      "prototype": "BelAZ-75473",
+      "actual_source_photos": [
+        {
+          "article": "SSM1444",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1444-official-photo.jpg",
+          "sha256": "a0d8deb7f2f25a57af47b4bd20e9976977e93279c2d69fb3b8f060f5c753c4c3"
+        },
+        {
+          "article": "SSM1445",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1445-official-photo.jpg",
+          "sha256": "b571408579c08a8e3c0e9f36e058dac2da7ffaaf5dbd0cf0aa17f6ba5c758058"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-002.jpg",
+        "sha256": "424f9efbf4c1741b67b083c70e59d99f4ad52ef791a70a2a7828b45456dcdb40"
+      }
+    },
+    {
+      "input_group": 3,
+      "partitions": [
+        [
+          "SSM2002"
+        ],
+        [
+          "SSM2003"
+        ]
+      ],
+      "status": "SPLIT_OPEN_PICKUP_VS_CANVAS",
+      "facts": "2002 open cargo bed with exposed seat backs;2003 has tall canvas over rear bed. Camouflage alone is waived, canvas body is not.",
+      "prototype": "GAZ-233002 Tigr",
+      "actual_source_photos": [
+        {
+          "article": "SSM2002",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM2002-official-photo.jpeg",
+          "sha256": "a712bb400b142a5c770d69d73cfcfe7b1b268e20ec7bd6a6d1a73bf303a2943d"
+        },
+        {
+          "article": "SSM2003",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM2003-official-photo.jpeg",
+          "sha256": "46d24205b0d9a67acb7b40e3a206e90104d52856de2b661ce4b1a01ac3479bec"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-003.jpg",
+        "sha256": "ea86444f92cf04760f83ceb4fa4dec674552a05293c20ce2f3942a09896d0805"
+      }
+    },
+    {
+      "input_group": 4,
+      "partitions": [
+        [
+          "SSM1150",
+          "SSM1151"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same two-axle GAZ3307 grille/front bumper, plain cab without external tall intake and ordinary ribbed-metal bed. Paint differs.",
+      "prototype": "GAZ-3307",
+      "actual_source_photos": [
+        {
+          "article": "SSM1150",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1150.jpg",
+          "sha256": "77820de6b553d66ce4894a40570d326a227a7a6372ddc75c28b90c314868c478"
+        },
+        {
+          "article": "SSM1151",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1151.jpg",
+          "sha256": "485a433ce827b38ac610ff0144cd06ce341b0fa0f691943877e77ab5f65fe7f7"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-004.jpg",
+        "sha256": "e68ac0dd300c047c0e61fe030f0481337193320bded9009a3f92dc5e50ff3cba"
+      }
+    },
+    {
+      "input_group": 5,
+      "partitions": [
+        [
+          "SSM1155"
+        ],
+        [
+          "SSM1156"
+        ]
+      ],
+      "status": "SPLIT_CANVAS",
+      "facts": "Open low flatbed versus tall full canvas cover.",
+      "prototype": "GAZ-33081",
+      "actual_source_photos": [
+        {
+          "article": "SSM1155",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1155-official-photo.jpeg",
+          "sha256": "690dd2b38c9ed70ddd69cc0d29c857ecd3689bd02ed83a0dc87b5cfd80c486b6"
+        },
+        {
+          "article": "SSM1156",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1156-official-photo.jpeg",
+          "sha256": "77702ffca3a71286ea4d31a810c6c3109b011574a8a23615fa3cc8b5ba9d810f"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-005.jpg",
+        "sha256": "ae641edbcdbc7aade7296d6855cf7b41d9c94c96fdb247b0fd28805f4bc8f653"
+      }
+    },
+    {
+      "input_group": 6,
+      "partitions": [
+        [
+          "SSM1440",
+          "SSM1441"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same PMG36 crew cab, front fender searchlight, roof ladder/hoses and cabinet outline; Olympics livery/door print only visible difference.",
+      "prototype": "GAZ-51 PMG-36",
+      "actual_source_photos": [
+        {
+          "article": "SSM1440",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1440-official-photo.jpg",
+          "sha256": "f1790498b2f06f8036c04f43a0c6ebf62c5ad97abe465c0809919516ddcc5d96"
+        },
+        {
+          "article": "SSM1441",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1441-official-photo.jpg",
+          "sha256": "b74826acbbd48f18abe9fcc50ddb73805025dc696a2d36fb8814b179aebd65dd"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-006.jpg",
+        "sha256": "7da45d6de18470f38b84dcb0e3b29fc270eae549fa7680eca63661e268c7ef34"
+      }
+    },
+    {
+      "input_group": 7,
+      "partitions": [
+        [
+          "SSM1327"
+        ],
+        [
+          "SSM1328"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA",
+      "facts": "Early GAZ52 grille and upper main lamps versus later large grille/lower main lamps; bread van bodies otherwise similar.",
+      "prototype": "GAZ-52 GZSA-3709",
+      "actual_source_photos": [
+        {
+          "article": "SSM1327",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1327-official-photo.jpeg",
+          "sha256": "33f079a0d5379295de0bf109db37ae22d04cf33deb8c9cf8d24fc5c9d9093413"
+        },
+        {
+          "article": "SSM1328",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1328-official-photo.jpeg",
+          "sha256": "0ba786bf499c54db2e52daf567d49a93de85db46dd43ba859e4b9d729bef4844"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-007.jpg",
+        "sha256": "574c0e5d98f09c0800d4e27b84907a5c52be11d7dbee1315f1d3cd5b86ed696a"
+      }
+    },
+    {
+      "input_group": 8,
+      "partitions": [
+        [
+          "SSM1331"
+        ],
+        [
+          "SSM1332"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA",
+      "facts": "Early and later GAZ53 front fascia/lamp stack differs physically, not only tanker paint.",
+      "prototype": "GAZ-53 ATsPT-3.3",
+      "actual_source_photos": [
+        {
+          "article": "SSM1331",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1331-official-photo.jpeg",
+          "sha256": "d6caa1c1f0adedcdf443306fc9649a9500fea7749fb7dcb9f091238052bf9ffc"
+        },
+        {
+          "article": "SSM1332",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1332-official-photo.jpeg",
+          "sha256": "9f2ed0f515b90d268123a933d890be39fdc15be2f4c245ff7e9feb272d32c040"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-008.jpg",
+        "sha256": "433373d8783e826e542c745c979cfd014921353eda196f6ec8909d09ee2bd5ce"
+      }
+    },
+    {
+      "input_group": 9,
+      "partitions": [
+        [
+          "SSM1333"
+        ],
+        [
+          "SSM1334"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA",
+      "facts": "Early/later cab fascia/lamp stack differs; common refuse container rack does not erase cab modification.",
+      "prototype": "GAZ-53 M30",
+      "actual_source_photos": [
+        {
+          "article": "SSM1333",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1333-official-photo.jpeg",
+          "sha256": "61ed6d75ace9e02310fb524842b5753f83d8a1d47cabaa9d99220f49050f65f4"
+        },
+        {
+          "article": "SSM1334",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1334-official-photo.jpeg",
+          "sha256": "2a3f09cd14f42f2cf1cd382344a9c99d586a16c44a375fc1f9ba2521a630160c"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-009.jpg",
+        "sha256": "7453512cde05fd9370aaf0ed7c81c77e0d3edd4535b87352e738084b3709572f"
+      }
+    },
+    {
+      "input_group": 10,
+      "partitions": [
+        [
+          "SSM1266",
+          "SSM1267"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same later-fascia crew cab, upright fender searchlight, twin roof beacons, ladder/hoses and broad cabinet body. White stripe/number/door print differ.",
+      "prototype": "GAZ-53-12 ATs-30-106V",
+      "actual_source_photos": [
+        {
+          "article": "SSM1266",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1266-official-photo.jpeg",
+          "sha256": "bed70bebc9c3b8db97e4c853d27d868ebbfa6df50cba9e94eb5edc1ac862b293"
+        },
+        {
+          "article": "SSM1267",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1267-official-photo.jpeg",
+          "sha256": "c7381ecbd64475428cf55ccdc015ac47682d024d1610f5b8e07a732cca52e747"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-010.jpg",
+        "sha256": "7e52531fca6442369ae75cc2135a8906d2af43c5451efd632894abe3e4d72193"
+      }
+    },
+    {
+      "input_group": 11,
+      "partitions": [
+        [
+          "SSM1335"
+        ],
+        [
+          "SSM1336"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA",
+      "facts": "ANM53 tanks/hoses similar, but cab early upper-headlamp versus later lower-headlamp front fascia differs.",
+      "prototype": "GAZ-53A ANM-53",
+      "actual_source_photos": [
+        {
+          "article": "SSM1335",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1335-official-photo.jpeg",
+          "sha256": "6807d8c25670dc4c7d5329414ff47f6b9d6588d3babef278226005d87867459f"
+        },
+        {
+          "article": "SSM1336",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1336-official-photo.jpeg",
+          "sha256": "925c42bb46bcda2d503d2b0ce2fc9dac53eb88ba87a318b8a7606a86f3c43dca"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-011.jpg",
+        "sha256": "5409d46fd404060c11f993ade6f9a1023fc5fc48fe844f2325996fcf87e6a3ab"
+      }
+    },
+    {
+      "input_group": 12,
+      "partitions": [
+        [
+          "SSM1263",
+          "SSM1265"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same early front, crew cab, fender searchlight, blue roof beacons and broad two-section cabinet body. Wheel finish/white graphics differ; wheel geometry not independently measured.",
+      "prototype": "GAZ-53A ATs-30-106A",
+      "actual_source_photos": [
+        {
+          "article": "SSM1263",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1263-official-photo.jpeg",
+          "sha256": "b54b89cfec3f0810bf7a85dc8b5294e41d4479b3569ad35f075b48a095245017"
+        },
+        {
+          "article": "SSM1265",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1265-official-photo.jpeg",
+          "sha256": "bb8374fcca3715565d66f1db691e92cf1746741fafed53f79941d175bf766886"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-012.jpg",
+        "sha256": "0a79bb30a3a3638bb157721f52b2d3b23a07accd3ed5b6ba72cad3c138e03c6d"
+      }
+    },
+    {
+      "input_group": 13,
+      "partitions": [
+        [
+          "SSM1438",
+          "SSM1439"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same 4x4 PMG19 crew/cabinet body, fender searchlight, roof ladders and round side wheels. White stripe/door inscription/whitewall finish differ.",
+      "prototype": "GAZ-63 PMG-19",
+      "actual_source_photos": [
+        {
+          "article": "SSM1438",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1438-official-photo.jpg",
+          "sha256": "cb0c034a9de80d224387d2c6eca06e0ae94f593e9f3648c9db7079ce06b9f4cc"
+        },
+        {
+          "article": "SSM1439",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1439-official-photo.jpg",
+          "sha256": "1db6833340261974b17abdee14ba6863e62f2e970061c27cb0112ddf4da9a813"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-013.jpg",
+        "sha256": "1b0f169fe85c7738fc8c64f53fabfec89406d1c89d50ad61ba248554f4a7a156"
+      }
+    },
+    {
+      "input_group": 14,
+      "partitions": [
+        [
+          "SSM1186"
+        ],
+        [
+          "SSM1192"
+        ]
+      ],
+      "status": "SPLIT_BODY",
+      "facts": "Ordinary high open flatbed versus closed military van with front roof equipment and side windows.",
+      "prototype": "GAZ-66",
+      "actual_source_photos": [
+        {
+          "article": "SSM1186",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1186.jpg",
+          "sha256": "f73fa2053904aa8703348050b2298997f840f5675cc0e12b507bf9b6d55b6349"
+        },
+        {
+          "article": "SSM1192",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1192-official-photo.jpeg",
+          "sha256": "6058c98ec4fe459df918a91ec8f0dbfe30a9add44577b580bcd2ca4fdfac315d"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-014.jpg",
+        "sha256": "09cbb297682ab15e6f159bb280ebdc675ca0d286f4da9026e0b300dfe7ec6ded"
+      }
+    },
+    {
+      "input_group": 15,
+      "partitions": [
+        [
+          "SSM1199",
+          "SSM1200",
+          "SSM1201"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same GAZ66 fire tanker body with cab roof marker cones, long roof ladder/hoses and low side cabinets. Paint/stripes/door print/wheel finish differ.",
+      "prototype": "GAZ-66 ATs-30",
+      "actual_source_photos": [
+        {
+          "article": "SSM1199",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1199-official-photo.jpeg",
+          "sha256": "11fec9962e2f95c9f34ee306792e1d576830c8f9065ceba7f9d0fbbdd542e48c"
+        },
+        {
+          "article": "SSM1200",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1200-official-photo.jpg",
+          "sha256": "cbf27fb12b76dda76bb93e68f18e68fe960dcb039a35aaec6d46423e16804b23"
+        },
+        {
+          "article": "SSM1201",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1201-official-photo.jpeg",
+          "sha256": "bb6a14a9a707ee878304f66a989db7fdf309c34f8ce61101031a9d3ac9618083"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-015.jpg",
+        "sha256": "b373582eb5359fc568e884feeb8cc480d7a7522870f2785ebd38af7091105da0"
+      }
+    },
+    {
+      "input_group": 16,
+      "partitions": [
+        [
+          "SSM1195",
+          "SSM1196"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same open-sided bed, elevated drilling mast/brace geometry and cab roof marker cones. Emergency colour/print differs.",
+      "prototype": "GAZ-66 BM-302",
+      "actual_source_photos": [
+        {
+          "article": "SSM1195",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1195-official-photo.jpeg",
+          "sha256": "e1c7029196f1db1d93258c7c0129efe46f97087a736c5dafc7e9e2d358d5b581"
+        },
+        {
+          "article": "SSM1196",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1196-official-photo.jpeg",
+          "sha256": "7fd5220d8c4df7db33b70fa34ced6ead66a1b35e5da810f9d8d5fe5fa1899d67"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-016.jpg",
+        "sha256": "267dc625a27dcd978577bc8479cb9411a9ce17e083db5a7f2df59963ea53e836"
+      }
+    },
+    {
+      "input_group": 17,
+      "partitions": [
+        [
+          "SSM1193",
+          "SSM1194"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same tall box with overcab projection/side window row and matching lower storage panels. Dental versus fire-command print differs, no visible extra external medical/fire hardware. Blinds/interior not claimed identical.",
+      "prototype": "GAZ-66 KSP-2001",
+      "actual_source_photos": [
+        {
+          "article": "SSM1193",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1193-official-photo.jpeg",
+          "sha256": "9db98e2f089bca9c415b63678cda10189a647ae817b906d2b45613547ff8f12b"
+        },
+        {
+          "article": "SSM1194",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1194-official-photo.jpeg",
+          "sha256": "c627a26c80b21324fd1210cd1470b1666b63596788d740aada08fb556b1ec9a2"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-017.jpg",
+        "sha256": "95c4a358df37ea5d1d6a84ec684b951355f7b734500b25d45270cf6afd04f190"
+      }
+    },
+    {
+      "input_group": 18,
+      "partitions": [
+        [
+          "SSM1189",
+          "SSM1190"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same one-side-window radio body, twin tall antennas and large rounded rectangular antenna frame plus small roof rods. Fire versus military print/colour differs.",
+      "prototype": "GAZ-66 KShM R-142N",
+      "actual_source_photos": [
+        {
+          "article": "SSM1189",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1189-official-photo.jpeg",
+          "sha256": "8e392be12fca4bc9d20909ca3c6fe0cca060d57d2fc174e5cdfa392023b17ed9"
+        },
+        {
+          "article": "SSM1190",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1190-official-photo.jpeg",
+          "sha256": "9296d02876a0171710562e5b2555afae2f6365719d27c5def88f9d7035a2c7fa"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-018.jpg",
+        "sha256": "2da543d0e08bfb0b5fa55fb614a920c5f5a93e1568146558d8d7bb9728ce4874"
+      }
+    },
+    {
+      "input_group": 19,
+      "partitions": [
+        [
+          "SSM1197",
+          "SSM1198"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Both1000px originals individually checked: same4-window crewbody, overcab rounded projection, roofhatch and A-pillar spotlight. Front white rectangles1198 are flat printed stripes, no added roof fixture. No physical body difference observed, route/fire inscription only.",
+      "prototype": "GAZ-66 Vakhta",
+      "actual_source_photos": [
+        {
+          "article": "SSM1197",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1197-official-photo.jpeg",
+          "sha256": "e9e05df816c0a79361d405083754a606141f4f3df45a636900f645de360100a8"
+        },
+        {
+          "article": "SSM1198",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1198-official-photo.jpeg",
+          "sha256": "deb6e412f0f63d2e07ff37b5eb6e836341d4836e6589f1d2b32720893928fdf1"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-019.jpg",
+        "sha256": "204757b8d8818d0957d311e966b4790a0d269ba84ba9b8322f2ce2465444193e"
+      },
+      "review_level": "BOTH_FULL_SOURCE_PHOTOS_INDIVIDUALLY_VIEWED"
+    },
+    {
+      "input_group": 20,
+      "partitions": [
+        [
+          "SSM1464",
+          "SSM1465"
+        ],
+        [
+          "SSM1466"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_CANVAS_VS_TIPPER",
+      "facts": "1464/1465 share same 4x2 plain IFA cab and tall canvas;1466 is low dump body, no canvas.",
+      "prototype": "IFA W50L",
+      "actual_source_photos": [
+        {
+          "article": "SSM1464",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1464-official-photo.jpg",
+          "sha256": "e0fb85cc50a6abb697283fca1079423e23b9e2358c895cf7065a96a36709ce05"
+        },
+        {
+          "article": "SSM1465",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1465-official-photo.jpg",
+          "sha256": "5e8fdd08cb5f47dc0b274d35ac70b188e5a105d6c05d1d426f0bab59bf523c76"
+        },
+        {
+          "article": "SSM1466",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1466-official-photo.jpg",
+          "sha256": "8ab669f25b387937552197952e51061247a1e8165ea3989760040ee1874efcce"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-020.jpg",
+        "sha256": "20a646f6700baa417db5ccd8d8c9c9325fdc85568ef97b6a49a944812b455835"
+      }
+    },
+    {
+      "input_group": 21,
+      "partitions": [
+        [
+          "SSM1467"
+        ],
+        [
+          "SSM1468"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_CANVAS_VS_TIPPER",
+      "facts": "Both W50LA4x4, but canvas bed versus open tipper rear body.",
+      "prototype": "IFA W50LA",
+      "actual_source_photos": [
+        {
+          "article": "SSM1467",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1467-official-photo.jpg",
+          "sha256": "e8e34765d6a705931a3147cb25894a4570e90f4288d8aded19c12349bbb84f7d"
+        },
+        {
+          "article": "SSM1468",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1468-official-photo.jpg",
+          "sha256": "4c30ce6e1222976fe83a84c7c769012673c83688bdb02cafce35b3ef31dec6ef"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-021.jpg",
+        "sha256": "d578a1dbf4b0a21a83c97158f9bc2e9fa83df7687b9d347953c5476ad120fff2"
+      }
+    },
+    {
+      "input_group": 22,
+      "partitions": [
+        [
+          "SSM1290"
+        ],
+        [
+          "SSM1291"
+        ]
+      ],
+      "status": "SPLIT_TWO_VS_FOUR_HEADLAMPS",
+      "facts": "1290 two main lamps;1291 has paired main lamps, four total, in a widened fascia. Colour is not the split basis.",
+      "prototype": "KAZ-608 Kolhida",
+      "actual_source_photos": [
+        {
+          "article": "SSM1290",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1290.jpg",
+          "sha256": "7b6257de7e2d15dcfc0ed9614a54d98232ff4296bb22a957d0d5a26897768238"
+        },
+        {
+          "article": "SSM1291",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1291.jpg",
+          "sha256": "3f5288af8867463408e167ac3f9c9d8b4703a5d7afce30452144ec8270d44f93"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-022.jpg",
+        "sha256": "7e71a9fb9b391bb7b63597ebd4c71823d54d78c62a686c630d033462458266d9"
+      }
+    },
+    {
+      "input_group": 23,
+      "partitions": [
+        [
+          "SSM1234"
+        ],
+        [
+          "SSM1237"
+        ],
+        [
+          "SSM1315",
+          "SSM1316"
+        ]
+      ],
+      "status": "SPLIT_CAB_FRONT_AND_CANVAS",
+      "facts": "1234 older cab fascia/open flatbed;1237 facelift fascia/open flatbed;1315/1316 facelift/fullcanvas. Last pair matching visible canvas/cab/equipment; EMERCOM graphics requires root adoption.",
+      "prototype": "KamAZ-43118",
+      "actual_source_photos": [
+        {
+          "article": "SSM1234",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1234-official-photo.jpeg",
+          "sha256": "9138fb45681e3e025971bfd3424944860dec7a0c4108acdc610fd368fe1ccd8a"
+        },
+        {
+          "article": "SSM1237",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1237-official-photo.jpeg",
+          "sha256": "8740e220efa90867934d1167cb6a960ede5a6e7ea4be167ea5e74ec73185502c"
+        },
+        {
+          "article": "SSM1315",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1315-official-photo.jpeg",
+          "sha256": "6b379a5ece19f27f57b6397216c549d2e762ac7327a2efcf3ee5ce8df22a82c8"
+        },
+        {
+          "article": "SSM1316",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1316-official-photo.jpg",
+          "sha256": "8d7269506dc30c8d2e6d5a9819bd60c35b0a25976ae803e6b54d58813186c66e"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-023.jpg",
+        "sha256": "11ae6ce0704392e26ce741b05a81851cc17f69e07231b9f096ec0efe372b4441"
+      }
+    },
+    {
+      "input_group": 24,
+      "partitions": [
+        [
+          "SSM1241",
+          "SSM1302"
+        ],
+        [
+          "SSM1243"
+        ]
+      ],
+      "status": "SPLIT_CANVAS_VS_OPEN",
+      "facts": "1241/1302 same older Mustang front,4x4 shortbed/fullcanvas, roofmarkers and round A-pillar spotlight housing visible in full-size photos. Camouflage/fixture paint differs.1243 facelift open bed separate. Full first and third photos individually checked to avoid mistaking pale painted spotlight housing for missing equipment.",
+      "prototype": "KamAZ-43502 Mustang",
+      "actual_source_photos": [
+        {
+          "article": "SSM1241",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1241-official-photo.jpeg",
+          "sha256": "f587dbff35af449558be6aa31ab09e21be02cb035d270b9ebd002af3381d72cb"
+        },
+        {
+          "article": "SSM1243",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1243-official-photo.jpeg",
+          "sha256": "032673d2b79001087f7520250789b6836ced258d6b3c0ce3870f8833dc6f10fa"
+        },
+        {
+          "article": "SSM1302",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1302-official-photo.jpg",
+          "sha256": "3ba931fb173c406c45b06759fa8b21619fb5d8cc713d4db9a5f4631cead0bc3f"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-024.jpg",
+        "sha256": "b73b5e4d04ed34500f892e10caaaad2ff28eb3bc468921ef5d66574fce179f46"
+      }
+    },
+    {
+      "input_group": 25,
+      "partitions": [
+        [
+          "SSM1242",
+          "SSM1317"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Matching facelift 44108 cab/front bumper,6x6 tractor chassis and tall rear-cab air intake; paint differs.",
+      "prototype": "KamAZ-44108",
+      "actual_source_photos": [
+        {
+          "article": "SSM1242",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1242-official-photo.jpeg",
+          "sha256": "3d7a0f2d9e6f03813190c9e652922dca32772a526a9672abdce2765dfc4adddb"
+        },
+        {
+          "article": "SSM1317",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1317-official-photo.jpeg",
+          "sha256": "f28f4985a4c68bb0e56a9c4b14fad0183902adb072c02634386b372ee1eaa518"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-025.jpg",
+        "sha256": "f29165f4713cd6d07f767cc7b74c2ea41226a5fcbcb27f7a6036c5c47933c91d"
+      }
+    },
+    {
+      "input_group": 26,
+      "partitions": [
+        [
+          "SSM1279"
+        ],
+        [
+          "SSM1280"
+        ],
+        [
+          "SSM1281",
+          "SSM1282"
+        ]
+      ],
+      "status": "SPLIT_CANVAS_OPEN_CONTAINER",
+      "facts": "Canvas/openbed/container must not collapse.1281/1282 actual full-size originals independently checked: matching older cab fascia, vertical mushroom intake,6x4 chassis and ribbed20-foot container; printed Russian Post/merchant marks only.",
+      "prototype": "KamAZ-53212",
+      "actual_source_photos": [
+        {
+          "article": "SSM1279",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1279-official-photo.jpeg",
+          "sha256": "a283d3af76a0dc92d66961da919388e6bbaa3b1d908b744efb9d3cfec8163b2a"
+        },
+        {
+          "article": "SSM1280",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1280-official-photo.jpeg",
+          "sha256": "6910e45fb10209eb02cd5320e7ac8907bc3178312c586f8fcc72f9070b71946e"
+        },
+        {
+          "article": "SSM1281",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1281-official-photo.jpeg",
+          "sha256": "38832e066822cef32142ee4cb35cccff64b8bfd1433a6f8804496bc271aa272c"
+        },
+        {
+          "article": "SSM1282",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1282-official-photo.jpeg",
+          "sha256": "1da71164035de8374ac348e67eb3798a49ba9992b9225ea2fb26fe9cb0e759e5"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-026.jpg",
+        "sha256": "dbfae9443440c5e1a493e56230d3ab22ac5bcb5782c49c781ea97338ed8ff05e"
+      }
+    },
+    {
+      "input_group": 27,
+      "partitions": [
+        [
+          "SSM1244",
+          "SSM1303"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Both full-size photos individually inspected: same6x6 Mustang fullcanvas, roofmarkers and round A-pillar spotlight, tank/step layout; camouflage differs. A dark lens exists on both, not missing fixture.",
+      "prototype": "KamAZ-53501 Mustang",
+      "actual_source_photos": [
+        {
+          "article": "SSM1244",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1244-official-photo.jpeg",
+          "sha256": "c516269b10876c149fe0575f910c51b4f7295d2c9d3e031312cdc6176074d88b"
+        },
+        {
+          "article": "SSM1303",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1303-official-photo.jpg",
+          "sha256": "695e854682ce83122d3506601f8a1cc7bec519e8595ed9efcd3ff1d8bb039817"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-027.jpg",
+        "sha256": "8c18e6d8b79908a19cfef1133c4c5f7813690b32228ef1a1c8c670e8118a0075"
+      }
+    },
+    {
+      "input_group": 28,
+      "partitions": [
+        [
+          "SSM1455",
+          "SSM1456"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same EO3532 excavator upper cab/boom/bucket/truck mounting, same three-axle KAMAZ front; paint only.",
+      "prototype": "KamAZ-5511 EO-3532",
+      "actual_source_photos": [
+        {
+          "article": "SSM1455",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1455-official-photo.jpg",
+          "sha256": "0f5955bc7a8017185b350ba06ce951ef5a55f24f6bb346dac90886152aee67d7"
+        },
+        {
+          "article": "SSM1456",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1456-official-photo.jpg",
+          "sha256": "ab894b9e068a30b7a72af59442f29db018d52418834c73ae28b15f5a65b0f4dc"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-028.jpg",
+        "sha256": "f26572660666e345f23dec02eb91ffd4819aad1db02c2ae094812da662af06f0"
+      }
+    },
+    {
+      "input_group": 29,
+      "partitions": [
+        [
+          "SSM1240",
+          "SSM1304"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same8x8 Mustang fullcanvas shape and cab roof/A-pillar hardware; camouflage/colours differ.",
+      "prototype": "KamAZ-6350 Mustang",
+      "actual_source_photos": [
+        {
+          "article": "SSM1240",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1240-official-photo.jpeg",
+          "sha256": "335d7175f824ff37229525fe87e5926534b74ac02a281ff2fa20f29343c1f17b"
+        },
+        {
+          "article": "SSM1304",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1304-official-photo.jpg",
+          "sha256": "d1a7ea0b8e9c0af195b2a89bf6aaab5cbc8df7ffcd47dc35fdb68d56c30f4d93"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-029.jpg",
+        "sha256": "ab5b6c5249b8e718c261a3c411fc7247b3bdb514e053768b3719270f8170f6c0"
+      }
+    },
+    {
+      "input_group": 30,
+      "partitions": [
+        [
+          "SSM1248"
+        ],
+        [
+          "SSM1249"
+        ]
+      ],
+      "status": "SPLIT_ROOF_SPOILER",
+      "facts": "1248 tall physical roof spoiler and sunvisor versus1249 plain roof; not print-only.",
+      "prototype": "KamAZ-6460",
+      "actual_source_photos": [
+        {
+          "article": "SSM1248",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1248-official-photo.jpeg",
+          "sha256": "698456634407cde1d37312aa592e3a45e88385ed5c131380ea194ad9998b0b3e"
+        },
+        {
+          "article": "SSM1249",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1249-official-photo.jpeg",
+          "sha256": "0c4741d046f424c6fb7db0149e4a244213197e8f5a6b90f2b49f932f6351590b"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-030.jpg",
+        "sha256": "63479284146104f5df2eac5c69a2e2d7c0b9de2c37fbb50a947a982b1a2d3198"
+      }
+    },
+    {
+      "input_group": 31,
+      "partitions": [
+        [
+          "SSM1202"
+        ],
+        [
+          "SSM1210"
+        ],
+        [
+          "SSM1314"
+        ]
+      ],
+      "status": "SPLIT_FACELIFT_FRONT",
+      "facts": "1202 and1210 full-size photos individually checked: same earlier vehicle fascia/dump hardware, but1202 visibly has a row of small hanging triangular decorations across inside upper windscreen, absent1210. Owner waived colour, not all physical ornaments; keep separate conservatively until root expressly adopts omitting this interior decoration.1314 later fascia remains separate. This is a planning separation, not assertion a new image must be generated now.",
+      "prototype": "KamAZ-65115",
+      "actual_source_photos": [
+        {
+          "article": "SSM1202",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1202-official-photo.jpeg",
+          "sha256": "2274cd67a8a626aa1f73f4b3f7f39448a6b1cab1c354aecc9d995f44d53cabcf"
+        },
+        {
+          "article": "SSM1210",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1210-official-photo.jpeg",
+          "sha256": "81a0956c76b73ba8e31d65b007bf15b5d8f4fe07fe19453e67906bab359aa3bc"
+        },
+        {
+          "article": "SSM1314",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1314-official-photo.jpeg",
+          "sha256": "42b8d341779c15b68cf5fa44e332c5274860d657cf61a534522762ce956fc88b"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-031.jpg",
+        "sha256": "b668f7701e1e7649e648577af3531435f942a8443de63cbcb48547e396c4badb"
+      },
+      "possible_further_editorial_merge": {
+        "articles": [
+          "SSM1202",
+          "SSM1210"
+        ],
+        "reason": "Matching vehicle body/equipment except interior hanging decorative bunting. Root may separately interpret base_vehicle omission; no automatic current adoption."
+      },
+      "review_level": "FIRST_TWO_FULL_SOURCE_PHOTOS_INDIVIDUALLY_VIEWED"
+    },
+    {
+      "input_group": 32,
+      "partitions": [
+        [
+          "SSM1245"
+        ],
+        [
+          "SSM1246",
+          "SSM1318"
+        ],
+        [
+          "SSM1319"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA_AND_CANVAS",
+      "facts": "Full-size1245/1246/1318 checked:1245 older horizontally barred grille/bumper;1246/1318 matching newer small two-opening centre grille and matching tallcanvas/side rail hardware.1319 openbed and older front separate.",
+      "prototype": "KamAZ-65117",
+      "actual_source_photos": [
+        {
+          "article": "SSM1245",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1245-official-photo.jpeg",
+          "sha256": "820d923cebf7b082949c854facbee2abc55579fed2f70c052a24eec0ea73eb1b"
+        },
+        {
+          "article": "SSM1246",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1246-official-photo.jpeg",
+          "sha256": "6375161dc2e13795b219808c2d61b05c2ad75ef62e5a92fe7e1f7593610ac5d1"
+        },
+        {
+          "article": "SSM1318",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1318-official-photo.jpg",
+          "sha256": "42ad6615ffff2652839a983c2f7cf115fadff232959939abe31a08fc1329f706"
+        },
+        {
+          "article": "SSM1319",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1319-official-photo.jpeg",
+          "sha256": "c033985749e734d08ee6985fe78ac82bfb047c7f859976ba362318ba57b253b0"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-032.jpg",
+        "sha256": "d3b4d9ba102e6d667640487c128e5fc5e7e01184084be69e95c3c9971516f30c"
+      }
+    },
+    {
+      "input_group": 33,
+      "partitions": [
+        [
+          "SSM1250"
+        ],
+        [
+          "SSM1251"
+        ]
+      ],
+      "status": "SPLIT_FACELIFT_FRONT",
+      "facts": "1250 later small central opening/large bumper cladding versus1251 earlier front grille and bumper.",
+      "prototype": "KamAZ-6520",
+      "actual_source_photos": [
+        {
+          "article": "SSM1250",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1250-official-photo.jpeg",
+          "sha256": "7a78f4d2b0b32c6075eaa9c2d69a7b8fef62166855ea893bf41def545c002501"
+        },
+        {
+          "article": "SSM1251",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1251-official-photo.jpeg",
+          "sha256": "3e7e2461d6e31de7d59d9b726950379a40e66cc12924fba8276d0bd029729a36"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-033.jpg",
+        "sha256": "eff664ecc6f878b58b03972a148e29eec1f16ed3403413b37a2858dfe8133e8d"
+      }
+    },
+    {
+      "input_group": 34,
+      "partitions": [
+        [
+          "SSM1252"
+        ],
+        [
+          "SSM1253"
+        ]
+      ],
+      "status": "SPLIT_DUMP_BODY_CONFIGURATION",
+      "facts": "Blue1252 and khaki1253 have visibly different dump upper-edge/front-shield profiles and side panel geometry; do not collapse by6522 name.",
+      "prototype": "KamAZ-6522",
+      "actual_source_photos": [
+        {
+          "article": "SSM1252",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1252-official-photo.jpeg",
+          "sha256": "7a09bcb3fdda57c2fe8f0957f77951473c84876625480234846f2810387ac722"
+        },
+        {
+          "article": "SSM1253",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1253-official-photo.jpeg",
+          "sha256": "856b2205b9663dbf60eac565dcd11adae7ed694105e9a1e73b8c904076fabd67"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-034.jpg",
+        "sha256": "0cea8cb3f666f13bb8920273ece234a51b6678758305c91967374b8b402ef70a"
+      }
+    },
+    {
+      "input_group": 35,
+      "partitions": [
+        [
+          "SSM1254",
+          "SSM1255"
+        ],
+        [
+          "SSM1606"
+        ]
+      ],
+      "status": "SPLIT_REAR_CAB_EQUIPMENT_CONSERVATIVELY",
+      "facts": "1254/1255 match visible roofbeacons, rear-cab upright box/winch carrier and tractor chassis; graphics/paint differ.1606 lacks comparably visible upright rear-cab winch carrier; retain separate pending exact opposite-angle evidence. This is conservative separation, not an assertion of unseen absence.",
+      "prototype": "KamAZ-65225",
+      "actual_source_photos": [
+        {
+          "article": "SSM1254",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1254-official-photo.jpeg",
+          "sha256": "b6a65bdaab2dcabf70fd7775e0ed1882f8b111d2ca3305cfc373821c647df6d0"
+        },
+        {
+          "article": "SSM1255",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1255-official-photo.jpeg",
+          "sha256": "cd2da7282080b5c84c3ee985234128a0793d4c0de4fd6bf4af363babe8db6a9e"
+        },
+        {
+          "article": "SSM1606",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1606-actual-photo.jpg",
+          "sha256": "4f227e83ef8cc561875c510088204c5b7f1c5ee1bbac1c0cd9048c670e7a0895"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-035.jpg",
+        "sha256": "aea7bc3dc27a0413ae5328dc38e3676a0b83968a0eaeb2cd2a310f2fc14691a4"
+      }
+    },
+    {
+      "input_group": 36,
+      "partitions": [
+        [
+          "SSM1238",
+          "SSM1664"
+        ],
+        [
+          "SSM1239"
+        ]
+      ],
+      "status": "SPLIT_FRONT_FASCIA",
+      "facts": "All three full originals individually checked after initial contact comparison: RED1238 and BLUE1664 have the same earlier three-horizontal-bar fascia and older layered bumper/apertures; YELLOW1239 has later small two-opening grille, different bumper cladding and upper mirror extension. Blue1664 printed cab stripes may be omitted only under root graphics interpretation. Initial contact-based allocation of1664 to1239 is corrected, not retained as final.",
+      "prototype": "KamAZ-6540",
+      "actual_source_photos": [
+        {
+          "article": "SSM1238",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1238-official-photo.jpeg",
+          "sha256": "c1e9b6734d871f9431d994eba276b05a649cdf13fdce0f81ec3c49979fd01c82"
+        },
+        {
+          "article": "SSM1239",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1239-official-photo.jpeg",
+          "sha256": "1f6529daf98912334b286492bba070383ff8ab8cf24cd0bb4861617c70179d15"
+        },
+        {
+          "article": "SSM1664",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM1664-actual-photo.jpg",
+          "sha256": "ae4b164ee67a1b94c465c2a4328206b32fae7dc5c081c1e6a3a23a37c227df12"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-036.jpg",
+        "sha256": "1ccda504b681b16f8504a2fa79adf8e0246498770147e0a327e8b6191f8f0dad"
+      },
+      "review_level": "ALL_THREE_FULL_NATIVE_SOURCE_PHOTOS_INDIVIDUALLY_VIEWED"
+    },
+    {
+      "input_group": 37,
+      "partitions": [
+        [
+          "SSM1382"
+        ],
+        [
+          "SSM1384"
+        ]
+      ],
+      "status": "SPLIT_CANVAS_AND_FRONT",
+      "facts": "1382 canvas coveredbed older cab;1384 openbed later fascia.",
+      "prototype": "KamAZ-6560",
+      "actual_source_photos": [
+        {
+          "article": "SSM1382",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1382-official-photo.jpg",
+          "sha256": "2c14d8c5226f60060b942725ecef77a3a7a7f4b269693a7c81aaac770ec133e3"
+        },
+        {
+          "article": "SSM1384",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1384-official-photo.jpg",
+          "sha256": "d3d5ac64737b21096094138ab3d622ef606637618149d7be4c7934ec8b7a2e6b"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-037.jpg",
+        "sha256": "70299f01fce10d790bdb1ff7d881435be2526a172a062ef817c9bfc36fa8ad2f"
+      }
+    },
+    {
+      "input_group": 38,
+      "partitions": [
+        [
+          "SSM1448",
+          "SSM1449"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same airport firecrew cab, frontal/roof water monitors, roofhose fittings and rear cabinet body. Airport/number/door graphics differ; no clear extra equipment visible.",
+      "prototype": "KamAZ-6560 AA-13/60",
+      "actual_source_photos": [
+        {
+          "article": "SSM1448",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1448-official-photo.jpg",
+          "sha256": "f49989084c9625d2782f6f95ec875d9e0356998554b186d2e1c449e488612ef6"
+        },
+        {
+          "article": "SSM1449",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1449-official-photo.jpg",
+          "sha256": "da81ea6f1dbb6e4957a64768d696bd6b69e9a169fe56c494f9a8316c0ddc2947"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-038.jpg",
+        "sha256": "f7a2e3c2f51c25c878b1de39ee98c3bdd8c71380ec176c8cb6fb421c3db9f485"
+      }
+    },
+    {
+      "input_group": 39,
+      "partitions": [
+        [
+          "SSM1385",
+          "SSM1386",
+          "SSM1387"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "All three1000px originals individually inspected: matching older Mustang cab, A-pillar spotlight, bumper apertures, rear-cab equipment, weapon/platform and radar. White paint initially gives a false different-bumper impression; full photos show matching outline. Articulated equipment pose not a separate physical release geometry assertion.",
+      "prototype": "KamAZ-6560 Pantsir-S1",
+      "actual_source_photos": [
+        {
+          "article": "SSM1385",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1385-official-photo.jpg",
+          "sha256": "19d7e87dfff772138baea57c27b7b095822d753a8f6515dd850ae9d578de91f0"
+        },
+        {
+          "article": "SSM1386",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1386-official-photo.jpg",
+          "sha256": "62b57e091dcb293cabec75d3b63a5494438f5e8bcf75b3de8f85b6088dd61340"
+        },
+        {
+          "article": "SSM1387",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1387-official-photo.jpg",
+          "sha256": "12317eb267cf2c9071efcbacf1ea2ca232ba875cf6f6b479886d12d3afb831ac"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-039.jpg",
+        "sha256": "36d0f6171ab56843bef5c26303edf6ae1eba53f61aa33809094075a3d9934997"
+      }
+    },
+    {
+      "input_group": 40,
+      "partitions": [
+        [
+          "SSM1321"
+        ],
+        [
+          "SSM1322"
+        ]
+      ],
+      "status": "SPLIT_CANVAS",
+      "facts": "1321 canvas coveredcargo bed;1322 openbed emergency livery.",
+      "prototype": "KrAZ-214",
+      "actual_source_photos": [
+        {
+          "article": "SSM1321",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1321-official-photo.jpeg",
+          "sha256": "89376733757ca305c0c7a15cefe32575db2b7a88134c4130bce543a2f51c9bb8"
+        },
+        {
+          "article": "SSM1322",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1322-official-photo.jpeg",
+          "sha256": "26cfec5ea809f4616d6c9007524b5fdfb4a7c69fccda80a0d7b84a7d49731067"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-040.jpg",
+        "sha256": "490d8fc33f39a6e25b51143b2566f41de1575ca70eedd43d44bdff820cd34556"
+      }
+    },
+    {
+      "input_group": 41,
+      "partitions": [
+        [
+          "SSM1181",
+          "SSM1182"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same KrAZ255B three-axle offroad dump body, front grille/clearance rods, spare/carrier and cab-side extinguisher. Door print and wheel/body paint differ.",
+      "prototype": "KrAZ-255B",
+      "actual_source_photos": [
+        {
+          "article": "SSM1181",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1181-official-photo.jpeg",
+          "sha256": "2ca2908dc1955062276ebe1caa411100657af697416d61ea847f1239095b742f"
+        },
+        {
+          "article": "SSM1182",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1182-official-photo.jpeg",
+          "sha256": "8d73386a65e075318a9460dc89e06428baa5fed81ddb5bfe614bae3292b50f85"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-041.jpg",
+        "sha256": "03d791631eb6719ba2ddb5d73642162deb24cb44283a691eb3482e7d439d0dad"
+      }
+    },
+    {
+      "input_group": 42,
+      "partitions": [
+        [
+          "SSM1178",
+          "SSM1179",
+          "SSM1180"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same255B cab/chassis, oval tanker, centrally located ladder/topbox and sidepipes; fire versus fuel print and whitewall finish differ. No visible added bluebeacon in fire1180.",
+      "prototype": "KrAZ-255B ATs-8.5",
+      "actual_source_photos": [
+        {
+          "article": "SSM1178",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1178-official-photo.jpeg",
+          "sha256": "8e3088b71dd5434c8960e73034484a776afbb7ea9fb6d94438976ad97d979643"
+        },
+        {
+          "article": "SSM1179",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1179-official-photo.jpeg",
+          "sha256": "031750a35b14819399edad1b7dd94dd035d048e8431746ca95f10f126699c0bc"
+        },
+        {
+          "article": "SSM1180",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1180-official-photo.jpeg",
+          "sha256": "140d54cf1d79228e191b5ef7fe0abc4bc9d75cb4310325f1b1db1c72bbd3b403"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-042.jpg",
+        "sha256": "98574d2f64e406300581d102e683c27855b2b5e6d52bc24752beb6a1aa0301ee"
+      }
+    },
+    {
+      "input_group": 43,
+      "partitions": [
+        [
+          "SSM1183",
+          "SSM1184",
+          "SSM1185"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same KrAZ255B front/spare carrier, KS3575 crane cab/boom/hook/outtrigger hardware, no clear equipment difference; crane/body colours differ.",
+      "prototype": "KrAZ-255B KS-3575",
+      "actual_source_photos": [
+        {
+          "article": "SSM1183",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1183-official-photo.jpeg",
+          "sha256": "5049a5b9e8bb75c595b5b69a47df041f69586ccfa0b90bbc096133af7d9a2572"
+        },
+        {
+          "article": "SSM1184",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1184-official-photo.jpeg",
+          "sha256": "50d6adf3f6fa4d6f040eebc58b59a589fbc41f4ae786b983bb53d824de8f7092"
+        },
+        {
+          "article": "SSM1185",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1185-official-photo.jpeg",
+          "sha256": "5cc73d5a4b7c1dc8ae33d81b0594a8ee7d9c11333f2b01f5b7b84b6de6e6f4a8"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-043.jpg",
+        "sha256": "d281f066e356287aee5b099894993c0480f995a63fc9dcd1a54d0767c8ddee61"
+      }
+    },
+    {
+      "input_group": 44,
+      "partitions": [
+        [
+          "SSM1025",
+          "SSM1033",
+          "SSM1035"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Matching older KrAZ256B cab/bonnet lamp platform, long clearance rods, ordinary dumpbody shield/side ribs and road tyres. Paint only visible difference.",
+      "prototype": "KrAZ-256B",
+      "actual_source_photos": [
+        {
+          "article": "SSM1025",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1025-official-photo.jpeg",
+          "sha256": "3c1b0601227f9da1326b57c9e2b6e345eb744cb99712c90f87b8bda63ce8391e"
+        },
+        {
+          "article": "SSM1033",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1033-official-photo.jpeg",
+          "sha256": "8c90ce2effdc50e1cdd1232ec39cc92a4031a6e5c22a1ce6c8531d73b4eb2dba"
+        },
+        {
+          "article": "SSM1035",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1035-official-photo.jpeg",
+          "sha256": "f2b5ac68556c4c474b96e053bf760aebe7f85f0d91fb5a63611d807944cf0f7f"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-044.jpg",
+        "sha256": "fc977aa8cd72a88ac7ad8ca271ae009e20b9446295132d8daeb0946c1ea7c128"
+      }
+    },
+    {
+      "input_group": 45,
+      "partitions": [
+        [
+          "SSM1086",
+          "SSM1087"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same later256B1 cab, lamp platform, long clearance rods, road tyres and dump body. Door print/paint differs.",
+      "prototype": "KrAZ-256B1",
+      "actual_source_photos": [
+        {
+          "article": "SSM1086",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1086-official-photo.jpeg",
+          "sha256": "585fc2b1b9993216a6a18c07f05cd4d5d6ac51dbdd07cc8939f242780e36d869"
+        },
+        {
+          "article": "SSM1087",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1087-official-photo.jpeg",
+          "sha256": "5d344a22d3c8026ccdb10aedfbf06d22cc395b9e30be7c8df1baf0eb243ca4ed"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-045.jpg",
+        "sha256": "9b1c1dec0c853ef0d1b532747e621ec09cf36b24298943d1460fa4ecee54dee3"
+      }
+    },
+    {
+      "input_group": 46,
+      "partitions": [
+        [
+          "SSM1393",
+          "SSM1394"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same257 cab and KS4561 latticeboom/cranehouse/rigging/outtrigger body; paint only.",
+      "prototype": "KrAZ-257 KS-4561",
+      "actual_source_photos": [
+        {
+          "article": "SSM1393",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1393-official-photo.jpg",
+          "sha256": "443dadb4c2701c8ef7857b194b5e635c6878240d00233f2c5186367cef03ec3d"
+        },
+        {
+          "article": "SSM1394",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1394-official-photo.jpg",
+          "sha256": "ddd4535b15ccc6fe7c670a35cc8d85b91c403e369235bee7e286539107f3cd49"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-046.jpg",
+        "sha256": "a24eeccf6f8956c7717e2315de00ea1a25b395812782e9ac6d42b4ff377435f2"
+      }
+    },
+    {
+      "input_group": 47,
+      "partitions": [
+        [
+          "SSM1070",
+          "SSM1071"
+        ],
+        [
+          "SSM1148"
+        ],
+        [
+          "SSM1149"
+        ]
+      ],
+      "status": "SPLIT_FLATBED_AND_CONTAINER_EQUIPMENT",
+      "facts": "1070/1071 ordinary emptybed pair matching cab,roadtyres,carrier geometry; colour/door print only.1148 single20foot container on bare platform;1149 two smaller containers carried inside an ordinarybed. Do not substitute empty truck for containers.",
+      "prototype": "KrAZ-257B1",
+      "actual_source_photos": [
+        {
+          "article": "SSM1070",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1070.jpg",
+          "sha256": "a07d0725efddc20c935fb98875e7e21097ca84ca0aebd7e169e69e1abf3aa8b7"
+        },
+        {
+          "article": "SSM1071",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1071.jpg",
+          "sha256": "be144650fdc29d8eb2510cc2b4fcee84186e5d8683f3af1217b6f6a382a44b9e"
+        },
+        {
+          "article": "SSM1148",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1148-official-photo.jpeg",
+          "sha256": "a9c5430ba2a236f6fd364a573b09677d9182adab10d7b8c907dd2981120e3d54"
+        },
+        {
+          "article": "SSM1149",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1149-official-photo.jpeg",
+          "sha256": "807a43d3b1e81ef4e08e1ca1083e9c5e96b371cd5b640ebd692bd20e3572c96e"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-047.jpg",
+        "sha256": "27832db6adef205e0d91009a0bcb9ef0754c64794b1efad8b3f9558602ea1403"
+      }
+    },
+    {
+      "input_group": 48,
+      "partitions": [
+        [
+          "SSM7026",
+          "SSM7027"
+        ]
+      ],
+      "status": "VISIBLE_BODY_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+      "facts": "Same KrAZ258 two-axle-rear tractor, three-axle TZ22 oval tank trailer, front bumper/pipe/topmanhole outline. Aeroflot inscription/striping/wheel paint differs; no extra physical roofsign visible.",
+      "prototype": "KrAZ-258 with TZ-22 tanker semitrailer",
+      "actual_source_photos": [
+        {
+          "article": "SSM7026",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7026-official-photo.jpeg",
+          "sha256": "785f11743bf71d9d2baae501bb432dea5db1251b74430947aade89047ca4ff1e"
+        },
+        {
+          "article": "SSM7027",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM7027-official-photo.jpeg",
+          "sha256": "afd29e268b90b51ab42097c0a539ef4d32f4c807d4fe8d34d7d0c0f6fdb6c5d6"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-048.jpg",
+        "sha256": "f0ea89952c3eadaea1a105b931889b48a01020640339851f05cf61af0063a416"
+      }
+    },
+    {
+      "input_group": 49,
+      "partitions": [
+        [
+          "SSM1323"
+        ],
+        [
+          "SSM1324"
+        ]
+      ],
+      "status": "SPLIT_FACELIFT_FASCIA",
+      "facts": "Different KrAZ260 bonnet/front grille/fender lamp integration between earlier and faceliftcab. Same fullcanvas name insufficient.",
+      "prototype": "KrAZ-260",
+      "actual_source_photos": [
+        {
+          "article": "SSM1323",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1323-official-photo.jpeg",
+          "sha256": "c6fbaa664ee3cc3c6c08d5eba2df77e1457aa946e78730e07251edca244fad9f"
+        },
+        {
+          "article": "SSM1324",
+          "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1324-official-photo.jpeg",
+          "sha256": "b61b85140cc3440e945755f8a1911cc0fe3644ac07fc77caf20e9312d1d52e87"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-049.jpg",
+        "sha256": "5d5e19db4f952bd0db90e8d1d7c42cfa97e236df4b2e156adade2010a0a54799"
+      }
+    },
+    {
+      "input_group": 50,
+      "partitions": [
+        [
+          "SSM4017",
+          "SSM4027"
+        ]
+      ],
+      "status": "SAME_VISIBLE_BODY_PAINT_ONLY",
+      "facts": "Same Kurgan3976 bonnet/front grille, sideglazing/entrydoor,roofhatches and mirrorarms; army versus suburban paint only visible difference. Opposite-side/rear/interior unseen and not asserted identical.",
+      "prototype": "Kurgan-3976",
+      "actual_source_photos": [
+        {
+          "article": "SSM4017",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM4017-actual-photo.jpg",
+          "sha256": "eb152794aeffeed9acb8058192e44e49b647fc417c2e3e37b9846678986a0819"
+        },
+        {
+          "article": "SSM4027",
+          "path": "work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM4027-actual-photo.jpg",
+          "sha256": "3958b0d31d16445225c56047fc754630c90f5c4732bde5ebd70f8dd73d9abc88"
+        }
+      ],
+      "viewed_contact": {
+        "path": "work/ssm-pilot-20261127/future-image-group-audit/ANALYSIS-ONLY-prototype-group-050.jpg",
+        "sha256": "4b7331a94ddb80dfaca845d05bd5f521c97b10b3786879df9378cb573e2c872c"
+      }
+    }
+  ],
+  "at_utc": "2026-11-27T09:18:37.100818+00:00",
+  "reviewed_contact_count": 50,
+  "source_cards": 119,
+  "proposed_master_slots": 80,
+  "explicit_uncertainty": [
+    {
+      "article": "SSM1606",
+      "input_group": 35,
+      "handling": "Conservative separate slot; comparative rear-cab opposite-angle equipment not proven. Not an assertion of absent hidden winch."
+    }
+  ],
+  "count_limit": "Conservative future planning slots, not absolute minimum, not imagegen calls, not authorization to generate.",
+  "prior_receipt": {
+    "path": "media-agent-groups01-50-review-v2.json",
+    "sha256": "90ea21bc0b71444b2cbe9f45a74ac66dfd9513cdca01adccf0d8271a8cdf0fbd"
+  },
+  "correction_chronology": "Group36 corrected inV2 by full-size fascia comparison. V3 additionally conservatively splits1202/1210 for visible interior decorative bunting; default slots80 until root explicit omission adoption."
+}

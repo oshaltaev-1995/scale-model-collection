@@ -1,0 +1,47 @@
+{
+  "schema": "SSM_FUTURE_IMAGE_POLICY_ADOPTION_V1",
+  "at_utc": "2026-11-27T09:39:32.516202+00:00",
+  "status": "ROOT_ADOPTED_CONSERVATIVE_EDITORIAL_PLANNING_ONLY",
+  "recorded_by": "Audit agent recording explicit root instruction, not an Owner production witness.",
+  "owner_explicit_policy": "Ignore image paint colour; preserve actual miniature facts on each separate release card.",
+  "root_editorial_interpretation": "Matching visible body/cab/equipment partitions may share base_vehicle illustrations while omitting printed graphics and the purely decorative interior bunting in1202/1210. This interpretation is not a new owner statement naming every service livery.",
+  "physical_gates": "Do not merge different exterior body/cab/lamps/canopy/spoiler/beacon/roofsign/equipment. Unseen surfaces are not asserted identical.",
+  "explicit_override": {
+    "input_group": 31,
+    "partitions": [
+      [
+        "SSM1202",
+        "SSM1210"
+      ],
+      [
+        "SSM1314"
+      ]
+    ],
+    "reason": "Root explicitly permits omission of decorative interior bunting; remaining visible vehicle body/equipment matches."
+  },
+  "uncertain_possible_merges_kept_separate": [
+    53,
+    54,
+    60
+  ],
+  "review_inputs": [
+    {
+      "path": "future-image-group-audit/media-agent-groups01-50-review-v3.json",
+      "sha256": "33f83eafdd1c1f5f54dc7abe33872ad2744a20886ea70c660c3a732121d67197"
+    },
+    {
+      "path": "future-image-group-audit/source-agent-groups51-95-review.json",
+      "sha256": "dde35ae73214dcdb1f0a67d095255253e4f8491eaab21b6dc7b85401077f3814"
+    },
+    {
+      "path": "future-image-group-audit/groups96-123-independent-review.json",
+      "sha256": "f80714995ca65b247d0e7d511a987a45f5dbd47be2d7aaacfa41fbbbd4ab6707"
+    }
+  ],
+  "no_generation_or_publication_authorization": true,
+  "generation_calls": 0,
+  "current_published_media_scope_unchanged": {
+    "target_count": 3,
+    "unique_native_originals": 2
+  }
+}

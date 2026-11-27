@@ -1,0 +1,85 @@
+{
+  "schema": "SSM_PRODUCTION_SUMMARY_V1",
+  "state": "COMPLETE_PRODUCTION_PUBLIC_SCOPE_VERIFIED",
+  "ledger_sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+  "frozen_input_ledger_sha256": "d600d845b02faa4b9b3b3ec54269d4979b668cc020960cc463f9e36e9c89e02b",
+  "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+  "source_counts": {
+    "master": 554,
+    "road": 525,
+    "published": 524,
+    "HOLD": 1,
+    "out_of_scope": 29
+  },
+  "factory_articles": 474,
+  "null_articles": 50,
+  "null_brands": 60,
+  "media": {
+    "SSM1026": {
+      "article": "SSM1026",
+      "target_item_id": "41ede761-5406-45bf-a6ad-14123e04519b",
+      "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+      "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+      "source_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "state": "published",
+      "media_id": "7ab40aba-7b61-5625-808e-1b7887c1a346",
+      "selection_fingerprint": "9b2527e61978ffb07ebbbdf40917a8a88c8c92c013a4310124a53fc03d2346e9",
+      "publication_fingerprint": "2d5a547bf849626cd8f6d364a7e3ece4ea47063a40662163981b6cbef8bb5a40",
+      "original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "actual_owner_original_sha_witness": true
+    },
+    "SSM1054": {
+      "article": "SSM1054",
+      "target_item_id": "7e846b8c-ebd6-4853-85cd-29e19ae6e6c9",
+      "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+      "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+      "source_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "state": "published",
+      "media_id": "6600ae03-254d-5c29-b36d-05ea6aab0284",
+      "selection_fingerprint": "41e983141fc945cc3564228af1599a264428e41fc9f47c7ef3944c0c9cfe19f8",
+      "publication_fingerprint": "8b8357fe3df34a33f706fa76b119db5e985a3e19c657d34833cab1505898d5d7",
+      "original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "actual_owner_original_sha_witness": true
+    },
+    "SSM1174": {
+      "article": "SSM1174",
+      "target_item_id": "59903541-aaba-41e3-af97-8b4fa441aea3",
+      "source_item_id": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+      "source_media_id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+      "source_original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "state": "published",
+      "media_id": "3b72b427-4c94-5a92-b593-b4494c3c7678",
+      "selection_fingerprint": "e1e9d5bc658ce8d1a16b550ad208546cd902243c1ab63b0fc8a1de4c1fa13efa",
+      "publication_fingerprint": "890a461c4d1ee186dc927f4c5c92438ed59db9b9f87ba4ee884f8b6433c636ac",
+      "original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "actual_owner_original_sha_witness": true
+    }
+  },
+  "native_master_checks": [
+    {
+      "source_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "bytes": 849188,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    },
+    {
+      "source_original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "bytes": 1476399,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    }
+  ],
+  "generation_calls": 0,
+  "code_deployment": false,
+  "direct_database_mutation": false
+}

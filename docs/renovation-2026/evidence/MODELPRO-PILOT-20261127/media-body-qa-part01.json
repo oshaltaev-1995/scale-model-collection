@@ -1,0 +1,354 @@
+{
+  "schema": "MODELPRO_FINITE_BODY_QA_PART01_V1",
+  "status": "CLOSED_LOCAL_SUBSET_NOT_ROOT_ADOPTION",
+  "at_utc": "2026-11-27T22:17:01.631158+00:00",
+  "baseline_sha256": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+  "native_trace_pool_sha256": "bf3c5369ab80f156adbadf9f74cf6f65b5440d519c69b24541ddd99549d7d6e0",
+  "rows": [
+    {
+      "candidate_id": "modelpro-0008mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Target early front has large lamps above small lower markers. Both viewed serial130 native issue05 and52 have large lamps below upper markers; weathering is irrelevant.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0008mp-official-66144-photo01.native",
+          "sha256": "6b8a190bc5263fc420c4b1531ff0d7cf01a48fa685edd6d4a4fcb9b5d3c6c6bb",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/zil-130-bortovoy-so-sledami-ekspluatacii-66144",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "issue-05-v1-1c93e8bda01e.png",
+            "original_path_string_sha256": "335d9f0dc88978b3a6eaeff3c82bd8fcf07d2004d703e91e113bd53a9e6febc5",
+            "absolute_path_omitted": true
+          },
+          "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+          "full_viewed": true
+        },
+        {
+          "path": {
+            "local_provenance_basename": "52-master-v1.png",
+            "original_path_string_sha256": "533a3a034ed259292954370c4a4b5c626a6f4f528cc5c7f23a3a258222f6af75",
+            "absolute_path_omitted": true
+          },
+          "sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0013mp",
+      "verdict": "ROOT_BODY_EQUIPMENT_REVIEW_NO_REUSE",
+      "reason": "Rounded157 cab,3axles and ordinary open platform broadly fit. Root FULL deferred due exposed target winch/stepped bumper versus continuous native front and underbody box/tank difference. No assertion of absent hidden winch/function.",
+      "target_photos_full_viewed": [
+        {
+          "path": "hold-research/modelpro-0013mp-UR-PHOTO01.native",
+          "sha256": "5a7e359f664c36aeb0e6a3bd3df5ad31dd050ca76c65310947823019ad8fcf11",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "source_url": "https://uraligrushka.ru/kollektsionnye-modeli/gruzovye-avtomobili/kollektsionnaya-masshtabnaya-model-1-43-bortovoj-gruzovik-6kh6-zil-157k-so-sledami-ekspluatatsii-modelpro-detail",
+          "role": "FACTS_ONLY_NOT_ASSET"
+        },
+        {
+          "path": "hold-research/modelpro-0013mp-UR-PHOTO02.native",
+          "sha256": "f54a8b9b32194fd6ea77b38be7581aee4d1fcf53f507037c4e22c6fcb70c6d13",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "source_url": "https://uraligrushka.ru/kollektsionnye-modeli/gruzovye-avtomobili/kollektsionnaya-masshtabnaya-model-1-43-bortovoj-gruzovik-6kh6-zil-157k-so-sledami-ekspluatatsii-modelpro-detail",
+          "role": "FACTS_ONLY_NOT_ASSET"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "issue-06-v3-076725cb8eaa.png",
+            "original_path_string_sha256": "13393c097b9af8fd84a3383d3c6dd6e10df3a853cd9985a9b340b7b5fb7650ee",
+            "absolute_path_omitted": true
+          },
+          "sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0016mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Target VAREM body has separate paired small side windows. Native74 has continuous large side glazing and different broad single rear tyre depiction. Same chassis name does not establish body/undercarriage equivalence.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0016mp-official-68070-photo01.native",
+          "sha256": "77165959207371ed72a1070cf3c0d6654f454a7bda970994c261cc6eabc53c10",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/kung-varem-tehpomoshch-151-so-sledami-ekspluatacii-68070",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "74-master-v1.png",
+            "original_path_string_sha256": "918f63de5bd835589554eae43b0efba246294a339dbe0e2d979da0e3505839fc",
+            "absolute_path_omitted": true
+          },
+          "sha256": "11fc650d590e874f050f5c6005cbcbc7be238241b9a3f3784aeac20fa046789a",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0020mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Target mobile kitchen has roof chimneys/vents, forward external storage and large open service hatch exposing cooking equipment. Ordinary KUNG41 lacks those visible kitchen features and has different body shape.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0020mp-official-69082-photo01.native",
+          "sha256": "e2db3f234ac19ae4fedc98862391cda754b48716037ddfdf1bfb1800bcbf6691",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/peredvizhnaya-avtomobilnaya-kuhnya-pak-170-157-s-intererom-69082",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "41-master-v1.png",
+            "original_path_string_sha256": "f4e37ee4ee9488405de90866fe1f1c7792d0a76e9188d8f95593e7ea8a8cd354",
+            "absolute_path_omitted": true
+          },
+          "sha256": "56c628f0624755f5c1fd8502a383e4ee0201e0de40f5b551d416b5b99a4cf124",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0096mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Actual angular experimental red/white cab, rectangular front lamps and canvas platform differ from ordinary rounded serial130 cab/front/open flatbed.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0096mp-official-78462-photo01.native",
+          "sha256": "41a5616c1b77919514f833f1f7d87c2da5c6b9f7d35b77eaef65c2b54f820f3b",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/zil-130g-opytnyy-78462",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "issue-05-v1-1c93e8bda01e.png",
+            "original_path_string_sha256": "335d9f0dc88978b3a6eaeff3c82bd8fcf07d2004d703e91e113bd53a9e6febc5",
+            "absolute_path_omitted": true
+          },
+          "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+          "full_viewed": true
+        },
+        {
+          "path": {
+            "local_provenance_basename": "52-master-v1.png",
+            "original_path_string_sha256": "533a3a034ed259292954370c4a4b5c626a6f4f528cc5c7f23a3a258222f6af75",
+            "absolute_path_omitted": true
+          },
+          "sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0106mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Weathered execution of angular experimental130G cab/canvas body; ordinary serial130 natives are different physical configuration.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0106mp-official-79856-photo01.native",
+          "sha256": "31e7e29c114d8ea727de6c050db1ac69cd091ad011b0ba91935609dceca09aa1",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/zil-130g-opytnyy-so-sledami-ekspluatacii-79856",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "issue-05-v1-1c93e8bda01e.png",
+            "original_path_string_sha256": "335d9f0dc88978b3a6eaeff3c82bd8fcf07d2004d703e91e113bd53a9e6febc5",
+            "absolute_path_omitted": true
+          },
+          "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+          "full_viewed": true
+        },
+        {
+          "path": {
+            "local_provenance_basename": "52-master-v1.png",
+            "original_path_string_sha256": "533a3a034ed259292954370c4a4b5c626a6f4f528cc5c7f23a3a258222f6af75",
+            "absolute_path_omitted": true
+          },
+          "sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0190mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Target130GMD has squarer bonnet and wide horizontal-bar front grille. Retained52/issue05 depict older rounded serial cab/front; not paint-only.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0190mp-official-102393-photo01.native",
+          "sha256": "74984ed3143b3acd15e75f055c4a5bc546abd293b4183cdc7108cef1d6bd4a6c",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/zil-130gmd-bortovoy-102393",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "issue-05-v1-1c93e8bda01e.png",
+            "original_path_string_sha256": "335d9f0dc88978b3a6eaeff3c82bd8fcf07d2004d703e91e113bd53a9e6febc5",
+            "absolute_path_omitted": true
+          },
+          "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+          "full_viewed": true
+        },
+        {
+          "path": {
+            "local_provenance_basename": "52-master-v1.png",
+            "original_path_string_sha256": "533a3a034ed259292954370c4a4b5c626a6f4f528cc5c7f23a3a258222f6af75",
+            "absolute_path_omitted": true
+          },
+          "sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0200mp",
+      "verdict": "METADATA_AND_TARGET_FULL_WRONG_PROTOTYPE_BODY",
+      "reason": "Actual Gorky66A is a bonneted experimental truck with winch and high open bed. Current GAZ66 family leads depict serial cabover configuration, not this cab/bonnet.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0200mp-official-109153-photo01.native",
+          "sha256": "9aaad37534eea5edff8099727a4d21cac316edb7fa8a64f6aeb0dab3ada048da",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/gorkiy-66a-109153",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0166mp",
+      "verdict": "METADATA_AND_TARGET_FULL_FALSE_NUMERIC_FAMILY_HIT",
+      "reason": "Actual Skoda100.860 is a bus. Current Skoda100 image is a passenger sedan; shared number100 is not prototype identity.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0166mp-official-91529-photo01.native",
+          "sha256": "03d6ed785a7550931fdcbb8a790512cbbb952d7cff27a0384f2b23e879b414b0",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/skoda-100860-91529",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0235mp",
+      "verdict": "METADATA_AND_TARGET_FULL_WRONG_BODY",
+      "reason": "Actual5301NS is a high-roof integral enclosed van with roof hatch and side glazing. Current ordinary5301 flatbed source cannot represent this body.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0235mp-official-115306-photo01.native",
+          "sha256": "6176e8aa534e6d48548ea0c7b3868ecae01e74efef8ed8e380b070bd640263d0",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/zil-5301ns-115306",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [],
+      "approved_reuse": false
+    },
+    {
+      "candidate_id": "modelpro-0249mp",
+      "verdict": "REJECT_THIS_NATIVE_PAIR",
+      "reason": "Target bread van has integrated high over-cab body/front with sloped upper glazing. Frozen-food62 native has separate ordinary low cab and refrigerated box with large front cooling unit; body and equipment differ.",
+      "target_photos_full_viewed": [
+        {
+          "path": "normal-source-facts-only/modelpro-0249mp-official-117967-photo01.native",
+          "sha256": "ce57b8e46f286a3ea56f03645ed1bd10d61b9b39ce356cdf3e09d5e28125f77b",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "product_url": "https://ritmonexx.ru/product/avtofurgon-hleb-51-117967",
+          "role": "FIRST_OBSERVED_OFFICIAL_PRODUCT_PHOTO"
+        }
+      ],
+      "native_full_viewed": [
+        {
+          "path": {
+            "local_provenance_basename": "62-master-v1.png",
+            "original_path_string_sha256": "5edc1e2f1e7f7711d12b7af01faf25cd191cf537fe12f53a3c9ae4b39cfa42c6",
+            "absolute_path_omitted": true
+          },
+          "sha256": "4fec248593ab16f17df017b62ab8e4fc1d87e86b1abafdc13f2551cdd314820e",
+          "full_viewed": true
+        }
+      ],
+      "approved_reuse": false
+    }
+  ],
+  "distinct_retained_natives_full_viewed": 6,
+  "target_candidates_full_viewed": 11,
+  "root0013_review": {
+    "file": "root-full-native-0013-review.json",
+    "sha256": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19"
+  },
+  "limits": "Only listed pairs/views assessed. Other family leads can be rejected by explicit body/prototype mismatch without a claim that all62 donors or all1362 current illustrations were visually compared. Source photos facts only, never assets or generator input.",
+  "production_mutations": false,
+  "generation_calls": 0,
+  "transformations": 0
+}

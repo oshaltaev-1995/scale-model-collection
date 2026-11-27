@@ -1,0 +1,128 @@
+{
+  "schema": "MODELPRO_SOURCE_AGENT_FINAL_IMAGE_QUEUE_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_BOUNDED_FINAL_283_ACTUAL_UUIDS_ZERO_MEDIA_NO_NETWORK",
+  "at_utc": "2026-11-27T22:36:52.902536+00:00",
+  "input_sha256": {
+    "existing-media-audit-final.json": "e358f8bd09e37e1b8a7a586ef0b8ea419648b77b585f4af4cf2f3588c275d968",
+    "image-needed-queue.csv": "88829364032cce7b85c8a2ef49d19d23b81b8898138037afc23c93678a801952",
+    "future-image-group-mapping.json": "db63770f4dc92dcd511c47503a9bbfb4067d117a4e2499edf5aba6415a65d8c8",
+    "image-needed-queue-validation.json": "9e3f13ad36a4a7e1e04c4f528e933277788c829f55669a08af4c9baca112744c",
+    "sealed-final-fields.json": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+    "root-final-source-disposition.json": "b8fc6ef6eb7ca173406230f3bbb2aee44492cbd82c3cc6ce5e7e46cb4df56fe5",
+    "owner-final-readback.json": "f0c9ecc3af2b94b2018eb2d00e316d927aaa3dda413d8851d1fad1308fb03f73",
+    "production-mutation-ledger.json": "585b617aefeab2873f05f1b66dd9f30c61c6dc92cee9fdf4d404b8a65aa75d42",
+    "source284-final-factual-review.json": "03c15817e1f8b960f9faaf88c70ef4fa73aff73f8c5050579180afb61909ed9d"
+  },
+  "checks_passed": 21,
+  "checks": [
+    {
+      "check": "exact final requested output pins",
+      "PASS": true
+    },
+    {
+      "check": "all 283 sealed cards exactly present in audit queue groups ledger Owner mapping",
+      "PASS": true
+    },
+    {
+      "check": "no duplicate candidate rows or actual UUIDs",
+      "PASS": true
+    },
+    {
+      "check": "exact source-record crosswalk for all cards",
+      "PASS": true
+    },
+    {
+      "check": "audit has exact all 283 by19 sealed fields",
+      "PASS": true
+    },
+    {
+      "check": "queue exact source fields and actual Owner/ledger UUIDs",
+      "PASS": true
+    },
+    {
+      "check": "source 284 contains 282 CREATE plus two excluded HOLD",
+      "PASS": true
+    },
+    {
+      "check": "actual ledger confirms zero new media and no generation",
+      "PASS": true
+    },
+    {
+      "check": "all 283 are exact zero-media complement",
+      "PASS": true
+    },
+    {
+      "check": "283 conservative singleton groups exact candidate and UUID partition",
+      "PASS": true
+    },
+    {
+      "check": "queue group IDs match mapping",
+      "PASS": true
+    },
+    {
+      "check": "282 planning plus only ZIL157K 0013 body-equipment review",
+      "PASS": true
+    },
+    {
+      "check": "Ikarus211 two- and four-lamp executions protected separately",
+      "PASS": true
+    },
+    {
+      "check": "one boat source maps two protected actual cards not two factory SKU",
+      "PASS": true
+    },
+    {
+      "check": "all 310 selected factual photo references rehashed and belong to reviewed source evidence",
+      "PASS": true
+    },
+    {
+      "check": "Owner readback all published no mismatch all actual UUIDs",
+      "PASS": true
+    },
+    {
+      "check": "independently reconstructed Owner19 projection hash matches both witnesses",
+      "PASS": true
+    },
+    {
+      "check": "all audit/group/validation current input pins exact",
+      "PASS": true
+    },
+    {
+      "check": "validation output pins and boolean checks exact",
+      "PASS": true
+    },
+    {
+      "check": "all three summaries agree 283 zero media zero unbound",
+      "PASS": true
+    },
+    {
+      "check": "UTF8 LF and no absolute home path or generation permission in queue outputs",
+      "PASS": true
+    }
+  ],
+  "counts": {
+    "source_groups": 284,
+    "CREATE_source_groups": 282,
+    "HOLD_source_groups": 2,
+    "actual_published_cards": 283,
+    "actual_new_media": 0,
+    "image_gaps": 283,
+    "conservative_singleton_groups": 283,
+    "future_planning": 282,
+    "body_equipment_review": 1,
+    "selected_photo_references_rehashed": 310,
+    "selected_distinct_paths_rehashed": 310,
+    "selected_distinct_photo_SHA": 310
+  },
+  "independently_recomputed_Owner19_sha256": "3163b9f09643e54c3e08a5b847bbd3abe5b830c9da3460de198c09c22d28f6b1",
+  "limitations": [
+    "Only exact final283 cohort/field/source/UUID/group complement and selected factual photo bytes were checked.",
+    "No repeated source HTTP or full global native/body visual audit. No claim all1362 images were personally compared.",
+    "283 singleton planning positions are conservative future work, not minimum generator calls or generation permission.",
+    "Owner receipt proves actual readback; this review does not assert anonymous NET PASS before parent final verification."
+  ],
+  "network_requests": 0,
+  "production_mutations": false,
+  "source_or_queue_files_changed": false,
+  "generation_calls": 0
+}

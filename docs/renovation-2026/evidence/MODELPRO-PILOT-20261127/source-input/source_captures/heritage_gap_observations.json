@@ -1,0 +1,112 @@
+[
+  {
+    "article_raw": "0013MP",
+    "title_raw": "ЗИЛ-157К бортовой (со следами эксплуатации), зеленый",
+    "scale_raw": "1:43",
+    "source_url": "https://unomag.ru/index.php?keyword=%D0%97%D0%98%D0%9B&page=7&route=product%2Fsearch",
+    "source_title": "ModelPro — ЗИЛ-157К бортовой (со следами эксплуатации), зеленый",
+    "source_domain": "unomag.ru",
+    "capture_method": "search_index_catalogue_row",
+    "evidence_text": "0013MP | ЗИЛ-157К бортовой (со следами эксплуатации), зеленый | ModelPro | 1:43",
+    "notes": "Самостоятельная строка ModelPro, не смешанная с соседними SSM/AVD. Прямое открытие: 403. 0008MP в официальном JSON — ЗИЛ-130; 0011MP у Model-Car — 133ГЯ; это другие прототипы.",
+    "web_ref": "turn696617270search0"
+  },
+  {
+    "article_raw": "MP0013",
+    "title_raw": "Бортовой грузовик 6х6 ЗиЛ-157К со следами эксплуатации",
+    "scale_raw": "1:43",
+    "source_url": "https://uraligrushka.ru/kollektsionnye-modeli/gruzovye-avtomobili/kollektsionnaya-masshtabnaya-model-1-43-bortovoj-gruzovik-6kh6-zil-157k-so-sledami-ekspluatatsii-modelpro-detail",
+    "source_title": "ModelPro — Бортовой грузовик 6х6 ЗиЛ-157К со следами эксплуатации",
+    "source_domain": "uraligrushka.ru",
+    "capture_method": "web_click_product_detail",
+    "evidence_text": "MP0013 | Бортовой грузовик 6х6 ЗиЛ-157К со следами эксплуатации | ModelPro | 1:43",
+    "notes": "Код модели буквально MP0013, магазинный артикул 2233; зеленые кабина и кузов. Возможная перестановка префикса в записи 0013MP, отдельный выпуск не создавать. Маркировка коробки не проверена.",
+    "web_ref": "turn696617270view1",
+    "related_article_hint": "0013MP"
+  },
+  {
+    "article_raw": "0022MP",
+    "title_raw": "Шнекороторный Болотоход ЗИЛ-4904",
+    "scale_raw": "1:43",
+    "source_url": "https://unomag.ru/index.php?keyword=%D0%97%D0%98%D0%9B&page=7&route=product%2Fsearch",
+    "source_title": "ModelPro — Шнекороторный Болотоход ЗИЛ-4904",
+    "source_domain": "unomag.ru",
+    "capture_method": "search_index_catalogue_row",
+    "evidence_text": "0022MP | Шнекороторный Болотоход ЗИЛ-4904 | ModelPro | 1:43",
+    "notes": "Строка содержит 1:43, 0022MP / ModelPro, граница соседних товаров ясная. Это единственный найденный источник; отдельная карточка, коробка и факт выпуска не проверены. HOLD.",
+    "web_ref": "turn696617270search0"
+  },
+  {
+    "article_raw": "0104mp",
+    "title_raw": "Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice",
+    "scale_raw": "1:43",
+    "source_url": "https://ftp.uraligrushka.ru/kollektsionnye-modeli/gruzovye-avtomobili/kollektsionnaya-masshtabnaya-model-1-43-pozharnyj-avtomobil-c5-a1koda-liaz-101-860-cas-25k-modelpro-detail",
+    "source_title": "ModelPro — Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice",
+    "source_domain": "uraligrushka.ru",
+    "capture_method": "search_index_product_detail",
+    "evidence_text": "0104mp | Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice | ModelPro | 1:43",
+    "notes": "Код модели 0104mp, магазинный артикул 2849. Красные кабина и надстройка; металл, пластик и смола. Фраза «в продаже с 2020» — заявление магазина. Поддомены ftp/smtp не считать независимыми источниками.",
+    "web_ref": "turn773032720search0"
+  },
+  {
+    "article_raw": "0104MP",
+    "title_raw": "Пожарный автомобиль Skoda LIAZ 101.860 CAS 25K Hasici, красный",
+    "scale_raw": "1:43",
+    "source_url": "https://unomag.ru/index.php?keyword=SKODA&page=39&route=product%2Fsearch",
+    "source_title": "ModelPro — Пожарный автомобиль Skoda LIAZ 101.860 CAS 25K Hasici, красный",
+    "source_domain": "unomag.ru",
+    "capture_method": "search_index_catalogue_row",
+    "evidence_text": "0104MP | Пожарный автомобиль Skoda LIAZ 101.860 CAS 25K Hasici, красный | ModelPro | 1:43",
+    "notes": "Отдельная строка 0104MP / ModelPro; соседняя 1452AVD явно обозначена как сборный набор того же прототипа. Это отдельный бренд и предмет.",
+    "web_ref": "turn773032720search5"
+  },
+  {
+    "article_raw": "0123MP",
+    "title_raw": "Ikarus 211 (1970)",
+    "scale_raw": "1:43",
+    "source_url": "https://radiator.ks.ua/ua/brand/id/353",
+    "source_title": "ModelPro — Ikarus 211 (1970)",
+    "source_domain": "radiator.ks.ua",
+    "capture_method": "search_index_catalogue_row",
+    "evidence_text": "0123MP | Ikarus 211 (1970) | ModelPro | 1:43",
+    "notes": "Заявлены ModelPro, 1:43, упаковка-бокс. 1970 в названии относится к прототипу; это не дата выпуска миниатюры. Цвет не указан.",
+    "web_ref": "turn163781608search2"
+  },
+  {
+    "article_raw": "S06-0123MP",
+    "title_raw": "Ikarus 211 1:43 - Model Pro",
+    "scale_raw": "1:43",
+    "source_url": "https://www.automodels.cz/zbozi/ikarus-211-1-43-model-pro/",
+    "source_title": "ModelPro — Ikarus 211 1:43 - Model Pro",
+    "source_domain": "automodels.cz",
+    "capture_method": "web_open_product_detail",
+    "evidence_text": "S06-0123MP | Ikarus 211 1:43 - Model Pro | ModelPro | 1:43",
+    "notes": "Kód S06-0123MP записан буквально; bílá/modrá означает белый/синий; пластиковый бокс. S06 — часть магазинного кода. Отдельный выпуск не создавать.",
+    "web_ref": "turn696617270view0",
+    "related_article_hint": "0123MP"
+  },
+  {
+    "article_raw": "0123MP",
+    "title_raw": "Ikarus 211 - Niebieski/Biały - Model Pro 1:43",
+    "scale_raw": "1:43",
+    "source_url": "https://allegro.pl/produkt/ikarus-211-niebieski-bialy-model-pro-1-43-c663a194-9e34-47ee-a5e4-5220a7ba8fe4",
+    "source_title": "ModelPro — Ikarus 211 - Niebieski/Biały - Model Pro 1:43",
+    "source_domain": "allegro.pl",
+    "capture_method": "search_index_marketplace_detail",
+    "evidence_text": "0123MP | Ikarus 211 - Niebieski/Biały - Model Pro 1:43 | ModelPro | 1:43",
+    "notes": "Kod producenta 0123MP; сине-белый. Сведения маркетплейса не равны проверке заводской маркировки; происхождение листинга может совпадать с чешскими продавцами. Не сливать автоматически с 0289MP, 0122MP или 0169MP.",
+    "web_ref": "turn913976247search6"
+  },
+  {
+    "article_raw": "0026MP",
+    "title_raw": "Вездеход-амфибия 132П, хаки со следами эксплуатации",
+    "scale_raw": "1:43",
+    "source_url": "https://bechet.su/modelpro/",
+    "source_title": "ModelPro — Вездеход-амфибия 132П, хаки со следами эксплуатации",
+    "source_domain": "bechet.su",
+    "capture_method": "search_index_catalogue_row",
+    "evidence_text": "0026MP | Вездеход-амфибия 132П, хаки со следами эксплуатации | ModelPro | 1:43",
+    "notes": "0026MP у Бечет заявлен со следами эксплуатации; Ritmonexx называет просто ЗИЛ-132П. Не делать вывод о тенте из умолчания; для 0044MP Uraligrushka прямо указывает коричневый тент.",
+    "web_ref": "turn354835007search7"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "schema": "MODELPRO_ROOT_FINAL_MEDIA_ADOPTIONS_V1",
+  "status": "ROOT_ADOPTED_EXPLICIT_ZERO_EXISTING_IMAGES",
+  "at_utc": "2026-11-27T22:22:51.694177+00:00",
+  "adoptions": {},
+  "full_0013_review_sha256": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19",
+  "peer_subset_review_sha256": "e8847a897fa09a33cab98af76bb2bbb9a1a81fa4e75a0c435fdbd85ba92038e3",
+  "metadata_or_provenance_coverage_not_visual_approval": true,
+  "generation_calls": 0,
+  "new_generation_allowed": false
+}

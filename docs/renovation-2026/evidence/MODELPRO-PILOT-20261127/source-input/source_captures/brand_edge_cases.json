@@ -1,0 +1,160 @@
+{
+  "captured_at": "2026-11-22",
+  "brand": {
+    "canonical": "ModelPro",
+    "aliases_for_search": [
+      "Model Pro",
+      "MODEL PRO",
+      "МоделПро"
+    ],
+    "rule": "Самостоятельный catalogue brand; не менять на SSM/AVD/MODIMIO только из общего продавца или одинакового прототипа.",
+    "official_site": "https://modelpro.su/",
+    "retailer_link_proof": "https://modelpro.su/where-buy.html",
+    "current_corporate_scope": "Сайт рекламирует заказные партии масштабов1:43/1:50/1:18; это не перечень серийных MP-выпусков.",
+    "first_release_year": "Не установлено первичным свидетельством; магазины заявляют2018, в основной каталог дату начала не подставлять."
+  },
+  "source_capture": {
+    "catalog_page": "https://modelpro.su/catalog.html",
+    "page_js": "https://modelpro.su/js/scripts.min.js",
+    "public_catalog_endpoint": "https://modelpro.su/data/catalog.json",
+    "generated_at_in_source": "2026-04-23T11:40:45.766Z",
+    "raw_records": 263,
+    "unique_article_raw": 262,
+    "scale_1_43_records": 261,
+    "scale_empty_records": 2,
+    "source_group": "modelpro_ritmonexx",
+    "independence_note": "Каталог бренда содержит id,URL и изображения Ritmonexx; не считать двумя независимыми подтверждениями."
+  },
+  "code_cases": [
+    {
+      "codes": [
+        "0002MP"
+      ],
+      "issue": "Две продуктовые записи43003 и66616: ПЛМВихрь-23Р/подставка vsвёсла/ПЛМВихрь. Код не уникальный идентификатор физического варианта. HOLD склейки; сохранить обе записи."
+    },
+    {
+      "codes": [
+        "0001.MP",
+        "0001MP",
+        "0005MP"
+      ],
+      "issue": "Официальный JSON сохраняет0001.MP для Д-455 и0001MP для жёлто-синего. Магазины именуют жёлто-синий0005MP. Не удалять точку и не склеивать автоматически."
+    },
+    {
+      "codes": [
+        "0105MP",
+        "0105.1MP"
+      ],
+      "issue": "АСП-15 со следами vsКАМАЗ-54901. Разные товары, .1 значимо. Model-car относит54901 к0105MP; конфликт источников."
+    },
+    {
+      "codes": [
+        "0100MP",
+        "0100MP-2"
+      ],
+      "issue": "ГПИ-72 со следами vsЗИЛ-130 бытовка model-car; не считать-2 заводским вариантомГПИ."
+    },
+    {
+      "codes": [
+        "0243МР",
+        "0228МР",
+        "0227МР"
+      ],
+      "issue": "Кириллический суффикс сохранён в JSON. Можно сравнивать латинизированным ключом, rawне исправлять."
+    },
+    {
+      "codes": [
+        "0229MP",
+        "0254MP"
+      ],
+      "issue": "В официальном JSON пустой scale; требуется другая карточка для заполнения."
+    }
+  ],
+  "merchant_identifiers": [
+    {
+      "pattern": "DEF-<article>-<n>",
+      "example": "DEF-0247MP-6",
+      "rule": "Уценённый экземпляр; не отдельный заводской выпуск. Подтверждается заголовком Уценка и Внимание!Модель уценена!",
+      "url": "https://ritmonexx.ru/catalog?availability=all&catalog_category_id=399&manufacturer_id%5B%5D=467"
+    },
+    {
+      "pattern": "uz<article>",
+      "example": "uz0107MP;uz0053MP",
+      "rule": "Магазин model-car прямо пишет Уценка!; не новые выпуски.",
+      "url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10"
+    },
+    {
+      "pattern": "<article>-X1",
+      "example": "0074MP-X1",
+      "rule": "Unomagб/у частная коллекция.",
+      "url": "https://unomag.ru/0074mp-x1-avtomotrisa-sluzhebnaya-as-1a"
+    },
+    {
+      "pattern": "<article>-KNF",
+      "example": "0096MP-KNF;0198MP-KNF",
+      "rule": "Магазинный суффикс, заводское значение не установлено; HOLD как отдельного выпуска.",
+      "url": "https://modellisimo.ru/brendy/modelpro/"
+    }
+  ],
+  "rail_scope_codes": [
+    "0074MP",
+    "0082MP",
+    "0094MP",
+    "0108MP",
+    "0111MP",
+    "0112MP",
+    "0113MP",
+    "0143MP",
+    "0165MP",
+    "0168MP",
+    "0179MP",
+    "0189MP",
+    "0198MP"
+  ],
+  "nonroad_scope_codes": {
+    "boat": [
+      "0002MP"
+    ],
+    "snowmobile": [
+      "0007MP"
+    ],
+    "aerosled": [
+      "0183MP",
+      "0186MP"
+    ]
+  },
+  "other_scope_notes": [
+    "Не найдено подтверждённой линейкиMP1:72. Общая навигация магазинов1:72 не доказательство масштаба конкретной ModelPro.",
+    "Железнодорожные машины1:43 принадлежат линейке, но требуют отдельного scope решенияOMA. Не переносить в автомобильную категорию.",
+    "Прицепная техника/танки/мотоциклы не добавлены автоматически: в этой проверке отдельные подтверждённые серийные MP-позиции этих категорий не выявлены."
+  ],
+  "variant_rules": [
+    "Состаренный заводской выпуск с отдельнымMP — самостоятельная release candidate:0047MP/0048MP,0057MP/0060MP.",
+    "Слово со следами эксплуатации означает оформление модели; не путать сDEF/secondhand дефектным экземпляром.",
+    "Не присваивать каждой модели смола по бренду: встречаются смешанные материалы и расхождения магазинов.",
+    "Наличие карточки/рекламы/броннирования не равняется установленной дате физического выпуска; даты пока оставлять доказательными наблюдениями."
+  ],
+  "advertisement": {
+    "url": "https://modimio.ru/upload/icms/files/catalog_files/21tank_%D0%94%D0%9B%D0%AF%20%D0%A1%D0%90%D0%99%D0%A2%D0%90%20(2).pdf",
+    "pdf_page": 11,
+    "observed_items": 20,
+    "magazine_date": "2019-09-02",
+    "method": "rendered with pdftoppm and visually inspected",
+    "note": "Дата журнала не дата выпуска каждой модели; рекламная поддержкаModelPro недоказывает юридическую структуруSSM/Modimio."
+  },
+  "newer_records_to_check": [
+    {
+      "article": "0293MP",
+      "model": "КАЗ-4530",
+      "url": "https://ritmonexx.ru/product/kaz-4530-668007",
+      "index_status": "ожидается14.10.2026"
+    },
+    {
+      "article": "0294MP",
+      "model": "КАЗ-605",
+      "url": "https://ritmonexx.ru/product/kaz-605-670792",
+      "index_status": "ожидается04.11.2026"
+    }
+  ],
+  "not_bundled": "Полный PDF и отрисовки сохранялись локально только для проверки, не предназначеныдлявключениявпакет."
+}

@@ -1,0 +1,4002 @@
+{
+  "schema": "MODELPRO_FINITE_IMAGE_AUDIT_V1",
+  "status": "FINAL_ALL_ACTUAL_UUIDS_BOUND",
+  "at_utc": "2026-11-27T22:35:16.430204+00:00",
+  "input_sha256": {
+    "preflight-public-catalogue.json": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+    "sealed-final-fields.json": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+    "root-final-source-disposition.json": "b8fc6ef6eb7ca173406230f3bbb2aee44492cbd82c3cc6ce5e7e46cb4df56fe5",
+    "potential-existing-donor-index.json": "b9c49927b5a10c593ea0c2e3470f841c9a38487cd48e62a7c748bed07773370b",
+    "existing-native-source-trace-pool-v1.json": "bf3c5369ab80f156adbadf9f74cf6f65b5440d519c69b24541ddd99549d7d6e0",
+    "existing-native-source-trace-final.json": "bf3c5369ab80f156adbadf9f74cf6f65b5440d519c69b24541ddd99549d7d6e0",
+    "approved-existing-image-plan.json": "21a2635cfd5da36ba8e407175cd21eb6e2b8fb2b08f16b3e00d30c4bec746fc7",
+    "media-body-qa-part01.json": "ef82e64f2fac8ee8989778bbbd78c475ff46a92e253ce008b2600234cf773c02",
+    "existing-media-peer-subset-review.json": "e8847a897fa09a33cab98af76bb2bbb9a1a81fa4e75a0c435fdbd85ba92038e3",
+    "root-full-native-0013-review.json": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19"
+  },
+  "counts": {
+    "source_hypotheses": 284,
+    "approved_source_hypotheses": 282,
+    "source_HOLD_not_in_image_queue": 2,
+    "sealed_cards": 283,
+    "approved_media_targets": 0,
+    "unique_approved_originals": 0,
+    "image_gaps": 283,
+    "conservative_future_slots": 283,
+    "planning_slots": 282,
+    "body_equipment_review_slots": 1,
+    "actual_UUIDs_bound": 283,
+    "remaining_UUIDs_unbound": 0,
+    "source_family_lead_rows": 52,
+    "distinct_current_family_source_records": 62,
+    "exact_retained_native_records": 58,
+    "unique_exact_retained_SHA": 50
+  },
+  "generation_calls": 0,
+  "production_mutations": false,
+  "groups": [
+    {
+      "future_group_id": "MP-FUTURE-0001DOTMP",
+      "candidate_ids": [
+        "modelpro-0001.mp"
+      ],
+      "target_actual_uuids": [
+        "5da911b1-01f5-40e5-b97a-dad60d1e61b3"
+      ],
+      "prototype_model": "D-455",
+      "configuration_name_ru": "Д-455, тротуарный виброкаток, жёлтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0001MP",
+      "candidate_ids": [
+        "modelpro-0001mp"
+      ],
+      "target_actual_uuids": [
+        "7b9ff9cb-b8ea-4033-9d27-2401641fa864"
+      ],
+      "prototype_model": "D-455",
+      "configuration_name_ru": "Д-455, тротуарный виброкаток, жёлтый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0002MP-43003",
+      "candidate_ids": [
+        "modelpro-0002mp-43003"
+      ],
+      "target_actual_uuids": [
+        "e5d8c471-932e-4a97-bf00-5bb0e38e7eb3"
+      ],
+      "prototype_model": "Kazanka-M",
+      "configuration_name_ru": "Казанка-М с подвесным мотором «Вихрь-23Р», серая/красная",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0002MP-66616",
+      "candidate_ids": [
+        "modelpro-0002mp-66616"
+      ],
+      "target_actual_uuids": [
+        "29072937-0dec-448a-bf1b-9b938de829d5"
+      ],
+      "prototype_model": "Kazanka-M",
+      "configuration_name_ru": "Казанка-М с вёслами и подвесным мотором, бирюзовая/красная",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0003MP",
+      "candidate_ids": [
+        "modelpro-0003mp"
+      ],
+      "target_actual_uuids": [
+        "9884cb5e-b5a4-425c-90b1-8f59dff9e37b"
+      ],
+      "prototype_model": "DDA-2",
+      "configuration_name_ru": "Дезинфекционно-душевой автомобиль ДДА-2 (на шасси 130)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0004MP",
+      "candidate_ids": [
+        "modelpro-0004mp"
+      ],
+      "target_actual_uuids": [
+        "dd8a073b-f805-4a1c-a7ef-6edc7211e155"
+      ],
+      "prototype_model": "ZSA-7",
+      "configuration_name_ru": "Загрузчик сеялок автомобильный ЗСА-7 (на шасси 133ГЯ)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0006MP",
+      "candidate_ids": [
+        "modelpro-0006mp"
+      ],
+      "target_actual_uuids": [
+        "fd729200-ce15-440b-aea1-cd987cdb4622"
+      ],
+      "prototype_model": "D-455",
+      "configuration_name_ru": "Тротуарный виброкаток Д-455 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0007MP",
+      "candidate_ids": [
+        "modelpro-0007mp"
+      ],
+      "target_actual_uuids": [
+        "090ecc36-48a5-4a07-b1bf-fce3798ee5fb"
+      ],
+      "prototype_model": "Buran",
+      "configuration_name_ru": "Снегоход Буран, красный/черный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0008MP",
+      "candidate_ids": [
+        "modelpro-0008mp"
+      ],
+      "target_actual_uuids": [
+        "41b875b6-20c1-42de-ace0-1036db2ae9a8"
+      ],
+      "prototype_model": "ZIL-130",
+      "configuration_name_ru": "ЗИЛ-130 бортовой (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0010MP",
+      "candidate_ids": [
+        "modelpro-0010mp"
+      ],
+      "target_actual_uuids": [
+        "8e6ea3c9-c815-40b0-b97e-eeff0a12d4df"
+      ],
+      "prototype_model": "DKA-0.25/5 (ZIS-151)",
+      "configuration_name_ru": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0011MP",
+      "candidate_ids": [
+        "modelpro-0011mp"
+      ],
+      "target_actual_uuids": [
+        "f07f0152-c969-4ee5-9fd8-caa7abf8208f"
+      ],
+      "prototype_model": "133GYa",
+      "configuration_name_ru": "133ГЯ бортовой (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0013MP",
+      "candidate_ids": [
+        "modelpro-0013mp"
+      ],
+      "target_actual_uuids": [
+        "747b1513-6c86-4d26-b181-f50918dcb963"
+      ],
+      "prototype_model": "ZIL-157K",
+      "configuration_name_ru": "ЗИЛ-157К, бортовой, зелёный, со следами эксплуатации",
+      "planning_status": "BODY_EQUIPMENT_REVIEW",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0014MP",
+      "candidate_ids": [
+        "modelpro-0014mp"
+      ],
+      "target_actual_uuids": [
+        "f0baff8d-111d-4f57-b36b-9431ed8557d5"
+      ],
+      "prototype_model": "DS-39B (130)",
+      "configuration_name_ru": "Автогудронатор ДС-39Б (130), синий/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0016MP",
+      "candidate_ids": [
+        "modelpro-0016mp"
+      ],
+      "target_actual_uuids": [
+        "26bf77ff-6f59-4408-bd9e-278e30803cab"
+      ],
+      "prototype_model": "VAREM (151)",
+      "configuration_name_ru": "Кунг ВАРЭМ Техпомощь (151) (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0017MP",
+      "candidate_ids": [
+        "modelpro-0017mp"
+      ],
+      "target_actual_uuids": [
+        "789843ee-1868-46c0-93ef-d54590204bee"
+      ],
+      "prototype_model": "PSZK (151)",
+      "configuration_name_ru": "Передвижная станция заготовки крови ПСЗК (151)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0018MP",
+      "candidate_ids": [
+        "modelpro-0018mp"
+      ],
+      "target_actual_uuids": [
+        "c074a1ef-c052-4a58-a59b-79839dd43b40"
+      ],
+      "prototype_model": "MK-5 (D-29)",
+      "configuration_name_ru": "Моторный каток МК-5 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0019MP",
+      "candidate_ids": [
+        "modelpro-0019mp"
+      ],
+      "target_actual_uuids": [
+        "004fbef1-098a-48c4-923b-b5a636a71c19"
+      ],
+      "prototype_model": "MK-5 (D-29)",
+      "configuration_name_ru": "Моторный каток МК-5 (Д-29)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0020MP",
+      "candidate_ids": [
+        "modelpro-0020mp"
+      ],
+      "target_actual_uuids": [
+        "fdf8c8bf-cfcb-4417-84c1-1a2a0cbca878"
+      ],
+      "prototype_model": "PAK-170 (157)",
+      "configuration_name_ru": "Передвижная автомобильная кухня ПАК-170 (157) (с интерьером)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0021MP",
+      "candidate_ids": [
+        "modelpro-0021mp"
+      ],
+      "target_actual_uuids": [
+        "f07e1305-844a-4c42-b3c7-5906aeeec2af"
+      ],
+      "prototype_model": "D-399 (DU-8V)",
+      "configuration_name_ru": "Каток Д-399 (ДУ-8В)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0022MP",
+      "candidate_ids": [
+        "modelpro-0022mp"
+      ],
+      "target_actual_uuids": [
+        "be7806e2-ea59-41d1-b3bb-5a4842ae1b0e"
+      ],
+      "prototype_model": "ZIL-4904",
+      "configuration_name_ru": "ЗИЛ-4904, шнекороторный снегоболотоход",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0023MP",
+      "candidate_ids": [
+        "modelpro-0023mp"
+      ],
+      "target_actual_uuids": [
+        "41bac8e2-65b4-4f1c-81f0-e6437e117d3f"
+      ],
+      "prototype_model": "D-365",
+      "configuration_name_ru": "Пневмоколесный каток Д-365",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0024MP",
+      "candidate_ids": [
+        "modelpro-0024mp"
+      ],
+      "target_actual_uuids": [
+        "6e9a626b-4efe-4a48-ae96-1ce8c5330e05"
+      ],
+      "prototype_model": "DS-39B (130)",
+      "configuration_name_ru": "Автогудронатор ДС-39Б (130), ранняя облицовка радиатора",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0025MP",
+      "candidate_ids": [
+        "modelpro-0025mp"
+      ],
+      "target_actual_uuids": [
+        "30dfa3b9-1d03-41e4-a7a9-8379c3719cc2"
+      ],
+      "prototype_model": "D-365",
+      "configuration_name_ru": "Пневмоколесный каток Д-365 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0026MP",
+      "candidate_ids": [
+        "modelpro-0026mp"
+      ],
+      "target_actual_uuids": [
+        "920ee827-0321-4cfc-8f67-5ae719716a93"
+      ],
+      "prototype_model": "ZIL-132P",
+      "configuration_name_ru": "ЗИЛ-132П, вездеход-амфибия с тентом, хаки, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0027MP",
+      "candidate_ids": [
+        "modelpro-0027mp"
+      ],
+      "target_actual_uuids": [
+        "427c44cd-0967-40bd-a5cd-3a2a151ed163"
+      ],
+      "prototype_model": "Progress-7",
+      "configuration_name_ru": "Штабной автобус Прогресс-7, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0028MP",
+      "candidate_ids": [
+        "modelpro-0028mp"
+      ],
+      "target_actual_uuids": [
+        "1448f403-08bf-401a-b7de-ddc5a11355e8"
+      ],
+      "prototype_model": "PAG-2M",
+      "configuration_name_ru": "Автобус ПАГ-2М, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0029MP",
+      "candidate_ids": [
+        "modelpro-0029mp"
+      ],
+      "target_actual_uuids": [
+        "aaafabae-bd21-490f-90c6-0a3af1b8c0ec"
+      ],
+      "prototype_model": "ASCh-03",
+      "configuration_name_ru": "АСЧ-03 «Чернигов», хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0030MP",
+      "candidate_ids": [
+        "modelpro-0030mp"
+      ],
+      "target_actual_uuids": [
+        "f8cddac0-b3c1-47b3-9de5-08bb5c5344d3"
+      ],
+      "prototype_model": "Tajikistan T1",
+      "configuration_name_ru": "Таджикистан Т1, красный/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0031MP",
+      "candidate_ids": [
+        "modelpro-0031mp"
+      ],
+      "target_actual_uuids": [
+        "b66ab66a-b10b-488e-9506-e6940fd4794a"
+      ],
+      "prototype_model": "ATZ-3.8 (130)",
+      "configuration_name_ru": "Автотопливозаправщик АТЗ-3,8 (130)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0032MP",
+      "candidate_ids": [
+        "modelpro-0032mp"
+      ],
+      "target_actual_uuids": [
+        "a5a2dc76-bd5e-44e5-983a-c0fbcd0d8e4e"
+      ],
+      "prototype_model": "ASP-15 (133GYa)",
+      "configuration_name_ru": "АСП-15 (133ГЯ)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0033MP",
+      "candidate_ids": [
+        "modelpro-0033mp"
+      ],
+      "target_actual_uuids": [
+        "6482537f-8ed1-4ad1-a270-a4e574868453"
+      ],
+      "prototype_model": "D-400A",
+      "configuration_name_ru": "Тяжелый каток Д-400А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0034MP",
+      "candidate_ids": [
+        "modelpro-0034mp"
+      ],
+      "target_actual_uuids": [
+        "1f28a959-151a-4a74-831f-768999ec11e3"
+      ],
+      "prototype_model": "AP-4014",
+      "configuration_name_ru": "АП-4014, погрузчик с крановой стрелой, жёлтый/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0035MP",
+      "candidate_ids": [
+        "modelpro-0035mp"
+      ],
+      "target_actual_uuids": [
+        "e39aec6d-3cb9-4b1e-a3c2-ef2de15e6b0b"
+      ],
+      "prototype_model": "DU-63",
+      "configuration_name_ru": "Каток самоходный вибрационный ДУ-63",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0036MP",
+      "candidate_ids": [
+        "modelpro-0036mp"
+      ],
+      "target_actual_uuids": [
+        "208487bf-56a6-4fc8-84e3-fab6039b5a79"
+      ],
+      "prototype_model": "D-399 (DU-8V)",
+      "configuration_name_ru": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0037MP",
+      "candidate_ids": [
+        "modelpro-0037mp"
+      ],
+      "target_actual_uuids": [
+        "ee763dd8-013e-4bc8-8e72-67028f201f64"
+      ],
+      "prototype_model": "D-400A",
+      "configuration_name_ru": "Тяжелый каток Д-400А (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0038MP",
+      "candidate_ids": [
+        "modelpro-0038mp"
+      ],
+      "target_actual_uuids": [
+        "7ac0690d-4ffb-406e-8e5a-1d344f1aaaf5"
+      ],
+      "prototype_model": "ASCh-03",
+      "configuration_name_ru": "АСЧ-03, голубой/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0039MP",
+      "candidate_ids": [
+        "modelpro-0039mp"
+      ],
+      "target_actual_uuids": [
+        "b67f34b5-f734-45de-8dce-a37403dae82c"
+      ],
+      "prototype_model": "AP-4014",
+      "configuration_name_ru": "АП-4014, вилочный погрузчик, жёлтый/голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0040MP",
+      "candidate_ids": [
+        "modelpro-0040mp"
+      ],
+      "target_actual_uuids": [
+        "531fff9b-9209-4ae1-b93a-4976d3d4013b"
+      ],
+      "prototype_model": "DKA-0.25/5 (ZIS-151)",
+      "configuration_name_ru": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0041MP",
+      "candidate_ids": [
+        "modelpro-0041mp"
+      ],
+      "target_actual_uuids": [
+        "700812ce-5f06-4a97-870f-99941f165106"
+      ],
+      "prototype_model": "DU-63",
+      "configuration_name_ru": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0042MP",
+      "candidate_ids": [
+        "modelpro-0042mp"
+      ],
+      "target_actual_uuids": [
+        "b0ac2e85-4e7a-4408-8163-9360e4f83bba"
+      ],
+      "prototype_model": "AP-4014",
+      "configuration_name_ru": "АП-4014, вилочный погрузчик, жёлтый/голубой, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0043MP",
+      "candidate_ids": [
+        "modelpro-0043mp"
+      ],
+      "target_actual_uuids": [
+        "bd38fc6c-2810-4aa1-8c91-9bdd5bcad995"
+      ],
+      "prototype_model": "AP-4014",
+      "configuration_name_ru": "АП-4014, погрузчик с крановой стрелой, жёлтый/серый, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0044MP",
+      "candidate_ids": [
+        "modelpro-0044mp"
+      ],
+      "target_actual_uuids": [
+        "0e8933eb-d41b-48b6-a121-b1e0bad09788"
+      ],
+      "prototype_model": "ZIL-132P",
+      "configuration_name_ru": "ЗИЛ-132П, вездеход-амфибия с тентом",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0045MP",
+      "candidate_ids": [
+        "modelpro-0045mp"
+      ],
+      "target_actual_uuids": [
+        "0b7082c9-b0c7-43ce-bff5-bc00f50e6c19"
+      ],
+      "prototype_model": "AFKhO-131M",
+      "configuration_name_ru": "Автомобиль-фургон АФХО-131М, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0046MP",
+      "candidate_ids": [
+        "modelpro-0046mp"
+      ],
+      "target_actual_uuids": [
+        "467d80af-2493-4a35-b631-7940264ca124"
+      ],
+      "prototype_model": "APA-50M (131)",
+      "configuration_name_ru": "Аэродромный передвижной электроагрегат АПА-50М (131)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0047MP",
+      "candidate_ids": [
+        "modelpro-0047mp"
+      ],
+      "target_actual_uuids": [
+        "adb072bb-5714-4f50-86e0-a601c69b8bf9"
+      ],
+      "prototype_model": "EP-4004",
+      "configuration_name_ru": "Погрузчик аккумуляторный ЭП-4004",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0048MP",
+      "candidate_ids": [
+        "modelpro-0048mp"
+      ],
+      "target_actual_uuids": [
+        "7ef00964-6079-45c1-ac60-49925a0473b9"
+      ],
+      "prototype_model": "EP-4004",
+      "configuration_name_ru": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0049MP",
+      "candidate_ids": [
+        "modelpro-0049mp"
+      ],
+      "target_actual_uuids": [
+        "82a4b2ff-4394-4ad9-889b-bc4fd684c964"
+      ],
+      "prototype_model": "PSZK (151)",
+      "configuration_name_ru": "Передвижная станция заготовки крови ПСЗК (151) (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0050MP",
+      "candidate_ids": [
+        "modelpro-0050mp"
+      ],
+      "target_actual_uuids": [
+        "274367ed-6982-4606-b78d-56aeb13eaae8"
+      ],
+      "prototype_model": "DDA-3 (131)",
+      "configuration_name_ru": "ДДА-3 (131), хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0051MP",
+      "candidate_ids": [
+        "modelpro-0051mp"
+      ],
+      "target_actual_uuids": [
+        "f03aa0fd-c649-48f0-9889-abf8aa0efc44"
+      ],
+      "prototype_model": "AKT-3/2.5 (133GYa)",
+      "configuration_name_ru": "Автомобиль комбинированного тушения АКТ-3/2,5 (133ГЯ)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0052MP",
+      "candidate_ids": [
+        "modelpro-0052mp"
+      ],
+      "target_actual_uuids": [
+        "ad92eadd-dda1-40b4-b842-92971da35c58"
+      ],
+      "prototype_model": "RAF-251",
+      "configuration_name_ru": "Малый городской автобус РАФ-251, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0053MP",
+      "candidate_ids": [
+        "modelpro-0053mp"
+      ],
+      "target_actual_uuids": [
+        "189f5522-067d-4b19-ac1e-cdba18ae00b9"
+      ],
+      "prototype_model": "APA-80 (131)",
+      "configuration_name_ru": "Аэродромный пусковой агрегат АПА-80 (131), жёлтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0054MP",
+      "candidate_ids": [
+        "modelpro-0054mp"
+      ],
+      "target_actual_uuids": [
+        "dfc25787-c31a-46ba-8191-813000901664"
+      ],
+      "prototype_model": "PAG-2M",
+      "configuration_name_ru": "Автобус ПАГ-2М (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0055MP",
+      "candidate_ids": [
+        "modelpro-0055mp"
+      ],
+      "target_actual_uuids": [
+        "52dbb1a4-0b4f-4dc6-8f7a-a658399b5b7f"
+      ],
+      "prototype_model": "Progress-7",
+      "configuration_name_ru": "Штабной автобус Прогресс-7 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0056MP",
+      "candidate_ids": [
+        "modelpro-0056mp"
+      ],
+      "target_actual_uuids": [
+        "665a8e8b-474a-4791-b8ce-b1a00a1b0cff"
+      ],
+      "prototype_model": "DS-39B (130)",
+      "configuration_name_ru": "Автогудронатор ДС-39Б (130) (со следами эксплуатации), синий/оранжевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0057MP",
+      "candidate_ids": [
+        "modelpro-0057mp"
+      ],
+      "target_actual_uuids": [
+        "d60c9458-29a2-4bbe-b206-9b3de16eab0c"
+      ],
+      "prototype_model": "KAG-3",
+      "configuration_name_ru": "КАГ-3 (бело-красный)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0058MP",
+      "candidate_ids": [
+        "modelpro-0058mp"
+      ],
+      "target_actual_uuids": [
+        "5e18d30d-1d32-4126-a784-6e15a3c00dc3"
+      ],
+      "prototype_model": "KAG-3",
+      "configuration_name_ru": "Автобус КАГ-3 (бело-зелёный)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0060MP",
+      "candidate_ids": [
+        "modelpro-0060mp"
+      ],
+      "target_actual_uuids": [
+        "c276da52-d2e8-4107-a61a-3fb4c62b31cb"
+      ],
+      "prototype_model": "KAG-3",
+      "configuration_name_ru": "КАГ-3 (бело-красный) со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0061MP",
+      "candidate_ids": [
+        "modelpro-0061mp"
+      ],
+      "target_actual_uuids": [
+        "4153cabd-a169-4f66-83fd-da2dc381dedc"
+      ],
+      "prototype_model": "KAG-3",
+      "configuration_name_ru": "КАГ-3 (бело-зелёный) со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0062MP",
+      "candidate_ids": [
+        "modelpro-0062mp"
+      ],
+      "target_actual_uuids": [
+        "b8864beb-bec1-4198-ad24-97520ecf457a"
+      ],
+      "prototype_model": "E-255",
+      "configuration_name_ru": "Экскаватор-255, зелёный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0063MP",
+      "candidate_ids": [
+        "modelpro-0063mp"
+      ],
+      "target_actual_uuids": [
+        "b89e4bd7-6daa-47e3-bb9e-5e32c8a302fa"
+      ],
+      "prototype_model": "E-255",
+      "configuration_name_ru": "Экскаватор-255 (синий)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0064MP",
+      "candidate_ids": [
+        "modelpro-0064mp"
+      ],
+      "target_actual_uuids": [
+        "94d1afe7-d063-43e8-b6b7-262854bd504e"
+      ],
+      "prototype_model": "ZMU-8 (133GYa)",
+      "configuration_name_ru": "Загрузчик машин для внесения минеральных удобрений ЗМУ-8 (133ГЯ), голубой/коричневый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0065MP",
+      "candidate_ids": [
+        "modelpro-0065mp"
+      ],
+      "target_actual_uuids": [
+        "523f8498-5ea7-4b29-af66-0de259c97679"
+      ],
+      "prototype_model": "E-255",
+      "configuration_name_ru": "Э-255, колёсный экскаватор, зелёный, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0066MP",
+      "candidate_ids": [
+        "modelpro-0066mp"
+      ],
+      "target_actual_uuids": [
+        "4038fb00-c892-4bdc-9451-3e18e672171d"
+      ],
+      "prototype_model": "E-255",
+      "configuration_name_ru": "Э-255, колёсный экскаватор, голубой, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0067MP",
+      "candidate_ids": [
+        "modelpro-0067mp"
+      ],
+      "target_actual_uuids": [
+        "9b7b4a41-c79c-4fe8-a613-f9b7fffcd296"
+      ],
+      "prototype_model": "KamAZ-54901",
+      "configuration_name_ru": "КамАЗ-54901 (серебристый металлик)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0068MP",
+      "candidate_ids": [
+        "modelpro-0068mp"
+      ],
+      "target_actual_uuids": [
+        "a1ea0a4b-bc47-41f3-ad28-5ed514ec2aca"
+      ],
+      "prototype_model": "PMZ-16",
+      "configuration_name_ru": "Пожарный автомобиль химического пенного тушения ПМЗ-16",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0069MP",
+      "candidate_ids": [
+        "modelpro-0069mp"
+      ],
+      "target_actual_uuids": [
+        "5148b612-6fb0-4f66-949d-52a00001e66c"
+      ],
+      "prototype_model": "MA-4A (131)",
+      "configuration_name_ru": "Маслозаправщик МА-4А (131), хаки/жёлтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0070MP",
+      "candidate_ids": [
+        "modelpro-0070mp"
+      ],
+      "target_actual_uuids": [
+        "49bf8035-036f-4e8a-b20c-4ea1c1718304"
+      ],
+      "prototype_model": "RAF-251",
+      "configuration_name_ru": "Малый городской автобус РАФ-251 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0071MP",
+      "candidate_ids": [
+        "modelpro-0071mp"
+      ],
+      "target_actual_uuids": [
+        "11883ef6-8001-41e2-b901-37f2edf295d9"
+      ],
+      "prototype_model": "MZ OOVYa (131)",
+      "configuration_name_ru": "МЗ ООВЯ (131)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0072MP",
+      "candidate_ids": [
+        "modelpro-0072mp"
+      ],
+      "target_actual_uuids": [
+        "0ae27e9a-e645-4da0-bedf-096ec3208053"
+      ],
+      "prototype_model": "Progress-35",
+      "configuration_name_ru": "Прогресс-35 (голубой)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0073MP",
+      "candidate_ids": [
+        "modelpro-0073mp"
+      ],
+      "target_actual_uuids": [
+        "cda0c1db-406a-49e9-8683-1905a07ef125"
+      ],
+      "prototype_model": "Progress-35",
+      "configuration_name_ru": "Прогресс-35, бело/зелёный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0074MP",
+      "candidate_ids": [
+        "modelpro-0074mp"
+      ],
+      "target_actual_uuids": [
+        "8643bd55-6dda-49ad-83b5-35d1ca360e28"
+      ],
+      "prototype_model": "AS-1A",
+      "configuration_name_ru": "Автомотриса служебная АС-1А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0075MP",
+      "candidate_ids": [
+        "modelpro-0075mp"
+      ],
+      "target_actual_uuids": [
+        "bd1ec4de-1fa5-49f2-b657-94fc5d5a0ab7"
+      ],
+      "prototype_model": "D-164A (MAZ-200)",
+      "configuration_name_ru": "Автогудронатор Д-164А (МАЗ-200), зелёный/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0076MP",
+      "candidate_ids": [
+        "modelpro-0076mp"
+      ],
+      "target_actual_uuids": [
+        "cc770148-913a-4877-869f-ec9238cadecb"
+      ],
+      "prototype_model": "D-164A (MAZ-200)",
+      "configuration_name_ru": "Автогудронатор Д-164А (МАЗ-200) (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0077MP",
+      "candidate_ids": [
+        "modelpro-0077mp"
+      ],
+      "target_actual_uuids": [
+        "53f23b13-bdbd-4f83-a128-6c87c7f7857e"
+      ],
+      "prototype_model": "AFKh-66",
+      "configuration_name_ru": "Автомобиль-фургон хлебный АФХ-66",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0078MP",
+      "candidate_ids": [
+        "modelpro-0078mp"
+      ],
+      "target_actual_uuids": [
+        "30c044c9-0e33-41e7-8aa2-b16a2bd61c01"
+      ],
+      "prototype_model": "TZ-2-66",
+      "configuration_name_ru": "ТЗ-2-66, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0079MP",
+      "candidate_ids": [
+        "modelpro-0079mp"
+      ],
+      "target_actual_uuids": [
+        "66c15ed3-f66f-4dcf-9d46-d2bded1a7816"
+      ],
+      "prototype_model": "DDA-66",
+      "configuration_name_ru": "ДДА-66, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0080MP",
+      "candidate_ids": [
+        "modelpro-0080mp"
+      ],
+      "target_actual_uuids": [
+        "1895d95f-46f1-497a-9635-61617f5d2423"
+      ],
+      "prototype_model": "AVTs-1.7 (66)",
+      "configuration_name_ru": "Автомобиль-цистерна АВЦ-1,7 (66)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0081MP",
+      "candidate_ids": [
+        "modelpro-0081mp"
+      ],
+      "target_actual_uuids": [
+        "d2a838de-3ef8-440a-b54d-1c7572bd9715"
+      ],
+      "prototype_model": "ATs-40-163",
+      "configuration_name_ru": "Пожарный автомобиль АЦ-40-163",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0082MP",
+      "candidate_ids": [
+        "modelpro-0082mp"
+      ],
+      "target_actual_uuids": [
+        "1d142b58-5e90-4388-b7ac-97e0261c6af1"
+      ],
+      "prototype_model": "AS-1A",
+      "configuration_name_ru": "Автомотриса служебная АС-1А (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0083MP",
+      "candidate_ids": [
+        "modelpro-0083mp"
+      ],
+      "target_actual_uuids": [
+        "dd94836d-0bb6-4980-a592-5441154a68c9"
+      ],
+      "prototype_model": "Progress-35",
+      "configuration_name_ru": "Прогресс-35 (со следами эксплуатации), белый/зелёный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0084MP",
+      "candidate_ids": [
+        "modelpro-0084mp"
+      ],
+      "target_actual_uuids": [
+        "227b06d5-c2e3-487c-9003-6d280620b545"
+      ],
+      "prototype_model": "DDA-66",
+      "configuration_name_ru": "ДДА-66 (со следами эксплуатации), хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0086MP",
+      "candidate_ids": [
+        "modelpro-0086mp"
+      ],
+      "target_actual_uuids": [
+        "702154f0-2f1a-4f93-95df-3d106f4ad0af"
+      ],
+      "prototype_model": "Progress-35",
+      "configuration_name_ru": "Прогресс-35, белый/голубой, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0087MP",
+      "candidate_ids": [
+        "modelpro-0087mp"
+      ],
+      "target_actual_uuids": [
+        "eb6bae31-55c1-46d4-a572-b4e0920556cf"
+      ],
+      "prototype_model": "TZ-2-66",
+      "configuration_name_ru": "ТЗ-2-66 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0088MP",
+      "candidate_ids": [
+        "modelpro-0088mp"
+      ],
+      "target_actual_uuids": [
+        "a434abce-e3df-458f-bc57-959354bf48d4"
+      ],
+      "prototype_model": "S-4",
+      "configuration_name_ru": "Снегопогрузчик С-4, синий/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0089MP",
+      "candidate_ids": [
+        "modelpro-0089mp"
+      ],
+      "target_actual_uuids": [
+        "7b5f36cd-7e66-4347-b1b5-3e5a6e133b4b"
+      ],
+      "prototype_model": "Tajikistan T1",
+      "configuration_name_ru": "Таджикистан Т1 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0090MP",
+      "candidate_ids": [
+        "modelpro-0090mp"
+      ],
+      "target_actual_uuids": [
+        "aaf925ad-d07a-4214-9345-7801699a64a2"
+      ],
+      "prototype_model": "S-4",
+      "configuration_name_ru": "Снегопогрузчик С-4 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0091MP",
+      "candidate_ids": [
+        "modelpro-0091mp"
+      ],
+      "target_actual_uuids": [
+        "90d40038-9f2a-4157-b873-ae95773a3410"
+      ],
+      "prototype_model": "GPI-72",
+      "configuration_name_ru": "ГПИ-72, шнековый снегоболотоход",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0092MP",
+      "candidate_ids": [
+        "modelpro-0092mp"
+      ],
+      "target_actual_uuids": [
+        "395bf824-1268-497f-b13f-b7d8ab691023"
+      ],
+      "prototype_model": "ZIL-2906",
+      "configuration_name_ru": "ЗИЛ-2906 Шнековый снегоболотоход",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0093MP",
+      "candidate_ids": [
+        "modelpro-0093mp"
+      ],
+      "target_actual_uuids": [
+        "ce1316d2-fac8-4eff-a091-32a7a2c61f9e"
+      ],
+      "prototype_model": "D-150B",
+      "configuration_name_ru": "Асфальтоукладчик Д-150Б",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0094MP",
+      "candidate_ids": [
+        "modelpro-0094mp"
+      ],
+      "target_actual_uuids": [
+        "4f31a9ad-e370-46bc-bf9c-756c317054e5"
+      ],
+      "prototype_model": "AGMu",
+      "configuration_name_ru": "Автодрезина грузовая монтажная АГМу",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0095MP",
+      "candidate_ids": [
+        "modelpro-0095mp"
+      ],
+      "target_actual_uuids": [
+        "db352bfa-7874-4ab7-8066-e21f5017ed09"
+      ],
+      "prototype_model": "PAZ-3203",
+      "configuration_name_ru": "ПАЗ-3203",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0096MP",
+      "candidate_ids": [
+        "modelpro-0096mp"
+      ],
+      "target_actual_uuids": [
+        "7d489fe7-5740-4b7e-b127-344a13f09b15"
+      ],
+      "prototype_model": "ZIL-130G",
+      "configuration_name_ru": "ЗИЛ-130Г опытный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0097MP",
+      "candidate_ids": [
+        "modelpro-0097mp"
+      ],
+      "target_actual_uuids": [
+        "5a8f32a1-beac-4a41-897f-12ff0b973146"
+      ],
+      "prototype_model": "AKDS (MAZ-200)",
+      "configuration_name_ru": "Автомобильная кислородная станция АКДС на шасси МАЗ-200",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0100MP",
+      "candidate_ids": [
+        "modelpro-0100mp"
+      ],
+      "target_actual_uuids": [
+        "db727e88-e7c3-43df-9a85-298c6ed6c9b3"
+      ],
+      "prototype_model": "GPI-72",
+      "configuration_name_ru": "ГПИ-72, со следами эксплуатации, светлые шнеки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0101MP",
+      "candidate_ids": [
+        "modelpro-0101mp"
+      ],
+      "target_actual_uuids": [
+        "0668ddf4-7086-43bc-8791-055d8b98846f"
+      ],
+      "prototype_model": "D-150B",
+      "configuration_name_ru": "Асфальтоукладчик Д-150Б (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0102MP",
+      "candidate_ids": [
+        "modelpro-0102mp"
+      ],
+      "target_actual_uuids": [
+        "ce8577b9-2aa6-4b9b-9245-4f2639b7b26e"
+      ],
+      "prototype_model": "ZIL-2906",
+      "configuration_name_ru": "ЗИЛ-2906 Шнековый снегоболотоход (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0103MP",
+      "candidate_ids": [
+        "modelpro-0103mp"
+      ],
+      "target_actual_uuids": [
+        "808e6ce6-c362-439c-bbcc-0c4049c830d5"
+      ],
+      "prototype_model": "GPI-72",
+      "configuration_name_ru": "ГПИ-72, со следами эксплуатации, потемневшие шнеки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0104MP",
+      "candidate_ids": [
+        "modelpro-0104mp"
+      ],
+      "target_actual_uuids": [
+        "e4d3c6c6-6083-4d3d-be65-761b46736140"
+      ],
+      "prototype_model": "Skoda LIAZ 101.860 CAS 25K",
+      "configuration_name_ru": "Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0105DOT1MP",
+      "candidate_ids": [
+        "modelpro-0105.1mp"
+      ],
+      "target_actual_uuids": [
+        "8a9a1a4a-b372-4960-9079-bbd453f5c71d"
+      ],
+      "prototype_model": "KamAZ-54901",
+      "configuration_name_ru": "КамАЗ-54901, седельный тягач, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0105MP",
+      "candidate_ids": [
+        "modelpro-0105mp"
+      ],
+      "target_actual_uuids": [
+        "4e7d95bc-d99a-4318-808c-d4e7db82bae9"
+      ],
+      "prototype_model": "ZIL-133GYa",
+      "configuration_name_ru": "АСП-15 на шасси ЗИЛ-133ГЯ, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0106MP",
+      "candidate_ids": [
+        "modelpro-0106mp"
+      ],
+      "target_actual_uuids": [
+        "e28b246e-1725-46bd-928d-d7af643bd732"
+      ],
+      "prototype_model": "ZIL-130G",
+      "configuration_name_ru": "ЗИЛ-130Г опытный (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0107MP",
+      "candidate_ids": [
+        "modelpro-0107mp"
+      ],
+      "target_actual_uuids": [
+        "db025f0a-6349-4274-b364-bdaaa762fd50"
+      ],
+      "prototype_model": "AKDS (MAZ-200)",
+      "configuration_name_ru": "Автомобильная кислородная станция АКДС на шасси МАЗ-200 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0108MP",
+      "candidate_ids": [
+        "modelpro-0108mp"
+      ],
+      "target_actual_uuids": [
+        "613df51b-46d6-42c4-b517-3f1b1ea2ddac"
+      ],
+      "prototype_model": "AGMu",
+      "configuration_name_ru": "Автодрезина грузовая монтажная АГМу (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0109MP",
+      "candidate_ids": [
+        "modelpro-0109mp"
+      ],
+      "target_actual_uuids": [
+        "f4129f99-a7dd-4a7e-aee9-1ee28d364332"
+      ],
+      "prototype_model": "ZIL-443114",
+      "configuration_name_ru": "ЗИЛ-443114, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0110MP",
+      "candidate_ids": [
+        "modelpro-0110mp"
+      ],
+      "target_actual_uuids": [
+        "e89707b6-6c2f-494e-a3a5-e711ea5877c4"
+      ],
+      "prototype_model": "PAZ-3203",
+      "configuration_name_ru": "ПАЗ-3203 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0111MP",
+      "candidate_ids": [
+        "modelpro-0111mp"
+      ],
+      "target_actual_uuids": [
+        "2b7d9fbc-d10c-46d5-9543-0656fe0e6fb2"
+      ],
+      "prototype_model": "MUZG-4",
+      "configuration_name_ru": "Мотовоз МУЗг-4",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0112MP",
+      "candidate_ids": [
+        "modelpro-0112mp"
+      ],
+      "target_actual_uuids": [
+        "4abdb9c7-45cd-4ba3-aaf0-9597a8ab45f2"
+      ],
+      "prototype_model": "MUZG-4",
+      "configuration_name_ru": "Мотовоз МУЗГ-4 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0113MP",
+      "candidate_ids": [
+        "modelpro-0113mp"
+      ],
+      "target_actual_uuids": [
+        "1ed8e037-a24e-4472-bb1c-6275b9acbc77"
+      ],
+      "prototype_model": "TGK-2",
+      "configuration_name_ru": "Тепловоз ТГК-2",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0114MP",
+      "candidate_ids": [
+        "modelpro-0114mp"
+      ],
+      "target_actual_uuids": [
+        "eed0aff0-6bb7-48f3-8a55-22007d1367bd"
+      ],
+      "prototype_model": "ZIL-132R",
+      "configuration_name_ru": "ЗИЛ-132Р бортовой, красный/хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0115MP",
+      "candidate_ids": [
+        "modelpro-0115mp"
+      ],
+      "target_actual_uuids": [
+        "5ee79c86-e358-4835-a4b0-a7c59bfd7550"
+      ],
+      "prototype_model": "LZA-4045",
+      "configuration_name_ru": "Львовский погрузчик ЛЗА-4045, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0116MP",
+      "candidate_ids": [
+        "modelpro-0116mp"
+      ],
+      "target_actual_uuids": [
+        "27a0b66c-55b1-4f0d-8d13-0a07f4d80103"
+      ],
+      "prototype_model": "LZA-4045",
+      "configuration_name_ru": "Львовский погрузчик ЛЗА-4045 (серый)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0117MP",
+      "candidate_ids": [
+        "modelpro-0117mp"
+      ],
+      "target_actual_uuids": [
+        "e0f2ac2a-cd9a-4752-a8b0-670835280217"
+      ],
+      "prototype_model": "LZA-4045",
+      "configuration_name_ru": "ЛЗА-4045, вилочный погрузчик, оливковый, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0118MP",
+      "candidate_ids": [
+        "modelpro-0118mp"
+      ],
+      "target_actual_uuids": [
+        "df56ebdb-30b1-400c-bbb8-067451c80f19"
+      ],
+      "prototype_model": "LZA-4045",
+      "configuration_name_ru": "ЛЗА-4045, вилочный погрузчик, серый, со следами эксплуатации",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0119MP",
+      "candidate_ids": [
+        "modelpro-0119mp"
+      ],
+      "target_actual_uuids": [
+        "3386db1a-6074-469a-ba9c-214351b6d097"
+      ],
+      "prototype_model": "D-598",
+      "configuration_name_ru": "Автогрейдер Д-598, желтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0120MP",
+      "candidate_ids": [
+        "modelpro-0120mp"
+      ],
+      "target_actual_uuids": [
+        "0f41d4b1-5b49-4018-8eb0-60f2f259f74a"
+      ],
+      "prototype_model": "D-598",
+      "configuration_name_ru": "Автогрейдер Д-598 (со следами эксплуатации), жёлтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0121MP",
+      "candidate_ids": [
+        "modelpro-0121mp"
+      ],
+      "target_actual_uuids": [
+        "eac0cdf7-fc28-4958-9943-44c7fffb00c4"
+      ],
+      "prototype_model": "KAvZ-3100 Sibir",
+      "configuration_name_ru": "КАвЗ-3100 \"Сибирь\"",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0122MP",
+      "candidate_ids": [
+        "modelpro-0122mp"
+      ],
+      "target_actual_uuids": [
+        "2fd3d3e2-655c-4fda-9f18-140a10ae0e07"
+      ],
+      "prototype_model": "Ikarus-211",
+      "configuration_name_ru": "Икарус-211, красный/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0123MP",
+      "candidate_ids": [
+        "modelpro-0123mp"
+      ],
+      "target_actual_uuids": [
+        "1fb30bbb-9f7b-4d73-b9b5-954d9f5dd5b1"
+      ],
+      "prototype_model": "Ikarus-211",
+      "configuration_name_ru": "Икарус-211, автобус с двумя передними фарами и коричневыми сиденьями, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0124MP",
+      "candidate_ids": [
+        "modelpro-0124mp"
+      ],
+      "target_actual_uuids": [
+        "bed34267-1144-41e4-b870-c0ea67b842cc"
+      ],
+      "prototype_model": "ZIL-4311",
+      "configuration_name_ru": "ЗИЛ-4311, серый/хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0125MP",
+      "candidate_ids": [
+        "modelpro-0125mp"
+      ],
+      "target_actual_uuids": [
+        "388ab0e2-065b-4e32-84db-8955e3fb129e"
+      ],
+      "prototype_model": "Ikarus-526",
+      "configuration_name_ru": "Икарус-526",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0126MP",
+      "candidate_ids": [
+        "modelpro-0126mp"
+      ],
+      "target_actual_uuids": [
+        "82771c42-06cc-4ee5-9ba9-6f675d866f9c"
+      ],
+      "prototype_model": "E-656",
+      "configuration_name_ru": "Экскаватор Э-656",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0127MP",
+      "candidate_ids": [
+        "modelpro-0127mp"
+      ],
+      "target_actual_uuids": [
+        "d4112529-ef27-4fe5-96f2-1adbf466f8f9"
+      ],
+      "prototype_model": "Alterna-4216",
+      "configuration_name_ru": "Альтерна-4216",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0128MP",
+      "candidate_ids": [
+        "modelpro-0128mp"
+      ],
+      "target_actual_uuids": [
+        "78afede4-0f55-441f-802c-7fe209c83fcb"
+      ],
+      "prototype_model": "PK-S (KrAZ-255)",
+      "configuration_name_ru": "Подъемник каротажный ПК-С на шасси КрАЗ-255",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0129MP",
+      "candidate_ids": [
+        "modelpro-0129mp"
+      ],
+      "target_actual_uuids": [
+        "10a2e1fb-7b8f-46aa-a9b9-b127ad0c4ab9"
+      ],
+      "prototype_model": "MAZ-541",
+      "configuration_name_ru": "МАЗ-541, красный/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0130MP",
+      "candidate_ids": [
+        "modelpro-0130mp"
+      ],
+      "target_actual_uuids": [
+        "e5cdcb43-943c-4532-8528-c4a457f7755c"
+      ],
+      "prototype_model": "ZIS-E134",
+      "configuration_name_ru": "ЗИС-Э134, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0131MP",
+      "candidate_ids": [
+        "modelpro-0131mp"
+      ],
+      "target_actual_uuids": [
+        "835e873d-bcaf-45d3-95ee-496df9e543a2"
+      ],
+      "prototype_model": "AVS-01 (ASCh-05)",
+      "configuration_name_ru": "АВС-01 на базе АСЧ-05 \"Чернигов\"",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0132MP",
+      "candidate_ids": [
+        "modelpro-0132mp"
+      ],
+      "target_actual_uuids": [
+        "f1018eba-30b0-4611-b379-14efef85e665"
+      ],
+      "prototype_model": "AOP-02 (ASCh-05-53-12)",
+      "configuration_name_ru": "АОП-02 на базе АСЧ 05-53-12",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0133MP",
+      "candidate_ids": [
+        "modelpro-0133mp"
+      ],
+      "target_actual_uuids": [
+        "b57b3db9-e204-4bcf-b6d8-42dd253a16ec"
+      ],
+      "prototype_model": "TA-943",
+      "configuration_name_ru": "Автофургон ТА-943",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0134MP",
+      "candidate_ids": [
+        "modelpro-0134mp"
+      ],
+      "target_actual_uuids": [
+        "b43872b9-7a3a-4ef5-9428-b82b5836135f"
+      ],
+      "prototype_model": "TA-943",
+      "configuration_name_ru": "Автофургон ТА-943 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0135MP",
+      "candidate_ids": [
+        "modelpro-0135mp"
+      ],
+      "target_actual_uuids": [
+        "02a114ff-2dac-4c94-ae93-c1bc541f75e6"
+      ],
+      "prototype_model": "Uralets-70S",
+      "configuration_name_ru": "Уралец-70С",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0136MP",
+      "candidate_ids": [
+        "modelpro-0136mp"
+      ],
+      "target_actual_uuids": [
+        "d0083d8e-089a-4801-b264-0bce5a531e70"
+      ],
+      "prototype_model": "Uralets-70S",
+      "configuration_name_ru": "Уралец-70С (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0137MP",
+      "candidate_ids": [
+        "modelpro-0137mp"
+      ],
+      "target_actual_uuids": [
+        "b8d246d6-b0ac-425e-ad44-39d42fee1a4d"
+      ],
+      "prototype_model": "PK-S (KrAZ-255)",
+      "configuration_name_ru": "Подъемник каротажный ПК-С на шасси КрАЗ-255 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0138MP",
+      "candidate_ids": [
+        "modelpro-0138mp"
+      ],
+      "target_actual_uuids": [
+        "09970840-5a8a-4df4-829d-12da6236a1de"
+      ],
+      "prototype_model": "MAZ-541",
+      "configuration_name_ru": "МАЗ-541, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0139MP",
+      "candidate_ids": [
+        "modelpro-0139mp"
+      ],
+      "target_actual_uuids": [
+        "9b203c24-fd59-4fcf-998f-deeb26054eed"
+      ],
+      "prototype_model": "Tajikistan-5",
+      "configuration_name_ru": "Таджикистан-5",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0140MP",
+      "candidate_ids": [
+        "modelpro-0140mp"
+      ],
+      "target_actual_uuids": [
+        "c6d166b0-0d32-4913-aa4d-4a7a662aff67"
+      ],
+      "prototype_model": "Progress-8",
+      "configuration_name_ru": "Прогресс-8, хаки/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0141MP",
+      "candidate_ids": [
+        "modelpro-0141mp"
+      ],
+      "target_actual_uuids": [
+        "eea06850-fabe-4b1f-ab02-f3375e29705e"
+      ],
+      "prototype_model": "ZIS-E134",
+      "configuration_name_ru": "ЗИС-Э134 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0142MP",
+      "candidate_ids": [
+        "modelpro-0142mp"
+      ],
+      "target_actual_uuids": [
+        "43d7a173-1279-4c3a-90f6-00ab306f4231"
+      ],
+      "prototype_model": "Tajikistan-5",
+      "configuration_name_ru": "Таджикистан-5 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0143MP",
+      "candidate_ids": [
+        "modelpro-0143mp"
+      ],
+      "target_actual_uuids": [
+        "05724473-b374-49df-a98c-1c5a29fb920a"
+      ],
+      "prototype_model": "GMD-4",
+      "configuration_name_ru": "Автодрезина ГМД-4",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0144MP",
+      "candidate_ids": [
+        "modelpro-0144mp"
+      ],
+      "target_actual_uuids": [
+        "f6979b34-072c-46bf-850c-d99af016ebef"
+      ],
+      "prototype_model": "Progress-8",
+      "configuration_name_ru": "Прогресс-8 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0145MP",
+      "candidate_ids": [
+        "modelpro-0145mp"
+      ],
+      "target_actual_uuids": [
+        "3a547a37-2de7-4440-bf0e-04ab6a4a0327"
+      ],
+      "prototype_model": "TS-3965",
+      "configuration_name_ru": "Автобус ТС-3965",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0147MP",
+      "candidate_ids": [
+        "modelpro-0147mp"
+      ],
+      "target_actual_uuids": [
+        "e2253e30-6fa4-4900-b57b-87dd407dd488"
+      ],
+      "prototype_model": "Kuban-G1A",
+      "configuration_name_ru": "Кубань-Г1А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0148MP",
+      "candidate_ids": [
+        "modelpro-0148mp"
+      ],
+      "target_actual_uuids": [
+        "34468f2d-cf9a-4318-a5d0-4b278b799959"
+      ],
+      "prototype_model": "AVP-51",
+      "configuration_name_ru": "АВП-51 фургон",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0149MP",
+      "candidate_ids": [
+        "modelpro-0149mp"
+      ],
+      "target_actual_uuids": [
+        "b7dda3b8-9207-4a64-9c61-ca0335ea60bb"
+      ],
+      "prototype_model": "AVP-51",
+      "configuration_name_ru": "АВП-51 фургон (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0150MP",
+      "candidate_ids": [
+        "modelpro-0150mp"
+      ],
+      "target_actual_uuids": [
+        "324eed78-8ea7-42a2-937f-e2a6aebe6be9"
+      ],
+      "prototype_model": "Kuban-G4AS",
+      "configuration_name_ru": "Кубань-Г4АС",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0151MP",
+      "candidate_ids": [
+        "modelpro-0151mp"
+      ],
+      "target_actual_uuids": [
+        "f8061ac1-eb47-4f39-be93-06edf710f4d3"
+      ],
+      "prototype_model": "Kuban-G4AS",
+      "configuration_name_ru": "Кубань-Г4АС (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0152MP",
+      "candidate_ids": [
+        "modelpro-0152mp"
+      ],
+      "target_actual_uuids": [
+        "818268b2-f1cd-4c15-a785-2af042c92185"
+      ],
+      "prototype_model": "Skoda M706RO",
+      "configuration_name_ru": "Skoda-М706RO фургон",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0153MP",
+      "candidate_ids": [
+        "modelpro-0153mp"
+      ],
+      "target_actual_uuids": [
+        "84ea1d2e-f86b-4583-90e3-f0a9f14d5206"
+      ],
+      "prototype_model": "Tatra T27",
+      "configuration_name_ru": "Тatra-Т27",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0154MP",
+      "candidate_ids": [
+        "modelpro-0154mp"
+      ],
+      "target_actual_uuids": [
+        "74a6f026-cefd-488a-8f2a-0dcc3d2859a6"
+      ],
+      "prototype_model": "LAZ-A073",
+      "configuration_name_ru": "ЛАЗ-А073, автобус, белый с зелёными и жёлтыми полосами",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0155MP",
+      "candidate_ids": [
+        "modelpro-0155mp"
+      ],
+      "target_actual_uuids": [
+        "fe9cea40-e6d5-4c17-b82f-897019ee3903"
+      ],
+      "prototype_model": "AVP-51",
+      "configuration_name_ru": "Автобус АВП-51, белый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0156MP",
+      "candidate_ids": [
+        "modelpro-0156mp"
+      ],
+      "target_actual_uuids": [
+        "76874a9d-6f4f-4aa2-bf1a-6e201042b59e"
+      ],
+      "prototype_model": "LAZ-A073",
+      "configuration_name_ru": "ЛАЗ-А073, автобус, белый без цветных полос",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0157MP",
+      "candidate_ids": [
+        "modelpro-0157mp"
+      ],
+      "target_actual_uuids": [
+        "cef1853a-96f4-4067-b7f9-7f47a7cb1f16"
+      ],
+      "prototype_model": "MRS 1-52 (52-04)",
+      "configuration_name_ru": "МРС 1-52 (52-04)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0158MP",
+      "candidate_ids": [
+        "modelpro-0158mp"
+      ],
+      "target_actual_uuids": [
+        "a06cf68e-d73a-47dc-b2c5-18a2d6233f42"
+      ],
+      "prototype_model": "KAvZ-3275",
+      "configuration_name_ru": "КАвЗ-3275, бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0160MP",
+      "candidate_ids": [
+        "modelpro-0160mp"
+      ],
+      "target_actual_uuids": [
+        "6d484599-071c-4dc2-b667-d1d38cafbcb6"
+      ],
+      "prototype_model": "Ya-6",
+      "configuration_name_ru": "Городской автобус Я-6",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0161MP",
+      "candidate_ids": [
+        "modelpro-0161mp"
+      ],
+      "target_actual_uuids": [
+        "d1d9d15e-718a-4707-bd68-ee0a930e0b1e"
+      ],
+      "prototype_model": "Ya-6",
+      "configuration_name_ru": "Городской автобус Я-6 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0162MP",
+      "candidate_ids": [
+        "modelpro-0162mp"
+      ],
+      "target_actual_uuids": [
+        "46b04311-c5ba-4ede-b581-2ab3cf0896c6"
+      ],
+      "prototype_model": "D-598",
+      "configuration_name_ru": "Автогрейдер Д-598, темно-зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0163MP",
+      "candidate_ids": [
+        "modelpro-0163mp"
+      ],
+      "target_actual_uuids": [
+        "181c5d62-4c84-499f-816e-8444321eb3c7"
+      ],
+      "prototype_model": "D-598",
+      "configuration_name_ru": "Автогрейдер Д-598 (со следами эксплуатации), темно-зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0164MP",
+      "candidate_ids": [
+        "modelpro-0164mp"
+      ],
+      "target_actual_uuids": [
+        "794341a8-4305-4b43-ab0b-eb3b2701410c"
+      ],
+      "prototype_model": "Tatra 500HB",
+      "configuration_name_ru": "Tatra-500HB",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0165MP",
+      "candidate_ids": [
+        "modelpro-0165mp"
+      ],
+      "target_actual_uuids": [
+        "1a083b2c-5656-48ec-b35d-43f8412ca541"
+      ],
+      "prototype_model": "GMu",
+      "configuration_name_ru": "Грузовой моторный вагон ГМу",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0166MP",
+      "candidate_ids": [
+        "modelpro-0166mp"
+      ],
+      "target_actual_uuids": [
+        "832bc347-f09a-44e4-808a-b88a150d9bd8"
+      ],
+      "prototype_model": "Skoda 100.860",
+      "configuration_name_ru": "Skoda 100.860",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0167MP",
+      "candidate_ids": [
+        "modelpro-0167mp"
+      ],
+      "target_actual_uuids": [
+        "6b73c964-f76e-4324-94bc-8e5e514b669c"
+      ],
+      "prototype_model": "AP-4014",
+      "configuration_name_ru": "АП-4014, погрузчик с крановой стрелой, оранжевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0168MP",
+      "candidate_ids": [
+        "modelpro-0168mp"
+      ],
+      "target_actual_uuids": [
+        "15bd735d-79d3-46e8-a7da-87786c5bb291"
+      ],
+      "prototype_model": "GMu",
+      "configuration_name_ru": "Грузовой моторный вагон ГМу (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0169MP",
+      "candidate_ids": [
+        "modelpro-0169mp"
+      ],
+      "target_actual_uuids": [
+        "4e5b8033-1249-47e0-8e24-eab8901f57f1"
+      ],
+      "prototype_model": "Ikarus-211",
+      "configuration_name_ru": "Икарус-211, оранжевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0170MP",
+      "candidate_ids": [
+        "modelpro-0170mp"
+      ],
+      "target_actual_uuids": [
+        "8deefea8-f068-4d40-9e94-fbe3e2c7caa8"
+      ],
+      "prototype_model": "Ikarus-211",
+      "configuration_name_ru": "Икарус-211 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0171MP",
+      "candidate_ids": [
+        "modelpro-0171mp"
+      ],
+      "target_actual_uuids": [
+        "aee54408-828a-4403-8fa5-ed20437551be"
+      ],
+      "prototype_model": "Ikarus-404",
+      "configuration_name_ru": "Икарус-404, фургон, бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0172MP",
+      "candidate_ids": [
+        "modelpro-0172mp"
+      ],
+      "target_actual_uuids": [
+        "2cd8e93c-5f5c-4dd0-9174-1e6184fa00ce"
+      ],
+      "prototype_model": "ZIL-132",
+      "configuration_name_ru": "ЗИЛ-132, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0173MP",
+      "candidate_ids": [
+        "modelpro-0173mp"
+      ],
+      "target_actual_uuids": [
+        "1b4064e6-7890-4a75-84ad-15861af8373d"
+      ],
+      "prototype_model": "Tartu TA-6",
+      "configuration_name_ru": "Тарту ТА-6, серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0174MP",
+      "candidate_ids": [
+        "modelpro-0174mp"
+      ],
+      "target_actual_uuids": [
+        "f71e1210-e421-437b-9516-6f9d7a50d678"
+      ],
+      "prototype_model": "KAvZ-32784",
+      "configuration_name_ru": "КАвЗ-32784, грузопассажирский автомобиль с открытым кузовом, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0175MP",
+      "candidate_ids": [
+        "modelpro-0175mp"
+      ],
+      "target_actual_uuids": [
+        "0beb7131-1904-4120-81d9-1c292493b65f"
+      ],
+      "prototype_model": "ZIL-136",
+      "configuration_name_ru": "ЗИЛ-136, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0176MP",
+      "candidate_ids": [
+        "modelpro-0176mp"
+      ],
+      "target_actual_uuids": [
+        "6ac42314-ec42-4674-9615-d8a25890ee53"
+      ],
+      "prototype_model": "ZIL-136",
+      "configuration_name_ru": "ЗИЛ-136 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0177MP",
+      "candidate_ids": [
+        "modelpro-0177mp"
+      ],
+      "target_actual_uuids": [
+        "4e935108-7891-481a-8707-7a471c6fc7b1"
+      ],
+      "prototype_model": "PAZ-7920",
+      "configuration_name_ru": "ПАЗ-7920",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0178MP",
+      "candidate_ids": [
+        "modelpro-0178mp"
+      ],
+      "target_actual_uuids": [
+        "5672be01-737f-407c-a2c1-7048462c1505"
+      ],
+      "prototype_model": "ZIL-E133VYaT",
+      "configuration_name_ru": "ЗИЛ-Э133ВЯТ, желтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0179MP",
+      "candidate_ids": [
+        "modelpro-0179mp"
+      ],
+      "target_actual_uuids": [
+        "324de119-b701-426e-9afe-433df8939700"
+      ],
+      "prototype_model": "MD-54-2",
+      "configuration_name_ru": "Узкоколейный мотовоз МД-54-2",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0180MP",
+      "candidate_ids": [
+        "modelpro-0180mp"
+      ],
+      "target_actual_uuids": [
+        "26970569-85d7-4611-aaaa-b2d17977563e"
+      ],
+      "prototype_model": "AT-6",
+      "configuration_name_ru": "Автотранспортер АТ-6",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0181MP",
+      "candidate_ids": [
+        "modelpro-0181mp"
+      ],
+      "target_actual_uuids": [
+        "77b8ff02-a673-4c5a-adca-8f357ee6c812"
+      ],
+      "prototype_model": "E-754",
+      "configuration_name_ru": "Экскаватор Э-754, голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0182MP",
+      "candidate_ids": [
+        "modelpro-0182mp"
+      ],
+      "target_actual_uuids": [
+        "5c462b43-eaf4-40b5-b946-257970b0d33e"
+      ],
+      "prototype_model": "PAZ-3205",
+      "configuration_name_ru": "ПАЗ-3205, внутризаводской транспорт с открытой платформой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0183MP",
+      "candidate_ids": [
+        "modelpro-0183mp"
+      ],
+      "target_actual_uuids": [
+        "de0b6d00-9625-44e1-a3ec-0b41d9de7d7c"
+      ],
+      "prototype_model": "Ka-30",
+      "configuration_name_ru": "Аэросани КА-30",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0184MP",
+      "candidate_ids": [
+        "modelpro-0184mp"
+      ],
+      "target_actual_uuids": [
+        "c8eeea76-8c45-48bd-8e20-c8d47b498173"
+      ],
+      "prototype_model": "MAZ-529",
+      "configuration_name_ru": "МАЗ-529, темно-зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0185MP",
+      "candidate_ids": [
+        "modelpro-0185mp"
+      ],
+      "target_actual_uuids": [
+        "8fc96552-f625-47ec-ae68-a888e56e78fd"
+      ],
+      "prototype_model": "Ikarus-620",
+      "configuration_name_ru": "Икарус-620 седельный тягач",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0186MP",
+      "candidate_ids": [
+        "modelpro-0186mp"
+      ],
+      "target_actual_uuids": [
+        "a3289e8f-2c04-4ff8-9902-a83d63f50ab2"
+      ],
+      "prototype_model": "Ka-30",
+      "configuration_name_ru": "Аэросани КА-30 (со следами эксплуатации)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0187MP",
+      "candidate_ids": [
+        "modelpro-0187mp"
+      ],
+      "target_actual_uuids": [
+        "54e7fdc2-baef-45dc-ab8e-513d74b2fefe"
+      ],
+      "prototype_model": "Ikarus-553",
+      "configuration_name_ru": "Икарус-553, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0188MP",
+      "candidate_ids": [
+        "modelpro-0188mp"
+      ],
+      "target_actual_uuids": [
+        "84c82a66-da88-4256-9f57-3b523e3d1b70"
+      ],
+      "prototype_model": "Ikarus-553",
+      "configuration_name_ru": "Икарус-553 (со следами эксплуатации), белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0189MP",
+      "candidate_ids": [
+        "modelpro-0189mp"
+      ],
+      "target_actual_uuids": [
+        "1405af7a-eb6a-4c80-80c3-c72edfe734e6"
+      ],
+      "prototype_model": "SMD",
+      "configuration_name_ru": "СМД, санитарная автодрезина",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0190MP",
+      "candidate_ids": [
+        "modelpro-0190mp"
+      ],
+      "target_actual_uuids": [
+        "47670e09-9f6a-463a-8c99-b053e7a2d031"
+      ],
+      "prototype_model": "ZIL-130GMD",
+      "configuration_name_ru": "ЗИЛ-130ГМД бортовой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0191MP",
+      "candidate_ids": [
+        "modelpro-0191mp"
+      ],
+      "target_actual_uuids": [
+        "55ae0ea0-7b0d-4db9-a2d3-96b5e42b893d"
+      ],
+      "prototype_model": "BMA Aybolit",
+      "configuration_name_ru": "БМА \"Айболит\"",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0192MP",
+      "candidate_ids": [
+        "modelpro-0192mp"
+      ],
+      "target_actual_uuids": [
+        "34a71b5e-d03d-45fd-8df9-eb7250d48e06"
+      ],
+      "prototype_model": "ZIL-3250AO",
+      "configuration_name_ru": "ЗИЛ-3250АО, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0193MP",
+      "candidate_ids": [
+        "modelpro-0193mp"
+      ],
+      "target_actual_uuids": [
+        "39c402f6-b495-4241-a302-4742c9ddea51"
+      ],
+      "prototype_model": "ZIL-3301M",
+      "configuration_name_ru": "ЗИЛ-3301М",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0194MP",
+      "candidate_ids": [
+        "modelpro-0194mp"
+      ],
+      "target_actual_uuids": [
+        "91996468-47fa-42c1-a50c-920c7c084817"
+      ],
+      "prototype_model": "MAZ-532",
+      "configuration_name_ru": "МАЗ-532",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0195MP",
+      "candidate_ids": [
+        "modelpro-0195mp"
+      ],
+      "target_actual_uuids": [
+        "a3c33d86-3617-45ed-83f3-11a6f4c340b5"
+      ],
+      "prototype_model": "ZIL-230100",
+      "configuration_name_ru": "ЗИЛ-230100, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0196MP",
+      "candidate_ids": [
+        "modelpro-0196mp"
+      ],
+      "target_actual_uuids": [
+        "25be41d6-0e89-43e4-a29a-247bbf08cead"
+      ],
+      "prototype_model": "E-10011",
+      "configuration_name_ru": "Э-10011, экскаватор-драглайн, желтый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0197MP",
+      "candidate_ids": [
+        "modelpro-0197mp"
+      ],
+      "target_actual_uuids": [
+        "5e4b12f6-e66d-4669-8bed-5c46268a0776"
+      ],
+      "prototype_model": "E-10011",
+      "configuration_name_ru": "Э-10011, экскаватор-драглайн, со следами эксплуатации, желтый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0198MP",
+      "candidate_ids": [
+        "modelpro-0198mp"
+      ],
+      "target_actual_uuids": [
+        "efe233e7-bccf-4a3c-bbb7-6c64a6bdd206"
+      ],
+      "prototype_model": "ZIL-MMZ-4502",
+      "configuration_name_ru": "ЗИЛ-ММЗ-4502 дрезина, синий/зелёный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0199MP",
+      "candidate_ids": [
+        "modelpro-0199mp"
+      ],
+      "target_actual_uuids": [
+        "25ec97ad-e2d7-413f-8b02-a36fec520392"
+      ],
+      "prototype_model": "Ikarus-620",
+      "configuration_name_ru": "Икарус-620 сочленённый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0200MP",
+      "candidate_ids": [
+        "modelpro-0200mp"
+      ],
+      "target_actual_uuids": [
+        "91db7e56-9a2d-499f-a8d9-29872fcf52a5"
+      ],
+      "prototype_model": "GAZ-66A",
+      "configuration_name_ru": "Горький-66А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0201MP",
+      "candidate_ids": [
+        "modelpro-0201mp"
+      ],
+      "target_actual_uuids": [
+        "7dc02845-1bf0-40b1-95bd-248b28e4abd5"
+      ],
+      "prototype_model": "T-140",
+      "configuration_name_ru": "Автолесовоз Т-140",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0202MP",
+      "candidate_ids": [
+        "modelpro-0202mp"
+      ],
+      "target_actual_uuids": [
+        "e038a0be-f8e3-43e6-b7cf-06f8654acc7b"
+      ],
+      "prototype_model": "ZIL-132S",
+      "configuration_name_ru": "ЗИЛ-132С, вездеход на пневмокатках",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0203MP",
+      "candidate_ids": [
+        "modelpro-0203mp"
+      ],
+      "target_actual_uuids": [
+        "b1d22a9c-1628-4f61-935d-7a1b244a8564"
+      ],
+      "prototype_model": "Tesla Cybertruck",
+      "configuration_name_ru": "Tesla Cybertruck, серебристый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0204MP",
+      "candidate_ids": [
+        "modelpro-0204mp"
+      ],
+      "target_actual_uuids": [
+        "484b039b-1db7-4c35-86c5-6c3488dcde7a"
+      ],
+      "prototype_model": "Atul-1",
+      "configuration_name_ru": "Атул-1, белый/голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0205MP",
+      "candidate_ids": [
+        "modelpro-0205mp"
+      ],
+      "target_actual_uuids": [
+        "2315f3da-d580-46a9-8d7e-cd1deeb30217"
+      ],
+      "prototype_model": "Atul-1",
+      "configuration_name_ru": "Атул-1 (со следами эксплуатации), голубой/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0206MP",
+      "candidate_ids": [
+        "modelpro-0206mp"
+      ],
+      "target_actual_uuids": [
+        "819dd74f-8f59-47c4-b5ec-31d1746a9e19"
+      ],
+      "prototype_model": "ZIS-128A",
+      "configuration_name_ru": "ЗИС-128А, зелёный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0207MP",
+      "candidate_ids": [
+        "modelpro-0207mp"
+      ],
+      "target_actual_uuids": [
+        "f30b9ff5-a674-4ec4-a835-11835228cfc4"
+      ],
+      "prototype_model": "BelAZ-550",
+      "configuration_name_ru": "БелАЗ-550, грузовой автомобиль",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0208MP",
+      "candidate_ids": [
+        "modelpro-0208mp"
+      ],
+      "target_actual_uuids": [
+        "1dd157e8-7e2c-4092-9825-8828aee8708e"
+      ],
+      "prototype_model": "KSP-76",
+      "configuration_name_ru": "САУ КСП-76, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0209MP",
+      "candidate_ids": [
+        "modelpro-0209mp"
+      ],
+      "target_actual_uuids": [
+        "11949dc5-1e89-47f0-a2f1-0b59101b3d24"
+      ],
+      "prototype_model": "KIAZ-3727",
+      "configuration_name_ru": "КИАЗ-3727, фургон",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0210MP",
+      "candidate_ids": [
+        "modelpro-0210mp"
+      ],
+      "target_actual_uuids": [
+        "039ae6e7-d784-4594-a2e2-fe8c8bc2d74e"
+      ],
+      "prototype_model": "ZIL-159",
+      "configuration_name_ru": "ЗИЛ-159 автобус",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0211MP",
+      "candidate_ids": [
+        "modelpro-0211mp"
+      ],
+      "target_actual_uuids": [
+        "468e2b49-f693-4a0d-b662-21db9a4414f7"
+      ],
+      "prototype_model": "KUAZ-985",
+      "configuration_name_ru": "КУАЗ-985, красный/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0212MP",
+      "candidate_ids": [
+        "modelpro-0212mp"
+      ],
+      "target_actual_uuids": [
+        "939a1f39-4489-4f04-a859-9874355535c3"
+      ],
+      "prototype_model": "KAvZ-3280",
+      "configuration_name_ru": "КАВЗ-3280",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0213MP",
+      "candidate_ids": [
+        "modelpro-0213mp"
+      ],
+      "target_actual_uuids": [
+        "c63b463e-e24d-4dff-848f-219a18dead06"
+      ],
+      "prototype_model": "330279 Tandem",
+      "configuration_name_ru": "330279 \"Тандем\"",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0215MP",
+      "candidate_ids": [
+        "modelpro-0215mp"
+      ],
+      "target_actual_uuids": [
+        "cafc61b7-c4a3-4075-b7e0-57e80067db22"
+      ],
+      "prototype_model": "ZIS-153",
+      "configuration_name_ru": "ЗИС-153, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0217MP",
+      "candidate_ids": [
+        "modelpro-0217mp"
+      ],
+      "target_actual_uuids": [
+        "9850c93b-7c37-4086-84b8-f8fb9b3b4d7f"
+      ],
+      "prototype_model": "T-91",
+      "configuration_name_ru": "Трактор Т-91, зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0218MP",
+      "candidate_ids": [
+        "modelpro-0218mp"
+      ],
+      "target_actual_uuids": [
+        "54dfd90b-ddfa-41dc-bc17-84eecbdaa835"
+      ],
+      "prototype_model": "RS-2M",
+      "configuration_name_ru": "РС-2М, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0219MP",
+      "candidate_ids": [
+        "modelpro-0219mp"
+      ],
+      "target_actual_uuids": [
+        "ccf331f4-0c14-484c-a94e-13eaf53501fd"
+      ],
+      "prototype_model": "MAZ-5432",
+      "configuration_name_ru": "МАЗ-5432, опытный седельный тягач",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0220MP",
+      "candidate_ids": [
+        "modelpro-0220mp"
+      ],
+      "target_actual_uuids": [
+        "76e95b76-1de0-4d74-b1b3-ed36f305d4e8"
+      ],
+      "prototype_model": "ZIL-4362",
+      "configuration_name_ru": "ЗИЛ-4362",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0221MP",
+      "candidate_ids": [
+        "modelpro-0221mp"
+      ],
+      "target_actual_uuids": [
+        "6fcec94c-e72a-493c-b8be-743131f21377"
+      ],
+      "prototype_model": "Tatra-ZIL-815-21",
+      "configuration_name_ru": "Татра-ЗИЛ-815-21, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0222MP",
+      "candidate_ids": [
+        "modelpro-0222mp"
+      ],
+      "target_actual_uuids": [
+        "4d37cddc-2f1b-4b84-8d25-90acfc32bdef"
+      ],
+      "prototype_model": "AKV 30/120",
+      "configuration_name_ru": "АКВ 30/120",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0223MP",
+      "candidate_ids": [
+        "modelpro-0223mp"
+      ],
+      "target_actual_uuids": [
+        "99ffc9c6-aa25-4fbb-a9b0-56198ceacfe6"
+      ],
+      "prototype_model": "Ikarus-216",
+      "configuration_name_ru": "Икарус 216, белый/голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0224MP",
+      "candidate_ids": [
+        "modelpro-0224mp"
+      ],
+      "target_actual_uuids": [
+        "a750cf12-a1ac-41a6-bb70-33237d70ae9c"
+      ],
+      "prototype_model": "NAMI-094",
+      "configuration_name_ru": "Нами 094, серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0225MP",
+      "candidate_ids": [
+        "modelpro-0225mp"
+      ],
+      "target_actual_uuids": [
+        "e7a33783-033d-41a7-a803-cbee51c22683"
+      ],
+      "prototype_model": "ZIL-E169A",
+      "configuration_name_ru": "ЗИЛ-Э169А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0226MP",
+      "candidate_ids": [
+        "modelpro-0226mp"
+      ],
+      "target_actual_uuids": [
+        "d6584f0b-995e-453d-a37d-4f13f6c7c712"
+      ],
+      "prototype_model": "AKZ-51",
+      "configuration_name_ru": "Автобус АКЗ-51, синий/бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0227MP",
+      "candidate_ids": [
+        "modelpro-0227mp"
+      ],
+      "target_actual_uuids": [
+        "7c952e73-072d-431d-8f81-a61e85806257"
+      ],
+      "prototype_model": "PPL (51)",
+      "configuration_name_ru": "ППЛ (51), красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0228MP",
+      "candidate_ids": [
+        "modelpro-0228mp"
+      ],
+      "target_actual_uuids": [
+        "04410882-75a6-4ff8-b3d8-f35f578ccc85"
+      ],
+      "prototype_model": "NAMI-058",
+      "configuration_name_ru": "Нами 058, серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0229MP",
+      "candidate_ids": [
+        "modelpro-0229mp"
+      ],
+      "target_actual_uuids": [
+        "e5f308c9-8ab6-4278-8254-6395f05da035"
+      ],
+      "prototype_model": "LiAZ-677P",
+      "configuration_name_ru": "Ликинский автобус 677П, желтый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0230MP",
+      "candidate_ids": [
+        "modelpro-0230mp"
+      ],
+      "target_actual_uuids": [
+        "e23982a9-0a9b-4a18-87eb-d23a71ba3da8"
+      ],
+      "prototype_model": "ShAZ-330716",
+      "configuration_name_ru": "ШАЗ-330716, синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0231MP",
+      "candidate_ids": [
+        "modelpro-0231mp"
+      ],
+      "target_actual_uuids": [
+        "d16849fc-5c38-4562-9abc-20574e7f3c30"
+      ],
+      "prototype_model": "SD-803",
+      "configuration_name_ru": "СД-803, голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0232MP",
+      "candidate_ids": [
+        "modelpro-0232mp"
+      ],
+      "target_actual_uuids": [
+        "03fae51c-91ea-4238-88b3-335815cfea12"
+      ],
+      "prototype_model": "KSD-100",
+      "configuration_name_ru": "Каток КСД-100, желтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0233MP",
+      "candidate_ids": [
+        "modelpro-0233mp"
+      ],
+      "target_actual_uuids": [
+        "4426132b-8e21-429d-b000-2c81435741ba"
+      ],
+      "prototype_model": "Progress-5",
+      "configuration_name_ru": "Прогресс-5, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0234MP",
+      "candidate_ids": [
+        "modelpro-0234mp"
+      ],
+      "target_actual_uuids": [
+        "f1908006-86f5-4504-b5d2-f62393b4411a"
+      ],
+      "prototype_model": "ATARZ-63",
+      "configuration_name_ru": "АТАРЗ 63, белый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0235MP",
+      "candidate_ids": [
+        "modelpro-0235mp"
+      ],
+      "target_actual_uuids": [
+        "225713bb-c04c-4475-b331-85dddc34b2d3"
+      ],
+      "prototype_model": "ZIL-5301NS",
+      "configuration_name_ru": "ЗИЛ-5301НС, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0237MP",
+      "candidate_ids": [
+        "modelpro-0237mp"
+      ],
+      "target_actual_uuids": [
+        "ee770467-ee25-48cc-91f0-cad9d565650e"
+      ],
+      "prototype_model": "K-51E Chelyabinets",
+      "configuration_name_ru": "Автобус К-51Э \"Челябинец\", красный/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0238MP",
+      "candidate_ids": [
+        "modelpro-0238mp"
+      ],
+      "target_actual_uuids": [
+        "d4ff651a-7e3b-4f1b-93f4-e3879fff052a"
+      ],
+      "prototype_model": "651 Vorobushek",
+      "configuration_name_ru": "Горький 651 \"Воробушек\", зеленый/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0239MP",
+      "candidate_ids": [
+        "modelpro-0239mp"
+      ],
+      "target_actual_uuids": [
+        "b4d5ce6c-21a6-40e1-aad0-4be2b3542820"
+      ],
+      "prototype_model": "ZIL-47874A",
+      "configuration_name_ru": "Зил 47874А, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0240MP",
+      "candidate_ids": [
+        "modelpro-0240mp"
+      ],
+      "target_actual_uuids": [
+        "cd187486-08c0-47a0-98e2-1de4e4fa6c95"
+      ],
+      "prototype_model": "PAZ-672A",
+      "configuration_name_ru": "ПАЗ-672А",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0241MP",
+      "candidate_ids": [
+        "modelpro-0241mp"
+      ],
+      "target_actual_uuids": [
+        "11036be2-6b49-4578-99f1-5385994f4872"
+      ],
+      "prototype_model": "APK-1713MP",
+      "configuration_name_ru": "Аэродромный передвижной кондиционер АПК 1713МП, хаки",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0242MP",
+      "candidate_ids": [
+        "modelpro-0242mp"
+      ],
+      "target_actual_uuids": [
+        "8feb6938-6bc9-4b1b-a681-0d42fe2b2712"
+      ],
+      "prototype_model": "KamAZ-43089 Kompas 9",
+      "configuration_name_ru": "КамАЗ-43089 (КОМПАС 9), белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0243MP",
+      "candidate_ids": [
+        "modelpro-0243mp"
+      ],
+      "target_actual_uuids": [
+        "aae08948-068b-4ded-9833-d05e3067d95e"
+      ],
+      "prototype_model": "ZIL-169D",
+      "configuration_name_ru": "ЗИЛ 169Д, голубой/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0244MP",
+      "candidate_ids": [
+        "modelpro-0244mp"
+      ],
+      "target_actual_uuids": [
+        "4bf21e39-8a73-4c3b-b631-d709ca69149b"
+      ],
+      "prototype_model": "39769",
+      "configuration_name_ru": "39769, автобус, белый/красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0245MP",
+      "candidate_ids": [
+        "modelpro-0245mp"
+      ],
+      "target_actual_uuids": [
+        "48d3f4c0-9f21-483c-b232-56ab024506e7"
+      ],
+      "prototype_model": "ZIL-541740",
+      "configuration_name_ru": "Зил 541740, голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0246MP",
+      "candidate_ids": [
+        "modelpro-0246mp"
+      ],
+      "target_actual_uuids": [
+        "15ebe13f-fdff-46ef-8ca7-466e926543ad"
+      ],
+      "prototype_model": "Ikarus-30",
+      "configuration_name_ru": "Икарус-30, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0247MP",
+      "candidate_ids": [
+        "modelpro-0247mp"
+      ],
+      "target_actual_uuids": [
+        "772d512b-ad53-4001-898a-0dd597bd022b"
+      ],
+      "prototype_model": "63 Studebaker",
+      "configuration_name_ru": "63 Студебеккер, зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0248MP",
+      "candidate_ids": [
+        "modelpro-0248mp"
+      ],
+      "target_actual_uuids": [
+        "5867aded-02cf-45a5-ab53-c5d7c515b915"
+      ],
+      "prototype_model": "Pskovavto-3243",
+      "configuration_name_ru": "Псковавто-3243, серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0249MP",
+      "candidate_ids": [
+        "modelpro-0249mp"
+      ],
+      "target_actual_uuids": [
+        "7633c62b-5a07-4776-b33d-5188c55cf24b"
+      ],
+      "prototype_model": "Bread van (51)",
+      "configuration_name_ru": "Автофургон \"Хлеб\" (51), бежевый/коричневый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0250MP",
+      "candidate_ids": [
+        "modelpro-0250mp"
+      ],
+      "target_actual_uuids": [
+        "ec236c6b-cba3-4eef-8bd4-024ffded0932"
+      ],
+      "prototype_model": "LAZ-698",
+      "configuration_name_ru": "Лаз-698, желтый/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0251MP",
+      "candidate_ids": [
+        "modelpro-0251mp"
+      ],
+      "target_actual_uuids": [
+        "f25e3ff8-5556-477f-932f-15385119bca5"
+      ],
+      "prototype_model": "PMG-21 (51)",
+      "configuration_name_ru": "ПМГ-21 (51)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0252MP",
+      "candidate_ids": [
+        "modelpro-0252mp"
+      ],
+      "target_actual_uuids": [
+        "e743b4be-b77f-4044-9f21-952abca3b0ed"
+      ],
+      "prototype_model": "ZIL-43273N",
+      "configuration_name_ru": "Зил-43273Н, темно-зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0253MP",
+      "candidate_ids": [
+        "modelpro-0253mp"
+      ],
+      "target_actual_uuids": [
+        "970eec32-8fb2-4652-a5ef-6fd1b036fd0d"
+      ],
+      "prototype_model": "ZIL-7E169G",
+      "configuration_name_ru": "ЗИЛ-7Э169Г, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0254MP",
+      "candidate_ids": [
+        "modelpro-0254mp"
+      ],
+      "target_actual_uuids": [
+        "4f6704f7-e4cb-47d3-afce-dc541581e629"
+      ],
+      "prototype_model": "AR-1.6 (63)",
+      "configuration_name_ru": "АР-1,6 (63), красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0255MP",
+      "candidate_ids": [
+        "modelpro-0255mp"
+      ],
+      "target_actual_uuids": [
+        "44c22788-6a0e-4572-9c15-601c931f324c"
+      ],
+      "prototype_model": "ASh (51)",
+      "configuration_name_ru": "АШ (51), красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0256MP",
+      "candidate_ids": [
+        "modelpro-0256mp"
+      ],
+      "target_actual_uuids": [
+        "b26dc2d8-046b-43e1-a70c-e8a9acde9f98"
+      ],
+      "prototype_model": "AS-2 (51)",
+      "configuration_name_ru": "АС-2 (51), хаки/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0257MP",
+      "candidate_ids": [
+        "modelpro-0257mp"
+      ],
+      "target_actual_uuids": [
+        "d72b61d2-0bc4-4518-928b-5172f4bedb85"
+      ],
+      "prototype_model": "MAZ-205",
+      "configuration_name_ru": "Цементовоз МАЗ 205, серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0258MP",
+      "candidate_ids": [
+        "modelpro-0258mp"
+      ],
+      "target_actual_uuids": [
+        "54c268f6-8150-441e-9257-97148745dc36"
+      ],
+      "prototype_model": "PMG-6 (51)",
+      "configuration_name_ru": "ПМГ-6 (51), красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0259MP",
+      "candidate_ids": [
+        "modelpro-0259mp"
+      ],
+      "target_actual_uuids": [
+        "39d94bd4-3378-45cd-901a-9843b97b96c1"
+      ],
+      "prototype_model": "TA-37601",
+      "configuration_name_ru": "ТА-37601, белый/зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0260MP",
+      "candidate_ids": [
+        "modelpro-0260mp"
+      ],
+      "target_actual_uuids": [
+        "2d27a864-e7f9-4f46-ac0d-a4696f238c65"
+      ],
+      "prototype_model": "KAvZ-3974",
+      "configuration_name_ru": "КАвЗ-3974, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0261MP",
+      "candidate_ids": [
+        "modelpro-0261mp"
+      ],
+      "target_actual_uuids": [
+        "312e7301-ad83-4273-a719-957f9e036d0a"
+      ],
+      "prototype_model": "DZ-201",
+      "configuration_name_ru": "ДЗ-201, автогрейдер, синий/жёлтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0262MP",
+      "candidate_ids": [
+        "modelpro-0262mp"
+      ],
+      "target_actual_uuids": [
+        "9165059e-6cca-40fe-9dd4-bc3f563eeafc"
+      ],
+      "prototype_model": "KPP-66 (66-32)",
+      "configuration_name_ru": "КПП-66 (66-32)",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0263MP",
+      "candidate_ids": [
+        "modelpro-0263mp"
+      ],
+      "target_actual_uuids": [
+        "7e2eb0d0-0059-4407-9e65-8cecaed16337"
+      ],
+      "prototype_model": "TA-3761",
+      "configuration_name_ru": "ТА-3761 \"Хлеб\", серый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0264MP",
+      "candidate_ids": [
+        "modelpro-0264mp"
+      ],
+      "target_actual_uuids": [
+        "b89f7cbd-a071-4a1b-a199-7c434afcf3ec"
+      ],
+      "prototype_model": "Ikarus-238",
+      "configuration_name_ru": "Икарус 238, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0265MP",
+      "candidate_ids": [
+        "modelpro-0265mp"
+      ],
+      "target_actual_uuids": [
+        "2cf30b9b-1112-444e-b294-60632422cb83"
+      ],
+      "prototype_model": "Karosa Druzhba",
+      "configuration_name_ru": "Автобус Karosa \"Дружба\", охра/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0266MP",
+      "candidate_ids": [
+        "modelpro-0266mp"
+      ],
+      "target_actual_uuids": [
+        "9f42f2eb-c91f-4b4f-836d-6d0258b387f2"
+      ],
+      "prototype_model": "KAvZ-4959",
+      "configuration_name_ru": "КАвЗ-4959, синий/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0267MP",
+      "candidate_ids": [
+        "modelpro-0267mp"
+      ],
+      "target_actual_uuids": [
+        "99b27406-c70b-4b8c-8604-da37e0079301"
+      ],
+      "prototype_model": "KAvZ-422910",
+      "configuration_name_ru": "КАвЗ-422910, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0268MP",
+      "candidate_ids": [
+        "modelpro-0268mp"
+      ],
+      "target_actual_uuids": [
+        "87066ae8-2ddb-4aa4-9c8a-22ba1c18476c"
+      ],
+      "prototype_model": "GAZ-62B",
+      "configuration_name_ru": "Горьковский внедорожник 62Б",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0269MP",
+      "candidate_ids": [
+        "modelpro-0269mp"
+      ],
+      "target_actual_uuids": [
+        "2144b082-3535-4a3e-b289-eb531ff41766"
+      ],
+      "prototype_model": "Ikarus-542",
+      "configuration_name_ru": "Икарус 542, голубой/серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0270MP",
+      "candidate_ids": [
+        "modelpro-0270mp"
+      ],
+      "target_actual_uuids": [
+        "201eec3e-cbb8-474b-a54a-087382ce3a1a"
+      ],
+      "prototype_model": "KamAZ-6460",
+      "configuration_name_ru": "КАМАЗ-6460, синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0271MP",
+      "candidate_ids": [
+        "modelpro-0271mp"
+      ],
+      "target_actual_uuids": [
+        "ffe81934-b052-4b2a-9244-94eac24911a3"
+      ],
+      "prototype_model": "Ikarus-222",
+      "configuration_name_ru": "Икарус-222, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0272MP",
+      "candidate_ids": [
+        "modelpro-0272mp"
+      ],
+      "target_actual_uuids": [
+        "1f3f4240-4d9d-4040-9dfa-59f900ea5602"
+      ],
+      "prototype_model": "KamAZ-5315M",
+      "configuration_name_ru": "КАМАЗ-5315М бортовой грузовик",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0273MP",
+      "candidate_ids": [
+        "modelpro-0273mp"
+      ],
+      "target_actual_uuids": [
+        "1abcca59-17f6-47fa-b1ae-fe535e4cd1aa"
+      ],
+      "prototype_model": "Ikarus-212",
+      "configuration_name_ru": "Икарус 212, оранжевый/белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0274MP",
+      "candidate_ids": [
+        "modelpro-0274mp"
+      ],
+      "target_actual_uuids": [
+        "66ef9136-a428-444f-908d-27594cb1f2a7"
+      ],
+      "prototype_model": "ZIL-MMZ-4520",
+      "configuration_name_ru": "ЗИЛ-ММЗ-4520, желтый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0275MP",
+      "candidate_ids": [
+        "modelpro-0275mp"
+      ],
+      "target_actual_uuids": [
+        "237ca0b5-c2b2-47c3-978b-930809968aad"
+      ],
+      "prototype_model": "KamAZ-5510",
+      "configuration_name_ru": "КАМАЗ-5510 опытный, охра",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0276MP",
+      "candidate_ids": [
+        "modelpro-0276mp"
+      ],
+      "target_actual_uuids": [
+        "bdf79e49-0785-4072-b95e-2aa1096f4b80"
+      ],
+      "prototype_model": "AKZ-51",
+      "configuration_name_ru": "АКЗ-51 \"Мебельный фургон\", коричневый/бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0277MP",
+      "candidate_ids": [
+        "modelpro-0277mp"
+      ],
+      "target_actual_uuids": [
+        "311b9148-bf7f-41ea-8fdb-9dac1c96dcc3"
+      ],
+      "prototype_model": "ZIL-MMZ-4511",
+      "configuration_name_ru": "ЗИЛ-ММЗ-4511, голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0279MP",
+      "candidate_ids": [
+        "modelpro-0279mp"
+      ],
+      "target_actual_uuids": [
+        "96cebcd8-d068-4082-baf9-ea04bb852ed6"
+      ],
+      "prototype_model": "ZIL-95301 FA",
+      "configuration_name_ru": "Зил-95301 ФА, охра",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0280MP",
+      "candidate_ids": [
+        "modelpro-0280mp"
+      ],
+      "target_actual_uuids": [
+        "1b177779-6e22-4307-bc07-6a6d35639369"
+      ],
+      "prototype_model": "TA-9A",
+      "configuration_name_ru": "ТА-9А, серый/голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0281MP",
+      "candidate_ids": [
+        "modelpro-0281mp"
+      ],
+      "target_actual_uuids": [
+        "cd3d8357-22ec-4903-8588-9243435896dc"
+      ],
+      "prototype_model": "MAZ-152",
+      "configuration_name_ru": "МАЗ-152, белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0282MP",
+      "candidate_ids": [
+        "modelpro-0282mp"
+      ],
+      "target_actual_uuids": [
+        "8a152efa-e107-4699-a833-621c4fe689f3"
+      ],
+      "prototype_model": "39371 Vodnik",
+      "configuration_name_ru": "Бронеавтомобиль 39371 \"Водник\"",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0283MP",
+      "candidate_ids": [
+        "modelpro-0283mp"
+      ],
+      "target_actual_uuids": [
+        "0aa902f5-2ebf-4c7e-aac9-0e2edc1f28ad"
+      ],
+      "prototype_model": "GAZ-3301",
+      "configuration_name_ru": "Горьковский грузовик 3301",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0284MP",
+      "candidate_ids": [
+        "modelpro-0284mp"
+      ],
+      "target_actual_uuids": [
+        "05e95166-2a0c-4add-9f3f-e1c189a84d92"
+      ],
+      "prototype_model": "T-155M",
+      "configuration_name_ru": "Трактор Т-155М, красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0285MP",
+      "candidate_ids": [
+        "modelpro-0285mp"
+      ],
+      "target_actual_uuids": [
+        "ef513d99-1142-45f4-8556-bdb6bea6472a"
+      ],
+      "prototype_model": "KamAZ-6460",
+      "configuration_name_ru": "Камаз 6460, темно-синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0286MP",
+      "candidate_ids": [
+        "modelpro-0286mp"
+      ],
+      "target_actual_uuids": [
+        "ee9d8add-5d3f-4420-92ed-b6005554f77e"
+      ],
+      "prototype_model": "Ikarus-222",
+      "configuration_name_ru": "Икарус-222, светло-зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0287MP",
+      "candidate_ids": [
+        "modelpro-0287mp"
+      ],
+      "target_actual_uuids": [
+        "5c3786a8-8879-4920-9300-80c28e1c4c9f"
+      ],
+      "prototype_model": "KamAZ-53251",
+      "configuration_name_ru": "КамАЗ-53251 бортовой, белый / серый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0288MP",
+      "candidate_ids": [
+        "modelpro-0288mp"
+      ],
+      "target_actual_uuids": [
+        "da32798a-77b9-4a8e-bbdf-7b1fc0829e1d"
+      ],
+      "prototype_model": "AKZ-51",
+      "configuration_name_ru": "АКЗ-51 \"Связь\", синий / бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0289MP",
+      "candidate_ids": [
+        "modelpro-0289mp"
+      ],
+      "target_actual_uuids": [
+        "c2eeeb7c-dc81-4535-b552-952a463b3fa7"
+      ],
+      "prototype_model": "Ikarus-211",
+      "configuration_name_ru": "Икарус-211, автобус с четырьмя передними фарами и серыми сиденьями, белый/синий",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0290MP",
+      "candidate_ids": [
+        "modelpro-0290mp"
+      ],
+      "target_actual_uuids": [
+        "140aa3ec-bbc1-4bb1-b448-c08ada5260d5"
+      ],
+      "prototype_model": "TARZ-002V",
+      "configuration_name_ru": "ТАРЗ-002В, белый / голубой",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0291MP",
+      "candidate_ids": [
+        "modelpro-0291mp"
+      ],
+      "target_actual_uuids": [
+        "8d1fb98e-8308-42a8-af73-d754af635a96"
+      ],
+      "prototype_model": "Experimental truck 33",
+      "configuration_name_ru": "Опытный грузовик 33, бежевый / зеленый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0292MP",
+      "candidate_ids": [
+        "modelpro-0292mp"
+      ],
+      "target_actual_uuids": [
+        "fe94ae8a-9b4d-4f11-a735-1e8d947d572f"
+      ],
+      "prototype_model": "Progress-10",
+      "configuration_name_ru": "\"Прогресс-10\", белый / красный",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0293MP",
+      "candidate_ids": [
+        "modelpro-0293mp"
+      ],
+      "target_actual_uuids": [
+        "9597ddbf-daf9-4d37-b7ec-249ead68e1ee"
+      ],
+      "prototype_model": "KAZ-4530",
+      "configuration_name_ru": "КАЗ-4530 самосвал, красный / белый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "MP-FUTURE-0294MP",
+      "candidate_ids": [
+        "modelpro-0294mp"
+      ],
+      "target_actual_uuids": [
+        "cc511c57-5705-4569-8ae0-1f26d8dc5d62"
+      ],
+      "prototype_model": "KAZ-605",
+      "configuration_name_ru": "КАЗ-605, красный / бежевый",
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "reason": "Conservative singleton pending any separately evidenced and editorially adopted same-body grouping. No image generation authorization or minimum-call claim.",
+      "new_generation_allowed": false
+    }
+  ],
+  "policy": "Paint/ordinary wear alone can be waived for base_vehicle illustrations, but no current reuse passed. Singleton future plan preserves prototype/body/axles/windows/doors/major equipment and separately reviewed Ikarus211 lamp executions and boat equipment presentations. Any future grouping needs factual support; no generation authorized."
+}

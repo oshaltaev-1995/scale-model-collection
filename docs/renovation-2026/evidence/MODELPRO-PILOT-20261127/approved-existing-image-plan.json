@@ -1,0 +1,13 @@
+{
+  "schema": "MODELPRO_APPROVED_EXISTING_IMAGE_PLAN_V1",
+  "status": "ZERO_BODY_COMPATIBLE_BINDINGS_FROM_FINITE_REVIEW",
+  "baseline_sha256": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+  "sealed_fields_sha256": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+  "target_candidates": [],
+  "unique_originals": 0,
+  "rows": [],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false,
+  "limits": "Root FULL deferred only closest157K proposal; no safe existing native binding adopted. No broad all1362 pairwise visual claim."
+}

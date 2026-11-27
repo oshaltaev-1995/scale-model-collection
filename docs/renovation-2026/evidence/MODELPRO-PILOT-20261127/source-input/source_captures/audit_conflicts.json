@@ -1,0 +1,4393 @@
+[
+  {
+    "issue_id": "AUDIT-001",
+    "issue_kind": "identifier_or_variant_ambiguity",
+    "article_codes": [
+      "0001.MP",
+      "0001MP",
+      "0005MP"
+    ],
+    "affected_codes": [
+      "0001.MP",
+      "0001MP",
+      "0005MP"
+    ],
+    "summary": "Д-455: dot-code, обычный код и жёлто-синий вариант под0005MP. Полная эквивалентность не доказана; не удалять пунктуацию из идентичности.",
+    "proposed_disposition": "HOLD_VERIFY_IDENTIFIER_AND_LIVERY",
+    "evidence": [
+      {
+        "article_raw": "0001.MP",
+        "title_raw": "Тротуарный виброкаток Д-455",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/trotuarnyy-vibrokatok-d-455-43004",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0001MP",
+        "title_raw": "Тротуарный виброкаток Д-455 (жёлто-синий)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/trotuarnyy-vibrokatok-d-455-zhyolto-siniy-64721",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0001MP",
+        "title_raw": "Тротуарный виброкаток Д-455",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/trotuarnyy_vibrokatok_d_455/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0001МР",
+        "title_raw": "Тротуарный виброкаток Д-455",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0005MP",
+        "title_raw": "Тротуарный виброкаток Д-455 (жёлто-синий)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/trotuarnyy_vibrokatok_d_455_zhyelto_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-002",
+    "issue_kind": "same_code_multiple_product_records",
+    "article_codes": [
+      "0002MP"
+    ],
+    "affected_codes": [
+      "0002MP"
+    ],
+    "summary": "Две карточки лодки Казанка-М: вёсла/ПЛМ Вихрь и ПЛМ Вихрь-23Р/подставка. Это не доказательство двух фабричных выпусков.",
+    "proposed_disposition": "HOLD_VERIFY_PACKAGING_AND_CONTENTS",
+    "evidence": [
+      {
+        "article_raw": "0002MP",
+        "title_raw": "Лодка Казанка-М с вёслами и ПЛМ Вихрь",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lodka-kazanka-m-s-vyoslami-i-plm-vihr-66616",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0002MP",
+        "title_raw": "Лодка Казанка-М с ПЛМ Вихрь-23Р (с подставкой)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lodka-kazanka-m-s-plm-vihr-23r-s-podstavkoy-43003",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0002MP",
+        "title_raw": "Лодка Казанка-М с ПЛМ Вихрь-23Р (с подставкой)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lodka_kazanka_m_s_plm_vikhr_23r_s_podstavkoy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0002MP",
+        "title_raw": "Лодка Казанка-М с вёслами и ПЛМ Вихрь",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lodka_kazanka_m_s_vyeslami_i_plm_vikhr/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0002МР",
+        "title_raw": "Лодка Казанка-М с ПЛМ Вихрь-23Р (с подставкой)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-003",
+    "issue_kind": "same_prototype_different_codes",
+    "article_codes": [
+      "0026MP",
+      "0044MP"
+    ],
+    "affected_codes": [
+      "0026MP",
+      "0044MP"
+    ],
+    "summary": "ЗИЛ-132П /132П вездеход-амфибия под разными кодами, отличие названий само по себе не устанавливает вариант.",
+    "proposed_disposition": "HOLD_VERIFY_RELEASE_VARIANTS",
+    "evidence": [
+      {
+        "article_raw": "0026MP",
+        "title_raw": "Вездеход-амфибия ЗИЛ-132П",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/vezdehod-amfibiya_zil-132p/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0044MP",
+        "title_raw": "Армейский вездеход-амфибия 132П",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/armeyskiy_vezdekhod_amfibiya_zil_132p/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0044MP",
+        "title_raw": "Армейский вездеход-амфибия 132П",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0044MP",
+        "title_raw": "Армейский вездеход-амфибия ЗИЛ-132П",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-004",
+    "issue_kind": "same_code_colour_conflict",
+    "article_codes": [
+      "0042MP",
+      "0043MP"
+    ],
+    "affected_codes": [
+      "0042MP"
+    ],
+    "summary": "0042MP: каталог ModelPro жёлто-голубой состаренный АП-4014; Model-Car жёлто-серый. Последний цвет согласован для0043MP.",
+    "proposed_disposition": "HOLD_0042_KEEP_0043_DISTINCT",
+    "evidence": [
+      {
+        "article_raw": "0042MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-голубой) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-goluboy-so-sledami-ekspluatacii-70334",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0042MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_avtopogruzchik_ap_4014_zhyelto_seryy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0043MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-seryy-so-sledami-ekspluatacii-72598",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0043MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_avtopogruzchik_ap-4014_zhelto-seryy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-005",
+    "issue_kind": "same_code_model_designation_conflict",
+    "article_codes": [
+      "0091MP"
+    ],
+    "affected_codes": [
+      "0091MP"
+    ],
+    "summary": "ГПИ-72 согласован official/retail; в Heritage присутствует ГПИ-76 наряду с72. Не создавать отдельный прототип по единичной опечатке.",
+    "proposed_disposition": "HOLD_OR_RESOLVE_WITH_PRIMARY_DETAIL",
+    "evidence": [
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-77666",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gpi-72_shnekovyy_snegobolotohod/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-76 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-006",
+    "issue_kind": "same_title_multiple_codes",
+    "article_codes": [
+      "0100MP",
+      "0103MP"
+    ],
+    "affected_codes": [
+      "0100MP",
+      "0103MP"
+    ],
+    "summary": "Оба официальных объекта обозначены ГПИ-72 со следами эксплуатации; разные product_id, визуальный вариант не установлен названиями.",
+    "proposed_disposition": "HOLD_VERIFY_COLOUR_AND_WEATHERING",
+    "evidence": [
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-so-sledami-ekspluatacii-78117",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gpi-72_shnekovyy_snegobolotohod_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0103MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-so-sledami-ekspluatacii-89094",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-007",
+    "issue_kind": "unverified_suffix_and_attribution",
+    "article_codes": [
+      "0100MP-2",
+      "0100MP"
+    ],
+    "affected_codes": [
+      "0100MP-2"
+    ],
+    "summary": "0100MP-2 у Model-Car — ЗИЛ-130 Бытовка;0100MP — ГПИ-72. Суффикс удалять нельзя, атрибуция бытовки требует независимого подтверждения.",
+    "proposed_disposition": "HOLD_SUFFIXED_ITEM_DO_NOT_MERGE",
+    "evidence": [
+      {
+        "article_raw": "0100MP-2",
+        "title_raw": "ЗИЛ-130 Бытовка (Аварийная)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil_130_bytovka_avariynaya/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-so-sledami-ekspluatacii-78117",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gpi-72_shnekovyy_snegobolotohod_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-008",
+    "issue_kind": "same_code_different_prototypes",
+    "article_codes": [
+      "0105MP",
+      "0105.1MP",
+      "0032MP"
+    ],
+    "affected_codes": [
+      "0105MP",
+      "0105.1MP"
+    ],
+    "summary": "0105MP в official соответствует состаренному АСП-15(133ГЯ), а retail/Heritage отдают белому КАМАЗ54901. 0105.1MP подтверждён для КАМАЗ54901;0032MP обычный АСП15.",
+    "proposed_disposition": "HOLD_COLLIDING_0105_KEEP_DOT_SUFFIX",
+    "evidence": [
+      {
+        "article_raw": "0105MP",
+        "title_raw": "АСП-15 (133ГЯ) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asp-15-133gya-so-sledami-ekspluatacii-78608",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0105MP",
+        "title_raw": "Камский грузовик-54901 белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kamaz_54901_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0105MP",
+        "title_raw": "КамАЗ-54901 - белый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0105.1MP",
+        "title_raw": "КАМАЗ-54901",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kamaz-54901-77728",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0105.1MP",
+        "title_raw": "Камский грузовик 54901 седельный тягач, белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kamskiy_gruzovik_54901_sedelnyy_tyagach_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0105.1MP",
+        "title_raw": "КАМАЗ-54901",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asp-15-133gya-69526",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/asp_15_133gya/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-009",
+    "issue_kind": "same_title_multiple_codes",
+    "article_codes": [
+      "0115MP",
+      "0116MP",
+      "0117MP",
+      "0118MP"
+    ],
+    "affected_codes": [
+      "0117MP",
+      "0118MP"
+    ],
+    "summary": "0117MP и0118MP оба названы ЛЗА4045 со следами эксплуатации.0115 хаки и0116 серый — базовые цветовые варианты, но связь каждой пары по коду не выводить.",
+    "proposed_disposition": "HOLD_WEATHERED_VARIANT_MAPPING",
+    "evidence": [
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-79470",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Погрузчик ЛЗА-4045, хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pogruzchik_lza_4045_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Погрузчик ЛЗА-4045 (хаки)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0116MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (серый)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-seryy-79469",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0116MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (серый)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_pogruzchik_lza-4045_seryy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0116MP",
+        "title_raw": "Погрузчик ЛЗА-4045 (серый)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0117MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-so-sledami-ekspluatacii-89079",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0118MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-so-sledami-ekspluatacii-89088",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-010",
+    "issue_kind": "retailer_article_misattribution",
+    "article_codes": [
+      "0209MP",
+      "0219MP"
+    ],
+    "affected_codes": [
+      "0209MP",
+      "0219MP"
+    ],
+    "summary": "Model-Car одна карточка МАЗ5432 ошибочно0209MP; тот же магазин и official имеют0219MP МАЗ5432, а0209MP — КИАЗ3727. Сохранить ошибочное наблюдение, не образовывать вторую модель0209MP.",
+    "proposed_disposition": "HOLD_OR_RESOLVE_MAZ_OBSERVATION_TO_0219_WITH_PROVENANCE",
+    "evidence": [
+      {
+        "article_raw": "0209MP",
+        "title_raw": "Фургон КИАЗ-3727",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/furgon-kiaz-3727-112066",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0209MP",
+        "title_raw": "Cедельный тягач Минский-5432 (опытный), серый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=3",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/cedelnyy_tyagach_minskiy_5432_opytnyy_seryy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0209MP",
+        "title_raw": "Фургон КИАЗ-3727",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=3",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/furgon_kiaz-3727/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0209MP",
+        "title_raw": "Фургон КИАЗ-3727",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0219MP",
+        "title_raw": "МАЗ-5432 опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/maz-5432-opytnyy-112465",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0219MP",
+        "title_raw": "МАЗ-5432 опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=3",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/maz-5432_opytnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0219MP",
+        "title_raw": "Седельный тягач 5432 опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-011",
+    "issue_kind": "catalogue_title_misattribution",
+    "article_codes": [
+      "0244MP",
+      "0220MP"
+    ],
+    "affected_codes": [
+      "0244MP"
+    ],
+    "summary": "Heritage даёт0244MP ЗиЛ4362 и0244MP Автобус39769; official/retail подтверждают39769. ЗИЛ4362 —0220MP.",
+    "proposed_disposition": "HOLD_OR_EXCLUDE_ERRONEOUS_HERITAGE_OBSERVATION",
+    "evidence": [
+      {
+        "article_raw": "0244MP",
+        "title_raw": "Автобус 39769",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtobus-39769-116645",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0244MP",
+        "title_raw": "автобус 39769, белый / красный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtobus_39769_belyy_krasnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0244MP",
+        "title_raw": "ЗиЛ-4362",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-4.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0244MP",
+        "title_raw": "Автобус 39769",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-4.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0220MP",
+        "title_raw": "ЗИЛ-4362",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/zil-4362-112464",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0220MP",
+        "title_raw": "ЗИЛ-4362, фургон",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=3",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil_4362_furgon/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-012",
+    "issue_kind": "same_code_model_designation_conflict",
+    "article_codes": [
+      "0261MP"
+    ],
+    "affected_codes": [
+      "0261MP"
+    ],
+    "summary": "Каталог ModelPro:ДЗ-201, retail и Heritage:ДЗ-210. Перестановку цифр не исправлять молча; проверить модель/упаковку/корректировку бренда.",
+    "proposed_disposition": "HOLD_VERIFY_DZ_DESIGNATION",
+    "evidence": [
+      {
+        "article_raw": "0261MP",
+        "title_raw": "ДЗ-201",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/dz-201-120694",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0261MP",
+        "title_raw": "Грейдер ДЗ-210, синий / желтый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=2",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/greyder_dz_210_siniy_zheltyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0261MP",
+        "title_raw": "ДЗ-210",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-4.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-013",
+    "issue_kind": "body_configuration_specificity",
+    "article_codes": [
+      "0196MP",
+      "0197MP"
+    ],
+    "affected_codes": [
+      "0196MP",
+      "0197MP"
+    ],
+    "summary": "0196MP/0197MP у бренда ЭкскаваторЭ10011, второй состаренный; retailer конкретизирует0197MP как драглайн. Различие рабочего оборудования не следует ни из общего слова экскаватор, ни из weathering.",
+    "proposed_disposition": "KEEP_DISTINCT_CODES_VERIFY_WORKING_EQUIPMENT",
+    "evidence": [
+      {
+        "article_raw": "0196MP",
+        "title_raw": "Экскаватор Э-10011",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ekskavator-e-10011-104722",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0196MP",
+        "title_raw": "Экскаватор Э-10011, желтый / красный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ekskavator_e_10011_zheltyy_krasnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0196MP",
+        "title_raw": "Экскаватор Э-10011",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0197MP",
+        "title_raw": "Экскаватор Э-10011 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ekskavator-e-10011-so-sledami-ekspluatacii-654546",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0197MP",
+        "title_raw": "Драглайн Э-10011, желтый / красный (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/draglayn_e_10011_zheltyy_krasnyy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-014",
+    "issue_kind": "same_prototype_colour_variants",
+    "article_codes": [
+      "0129MP",
+      "0138MP"
+    ],
+    "affected_codes": [
+      "0129MP",
+      "0138MP"
+    ],
+    "summary": "Оба official МАЗ541; retail/Heritage различают красно-белый0129 и красный0138.",
+    "proposed_disposition": "KEEP_DISTINCT_COLOUR_VARIANTS",
+    "evidence": [
+      {
+        "article_raw": "0129MP",
+        "title_raw": "МАЗ-541",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/maz-541-84016",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0129MP",
+        "title_raw": "МАЗ-541 аэродромный тягач, красный/белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/maz-541-red-white/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0129MP",
+        "title_raw": "МАЗ-541 - красный/белый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0138MP",
+        "title_raw": "МАЗ-541",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/maz-541-84017",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0138MP",
+        "title_raw": "МАЗ-541 аэродромный тягач, красный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/maz-541/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0138MP",
+        "title_raw": "МАЗ-541 - красный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-015",
+    "issue_kind": "same_prototype_livery_variants",
+    "article_codes": [
+      "0154MP",
+      "0156MP"
+    ],
+    "affected_codes": [
+      "0154MP",
+      "0156MP"
+    ],
+    "summary": "Оба official ЛАЗА073; retail:0154 белый с полосами,0156 белый.",
+    "proposed_disposition": "KEEP_DISTINCT_LIVERY_VARIANTS",
+    "evidence": [
+      {
+        "article_raw": "0154MP",
+        "title_raw": "ЛАЗ-А073",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/laz-a073-87661",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0154MP",
+        "title_raw": "ЛАЗ-А073, белый с полосами",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/laz-a073-str/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0154MP",
+        "title_raw": "ЛАЗ-А073",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0156MP",
+        "title_raw": "ЛАЗ-А073",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/laz-a073-87824",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0156MP",
+        "title_raw": "ЛАЗ-А073, белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/laz-a073_white/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0156MP",
+        "title_raw": "Автобус ЛАЗ-А073",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-016",
+    "issue_kind": "same_prototype_colour_and_weathering_variants",
+    "article_codes": [
+      "0119MP",
+      "0120MP",
+      "0162MP",
+      "0163MP"
+    ],
+    "affected_codes": [
+      "0119MP",
+      "0120MP",
+      "0162MP",
+      "0163MP"
+    ],
+    "summary": "Д598:retail0119 жёлтый,0162 тёмно-зелёный;0120/0163 состаренные. Цвет состаренного не вычислять из близости кодов.",
+    "proposed_disposition": "KEEP_DISTINCT_CODES_VERIFY_WEATHERED_COLOUR_MAPPING",
+    "evidence": [
+      {
+        "article_raw": "0119MP",
+        "title_raw": "Автогрейдер Д-598",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogreyder-d-598-79655",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0119MP",
+        "title_raw": "Автогрейдер Д-598 (желтый)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogreyder_d-598_yellow/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0119MP",
+        "title_raw": "Автогрейдер Д-598",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0120MP",
+        "title_raw": "Автогрейдер Д-598 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogreyder-d-598-so-sledami-ekspluatacii-89081",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0162MP",
+        "title_raw": "Автогрейдер Д-598",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogreyder-d-598-89282",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0162MP",
+        "title_raw": "Автогрейдер Д-598 темно-зеленый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogreyder_d-598/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0162MP",
+        "title_raw": "Автогрейдер Д-598",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0163MP",
+        "title_raw": "Автогрейдер Д-598 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogreyder-d-598-so-sledami-ekspluatacii-90342",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0163MP",
+        "title_raw": "Автогрейдер Д-598 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogreyder_d-598_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-017",
+    "issue_kind": "same_prototype_colour_and_weathering_variants",
+    "article_codes": [
+      "0122MP",
+      "0169MP",
+      "0170MP",
+      "0289MP"
+    ],
+    "affected_codes": [
+      "0122MP",
+      "0169MP",
+      "0170MP",
+      "0289MP"
+    ],
+    "summary": "Икарус211:0122 красно-белый,0169 оранжевый,0170 состаренный,0289 бело-синий. Не сливать по прототипу.",
+    "proposed_disposition": "KEEP_DISTINCT_CODES_VERIFY_WEATHERED_COLOUR_MAPPING",
+    "evidence": [
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Икарус-211",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-80986",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Икарус-211 красный / белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_211_krasnyy_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Ikarus 211 / Икарус 211 - white/red",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Икарус-211",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-91662",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Икарус-211, оранжевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_211_oranzhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Ikarus 211 / Икарус 211",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0170MP",
+        "title_raw": "Икарус-211 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-so-sledami-ekspluatacii-101538",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0289MP",
+        "title_raw": "IKARUS-211, белый / синий",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_211_belyy_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-018",
+    "issue_kind": "same_prototype_colour_variants",
+    "article_codes": [
+      "0271MP",
+      "0286MP"
+    ],
+    "affected_codes": [
+      "0271MP",
+      "0286MP"
+    ],
+    "summary": "Икарус222:0271 красный;0286 светло-зелёный.",
+    "proposed_disposition": "KEEP_DISTINCT_COLOUR_VARIANTS",
+    "evidence": [
+      {
+        "article_raw": "0271MP",
+        "title_raw": "Икарус-222",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-222-655335",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0271MP",
+        "title_raw": "IKARUS-222, красный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_222_krasnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0286MP",
+        "title_raw": "IKARUS-222, светло-зеленый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_222_svetlo_zelenyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-019",
+    "issue_kind": "same_prototype_unspecified_modification",
+    "article_codes": [
+      "0270MP",
+      "0285MP"
+    ],
+    "affected_codes": [
+      "0270MP",
+      "0285MP"
+    ],
+    "summary": "КамАЗ6460:0270 синий,0285 тёмно-синий и пометка «вар.2». Только по цвету не объявлять эквивалентные кузова/кабины.",
+    "proposed_disposition": "KEEP_DISTINCT_CODES_VERIFY_VARIANT_2",
+    "evidence": [
+      {
+        "article_raw": "0270MP",
+        "title_raw": "КАМАЗ-6460",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kamaz-6460-655334",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0270MP",
+        "title_raw": "KAMAZ-6460 седельный тягач, синий",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kamaz_6460_sedelnyy_tyagach_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0285MP",
+        "title_raw": "Камаз 6460",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kamaz-6460-665401",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0285MP",
+        "title_raw": "КАМАЗ-6460 (вар.2), темно-синий",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kamaz_6460_var_2_temno_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-020",
+    "issue_kind": "same_chassis_different_body",
+    "article_codes": [
+      "0226MP",
+      "0276MP",
+      "0288MP"
+    ],
+    "affected_codes": [
+      "0226MP",
+      "0276MP",
+      "0288MP"
+    ],
+    "summary": "АКЗ51:0226 автобус,0276 Мебельный фургон,0288 Связь. Шасси совпадает, кузов/назначение/окраска различаются.",
+    "proposed_disposition": "KEEP_DISTINCT_BODY_AND_LIVERY_VARIANTS",
+    "evidence": [
+      {
+        "article_raw": "0226MP",
+        "title_raw": "Автобус АКЗ-51",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtobus-akz-51-114059",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0226MP",
+        "title_raw": "АКЗ-51, синий/бежевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/akz_51_siniy_bezhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0226MP",
+        "title_raw": "Автобус АКЗ-51",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-4.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0276MP",
+        "title_raw": "АКЗ-51 \"Мебельный фургон\"",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/akz-51-mebelnyy-furgon-656803",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0276MP",
+        "title_raw": "АКЗ-51 \"Мебель\", коричневый / бежевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/akz_51_mebel_korichnevyy_bezhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0288MP",
+        "title_raw": "АКЗ-51 \"Связь\", синий / бежевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/akz_51_svyaz_siniy_bezhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-021",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0148MP",
+      "0149MP"
+    ],
+    "affected_codes": [
+      "0148MP",
+      "0149MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0148MP",
+        "title_raw": "АВП-51 фургон",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avp-51-furgon-85924",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0148MP",
+        "title_raw": "АВП-51 фургон",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avp-51_furgon/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0148MP",
+        "title_raw": "АВП-51 фургон",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0149MP",
+        "title_raw": "АВП-51 фургон (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avp-51-furgon-so-sledami-ekspluatacii-89086",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0149MP",
+        "title_raw": "АВП-51 фургон (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avp-51_furgon_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-022",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0028MP",
+      "0054MP"
+    ],
+    "affected_codes": [
+      "0028MP",
+      "0054MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0028MP",
+        "title_raw": "Автобус ПАГ-2М",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtobus-pag-2m-71371",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0028MP",
+        "title_raw": "Автобус ПАГ-2М, белый/синий",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtobus_pag_2m_belyy_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0028MP",
+        "title_raw": "Автобус ПАГ-2М",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0028MP",
+        "title_raw": "Автобус ПАГ-2М",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0054MP",
+        "title_raw": "Автобус ПАГ-2М (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtobus-pag-2m-so-sledami-ekspluatacii-72105",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0054MP",
+        "title_raw": "Автобус ПАГ-2М (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtobus_pag_2m_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0054MP",
+        "title_raw": "Автобус ПАГ-2М (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-023",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0075MP",
+      "0076MP"
+    ],
+    "affected_codes": [
+      "0075MP",
+      "0076MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0075MP",
+        "title_raw": "Автогудронатор Д-164А (МАЗ-200)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogudronator-d-164a-maz-200-76067",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0075MP",
+        "title_raw": "Автогудронатор Д-164А (МАЗ-200) зелёный/серый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogudronator_d_164a_maz_200_zelyenyy_seryy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0075MP",
+        "title_raw": "Автогудронатор Д-164А, темно-зеленый / серый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0076MP",
+        "title_raw": "Автогудронатор Д-164А (МАЗ-200) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogudronator-d-164a-maz-200-so-sledami-ekspluatacii-77027",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0076MP",
+        "title_raw": "Автогудронатор Д-164А (МАЗ-200) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogudronator_d-164a_maz-200_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-024",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0014MP",
+      "0056MP"
+    ],
+    "affected_codes": [
+      "0014MP",
+      "0056MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0014MP",
+        "title_raw": "Автогудронатор ДС-39Б (130)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogudronator-ds-39b-130-67350",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0014MP",
+        "title_raw": "Автогудронатор ДС-39Б (130) синий/серый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogudronator_ds_39b_130_siniy_seryy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0056MP",
+        "title_raw": "Автогудронатор ДС-39Б (130) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtogudronator-ds-39b-130-so-sledami-ekspluatacii-72104",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0056MP",
+        "title_raw": "Автогудронатор ДС-39Б (130) (со следами эксплуатации) синий/оранжевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtogudronator_ds_39b_130_so_sledami_ekspluatatsii_siniy_oranzhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-025",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0094MP",
+      "0108MP"
+    ],
+    "affected_codes": [
+      "0094MP",
+      "0108MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0094MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtodrezina-gruzovaya-montazhnaya-agmu-78006",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0094MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtodrezina_gruzovaya_montazhnaya_agmu/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0094MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0094MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0108MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtodrezina-gruzovaya-montazhnaya-agmu-so-sledami-ekspluatacii-78854",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0108MP",
+        "title_raw": "Автодрезина грузовая монтажная АГМу (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtodrezina_gruzovaya_montazhnaya_agmu_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-026",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0097MP",
+      "0107MP"
+    ],
+    "affected_codes": [
+      "0097MP",
+      "0107MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0097MP",
+        "title_raw": "Автомобильная кислородная станция АКДС на шасси МАЗ-200",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomobilnaya-kislorodnaya-stanciya-akds-na-shassi-maz-200-78362",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0097MP",
+        "title_raw": "Автомобильная кислородная станция АКДС на шасси МАЗ-200",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtomobilnaya_kislorodnaya_stantsiya_akds_na_shassi_maz-200/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0097MP",
+        "title_raw": "АКДС (шасси 200) Автомобильная Кислородная Станция",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0097MP",
+        "title_raw": "Автомобильная кислородная станция АКДС на шасси МАЗ-200",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0107MP",
+        "title_raw": "Автомобильная кислородная станция АКДС на шасси МАЗ-200 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomobilnaya-kislorodnaya-stanciya-akds-na-shassi-maz-200-so-sledami-ekspluatacii-78855",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0107MP",
+        "title_raw": "Автомобильная кислородная станция АКДС на шасси МАЗ-200 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtomobilnaya_kislorodnaya_stantsiya_akds_na_shassi_maz-200_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-027",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0010MP",
+      "0040MP"
+    ],
+    "affected_codes": [
+      "0010MP",
+      "0040MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0010MP",
+        "title_raw": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomobilnyy-ekskavator-kran-dka-0255-na-shassi-zis-151-68487",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0010MP",
+        "title_raw": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtomobilnyy_ekskavator_kran_dka_0_25_5_na_shassi_zis_151/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0010MP",
+        "title_raw": "Автомобильный экскаватор-кран ДКА-0,25/5 (151)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0040MP",
+        "title_raw": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomobilnyy-ekskavator-kran-dka-0255-na-shassi-zis-151-so-sledami-ekspluatacii-69897",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0040MP",
+        "title_raw": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtomobilnyy_ekskavator_kran_dka_0_25_5_na_shassi_zis_151_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-028",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0074MP",
+      "0082MP"
+    ],
+    "affected_codes": [
+      "0074MP",
+      "0082MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0074MP",
+        "title_raw": "Автомотриса служебная АС-1А",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomotrisa-sluzhebnaya-as-1a-75874",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0074MP",
+        "title_raw": "Масштабная модель Автомотриса служебная АС-1А",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/masshtabnaya_model_avtomotrisa_sluzhebnaya_as_1a/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0074MP",
+        "title_raw": "Автомотриса служебная АС-1А",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0074MP",
+        "title_raw": "Автомотриса служебная АС-1А",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0082MP",
+        "title_raw": "Автомотриса служебная АС-1А (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtomotrisa-sluzhebnaya-as-1a-so-sledami-ekspluatacii-75974",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0082MP",
+        "title_raw": "Автомотриса служебная АС-1А (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtomotrisa_sluzhebnaya_as-1a_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-029",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0133MP",
+      "0134MP"
+    ],
+    "affected_codes": [
+      "0133MP",
+      "0134MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0133MP",
+        "title_raw": "Автофургон ТА-943",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtofurgon-ta-943-80269",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0133MP",
+        "title_raw": "Автофургон ТА-943",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtofurgon_ta_943/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0133MP",
+        "title_raw": "ТА-943 Автофургон",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0134MP",
+        "title_raw": "Автофургон ТА-943 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/avtofurgon-ta-943-so-sledami-ekspluatacii-80268",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0134MP",
+        "title_raw": "Автофургон ТА-943 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtofurgon_ta_943_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0134MP",
+        "title_raw": "Автофургон ТА-943 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-030",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0032MP",
+      "0105MP"
+    ],
+    "affected_codes": [
+      "0032MP",
+      "0105MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asp-15-133gya-69526",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/asp_15_133gya/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0032MP",
+        "title_raw": "АСП-15 (133ГЯ)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0105MP",
+        "title_raw": "АСП-15 (133ГЯ) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asp-15-133gya-so-sledami-ekspluatacii-78608",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0105MP",
+        "title_raw": "Камский грузовик-54901 белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kamaz_54901_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0105MP",
+        "title_raw": "КамАЗ-54901 - белый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-031",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0093MP",
+      "0101MP"
+    ],
+    "affected_codes": [
+      "0093MP",
+      "0101MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0093MP",
+        "title_raw": "Асфальтоукладчик Д-150Б",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asfaltoukladchik-d-150b-77360",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0093MP",
+        "title_raw": "Асфальтоукладчик Д-150Б",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/asfaltoukladchik_d-150b/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0093MP",
+        "title_raw": "Асфальтоукладчик Д-150Б, бордовый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0093MP",
+        "title_raw": "Асфальтоукладчик Д-150Б",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0101MP",
+        "title_raw": "Асфальтоукладчик Д-150Б (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/asfaltoukladchik-d-150b-so-sledami-ekspluatacii-77359",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0101MP",
+        "title_raw": "Асфальтоукладчик Д-150Б (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/asfaltoukladchik_d_150b_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0101MP",
+        "title_raw": "Асфальтоукладчик Д-150Б (со следами эксплуатации), бордовый",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-032",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0204MP",
+      "0205MP"
+    ],
+    "affected_codes": [
+      "0204MP",
+      "0205MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0204MP",
+        "title_raw": "Атул-1",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/atul-1-108601",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0204MP",
+        "title_raw": "Атул-1, белый / голубой",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=4",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/atul_1_belyy_goluboy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0204MP",
+        "title_raw": "Атул-1",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0205MP",
+        "title_raw": "Атул-1 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/atul-1-so-sledami-ekspluatacii-654544",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0205MP",
+        "title_raw": "Автобус АТУЛ-1, голубой / белый (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtobus_atul_1_goluboy_belyy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-033",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0183MP",
+      "0186MP"
+    ],
+    "affected_codes": [
+      "0183MP",
+      "0186MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0183MP",
+        "title_raw": "Аэросани КА-30",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/aerosani-ka-30-100329",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0183MP",
+        "title_raw": "Аэросани КА-30",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/aerosani_ka-30/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0183MP",
+        "title_raw": "Аэросани КА-30",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0186MP",
+        "title_raw": "Аэросани КА-30 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/aerosani-ka-30-so-sledami-ekspluatacii-101536",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0186MP",
+        "title_raw": "Аэросани КА-30 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/aerosani_ka-30_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-034",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0160MP",
+      "0161MP"
+    ],
+    "affected_codes": [
+      "0160MP",
+      "0161MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0160MP",
+        "title_raw": "Городской автобус Я-6",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gorodskoy-avtobus-ya-6-88939",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0160MP",
+        "title_raw": "Городской автобус Я-6",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gorodskoy_avtobus_ya-6/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0160MP",
+        "title_raw": "Городской автобус Я-6",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0161MP",
+        "title_raw": "Городской автобус Я-6 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gorodskoy-avtobus-ya-6-so-sledami-ekspluatacii-101540",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0161MP",
+        "title_raw": "Городской автобус Я-6 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gorodskoy_avtobus_ya-6_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-035",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0091MP",
+      "0100MP",
+      "0103MP"
+    ],
+    "affected_codes": [
+      "0091MP",
+      "0100MP",
+      "0103MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-77666",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gpi-72_shnekovyy_snegobolotohod/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-76 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0091MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-so-sledami-ekspluatacii-78117",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gpi-72_shnekovyy_snegobolotohod_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0100MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0103MP",
+        "title_raw": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gpi-72-shnekovyy-snegobolotohod-so-sledami-ekspluatacii-89094",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-036",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0165MP",
+      "0168MP"
+    ],
+    "affected_codes": [
+      "0165MP",
+      "0168MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0165MP",
+        "title_raw": "Грузовой моторный вагон ГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gruzovoy-motornyy-vagon-gmu-90849",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0165MP",
+        "title_raw": "Грузовой моторный вагон ГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gruzovoy_motornyy_vagon_gmu/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0165MP",
+        "title_raw": "Грузовой моторный вагон ГМу",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0168MP",
+        "title_raw": "Грузовой моторный вагон ГМу (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/gruzovoy-motornyy-vagon-gmu-so-sledami-ekspluatacii-101539",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0168MP",
+        "title_raw": "Грузовой моторный вагон ГМу (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/gruzovoy_motornyy_vagon_gmu_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-037",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0079MP",
+      "0084MP"
+    ],
+    "affected_codes": [
+      "0079MP",
+      "0084MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0079MP",
+        "title_raw": "ДДА-66",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/dda-66-76353",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0079MP",
+        "title_raw": "ДДА-66 хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/dda_66_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0079MP",
+        "title_raw": "Установка дезинфекционно-душевая ДДА-66, хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0079MP",
+        "title_raw": "ДДА-66",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0084MP",
+        "title_raw": "ДДА-66 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/dda-66-so-sledami-ekspluatacii-76352",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0084MP",
+        "title_raw": "ДДА-66 (со следами эксплуатации) хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/dda_66_so_sledami_ekspluatatsii_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0084MP",
+        "title_raw": "Установка дезинфекционно-душевая ДДА-66 (со следами эксплуатации), хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-038",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0096MP",
+      "0106MP"
+    ],
+    "affected_codes": [
+      "0096MP",
+      "0106MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0096MP",
+        "title_raw": "ЗИЛ-130Г опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/zil-130g-opytnyy-78462",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0096MP",
+        "title_raw": "ЗИЛ-130Г опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil-130g_opytnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0096MP",
+        "title_raw": "ЗиЛ-130Г опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0096MP",
+        "title_raw": "ЗИЛ-130Г опытный",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0106MP",
+        "title_raw": "ЗИЛ-130Г опытный (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/zil-130g-opytnyy-so-sledami-ekspluatacii-79856",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0106MP",
+        "title_raw": "ЗИЛ-130Г опытный (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil-130g_opytnyy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-039",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0175MP",
+      "0176MP"
+    ],
+    "affected_codes": [
+      "0175MP",
+      "0176MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0175MP",
+        "title_raw": "ЗИЛ-136",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/zil-136-94322",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0175MP",
+        "title_raw": "ЗИЛ-136, хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=4",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil-136/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0175MP",
+        "title_raw": "ЗиЛ-136 - хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0176MP",
+        "title_raw": "ЗИЛ-136 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/zil-136-so-sledami-ekspluatacii-101537",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0176MP",
+        "title_raw": "ЗИЛ-136 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=4",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/zil-136_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-040",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0122MP",
+      "0169MP",
+      "0170MP"
+    ],
+    "affected_codes": [
+      "0122MP",
+      "0169MP",
+      "0170MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Икарус-211",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-80986",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Икарус-211 красный / белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_211_krasnyy_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0122MP",
+        "title_raw": "Ikarus 211 / Икарус 211 - white/red",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Икарус-211",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-91662",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Икарус-211, оранжевый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus_211_oranzhevyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0169MP",
+        "title_raw": "Ikarus 211 / Икарус 211",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0170MP",
+        "title_raw": "Икарус-211 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-211-so-sledami-ekspluatacii-101538",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-041",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0187MP",
+      "0188MP"
+    ],
+    "affected_codes": [
+      "0187MP",
+      "0188MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0187MP",
+        "title_raw": "Икарус-553",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-553-101515",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0187MP",
+        "title_raw": "Икарус-553, белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=8",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ikarus-553/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0187MP",
+        "title_raw": "Ikarus 553 / Икарус 553",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-3.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0188MP",
+        "title_raw": "Икарус-553 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ikarus-553-so-sledami-ekspluatacii-654545",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0188MP",
+        "title_raw": "Автобус IKARUS-553, белый (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=7",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtobus_ikarus_553_belyy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-042",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0057MP",
+      "0060MP"
+    ],
+    "affected_codes": [
+      "0057MP",
+      "0060MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0057MP",
+        "title_raw": "КАГ-3 (бело-красный)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kag-3-belo-krasnyy-72978",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0057MP",
+        "title_raw": "КАГ-3 (бело-красный)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kag_3_belo_krasnyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0057MP",
+        "title_raw": "КАГ-3 автобус - белый/красный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0057MP",
+        "title_raw": "КАГ-3 (бело-красный)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0060MP",
+        "title_raw": "КАГ-3 (бело-красный) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kag-3-belo-krasnyy-so-sledami-ekspluatacii-72976",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0060MP",
+        "title_raw": "КАГ-3 (бело-красный) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kag_3_belo_krasnyy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0060MP",
+        "title_raw": "КАГ-3 (бело-красный) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-043",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0021MP",
+      "0036MP"
+    ],
+    "affected_codes": [
+      "0021MP",
+      "0036MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0021MP",
+        "title_raw": "Каток Д-399 (ДУ-8В)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/katok-d-399-du-8v-69194",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0021MP",
+        "title_raw": "Каток Д-399 (ДУ-8В)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/katok_d_399_du_8v/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0021MP",
+        "title_raw": "Каток Д-399 (ДУ-8В)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0021MP",
+        "title_raw": "Каток Д-399 (ДУ-8В)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0036MP",
+        "title_raw": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/katok-d-399-du-8v-so-sledami-ekspluatacii-69591",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0036MP",
+        "title_raw": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/katok_d_399_du_8v_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0036МР",
+        "title_raw": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0036MP",
+        "title_raw": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-044",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0035MP",
+      "0041MP"
+    ],
+    "affected_codes": [
+      "0035MP",
+      "0041MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0035MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/katok-samohodnyy-vibracionnyy-du-63-69896",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0035MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/katok_samokhodnyy_vibratsionnyy_du_63/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0035MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0035MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0041MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/katok-samohodnyy-vibracionnyy-du-63-so-sledami-ekspluatacii-69895",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0041MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/katok_samokhodnyy_vibratsionnyy_du_63_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0041МР",
+        "title_raw": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0041MP",
+        "title_raw": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-045",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0150MP",
+      "0151MP"
+    ],
+    "affected_codes": [
+      "0150MP",
+      "0151MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0150MP",
+        "title_raw": "Кубань-Г4АС",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kuban-g4as-86747",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0150MP",
+        "title_raw": "Кубань-Г4АС",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kuban-g4as/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0150MP",
+        "title_raw": "Кубань-Г4АС",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0151MP",
+        "title_raw": "Кубань-Г4АС (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/kuban-g4as-so-sledami-ekspluatacii-89087",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0151MP",
+        "title_raw": "Кубань-Г4АС (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/kuban-g4as_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-046",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0039MP",
+      "0042MP"
+    ],
+    "affected_codes": [
+      "0039MP",
+      "0042MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0039MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-голубой)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-goluboy-70335",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0039MP",
+        "title_raw": "Автопогрузчик АП-4014, жёлто-голубой",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/avtopogruzchik_ap_4014_zhyelto_goluboy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0039MP",
+        "title_raw": "АП-4014",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0039MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-голубой)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0042MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-голубой) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-goluboy-so-sledami-ekspluatacii-70334",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0042MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_avtopogruzchik_ap_4014_zhyelto_seryy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-047",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0034MP",
+      "0043MP"
+    ],
+    "affected_codes": [
+      "0034MP",
+      "0043MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0034MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-seryy-70336",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0034MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_avtopogruzchik_ap_4014_zhyelto_seryy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0043MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-avtopogruzchik-ap-4014-zhyolto-seryy-so-sledami-ekspluatacii-72598",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0043MP",
+        "title_raw": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/lvovskiy_avtopogruzchik_ap-4014_zhelto-seryy_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-048",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0115MP",
+      "0117MP",
+      "0118MP"
+    ],
+    "affected_codes": [
+      "0115MP",
+      "0117MP",
+      "0118MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-79470",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Погрузчик ЛЗА-4045, хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pogruzchik_lza_4045_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0115MP",
+        "title_raw": "Погрузчик ЛЗА-4045 (хаки)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0117MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-so-sledami-ekspluatacii-89079",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0118MP",
+        "title_raw": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/lvovskiy-pogruzchik-lza-4045-so-sledami-ekspluatacii-89088",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-049",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0052MP",
+      "0070MP"
+    ],
+    "affected_codes": [
+      "0052MP",
+      "0070MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0052MP",
+        "title_raw": "Малый городской автобус РАФ-251",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/malyy-gorodskoy-avtobus-raf-251-73970",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0052MP",
+        "title_raw": "Малый городской автобус РАФ-251 белый/синий",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/malyy_gorodskoy_avtobus_raf_251_belyy_siniy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0052MP",
+        "title_raw": "РАФ-251 малый городской автобус - белый/синий",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0052MP",
+        "title_raw": "Малый городской автобус РАФ-251",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0070MP",
+        "title_raw": "Малый городской автобус РАФ-251 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/malyy-gorodskoy-avtobus-raf-251-so-sledami-ekspluatacii-75071",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0070MP",
+        "title_raw": "Малый городской автобус РАФ-251 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/malyy_gorodskoy_avtobus_raf_251_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-050",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0111MP",
+      "0112MP"
+    ],
+    "affected_codes": [
+      "0111MP",
+      "0112MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0111MP",
+        "title_raw": "Мотовоз МУЗг-4",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/motovoz-muzg-4-79318",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0111MP",
+        "title_raw": "Мотовоз МУЗг-4",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/motovoz_muzg-4/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0111MP",
+        "title_raw": "Мотовоз МУЗг-4",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0112MP",
+        "title_raw": "Мотовоз МУЗГ-4 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/motovoz-muzg-4-so-sledami-ekspluatacii-89077",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0112MP",
+        "title_raw": "Мотовоз МУЗГ-4 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/motovoz_muzg-4_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-051",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0017MP",
+      "0049MP"
+    ],
+    "affected_codes": [
+      "0017MP",
+      "0049MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0017MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/peredvizhnaya-stanciya-zagotovki-krovi-pszk-151-71037",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0017MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/peredvizhnaya_stantsiya_zagotovki_krovi_pszk_151/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0017MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0017MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0049MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/peredvizhnaya-stanciya-zagotovki-krovi-pszk-151-so-sledami-ekspluatacii-72599",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0049MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/peredvizhnaya_stantsiya_zagotovki_krovi_pszk_151_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0049MP",
+        "title_raw": "Передвижная станция заготовки крови ПСЗК (151) (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-052",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0023MP",
+      "0025MP"
+    ],
+    "affected_codes": [
+      "0023MP",
+      "0025MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0023MP",
+        "title_raw": "Пневмоколесный каток Д-365",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/pnevmokolesnyy-katok-d-365-68726",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0023MP",
+        "title_raw": "Пневмоколесный каток Д-365",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pnevmokolesnyy_katok_d_365/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0023MP",
+        "title_raw": "Пневмоколесный каток Д-365",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0025MP",
+        "title_raw": "Пневмоколесный каток Д-365 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/pnevmokolesnyy-katok-d-365-so-sledami-ekspluatacii-68814",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0025MP",
+        "title_raw": "Пневмоколесный каток Д-365 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=3",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pnevmokolesnyy_katok_d-365_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-053",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0047MP",
+      "0048MP"
+    ],
+    "affected_codes": [
+      "0047MP",
+      "0048MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0047MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/pogruzchik-akkumulyatornyy-ep-4004-71039",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0047MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pogruzchik_akkumulyatornyy_ep_4004/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0047MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0048MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004  (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/pogruzchik-akkumulyatornyy-ep-4004-so-sledami-ekspluatacii-71038",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0048MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/pogruzchik_akkumulyatornyy_ep_4004_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0048МР",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0048MP",
+        "title_raw": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-054",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0128MP",
+      "0137MP"
+    ],
+    "affected_codes": [
+      "0128MP",
+      "0137MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0128MP",
+        "title_raw": "Подъемник каротажный ПК-С на шасси КрАЗ-255",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/podemnik-karotazhnyy-pk-s-na-shassi-kraz-255-83377",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0128MP",
+        "title_raw": "Подъемник каротажный ПК-С на шасси КрАЗ-255",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/podemnik_karotazhnyy_pk-s_na_shassi_kraz-255/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0128MP",
+        "title_raw": "ПК-С Подъемник Каротажный на шасси КрАЗ-255",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0137MP",
+        "title_raw": "Подъемник каротажный ПК-С на шасси КрАЗ-255 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/podemnik-karotazhnyy-pk-s-na-shassi-kraz-255-so-sledami-ekspluatacii-89083",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0137MP",
+        "title_raw": "Подъемник каротажный ПК-С на шасси КрАЗ-255 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/podemnik_karotazhnyy_pk-s_na_shassi_kraz-255_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-055",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0073MP",
+      "0083MP"
+    ],
+    "affected_codes": [
+      "0073MP",
+      "0083MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0073MP",
+        "title_raw": "Прогресс-35",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/progress-35-76194",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0073MP",
+        "title_raw": "Прогресс-35 (бело-зелёный)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/progress_35_belo_zelyenyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0073MP",
+        "title_raw": "Прогресс-35",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0073MP",
+        "title_raw": "Прогресс-35",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0083MP",
+        "title_raw": "Прогресс-35 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/progress-35-so-sledami-ekspluatacii-76354",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0083MP",
+        "title_raw": "Прогресс-35 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/progress_35_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0083MP",
+        "title_raw": "Прогресс-35 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-056",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0140MP",
+      "0144MP"
+    ],
+    "affected_codes": [
+      "0140MP",
+      "0144MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0140MP",
+        "title_raw": "Прогресс-8",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/progress-8-85411",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0140MP",
+        "title_raw": "Автобус Прогресс-8, хаки / белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/progress-8/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0140MP",
+        "title_raw": "Прогресс-8",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0144MP",
+        "title_raw": "Прогресс-8 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/progress-8-so-sledami-ekspluatacii-89085",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0144MP",
+        "title_raw": "Прогресс-8 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=4",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/progress-8_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-057",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0088MP",
+      "0090MP"
+    ],
+    "affected_codes": [
+      "0088MP",
+      "0090MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0088MP",
+        "title_raw": "Снегопогрузчик С-4",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/snegopogruzchik-s-4-76745",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0088MP",
+        "title_raw": "Снегопогрузчик С-4",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/snegopogruzchik_s-4/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0088MP",
+        "title_raw": "Снегопогрузчик С-4, синий / красный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0088MP",
+        "title_raw": "Снегопогрузчик С-4",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0090MP",
+        "title_raw": "Снегопогрузчик С-4 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/snegopogruzchik-s-4-so-sledami-ekspluatacii-77174",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0090MP",
+        "title_raw": "Снегопогрузчик С-4 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/snegopogruzchik_s_4_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-058",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0030MP",
+      "0089MP"
+    ],
+    "affected_codes": [
+      "0030MP",
+      "0089MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0030MP",
+        "title_raw": "Таджикистан Т1",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tadzhikistan-t1-77028",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0030MP",
+        "title_raw": "Таджикистан Т1 красный/белый",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tadzhikistan_t1_krasnyy_belyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0030MP",
+        "title_raw": "Автобус Таджикистан Т1",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0089MP",
+        "title_raw": "Таджикистан Т1 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tadzhikistan-t1-so-sledami-ekspluatacii-77667",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0089MP",
+        "title_raw": "Таджикистан Т1 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tadzhikistan_t1_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0089MP",
+        "title_raw": "Таджикистан Т1 автобус (cо следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0089MP",
+        "title_raw": "Таджикистан Т1 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-059",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0139MP",
+      "0142MP"
+    ],
+    "affected_codes": [
+      "0139MP",
+      "0142MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0139MP",
+        "title_raw": "Таджикистан-5",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tadzhikistan-5-84484",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0139MP",
+        "title_raw": "Таджикистан-5",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tadzhikistan-5/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0139MP",
+        "title_raw": "Таджикистан-5",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0142MP",
+        "title_raw": "Таджикистан-5 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tadzhikistan-5-so-sledami-ekspluatacii-84895",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0142MP",
+        "title_raw": "Таджикистан-5 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=10",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tadzhikistan-5_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0142MP",
+        "title_raw": "Таджикистан-5 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-060",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0078MP",
+      "0087MP"
+    ],
+    "affected_codes": [
+      "0078MP",
+      "0087MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0078MP",
+        "title_raw": "ТЗ-2-66",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tz-2-66-76671",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0078MP",
+        "title_raw": "ТЗ-2-66 цистерна огнеопасно, хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tz_2_66_tsisterna_ogneopasno_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0078MP",
+        "title_raw": "ТЗ-2-66",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0078MP",
+        "title_raw": "ТЗ-2-66",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0087MP",
+        "title_raw": "ТЗ-2-66 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tz-2-66-so-sledami-ekspluatacii-77822",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0087MP",
+        "title_raw": "ТЗ-2-66 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tz_2_66_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0087MP",
+        "title_raw": "ТЗ-2-66 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-061",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0001.MP",
+      "0006MP"
+    ],
+    "affected_codes": [
+      "0001.MP",
+      "0006MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0001.MP",
+        "title_raw": "Тротуарный виброкаток Д-455",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/trotuarnyy-vibrokatok-d-455-43004",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0006MP",
+        "title_raw": "Тротуарный виброкаток Д-455 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/trotuarnyy-vibrokatok-d-455-so-sledami-ekspluatacii-66115",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0006MP",
+        "title_raw": "Тротуарный виброкаток Д-455 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=11",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/trotuarnyy_vibrokatok_d_455_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-062",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0033MP",
+      "0037MP"
+    ],
+    "affected_codes": [
+      "0033MP",
+      "0037MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0033MP",
+        "title_raw": "Тяжелый каток Д-400А",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tyazhelyy-katok-d-400a-69589",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0033MP",
+        "title_raw": "Тяжелый каток Д-400А",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=6",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/tyazhelyy_katok_d_400a/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0033MP",
+        "title_raw": "Тяжелый каток Д-400А",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0033MP",
+        "title_raw": "Тяжелый каток Д-400А",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0037MP",
+        "title_raw": "Тяжелый каток Д-400А  (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/tyazhelyy-katok-d-400a-so-sledami-ekspluatacii-69590",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-063",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0135MP",
+      "0136MP"
+    ],
+    "affected_codes": [
+      "0135MP",
+      "0136MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0135MP",
+        "title_raw": "Уралец-70С",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/uralec-70s-80538",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0135MP",
+        "title_raw": "Уралец-70С",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=5",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/uralets-70s/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0135MP",
+        "title_raw": "Уралец-70С",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-2.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0136MP",
+        "title_raw": "Уралец-70С (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/uralec-70s-so-sledami-ekspluatacii-89082",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0136MP",
+        "title_raw": "Уралец-70С (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=4",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/uralets-70s_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-064",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0027MP",
+      "0055MP"
+    ],
+    "affected_codes": [
+      "0027MP",
+      "0055MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0027MP",
+        "title_raw": "Штабной автобус Прогресс-7",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/shtabnoy-avtobus-progress-7-68906",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0027MP",
+        "title_raw": "Штабной автобус Прогресс-7,хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=12",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/shtabnoy_avtobus_progress_7_khaki/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0027MP",
+        "title_raw": "Прогресс-7 «ГСВГ» штабной автобус - хаки",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0055MP",
+        "title_raw": "Штабной автобус Прогресс-7 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/shtabnoy-avtobus-progress-7-so-sledami-ekspluatacii-72103",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0055MP",
+        "title_raw": "Штабной автобус Прогресс-7 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=13",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/shtabnoy_avtobus_progress_7_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  },
+  {
+    "issue_id": "AUDIT-065",
+    "issue_kind": "explicit_clean_weathered_crosslink",
+    "article_codes": [
+      "0062MP",
+      "0065MP"
+    ],
+    "affected_codes": [
+      "0062MP",
+      "0065MP"
+    ],
+    "summary": "В официальных названиях есть обычный и состаренный вариант одного прототипа. Само наличие связи не доказывает одинаковую окраску или оборудование.",
+    "proposed_disposition": "KEEP_DISTINCT_CATALOG_CODES",
+    "evidence": [
+      {
+        "article_raw": "0062MP",
+        "title_raw": "Экскаватор-255",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ekskavator-255-72975",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0062MP",
+        "title_raw": "Экскаватор-255,зелёный",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=14",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ekskavator_255_zelyenyy/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      },
+      {
+        "article_raw": "0062MP",
+        "title_raw": "Экскаватор-255,зелёный",
+        "scale_raw": "1:43",
+        "source_url": "https://www.modelcarsheritage.ru/model/modelpro-rus-.php",
+        "product_url": "",
+        "source_domain": "modelcarsheritage.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0062MP",
+        "title_raw": "Экскаватор-255",
+        "scale_raw": "1:43",
+        "source_url": "https://43forum.ru/masshtabnye-modeli-modelpro-masshtab-1-43-obshchie-temy/2444-masshtabnye-modeli-modelpro-masshtab-1-43-spisok-po-nomeram",
+        "product_url": "",
+        "source_domain": "43forum.ru",
+        "input_file": "heritage_observations.json"
+      },
+      {
+        "article_raw": "0065MP",
+        "title_raw": "Экскаватор-255 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://modelpro.su/data/catalog.json",
+        "product_url": "https://ritmonexx.ru/product/ekskavator-255-so-sledami-ekspluatacii-89080",
+        "source_domain": "modelpro.su",
+        "input_file": "official_observations.json"
+      },
+      {
+        "article_raw": "0065MP",
+        "title_raw": "Экскаватор-255 (со следами эксплуатации)",
+        "scale_raw": "1:43",
+        "source_url": "https://model-car.ru/catalog/builders/modelpro/?PAGEN_1=9",
+        "product_url": "https://model-car.ru/catalog/builders/modelpro/ekskavator-255_so_sledami_ekspluatatsii/",
+        "source_domain": "model-car.ru",
+        "input_file": "retail_observations.json"
+      }
+    ]
+  }
+]

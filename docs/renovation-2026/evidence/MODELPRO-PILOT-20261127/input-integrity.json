@@ -1,0 +1,222 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-27T20:48:14.857882+00:00",
+  "source_archive": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+  "archive_bytes": 523948,
+  "archive_sha256": "1f30fbf5778128a08d8e52be50291ccbe5bc55cdd67ec20dcb23daf847ad0773",
+  "members": [
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "bytes": 10467,
+      "sha256": "7b1a550b68f1f91377358d1ffcf59666963e41255fe959875d10ae847dc8ccba"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx",
+      "bytes": 157746,
+      "sha256": "f0adf09c737f1589bfb03e7015a1c4b6232972e275668db7d23ab3ca28099c0a"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "bytes": 14221,
+      "sha256": "37bf4259647b50225f177f4995b03540816bab6ba0cdf2859489744d69db16c0"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "bytes": 4103,
+      "sha256": "06cdecc285de9a10f0a09ee0b3660959f2783fe20e7cc308374ad89e91f03c5c"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 9216,
+      "sha256": "a1311d0ce16320a27701e456534f3c49b39de3425aec160cf4d043522a1c572b"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py",
+      "bytes": 8547,
+      "sha256": "90e4885cd72b04eefb9b400398c8b4b3c6f9fadeab79342430ac8f098e95ff74"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "bytes": 7126,
+      "sha256": "12a3b2cadce8b04d3a46b9cc2eb24c67e836c41e9296dd45b6eb428d410d04e5"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/coverage.csv",
+      "bytes": 2525,
+      "sha256": "9998d6d5a2c6c02518b6f33befab48c07963294e3c7475c13ff24d77ebba2678"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.csv",
+      "bytes": 545193,
+      "sha256": "86feea7e8a7fbd851c6e3fa742049a38052765c6d260af54641f142472054040"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.jsonl",
+      "bytes": 921227,
+      "sha256": "2fc715b47288c674830b223537f0f89e07d22d83f9c8516fc5a85a1dd05d8002"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.csv",
+      "bytes": 197897,
+      "sha256": "b6425b55254fe7b8426f3f3be0c467af68e1964be39dc795b8e6b41899935e8c"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.jsonl",
+      "bytes": 480790,
+      "sha256": "0f6af8cf599934668d052533feb9aab8285dbb94e75aea510527bc3281b244e4"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_cross_brand_reconciliation.csv",
+      "bytes": 1148,
+      "sha256": "25b06bcdefe57f643833502aceafbc38e93310cc8bedc7d0cc5e3a62a6bb7805"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_candidates.csv",
+      "bytes": 21206,
+      "sha256": "667980263b67c5f1676ac96a46b430e69515e8a8a88508236ba9eb0f86702f3f"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_queue.csv",
+      "bytes": 10002,
+      "sha256": "e272fc37d6d79259049d0edd876357ddfe21a6977561d792eaf119861b4f990d"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_identifier_alias_review.csv",
+      "bytes": 1348,
+      "sha256": "fcf487b3a1bf847e9ca8fa77feceba3c489a6902cd84b33e3ee2d0f7b580f5b4"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_merchant_only_identifiers.csv",
+      "bytes": 7367,
+      "sha256": "991c3c674b9f74f06f5f94cea7801f7357da11d3dcff9094838b8c8e9adb7283"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_review_candidates.csv",
+      "bytes": 177468,
+      "sha256": "1a26985636344ed2a439663ea1f73f207c6d0b54675ec9b4302517ac757aca09"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_scope_review.csv",
+      "bytes": 10021,
+      "sha256": "7825e221da631545ec1c9175dc73db87eae897a3e92a9178d04142910e1e33a2"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_source_media_references.csv",
+      "bytes": 556292,
+      "sha256": "3fe5767aeee70951f69b38ae93137a753883badfa70272f995290367bf694123"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_unconfirmed_sequence_gaps.csv",
+      "bytes": 4773,
+      "sha256": "a25523550950f0281bac14a5fe14f0036042dd1c271f662f00915ee29a44da29"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_crosslinks.csv",
+      "bytes": 41975,
+      "sha256": "c2a17a959cefddb469646d195f5e6463545e250dc6e0e8a6d6411fdb4125affc"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_hypotheses.csv",
+      "bytes": 2340,
+      "sha256": "6afd098ab08396cce5ed0a81cae31234c4af9ffb91a34b854643123193834de8"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "bytes": 2634,
+      "sha256": "86456f167071fd1931c40b2a0a3d8eb9f05f7dc6e5d8189b1c3867f6f0a95afa"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/audit_conflicts.json",
+      "bytes": 192328,
+      "sha256": "8b1d3665373ac2a89ef470019ad08bd59cb798ccf1e93b49533dda00488cc6b4"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/brand_edge_cases.json",
+      "bytes": 7677,
+      "sha256": "5bfa56ef5ccdd37a572b205d33f2d868a14a3515e1b1f0b5381a2b87a41b776b"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/edge_observations.json",
+      "bytes": 9404,
+      "sha256": "c664b2278a22d894684d80c9930fe79c22499bee4425d424f5377699feb335b6"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_conflict_observations.json",
+      "bytes": 3669,
+      "sha256": "f8d526007d401aae1732ebb2b2ff7be8dc5d2061ac626c12dcf0bdd05530e76a"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_detail_observations.json",
+      "bytes": 3603,
+      "sha256": "7f43c3a835a97177eae069a0f9134bbbe4933f2d639ece7ca0e2a645885e1038"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_observations.json",
+      "bytes": 8318,
+      "sha256": "23ce1aede2bee3ce99b64b670c6d47756a8cdf6480c8c215d668551cfc935d24"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_report.json",
+      "bytes": 3888,
+      "sha256": "e7466bc1749ca8da9870539520127b07205f8d9f9a79784a10aa7e09a7ef0945"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_observations.json",
+      "bytes": 148515,
+      "sha256": "28fdaaa2e5b96b49ab48f98d689d4f4276f9ec54c0d38997a138edceff2ff814"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/manufacturer_ad_observations.json",
+      "bytes": 26270,
+      "sha256": "edc3a5fc23685b6064abc0f4cf97489d75e162295e7a3bbe5981d2d795166459"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/official_observations.json",
+      "bytes": 562893,
+      "sha256": "7c31c5dd1f037a93dba089eff03bdfb6a9a7081a24ae34001fa5507639ba7c59"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_detail_observations.json",
+      "bytes": 13847,
+      "sha256": "3479d09aaa428bd579733085e2c3fe3845f0f0dddb7c1106628ce367ed6fade6"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_observations.json",
+      "bytes": 194693,
+      "sha256": "36ae4a182c0bf09082617636fb7a6c73adf403038b0fbad64e32f00ed8bf9a79"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_secondary_observations.json",
+      "bytes": 19342,
+      "sha256": "5580f73a46191469422c57b2195f438164cb169d833380b8084e4c0a47033fb1"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_targeted_observations.json",
+      "bytes": 1629,
+      "sha256": "f0ef652a0079514bca9b016a85f1095c83ec3a6dc5363b3e8545bbd3ca6f769d"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/root_manual_observations.json",
+      "bytes": 9076,
+      "sha256": "98dc3a8642ff35a07faa16ccd1a7df34d2690679936e99e988dee61ec485c1c2"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/source_capture_hashes.json",
+      "bytes": 3919,
+      "sha256": "f99eef6e9b56c9f886f3a8c439023ddc286dfc1a4cb712f66ad3d9265e6868c9"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "bytes": 32161,
+      "sha256": "69edf1e921a1e8752ed46ebf4a77ff9c79d503a855fc8f822e473ae350aceda4"
+    },
+    {
+      "path": "MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "bytes": 1177,
+      "sha256": "821a7dc44f6d26e2d14787fc7fac7e5c81ca14cc1898d8027f3a71870f1c0cd9"
+    }
+  ],
+  "source_code_executed": false,
+  "production_mutations": false,
+  "stage": "ORDERED_FUTURE_DATASET_INTAKE_ONLY"
+}

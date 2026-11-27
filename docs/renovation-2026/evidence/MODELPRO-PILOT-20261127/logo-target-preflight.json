@@ -1,0 +1,69 @@
+{
+  "status": "PASS_ACTUAL_TARGET_NO_LOGO_ZERO_ITEMS_ZERO_SERIES",
+  "at_utc": "2026-11-27T21:59:40.759425+00:00",
+  "manufacturer_id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+  "rows": [
+    {
+      "locale": "ru",
+      "manufacturer": {
+        "id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+        "name": "ModelPro",
+        "created_at": "2026-11-27T21:59:23.925006Z",
+        "updated_at": "2026-11-27T21:59:27.706985Z",
+        "description": "Торговая марка коллекционных моделей транспорта и специальной техники ModelPro. В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "ModelPro",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T21:59:40.517864+00:00",
+        "http_status": 200,
+        "bytes": 629,
+        "content_type": "application/json",
+        "sha256": "5123643a24ff698f92cf6c8543583ba3e8666eea619b2003668996b4e127bfed",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+        "locale": "ru"
+      }
+    },
+    {
+      "locale": "en",
+      "manufacturer": {
+        "id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+        "name": "ModelPro",
+        "created_at": "2026-11-27T21:59:23.925006Z",
+        "updated_at": "2026-11-27T21:59:27.706985Z",
+        "description": "ModelPro is a brand of collectible models of vehicles and special-purpose equipment. This section contains verified models and their variants.",
+        "display_name": "ModelPro",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T21:59:40.759322+00:00",
+        "http_status": 200,
+        "bytes": 506,
+        "content_type": "application/json",
+        "sha256": "84b06b7f738fcb7f29fa9a9ff837c5ef133de61042e4855897e0228b1587f8dd",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+        "locale": "en"
+      }
+    }
+  ],
+  "production_mutations": false,
+  "signed_URLs_persisted": false
+}

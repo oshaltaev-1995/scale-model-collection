@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0",
+  "encoding": "CSV UTF-8 BOM, comma separator. JSONL UTF-8, one object per line.",
+  "candidate_grain": "Observed code bucket, not a guaranteed unique physical factory release. Cyrillic МР is folded only in comparison_key. Dots/suffixes/leading zeros are retained.",
+  "candidate_id": "Research identifier; never replace existing OMA UUIDs with it.",
+  "decision": {
+    "REVIEW": "Evidence supports a named candidate for DB reconciliation; not publication approval.",
+    "HOLD": "Explicit unresolved identity, variant, attribution or evidence problem. See hold_queue."
+  },
+  "scope_gate": {
+    "CORE": "Road/special/industrial vehicles within the working automotive scope.",
+    "SCOPE_REVIEW": "Rail/water/snow/armoured or foreign prototypes: thematic choice is separate from identity confidence."
+  },
+  "manufacturer_article_verified": "Reserved for verified factory marking. Empty for all records here. manufacturer_catalog_article_as_reported records primary catalogue/advertisement evidence without pretending box verification.",
+  "unknowns": "Empty string means not established. False in verification fields means not checked/proven, not proof of nonexistence.",
+  "dates": "research_date/captured_on are research dates. generated_at is source snapshot date. No release_date_verified or production_year_verified is invented from source timestamps or code order.",
+  "source_counts": "source_domain_count and source_group_count count distinct recorded labels. They are not a count of demonstrably independent testimonies. ModelPro/Ritmonexx/brand advertisement are grouped conservatively.",
+  "alias_rules": {
+    "003MP": "0003MP",
+    "007MP": "0007MP",
+    "MP0013": "0013MP"
+  },
+  "alias_rules_status": "Hints only. Never silently replace raw identifiers or create separate products for these aliases.",
+  "merchant_identifiers": "DEF-/uz are discounted specimens; -X1 used specimen; KNF/S06 shop syntax not proven factory suffix. Numeric retailer IDs are separate from factory articles.",
+  "livery_as_reported": "Simple colour words transcribed from a named observation; not visual verification. Blank for HOLD identity rows. Review raw title before populating production livery.",
+  "variant_finish_as_reported": "weathered_as_named only when an observed title explicitly mentions factory-style weathering. not_specified does not assert clean finish.",
+  "media": "Reference URLs only, not downloaded photos, cleared licences, or proven OMA donors.",
+  "structured_export": "CSV booleans use True/False. JSONL contains native booleans and integer counts. All SKUs/IDs are strings."
+}

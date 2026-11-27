@@ -1,0 +1,119 @@
+{
+  "schema": "MODELPRO_OWN_LOGO_AND_NAMES_PREFLIGHT_V1",
+  "status": "PASS_OWN_RU_SHARED_SOURCE_AND_INDEPENDENT_EXPECTED_BODY_NO_UPLOAD",
+  "at_utc": "2026-11-27T21:21:00.975681+00:00",
+  "dictionary_sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+  "dictionary_entry": {
+    "source_number": 19,
+    "delivery_key": "modelpro",
+    "entity_category": "brand",
+    "parent_brand_or_group": null,
+    "label_ru": "ModelPro",
+    "recommended_display_name_en": "ModelPro",
+    "recommended_logo_lines_en": [
+      "MODELPRO"
+    ],
+    "logo_action": "reuse_shared",
+    "recommended_output_filename": "modelpro.shared.png",
+    "original_relative_path": "Лого/modelpro.png",
+    "original_logo_lines": [
+      "MODELPRO"
+    ],
+    "original_sha256": "8e40906f4cb3b47b48cf486146e41ee2d54c48b7b54254b0b943de5e0d57ff60",
+    "canvas_px": [
+      1536,
+      1024
+    ],
+    "source_has_transparency": true,
+    "naming_basis": "Existing Latin brand spelling, corroborated by archive and named sources where listed",
+    "search_aliases_to_preserve": [
+      "ModelPro"
+    ],
+    "production": null,
+    "note_ru": "Без пробела и без добавления Models."
+  },
+  "producer_fact_limit_ru": "Название ModelPro и редакторское латинское ModelPro взяты из предоставленного словаря и пакета. Не заявляются официальный экспортный брендбук, нынешняя юридическая регистрация, нынешний адрес/место работы и дата основания. ModelPro не отождествляется с другими брендами готовых миниатюр и наборами AVD по общему прототипу. Не заявляются материал, дата выпуска или тираж без фактов.",
+  "logo_policy_ru": "Предоставленный собственный русский PNG повторно используется без изменений одним shared-asset в RU/EN; английский файл только сохранён/проверен, загрузка не выполняется.",
+  "name_ru": "ModelPro",
+  "name_en": "ModelPro",
+  "processor_file": "backend/src/scale_model_collection/media_processing.py",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "processor_matches_prior_verified_deployed_2d7afe9": true,
+  "settings_source": "Only documented default resource limits in SimpleNamespace; no Settings/env/privateDB/auth loaded.",
+  "source_assets": [
+    {
+      "locale_file": "ru",
+      "source_file": {
+        "local_provenance_basename": "modelpro.png",
+        "original_path_string_sha256": "f8ed7b1e7ba6acc197e4f2510b9c5af50cb998fc36f8c501e37a2e94cf9278e6",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "8e40906f4cb3b47b48cf486146e41ee2d54c48b7b54254b0b943de5e0d57ff60",
+      "source_byte_size": 1004845,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": true,
+      "expected_logo_sha256": "96d1b178d16a9703ced62ab352cf5dd9a52b0c62c13f699fd6f02b316810adcf",
+      "expected_logo_byte_size": 41400,
+      "expected_logo_dimensions": [
+        960,
+        630
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    },
+    {
+      "locale_file": "en",
+      "source_file": {
+        "local_provenance_basename": "modelpro.shared.png",
+        "original_path_string_sha256": "b65312d94be12274b2ee0b5efa7f5207bdad6e0b1eb26354e373352067638357",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "8e40906f4cb3b47b48cf486146e41ee2d54c48b7b54254b0b943de5e0d57ff60",
+      "source_byte_size": 1004845,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": true,
+      "expected_logo_sha256": "96d1b178d16a9703ced62ab352cf5dd9a52b0c62c13f699fd6f02b316810adcf",
+      "expected_logo_byte_size": 41400,
+      "expected_logo_dimensions": [
+        960,
+        630
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    }
+  ],
+  "selected_shared_source": "ru",
+  "image_output_files_written": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

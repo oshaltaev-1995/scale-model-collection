@@ -1,0 +1,14 @@
+{
+  "status": "PASS_ROOT_SEALED_283_FIELDS19_SOURCE284",
+  "sealed_sha256": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+  "prewrite_vector_sha256": "8e61134ee5069af71dac66b0e83880323b19ba6a03a3354b577d45c081bbb810",
+  "row_count": 283,
+  "brand_NULL_count": 210,
+  "source_groups": 284,
+  "HOLD": [
+    "modelpro-0005mp",
+    "modelpro-0100mp-2"
+  ],
+  "editorial_corrections_count": 4,
+  "UI_upload_payload_bytes": 38444
+}

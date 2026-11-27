@@ -1,0 +1,4 @@
+﻿crosslink_id,modelpro_codes,other_brand,other_identifier,relationship,evidence_url,verification,same_release,donor_verified
+CROSS-AVD,0104MP,AVD Models,1452AVD,"Škoda LIAZ 101.860 CAS 25K: ModelPro готовая модель; AVD сборный набор, упомянутый отдельно в источнике.",https://unomag.ru/index.php?keyword=SKODA&page=39&route=product%2Fsearch,source_catalogue_crosslink_only,False,False
+CROSS-SSM-AIST,,SSM | АИСТ,,Проверить потенциальные совпадения прототипов в реальной базе OMA. Общий продавец/шасси не устанавливает тождество выпуска или визуального донора.,,reconciliation_instruction_not_external_fact,False,False
+CROSS-BUS,,ClassicBus | СОВА | Vector Models,,"Сверять модели автобусов по кузову, модификации, ливрее и масштабу. В этом пакете реальные UUID прежних карточек не проверялись.",,reconciliation_instruction_not_external_fact,False,False

@@ -1,0 +1,767 @@
+{
+  "schema": "MODELPRO_BOUNDED_TEXT_MANIFEST_V1",
+  "status": "PASS_ACTUAL283_MEDIA0_GAPS283_COMPLETE",
+  "builder_sha256": "9e5cc2b3f041c8ac8f3e0cbbf14791d74a5c0f5f13847ddb8eca6e87a5d91d40",
+  "at_utc": "2026-11-27T22:38:02.898776+00:00",
+  "counts": {
+    "source_hypotheses": 284,
+    "source_CREATE": 282,
+    "source_HOLD": 2,
+    "actual_cards": 283,
+    "actual_media": 0,
+    "gaps": 283,
+    "future_planning_slots": 282,
+    "body_equipment_review_slots": 1,
+    "source_text_members": 40
+  },
+  "original_inputs_sha256": {
+    "approved-existing-image-plan.json": "21a2635cfd5da36ba8e407175cd21eb6e2b8fb2b08f16b3e00d30c4bec746fc7",
+    "capture-adapter-peer-static-review.json": "7c094c43a13fee1a171d633eed0d9330b05d2fe79ec9efc0f9184a08a43c580f",
+    "capture_and_verify_public.py": "78007f53c18bdb81050fadab94e03f61efb7526d2d2aa9dc84abd45487580fd2",
+    "existing-media-audit-final.json": "e358f8bd09e37e1b8a7a586ef0b8ea419648b77b585f4af4cf2f3588c275d968",
+    "existing-native-source-trace-final.json": "bf3c5369ab80f156adbadf9f74cf6f65b5440d519c69b24541ddd99549d7d6e0",
+    "future-image-group-mapping.json": "db63770f4dc92dcd511c47503a9bbfb4067d117a4e2499edf5aba6415a65d8c8",
+    "future-image-policy-adoption.json": "4a6f00522fe7d9f6119cd38f70b4de7fc11be445efa1a83f89de10b81043a455",
+    "image-needed-queue-validation.json": "9e3f13ad36a4a7e1e04c4f528e933277788c829f55669a08af4c9baca112744c",
+    "image-needed-queue.csv": "88829364032cce7b85c8a2ef49d19d23b81b8898138037afc23c93678a801952",
+    "input-integrity.json": "c98a27724c68f50d11848e96bb64f1da189d8e473bd46a381b6b1471af4e1f75",
+    "logo-actual-owner-activation.json": "bb91ae85d2644a40bb8b9e4dfa34a5a7a7934b434e4019f4e156563d2464481d",
+    "logo-actual-public-ru-en.json": "4c1e543556ce72800da65625406ba3782ad0ea7bb9f1ea9f2de99e811b5cccde",
+    "manufacturer-plan.json": "e629bd4732d78e683b808f631524ec7d835aa4def1fd060a5d28051731b91192",
+    "media-actual-owner-receipts.json": "a0cc014a4e05c1b874854fe149b96c2751ae4b1696dccbdc8fc07195941dfaf4",
+    "own-logos-and-names-preflight.json": "ca2c528d88eca33967141803a2783fc554cbeef26a547a29fd588f3baf37b9fa",
+    "owner-final-readback.json": "f0c9ecc3af2b94b2018eb2d00e316d927aaa3dda413d8851d1fad1308fb03f73",
+    "preflight-public-catalogue.json": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md": "7b1a550b68f1f91377358d1ffcf59666963e41255fe959875d10ae847dc8ccba",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "f0adf09c737f1589bfb03e7015a1c4b6232972e275668db7d23ab3ca28099c0a",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/README.md": "37bf4259647b50225f177f4995b03540816bab6ba0cdf2859489744d69db16c0",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt": "06cdecc285de9a10f0a09ee0b3660959f2783fe20e7cc308374ad89e91f03c5c",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md": "a1311d0ce16320a27701e456534f3c49b39de3425aec160cf4d043522a1c572b",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py": "90e4885cd72b04eefb9b400398c8b4b3c6f9fadeab79342430ac8f098e95ff74",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md": "12a3b2cadce8b04d3a46b9cc2eb24c67e836c41e9296dd45b6eb428d410d04e5",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/coverage.csv": "9998d6d5a2c6c02518b6f33befab48c07963294e3c7475c13ff24d77ebba2678",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.csv": "86feea7e8a7fbd851c6e3fa742049a38052765c6d260af54641f142472054040",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.jsonl": "2fc715b47288c674830b223537f0f89e07d22d83f9c8516fc5a85a1dd05d8002",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.csv": "b6425b55254fe7b8426f3f3be0c467af68e1964be39dc795b8e6b41899935e8c",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.jsonl": "0f6af8cf599934668d052533feb9aab8285dbb94e75aea510527bc3281b244e4",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_cross_brand_reconciliation.csv": "25b06bcdefe57f643833502aceafbc38e93310cc8bedc7d0cc5e3a62a6bb7805",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_candidates.csv": "667980263b67c5f1676ac96a46b430e69515e8a8a88508236ba9eb0f86702f3f",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_queue.csv": "e272fc37d6d79259049d0edd876357ddfe21a6977561d792eaf119861b4f990d",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_identifier_alias_review.csv": "fcf487b3a1bf847e9ca8fa77feceba3c489a6902cd84b33e3ee2d0f7b580f5b4",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_merchant_only_identifiers.csv": "991c3c674b9f74f06f5f94cea7801f7357da11d3dcff9094838b8c8e9adb7283",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_review_candidates.csv": "1a26985636344ed2a439663ea1f73f207c6d0b54675ec9b4302517ac757aca09",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_scope_review.csv": "7825e221da631545ec1c9175dc73db87eae897a3e92a9178d04142910e1e33a2",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_source_media_references.csv": "3fe5767aeee70951f69b38ae93137a753883badfa70272f995290367bf694123",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_unconfirmed_sequence_gaps.csv": "a25523550950f0281bac14a5fe14f0036042dd1c271f662f00915ee29a44da29",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_crosslinks.csv": "c2a17a959cefddb469646d195f5e6463545e250dc6e0e8a6d6411fdb4125affc",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_hypotheses.csv": "6afd098ab08396cce5ed0a81cae31234c4af9ffb91a34b854643123193834de8",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json": "86456f167071fd1931c40b2a0a3d8eb9f05f7dc6e5d8189b1c3867f6f0a95afa",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/audit_conflicts.json": "8b1d3665373ac2a89ef470019ad08bd59cb798ccf1e93b49533dda00488cc6b4",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/brand_edge_cases.json": "5bfa56ef5ccdd37a572b205d33f2d868a14a3515e1b1f0b5381a2b87a41b776b",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/edge_observations.json": "c664b2278a22d894684d80c9930fe79c22499bee4425d424f5377699feb335b6",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_conflict_observations.json": "f8d526007d401aae1732ebb2b2ff7be8dc5d2061ac626c12dcf0bdd05530e76a",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_detail_observations.json": "7f43c3a835a97177eae069a0f9134bbbe4933f2d639ece7ca0e2a645885e1038",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_observations.json": "23ce1aede2bee3ce99b64b670c6d47756a8cdf6480c8c215d668551cfc935d24",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_report.json": "e7466bc1749ca8da9870539520127b07205f8d9f9a79784a10aa7e09a7ef0945",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_observations.json": "28fdaaa2e5b96b49ab48f98d689d4f4276f9ec54c0d38997a138edceff2ff814",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/manufacturer_ad_observations.json": "edc3a5fc23685b6064abc0f4cf97489d75e162295e7a3bbe5981d2d795166459",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/official_observations.json": "7c31c5dd1f037a93dba089eff03bdfb6a9a7081a24ae34001fa5507639ba7c59",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_detail_observations.json": "3479d09aaa428bd579733085e2c3fe3845f0f0dddb7c1106628ce367ed6fade6",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_observations.json": "36ae4a182c0bf09082617636fb7a6c73adf403038b0fbad64e32f00ed8bf9a79",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_secondary_observations.json": "5580f73a46191469422c57b2195f438164cb169d833380b8084e4c0a47033fb1",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_targeted_observations.json": "f0ef652a0079514bca9b016a85f1095c83ec3a6dc5363b3e8545bbd3ca6f769d",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/root_manual_observations.json": "98dc3a8642ff35a07faa16ccd1a7df34d2690679936e99e988dee61ec485c1c2",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/source_capture_hashes.json": "f99eef6e9b56c9f886f3a8c439023ddc286dfc1a4cb712f66ad3d9265e6868c9",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv": "69edf1e921a1e8752ed46ebf4a77ff9c79d503a855fc8f822e473ae350aceda4",
+    "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json": "821a7dc44f6d26e2d14787fc7fac7e5c81ca14cc1898d8027f3a71870f1c0cd9",
+    "root-final-source-disposition.json": "b8fc6ef6eb7ca173406230f3bbb2aee44492cbd82c3cc6ce5e7e46cb4df56fe5",
+    "root-full-boat-executions-review.json": "aebecaeec3199344b4f4aa8563932f5e6e331594b6c51020f6a58857376df31b",
+    "root-full-ikarus211-executions-review.json": "3983c0b872fcc6d202ab69e94cc956d07dbed3208239b20f0813b1b3a495e96b",
+    "root-full-native-0013-review.json": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19",
+    "root-media-visual-adoptions.json": "1712a78c3a609cd0f5d6cbe923edad9fb14143bf3f27f63adf35f75d5b540d08",
+    "sealed-final-fields.json": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+    "source-and-report-drafts-peer-review.json": "bf7e198b32d413214e03085e5b2abbb284e1a4cc6236f49cd2de7c2492ce9c04",
+    "source284-final-factual-review.json": "03c15817e1f8b960f9faaf88c70ef4fa73aff73f8c5050579180afb61909ed9d",
+    "structural-validation.json": "01c09e10dcf5403ccda3c1961545f7f2f3f264ddcc92054f7f9da7911e002dfa",
+    "test_final_guards_offline.py": "843a699911b8574ed5f2e575b1d1924f20a957233b5d276829c3be6ced7a7ae6",
+    "verify_public_result.py": "8cbf3c1d3758f82a835e49ef7a61833ad2939db74843b10d088a069bec6479a6",
+    "final-public-verification-actual.json": "868adb755d03fbbdfa080311fdf20e85b0dfca98f3314b0b5f62a6c76921b8e9",
+    "production-mutation-ledger.json": "db2216c7a933c1363ddf8aee5ab6209f7dc6c3d1c5dedc136d4f16e9cbbf8f1e",
+    "production-mutation-ledger-frozen.json": "585b617aefeab2873f05f1b66dd9f30c61c6dc92cee9fdf4d404b8a65aa75d42",
+    "verifier-offline-guards.json": "4cf0fc43b051f3639d6e063eb0e8fd3b2166fd047f36b5d64918573d59d42a70"
+  },
+  "derived_session_redactions": [],
+  "not_standalone_replay_kit": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/.gitattributes",
+      "bytes": 78,
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "role": "Preserve exact source/runtime bytes; generated CSV uses LF"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/README.md",
+      "bytes": 827,
+      "sha256": "09da8376b6a24855439407b6eabfeaf50d46353dffe6babd1db3497452fcfed9",
+      "role": "Scope, privacy and replay limits"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/approved-existing-image-plan.json",
+      "bytes": 607,
+      "sha256": "21a2635cfd5da36ba8e407175cd21eb6e2b8fb2b08f16b3e00d30c4bec746fc7",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "approved-existing-image-plan.json",
+      "original_input_sha256": "21a2635cfd5da36ba8e407175cd21eb6e2b8fb2b08f16b3e00d30c4bec746fc7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/baseline-bounded-summary.json",
+      "bytes": 450,
+      "sha256": "7a843d285c9a657f1025103cb63fc62abd66d2a4e10c0fb8415558baa115ac6e",
+      "role": "Actual baseline counts/hash, no full unrelated catalogue rows"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/capture-adapter-peer-static-review.json",
+      "bytes": 3467,
+      "sha256": "7c094c43a13fee1a171d633eed0d9330b05d2fe79ec9efc0f9184a08a43c580f",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "capture-adapter-peer-static-review.json",
+      "original_input_sha256": "7c094c43a13fee1a171d633eed0d9330b05d2fe79ec9efc0f9184a08a43c580f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/capture_and_verify_public.py",
+      "bytes": 12171,
+      "sha256": "78007f53c18bdb81050fadab94e03f61efb7526d2d2aa9dc84abd45487580fd2",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "78007f53c18bdb81050fadab94e03f61efb7526d2d2aa9dc84abd45487580fd2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/existing-media-audit-final.public.json",
+      "bytes": 591172,
+      "sha256": "e358f8bd09e37e1b8a7a586ef0b8ea419648b77b585f4af4cf2f3588c275d968",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "existing-media-audit-final.json",
+      "original_input_sha256": "e358f8bd09e37e1b8a7a586ef0b8ea419648b77b585f4af4cf2f3588c275d968"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/existing-media-peer-subset-review.json",
+      "bytes": 69347,
+      "sha256": "8283375128fb707c14b79d58993654fbcd57a0332e36445e74e66cc438d7cd3e",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "existing-media-peer-subset-review.json",
+      "original_input_sha256": "e8847a897fa09a33cab98af76bb2bbb9a1a81fa4e75a0c435fdbd85ba92038e3"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/final-public-verification-summary.json",
+      "bytes": 109852,
+      "sha256": "b43f17f63f6f20fd9c40440d650023b019d3a61999e236773f1af8c201ffb13d",
+      "role": "Actual NET/runtime/frozen coupling and shared-logo decoded body proof"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/future-image-group-mapping.json",
+      "bytes": 171379,
+      "sha256": "db63770f4dc92dcd511c47503a9bbfb4067d117a4e2499edf5aba6415a65d8c8",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "future-image-group-mapping.json",
+      "original_input_sha256": "db63770f4dc92dcd511c47503a9bbfb4067d117a4e2499edf5aba6415a65d8c8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/future-image-policy-adoption.json",
+      "bytes": 973,
+      "sha256": "4a6f00522fe7d9f6119cd38f70b4de7fc11be445efa1a83f89de10b81043a455",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "future-image-policy-adoption.json",
+      "original_input_sha256": "4a6f00522fe7d9f6119cd38f70b4de7fc11be445efa1a83f89de10b81043a455"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/image-needed-queue-validation.json",
+      "bytes": 2582,
+      "sha256": "9e3f13ad36a4a7e1e04c4f528e933277788c829f55669a08af4c9baca112744c",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "image-needed-queue-validation.json",
+      "original_input_sha256": "9e3f13ad36a4a7e1e04c4f528e933277788c829f55669a08af4c9baca112744c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/image-needed-queue.csv",
+      "bytes": 148510,
+      "sha256": "88829364032cce7b85c8a2ef49d19d23b81b8898138037afc23c93678a801952",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "88829364032cce7b85c8a2ef49d19d23b81b8898138037afc23c93678a801952"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/input-integrity.json",
+      "bytes": 9211,
+      "sha256": "c98a27724c68f50d11848e96bb64f1da189d8e473bd46a381b6b1471af4e1f75",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "c98a27724c68f50d11848e96bb64f1da189d8e473bd46a381b6b1471af4e1f75"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/logo-actual-owner-activation.json",
+      "bytes": 1763,
+      "sha256": "bb91ae85d2644a40bb8b9e4dfa34a5a7a7934b434e4019f4e156563d2464481d",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "bb91ae85d2644a40bb8b9e4dfa34a5a7a7934b434e4019f4e156563d2464481d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/logo-actual-public-ru-en.json",
+      "bytes": 3970,
+      "sha256": "4c1e543556ce72800da65625406ba3782ad0ea7bb9f1ea9f2de99e811b5cccde",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "4c1e543556ce72800da65625406ba3782ad0ea7bb9f1ea9f2de99e811b5cccde"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/logo-target-preflight.json",
+      "bytes": 2687,
+      "sha256": "dabb0761f3afad5b0666c1eb54927cf4cb532e306acd4258582d96c2ea9a99d5",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "logo-target-preflight.json",
+      "original_input_sha256": "dabb0761f3afad5b0666c1eb54927cf4cb532e306acd4258582d96c2ea9a99d5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/manufacturer-plan.json",
+      "bytes": 714,
+      "sha256": "e629bd4732d78e683b808f631524ec7d835aa4def1fd060a5d28051731b91192",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "e629bd4732d78e683b808f631524ec7d835aa4def1fd060a5d28051731b91192"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/media-body-qa-part01.json",
+      "bytes": 15365,
+      "sha256": "33b15ae83286e7b159e39181b929ea72e7436f36e463daa8d59e580d1b9f43bd",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "media-body-qa-part01.json",
+      "original_input_sha256": "ef82e64f2fac8ee8989778bbbd78c475ff46a92e253ce008b2600234cf773c02"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/native-lineage-bounded-summary.json",
+      "bytes": 65955,
+      "sha256": "ac536dc3035b4afb03ef5c3e876ce501c4ad0b9affdde8ba40c056e92e7b8fb3",
+      "role": "Finite retained-original identity summary; no historical DTOs/absolute paths"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/own-logos-and-names-preflight.json",
+      "bytes": 4769,
+      "sha256": "389d9e396df97faa1bf4a88c742a0fee0f3998c29fdbc242c9e00372999d1ea3",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "ca2c528d88eca33967141803a2783fc554cbeef26a547a29fd588f3baf37b9fa"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/owner-final-readback.json",
+      "bytes": 31367,
+      "sha256": "f0c9ecc3af2b94b2018eb2d00e316d927aaa3dda413d8851d1fad1308fb03f73",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "f0c9ecc3af2b94b2018eb2d00e316d927aaa3dda413d8851d1fad1308fb03f73"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/owner-target-preflight.json",
+      "bytes": 385,
+      "sha256": "3bd6d7fe778725d1c3f82a3f5b6a7549f06dcbe2a58763e4e61ed1c66796cb0f",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "owner-target-preflight.json",
+      "original_input_sha256": "3bd6d7fe778725d1c3f82a3f5b6a7549f06dcbe2a58763e4e61ed1c66796cb0f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/production-mutation-ledger-summary.json",
+      "bytes": 78849,
+      "sha256": "669be1971f6eb36bf9e0e3a10d4f3c4c32fc6f3bda1f3dfff5f3467db63f8689",
+      "role": "Actual COMPLETE283/0 ledger and hash pins"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-final-source-disposition.json",
+      "bytes": 22980,
+      "sha256": "b8fc6ef6eb7ca173406230f3bbb2aee44492cbd82c3cc6ce5e7e46cb4df56fe5",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "b8fc6ef6eb7ca173406230f3bbb2aee44492cbd82c3cc6ce5e7e46cb4df56fe5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-full-boat-executions-review.json",
+      "bytes": 1682,
+      "sha256": "aebecaeec3199344b4f4aa8563932f5e6e331594b6c51020f6a58857376df31b",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-full-boat-executions-review.json",
+      "original_input_sha256": "aebecaeec3199344b4f4aa8563932f5e6e331594b6c51020f6a58857376df31b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-full-ikarus211-executions-review.json",
+      "bytes": 1681,
+      "sha256": "3983c0b872fcc6d202ab69e94cc956d07dbed3208239b20f0813b1b3a495e96b",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-full-ikarus211-executions-review.json",
+      "original_input_sha256": "3983c0b872fcc6d202ab69e94cc956d07dbed3208239b20f0813b1b3a495e96b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-full-native-0013-review.json",
+      "bytes": 1389,
+      "sha256": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-full-native-0013-review.json",
+      "original_input_sha256": "bf9a304e9c34f9760372afc197e657efdf9050f2a03676d2cb564b4f65a49a19"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-media-visual-adoptions.json",
+      "bytes": 501,
+      "sha256": "1712a78c3a609cd0f5d6cbe923edad9fb14143bf3f27f63adf35f75d5b540d08",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "1712a78c3a609cd0f5d6cbe923edad9fb14143bf3f27f63adf35f75d5b540d08"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/root-sealed-fields-prewrite-review.json",
+      "bytes": 448,
+      "sha256": "9d4f435a74c855305a6e12bfb4cc108b1bcf908759d76ad3fc0077fc1ac5030a",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "root-sealed-fields-prewrite-review.json",
+      "original_input_sha256": "9d4f435a74c855305a6e12bfb4cc108b1bcf908759d76ad3fc0077fc1ac5030a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/sealed-final-fields.json",
+      "bytes": 342360,
+      "sha256": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/selected283-factual-source-evidence.json",
+      "bytes": 1157781,
+      "sha256": "5938e0e2ef239e1cad43fce8ea852c2ba7e81a933eb88263480328822462ddea",
+      "role": "Per-card source/product/photo hash metadata and reviewed physical facts; no HTML or pixels",
+      "original_input": "source284-final-factual-review.json",
+      "original_input_sha256": "03c15817e1f8b960f9faaf88c70ef4fa73aff73f8c5050579180afb61909ed9d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-agent-final-image-queue-review.json",
+      "bytes": 4631,
+      "sha256": "0c480c1f20c5c38b9d9c3576b78b996810d0d222d8abe7ccb7cd239004862764",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "source-agent-final-image-queue-review.json",
+      "original_input_sha256": "0c480c1f20c5c38b9d9c3576b78b996810d0d222d8abe7ccb7cd239004862764"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/CODEX_TASK.md",
+      "bytes": 10467,
+      "sha256": "7b1a550b68f1f91377358d1ffcf59666963e41255fe959875d10ae847dc8ccba",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "original_input_sha256": "7b1a550b68f1f91377358d1ffcf59666963e41255fe959875d10ae847dc8ccba"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/README.md",
+      "bytes": 14221,
+      "sha256": "37bf4259647b50225f177f4995b03540816bab6ba0cdf2859489744d69db16c0",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "original_input_sha256": "37bf4259647b50225f177f4995b03540816bab6ba0cdf2859489744d69db16c0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/SHA256SUMS.txt",
+      "bytes": 4103,
+      "sha256": "06cdecc285de9a10f0a09ee0b3660959f2783fe20e7cc308374ad89e91f03c5c",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "original_input_sha256": "06cdecc285de9a10f0a09ee0b3660959f2783fe20e7cc308374ad89e91f03c5c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 9216,
+      "sha256": "a1311d0ce16320a27701e456534f3c49b39de3425aec160cf4d043522a1c572b",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "a1311d0ce16320a27701e456534f3c49b39de3425aec160cf4d043522a1c572b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/VALIDATION_REPORT.md",
+      "bytes": 7126,
+      "sha256": "12a3b2cadce8b04d3a46b9cc2eb24c67e836c41e9296dd45b6eb428d410d04e5",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "original_input_sha256": "12a3b2cadce8b04d3a46b9cc2eb24c67e836c41e9296dd45b6eb428d410d04e5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/coverage.csv",
+      "bytes": 2525,
+      "sha256": "9998d6d5a2c6c02518b6f33befab48c07963294e3c7475c13ff24d77ebba2678",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/coverage.csv",
+      "original_input_sha256": "9998d6d5a2c6c02518b6f33befab48c07963294e3c7475c13ff24d77ebba2678"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_article_observations.csv",
+      "bytes": 545193,
+      "sha256": "86feea7e8a7fbd851c6e3fa742049a38052765c6d260af54641f142472054040",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.csv",
+      "original_input_sha256": "86feea7e8a7fbd851c6e3fa742049a38052765c6d260af54641f142472054040"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_article_observations.jsonl",
+      "bytes": 921227,
+      "sha256": "2fc715b47288c674830b223537f0f89e07d22d83f9c8516fc5a85a1dd05d8002",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_article_observations.jsonl",
+      "original_input_sha256": "2fc715b47288c674830b223537f0f89e07d22d83f9c8516fc5a85a1dd05d8002"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_candidates.csv",
+      "bytes": 197897,
+      "sha256": "b6425b55254fe7b8426f3f3be0c467af68e1964be39dc795b8e6b41899935e8c",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.csv",
+      "original_input_sha256": "b6425b55254fe7b8426f3f3be0c467af68e1964be39dc795b8e6b41899935e8c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_candidates.jsonl",
+      "bytes": 480790,
+      "sha256": "0f6af8cf599934668d052533feb9aab8285dbb94e75aea510527bc3281b244e4",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_candidates.jsonl",
+      "original_input_sha256": "0f6af8cf599934668d052533feb9aab8285dbb94e75aea510527bc3281b244e4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_cross_brand_reconciliation.csv",
+      "bytes": 1148,
+      "sha256": "25b06bcdefe57f643833502aceafbc38e93310cc8bedc7d0cc5e3a62a6bb7805",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_cross_brand_reconciliation.csv",
+      "original_input_sha256": "25b06bcdefe57f643833502aceafbc38e93310cc8bedc7d0cc5e3a62a6bb7805"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_hold_candidates.csv",
+      "bytes": 21206,
+      "sha256": "667980263b67c5f1676ac96a46b430e69515e8a8a88508236ba9eb0f86702f3f",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_candidates.csv",
+      "original_input_sha256": "667980263b67c5f1676ac96a46b430e69515e8a8a88508236ba9eb0f86702f3f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_hold_queue.csv",
+      "bytes": 10002,
+      "sha256": "e272fc37d6d79259049d0edd876357ddfe21a6977561d792eaf119861b4f990d",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_hold_queue.csv",
+      "original_input_sha256": "e272fc37d6d79259049d0edd876357ddfe21a6977561d792eaf119861b4f990d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_identifier_alias_review.csv",
+      "bytes": 1348,
+      "sha256": "fcf487b3a1bf847e9ca8fa77feceba3c489a6902cd84b33e3ee2d0f7b580f5b4",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_identifier_alias_review.csv",
+      "original_input_sha256": "fcf487b3a1bf847e9ca8fa77feceba3c489a6902cd84b33e3ee2d0f7b580f5b4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_merchant_only_identifiers.csv",
+      "bytes": 7367,
+      "sha256": "991c3c674b9f74f06f5f94cea7801f7357da11d3dcff9094838b8c8e9adb7283",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_merchant_only_identifiers.csv",
+      "original_input_sha256": "991c3c674b9f74f06f5f94cea7801f7357da11d3dcff9094838b8c8e9adb7283"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_review_candidates.csv",
+      "bytes": 177468,
+      "sha256": "1a26985636344ed2a439663ea1f73f207c6d0b54675ec9b4302517ac757aca09",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_review_candidates.csv",
+      "original_input_sha256": "1a26985636344ed2a439663ea1f73f207c6d0b54675ec9b4302517ac757aca09"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_scope_review.csv",
+      "bytes": 10021,
+      "sha256": "7825e221da631545ec1c9175dc73db87eae897a3e92a9178d04142910e1e33a2",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_scope_review.csv",
+      "original_input_sha256": "7825e221da631545ec1c9175dc73db87eae897a3e92a9178d04142910e1e33a2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_source_media_references.csv",
+      "bytes": 556292,
+      "sha256": "3fe5767aeee70951f69b38ae93137a753883badfa70272f995290367bf694123",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_source_media_references.csv",
+      "original_input_sha256": "3fe5767aeee70951f69b38ae93137a753883badfa70272f995290367bf694123"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_unconfirmed_sequence_gaps.csv",
+      "bytes": 4773,
+      "sha256": "a25523550950f0281bac14a5fe14f0036042dd1c271f662f00915ee29a44da29",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_unconfirmed_sequence_gaps.csv",
+      "original_input_sha256": "a25523550950f0281bac14a5fe14f0036042dd1c271f662f00915ee29a44da29"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_variant_crosslinks.csv",
+      "bytes": 41975,
+      "sha256": "c2a17a959cefddb469646d195f5e6463545e250dc6e0e8a6d6411fdb4125affc",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_crosslinks.csv",
+      "original_input_sha256": "c2a17a959cefddb469646d195f5e6463545e250dc6e0e8a6d6411fdb4125affc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/modelpro_variant_hypotheses.csv",
+      "bytes": 2340,
+      "sha256": "6afd098ab08396cce5ed0a81cae31234c4af9ffb91a34b854643123193834de8",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/modelpro_variant_hypotheses.csv",
+      "original_input_sha256": "6afd098ab08396cce5ed0a81cae31234c4af9ffb91a34b854643123193834de8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/schema_notes.json",
+      "bytes": 2634,
+      "sha256": "86456f167071fd1931c40b2a0a3d8eb9f05f7dc6e5d8189b1c3867f6f0a95afa",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "original_input_sha256": "86456f167071fd1931c40b2a0a3d8eb9f05f7dc6e5d8189b1c3867f6f0a95afa"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/audit_conflicts.json",
+      "bytes": 192328,
+      "sha256": "8b1d3665373ac2a89ef470019ad08bd59cb798ccf1e93b49533dda00488cc6b4",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/audit_conflicts.json",
+      "original_input_sha256": "8b1d3665373ac2a89ef470019ad08bd59cb798ccf1e93b49533dda00488cc6b4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/brand_edge_cases.json",
+      "bytes": 7677,
+      "sha256": "5bfa56ef5ccdd37a572b205d33f2d868a14a3515e1b1f0b5381a2b87a41b776b",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/brand_edge_cases.json",
+      "original_input_sha256": "5bfa56ef5ccdd37a572b205d33f2d868a14a3515e1b1f0b5381a2b87a41b776b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/edge_observations.json",
+      "bytes": 9404,
+      "sha256": "c664b2278a22d894684d80c9930fe79c22499bee4425d424f5377699feb335b6",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/edge_observations.json",
+      "original_input_sha256": "c664b2278a22d894684d80c9930fe79c22499bee4425d424f5377699feb335b6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/heritage_conflict_observations.json",
+      "bytes": 3669,
+      "sha256": "f8d526007d401aae1732ebb2b2ff7be8dc5d2061ac626c12dcf0bdd05530e76a",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_conflict_observations.json",
+      "original_input_sha256": "f8d526007d401aae1732ebb2b2ff7be8dc5d2061ac626c12dcf0bdd05530e76a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/heritage_detail_observations.json",
+      "bytes": 3603,
+      "sha256": "7f43c3a835a97177eae069a0f9134bbbe4933f2d639ece7ca0e2a645885e1038",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_detail_observations.json",
+      "original_input_sha256": "7f43c3a835a97177eae069a0f9134bbbe4933f2d639ece7ca0e2a645885e1038"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/heritage_gap_observations.json",
+      "bytes": 8318,
+      "sha256": "23ce1aede2bee3ce99b64b670c6d47756a8cdf6480c8c215d668551cfc935d24",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_observations.json",
+      "original_input_sha256": "23ce1aede2bee3ce99b64b670c6d47756a8cdf6480c8c215d668551cfc935d24"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/heritage_gap_report.json",
+      "bytes": 3888,
+      "sha256": "e7466bc1749ca8da9870539520127b07205f8d9f9a79784a10aa7e09a7ef0945",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_gap_report.json",
+      "original_input_sha256": "e7466bc1749ca8da9870539520127b07205f8d9f9a79784a10aa7e09a7ef0945"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/heritage_observations.json",
+      "bytes": 148515,
+      "sha256": "28fdaaa2e5b96b49ab48f98d689d4f4276f9ec54c0d38997a138edceff2ff814",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/heritage_observations.json",
+      "original_input_sha256": "28fdaaa2e5b96b49ab48f98d689d4f4276f9ec54c0d38997a138edceff2ff814"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/manufacturer_ad_observations.json",
+      "bytes": 26270,
+      "sha256": "edc3a5fc23685b6064abc0f4cf97489d75e162295e7a3bbe5981d2d795166459",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/manufacturer_ad_observations.json",
+      "original_input_sha256": "edc3a5fc23685b6064abc0f4cf97489d75e162295e7a3bbe5981d2d795166459"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/official_observations.json",
+      "bytes": 562893,
+      "sha256": "7c31c5dd1f037a93dba089eff03bdfb6a9a7081a24ae34001fa5507639ba7c59",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/official_observations.json",
+      "original_input_sha256": "7c31c5dd1f037a93dba089eff03bdfb6a9a7081a24ae34001fa5507639ba7c59"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/retail_detail_observations.json",
+      "bytes": 13847,
+      "sha256": "3479d09aaa428bd579733085e2c3fe3845f0f0dddb7c1106628ce367ed6fade6",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_detail_observations.json",
+      "original_input_sha256": "3479d09aaa428bd579733085e2c3fe3845f0f0dddb7c1106628ce367ed6fade6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/retail_observations.json",
+      "bytes": 194693,
+      "sha256": "36ae4a182c0bf09082617636fb7a6c73adf403038b0fbad64e32f00ed8bf9a79",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_observations.json",
+      "original_input_sha256": "36ae4a182c0bf09082617636fb7a6c73adf403038b0fbad64e32f00ed8bf9a79"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/retail_secondary_observations.json",
+      "bytes": 19342,
+      "sha256": "5580f73a46191469422c57b2195f438164cb169d833380b8084e4c0a47033fb1",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_secondary_observations.json",
+      "original_input_sha256": "5580f73a46191469422c57b2195f438164cb169d833380b8084e4c0a47033fb1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/retail_targeted_observations.json",
+      "bytes": 1629,
+      "sha256": "f0ef652a0079514bca9b016a85f1095c83ec3a6dc5363b3e8545bbd3ca6f769d",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/retail_targeted_observations.json",
+      "original_input_sha256": "f0ef652a0079514bca9b016a85f1095c83ec3a6dc5363b3e8545bbd3ca6f769d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/root_manual_observations.json",
+      "bytes": 9076,
+      "sha256": "98dc3a8642ff35a07faa16ccd1a7df34d2690679936e99e988dee61ec485c1c2",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/root_manual_observations.json",
+      "original_input_sha256": "98dc3a8642ff35a07faa16ccd1a7df34d2690679936e99e988dee61ec485c1c2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/source_captures/source_capture_hashes.json",
+      "bytes": 3919,
+      "sha256": "f99eef6e9b56c9f886f3a8c439023ddc286dfc1a4cb712f66ad3d9265e6868c9",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/source_captures/source_capture_hashes.json",
+      "original_input_sha256": "f99eef6e9b56c9f886f3a8c439023ddc286dfc1a4cb712f66ad3d9265e6868c9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/sources.csv",
+      "bytes": 32161,
+      "sha256": "69edf1e921a1e8752ed46ebf4a77ff9c79d503a855fc8f822e473ae350aceda4",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "original_input_sha256": "69edf1e921a1e8752ed46ebf4a77ff9c79d503a855fc8f822e473ae350aceda4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-input/summary.json",
+      "bytes": 1177,
+      "sha256": "821a7dc44f6d26e2d14787fc7fac7e5c81ca14cc1898d8027f3a71870f1c0cd9",
+      "role": "Text derivative; raw SHA retained; session query values redacted only if present",
+      "original_input": "research-input/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "original_input_sha256": "821a7dc44f6d26e2d14787fc7fac7e5c81ca14cc1898d8027f3a71870f1c0cd9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_GAP_REPORT.md",
+      "bytes": 9990,
+      "sha256": "4d5e138063b8116992d4281c1cba2da248f5ba481f339c394aefbc9ac61dc471",
+      "role": "Actual seventh source report"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_HOLD_DECISIONS.csv",
+      "bytes": 4541,
+      "sha256": "bdad73a85eb9e022efa64a2483408b642028dd18ac66cbb3b4fef1d35207a0a8",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_HOLD_DECISIONS.csv",
+      "original_input_sha256": "7945b6b5cbaabd392bc21ad1d944312f8a0717c427d7a528166e5eebf0fdebea"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_IDENTIFIER_DECISIONS.csv",
+      "bytes": 12667,
+      "sha256": "4cb29ef572451de6addca4d5c1b1926fcf1da656369d36cd61f131367231df55",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_IDENTIFIER_DECISIONS.csv",
+      "original_input_sha256": "f3c798902ae2c8307c58e0eb34f9e1c7c544412c172d3ba5b21e4248709b81c0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_IMAGE_DONOR_MATRIX.csv",
+      "bytes": 64099,
+      "sha256": "53b68f8ba6ce7cbe5fb82e9916f574b765d751bd5863f96f015f4ca48867ab91",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_IMAGE_DONOR_MATRIX.csv",
+      "original_input_sha256": "37bcebf74a1b8a421f0127c2aca434b88839a60edbfd0150c2fa8851a1e5e34b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_MATCH_MATRIX.csv",
+      "bytes": 147984,
+      "sha256": "cb66a6ce66def5c84122256eef6b7f73b294b3e010bff02a13d8b8c0c30cec1a",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_MATCH_MATRIX.csv",
+      "original_input_sha256": "ec50f9d957429ac12349bed1214e46e6b0ec8a531af12a5681200e1532fe6407"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_SCOPE_DECISIONS.csv",
+      "bytes": 15412,
+      "sha256": "e783e7e873df16df4a804735819b63e2b0cd7404f8adfc2ce6c3d27b75c412f7",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_SCOPE_DECISIONS.csv",
+      "original_input_sha256": "ca41d039ef80bd99925b7974fcd1ed4932cc387dd66a78fb1281e34635b89cf6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/source-reconciliation/MODELPRO_VARIANT_MATRIX.csv",
+      "bytes": 38237,
+      "sha256": "15424802d7664eba09def0d8b4eedfb83b4d4669c5f42e5d766b920a9188ea8f",
+      "role": "Actual public-verified source report derivative; original draft SHA retained",
+      "original_input": "report-proposal/MODELPRO_VARIANT_MATRIX.csv",
+      "original_input_sha256": "d55b3c9dd64acbfc0405d8e47d3681e607aca1a54b74c4ec42eb82b8bc92edcb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/structural-validation.json",
+      "bytes": 6965,
+      "sha256": "01c09e10dcf5403ccda3c1961545f7f2f3f264ddcc92054f7f9da7911e002dfa",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "01c09e10dcf5403ccda3c1961545f7f2f3f264ddcc92054f7f9da7911e002dfa"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/test_final_guards_offline.py",
+      "bytes": 25250,
+      "sha256": "843a699911b8574ed5f2e575b1d1924f20a957233b5d276829c3be6ced7a7ae6",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "843a699911b8574ed5f2e575b1d1924f20a957233b5d276829c3be6ced7a7ae6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/verification-helpers/aist-verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "role": "Exact imported definitions-only public transport/image helper; ignored original inputs still needed"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/verifier-offline-guards.json",
+      "bytes": 8038,
+      "sha256": "4cf0fc43b051f3639d6e063eb0e8fd3b2166fd047f36b5d64918573d59d42a70",
+      "role": "Curated JSON metadata; absolute local paths summarized; original SHA retained",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "4cf0fc43b051f3639d6e063eb0e8fd3b2166fd047f36b5d64918573d59d42a70"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/MODELPRO-PILOT-20261127/verify_public_result.py",
+      "bytes": 19994,
+      "sha256": "8cbf3c1d3758f82a835e49ef7a61833ad2939db74843b10d088a069bec6479a6",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "8cbf3c1d3758f82a835e49ef7a61833ad2939db74843b10d088a069bec6479a6"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-27-MODELPRO-PRODUCTION-IMPORT.md",
+      "bytes": 10023,
+      "sha256": "a4062fc3714ffa4315d21c4f1957ca5f6ccfcaa92397e46e3701289a1eeb972f",
+      "role": "Actual final main report"
+    }
+  ]
+}

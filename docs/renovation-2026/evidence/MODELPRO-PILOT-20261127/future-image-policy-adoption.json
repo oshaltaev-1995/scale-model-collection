@@ -1,0 +1,20 @@
+{
+  "schema": "MODELPRO_ROOT_CONSERVATIVE_FUTURE_IMAGE_PLANNING_POLICY_V1",
+  "status": "ROOT_ADOPTED_INITIAL_283_SINGLETON_SLOTS_NOT_MINIMUM",
+  "at_utc": "2026-11-27T22:35:38.670375+00:00",
+  "counts": {
+    "image_gaps": 283,
+    "conservative_slots": 283,
+    "planning_slots": 282,
+    "body_equipment_review_slots": 1
+  },
+  "policy": [
+    "One current planning row per approved card as an initial conservative queue; ordinary colours and weathering may later share an image after actual body/configuration proof.",
+    "0013MP remains BODY_EQUIPMENT_REVIEW because of exposed front winch/bumper and underbody equipment mismatch/unresolved view.",
+    "Ikarus211 two/four headlamp and special bodies/equipment must stay distinct; colour waiver does not justify merging them.",
+    "These are planning rows, not a proven minimum of masters or a generator call count."
+  ],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false
+}

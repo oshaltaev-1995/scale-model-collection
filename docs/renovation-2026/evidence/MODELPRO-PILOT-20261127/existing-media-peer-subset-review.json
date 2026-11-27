@@ -1,0 +1,1853 @@
+{
+  "schema": "MODELPRO_INDEPENDENT_FINITE_BODY_SUBSET_AND_NAME_ALIAS_REVIEW_V1",
+  "status": "COMPLETE_NO_ADDITIONAL_REUSE_PROPOSED",
+  "at_utc": "2026-11-27T22:18:11.246070+00:00",
+  "baseline_sha256": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+  "prefilter_sha256": "b9c49927b5a10c593ea0c2e3470f841c9a38487cd48e62a7c748bed07773370b",
+  "sealed_fields_sha256": "fbeeb8cc57f21466f2c8d151b680388984920aa5cf20aa6e56497f333ad5ad4d",
+  "counts": {
+    "main_pairs_FULL_rejected": 3,
+    "additional_implicit_chassis_targets_contact_viewed": 10,
+    "additional_closest_service_natives_FULL_viewed": 2,
+    "source_names_reviewed": 284,
+    "baseline_illustrated_metadata_records_scanned": 1362,
+    "new_valid_alias_family_leads_identified": 0,
+    "false_embedded_brand_token_hits": 5,
+    "reuse_proposals_from_this_subset": 0
+  },
+  "main_pair_reviews": [
+    {
+      "candidate_id": "modelpro-0219mp",
+      "decision": "REJECT",
+      "actual_target": {
+        "candidate_id": "modelpro-0219mp",
+        "path": "hold-research/modelpro-0219mp-112465-PHOTO01.native",
+        "sha256": "307132a5f873ae9446d61ac2fa89defa220e5bf6f0f87ae818ccabef2aff8e03",
+        "source_product_url": "https://ritmonexx.ru/product/maz-5432-opytnyy-112465",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "FULL_NATIVE"
+      },
+      "current_donor": {
+        "source_item_id": "f992d162-ef4c-440b-ac1c-066eed5cec7d",
+        "source_media_id": "f03fefcf-f60c-5c27-9935-b1aa990a334d",
+        "native_path": {
+          "local_provenance_basename": "45-master-v3.png",
+          "original_path_string_sha256": "0b6bed1f8c9cf6316fa695fb63134d0def9ffca2c176d2ee4ccfc232d9f61844",
+          "absolute_path_omitted": true
+        },
+        "native_sha256": "0e4bb0e51ab3d4e614f77fafe86f4fb04cc19abc1e2ec02e8624818f523e8c2d",
+        "byte_size": 973254,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "trace_path": {
+          "local_provenance_basename": "existing-native-source-trace.json",
+          "original_path_string_sha256": "c50ed402ca2f94b9eaa24cf009558517dd4ea38f2869a6d3968de8f783d3f9de",
+          "absolute_path_omitted": true
+        },
+        "trace_sha256": "c5dd1faab8401a65d920d8bf47a3423608e07fe93fe8cd213322378a39aac2d1",
+        "current_baseline_UUID_media_binding_matches": true,
+        "FULL_native_personally_viewed": true,
+        "historical_pointer_claim_not_revalidated_for_upload_in_this_body_only_REJECT_review": true
+      },
+      "reason": "Target experimental MAZ5432 has a high central horizontal-bar grille, round low corner indicators and a row of orange roof markers. Native45 has low rectangular mesh grille panels, rectangular indicators and a different cab-side rear window/front layout. This is a different cab execution; ordinary paint waiver cannot fix it.",
+      "colour_or_print_difference_used_as_rejection": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "modelpro-0247mp",
+      "decision": "REJECT",
+      "actual_target": {
+        "candidate_id": "modelpro-0247mp",
+        "path": "normal-source-facts-only/modelpro-0247mp-official-117401-photo01.native",
+        "sha256": "684422248eb32a0ff7b75256c3e5fdad5a2e8a54748c5e12a8657685c6c6379c",
+        "source_product_url": "https://ritmonexx.ru/product/63-studebekker-117401",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "FULL_NATIVE"
+      },
+      "current_donor": {
+        "source_item_id": "8272065e-9355-4c0f-9cab-49e2d68a5b58",
+        "source_media_id": "285b20dd-b72c-5a6c-8a26-436fec9a6c24",
+        "native_path": {
+          "local_provenance_basename": "NAP-H2621-recovery3.png",
+          "original_path_string_sha256": "1aa31297e5d7ad1b8e79c6fba7fe7e879f3a4481d355efed5f547e6d5accfa7c",
+          "absolute_path_omitted": true
+        },
+        "native_sha256": "fc1d12c9b2b082db960e82645b9aa63deeb67fc84a91db921a87df31c441abbc",
+        "byte_size": 1431750,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "trace_path": {
+          "local_provenance_basename": "existing-native-source-trace-final.json",
+          "original_path_string_sha256": "3436ca2812e2547fcf9ff698e3c595cf7042b8d0e6e7860d06e7fa9a3a251ce5",
+          "absolute_path_omitted": true
+        },
+        "trace_sha256": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+        "current_baseline_UUID_media_binding_matches": true,
+        "FULL_native_personally_viewed": true,
+        "historical_pointer_claim_not_revalidated_for_upload_in_this_body_only_REJECT_review": true
+      },
+      "reason": "Target63Studebaker has an angular/flat-sided bonnet and a projecting external grille/headlamp protection cage. The native ordinaryGAZ63 has a rounded bonnet, conventional vertical grille and unguarded front lamps. Front body/equipment are materially different; not a paint issue.",
+      "colour_or_print_difference_used_as_rejection": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "modelpro-0240mp",
+      "decision": "REJECT",
+      "actual_target": {
+        "candidate_id": "modelpro-0240mp",
+        "path": "normal-source-facts-only/modelpro-0240mp-official-115061-photo01.native",
+        "sha256": "16797afa31982e0f1ba267bfe01846d72475c73e4567ff7cd016cb644d8da70b",
+        "source_product_url": "https://ritmonexx.ru/product/paz-672a-115061",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "FULL_NATIVE"
+      },
+      "current_donor": {
+        "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+        "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+        "native_path": {
+          "local_provenance_basename": "1.webp",
+          "original_path_string_sha256": "3374e5a2a76b458626d092129f76637afd2c857ef27ce16019cab05823e46ca0",
+          "absolute_path_omitted": true
+        },
+        "native_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+        "byte_size": 996130,
+        "format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "trace_path": {
+          "local_provenance_basename": "existing-native-source-trace-final.json",
+          "original_path_string_sha256": "6a311ee447fb73563198dc26907772a6284df82f4eb1228ed36d2de3889d0cd9",
+          "absolute_path_omitted": true
+        },
+        "trace_sha256": "b3402095237c2a546a9c3efb32ad3072accca921befc8b5a43a218f7640a00c7",
+        "current_baseline_UUID_media_binding_matches": true,
+        "FULL_native_personally_viewed": true,
+        "historical_pointer_claim_not_revalidated_for_upload_in_this_body_only_REJECT_review": true
+      },
+      "reason": "Target PAZ672A has a smooth experimental sloped front with broad low integrated light housings and a single route display. Current PAZ672M native has a flat multi-grille front and separate exposed round lamps/three-part destination panes. Body/front layout clearly differs. The retained native is losslessWebP, notPNG; no format exception or conversion considered.",
+      "colour_or_print_difference_used_as_rejection": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "implicit_chassis_target_notes": [
+    {
+      "candidate_id": "modelpro-0081mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0081mp",
+        "path": "normal-source-facts-only/modelpro-0081mp-official-76195-photo01.native",
+        "sha256": "19b8fb841334fddbb7f64645a1675835f98014fba231b0d064daf777d63c3c11",
+        "source_product_url": "https://ritmonexx.ru/product/pozharnyy-avtomobil-ac-40-163-76195",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual miniature has a broad integral forward-control fire/crew cab and long firefighting body. A ZIL131 name-only chassis guess cannot identify it with any current conventional bonnetedZIL131 canvas, pump or crew-bus illustration. Do not assert guessed chassis in public fields.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0068mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0068mp",
+        "path": "normal-source-facts-only/modelpro-0068mp-official-73969-photo01.native",
+        "sha256": "fdf466849eb647c2431a5b7554549b0d4514afc3b2c54ce769c4214fbf7a345d",
+        "source_product_url": "https://ritmonexx.ru/product/pozharnyy-avtomobil-himicheskogo-pennogo-tusheniya-pmz-16-73969",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual PMZ16 has a compartment firebody with a small upper rear side window and long roof ladders/hoses. FULL currentAR2native33 has a tall hose/crew box with two large side windows and rooftop siren/beacons, without matching roof equipment. No reuse of the ordinary flatbed/KUNG157 alternatives either.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0077mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0077mp",
+        "path": "normal-source-facts-only/modelpro-0077mp-official-75975-photo01.native",
+        "sha256": "291ed545428b391717e11253f08793052441329ebe6945ee7ed1859fb6cc94b8",
+        "source_product_url": "https://ritmonexx.ru/product/avtomobil-furgon-hlebnyy-afh-66-75975",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual AFKh66 has a largely windowless bread/cargo box. FULL currentAS3902native79 is a crew/rescue bus body with four large side windows; ordinary66cargo is another body. Printedbread wording is not the reason for rejection.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0078mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0078mp",
+        "path": "normal-source-facts-only/modelpro-0078mp-official-76671-photo01.native",
+        "sha256": "3349a5bb0644a8f7450a3f9563a9b40be8492652e47c16fd0bf0a39627ddee8c",
+        "source_product_url": "https://ritmonexx.ru/product/tz-2-66-76671",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual TZ2-66 has a low open-railed fuel/tank body and pipework behind the cab. The illustrated ordinary66cargo and AS3902large windowed crew body do not match that equipment.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0045mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0045mp",
+        "path": "normal-source-facts-only/modelpro-0045mp-official-70732-photo01.native",
+        "sha256": "2bdd4b2936bf6ed6f93c62f78a0e074f3d4ea789b1b297f5c4458f39bc3b038d",
+        "source_product_url": "https://ritmonexx.ru/product/avtomobil-furgon-afho-131m-70732",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual AFKhO131M has a tall solid panelled cargo/van box, not the current131canvas flatbed, windowed crew bus, ground-jet machine or PNS110pump body. No exact equipment/body candidate identified.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0268mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0268mp",
+        "path": "normal-source-facts-only/modelpro-0268mp-official-654643-photo01.native",
+        "sha256": "b683c84fbdf72684f9873a24a817115391aa023d65a53a66e20a995cb490ec18",
+        "source_product_url": "https://ritmonexx.ru/product/gorkovskiy-vnedorozhnik-62b-654643",
+        "dimensions": [
+          1738,
+          1304
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual62B source photo shows four axles/eight wheels and a long covered military body. Current twoGAZ62donors are two-axle vehicles; base-number overlap does not permit reuse.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0282mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0282mp",
+        "path": "normal-source-facts-only/modelpro-0282mp-official-662944-photo01.native",
+        "sha256": "a360e28d00f5b34dba939364f5e0a6797739a8352cef9d52ada968c3991944c1",
+        "source_product_url": "https://ritmonexx.ru/product/broneavtomobil-39371-vodnik-662944",
+        "dimensions": [
+          2128,
+          1596
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual Vodnik39371 source shows an armoured modular wheeled vehicle. Current illustrated baseline has no Vodnik/3937family title/prototype hit; no current native image proposed.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0238mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0238mp",
+        "path": "normal-source-facts-only/modelpro-0238mp-official-115059-photo01.native",
+        "sha256": "f071e54ee72ef17ecf0d089f01e52fa6ec2a6e1d6ca227ade716a1bf5b5746dd",
+        "source_product_url": "https://ritmonexx.ru/product/gorkiy-651-vorobushek-115059",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual651Vorobushek source shows a distinctive tall bus-like cab on a small flatbed chassis. A bare651 search only hits unrelatedKrAZ6510dump trucks. No appropriate current illustrated source identified.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0079mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0079mp",
+        "path": "normal-source-facts-only/modelpro-0079mp-official-76353-photo01.native",
+        "sha256": "67b2d3965a38b944bfbe4278264c9d193e47c2e394fd373b3965d72a26c653bd",
+        "source_product_url": "https://ritmonexx.ru/product/dda-66-76353",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Actual DDA66 is a tall, mostly windowless special/sanitation box with a curved top and lower service compartments. FULL AS3902native79 has a square crew bus box and four large side windows. Actual apparatus/body does not match.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    },
+    {
+      "candidate_id": "modelpro-0084mp",
+      "decision": "NO_ADDITIONAL_REUSABLE_NATIVE_IDENTIFIED",
+      "actual_target": {
+        "candidate_id": "modelpro-0084mp",
+        "path": "normal-source-facts-only/modelpro-0084mp-official-76352-photo01.native",
+        "sha256": "80658b7012abde45d198d22c27053e34e356f0de58a53ef7e693465b748c9493",
+        "source_product_url": "https://ritmonexx.ru/product/dda-66-so-sledami-ekspluatacii-76352",
+        "dimensions": [
+          1000,
+          750
+        ],
+        "view_level": "CONTACT_SHEET"
+      },
+      "reason": "Weathered DDA66 has the same visible special box layout as0079, not the current windowedAS3902crew body. Weathering and red-cross printing do not excuse the window/body mismatch.",
+      "prototype_chassis_hint_only_not_new_catalogue_identity": true
+    }
+  ],
+  "additional_FULL_native_views": [
+    {
+      "source_item_id": "0d4d2436-65b1-4ca6-aa79-2942aa8c7fce",
+      "source_media_id": "886fc53c-7e78-54f2-a0b1-4f5bc3ca4df0",
+      "native_path": {
+        "local_provenance_basename": "33-master-v1.png",
+        "original_path_string_sha256": "48df4b5ad5a8afdb984bf618a0e6e2ef5dee5f1e452f7bc60e3c9eb1f88f72a6",
+        "absolute_path_omitted": true
+      },
+      "native_sha256": "e94dd1c256bd577ecde087715285c8f5afb18305d43c64e0216b00b8fe8b528c",
+      "byte_size": 875537,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "trace_path": {
+        "local_provenance_basename": "existing-native-source-trace-final.json",
+        "original_path_string_sha256": "3436ca2812e2547fcf9ff698e3c595cf7042b8d0e6e7860d06e7fa9a3a251ce5",
+        "absolute_path_omitted": true
+      },
+      "trace_sha256": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+      "current_baseline_UUID_media_binding_matches": true,
+      "FULL_native_personally_viewed": true,
+      "historical_pointer_claim_not_revalidated_for_upload_in_this_body_only_REJECT_review": true
+    },
+    {
+      "source_item_id": "e4c06d7f-f14c-455e-9979-eb0274edb4ff",
+      "source_media_id": "cccfb977-a28c-5e4d-b21f-6771718dd6da",
+      "native_path": {
+        "local_provenance_basename": "79-master-v1.png",
+        "original_path_string_sha256": "ccae194cc071c51abc9d28e3df3dced7118b3d09a00f41b2434dbea7202522c3",
+        "absolute_path_omitted": true
+      },
+      "native_sha256": "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e",
+      "byte_size": 918614,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "trace_path": {
+        "local_provenance_basename": "existing-native-source-trace.json",
+        "original_path_string_sha256": "c50ed402ca2f94b9eaa24cf009558517dd4ea38f2869a6d3968de8f783d3f9de",
+        "absolute_path_omitted": true
+      },
+      "trace_sha256": "c5dd1faab8401a65d920d8bf47a3423608e07fe93fe8cd213322378a39aac2d1",
+      "current_baseline_UUID_media_binding_matches": true,
+      "FULL_native_personally_viewed": true,
+      "historical_pointer_claim_not_revalidated_for_upload_in_this_body_only_REJECT_review": true
+    }
+  ],
+  "whole284_metadata_name_pass": [
+    {
+      "candidate_id": "modelpro-0001.mp",
+      "raw_title": "Тротуарный виброкаток Д-455",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0001mp",
+      "raw_title": "Тротуарный виброкаток Д-455 (жёлто-синий)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0002mp",
+      "raw_title": "Лодка Казанка-М с вёслами и ПЛМ Вихрь",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0003mp",
+      "raw_title": "Дезинфекционно-душевой автомобиль ДДА-2 (на шасси 130)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0004mp",
+      "raw_title": "Загрузчик сеялок автомобильный ЗСА-7 (на шасси 133ГЯ)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0005mp",
+      "raw_title": "Тротуарный виброкаток Д-455 (жёлто-синий)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0006mp",
+      "raw_title": "Тротуарный виброкаток Д-455 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0007mp",
+      "raw_title": "Снегоход Буран",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0008mp",
+      "raw_title": "ЗИЛ-130 бортовой (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0010mp",
+      "raw_title": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151",
+      "current_prefilter_family_donor_count": 3
+    },
+    {
+      "candidate_id": "modelpro-0011mp",
+      "raw_title": "133ГЯ бортовой (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0013mp",
+      "raw_title": "ЗИЛ-157К бортовой (со следами эксплуатации), зеленый",
+      "current_prefilter_family_donor_count": 4
+    },
+    {
+      "candidate_id": "modelpro-0014mp",
+      "raw_title": "Автогудронатор ДС-39Б (130)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0016mp",
+      "raw_title": "Кунг ВАРЭМ Техпомощь (151) (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 3
+    },
+    {
+      "candidate_id": "modelpro-0017mp",
+      "raw_title": "Передвижная станция заготовки крови ПСЗК (151)",
+      "current_prefilter_family_donor_count": 3
+    },
+    {
+      "candidate_id": "modelpro-0018mp",
+      "raw_title": "Моторный каток МК-5 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0019mp",
+      "raw_title": "Моторный каток МК-5 (Д-29)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0020mp",
+      "raw_title": "Передвижная автомобильная кухня ПАК-170 (157) (с интерьером)",
+      "current_prefilter_family_donor_count": 4
+    },
+    {
+      "candidate_id": "modelpro-0021mp",
+      "raw_title": "Каток Д-399 (ДУ-8В)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0022mp",
+      "raw_title": "Шнекороторный Болотоход ЗИЛ-4904",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0023mp",
+      "raw_title": "Пневмоколесный каток Д-365",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0024mp",
+      "raw_title": "Автогудронатор ДС-39Б (130), ранняя облицовка радиатора",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0025mp",
+      "raw_title": "Пневмоколесный каток Д-365 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0026mp",
+      "raw_title": "Вездеход-амфибия ЗИЛ-132П",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0027mp",
+      "raw_title": "Штабной автобус Прогресс-7",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0028mp",
+      "raw_title": "Автобус ПАГ-2М",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0029mp",
+      "raw_title": "АСЧ-03 «Чернигов»",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0030mp",
+      "raw_title": "Таджикистан Т1",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0031mp",
+      "raw_title": "Автотопливозаправщик АТЗ-3,8 (130)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0032mp",
+      "raw_title": "АСП-15 (133ГЯ)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0033mp",
+      "raw_title": "Тяжелый каток Д-400А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0034mp",
+      "raw_title": "Львовский автопогрузчик АП-4014 (жёлто-серый)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0035mp",
+      "raw_title": "Каток самоходный вибрационный ДУ-63",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0036mp",
+      "raw_title": "Каток Д-399 (ДУ-8В) (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0037mp",
+      "raw_title": "Тяжелый каток Д-400А (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0038mp",
+      "raw_title": "АСЧ-03",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0039mp",
+      "raw_title": "Львовский автопогрузчик АП-4014 (жёлто-голубой)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0040mp",
+      "raw_title": "Автомобильный экскаватор-кран ДКА-0,25/5 на шасси ЗИС-151 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 3
+    },
+    {
+      "candidate_id": "modelpro-0041mp",
+      "raw_title": "Каток самоходный вибрационный ДУ-63 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0042mp",
+      "raw_title": "Львовский автопогрузчик АП-4014 (жёлто-голубой) со следами эксплуатации",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0043mp",
+      "raw_title": "Львовский автопогрузчик АП-4014 (жёлто-серый) со следами эксплуатации",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0044mp",
+      "raw_title": "Армейский вездеход-амфибия 132П",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0045mp",
+      "raw_title": "Автомобиль-фургон АФХО-131М",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0046mp",
+      "raw_title": "Аэродромный передвижной электроагрегат АПА-50М (131)",
+      "current_prefilter_family_donor_count": 6
+    },
+    {
+      "candidate_id": "modelpro-0047mp",
+      "raw_title": "Погрузчик аккумуляторный ЭП-4004",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0048mp",
+      "raw_title": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0049mp",
+      "raw_title": "Передвижная станция заготовки крови ПСЗК (151) (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 3
+    },
+    {
+      "candidate_id": "modelpro-0050mp",
+      "raw_title": "ДДА-3 (131)",
+      "current_prefilter_family_donor_count": 6
+    },
+    {
+      "candidate_id": "modelpro-0051mp",
+      "raw_title": "Автомобиль комбинированного тушения АКТ-3/2,5 (133ГЯ)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0052mp",
+      "raw_title": "Малый городской автобус РАФ-251",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0053mp",
+      "raw_title": "Аэродромный пусковой агрегат АПА-80 (131)",
+      "current_prefilter_family_donor_count": 6
+    },
+    {
+      "candidate_id": "modelpro-0054mp",
+      "raw_title": "Автобус ПАГ-2М (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0055mp",
+      "raw_title": "Штабной автобус Прогресс-7 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0056mp",
+      "raw_title": "Автогудронатор ДС-39Б (130) (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0057mp",
+      "raw_title": "КАГ-3 (бело-красный)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0058mp",
+      "raw_title": "Автобус КАГ-3 (бело-зелёный)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0060mp",
+      "raw_title": "КАГ-3 (бело-красный) со следами эксплуатации",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0061mp",
+      "raw_title": "КАГ-3 (бело-зелёный) со следами эксплуатации",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0062mp",
+      "raw_title": "Экскаватор-255",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0063mp",
+      "raw_title": "Экскаватор-255 (синий)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0064mp",
+      "raw_title": "Загрузчик машин для внесения минеральных удобрений ЗМУ-8 (133ГЯ)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0065mp",
+      "raw_title": "Экскаватор-255 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0066mp",
+      "raw_title": "Экскаватор Э-255 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0067mp",
+      "raw_title": "KAMAZ-54901 (серебристый металлик)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0068mp",
+      "raw_title": "Пожарный автомобиль химического пенного тушения ПМЗ-16",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0069mp",
+      "raw_title": "Маслозаправщик МА-4А (131)",
+      "current_prefilter_family_donor_count": 6
+    },
+    {
+      "candidate_id": "modelpro-0070mp",
+      "raw_title": "Малый городской автобус РАФ-251 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0071mp",
+      "raw_title": "МЗ ООВЯ (131)",
+      "current_prefilter_family_donor_count": 6
+    },
+    {
+      "candidate_id": "modelpro-0072mp",
+      "raw_title": "Прогресс-35 (голубой)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0073mp",
+      "raw_title": "Прогресс-35",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0074mp",
+      "raw_title": "Автомотриса служебная АС-1А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0075mp",
+      "raw_title": "Автогудронатор Д-164А (МАЗ-200)",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0076mp",
+      "raw_title": "Автогудронатор Д-164А (МАЗ-200) (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0077mp",
+      "raw_title": "Автомобиль-фургон хлебный АФХ-66",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0078mp",
+      "raw_title": "ТЗ-2-66",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0079mp",
+      "raw_title": "ДДА-66",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0080mp",
+      "raw_title": "Автомобиль-цистерна АВЦ-1,7 (66)",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0081mp",
+      "raw_title": "Пожарный автомобиль АЦ-40-163",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0082mp",
+      "raw_title": "Автомотриса служебная АС-1А (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0083mp",
+      "raw_title": "Прогресс-35 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0084mp",
+      "raw_title": "ДДА-66 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0086mp",
+      "raw_title": "Прогресс-35 голубой (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0087mp",
+      "raw_title": "ТЗ-2-66 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0088mp",
+      "raw_title": "Снегопогрузчик С-4",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0089mp",
+      "raw_title": "Таджикистан Т1 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0090mp",
+      "raw_title": "Снегопогрузчик С-4 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0091mp",
+      "raw_title": "ГПИ-72 шнековый снегоболотоход",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0092mp",
+      "raw_title": "ЗИЛ-2906 Шнековый снегоболотоход",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0093mp",
+      "raw_title": "Асфальтоукладчик Д-150Б",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0094mp",
+      "raw_title": "Автодрезина грузовая монтажная АГМу",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0095mp",
+      "raw_title": "ПАЗ-3203",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0096mp",
+      "raw_title": "ЗИЛ-130Г опытный",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0097mp",
+      "raw_title": "Автомобильная кислородная станция АКДС на шасси МАЗ-200",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0100mp",
+      "raw_title": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0100mp-2",
+      "raw_title": "ЗИЛ-130 Бытовка (Аварийная)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0101mp",
+      "raw_title": "Асфальтоукладчик Д-150Б (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0102mp",
+      "raw_title": "ЗИЛ-2906 Шнековый снегоболотоход (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0103mp",
+      "raw_title": "ГПИ-72 шнековый снегоболотоход (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0104mp",
+      "raw_title": "Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0105.1mp",
+      "raw_title": "КАМАЗ-54901",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0105mp",
+      "raw_title": "АСП-15 (133ГЯ) со следами эксплуатации",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0106mp",
+      "raw_title": "ЗИЛ-130Г опытный (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0107mp",
+      "raw_title": "Автомобильная кислородная станция АКДС на шасси МАЗ-200 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0108mp",
+      "raw_title": "Автодрезина грузовая монтажная АГМу (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0109mp",
+      "raw_title": "ЗИЛ-443114",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0110mp",
+      "raw_title": "PAZ-3203 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0111mp",
+      "raw_title": "Мотовоз МУЗг-4",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0112mp",
+      "raw_title": "Мотовоз МУЗГ-4 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0113mp",
+      "raw_title": "Тепловоз ТГК-2",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0114mp",
+      "raw_title": "ЗИЛ-132Р бортовой",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0115mp",
+      "raw_title": "Львовский погрузчик ЛЗА-4045",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0116mp",
+      "raw_title": "Львовский погрузчик ЛЗА-4045 (серый)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0117mp",
+      "raw_title": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0118mp",
+      "raw_title": "Львовский погрузчик ЛЗА-4045 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0119mp",
+      "raw_title": "Автогрейдер Д-598",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0120mp",
+      "raw_title": "Автогрейдер Д-598 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0121mp",
+      "raw_title": "Курганский автобус-3100 \"Сибирь\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0122mp",
+      "raw_title": "Икарус-211",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0123mp",
+      "raw_title": "Ikarus 211 (1970)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0124mp",
+      "raw_title": "ЗИЛ-4311",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0125mp",
+      "raw_title": "Ikarus-526",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0126mp",
+      "raw_title": "Экскаватор Э-656",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0127mp",
+      "raw_title": "Альтерна-4216",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0128mp",
+      "raw_title": "Подъемник каротажный ПК-С на шасси КрАЗ-255",
+      "current_prefilter_family_donor_count": 20
+    },
+    {
+      "candidate_id": "modelpro-0129mp",
+      "raw_title": "МАЗ-541",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0130mp",
+      "raw_title": "ЗИС-Э134",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0131mp",
+      "raw_title": "АВС-01 на базе АСЧ-05 \"Чернигов\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0132mp",
+      "raw_title": "АОП-02 на базе АСЧ 05-53-12",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0133mp",
+      "raw_title": "Автофургон ТА-943",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0134mp",
+      "raw_title": "Автофургон ТА-943 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0135mp",
+      "raw_title": "Уралец-70С",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0136mp",
+      "raw_title": "Уралец-70С (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0137mp",
+      "raw_title": "Подъемник каротажный ПК-С на шасси КрАЗ-255 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 20
+    },
+    {
+      "candidate_id": "modelpro-0138mp",
+      "raw_title": "МАЗ-541",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0139mp",
+      "raw_title": "Таджикистан-5",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0140mp",
+      "raw_title": "Прогресс-8",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0141mp",
+      "raw_title": "ЗИС-Э134 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0142mp",
+      "raw_title": "Таджикистан-5 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0143mp",
+      "raw_title": "Автодрезина ГМД-4",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0144mp",
+      "raw_title": "Прогресс-8 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0145mp",
+      "raw_title": "Автобус ТС-3965",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0147mp",
+      "raw_title": "Кубань-Г1А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0148mp",
+      "raw_title": "АВП-51 фургон",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0149mp",
+      "raw_title": "АВП-51 фургон (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0150mp",
+      "raw_title": "Кубань-Г4АС",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0151mp",
+      "raw_title": "Кубань-Г4АС (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0152mp",
+      "raw_title": "Skoda-М706RO фургон",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0153mp",
+      "raw_title": "Тatra-Т27",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0154mp",
+      "raw_title": "ЛАЗ-А073",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0155mp",
+      "raw_title": "Автобус АВП-51",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0156mp",
+      "raw_title": "ЛАЗ-А073",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0157mp",
+      "raw_title": "МРС 1-52 (52-04)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0158mp",
+      "raw_title": "Курганский автобус-3275",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0160mp",
+      "raw_title": "Городской автобус Я-6",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0161mp",
+      "raw_title": "Городской автобус Я-6 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0162mp",
+      "raw_title": "Автогрейдер Д-598",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0163mp",
+      "raw_title": "Автогрейдер Д-598 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0164mp",
+      "raw_title": "Tatra-500HB",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0165mp",
+      "raw_title": "Грузовой моторный вагон ГМу",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0166mp",
+      "raw_title": "Skoda 100.860",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0167mp",
+      "raw_title": "Автопогрузчик АП-4014",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0168mp",
+      "raw_title": "Грузовой моторный вагон ГМу (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0169mp",
+      "raw_title": "Икарус-211",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0170mp",
+      "raw_title": "Икарус-211 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0171mp",
+      "raw_title": "Икарус-404",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0172mp",
+      "raw_title": "ЗИЛ-132",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0173mp",
+      "raw_title": "Тарту ТА-6",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0174mp",
+      "raw_title": "Курганский автобус-32784",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0175mp",
+      "raw_title": "ЗИЛ-136",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0176mp",
+      "raw_title": "ЗИЛ-136 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0177mp",
+      "raw_title": "PAZ-7920",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0178mp",
+      "raw_title": "ЗИЛ-Э133ВЯТ",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0179mp",
+      "raw_title": "Узкоколейный мотовоз МД-54-2",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0180mp",
+      "raw_title": "Автотранспортер АТ-6",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0181mp",
+      "raw_title": "Экскаватор Э-754",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0182mp",
+      "raw_title": "ПАЗ-3205 внутризаводской транспорт",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0183mp",
+      "raw_title": "Аэросани КА-30",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0184mp",
+      "raw_title": "МАЗ-529",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0185mp",
+      "raw_title": "Ikarus-620 седельный тягач",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0186mp",
+      "raw_title": "Аэросани КА-30 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0187mp",
+      "raw_title": "Икарус-553",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0188mp",
+      "raw_title": "Икарус-553 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0189mp",
+      "raw_title": "Дрезина СМД",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0190mp",
+      "raw_title": "ЗИЛ-130ГМД бортовой",
+      "current_prefilter_family_donor_count": 9
+    },
+    {
+      "candidate_id": "modelpro-0191mp",
+      "raw_title": "БМА \"Айболит\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0192mp",
+      "raw_title": "ЗИЛ-3250АО",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0193mp",
+      "raw_title": "ЗИЛ-3301М",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0194mp",
+      "raw_title": "МАЗ-532",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0195mp",
+      "raw_title": "ЗИЛ-230100",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0196mp",
+      "raw_title": "Экскаватор Э-10011",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0197mp",
+      "raw_title": "Экскаватор Э-10011 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0198mp",
+      "raw_title": "ЗИЛ-ММЗ-4502 дрезина",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0199mp",
+      "raw_title": "Икарус-620 сочленённый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0200mp",
+      "raw_title": "Горький-66А",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0201mp",
+      "raw_title": "Автолесовоз Т-140",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0202mp",
+      "raw_title": "ЗИЛ-132С",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0203mp",
+      "raw_title": "Tesla Cybertruck",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0204mp",
+      "raw_title": "Атул-1",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0205mp",
+      "raw_title": "Атул-1 (со следами эксплуатации)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0206mp",
+      "raw_title": "ЗИС-128А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0207mp",
+      "raw_title": "Масштабная модель грузовика БЕЛАЗ-550",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0208mp",
+      "raw_title": "САУ КСП-76",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0209mp",
+      "raw_title": "Фургон КИАЗ-3727",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0210mp",
+      "raw_title": "ЗИЛ-159 автобус",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0211mp",
+      "raw_title": "КУАЗ-985",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0212mp",
+      "raw_title": "КАВЗ-3280",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0213mp",
+      "raw_title": "330279 \"Тандем\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0215mp",
+      "raw_title": "ЗИС-153",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0217mp",
+      "raw_title": "Трактор Т-91",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0218mp",
+      "raw_title": "РС-2М",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0219mp",
+      "raw_title": "МАЗ-5432 опытный",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0220mp",
+      "raw_title": "ЗИЛ-4362",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0221mp",
+      "raw_title": "Татра-ЗИЛ-815-21",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0222mp",
+      "raw_title": "АКВ 30/120",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0223mp",
+      "raw_title": "Ikarus 216",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0224mp",
+      "raw_title": "Нами 094",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0225mp",
+      "raw_title": "ЗИЛ-Э169А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0226mp",
+      "raw_title": "Автобус АКЗ-51",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0227mp",
+      "raw_title": "ППЛ (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0228mp",
+      "raw_title": "Нами 058",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0229mp",
+      "raw_title": "Ликинский автобус 677П",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0230mp",
+      "raw_title": "ШАЗ-330716",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0231mp",
+      "raw_title": "СД-803",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0232mp",
+      "raw_title": "Каток КСД-100",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0233mp",
+      "raw_title": "Прогресс-5",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0234mp",
+      "raw_title": "АТАРЗ 63",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0235mp",
+      "raw_title": "ЗИЛ-5301НС",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0237mp",
+      "raw_title": "Автобус К-51Э \"Челябинец\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0238mp",
+      "raw_title": "Горький 651 \"Воробушек\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0239mp",
+      "raw_title": "Зил 47874А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0240mp",
+      "raw_title": "PAZ-672А",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0241mp",
+      "raw_title": "Аэродромный передвижной кондиционер АПК 1713МП",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0242mp",
+      "raw_title": "КАМАЗ – 43089 (КОМПАС 9)",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0243mp",
+      "raw_title": "ЗИЛ 169Д",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0244mp",
+      "raw_title": "Автобус 39769",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0245mp",
+      "raw_title": "Зил 541740",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0246mp",
+      "raw_title": "IKARUS-30",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0247mp",
+      "raw_title": "63 Студебеккер",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0248mp",
+      "raw_title": "Псковавто-3243",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0249mp",
+      "raw_title": "Автофургон \"Хлеб\" (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0250mp",
+      "raw_title": "Лаз-698",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0251mp",
+      "raw_title": "ПМГ-21 (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0252mp",
+      "raw_title": "Зил-43273Н",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0253mp",
+      "raw_title": "ЗИЛ-7Э169Г",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0254mp",
+      "raw_title": "АР-1,6 (63)",
+      "current_prefilter_family_donor_count": 1
+    },
+    {
+      "candidate_id": "modelpro-0255mp",
+      "raw_title": "АШ (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0256mp",
+      "raw_title": "АС-2 (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0257mp",
+      "raw_title": "Цементовоз МАЗ 205",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0258mp",
+      "raw_title": "ПМГ-6 (51)",
+      "current_prefilter_family_donor_count": 7
+    },
+    {
+      "candidate_id": "modelpro-0259mp",
+      "raw_title": "ТА-37601",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0260mp",
+      "raw_title": "Курганский автобус 3974",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0261mp",
+      "raw_title": "ДЗ-201",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0262mp",
+      "raw_title": "КПП-66 (66-32)",
+      "current_prefilter_family_donor_count": 2
+    },
+    {
+      "candidate_id": "modelpro-0263mp",
+      "raw_title": "ТА-3761 \"Хлеб\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0264mp",
+      "raw_title": "Икарус 238",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0265mp",
+      "raw_title": "Автобус Karosa \"Дружба\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0266mp",
+      "raw_title": "Курганский автобус 4959",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0267mp",
+      "raw_title": "Курганский автобус 422910",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0268mp",
+      "raw_title": "Горьковский внедорожник 62Б",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0269mp",
+      "raw_title": "Икарус 542",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0270mp",
+      "raw_title": "КАМАЗ-6460",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0271mp",
+      "raw_title": "Икарус-222",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0272mp",
+      "raw_title": "КАМАЗ-5315М бортовой грузовик",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0273mp",
+      "raw_title": "IKARUS 212",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0274mp",
+      "raw_title": "ЗИЛ-ММЗ-4520",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0275mp",
+      "raw_title": "КАМАЗ-5510 опытный",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0276mp",
+      "raw_title": "АКЗ-51 \"Мебельный фургон\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0277mp",
+      "raw_title": "ЗИЛ-ММЗ-4511",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0279mp",
+      "raw_title": "Зил-95301 ФА",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0280mp",
+      "raw_title": "ТА-9А",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0281mp",
+      "raw_title": "МАЗ-152",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0282mp",
+      "raw_title": "Бронеавтомобиль 39371 \"Водник\"",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0283mp",
+      "raw_title": "Горьковский грузовик 3301",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0284mp",
+      "raw_title": "Трактор Т-155М",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0285mp",
+      "raw_title": "Камаз 6460",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0286mp",
+      "raw_title": "IKARUS-222, светло-зеленый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0287mp",
+      "raw_title": "КамАЗ-53251 бортовой, белый / серый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0288mp",
+      "raw_title": "АКЗ-51 \"Связь\", синий / бежевый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0289mp",
+      "raw_title": "IKARUS-211, белый / синий",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0290mp",
+      "raw_title": "ТАРЗ-002В, белый / голубой",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0291mp",
+      "raw_title": "Опытный грузовик 33, бежевый / зеленый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0292mp",
+      "raw_title": "\"Прогресс-10\", белый / красный",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0293mp",
+      "raw_title": "КАЗ-4530 самосвал, красный / белый",
+      "current_prefilter_family_donor_count": 0
+    },
+    {
+      "candidate_id": "modelpro-0294mp",
+      "raw_title": "КАЗ-605, красный / бежевый",
+      "current_prefilter_family_donor_count": 0
+    }
+  ],
+  "rejected_alias_false_hits": [
+    {
+      "candidate_id": "modelpro-0129mp",
+      "normalized_model_token": "MAZ541",
+      "source_item_id": "a3df16b6-2ab3-462b-aed7-1895c9fb2ed7",
+      "source_name": "КамАЗ-54112",
+      "decision": "FALSE_SUBSTRING_HIT_NOT_FAMILY_ALIAS",
+      "reason": "MAZ541 orMAZ532 occurs inside KamAZ54112/5320/53215 after punctuation removal; brand, prototype and body are not equivalent."
+    },
+    {
+      "candidate_id": "modelpro-0138mp",
+      "normalized_model_token": "MAZ541",
+      "source_item_id": "a3df16b6-2ab3-462b-aed7-1895c9fb2ed7",
+      "source_name": "КамАЗ-54112",
+      "decision": "FALSE_SUBSTRING_HIT_NOT_FAMILY_ALIAS",
+      "reason": "MAZ541 orMAZ532 occurs inside KamAZ54112/5320/53215 after punctuation removal; brand, prototype and body are not equivalent."
+    },
+    {
+      "candidate_id": "modelpro-0194mp",
+      "normalized_model_token": "MAZ532",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_name": "КамАЗ-5320",
+      "decision": "FALSE_SUBSTRING_HIT_NOT_FAMILY_ALIAS",
+      "reason": "MAZ541 orMAZ532 occurs inside KamAZ54112/5320/53215 after punctuation removal; brand, prototype and body are not equivalent."
+    },
+    {
+      "candidate_id": "modelpro-0194mp",
+      "normalized_model_token": "MAZ532",
+      "source_item_id": "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "source_name": "KamAZ-5320 flatbed truck",
+      "decision": "FALSE_SUBSTRING_HIT_NOT_FAMILY_ALIAS",
+      "reason": "MAZ541 orMAZ532 occurs inside KamAZ54112/5320/53215 after punctuation removal; brand, prototype and body are not equivalent."
+    },
+    {
+      "candidate_id": "modelpro-0194mp",
+      "normalized_model_token": "MAZ532",
+      "source_item_id": "92945ce6-7283-4cdb-b3f5-1327405bd520",
+      "source_name": "KamAZ-53215 with NefAZ-6606 Tank",
+      "decision": "FALSE_SUBSTRING_HIT_NOT_FAMILY_ALIAS",
+      "reason": "MAZ541 orMAZ532 occurs inside KamAZ54112/5320/53215 after punctuation removal; brand, prototype and body are not equivalent."
+    }
+  ],
+  "scope_limits": [
+    "This is finite metadata/current-native body advice, not an exhaustive1362x284 visual comparison.",
+    "Root/cache own the other52family-lead decisions and0013review; they were not repeated or accepted here.",
+    "Known current PAZnative remains losslessWebP and materially wrong front; no conversion, repair or format exception.",
+    "Historical lineage fields from oldertrace are not asserted upload-ready merely from a native path; no sourceasset adopted by this receipt.",
+    "Target contact images are explicitly distinguished from FULL originals."
+  ],
+  "network_requests": 0,
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "cache_final_files_modified": false
+}

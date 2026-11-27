@@ -1,0 +1,22 @@
+{
+  "schema": "MODELPRO_ROOT_FULL_NATIVE_0013_REVIEW_V1",
+  "at_utc": "2026-11-27T22:13:37.856578+00:00",
+  "candidate_id": "modelpro-0013mp",
+  "root_full_native_and_actual_photos_viewed": true,
+  "source_proposal_sha256": "e16746f37a476f428ddce6c5559f8a4ce1cb7faa5ff2c124f9ef98911cc1ee99",
+  "image_sha256": [
+    "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+    "5a7e359f664c36aeb0e6a3bd3df5ad31dd050ca76c65310947823019ad8fcf11",
+    "f54a8b9b32194fd6ea77b38be7581aee4d1fcf53f507037c4e22c6fcb70c6d13"
+  ],
+  "adopted": false,
+  "decision": "DEFER_CURRENT_DONOR_FRONT_WINCH_AND_BUMPER_CONFIGURATION_UNRESOLVED",
+  "facts": [
+    "Cab, three single-tyred axles and ordinary open high-sided bed broadly compatible; colour/weathering waiver applies.",
+    "Target actual miniature exposes winch-like hardware in an open/stepped front bumper area; native presents a continuous flat front bumper and no clearly matching exposed winch configuration.",
+    "Under-bed box/tank arrangement differs. These are visible equipment differences beyond ordinary paint; exact winch absence/function in hidden native area is not asserted."
+  ],
+  "next_step": "Use a different existing proven native with compatible visible front equipment if available; otherwise retain image gap for later generation/review.",
+  "new_generation_allowed": false,
+  "production_mutations": false
+}

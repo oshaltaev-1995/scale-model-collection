@@ -1,0 +1,38 @@
+{
+  "schema": "MODELPRO_ROOT_FULL_BOAT_TWO_EXECUTIONS_REVIEW_V1",
+  "at_utc": "2026-11-27T21:56:52.652958+00:00",
+  "root_full_visual_inspection": true,
+  "photos": [
+    {
+      "path": "hold-research/modelpro-0002mp-66616-PHOTO04.native",
+      "sha256": "df185f1181716ccd34511bcb7d5f9024cda9c02f99218af6043cd32c2522984b"
+    },
+    {
+      "path": "hold-research/modelpro-0002mp-43003-PHOTO04.native",
+      "sha256": "322a24c85e17b8745a25ee7df13bd60948a801269577b087ff6521a4b9474ef4"
+    },
+    {
+      "path": "hold-research/modelpro-0002mp-66616-PHOTO15.native",
+      "sha256": "ab5dde9dc163217f9d04d427ebd61edf72559daeea61a423efd395f07556202d"
+    },
+    {
+      "path": "hold-research/modelpro-0002mp-43003-PHOTO13.native",
+      "sha256": "5ef322cd2769c64cbf0b34ae80e9775c67aef6cc7bdc876c287e3abdf39abfdc"
+    }
+  ],
+  "decision": "ADOPT_TWO_FINISHED_PRESENTATIONS_SAME_0002MP_SOURCE_CODE",
+  "facts": [
+    "66616 turquoise/red hull presentation includes visible two oars along gunwales; matching dedicated ModelPro box illustration and printed 0002MP/1:43.",
+    "43003 grey/red hull presentation has open interior without displayed oars; matching dedicated ModelPro box with title Kazanka-M with Vikhr-23R outboard, printed 0002MP/1:43.",
+    "Both actual models have outboard engines; do not claim only one is motorized. No different hull casting or permanently fixed oars asserted."
+  ],
+  "source_record_id": "modelpro-0002mp",
+  "derived_candidate_ids": [
+    "modelpro-0002mp-66616",
+    "modelpro-0002mp-43003"
+  ],
+  "public_article_number": null,
+  "factory_SKU_count_claim": false,
+  "foreign_source_images_facts_only": true,
+  "production_mutations": false
+}

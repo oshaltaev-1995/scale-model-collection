@@ -1,0 +1,75 @@
+{
+  "schema": "MODELPRO_INDEPENDENT_UNBOUND_ADAPTER_STATIC_REVIEW_V1",
+  "status": "PASS_STATIC_ACTUAL_BASELINE_AND_EXPLICIT_SYNTHETIC_PURE_GUARDS_NOT_FINAL_NETWORK",
+  "at_utc": "2026-11-27T22:06:13.444768+00:00",
+  "framework_sha256": "8cbf3c1d3758f82a835e49ef7a61833ad2939db74843b10d088a069bec6479a6",
+  "adapter_sha256": "78007f53c18bdb81050fadab94e03f61efb7526d2d2aa9dc84abd45487580fd2",
+  "baseline_sha256": "6add011da0220f366f755ba6fd6a561397f00e0ed2ae14afdb2f41cdffdab5a8",
+  "original_source_file_pins_rehashed": 42,
+  "source_literal_ids": 284,
+  "actual_baseline": {
+    "items_each_locale": 3082,
+    "primary_media_references": 1362,
+    "known_direct_makers": 25,
+    "generic_listing_makers": 16,
+    "series_each_locale": 14,
+    "brands": 50,
+    "scales": 1,
+    "exact_previous_SOVA_NET_RU_EN": true
+  },
+  "synthetic_scope_guard_tests": [
+    {
+      "name": "synthetic_one_source_two_derived_boats_positive",
+      "passed": true
+    },
+    {
+      "name": "unknown_source_id_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_dot_source_namespace_rejected",
+      "passed": true
+    },
+    {
+      "name": "unapproved_public_article_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_derived_card_rejected",
+      "passed": true
+    },
+    {
+      "name": "actual_baseline_projection_preservation_positive",
+      "passed": true
+    },
+    {
+      "name": "old_timestamp_change_rejected",
+      "passed": true
+    },
+    {
+      "name": "unbound_final_gate_rejected_before_HTTP",
+      "passed": true
+    }
+  ],
+  "synthetic_scope_tests_passed": 8,
+  "read_scope": [
+    "Full current ModelPro changes against completely reviewed SOVA framework and adapter; all invariant/helper/network branches unchanged except exact dataset namespaces and current baseline/maker/pins.",
+    "284literal sourceIDs match original candidate CSV, dots/suffixes preserved; one-to-many source mapping supports adopted two boat derived IDs.",
+    "All public article/years/date/series/issueNULL enforced;19Ownerfields and actual uniqueUUID coverage checked only afterrootfinalsealedscope.",
+    "Old3082 RUEN exact field/timestamp/media preservation, known25maker versus generic16listing treated separately;14oldseries and50brands/1scale.",
+    "Correct42nested source members prefix MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22; all source hashes/current baseline independently rehashed.",
+    "Actual ModelPro ownlogo schema matches source_assets/locale_file/sourceSHA and actual Owneractivation keys; actualpublicbody willbecheckedagain in finalrun.",
+    "0-or-Nmedia/exactsourceUUID/nativeoriginalSHA/proof-kind literal branches/JITderivative dimensions/mediaID/contentkind/granularity reused unchanged; finalmedia scope is notyetbound.",
+    "HTTPadapter requires actualfrozenledger+allmandatory pinnedfiles+exactreviewedframework; immutable start/endcode/ledger/input checks precede output."
+  ],
+  "blockers": [],
+  "final_counts_Owner_media_scope_bound": false,
+  "actual_network_verification_performed": false,
+  "network_requests_by_this_review": 0,
+  "production_mutations": 0,
+  "reviewed_files_modified": false,
+  "limits": [
+    "The8pure guards use explicitlysynthetic scope disposition around2unsealedboatrows; they are notactual completeOwner/publication receipts.",
+    "Root mustseal actual finalsource/fields/Owner/ledger/media andrun meaningfulactualscope/fullmock/offlinechecks beforefinalanonymousHTTP."
+  ]
+}

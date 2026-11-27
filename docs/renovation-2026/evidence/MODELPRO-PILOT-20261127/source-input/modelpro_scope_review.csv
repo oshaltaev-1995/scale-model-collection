@@ -1,0 +1,46 @@
+﻿candidate_id,comparison_key,title,kind,decision,scope_gate,reason,source_url
+modelpro-0002mp,0002MP,Лодка Казанка-М с вёслами и ПЛМ Вихрь,watercraft,HOLD,SCOPE_REVIEW,Отдельная тема: watercraft,https://modelpro.su/data/catalog.json
+modelpro-0007mp,0007MP,Снегоход Буран,snow_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: snow_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0074mp,0074MP,Автомотриса служебная АС-1А,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0082mp,0082MP,Автомотриса служебная АС-1А (со следами эксплуатации),railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0094mp,0094MP,Автодрезина грузовая монтажная АГМу,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0104mp,0104MP,Пожарный автомобиль Škoda LIAZ 101.860 CAS 25K hasiči Žirovnice,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://ftp.uraligrushka.ru/kollektsionnye-modeli/gruzovye-avtomobili/kollektsionnaya-masshtabnaya-model-1-43-pozharnyj-avtomobil-c5-a1koda-liaz-101-860-cas-25k-modelpro-detail
+modelpro-0108mp,0108MP,Автодрезина грузовая монтажная АГМу (со следами эксплуатации),railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0111mp,0111MP,Мотовоз МУЗг-4,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0112mp,0112MP,Мотовоз МУЗГ-4 (со следами эксплуатации),railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0113mp,0113MP,Тепловоз ТГК-2,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0122mp,0122MP,Икарус-211,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0123mp,0123MP,Ikarus 211 (1970),bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://radiator.ks.ua/ua/brand/id/353
+modelpro-0125mp,0125MP,Ikarus-526,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0143mp,0143MP,Автодрезина ГМД-4,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0152mp,0152MP,Skoda-М706RO фургон,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0153mp,0153MP,Тatra-Т27,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0164mp,0164MP,Tatra-500HB,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0165mp,0165MP,Грузовой моторный вагон ГМу,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0166mp,0166MP,Skoda 100.860,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0168mp,0168MP,Грузовой моторный вагон ГМу (со следами эксплуатации),railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0169mp,0169MP,Икарус-211,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0170mp,0170MP,Икарус-211 (со следами эксплуатации),bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0171mp,0171MP,Икарус-404,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0179mp,0179MP,Узкоколейный мотовоз МД-54-2,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0183mp,0183MP,Аэросани КА-30,snow_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: snow_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0185mp,0185MP,Ikarus-620 седельный тягач,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0186mp,0186MP,Аэросани КА-30 (со следами эксплуатации),snow_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: snow_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0187mp,0187MP,Икарус-553,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0188mp,0188MP,Икарус-553 (со следами эксплуатации),bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0189mp,0189MP,Дрезина СМД,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0198mp,0198MP,ЗИЛ-ММЗ-4502 дрезина,railway_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: railway_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0199mp,0199MP,Икарус-620 сочленённый,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0203mp,0203MP,Tesla Cybertruck,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0208mp,0208MP,САУ КСП-76,armoured_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: armoured_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0221mp,0221MP,Татра-ЗИЛ-815-21,road_or_special_vehicle,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0223mp,0223MP,Ikarus 216,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0246mp,0246MP,IKARUS-30,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0264mp,0264MP,Икарус 238,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0265mp,0265MP,"Автобус Karosa ""Дружба""",bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0269mp,0269MP,Икарус 542,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0271mp,0271MP,Икарус-222,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0273mp,0273MP,IKARUS 212,bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://modelpro.su/data/catalog.json
+modelpro-0282mp,0282MP,"Бронеавтомобиль 39371 ""Водник""",armoured_vehicle,REVIEW,SCOPE_REVIEW,Отдельная тема: armoured_vehicle,https://modelpro.su/data/catalog.json
+modelpro-0286mp,0286MP,"IKARUS-222, светло-зеленый",bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://model-car.ru/catalog/builders/modelpro/
+modelpro-0289mp,0289MP,"IKARUS-211, белый / синий",bus_or_bus_based_special,REVIEW,SCOPE_REVIEW,Иностранный прототип: сверить тематические границы OMA,https://model-car.ru/catalog/builders/modelpro/

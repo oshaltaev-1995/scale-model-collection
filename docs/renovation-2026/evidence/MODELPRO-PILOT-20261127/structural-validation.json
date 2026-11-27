@@ -1,0 +1,188 @@
+{
+  "schema": "MODELPRO_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_WITH_DOCUMENTED_RAW_WHITESPACE_NORMALIZATION",
+  "at_utc": "2026-11-27T21:45:54.618754+00:00",
+  "reader_sha256": "6c73e46001c7b8348268bf627ec5e28c5423c8db5a644f0a76f8c4668ff1ac75",
+  "source_archive_sha256": "1f30fbf5778128a08d8e52be50291ccbe5bc55cdd67ec20dcb23daf847ad0773",
+  "source_archive_bytes": 523948,
+  "source_member_files": 42,
+  "manifest_entries_verified": 41,
+  "checks": 6794,
+  "checks_passed": 6794,
+  "failed_checks": [],
+  "derived_counts": {
+    "candidate_count": 284,
+    "review_count": 263,
+    "hold_count": 21,
+    "scope_review_count": 45,
+    "observation_count": 889,
+    "source_url_count": 64,
+    "source_domain_count": 17,
+    "source_group_count": 13,
+    "manufacturer_catalog_records": 263,
+    "variant_crosslinks_count": 54,
+    "variant_hypotheses_count": 8,
+    "hold_issue_count": 14,
+    "merchant_identifier_rows": 20,
+    "alias_review_rows": 3,
+    "unconfirmed_sequence_gaps": 13,
+    "image_reference_urls": 2437
+  },
+  "partitions": {
+    "CORE": 239,
+    "CORE_REVIEW": 219,
+    "CORE_HOLD": 20,
+    "SCOPE_REVIEW": 45,
+    "rail_candidates": 13,
+    "candidate_evidence_observations": 869,
+    "merchant_observations": 17,
+    "alias_review_observations": 3,
+    "merchant_table_rows": 20,
+    "merchant_distinct_identifiers": 18,
+    "merchant_workbook_rows": 23,
+    "coverage_csv_rows": 7,
+    "coverage_workbook_rows": 20
+  },
+  "xlsx": {
+    "sheet_count": 9,
+    "table_count": 8,
+    "formula_count": 14,
+    "independently_evaluated_summary_formulas": [
+      {
+        "cell": "B7",
+        "formula": "COUNTA('Candidates'!$P$2:$P$285)",
+        "independently_calculated": 284,
+        "cached_value": "284"
+      },
+      {
+        "cell": "B8",
+        "formula": "COUNTIFS('Candidates'!$D$2:$D$285,\"REVIEW\")",
+        "independently_calculated": 263,
+        "cached_value": "263"
+      },
+      {
+        "cell": "B9",
+        "formula": "COUNTIFS('Candidates'!$D$2:$D$285,\"HOLD\")",
+        "independently_calculated": 21,
+        "cached_value": "21"
+      },
+      {
+        "cell": "B10",
+        "formula": "COUNTIFS('Candidates'!$E$2:$E$285,\"CORE\")",
+        "independently_calculated": 239,
+        "cached_value": "239"
+      },
+      {
+        "cell": "B11",
+        "formula": "COUNTIFS('Candidates'!$E$2:$E$285,\"SCOPE_REVIEW\")",
+        "independently_calculated": 45,
+        "cached_value": "45"
+      },
+      {
+        "cell": "B12",
+        "formula": "COUNTIFS('Candidates'!$D$2:$D$285,\"REVIEW\",'Candidates'!$E$2:$E$285,\"CORE\")",
+        "independently_calculated": 219,
+        "cached_value": "219"
+      },
+      {
+        "cell": "B13",
+        "formula": "COUNTIFS('Candidates'!$D$2:$D$285,\"HOLD\",'Candidates'!$E$2:$E$285,\"CORE\")",
+        "independently_calculated": 20,
+        "cached_value": "20"
+      },
+      {
+        "cell": "B16",
+        "formula": "COUNTA('Holds'!$A$2:$A$15)",
+        "independently_calculated": 14,
+        "cached_value": "14"
+      },
+      {
+        "cell": "B17",
+        "formula": "COUNTA('Variants'!$A$2:$A$55)",
+        "independently_calculated": 54,
+        "cached_value": "54"
+      },
+      {
+        "cell": "B18",
+        "formula": "COUNTA('Scope'!$A$2:$A$46)",
+        "independently_calculated": 45,
+        "cached_value": "45"
+      },
+      {
+        "cell": "B19",
+        "formula": "COUNTA('MerchantIDs'!$A$2:$A$24)",
+        "independently_calculated": 23,
+        "cached_value": "23"
+      },
+      {
+        "cell": "B20",
+        "formula": "COUNTA('Observations'!$A$2:$A$890)",
+        "independently_calculated": 889,
+        "cached_value": "889"
+      },
+      {
+        "cell": "B21",
+        "formula": "COUNTA('Sources'!$A$2:$A$65)",
+        "independently_calculated": 64,
+        "cached_value": "64"
+      },
+      {
+        "cell": "B22",
+        "formula": "COUNTA('Coverage'!$A$2:$A$21)",
+        "independently_calculated": 20,
+        "cached_value": "20"
+      }
+    ],
+    "recalculated_or_saved": false,
+    "macros_external_links_connections": false
+  },
+  "warnings": [
+    {
+      "kind": "raw_title_whitespace_normalization",
+      "impact": "Two CSV/JSONL title_raw fields collapse one double space; literal titles remain in source_captures and current official JSON. Not byte-exact raw-title equivalence.",
+      "rows": [
+        {
+          "observation_id": "OBS-e98f00e3a5eb",
+          "article_raw": "0048MP",
+          "capture_title_raw": "Погрузчик аккумуляторный ЭП-4004  (со следами эксплуатации)",
+          "observation_title_raw": "Погрузчик аккумуляторный ЭП-4004 (со следами эксплуатации)",
+          "capture_file": "source_captures/official_observations.json"
+        },
+        {
+          "observation_id": "OBS-77e892c83bf6",
+          "article_raw": "0037MP",
+          "capture_title_raw": "Тяжелый каток Д-400А  (со следами эксплуатации)",
+          "observation_title_raw": "Тяжелый каток Д-400А (со следами эксплуатации)",
+          "capture_file": "source_captures/official_observations.json"
+        }
+      ]
+    },
+    {
+      "kind": "pre_packaging_hashes_not_reproducible",
+      "impact": "Only the 12 packaged capture SHA values can be independently rehashed. Before-packaging snapshots are not bundled; their declared historical hashes are preserved but not independently verified."
+    },
+    {
+      "kind": "primary_product_url_source_page_fallback",
+      "impact": "For four added code buckets the named primary_product_url field repeats source_url while the observation product_url is empty; this field alone is not proof of an individual product page. The 0013MP/0022MP Unomag search pages and 0123MP Radiator brand page are category/search context; 0104MP URL is an individual detail source.",
+      "candidate_ids": [
+        "modelpro-0013mp",
+        "modelpro-0022mp",
+        "modelpro-0104mp",
+        "modelpro-0123mp"
+      ]
+    }
+  ],
+  "source_code_executed": false,
+  "archive_validator_executed": false,
+  "network_requests": 0,
+  "production_mutations": 0,
+  "source_files_changed": false,
+  "public_release_or_factory_article_verified_by_this_check": false,
+  "limitations": [
+    "Structural consistency is not confirmation of 284 physical releases or publication permission.",
+    "Image URLs are factual references only; no photographs, reuse rights or native donors are established.",
+    "The saved official JSON is a 2026-04-23 snapshot, fetched by parent earlier; no refresh was made.",
+    "The workbook is a reduced presentation of source fields and combined auxiliary tables, not a complete projection of every CSV column.",
+    "COUNTIFS/COUNTA were independently evaluated against exact workbook cell values; no Excel application recalculation was performed."
+  ]
+}

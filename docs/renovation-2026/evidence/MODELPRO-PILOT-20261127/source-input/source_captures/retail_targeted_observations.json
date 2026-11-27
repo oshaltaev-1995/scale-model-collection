@@ -1,0 +1,26 @@
+[
+  {
+    "article_raw": "0105.1MP",
+    "title_raw": "КАМАЗ-54901 белый",
+    "scale_raw": "1/43",
+    "source_url": "https://scalecar.ru/models/modelpro-kamaz-54901-belyi-0105mp.html",
+    "source_title": "Масштабная модель КАМАЗ-54901 белый 1:43 ModelPro 0105.1MP",
+    "source_domain": "scalecar.ru",
+    "capture_method": "web_search_returned_page_text",
+    "evidence_text": "Артикул 0105.1MP | Масштаб 1/43 | Марка КамАЗ | Производитель ModelPro | Материал металл-пластик | Номер в каталоге 46649",
+    "notes": "Код модели содержит точку и единицу; 46649 — номер каталога продавца, не отдельный фабричный артикул. Статус Архив.",
+    "web_ref": "turn782917768search3"
+  },
+  {
+    "article_raw": "0209MP",
+    "title_raw": "фургон КИАЗ-3727",
+    "scale_raw": "1:43",
+    "source_url": "https://sobiratel.com/shop/modeli-avto/voennye/gruzoviki-ot-modelpro/furgon-kiaz-3727-modelpro-1-43/",
+    "source_title": "фургон КИАЗ-3727 (ModelPro 1:43)",
+    "source_domain": "sobiratel.com",
+    "capture_method": "web_search_returned_page_text",
+    "evidence_text": "Артикул 0209MP | Масштаб 1:43 | Производитель ModelPro (Россия) | фургон КИАЗ-3727",
+    "notes": "Независимое подтверждение пары 0209MP—КИАЗ-3727, в отличие от ошибочного МАЗ-5432 у Model-Car.",
+    "web_ref": "turn782917768search0"
+  }
+]

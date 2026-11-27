@@ -1,0 +1,33 @@
+{
+  "schema": "KIMMERIA_VERIFIER_INDEPENDENT_STATIC_AND_OFFLINE_REVIEW_V1",
+  "status": "PASS_REVIEWED_ADAPTER_AND_OFFLINE_FIXTURES_FINAL_ACTUAL_BINDING_PENDING",
+  "at_utc": "2026-11-27T20:45:49.744206+00:00",
+  "pins": {
+    "verify_public_result.py": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+    "capture_and_verify_public.py": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157",
+    "test_final_guards_offline.py": "a82e388c2e61efdabda2c116c2df640e4f98a83262e1237c0def7491c2774eea",
+    "verifier-offline-guards.json": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd",
+    "sealed-final-fields.json": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+    "root-final-source-disposition.json": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+    "source151-final-factual-review.json": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+    "preflight-public-catalogue.json": "222b70f1a3df9cfae5ab751207c90dca6692239ebd99c14b1399cb5ce7ce7871",
+    "existing-native-source-trace-v2.json": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+    "verifier-independent-review-before-native-schema-fix.json": "b4e091050dea8e1fd848a61bce4ee0859e00f406f61c164b715d90d0d5a49e5e"
+  },
+  "review_scope": [
+    "Entire original adapter67197 and pureframework32c read; patch explicit native proof-kind branches read.",
+    "Adapter delta to507345 is only its reviewed-framework SHA update, reverse-byte hash independently matched67197.",
+    "Actual Kimmeria source151/47create/104HOLD/no firmaliases and exact19 owner field contract.",
+    "Old2923 RUEN projections/1357refs; 22known direct makers distinct from13genericlisting,14series,lookup UUIDs and shared own-logo current schema.",
+    "Real selected three native PNGs and literal hashed JSON-pointer relations accepted.",
+    "CompletedOwner witnessFalse/draft, unknownproofkind and incomplete guarded-event fixtures rejected.",
+    "Full adapter executes to terminal PASS only in deleted fake-transport fixture, both explicitzero and nonzero cases; altered old timestamp/sourcepin/freshmedia rejected.",
+    "JITgallery exactmedia/dimensions/contentkind/granularity,detailactualfullsize,bodyinspect helper,terminal code/ledger/allpins/native rehash,URL-free receipt persistence read."
+  ],
+  "tests_passed": 36,
+  "known_blocker_resolved": "Synthetic-normalized Owner proof fields replaced by literal tracev2; explicit completedOwner target_item_id+media_id+originalSHA+published+witness guard and explicit terminal event relation, without accepting source_item_id as target.",
+  "runtime_gate_limit": "No actual finalOwner47, full published target-media set or frozen ledger was supplied to this review. The adapter requires frozenstate+exact all-source input pins and actualOwner/media scope before HTTP. Pureframework flags still false. Root sole actual NET runner.",
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "runtime_files_changed_by_reviewer": false
+}

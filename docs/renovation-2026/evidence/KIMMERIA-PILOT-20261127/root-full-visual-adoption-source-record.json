@@ -1,0 +1,64 @@
+{
+  "schema": "KIMMERIA_ROOT_FULL_SOURCE_PHOTO_OBSERVATIONS_V1",
+  "rows": [
+    {
+      "candidate_id": "KIM-C0132",
+      "path": "hold-research/KIM-C0132-PHOTO01.native",
+      "sha256": "c649158764e284eb30aa291faa7a1e8c9637a1ee79632683f707d391ec1666c3",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0133",
+      "path": "hold-research/KIM-C0133-PHOTO01.native",
+      "sha256": "acc862a2704a86b6e07b226e5a1373631737ad962e2765a25ec56eecc7c2811f",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0134",
+      "path": "hold-research/KIM-C0134-PHOTO01.native",
+      "sha256": "752a7a0c02b691ef42cb369b7ed1d34f0d1b08740615c4f0297fb5bd71ce66ae",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0135",
+      "path": "hold-research/KIM-C0135-PHOTO01.native",
+      "sha256": "722f5e58f3768a3f0481f5eb59213abd20a3333d05c335baaaceca214a0a8900",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0138",
+      "path": "hold-research/KIM-C0138-PHOTO01.native",
+      "sha256": "d23207d5689d0b577755f3d273fa69f6c8d4346b8fd7c76094bb5c7cc6358ba8",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0068",
+      "path": "normal-source-facts-only/KIM-C0068-99d5971f2431.native",
+      "sha256": "8f7a91be0d5b0f1b4b9b615ff991120ce343e155f45596611d9a561d5a36f9bc",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "KIM-C0095",
+      "path": "normal-source-facts-only/KIM-C0095-bf9793954f91.native",
+      "sha256": "fe4e988902ad51aa67539199f21af8a2d8fbda173b906f97985b1e027beff5b9",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    }
+  ],
+  "adopted_findings": {
+    "KIM-C0132": "Visible three-axle Kenworth cabover tractor with raised sleeper roof. Do not infer K100/Aerodyne technical variant solely from photo or source Aero shorthand.",
+    "KIM-C0133": "Visible three-axle bonneted Ford tractor; retain source Ford9000 only if source exact attribution supports it, no inferred LTL/LNT suffix.",
+    "KIM-C0134": "Visible yellow two-axle KAZ cabover dump truck; dump body resolved. Exact608 chassis index not authenticated, narrow public name.",
+    "KIM-C0135": "Visible green/grey two-axle KAZ cabover dump truck, same visible body as C134 with different paint; retain distinct observed colour execution.",
+    "KIM-C0138": "Visible six-wheel three-axle canvas-bodied truck with rounded130-family cab/front. Retailer133GYa suffix is not adopted; source-backed narrow133 family naming only after whole-cohort duplicate check, no inferredG1/G2 or engine.",
+    "KIM-C0068": "Ural-style bonnet/front, three axles and tall diagnostic fire-equipment van are visible. Current explicit Ural55571 title matches actual body, correcting rawKrAZ name; do not assert unknown apparatus suffix beyond source-backed ADPT.",
+    "KIM-C0095": "Visible red/white ZIL4333-family fire body, roof ladder and hose gear. Current title/URL and original research disagree on2.5-30/40; narrow public name to ZIL4333 fire vehicle, no capacity/pump index."
+  },
+  "final_cohort_not_yet_sealed": true
+}

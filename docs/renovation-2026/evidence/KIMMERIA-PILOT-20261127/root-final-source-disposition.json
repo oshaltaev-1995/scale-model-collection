@@ -1,0 +1,461 @@
+{
+  "schema": "KIMMERIA_ROOT_FINAL_SOURCE_DISPOSITION_V1",
+  "status": "ROOT_ADOPTED_FINAL47_CARDS_104_HOLD_0_FIRM_ALIASES",
+  "source_rows": 151,
+  "approved_candidate_ids": [
+    "KIM-C0014",
+    "KIM-C0052",
+    "KIM-C0063",
+    "KIM-C0068",
+    "KIM-C0070",
+    "KIM-C0085",
+    "KIM-C0095",
+    "KIM-C0107",
+    "KIM-C0113",
+    "KIM-C0114",
+    "KIM-C0115",
+    "KIM-C0116",
+    "KIM-C0117",
+    "KIM-C0118",
+    "KIM-C0119",
+    "KIM-C0120",
+    "KIM-C0121",
+    "KIM-C0122",
+    "KIM-C0123",
+    "KIM-C0124",
+    "KIM-C0125",
+    "KIM-C0126",
+    "KIM-C0127",
+    "KIM-C0128",
+    "KIM-C0129",
+    "KIM-C0130",
+    "KIM-C0131",
+    "KIM-C0132",
+    "KIM-C0133",
+    "KIM-C0134",
+    "KIM-C0135",
+    "KIM-C0136",
+    "KIM-C0137",
+    "KIM-C0138",
+    "KIM-C0139",
+    "KIM-C0140",
+    "KIM-C0141",
+    "KIM-C0142",
+    "KIM-C0143",
+    "KIM-C0144",
+    "KIM-C0145",
+    "KIM-C0146",
+    "KIM-C0147",
+    "KIM-C0148",
+    "KIM-C0149",
+    "KIM-C0150",
+    "KIM-C0151"
+  ],
+  "source_to_cards": {
+    "KIM-C0001": [],
+    "KIM-C0002": [],
+    "KIM-C0003": [],
+    "KIM-C0004": [],
+    "KIM-C0005": [],
+    "KIM-C0006": [],
+    "KIM-C0007": [],
+    "KIM-C0008": [],
+    "KIM-C0009": [],
+    "KIM-C0010": [],
+    "KIM-C0011": [],
+    "KIM-C0012": [],
+    "KIM-C0013": [],
+    "KIM-C0014": [
+      "KIM-C0014"
+    ],
+    "KIM-C0015": [],
+    "KIM-C0016": [],
+    "KIM-C0017": [],
+    "KIM-C0018": [],
+    "KIM-C0019": [],
+    "KIM-C0020": [],
+    "KIM-C0021": [],
+    "KIM-C0022": [],
+    "KIM-C0023": [],
+    "KIM-C0024": [],
+    "KIM-C0025": [],
+    "KIM-C0026": [],
+    "KIM-C0027": [],
+    "KIM-C0028": [],
+    "KIM-C0029": [],
+    "KIM-C0030": [],
+    "KIM-C0031": [],
+    "KIM-C0032": [],
+    "KIM-C0033": [],
+    "KIM-C0034": [],
+    "KIM-C0035": [],
+    "KIM-C0036": [],
+    "KIM-C0037": [],
+    "KIM-C0038": [],
+    "KIM-C0039": [],
+    "KIM-C0040": [],
+    "KIM-C0041": [],
+    "KIM-C0042": [],
+    "KIM-C0043": [],
+    "KIM-C0044": [],
+    "KIM-C0045": [],
+    "KIM-C0046": [],
+    "KIM-C0047": [],
+    "KIM-C0048": [],
+    "KIM-C0049": [],
+    "KIM-C0050": [],
+    "KIM-C0051": [],
+    "KIM-C0052": [
+      "KIM-C0052"
+    ],
+    "KIM-C0053": [],
+    "KIM-C0054": [],
+    "KIM-C0055": [],
+    "KIM-C0056": [],
+    "KIM-C0057": [],
+    "KIM-C0058": [],
+    "KIM-C0059": [],
+    "KIM-C0060": [],
+    "KIM-C0061": [],
+    "KIM-C0062": [],
+    "KIM-C0063": [
+      "KIM-C0063"
+    ],
+    "KIM-C0064": [],
+    "KIM-C0065": [],
+    "KIM-C0066": [],
+    "KIM-C0067": [],
+    "KIM-C0068": [
+      "KIM-C0068"
+    ],
+    "KIM-C0069": [],
+    "KIM-C0070": [
+      "KIM-C0070"
+    ],
+    "KIM-C0071": [],
+    "KIM-C0072": [],
+    "KIM-C0073": [],
+    "KIM-C0074": [],
+    "KIM-C0075": [],
+    "KIM-C0076": [],
+    "KIM-C0077": [],
+    "KIM-C0078": [],
+    "KIM-C0079": [],
+    "KIM-C0080": [],
+    "KIM-C0081": [],
+    "KIM-C0082": [],
+    "KIM-C0083": [],
+    "KIM-C0084": [],
+    "KIM-C0085": [
+      "KIM-C0085"
+    ],
+    "KIM-C0086": [],
+    "KIM-C0087": [],
+    "KIM-C0088": [],
+    "KIM-C0089": [],
+    "KIM-C0090": [],
+    "KIM-C0091": [],
+    "KIM-C0092": [],
+    "KIM-C0093": [],
+    "KIM-C0094": [],
+    "KIM-C0095": [
+      "KIM-C0095"
+    ],
+    "KIM-C0096": [],
+    "KIM-C0097": [],
+    "KIM-C0098": [],
+    "KIM-C0099": [],
+    "KIM-C0100": [],
+    "KIM-C0101": [],
+    "KIM-C0102": [],
+    "KIM-C0103": [],
+    "KIM-C0104": [],
+    "KIM-C0105": [],
+    "KIM-C0106": [],
+    "KIM-C0107": [
+      "KIM-C0107"
+    ],
+    "KIM-C0108": [],
+    "KIM-C0109": [],
+    "KIM-C0110": [],
+    "KIM-C0111": [],
+    "KIM-C0112": [],
+    "KIM-C0113": [
+      "KIM-C0113"
+    ],
+    "KIM-C0114": [
+      "KIM-C0114"
+    ],
+    "KIM-C0115": [
+      "KIM-C0115"
+    ],
+    "KIM-C0116": [
+      "KIM-C0116"
+    ],
+    "KIM-C0117": [
+      "KIM-C0117"
+    ],
+    "KIM-C0118": [
+      "KIM-C0118"
+    ],
+    "KIM-C0119": [
+      "KIM-C0119"
+    ],
+    "KIM-C0120": [
+      "KIM-C0120"
+    ],
+    "KIM-C0121": [
+      "KIM-C0121"
+    ],
+    "KIM-C0122": [
+      "KIM-C0122"
+    ],
+    "KIM-C0123": [
+      "KIM-C0123"
+    ],
+    "KIM-C0124": [
+      "KIM-C0124"
+    ],
+    "KIM-C0125": [
+      "KIM-C0125"
+    ],
+    "KIM-C0126": [
+      "KIM-C0126"
+    ],
+    "KIM-C0127": [
+      "KIM-C0127"
+    ],
+    "KIM-C0128": [
+      "KIM-C0128"
+    ],
+    "KIM-C0129": [
+      "KIM-C0129"
+    ],
+    "KIM-C0130": [
+      "KIM-C0130"
+    ],
+    "KIM-C0131": [
+      "KIM-C0131"
+    ],
+    "KIM-C0132": [
+      "KIM-C0132"
+    ],
+    "KIM-C0133": [
+      "KIM-C0133"
+    ],
+    "KIM-C0134": [
+      "KIM-C0134"
+    ],
+    "KIM-C0135": [
+      "KIM-C0135"
+    ],
+    "KIM-C0136": [
+      "KIM-C0136"
+    ],
+    "KIM-C0137": [
+      "KIM-C0137"
+    ],
+    "KIM-C0138": [
+      "KIM-C0138"
+    ],
+    "KIM-C0139": [
+      "KIM-C0139"
+    ],
+    "KIM-C0140": [
+      "KIM-C0140"
+    ],
+    "KIM-C0141": [
+      "KIM-C0141"
+    ],
+    "KIM-C0142": [
+      "KIM-C0142"
+    ],
+    "KIM-C0143": [
+      "KIM-C0143"
+    ],
+    "KIM-C0144": [
+      "KIM-C0144"
+    ],
+    "KIM-C0145": [
+      "KIM-C0145"
+    ],
+    "KIM-C0146": [
+      "KIM-C0146"
+    ],
+    "KIM-C0147": [
+      "KIM-C0147"
+    ],
+    "KIM-C0148": [
+      "KIM-C0148"
+    ],
+    "KIM-C0149": [
+      "KIM-C0149"
+    ],
+    "KIM-C0150": [
+      "KIM-C0150"
+    ],
+    "KIM-C0151": [
+      "KIM-C0151"
+    ]
+  },
+  "no_new_card_source_ids": [
+    "KIM-C0001",
+    "KIM-C0002",
+    "KIM-C0003",
+    "KIM-C0004",
+    "KIM-C0005",
+    "KIM-C0006",
+    "KIM-C0007",
+    "KIM-C0008",
+    "KIM-C0009",
+    "KIM-C0010",
+    "KIM-C0011",
+    "KIM-C0012",
+    "KIM-C0013",
+    "KIM-C0015",
+    "KIM-C0016",
+    "KIM-C0017",
+    "KIM-C0018",
+    "KIM-C0019",
+    "KIM-C0020",
+    "KIM-C0021",
+    "KIM-C0022",
+    "KIM-C0023",
+    "KIM-C0024",
+    "KIM-C0025",
+    "KIM-C0026",
+    "KIM-C0027",
+    "KIM-C0028",
+    "KIM-C0029",
+    "KIM-C0030",
+    "KIM-C0031",
+    "KIM-C0032",
+    "KIM-C0033",
+    "KIM-C0034",
+    "KIM-C0035",
+    "KIM-C0036",
+    "KIM-C0037",
+    "KIM-C0038",
+    "KIM-C0039",
+    "KIM-C0040",
+    "KIM-C0041",
+    "KIM-C0042",
+    "KIM-C0043",
+    "KIM-C0044",
+    "KIM-C0045",
+    "KIM-C0046",
+    "KIM-C0047",
+    "KIM-C0048",
+    "KIM-C0049",
+    "KIM-C0050",
+    "KIM-C0051",
+    "KIM-C0053",
+    "KIM-C0054",
+    "KIM-C0055",
+    "KIM-C0056",
+    "KIM-C0057",
+    "KIM-C0058",
+    "KIM-C0059",
+    "KIM-C0060",
+    "KIM-C0061",
+    "KIM-C0062",
+    "KIM-C0064",
+    "KIM-C0065",
+    "KIM-C0066",
+    "KIM-C0067",
+    "KIM-C0069",
+    "KIM-C0071",
+    "KIM-C0072",
+    "KIM-C0073",
+    "KIM-C0074",
+    "KIM-C0075",
+    "KIM-C0076",
+    "KIM-C0077",
+    "KIM-C0078",
+    "KIM-C0079",
+    "KIM-C0080",
+    "KIM-C0081",
+    "KIM-C0082",
+    "KIM-C0083",
+    "KIM-C0084",
+    "KIM-C0086",
+    "KIM-C0087",
+    "KIM-C0088",
+    "KIM-C0089",
+    "KIM-C0090",
+    "KIM-C0091",
+    "KIM-C0092",
+    "KIM-C0093",
+    "KIM-C0094",
+    "KIM-C0096",
+    "KIM-C0097",
+    "KIM-C0098",
+    "KIM-C0099",
+    "KIM-C0100",
+    "KIM-C0101",
+    "KIM-C0102",
+    "KIM-C0103",
+    "KIM-C0104",
+    "KIM-C0105",
+    "KIM-C0106",
+    "KIM-C0108",
+    "KIM-C0109",
+    "KIM-C0110",
+    "KIM-C0111",
+    "KIM-C0112"
+  ],
+  "no_new_card_source_ids_semantics": "104 unproved exact source identities/colour/equipment variants and possible overlaps; no automatic source alias or merger asserted.",
+  "included_source_ids": [
+    "KIM-C0014",
+    "KIM-C0052",
+    "KIM-C0063",
+    "KIM-C0068",
+    "KIM-C0070",
+    "KIM-C0085",
+    "KIM-C0095",
+    "KIM-C0107",
+    "KIM-C0113",
+    "KIM-C0114",
+    "KIM-C0115",
+    "KIM-C0116",
+    "KIM-C0117",
+    "KIM-C0118",
+    "KIM-C0119",
+    "KIM-C0120",
+    "KIM-C0121",
+    "KIM-C0122",
+    "KIM-C0123",
+    "KIM-C0124",
+    "KIM-C0125",
+    "KIM-C0126",
+    "KIM-C0127",
+    "KIM-C0128",
+    "KIM-C0129",
+    "KIM-C0130",
+    "KIM-C0131",
+    "KIM-C0132",
+    "KIM-C0133",
+    "KIM-C0134",
+    "KIM-C0135",
+    "KIM-C0136",
+    "KIM-C0137",
+    "KIM-C0138",
+    "KIM-C0139",
+    "KIM-C0140",
+    "KIM-C0141",
+    "KIM-C0142",
+    "KIM-C0143",
+    "KIM-C0144",
+    "KIM-C0145",
+    "KIM-C0146",
+    "KIM-C0147",
+    "KIM-C0148",
+    "KIM-C0149",
+    "KIM-C0150",
+    "KIM-C0151"
+  ],
+  "actual_HOLD_count": 104,
+  "firm_alias_count": 0,
+  "source_factual_review_sha256": "57f823d66b91c7780e8ab771e994d03b5c31de8325d9e4365ad1698ed710bdc0",
+  "new_generation_allowed": false
+}

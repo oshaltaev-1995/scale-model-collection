@@ -1,0 +1,15 @@
+﻿issue_id,issue_type,related_codes_or_models,explanation,source_ids,required_decision,import_allowed
+ID01,KIM_030_CASE_COLLISION,kim030 / KIM030,MAZ-205 vignette vs ZiL-131 refuse truck; do not uppercase codes as identity,MC1,MANUAL_REVIEW_ONLY,NO
+ID02,DISCOUNT_PSEUDOCODE,uzkim031,"Used/discount stock code, not a new release or evidence of the manufacturer numbering",MC1,MANUAL_REVIEW_ONLY,NO
+ID03,IDENTICAL_PROTOTYPE_MULTIPLE_CODES,130.AD80 / K-Z130AD-80,"Both label ZiL-130 AD-80 within MCH; may be duplicate catalogue aliases, or different versions",MCH,MANUAL_REVIEW_ONLY,NO
+ID04,COLOR_VARIANTS,K-5-1-3 / K-5-1-3-1,MAZ-200G tarpaulin khaki versus green/khaki: retain separately pending photo and factory label,MS25,MANUAL_REVIEW_ONLY,NO
+ID05,COLOR_VARIANTS,MKa53 / K-9-1-5,"ZAZ-970G pickup red vs blue; same chassis, different paint, independent miniatures possible",MK25;MK106,MANUAL_REVIEW_ONLY,NO
+ID06,FIRE_VEHICLE_SAME_NAME,K-Z4333 / K-3-8-6,"ZiL-4333 AC-2,5-40 MCH vs MK; same prototype is not proof of same release",MCH;MK106,MANUAL_REVIEW_ONLY,NO
+ID07,PROTOTYPE_CROSS_BRAND,Киммерия / Vector Models / Kherson-Model,Common Techno Exclusive origin does not identify the final maker; verify base/box labels,BECHET;DANIEL_BECK,MANUAL_REVIEW_ONLY,NO
+ID08,CROSS_BRAND_PROTOTYPE,Киммерия / SSM / НАП / АИСТ / ModelPro / Ultra,Reuse donor imagery only after checking full execution and image rights; never collapse by chassis,BECHET,MANUAL_REVIEW_ONLY,NO
+ID09,SPECIAL_EDITION_MTC,MTC-K1 / MTC-LM57-5001 / MTC-TS1,"Claimed 50pc commission in catalogue, packaging/commission provenance not verified",MCH,MANUAL_REVIEW_ONLY,NO
+ID10,YEAR_SUSPECT,K-7-7-10 / MKN0058,"Retailer lists ZiL-4331 prototype year 1968; likely inconsistent with vehicle designation, do not silently correct, HOLD until verified",MK58,MANUAL_REVIEW_ONLY,NO
+ID11,RETRO_TERMINOLOGY,Минский-* vs МАЗ-*,Brand in retailer description appears as Минский rather than МАЗ; distinguish source wording from normalized prototype name,MK101;MK93,MANUAL_REVIEW_ONLY,NO
+ID12,CONSTRUCTION_DISAGREEMENT,galvanoplastics vs resin,Background sources describe material differently; cannot blanket-assert every mini is metal or resin,BECHET;FORMULA143,MANUAL_REVIEW_ONLY,NO
+ID13,PRODUCT_SCOPE,КТГ-1; СВАРЗ-ТС1; ЛМ-57; БТР-40,"Thematic boundaries require policy decision, not silent discard",MCH,MANUAL_REVIEW_ONLY,NO
+ID14,NON_CATALOGUE_PRICE,Mini-Koleso / Model-Car retailer SKU,"Codes KIM / KMR / mkaut / MKa / MKN may be vendor assignments, not factory articles",MC1;MC4;MK95,MANUAL_REVIEW_ONLY,NO

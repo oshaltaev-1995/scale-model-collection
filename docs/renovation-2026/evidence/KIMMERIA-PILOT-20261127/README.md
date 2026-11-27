@@ -1,0 +1,3 @@
+# Kimmeria bounded production evidence
+
+This text packet records actual47 cards, actual3 unchanged native images,44 gaps and104 source HOLD groups. Foreign photos and HTML are represented by factual URLs/hashes, never assets. Original text archive members are preserved byte-for-byte; the workbook and supplied validator code are excluded. The full20-member intake SHA list remains included. Large catalogues and historical native proofs remain local; only bounded coupling summaries are archived. Verification scripts are exact runtime bytes and need the ignored original inputs and original directory layout; this is not a standalone replay kit. Pure-framework flags and offline synthetic fixtures retain their original chronology.

@@ -1,0 +1,597 @@
+{
+  "schema": "KIMMERIA_FUTURE_IMAGE_GROUP_MAPPING_V1",
+  "status": "CONSERVATIVE_PLANNING_ONLY_NO_GENERATION_AUTHORIZED",
+  "at_utc": "2026-11-27T20:51:51.257945+00:00",
+  "counts": {
+    "source_hypotheses": 151,
+    "actual_published_cards": 47,
+    "actual_reused_media_bindings": 3,
+    "distinct_reused_native_originals": 3,
+    "gap_cards": 44,
+    "future_conservative_slots": 44,
+    "future_planning_slots": 42,
+    "future_body_review_slots": 2,
+    "metadata_donor_records": 167,
+    "exact_native_lineage_records": 163,
+    "unique_native_SHA": 139,
+    "unresolved_native_records": 4,
+    "actual_HOLD_source_rows": 104
+  },
+  "policy": "Обычная окраска не делит совместимый базовый прототип; кабина, кузов, оси, окна, крыша и существенное оборудование сохраняются. Новые объединения не доказаны, поэтому44 пробела оставлены отдельно. Это не минимум вызовов генератора.",
+  "groups": [
+    {
+      "group_id": "KIM-IMG-0014",
+      "candidate_ids": [
+        "KIM-C0014"
+      ],
+      "target_actual_uuids": [
+        "c051fd5f-66c1-4485-a23c-0c4f94606eed"
+      ],
+      "physical_configuration": "MAZ-200 — МАЗ-200, бортовой грузовик, голубой",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0052",
+      "candidate_ids": [
+        "KIM-C0052"
+      ],
+      "target_actual_uuids": [
+        "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98"
+      ],
+      "physical_configuration": "NAMI-012 — НАМИ-012, паровой грузовик, зелёный",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0063",
+      "candidate_ids": [
+        "KIM-C0063"
+      ],
+      "target_actual_uuids": [
+        "d6be8707-10dd-4b41-a8a9-d03fe7550fdc"
+      ],
+      "physical_configuration": "ZIL-130 — ЗИЛ-130, пожарная автоцистерна, красный/белый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL сравнение: собственная АЦ-40(130)63Б отличается передней светотехникой и дверями/верхним оборудованием пожарной надстройки; существующий мастер не принят.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0068",
+      "candidate_ids": [
+        "KIM-C0068"
+      ],
+      "target_actual_uuids": [
+        "66499d91-7903-4bff-9516-5d8c9d3177db"
+      ],
+      "physical_configuration": "Ural-55571 — Урал-55571, автомобиль диагностики пожарной техники",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0070",
+      "candidate_ids": [
+        "KIM-C0070"
+      ],
+      "target_actual_uuids": [
+        "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de"
+      ],
+      "physical_configuration": "MAZ-500 — МАЗ-500, автомобиль-кондиционер «Аэрофлот»",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0085",
+      "candidate_ids": [
+        "KIM-C0085"
+      ],
+      "target_actual_uuids": [
+        "3000033d-e13b-4853-9b3d-7f381c5366bb"
+      ],
+      "physical_configuration": "ZIS-150 TLF-15 — ЗИС-150, пожарная автоцистерна ТЛФ-15",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0095",
+      "candidate_ids": [
+        "KIM-C0095"
+      ],
+      "target_actual_uuids": [
+        "b7f4c7c5-2203-45be-9d6c-54e289f08961"
+      ],
+      "physical_configuration": "ZIL-4333 — ЗИЛ-4333, пожарный автомобиль, красный/белый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0107",
+      "candidate_ids": [
+        "KIM-C0107"
+      ],
+      "target_actual_uuids": [
+        "3fbea715-3a42-4d70-823b-3a870910d231"
+      ],
+      "physical_configuration": "ZIL-4334 — ЗИЛ-4334, военный КУНГ",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0113",
+      "candidate_ids": [
+        "KIM-C0113"
+      ],
+      "target_actual_uuids": [
+        "62a42619-8433-4b5d-a12b-0ae5b710a71c"
+      ],
+      "physical_configuration": "IFA W50 — IFA W50, двухкабинный грузовик",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0114",
+      "candidate_ids": [
+        "KIM-C0114"
+      ],
+      "target_actual_uuids": [
+        "a0245d0a-aa38-4eca-914e-f05da312ea1b"
+      ],
+      "physical_configuration": "LiAZ-5256 — ЛиАЗ-5256, городской автобус, белый/зелёный",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0115",
+      "candidate_ids": [
+        "KIM-C0115"
+      ],
+      "target_actual_uuids": [
+        "43f1b4d5-70ab-4958-bacf-32c3ad23639d"
+      ],
+      "physical_configuration": "YaAZ-222 — ЯАЗ-222, самосвал, песочный/серый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0116",
+      "candidate_ids": [
+        "KIM-C0116"
+      ],
+      "target_actual_uuids": [
+        "24ba5c1d-5c46-42c6-9e39-389aab2fb44d"
+      ],
+      "physical_configuration": "MAZ-205 — МАЗ-205, виньетка со щебнем на железной дороге",
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "basis": "ROOT FULL: ближайший МАЗ-205 не принят. Требуется уточнение конфигурации платформы; железнодорожная виньетка, щебень и сценический груз существующей иллюстрацией не воспроизводятся.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0117",
+      "candidate_ids": [
+        "KIM-C0117"
+      ],
+      "target_actual_uuids": [
+        "a07d3352-1767-45fc-9f81-7331d7e2233b"
+      ],
+      "physical_configuration": "KrAZ-258B1 with TZ-22 — КрАЗ-258Б1 с полуприцепом ТЗ-22, «Внуково»",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0118",
+      "candidate_ids": [
+        "KIM-C0118"
+      ],
+      "target_actual_uuids": [
+        "1f487031-db7d-484c-b6b3-de60e641b88e"
+      ],
+      "physical_configuration": "ZIL-131 — ЗИЛ-131, мусоровоз",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0119",
+      "candidate_ids": [
+        "KIM-C0119"
+      ],
+      "target_actual_uuids": [
+        "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca"
+      ],
+      "physical_configuration": "ZIL-157 VK-23 — ЗИЛ-157, автовышка ВК-23",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0120",
+      "candidate_ids": [
+        "KIM-C0120"
+      ],
+      "target_actual_uuids": [
+        "2acb1b96-b53d-482e-8f56-a2b4f3efaddc"
+      ],
+      "physical_configuration": "YaAZ-210 PRM-33 — ЯАЗ-210 ПРМ-33",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0121",
+      "candidate_ids": [
+        "KIM-C0121"
+      ],
+      "target_actual_uuids": [
+        "c08c3e7c-6186-4aa5-9263-e585aa0deb71"
+      ],
+      "physical_configuration": "Saviem Renault SG4 — Saviem Renault SG4, двухкабинный бортовой с тентом",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0122",
+      "candidate_ids": [
+        "KIM-C0122"
+      ],
+      "target_actual_uuids": [
+        "b4c419fa-d145-4236-9961-f28adabaf80b"
+      ],
+      "physical_configuration": "Volzhanin-5270 — Волжанин-5270, пригородный автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0123",
+      "candidate_ids": [
+        "KIM-C0123"
+      ],
+      "target_actual_uuids": [
+        "3c2a25e8-c10d-463e-8d35-0b079cacd64e"
+      ],
+      "physical_configuration": "ZIL-130 — ЗИЛ-130, аварийный грузовик с компрессором",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0124",
+      "candidate_ids": [
+        "KIM-C0124"
+      ],
+      "target_actual_uuids": [
+        "33909137-b152-4c23-95b6-8d7c0426f215"
+      ],
+      "physical_configuration": "ZIL-130 KO-502 — ЗИЛ-130 КО-502",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL сравнение: ближайший КО-003 имеет другую кабину, переднюю распылительную штангу, маяк и цистерновое оборудование; КО-502 не подтверждён.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0126",
+      "candidate_ids": [
+        "KIM-C0126"
+      ],
+      "target_actual_uuids": [
+        "824802fb-cfa5-43e0-a28b-1c03c1b92cfe"
+      ],
+      "physical_configuration": "Moskvich-401-422 — Москвич-401-422, фургон",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "ROOT FULL: у фактического деревянного фургона широкий горизонтальный передок, у AL077 длинный узкий разделённый нос. Текущий мастер отклонён.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0127",
+      "candidate_ids": [
+        "KIM-C0127"
+      ],
+      "target_actual_uuids": [
+        "ffaad971-b488-473e-a47f-47605813718b"
+      ],
+      "physical_configuration": "SMZ-S1L — СМЗ-С1Л с закрытым кузовом",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL сравнение: у фактического закрытого СМЗ одна боковая оконная секция, у собственного мастера две; отличается передняя компоновка. Не только окраска.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0128",
+      "candidate_ids": [
+        "KIM-C0128"
+      ],
+      "target_actual_uuids": [
+        "095cd29c-d3f5-4ee4-abf0-36b06776661b"
+      ],
+      "physical_configuration": "ZIL-133 — ЗИЛ-133, киносъёмочный «Мосфильм»",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0129",
+      "candidate_ids": [
+        "KIM-C0129"
+      ],
+      "target_actual_uuids": [
+        "82607f3d-af68-4c50-bc2e-82810b525880"
+      ],
+      "physical_configuration": "ZIL-131 with AV-113 — ЗИЛ-131 с пожарным полуприцепом АВ-113",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0130",
+      "candidate_ids": [
+        "KIM-C0130"
+      ],
+      "target_actual_uuids": [
+        "a631c28f-86fb-4c79-a707-3c38c1d0acdb"
+      ],
+      "physical_configuration": "KrAZ-255 KS-3575 — КрАЗ-255, автокран КС-3575",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0131",
+      "candidate_ids": [
+        "KIM-C0131"
+      ],
+      "target_actual_uuids": [
+        "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2"
+      ],
+      "physical_configuration": "ZIL-4331 ATs-4-40 — ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0132",
+      "candidate_ids": [
+        "KIM-C0132"
+      ],
+      "target_actual_uuids": [
+        "0f0486d6-3d75-4d9f-a983-b3620a5351b4"
+      ],
+      "physical_configuration": "Kenworth — Kenworth, седельный тягач с бескапотной кабиной",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0133",
+      "candidate_ids": [
+        "KIM-C0133"
+      ],
+      "target_actual_uuids": [
+        "ee25a71f-938e-4836-b99c-d82382178db5"
+      ],
+      "physical_configuration": "Ford 9000 — Ford 9000, седельный тягач",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0134",
+      "candidate_ids": [
+        "KIM-C0134"
+      ],
+      "target_actual_uuids": [
+        "167a2212-8b36-4ae7-be01-78ba6eb5f9b1"
+      ],
+      "physical_configuration": "KAZ — КАЗ, самосвал, жёлтый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0135",
+      "candidate_ids": [
+        "KIM-C0135"
+      ],
+      "target_actual_uuids": [
+        "94201f00-be9f-434d-8e55-50cd0b87d9b6"
+      ],
+      "physical_configuration": "KAZ — КАЗ, самосвал, зелёный",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0136",
+      "candidate_ids": [
+        "KIM-C0136"
+      ],
+      "target_actual_uuids": [
+        "5060aefa-0dfd-4f0a-ac15-eac1899b3400"
+      ],
+      "physical_configuration": "MAZ-510 — МАЗ-510, самосвал, синий",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "ROOT FULL: фактический высокий прямоугольный передний моторный кожух отличается от низкого округлого наклонного носа собственного мастера. Текущий мастер отклонён.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0137",
+      "candidate_ids": [
+        "KIM-C0137"
+      ],
+      "target_actual_uuids": [
+        "c9746cfb-7adf-4fdc-91cf-ff35852efe50"
+      ],
+      "physical_configuration": "KamAZ-53229 KS-3575 — КамАЗ-53229, автокран КС-3575",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0138",
+      "candidate_ids": [
+        "KIM-C0138"
+      ],
+      "target_actual_uuids": [
+        "fd6e39d1-1759-4776-89c5-c9b370784c26"
+      ],
+      "physical_configuration": "ZIL-133 — ЗИЛ-133, бортовой с тентом",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0139",
+      "candidate_ids": [
+        "KIM-C0139"
+      ],
+      "target_actual_uuids": [
+        "b366f264-1de5-4a18-ad22-8ef622eb0ed0"
+      ],
+      "physical_configuration": "GAZ-63 E-151 — ГАЗ-63, экскаватор Э-151",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0140",
+      "candidate_ids": [
+        "KIM-C0140"
+      ],
+      "target_actual_uuids": [
+        "4349d769-f374-48f5-83e7-70cdf341d96f"
+      ],
+      "physical_configuration": "KrAZ-6322 AMG-1 — КрАЗ-6322 АМГ-1",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0142",
+      "candidate_ids": [
+        "KIM-C0142"
+      ],
+      "target_actual_uuids": [
+        "c53a5178-5be4-4b97-b6f5-9eb082d5c42c"
+      ],
+      "physical_configuration": "Moskvich-423 — Москвич-423, универсал",
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "basis": "Ближайший М-423Н отличается передком, решёткой и маркерами от фактического М-423. Нужна дополнительная проверка конфигурации; привязка не принята.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0143",
+      "candidate_ids": [
+        "KIM-C0143"
+      ],
+      "target_actual_uuids": [
+        "d1d7af43-747d-476f-8bfa-790c0f953726"
+      ],
+      "physical_configuration": "ZIL-157 — ЗИЛ-157, роторный снегоочиститель",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0144",
+      "candidate_ids": [
+        "KIM-C0144"
+      ],
+      "target_actual_uuids": [
+        "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33"
+      ],
+      "physical_configuration": "ZIL-157 RM-43 — ЗИЛ-157 РМ-43, специальный фургон",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL сравнение: собственный КУНГ имеет другую крышу/окна; ближайший рукавный фургон АР-2 также не подтверждает три боковых окна и оборудование РМ-43. Привязка не принята.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0145",
+      "candidate_ids": [
+        "KIM-C0145"
+      ],
+      "target_actual_uuids": [
+        "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0"
+      ],
+      "physical_configuration": "ZIL-130 — ЗИЛ-130, комбикормовоз",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0146",
+      "candidate_ids": [
+        "KIM-C0146"
+      ],
+      "target_actual_uuids": [
+        "c018e5d0-3bf5-47b3-84c5-cf903c566103"
+      ],
+      "physical_configuration": "K-1 — К-1, трамвай-кран",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0147",
+      "candidate_ids": [
+        "KIM-C0147"
+      ],
+      "target_actual_uuids": [
+        "cbb43e26-aaee-4dfc-843a-3b2382477d43"
+      ],
+      "physical_configuration": "ZIS-E134 — ЗИС-Э134, экспериментальный автомобиль",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0148",
+      "candidate_ids": [
+        "KIM-C0148"
+      ],
+      "target_actual_uuids": [
+        "537b50e3-aa4a-4b6e-a68a-de82250ec1ad"
+      ],
+      "physical_configuration": "TZ-22 — ТЗ-22, полуприцеп-цистерна, хаки",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0149",
+      "candidate_ids": [
+        "KIM-C0149"
+      ],
+      "target_actual_uuids": [
+        "644688a7-aefb-495b-968b-0eac2b99b6b0"
+      ],
+      "physical_configuration": "ZIL-4975 — ЗИЛ-4975 «Синяя птица», бортовой",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "KIM-IMG-0151",
+      "candidate_ids": [
+        "KIM-C0151"
+      ],
+      "target_actual_uuids": [
+        "f92bc95e-4d0a-4b4b-b341-6762328f0f76"
+      ],
+      "physical_configuration": "BTR-40A — БТР-40А с зенитной установкой",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой.",
+      "new_generation_allowed": false
+    }
+  ],
+  "generation_calls": 0,
+  "new_generation_allowed": false
+}

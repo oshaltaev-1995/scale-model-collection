@@ -1,0 +1,2909 @@
+{
+  "schema": "KIMMERIA_FINAL47_FINITE_EXISTING_MEDIA_AUDIT_V1",
+  "status": "COMPLETE_FINITE_AUDIT_47CARDS_3ACTUAL_IMAGES_44GAPS",
+  "at_utc": "2026-11-27T20:51:51.257945+00:00",
+  "counts": {
+    "source_hypotheses": 151,
+    "actual_published_cards": 47,
+    "actual_reused_media_bindings": 3,
+    "distinct_reused_native_originals": 3,
+    "gap_cards": 44,
+    "future_conservative_slots": 44,
+    "future_planning_slots": 42,
+    "future_body_review_slots": 2,
+    "metadata_donor_records": 167,
+    "exact_native_lineage_records": 163,
+    "unique_native_SHA": 139,
+    "unresolved_native_records": 4,
+    "actual_HOLD_source_rows": 104
+  },
+  "coverage_ru": "Проверено соответствие конечным47 карточкам и текущим UUID. Конечный поиск по семействам дал167 записей доноров,163 записи с точным сохранившимся PNG и139 уникальных SHA; это не163 отдельных визуальных приёмки. Подробные FULL сравнения ограничены перечисленными случаями. Приняты и фактически опубликованы3 самостоятельных оригинала. Полное попарное визуальное сравнение1357 прежних иллюстраций со151 гипотезой не выполнялось.",
+  "raw151_source_disposition": {
+    "KIM-C0001": [],
+    "KIM-C0002": [],
+    "KIM-C0003": [],
+    "KIM-C0004": [],
+    "KIM-C0005": [],
+    "KIM-C0006": [],
+    "KIM-C0007": [],
+    "KIM-C0008": [],
+    "KIM-C0009": [],
+    "KIM-C0010": [],
+    "KIM-C0011": [],
+    "KIM-C0012": [],
+    "KIM-C0013": [],
+    "KIM-C0014": [
+      "KIM-C0014"
+    ],
+    "KIM-C0015": [],
+    "KIM-C0016": [],
+    "KIM-C0017": [],
+    "KIM-C0018": [],
+    "KIM-C0019": [],
+    "KIM-C0020": [],
+    "KIM-C0021": [],
+    "KIM-C0022": [],
+    "KIM-C0023": [],
+    "KIM-C0024": [],
+    "KIM-C0025": [],
+    "KIM-C0026": [],
+    "KIM-C0027": [],
+    "KIM-C0028": [],
+    "KIM-C0029": [],
+    "KIM-C0030": [],
+    "KIM-C0031": [],
+    "KIM-C0032": [],
+    "KIM-C0033": [],
+    "KIM-C0034": [],
+    "KIM-C0035": [],
+    "KIM-C0036": [],
+    "KIM-C0037": [],
+    "KIM-C0038": [],
+    "KIM-C0039": [],
+    "KIM-C0040": [],
+    "KIM-C0041": [],
+    "KIM-C0042": [],
+    "KIM-C0043": [],
+    "KIM-C0044": [],
+    "KIM-C0045": [],
+    "KIM-C0046": [],
+    "KIM-C0047": [],
+    "KIM-C0048": [],
+    "KIM-C0049": [],
+    "KIM-C0050": [],
+    "KIM-C0051": [],
+    "KIM-C0052": [
+      "KIM-C0052"
+    ],
+    "KIM-C0053": [],
+    "KIM-C0054": [],
+    "KIM-C0055": [],
+    "KIM-C0056": [],
+    "KIM-C0057": [],
+    "KIM-C0058": [],
+    "KIM-C0059": [],
+    "KIM-C0060": [],
+    "KIM-C0061": [],
+    "KIM-C0062": [],
+    "KIM-C0063": [
+      "KIM-C0063"
+    ],
+    "KIM-C0064": [],
+    "KIM-C0065": [],
+    "KIM-C0066": [],
+    "KIM-C0067": [],
+    "KIM-C0068": [
+      "KIM-C0068"
+    ],
+    "KIM-C0069": [],
+    "KIM-C0070": [
+      "KIM-C0070"
+    ],
+    "KIM-C0071": [],
+    "KIM-C0072": [],
+    "KIM-C0073": [],
+    "KIM-C0074": [],
+    "KIM-C0075": [],
+    "KIM-C0076": [],
+    "KIM-C0077": [],
+    "KIM-C0078": [],
+    "KIM-C0079": [],
+    "KIM-C0080": [],
+    "KIM-C0081": [],
+    "KIM-C0082": [],
+    "KIM-C0083": [],
+    "KIM-C0084": [],
+    "KIM-C0085": [
+      "KIM-C0085"
+    ],
+    "KIM-C0086": [],
+    "KIM-C0087": [],
+    "KIM-C0088": [],
+    "KIM-C0089": [],
+    "KIM-C0090": [],
+    "KIM-C0091": [],
+    "KIM-C0092": [],
+    "KIM-C0093": [],
+    "KIM-C0094": [],
+    "KIM-C0095": [
+      "KIM-C0095"
+    ],
+    "KIM-C0096": [],
+    "KIM-C0097": [],
+    "KIM-C0098": [],
+    "KIM-C0099": [],
+    "KIM-C0100": [],
+    "KIM-C0101": [],
+    "KIM-C0102": [],
+    "KIM-C0103": [],
+    "KIM-C0104": [],
+    "KIM-C0105": [],
+    "KIM-C0106": [],
+    "KIM-C0107": [
+      "KIM-C0107"
+    ],
+    "KIM-C0108": [],
+    "KIM-C0109": [],
+    "KIM-C0110": [],
+    "KIM-C0111": [],
+    "KIM-C0112": [],
+    "KIM-C0113": [
+      "KIM-C0113"
+    ],
+    "KIM-C0114": [
+      "KIM-C0114"
+    ],
+    "KIM-C0115": [
+      "KIM-C0115"
+    ],
+    "KIM-C0116": [
+      "KIM-C0116"
+    ],
+    "KIM-C0117": [
+      "KIM-C0117"
+    ],
+    "KIM-C0118": [
+      "KIM-C0118"
+    ],
+    "KIM-C0119": [
+      "KIM-C0119"
+    ],
+    "KIM-C0120": [
+      "KIM-C0120"
+    ],
+    "KIM-C0121": [
+      "KIM-C0121"
+    ],
+    "KIM-C0122": [
+      "KIM-C0122"
+    ],
+    "KIM-C0123": [
+      "KIM-C0123"
+    ],
+    "KIM-C0124": [
+      "KIM-C0124"
+    ],
+    "KIM-C0125": [
+      "KIM-C0125"
+    ],
+    "KIM-C0126": [
+      "KIM-C0126"
+    ],
+    "KIM-C0127": [
+      "KIM-C0127"
+    ],
+    "KIM-C0128": [
+      "KIM-C0128"
+    ],
+    "KIM-C0129": [
+      "KIM-C0129"
+    ],
+    "KIM-C0130": [
+      "KIM-C0130"
+    ],
+    "KIM-C0131": [
+      "KIM-C0131"
+    ],
+    "KIM-C0132": [
+      "KIM-C0132"
+    ],
+    "KIM-C0133": [
+      "KIM-C0133"
+    ],
+    "KIM-C0134": [
+      "KIM-C0134"
+    ],
+    "KIM-C0135": [
+      "KIM-C0135"
+    ],
+    "KIM-C0136": [
+      "KIM-C0136"
+    ],
+    "KIM-C0137": [
+      "KIM-C0137"
+    ],
+    "KIM-C0138": [
+      "KIM-C0138"
+    ],
+    "KIM-C0139": [
+      "KIM-C0139"
+    ],
+    "KIM-C0140": [
+      "KIM-C0140"
+    ],
+    "KIM-C0141": [
+      "KIM-C0141"
+    ],
+    "KIM-C0142": [
+      "KIM-C0142"
+    ],
+    "KIM-C0143": [
+      "KIM-C0143"
+    ],
+    "KIM-C0144": [
+      "KIM-C0144"
+    ],
+    "KIM-C0145": [
+      "KIM-C0145"
+    ],
+    "KIM-C0146": [
+      "KIM-C0146"
+    ],
+    "KIM-C0147": [
+      "KIM-C0147"
+    ],
+    "KIM-C0148": [
+      "KIM-C0148"
+    ],
+    "KIM-C0149": [
+      "KIM-C0149"
+    ],
+    "KIM-C0150": [
+      "KIM-C0150"
+    ],
+    "KIM-C0151": [
+      "KIM-C0151"
+    ]
+  },
+  "source151_all_accounted": true,
+  "scope_limits": [
+    "Имя, номер и доказанная SHA-цепочка не заменяют визуальную проверку конфигурации.",
+    "104 исходных HOLD не являются опубликованными карточками или заданиями изображений.",
+    "44 консервативных одиночных места очереди не являются доказанным минимумом мастеров или числом вызовов генератора.",
+    "Ни генерация, ни редактирование, ни загрузка сторонних фотографий этим аудитом не разрешаются.",
+    "Старая v1 трасса сохранена для хронологии; конечные буквальные доказательства берутся только из trace-final, совпадающей сv2."
+  ],
+  "new_generation_allowed": false,
+  "audit_production_mutations": false,
+  "original_full_audit_sha256": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8",
+  "rows": [
+    {
+      "candidate_id": "KIM-C0014",
+      "target_actual_uuid": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — МАЗ-200, бортовой грузовик, голубой",
+        "display_name_ru": "МАЗ-200, бортовой грузовик, голубой",
+        "display_name_en": "MAZ-200 flatbed truck, light blue",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. МАЗ-200, бортовой грузовик, голубой.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. MAZ-200 flatbed truck, light blue.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-200",
+        "colour_name": "голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0014-3dc56ae6ad1f.native",
+          "sha256": "577222fb5b47154f6f26569754f6049e1a1c2c19322f2252579d93f4eaab89d1",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_200_onboard_blue_kimmeri/",
+          "source_html_sha256": "5253b5276a3b1e4864bbd6d15b5d37e0fd63e8ecdb41694fc0b5b50b77fcefa5",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0052",
+      "target_actual_uuid": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — НАМИ-012, паровой грузовик, зелёный",
+        "display_name_ru": "НАМИ-012, паровой грузовик, зелёный",
+        "display_name_en": "NAMI-012 steam truck, green",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. НАМИ-012, паровой грузовик, зелёный.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. NAMI-012 steam truck, green.",
+        "brand_id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NAMI-012",
+        "colour_name": "зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0052-9e03aed607f5.native",
+          "sha256": "e62de37390138450f7040376be03e0633683b6675fd3c146f0822799da801c80",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/nami_012_parovoy_gruzovik_na_shassi_yaaz_200/",
+          "source_html_sha256": "a646c7bb74622a0db37957e87ad2cf695664182afdb4bfe1e7dffc2e1c7d0b39",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0063",
+      "target_actual_uuid": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-130, пожарная автоцистерна, красный/белый",
+        "display_name_ru": "ЗИЛ-130, пожарная автоцистерна, красный/белый",
+        "display_name_en": "ZIL-130 fire tanker, red/white",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-130, пожарная автоцистерна, красный/белый.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-130 fire tanker, red/white.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "colour_name": "красный/белый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0063-f8ce8d721882.native",
+          "sha256": "d0177e011109ccfa5b77cc6e79ce938dea530e4fdc8a19cfe33b51906bfe81a7",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_firefighter_tank_ac_30/",
+          "source_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "FULL сравнение: собственная АЦ-40(130)63Б отличается передней светотехникой и дверями/верхним оборудованием пожарной надстройки; существующий мастер не принят."
+    },
+    {
+      "candidate_id": "KIM-C0068",
+      "target_actual_uuid": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Урал-55571, автомобиль диагностики пожарной техники",
+        "display_name_ru": "Урал-55571, автомобиль диагностики пожарной техники",
+        "display_name_en": "Ural-55571 fire equipment diagnostic vehicle",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Урал-55571, автомобиль диагностики пожарной техники.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Ural-55571 fire equipment diagnostic vehicle.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-55571",
+        "colour_name": "красный/белый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0068-99d5971f2431.native",
+          "sha256": "8f7a91be0d5b0f1b4b9b615ff991120ce343e155f45596611d9a561d5a36f9bc",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ural_55571_car_diagnostic_fire_equipment_adpt_55571_my/",
+          "source_html_sha256": "5c4bc64353a11b26ca02bd6ffe2c05a87c1a62b88bb0cfcbb58ed699f95791d1",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0070",
+      "target_actual_uuid": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — МАЗ-500, автомобиль-кондиционер «Аэрофлот»",
+        "display_name_ru": "МАЗ-500, автомобиль-кондиционер «Аэрофлот»",
+        "display_name_en": "MAZ-500 Aeroflot air-conditioning vehicle",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. МАЗ-500, автомобиль-кондиционер «Аэрофлот».",
+        "description_en": "Kimmeria collectible model in 1:43 scale. MAZ-500 Aeroflot air-conditioning vehicle.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0070-7af3fd0bc6bd.native",
+          "sha256": "f2da2640d6a52ee0f170ed5346b8bb78dbdcd877f7a47d5b9a86fc9de9f0b4fa",
+          "dimensions": [
+            170,
+            113
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/utsenka_sm_opisanie_maz_500_konditsioner_aeroflot/",
+          "source_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0085",
+      "target_actual_uuid": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИС-150, пожарная автоцистерна ТЛФ-15",
+        "display_name_ru": "ЗИС-150, пожарная автоцистерна ТЛФ-15",
+        "display_name_en": "ZIS-150 TLF-15 fire tanker",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИС-150, пожарная автоцистерна ТЛФ-15.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIS-150 TLF-15 fire tanker.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150 TLF-15",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0085-a96ecc5fe0f4.native",
+          "sha256": "40a3715a6b90aa3b6b822a3b9e33dd70f3dc0c0833d0baa726d9943fec7f70d7",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zis_150_tlf_15/",
+          "source_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0095",
+      "target_actual_uuid": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-4333, пожарный автомобиль, красный/белый",
+        "display_name_ru": "ЗИЛ-4333, пожарный автомобиль, красный/белый",
+        "display_name_en": "ZIL-4333 fire vehicle, red/white",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-4333, пожарный автомобиль, красный/белый.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-4333 fire vehicle, red/white.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4333",
+        "colour_name": "красный/белый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0095-bf9793954f91.native",
+          "sha256": "fe4e988902ad51aa67539199f21af8a2d8fbda173b906f97985b1e027beff5b9",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4330_ac_2_5_40/",
+          "source_html_sha256": "83971634c349bb9e2d0465a60bda4853ef37e3ed15dfb4b7891aa78c210a5bfc",
+          "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0107",
+      "target_actual_uuid": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-4334, военный КУНГ",
+        "display_name_ru": "ЗИЛ-4334, военный КУНГ",
+        "display_name_en": "ZIL-4334 military KUNG van",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-4334, военный КУНГ.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-4334 military KUNG van.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4334",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0107-ADD-PHOTO01.native",
+          "sha256": "7fad3ee536d03014418504d7236e46af8524f4872b608215bba524993f8bb943",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4334_kung_military/",
+          "source_html_sha256": "d2fb495330787d76ae51270af4be3c7cd1ebb29b0d9a92dce991d1b1efb38e70",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0107-ADD-PHOTO02.native",
+          "sha256": "e453184a0d3e05bfa80008237738ba8f689e4665ae69310dbf03c23144205952",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4334_kung_military/",
+          "source_html_sha256": "d2fb495330787d76ae51270af4be3c7cd1ebb29b0d9a92dce991d1b1efb38e70",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0113",
+      "target_actual_uuid": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — IFA W50, двухкабинный грузовик",
+        "display_name_ru": "IFA W50, двухкабинный грузовик",
+        "display_name_en": "IFA W50 twin-cab truck",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. IFA W50, двухкабинный грузовик.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. IFA W50 twin-cab truck.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "IFA W50",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0113-1ee268c324f2.native",
+          "sha256": "73911643633c7573dbe0209792b014e1b77e5d870499be10b1c5de3ac6b52870",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+          "source_html_sha256": "9ed7359878b2afc170a4beb2d73b43a9799598cf910c66aeaf0167aac7704c39",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0113-3d660404f130.native",
+          "sha256": "5442c23a0ba62f0408c4c2d8a288bc860b9da40400285ba40bbca549e22fd5b1",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+          "source_html_sha256": "9ed7359878b2afc170a4beb2d73b43a9799598cf910c66aeaf0167aac7704c39",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0114",
+      "target_actual_uuid": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЛиАЗ-5256, городской автобус, белый/зелёный",
+        "display_name_ru": "ЛиАЗ-5256, городской автобус, белый/зелёный",
+        "display_name_en": "LiAZ-5256 city bus, white/green",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЛиАЗ-5256, городской автобус, белый/зелёный.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. LiAZ-5256 city bus, white/green.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LiAZ-5256",
+        "colour_name": "белый/зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0114-8ea78ebd57a4.native",
+          "sha256": "8ca30d85245d5db08b7e9985dd5beca06b88dcaf795f70fde8d6f26208c3e011",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+          "source_html_sha256": "a64f5131bb3b24f68152a6dd850188cd1031725d08b2bd481a528365a857896b",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0114-0ce8e57d6c95.native",
+          "sha256": "b92cb46bea53c6d774bb78842bd7e8f65a37d027c24fc40748fee8f3ccdde199",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+          "source_html_sha256": "a64f5131bb3b24f68152a6dd850188cd1031725d08b2bd481a528365a857896b",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0115",
+      "target_actual_uuid": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЯАЗ-222, самосвал, песочный/серый",
+        "display_name_ru": "ЯАЗ-222, самосвал, песочный/серый",
+        "display_name_en": "YaAZ-222 dump truck, sand/grey",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЯАЗ-222, самосвал, песочный/серый.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. YaAZ-222 dump truck, sand/grey.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaAZ-222",
+        "colour_name": "песочный/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0115-227baad5d43e.native",
+          "sha256": "93145f6d0e220487bfdc774fe5147b87c7c72e89dcd9a177ae9f960fd3bcc2a5",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+          "source_html_sha256": "50aa61097729c5c3c2323106e80a0c3edbb0da11010ecde541112452b000d5a4",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0115-914c69669329.native",
+          "sha256": "7515a0a555d089cc88c4c78afb9695b6add458e617b4e30da5dc9b13a8525354",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+          "source_html_sha256": "50aa61097729c5c3c2323106e80a0c3edbb0da11010ecde541112452b000d5a4",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0116",
+      "target_actual_uuid": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — МАЗ-205, виньетка со щебнем на железной дороге",
+        "display_name_ru": "МАЗ-205, виньетка со щебнем на железной дороге",
+        "display_name_en": "MAZ-205 railway gravel vignette",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. МАЗ-205, виньетка со щебнем на железной дороге.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. MAZ-205 railway gravel vignette.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-205",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0116-6a2433c6667c.native",
+          "sha256": "22371e5fd522a8c11ce777813e5eabaf3dbbb8f606d94ac0c81138366d283731",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+          "source_html_sha256": "728e1a14335549b4aa3accc7084ec658998f896cde610fa803a95edc5b756271",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0116-ca4b85d12fda.native",
+          "sha256": "ec74a2756b2e08f43e0675ea1edcadc2b10de1aa657b8cb6be7bb60609330e34",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+          "source_html_sha256": "728e1a14335549b4aa3accc7084ec658998f896cde610fa803a95edc5b756271",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "reason": "ROOT FULL: ближайший МАЗ-205 не принят. Требуется уточнение конфигурации платформы; железнодорожная виньетка, щебень и сценический груз существующей иллюстрацией не воспроизводятся."
+    },
+    {
+      "candidate_id": "KIM-C0117",
+      "target_actual_uuid": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КрАЗ-258Б1 с полуприцепом ТЗ-22, «Внуково»",
+        "display_name_ru": "КрАЗ-258Б1 с полуприцепом ТЗ-22, «Внуково»",
+        "display_name_en": "KrAZ-258B1 with TZ-22 semitrailer, Vnukovo",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КрАЗ-258Б1 с полуприцепом ТЗ-22, «Внуково».",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KrAZ-258B1 with TZ-22 semitrailer, Vnukovo.",
+        "brand_id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-258B1 with TZ-22",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0117-PHOTO01.native",
+          "sha256": "5afe086bbd95ab71395004f1d7455501165f77ab8c1a1361ebe206058d760fc6",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_258_b1_s_p_p_tz_22_aeroport_vnukovo/",
+          "source_html_sha256": "78f73c8cd5627207597b0b77ab214a4ddba8d7069aaf6a6398ead0ec47747459",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0117-PHOTO02.native",
+          "sha256": "14108bf43a601c5e20102eefbbe4e9a011bfeda059736dd59226e461753b03f8",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_258_b1_s_p_p_tz_22_aeroport_vnukovo/",
+          "source_html_sha256": "78f73c8cd5627207597b0b77ab214a4ddba8d7069aaf6a6398ead0ec47747459",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0118",
+      "target_actual_uuid": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-131, мусоровоз",
+        "display_name_ru": "ЗИЛ-131, мусоровоз",
+        "display_name_en": "ZIL-131 refuse truck",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-131, мусоровоз.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-131 refuse truck.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0118-509ac115ae81.native",
+          "sha256": "a6290e6c18eb8c3d7d15eb92570eb1ba91b9b9484a04ea2682a43c35091f6f75",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+          "source_html_sha256": "2ce365ce1e5929a5afff93e5333cf5481d1b8ad3d32be4016f7b9ee0129d2265",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0118-f825fb313454.native",
+          "sha256": "6c702a0dd3f20b4a235d284794ea7924d3b6a815993399d37edb9ba6e20da1b7",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+          "source_html_sha256": "2ce365ce1e5929a5afff93e5333cf5481d1b8ad3d32be4016f7b9ee0129d2265",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0119",
+      "target_actual_uuid": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-157, автовышка ВК-23",
+        "display_name_ru": "ЗИЛ-157, автовышка ВК-23",
+        "display_name_en": "ZIL-157 VK-23 aerial platform",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-157, автовышка ВК-23.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-157 VK-23 aerial platform.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 VK-23",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0119-PHOTO01.native",
+          "sha256": "701faf933ac6385a693f468fff5965ae9a6a9b12ff1a2f75f03ecd7f9b1fc488",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_tower_vehicle_vk_23/",
+          "source_html_sha256": "305c4798bf906137b0554367e57f625ee1e382c6b52709dd06a9aaaba7a12b10",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0119-PHOTO02.native",
+          "sha256": "4c052886864461968c890debaf49bb200cf25272270405bea41dde8386eb143a",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_tower_vehicle_vk_23/",
+          "source_html_sha256": "305c4798bf906137b0554367e57f625ee1e382c6b52709dd06a9aaaba7a12b10",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0120",
+      "target_actual_uuid": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЯАЗ-210 ПРМ-33",
+        "display_name_ru": "ЯАЗ-210 ПРМ-33",
+        "display_name_en": "YaAZ-210 PRM-33",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЯАЗ-210 ПРМ-33.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. YaAZ-210 PRM-33.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaAZ-210 PRM-33",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0120-PHOTO01.native",
+          "sha256": "d60f872e4cd0e692cbdf73d708bc3df5e01da59be7e4f62a9d9eba8e22ae7b56",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaz_210_prm_33/",
+          "source_html_sha256": "ef4059f5f013be11c0d707903b96038eb23e2fa7417502480dc6bb866d2bf019",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0120-PHOTO02.native",
+          "sha256": "4cada3df81780ab812e30245e6143377e00663890c029493484f4df5332f8284",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaz_210_prm_33/",
+          "source_html_sha256": "ef4059f5f013be11c0d707903b96038eb23e2fa7417502480dc6bb866d2bf019",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0121",
+      "target_actual_uuid": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Saviem Renault SG4, двухкабинный бортовой с тентом",
+        "display_name_ru": "Saviem Renault SG4, двухкабинный бортовой с тентом",
+        "display_name_en": "Saviem Renault SG4 crew-cab canvas truck",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Saviem Renault SG4, двухкабинный бортовой с тентом.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Saviem Renault SG4 crew-cab canvas truck.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Saviem Renault SG4",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0121-PHOTO01.native",
+          "sha256": "ae81e51b01deeda0d4ea04075f15ed50a83295caa37c362e83ab841607d56427",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/saviem_renault_sg_4_2_kabinnyj_tent/",
+          "source_html_sha256": "b90852f2867dcb3da865f5045f8bc88ea4e00623d664de9c0d4c2aacf035ca1c",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0121-PHOTO02.native",
+          "sha256": "48f2d1fe241feed8889abc46fa8a3205f526c7f9ca79d0d1e3fe734931530a58",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/saviem_renault_sg_4_2_kabinnyj_tent/",
+          "source_html_sha256": "b90852f2867dcb3da865f5045f8bc88ea4e00623d664de9c0d4c2aacf035ca1c",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0122",
+      "target_actual_uuid": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Волжанин-5270, пригородный автобус",
+        "display_name_ru": "Волжанин-5270, пригородный автобус",
+        "display_name_en": "Volzhanin-5270 suburban bus",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Волжанин-5270, пригородный автобус.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Volzhanin-5270 suburban bus.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Volzhanin-5270",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0122-PHOTO01.native",
+          "sha256": "1f9aa64630a8cf9017ca006a770130afd5808c0eb0f34b27d146ad400e49c8bb",
+          "dimensions": [
+            650,
+            488
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/5270_suburban_volzanin/",
+          "source_html_sha256": "f6f43b2ebbd380bfd49cb22de9153bd727d56c63dc64f39141364a3c34eddd5e",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0123",
+      "target_actual_uuid": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-130, аварийный грузовик с компрессором",
+        "display_name_ru": "ЗИЛ-130, аварийный грузовик с компрессором",
+        "display_name_en": "ZIL-130 emergency truck with compressor",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-130, аварийный грузовик с компрессором.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-130 emergency truck with compressor.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0123-PHOTO01.native",
+          "sha256": "77a0dbf3990edc5bc7c3541bce3e35193a23bbd54765f2fa18a0c0dfe7a240e9",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_truck_compressor/",
+          "source_html_sha256": "d4e45ba74a8abf694fc84e2629ced3baa9cee4973edc9e9a17c165d6ccae94fb",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0123-PHOTO02.native",
+          "sha256": "ee80f35de29625cc537155b1f5ae60690991e7aa6f679d4c315418b5abe113f6",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_truck_compressor/",
+          "source_html_sha256": "d4e45ba74a8abf694fc84e2629ced3baa9cee4973edc9e9a17c165d6ccae94fb",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0124",
+      "target_actual_uuid": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-130 КО-502",
+        "display_name_ru": "ЗИЛ-130 КО-502",
+        "display_name_en": "ZIL-130 KO-502",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-130 КО-502.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-130 KO-502.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130 KO-502",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0124-PHOTO01.native",
+          "sha256": "fa2cbc60a2c060e692d4adf88ac254be817d3da4cedee599f370c8c0e7b3ebc1",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_to_502/",
+          "source_html_sha256": "1ca89fcd5b1d18188e09718ea89b6a9fb8f2ab7d6caf332b7447e7022751e802",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0124-PHOTO02.native",
+          "sha256": "3d9e7b4d47b65dd5d120e6b85c969edea59cdd347bdfeb6842caab88ca9f535f",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_to_502/",
+          "source_html_sha256": "1ca89fcd5b1d18188e09718ea89b6a9fb8f2ab7d6caf332b7447e7022751e802",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "FULL сравнение: ближайший КО-003 имеет другую кабину, переднюю распылительную штангу, маяк и цистерновое оборудование; КО-502 не подтверждён."
+    },
+    {
+      "candidate_id": "KIM-C0125",
+      "target_actual_uuid": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КИМ-10-51, кабриолет",
+        "display_name_ru": "КИМ-10-51, кабриолет",
+        "display_name_en": "KIM-10-51 convertible",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КИМ-10-51, кабриолет.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KIM-10-51 convertible.",
+        "brand_id": "dfe6a607-8be1-489a-9dc8-03e5d970fb39",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KIM-10-51",
+        "colour_name": "серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0125-PHOTO01.native",
+          "sha256": "adfafaf14c52e41a721cecc5a0538171cc525ead5784d4ccd2de68c5b4996a23",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_51_gray/",
+          "source_html_sha256": "030e689853caf927cdf80ecc82598774ffb5331cccf730004d7c444b39100536",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0125-PHOTO02.native",
+          "sha256": "74ebd0818f5cf2e427391170cc4c2e60d10aabbb27c9c1697431b7d843b95bc8",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_51_gray/",
+          "source_html_sha256": "030e689853caf927cdf80ecc82598774ffb5331cccf730004d7c444b39100536",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": true,
+      "actual_published_media": {
+        "target_item_id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+        "media_id": "dfbdb8fe-d2fa-5c97-8907-41a7d0b53ae2",
+        "original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+        "selection_fingerprint": "5f2cde81ff3caa4734a70b79ebac80daecbb87691ce669554c66ede93816930d",
+        "publication_fingerprint": "5edd8e2dc4766ae95ad920439cc8b63a26887176efd5e768dda7db006d11d400",
+        "source_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+        "source_media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "retries": 0,
+        "publication_blockers": [],
+        "root_visual_adopted": true
+      },
+      "new_generation_allowed": false,
+      "status": "REUSED_EXACT_NATIVE_OWNER_UI_PUBLISHED",
+      "reason": "ROOT FULL принял совместимость видимого базового прототипа; окраска и мелкие особенности отливки не обещаются. Невидимые ракурсы не утверждаются."
+    },
+    {
+      "candidate_id": "KIM-C0126",
+      "target_actual_uuid": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Москвич-401-422, фургон",
+        "display_name_ru": "Москвич-401-422, фургон",
+        "display_name_en": "Moskvich-401-422 delivery van",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Москвич-401-422, фургон.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Moskvich-401-422 delivery van.",
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-401-422",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0126-PHOTO01.native",
+          "sha256": "3344252c9a1f363f0f598dd403b88cb4434e46f0c90ae2b189b8f79ae89219f2",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/moskvitch_401_422_van/",
+          "source_html_sha256": "2e647d7cc8b7bb03a6e21f0815851ae4dc96986c8a44d08a2404b9c425d6ada4",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "ROOT FULL: у фактического деревянного фургона широкий горизонтальный передок, у AL077 длинный узкий разделённый нос. Текущий мастер отклонён."
+    },
+    {
+      "candidate_id": "KIM-C0127",
+      "target_actual_uuid": "ffaad971-b488-473e-a47f-47605813718b",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — СМЗ-С1Л с закрытым кузовом",
+        "display_name_ru": "СМЗ-С1Л с закрытым кузовом",
+        "display_name_en": "SMZ-S1L enclosed microcar",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. СМЗ-С1Л с закрытым кузовом.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. SMZ-S1L enclosed microcar.",
+        "brand_id": "b9194ea6-8ee5-4156-a980-05e89809d368",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "SMZ-S1L",
+        "colour_name": "серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0127-PHOTO01.native",
+          "sha256": "f0331993942eeee20782d1273d8878e6abd30e619f2e3b1d7b2ef6957f62ecb3",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/microcar_p_1_l_closed_gray/",
+          "source_html_sha256": "e02d6f5818e46590b1011601bb29f8d14438f86a0656d3989b8dff5cc78e1a19",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0127-PHOTO02.native",
+          "sha256": "25e19108b77a29a285b193f03a562a63b5486ba22aa8fa951f6be3b3124d2366",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/microcar_p_1_l_closed_gray/",
+          "source_html_sha256": "e02d6f5818e46590b1011601bb29f8d14438f86a0656d3989b8dff5cc78e1a19",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "FULL сравнение: у фактического закрытого СМЗ одна боковая оконная секция, у собственного мастера две; отличается передняя компоновка. Не только окраска."
+    },
+    {
+      "candidate_id": "KIM-C0128",
+      "target_actual_uuid": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-133, киносъёмочный «Мосфильм»",
+        "display_name_ru": "ЗИЛ-133, киносъёмочный «Мосфильм»",
+        "display_name_en": "ZIL-133 Mosfilm filming vehicle",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-133, киносъёмочный «Мосфильм».",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-133 Mosfilm filming vehicle.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-133",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0128-PHOTO01.native",
+          "sha256": "ba1e8685b7824b1737759a0e8b02317c88411951522f854ee7ad235f2e46bdcd",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133_kinosemochnaya_mosfilm/",
+          "source_html_sha256": "0e58c9c99b02a51e129843689421845fc49765b1f325644f736bcfa9f19a19c5",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0128-PHOTO02.native",
+          "sha256": "d54c895563050677173b78e5895d319e9edada3887cfabd47cfed727e7fd6784",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133_kinosemochnaya_mosfilm/",
+          "source_html_sha256": "0e58c9c99b02a51e129843689421845fc49765b1f325644f736bcfa9f19a19c5",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0129",
+      "target_actual_uuid": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-131 с пожарным полуприцепом АВ-113",
+        "display_name_ru": "ЗИЛ-131 с пожарным полуприцепом АВ-113",
+        "display_name_en": "ZIL-131 with AV-113 fire semitrailer",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-131 с пожарным полуприцепом АВ-113.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-131 with AV-113 fire semitrailer.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131 with AV-113",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0129-PHOTO01.native",
+          "sha256": "f04eea73a6eb654b36e39250a9a23b20634256c2ee1c43d3de220d4dd050d99c",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_av_113/",
+          "source_html_sha256": "e41fa7d7c86ddf3e774d499b6b19daff04895bff8d11e00f63705913404d93f2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0129-PHOTO02.native",
+          "sha256": "1e9639c79c83dcdce2df78268ad54c789b34544cf4d8fcf5dcca288f8255c247",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_av_113/",
+          "source_html_sha256": "e41fa7d7c86ddf3e774d499b6b19daff04895bff8d11e00f63705913404d93f2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0130",
+      "target_actual_uuid": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КрАЗ-255, автокран КС-3575",
+        "display_name_ru": "КрАЗ-255, автокран КС-3575",
+        "display_name_en": "KrAZ-255 KS-3575 mobile crane",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КрАЗ-255, автокран КС-3575.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KrAZ-255 KS-3575 mobile crane.",
+        "brand_id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-255 KS-3575",
+        "colour_name": "зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0130-PHOTO01.native",
+          "sha256": "cc7cdfe4a1008f0e07df129273c3caa2ef4386a740b1c835ae8fdc98a3ef1472",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_255_truck_crane_ks_3575_green/",
+          "source_html_sha256": "dadefebcfcf74f068201f710accea8d6372343c97c5af38703f3e8aa7731f259",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0130-PHOTO02.native",
+          "sha256": "1a19082853002b5740330667d8c4f46910853337f8e260a409ac1b30c01eb664",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_255_truck_crane_ks_3575_green/",
+          "source_html_sha256": "dadefebcfcf74f068201f710accea8d6372343c97c5af38703f3e8aa7731f259",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0131",
+      "target_actual_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+        "display_name_ru": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+        "display_name_en": "ZIL-4331 ATs-4-40 fire engine",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-4331, пожарная автоцистерна АЦ-4-40.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-4331 ATs-4-40 fire engine.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4331 ATs-4-40",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0131-PHOTO01.native",
+          "sha256": "0eb60e3c9077e764150dd3d88ea2231b64b1de53d731a32e666144a358db8e34",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4331_ac_4_40/",
+          "source_html_sha256": "5fe9ddfac19dfeec803eda99aa9f2f7555cade3e58015bd921fea050d80623df",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0131-PHOTO02.native",
+          "sha256": "1c6e8aff94d0714d99a46dbefeb521286b40166a4e9d18a29b7bc5bd0915a645",
+          "dimensions": [
+            700,
+            525
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4331_ac_4_40/",
+          "source_html_sha256": "5fe9ddfac19dfeec803eda99aa9f2f7555cade3e58015bd921fea050d80623df",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0132",
+      "target_actual_uuid": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Kenworth, седельный тягач с бескапотной кабиной",
+        "display_name_ru": "Kenworth, седельный тягач с бескапотной кабиной",
+        "display_name_en": "Kenworth cabover tractor",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Kenworth, седельный тягач с бескапотной кабиной.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Kenworth cabover tractor.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Kenworth",
+        "colour_name": "чёрный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0132-PHOTO01.native",
+          "sha256": "c649158764e284eb30aa291faa7a1e8c9637a1ee79632683f707d391ec1666c3",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kenworth_aero_chernyy/",
+          "source_html_sha256": "5453618a0367fe1ad7008eb42a6577b243e954e7731f73ed964d81fdb0ce01d2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0132-PHOTO02.native",
+          "sha256": "5225a08ecf13b123b051379cd3ea5d02029ced132c67a0ec278b6069a5b988f0",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kenworth_aero_chernyy/",
+          "source_html_sha256": "5453618a0367fe1ad7008eb42a6577b243e954e7731f73ed964d81fdb0ce01d2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0133",
+      "target_actual_uuid": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Ford 9000, седельный тягач",
+        "display_name_ru": "Ford 9000, седельный тягач",
+        "display_name_en": "Ford 9000 tractor unit",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Ford 9000, седельный тягач.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Ford 9000 tractor unit.",
+        "brand_id": "c33b397e-df7c-49bb-9560-af5477742735",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ford 9000",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0133-PHOTO01.native",
+          "sha256": "acc862a2704a86b6e07b226e5a1373631737ad962e2765a25ec56eecc7c2811f",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ford_9000_krasnyy/",
+          "source_html_sha256": "7a7d8174dbf3403bce3532d2bf4c1d0912570f654fbfe6ae129d93b8b21bdf94",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0133-PHOTO02.native",
+          "sha256": "7bcb618cab344b27cf485cfa4f4af92359725308fdacce0cb0fcdf3d1d36cee2",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ford_9000_krasnyy/",
+          "source_html_sha256": "7a7d8174dbf3403bce3532d2bf4c1d0912570f654fbfe6ae129d93b8b21bdf94",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0134",
+      "target_actual_uuid": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КАЗ, самосвал, жёлтый",
+        "display_name_ru": "КАЗ, самосвал, жёлтый",
+        "display_name_en": "KAZ dump truck, yellow",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КАЗ, самосвал, жёлтый.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KAZ dump truck, yellow.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAZ",
+        "colour_name": "жёлтый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0134-PHOTO01.native",
+          "sha256": "752a7a0c02b691ef42cb369b7ed1d34f0d1b08740615c4f0297fb5bd71ce66ae",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zheltyy/",
+          "source_html_sha256": "66daaccd4c31de006cc0694ef42b0f30b1923e065a77140a5c133e8b1e7ad494",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0134-PHOTO02.native",
+          "sha256": "5b07b7f64d0f94e8fdfe754690728c78d19354b7d5de1af1de4266795e433314",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zheltyy/",
+          "source_html_sha256": "66daaccd4c31de006cc0694ef42b0f30b1923e065a77140a5c133e8b1e7ad494",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0135",
+      "target_actual_uuid": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КАЗ, самосвал, зелёный",
+        "display_name_ru": "КАЗ, самосвал, зелёный",
+        "display_name_en": "KAZ dump truck, green",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КАЗ, самосвал, зелёный.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KAZ dump truck, green.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAZ",
+        "colour_name": "зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0135-PHOTO01.native",
+          "sha256": "722f5e58f3768a3f0481f5eb59213abd20a3333d05c335baaaceca214a0a8900",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zelenyy/",
+          "source_html_sha256": "1fbf28112b5ccc82c7937ca6cac0947bdeefc1fb7b1c457d30605a0c4171f716",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0135-PHOTO02.native",
+          "sha256": "f706430a9ea36ba3179b9056897a166414495f64ffd9b37e980be55db861b8b5",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zelenyy/",
+          "source_html_sha256": "1fbf28112b5ccc82c7937ca6cac0947bdeefc1fb7b1c457d30605a0c4171f716",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0136",
+      "target_actual_uuid": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — МАЗ-510, самосвал, синий",
+        "display_name_ru": "МАЗ-510, самосвал, синий",
+        "display_name_en": "MAZ-510 dump truck, blue",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. МАЗ-510, самосвал, синий.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. MAZ-510 dump truck, blue.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-510",
+        "colour_name": "синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0136-PHOTO01.native",
+          "sha256": "289fb8a8ab3af91609227a940db0fbf8bf90af04a05a08039d272faf54472111",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_510_dump_truck_blue/",
+          "source_html_sha256": "bc7cac7b5bad11b541ce530c187029a1ac00bff865528cabe5cfab3357890388",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0136-PHOTO02.native",
+          "sha256": "6f57870093e34bfa8b0bfb58a3d00991e201ef96c13e5c625ba426ee01a50601",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_510_dump_truck_blue/",
+          "source_html_sha256": "bc7cac7b5bad11b541ce530c187029a1ac00bff865528cabe5cfab3357890388",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "ROOT FULL: фактический высокий прямоугольный передний моторный кожух отличается от низкого округлого наклонного носа собственного мастера. Текущий мастер отклонён."
+    },
+    {
+      "candidate_id": "KIM-C0137",
+      "target_actual_uuid": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КамАЗ-53229, автокран КС-3575",
+        "display_name_ru": "КамАЗ-53229, автокран КС-3575",
+        "display_name_en": "KamAZ-53229 KS-3575 mobile crane",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КамАЗ-53229, автокран КС-3575.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KamAZ-53229 KS-3575 mobile crane.",
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-53229 KS-3575",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0137-PHOTO01.native",
+          "sha256": "c071e5edbed130ee6a5e273265ceda6e5d0cec5e40603de96227f11caf4742d5",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kamaz_53229_cop_3575/",
+          "source_html_sha256": "8933158dcd9fe52cedcc85bc3c517fe5fe499564558742a9edd8cc9a471b2afa",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0137-PHOTO02.native",
+          "sha256": "185c74f4a9e2a48c61edca04994f63861f0d6ac1759536884475622aeb04a1ee",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kamaz_53229_cop_3575/",
+          "source_html_sha256": "8933158dcd9fe52cedcc85bc3c517fe5fe499564558742a9edd8cc9a471b2afa",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0138",
+      "target_actual_uuid": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-133, бортовой с тентом",
+        "display_name_ru": "ЗИЛ-133, бортовой с тентом",
+        "display_name_en": "ZIL-133 canvas truck",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-133, бортовой с тентом.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-133 canvas truck.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-133",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0138-PHOTO01.native",
+          "sha256": "d23207d5689d0b577755f3d273fa69f6c8d4346b8fd7c76094bb5c7cc6358ba8",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133gya_tent/",
+          "source_html_sha256": "e97c9829321007a9ebda991980b06f9a71d3e7c0a21a591a97844a53b0b2a190",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0138-PHOTO02.native",
+          "sha256": "15c1cb8dec5d3d3c3ca47c682efca987972acd0994cde958da3e5ab6150d4113",
+          "dimensions": [
+            700,
+            467
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133gya_tent/",
+          "source_html_sha256": "e97c9829321007a9ebda991980b06f9a71d3e7c0a21a591a97844a53b0b2a190",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0139",
+      "target_actual_uuid": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ГАЗ-63, экскаватор Э-151",
+        "display_name_ru": "ГАЗ-63, экскаватор Э-151",
+        "display_name_en": "GAZ-63 E-151 excavator",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ГАЗ-63, экскаватор Э-151.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. GAZ-63 E-151 excavator.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-63 E-151",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0139-PHOTO01.native",
+          "sha256": "243e520c90259bd94f17a255c453d6d74efdf2262a578045ad7a49fb7dac4ea8",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/gaz_63_excavator_et_151/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0139-ADD-PHOTO01.native",
+          "sha256": "072827d5a20e31b2a533d8117b10b3e2f9f1f8a76ce7e33506dd1088fa3a31e9",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/gaz_63_excavator_et_151/",
+          "source_html_sha256": "a9b9628fabe38d4a8f976ba8ecaa0094cad06b2d9d86b783d853afa63eeac27d",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0140",
+      "target_actual_uuid": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КрАЗ-6322 АМГ-1",
+        "display_name_ru": "КрАЗ-6322 АМГ-1",
+        "display_name_en": "KrAZ-6322 AMG-1",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КрАЗ-6322 АМГ-1.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KrAZ-6322 AMG-1.",
+        "brand_id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-6322 AMG-1",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0140-PHOTO01.native",
+          "sha256": "7bbd3a876775c7f44961fca681770e0a4492e5a5fc3e5e7358ec99499a389160",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_6322_amg_1/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0140-ADD-PHOTO01.native",
+          "sha256": "de57055096eb50a0e0d678fd37a1aa91a21ce2b8e433ca4c2af06c3a6ea55657",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_6322_amg_1/",
+          "source_html_sha256": "9a9764ad93d7e0c499e26f4d28c25e85cbe7a3aa3d5ab311fd43826c552501d3",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0141",
+      "target_actual_uuid": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Москвич-400, кабриолет",
+        "display_name_ru": "Москвич-400, кабриолет",
+        "display_name_en": "Moskvich-400 convertible",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Москвич-400, кабриолет.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Moskvich-400 convertible.",
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-400",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0141-PHOTO01.native",
+          "sha256": "1d0fe9ea614e0adc7a806e92c32a2cdef9c3a90c1fc1610e99f36af682490b08",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/moskvitch_400_convertible_grey/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0141-ADD-PHOTO01.native",
+          "sha256": "6bdea771f44e80a359542333318f3c41caf9b244cb5ab803feb0ec4f73844e5a",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/moskvitch_400_convertible_grey/",
+          "source_html_sha256": "3ae5229950ea47996d1ac464da7b5f5189bb5b35e2b8c73e880ef486d76110c9",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": true,
+      "actual_published_media": {
+        "target_item_id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+        "media_id": "18da174b-02a7-57d6-89ef-8cbbbb585913",
+        "original_sha256": "fe65110317c2339583f3e0b9566700cdcb319bb2c24eb16cc01e02c8c5914f36",
+        "selection_fingerprint": "21a7763a64c405e0f55cb5acd8bdb1441d7d8e8cc99522575a236d6a2f261519",
+        "publication_fingerprint": "a3e0351c2061c0116a06e1ec2d0d0880b0a4c9633517036a47ebc29e4d5d4ab5",
+        "source_item_id": "4b3f9308-e260-4828-b3f2-05ce70c64b44",
+        "source_media_id": "1f24cbc3-c06a-5709-abb6-d8f520745782",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "retries": 0,
+        "publication_blockers": [],
+        "root_visual_adopted": true
+      },
+      "new_generation_allowed": false,
+      "status": "REUSED_EXACT_NATIVE_OWNER_UI_PUBLISHED",
+      "reason": "ROOT FULL принял совместимость видимого базового прототипа; окраска и мелкие особенности отливки не обещаются. Невидимые ракурсы не утверждаются."
+    },
+    {
+      "candidate_id": "KIM-C0142",
+      "target_actual_uuid": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — Москвич-423, универсал",
+        "display_name_ru": "Москвич-423, универсал",
+        "display_name_en": "Moskvich-423 estate",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. Москвич-423, универсал.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. Moskvich-423 estate.",
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-423",
+        "colour_name": "зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0142-PHOTO01.native",
+          "sha256": "6a27f2c4bcb0ced19727eef2a631637b419f810ded56bd6e81d2c87f4ac29c34",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/moskvich_423_green/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0142-ADD-PHOTO01.native",
+          "sha256": "44289aca68952455ed42da944cea72dd074ca67387e0110e6e3384b91027ad32",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/moskvich_423_green/",
+          "source_html_sha256": "ceae0396f6176db618a3d9b250563046feac0a13f72caafb3c9abacf18d829ef",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "BODY_CONFIGURATION_REVIEW",
+      "reason": "Ближайший М-423Н отличается передком, решёткой и маркерами от фактического М-423. Нужна дополнительная проверка конфигурации; привязка не принята."
+    },
+    {
+      "candidate_id": "KIM-C0143",
+      "target_actual_uuid": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-157, роторный снегоочиститель",
+        "display_name_ru": "ЗИЛ-157, роторный снегоочиститель",
+        "display_name_en": "ZIL-157 rotary snowplough",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-157, роторный снегоочиститель.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-157 rotary snowplough.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0143-5b396a955c6a.native",
+          "sha256": "7cf7abe2201d284dd4f955f3a940f59256225a847b1fff2a4141b2b8ac4ecbb0",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+          "source_html_sha256": "cffc90bf783bd6251b90f75e2d23a9be0d897a6bea22068b98400edd4b15ec3e",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0143-a37924be3951.native",
+          "sha256": "f95a8f5a0fa7a5cfb0335993318e85222642076b0a90a0cd0417bfbe97b659d3",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+          "source_html_sha256": "cffc90bf783bd6251b90f75e2d23a9be0d897a6bea22068b98400edd4b15ec3e",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0144",
+      "target_actual_uuid": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-157 РМ-43, специальный фургон",
+        "display_name_ru": "ЗИЛ-157 РМ-43, специальный фургон",
+        "display_name_en": "ZIL-157 RM-43 special-purpose van",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-157 РМ-43, специальный фургон.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-157 RM-43 special-purpose van.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 RM-43",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0144-a5257915dab8.native",
+          "sha256": "ee834497f8abf111b50cc6b5c1fdb3caff55cc2001dec5e7a303d6a9497fb5de",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+          "source_html_sha256": "0e54bb20547eb41d6fdab92e3d12674f353e677557b49e28d9b28331b13268f8",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0144-8f033b63cca7.native",
+          "sha256": "a1c02d447fbf1ca37eec0ad0830af4b4f86e823aea553b7df0f4e76a4cbe9a87",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+          "source_html_sha256": "0e54bb20547eb41d6fdab92e3d12674f353e677557b49e28d9b28331b13268f8",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "FULL сравнение: собственный КУНГ имеет другую крышу/окна; ближайший рукавный фургон АР-2 также не подтверждает три боковых окна и оборудование РМ-43. Привязка не принята."
+    },
+    {
+      "candidate_id": "KIM-C0145",
+      "target_actual_uuid": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-130, комбикормовоз",
+        "display_name_ru": "ЗИЛ-130, комбикормовоз",
+        "display_name_en": "ZIL-130 animal feed carrier",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-130, комбикормовоз.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-130 animal feed carrier.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "normal-source-facts-only/KIM-C0145-90b5cdb610f2.native",
+          "sha256": "8a4d9724d7a318069d0147b06daff30bc607ae90cd2ffd4dca75c6199f136565",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+          "source_html_sha256": "fb3de5b62c0012d195f41c40a023d5336c5fcbd0012f8353c627303fee12f3d2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/KIM-C0145-4f281f89eb2c.native",
+          "sha256": "47ec946fb195541eaa220b5daff2e243963a97dc9b7e3f325984c7a990eb04df",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+          "source_html_sha256": "fb3de5b62c0012d195f41c40a023d5336c5fcbd0012f8353c627303fee12f3d2",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0146",
+      "target_actual_uuid": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — К-1, трамвай-кран",
+        "display_name_ru": "К-1, трамвай-кран",
+        "display_name_en": "K-1 tram crane",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. К-1, трамвай-кран.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. K-1 tram crane.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "K-1",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0146-PHOTO01.native",
+          "sha256": "f07123fd624844cfb5d89d78dbe1a7a2d52570d5e6708688456167f4d3f9fec6",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/k_1_tram_crane_putilov/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0146-ADD-PHOTO01.native",
+          "sha256": "7a0a46f6d49da03a45453a1d9ab126988935280e58af46e21806c3e1e763c749",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/k_1_tram_crane_putilov/",
+          "source_html_sha256": "cbaef5531341ce1d7d8e1ac3c70e233da611ba93f378562fd9fae3d40207ebd7",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0147",
+      "target_actual_uuid": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИС-Э134, экспериментальный автомобиль",
+        "display_name_ru": "ЗИС-Э134, экспериментальный автомобиль",
+        "display_name_en": "ZIS-E134 experimental vehicle",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИС-Э134, экспериментальный автомобиль.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIS-E134 experimental vehicle.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-E134",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0147-PHOTO01.native",
+          "sha256": "8400100d1dbee80d7af7174376be8490d1b27795e0f1906a90091d27b79b570c",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zis_et_134_series_no_3/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0147-ADD-PHOTO01.native",
+          "sha256": "b83119f544bf7b6a505aa326f1ceace250ef9540272c12ffc5d3fd7318682750",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zis_et_134_series_no_3/",
+          "source_html_sha256": "b589214ae1b637cad5622e9b86b25e1a2d0abee2111d1647e4ed38099bf308eb",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0148",
+      "target_actual_uuid": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ТЗ-22, полуприцеп-цистерна, хаки",
+        "display_name_ru": "ТЗ-22, полуприцеп-цистерна, хаки",
+        "display_name_en": "TZ-22 tank semitrailer, khaki",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ТЗ-22, полуприцеп-цистерна, хаки.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. TZ-22 tank semitrailer, khaki.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "TZ-22",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0148-PHOTO01.native",
+          "sha256": "edde1f6c053ae1505118dc9672bfaf5e6eefc0627801d342e94ddabcaa0ac8f2",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/semi_tk_22_khaki/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0148-ADD-PHOTO01.native",
+          "sha256": "4f2b5206bed88bc2d1f25136ec84d6d2843f7bf10862df932891fcc7a478578b",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/semi_tk_22_khaki/",
+          "source_html_sha256": "694361c8419cb6513b8cbdce98a9407e7e2efebfd3f5472e32c086f1024e4f6d",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0149",
+      "target_actual_uuid": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — ЗИЛ-4975 «Синяя птица», бортовой",
+        "display_name_ru": "ЗИЛ-4975 «Синяя птица», бортовой",
+        "display_name_en": "ZIL-4975 Blue Bird flatbed",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. ЗИЛ-4975 «Синяя птица», бортовой.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. ZIL-4975 Blue Bird flatbed.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4975",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0149-PHOTO01.native",
+          "sha256": "cf1397cac5f1823311261ec42d18f3a9b3e1e8ebf4e8dfc7a6a13222ba7199e7",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4975_blue_bird_side/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0149-ADD-PHOTO01.native",
+          "sha256": "4583051e617bdab8c6f79016f6c3a12a1b3fd6036b1742ffb4a3c730b904efc8",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4975_blue_bird_side/",
+          "source_html_sha256": "602f8ec061e2350bf2d2aedb0ba81f78d39ae2c9994f6ea94eb185a717aad918",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    },
+    {
+      "candidate_id": "KIM-C0150",
+      "target_actual_uuid": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — КИМ-10-50, седан",
+        "display_name_ru": "КИМ-10-50, седан",
+        "display_name_en": "KIM-10-50 saloon",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. КИМ-10-50, седан.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. KIM-10-50 saloon.",
+        "brand_id": "dfe6a607-8be1-489a-9dc8-03e5d970fb39",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KIM-10-50",
+        "colour_name": "серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0150-PHOTO01.native",
+          "sha256": "1b01caac44646956a4f0a5826eef98825fa8b1678e8165c265aaacf31062adaa",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_50_grey_/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0150-ADD-PHOTO01.native",
+          "sha256": "bce7e9fb235a7666a10158ab64d9584ce4c32faf6238d622e093f3ae92c1c669",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_50_grey_/",
+          "source_html_sha256": "b503ec0263e84eed7363f536645163b3387e1cd4125135e7589698b7f156343e",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "FULL_SELECTED_NATIVE_AND_ACTUAL_TARGET",
+      "root_adopted": true,
+      "actual_published_media": {
+        "target_item_id": "15a5373e-826f-4611-843e-f79f100a4a90",
+        "media_id": "f9384293-f4f3-5b11-b668-8d2dddff022f",
+        "original_sha256": "823071423a829e19b127a55096416a3b007a4bc32360f7e4833e1e4bca3e8aad",
+        "selection_fingerprint": "42fe0174702977ba296e409786dce40f51ade8362102e4430b156c129b3901db",
+        "publication_fingerprint": "eceedb0113825f5b0f636938b468b7d36b1b5892815e5751cec178f1d8845ddc",
+        "source_item_id": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+        "source_media_id": "d77278c1-f5c6-51ca-af6f-7da649e35b36",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "retries": 0,
+        "publication_blockers": [],
+        "root_visual_adopted": true
+      },
+      "new_generation_allowed": false,
+      "status": "REUSED_EXACT_NATIVE_OWNER_UI_PUBLISHED",
+      "reason": "ROOT FULL принял совместимость видимого базового прототипа; окраска и мелкие особенности отливки не обещаются. Невидимые ракурсы не утверждаются."
+    },
+    {
+      "candidate_id": "KIM-C0151",
+      "target_actual_uuid": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "fields": {
+        "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия — БТР-40А с зенитной установкой",
+        "display_name_ru": "БТР-40А с зенитной установкой",
+        "display_name_en": "BTR-40A with anti-aircraft mounting",
+        "description_ru": "Коллекционная модель «Киммерия» в масштабе 1:43. БТР-40А с зенитной установкой.",
+        "description_en": "Kimmeria collectible model in 1:43 scale. BTR-40A with anti-aircraft mounting.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BTR-40A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "actual_factual_photo_evidence": [
+        {
+          "path": "hold-research/KIM-C0151-PHOTO01.native",
+          "sha256": "19abfef882651bd91e2fcb465e87d3f145d11e900fad4bba6144cc3ef8459a00",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/btr_40a_of_sptu/",
+          "source_html_sha256": null,
+          "role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        },
+        {
+          "path": "hold-research/KIM-C0151-ADD-PHOTO01.native",
+          "sha256": "8b82afe0f47ba624104ee1f0bee8c5481c041b570a464efeee996ac75f850869",
+          "dimensions": [
+            800,
+            533
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/btr_40a_of_sptu/",
+          "source_html_sha256": "1c4f2462e2c949a886a11e958a85648eac82ad413709e8c6c849c49210b9ff96",
+          "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR",
+          "asset_use": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATION_INPUT"
+        }
+      ],
+      "visual_review_scope": "NAME_FAMILY_AND_BODY_EQUIPMENT_PREFILTER_NO_UNQUALIFIED_VISUAL_PASS",
+      "root_adopted": false,
+      "actual_published_media": null,
+      "new_generation_allowed": false,
+      "status": "NEW_IMAGE_PLANNING",
+      "reason": "В конечном пуле не подтверждено подходящее собственное изображение с этой конфигурацией кабины, кузова и оборудования. Совпадение семейства/индекса само по себе не является приёмкой."
+    }
+  ]
+}

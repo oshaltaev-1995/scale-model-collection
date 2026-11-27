@@ -1,0 +1,23 @@
+{
+  "schema": "KIMMERIA_OWNER_ALL_STATES_TARGET_PREFLIGHT_V1",
+  "checks": [
+    {
+      "kind": "manufacturers",
+      "query": "Киммер",
+      "result_count": 0
+    },
+    {
+      "kind": "manufacturers",
+      "query": "Kimmer",
+      "result_count": 0
+    },
+    {
+      "kind": "series",
+      "query": "Киммер",
+      "result_count": 0
+    }
+  ],
+  "ordinary_owner_UI": true,
+  "browser_tab": "575505270",
+  "authoring_or_auth_API_CLI_used": false
+}

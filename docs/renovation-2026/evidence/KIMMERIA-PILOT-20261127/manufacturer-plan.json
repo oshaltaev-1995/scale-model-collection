@@ -1,0 +1,14 @@
+{
+  "schema": "KIMMERIA_ROOT_MANUFACTURER_PLAN_V1",
+  "name": "Киммерия",
+  "display_name_ru": "Киммерия",
+  "display_name_en": "Kimmeria",
+  "description_ru": "Производитель коллекционных моделей автомобилей и специальной техники «Киммерия». В этом разделе представлены подтверждённые модели и их исполнения.",
+  "description_en": "Manufacturer of collectible models of vehicles and special-purpose equipment. This section contains verified Kimmeria models and their variants.",
+  "official_website_url": null,
+  "is_catalogue_placeholder": false,
+  "display_order": 150,
+  "editorial_state": "published",
+  "series_created": 0,
+  "brand_identity": "Separate from Vector Models, Kherson-Model and Techno Exclusive; historical tooling/workshop links do not merge commercial releases."
+}

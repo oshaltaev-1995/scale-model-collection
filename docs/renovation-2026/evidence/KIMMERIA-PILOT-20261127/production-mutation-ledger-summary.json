@@ -1,0 +1,528 @@
+{
+  "schema": "KIMMERIA_PRODUCTION_MUTATION_LEDGER_V1",
+  "status": "COMPLETE_VERIFIED",
+  "at_utc": "2026-11-27T20:12:10.866826+00:00",
+  "production_origin": "https://omaverstas.com",
+  "method": "ordinary authenticated Owner UI only",
+  "manufacturer": {
+    "id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+    "save_clicks": 1,
+    "publish_clicks": 1,
+    "published_status_observed": true,
+    "plan_sha256": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb"
+  },
+  "logo": {
+    "operation_id": "b27ebd67-d178-4d5f-a945-a0573bd1bdea",
+    "logo_id": "c2085538-a168-45a0-bb0f-db523b2ece73",
+    "actual_owner_original_sha256": "fb5f577d5112331f7b6fff193d500dba25633c6cd5d166ec169efb4cf02c71f1",
+    "filechooser_setFiles_calls": 1,
+    "save_activate_clicks": 1,
+    "history_version_count": 1,
+    "status": "ACTIVATED_AND_EXACT_RU_EN_BODY_VERIFIED",
+    "owner_receipt_sha256": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040",
+    "public_receipt_sha256": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f"
+  },
+  "series_created": 0,
+  "generation_calls": 0,
+  "items": [
+    {
+      "candidate_id": "KIM-C0014",
+      "id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0052",
+      "id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0063",
+      "id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0068",
+      "id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0070",
+      "id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0085",
+      "id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0095",
+      "id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0107",
+      "id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0113",
+      "id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0114",
+      "id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0115",
+      "id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0116",
+      "id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0117",
+      "id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0118",
+      "id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0119",
+      "id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0120",
+      "id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0121",
+      "id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0122",
+      "id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0123",
+      "id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0124",
+      "id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0125",
+      "id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0126",
+      "id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0127",
+      "id": "ffaad971-b488-473e-a47f-47605813718b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0128",
+      "id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0129",
+      "id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0130",
+      "id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0131",
+      "id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0132",
+      "id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0133",
+      "id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0134",
+      "id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0135",
+      "id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0136",
+      "id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0137",
+      "id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0138",
+      "id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0139",
+      "id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0140",
+      "id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0141",
+      "id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0142",
+      "id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0143",
+      "id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0144",
+      "id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0145",
+      "id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0146",
+      "id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0147",
+      "id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0148",
+      "id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0149",
+      "id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0150",
+      "id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "KIM-C0151",
+      "id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    }
+  ],
+  "media": {
+    "KIM-C0125": {
+      "target_item_id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "media_id": "dfbdb8fe-d2fa-5c97-8907-41a7d0b53ae2",
+      "original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "selection_fingerprint": "5f2cde81ff3caa4734a70b79ebac80daecbb87691ce669554c66ede93816930d",
+      "publication_fingerprint": "5edd8e2dc4766ae95ad920439cc8b63a26887176efd5e768dda7db006d11d400",
+      "source_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "source_media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "filechooser_setFiles_calls": 1,
+      "save_publish_clicks": 1,
+      "retries": 0,
+      "publication_blockers": [],
+      "root_visual_adopted": true
+    },
+    "KIM-C0150": {
+      "target_item_id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "media_id": "f9384293-f4f3-5b11-b668-8d2dddff022f",
+      "original_sha256": "823071423a829e19b127a55096416a3b007a4bc32360f7e4833e1e4bca3e8aad",
+      "selection_fingerprint": "42fe0174702977ba296e409786dce40f51ade8362102e4430b156c129b3901db",
+      "publication_fingerprint": "eceedb0113825f5b0f636938b468b7d36b1b5892815e5751cec178f1d8845ddc",
+      "source_item_id": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+      "source_media_id": "d77278c1-f5c6-51ca-af6f-7da649e35b36",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "filechooser_setFiles_calls": 1,
+      "save_publish_clicks": 1,
+      "retries": 0,
+      "publication_blockers": [],
+      "root_visual_adopted": true
+    },
+    "KIM-C0141": {
+      "target_item_id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "media_id": "18da174b-02a7-57d6-89ef-8cbbbb585913",
+      "original_sha256": "fe65110317c2339583f3e0b9566700cdcb319bb2c24eb16cc01e02c8c5914f36",
+      "selection_fingerprint": "21a7763a64c405e0f55cb5acd8bdb1441d7d8e8cc99522575a236d6a2f261519",
+      "publication_fingerprint": "a3e0351c2061c0116a06e1ec2d0d0880b0a4c9633517036a47ebc29e4d5d4ab5",
+      "source_item_id": "4b3f9308-e260-4828-b3f2-05ce70c64b44",
+      "source_media_id": "1f24cbc3-c06a-5709-abb6-d8f520745782",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "filechooser_setFiles_calls": 1,
+      "save_publish_clicks": 1,
+      "retries": 0,
+      "publication_blockers": [],
+      "root_visual_adopted": true
+    }
+  },
+  "publication_scope_sealed": true,
+  "approved_item_count": 47,
+  "sealed_field_plan_sha256": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+  "source_disposition_sha256": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+  "owner19_projection_sha256": "f7fb253aace6a2f83744cafc11474870ae9850cde016cb46c682e0506bc68698",
+  "authoring_create_retries": 0,
+  "publication_retries": 0,
+  "final_capture_runtime_sha256": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157",
+  "frozen_at_utc": "2026-11-27T20:52:19.607314+00:00",
+  "completed_at_utc": "2026-11-27T20:53:05.857761+00:00",
+  "final_public_capture_sha256": "501d755ca4e7ab9ec1af42b5426bf35907d865eda77a7d2dedb634a696d85702",
+  "frozen_ledger_sha256": "1a18af0a27c293437e5882e5c385510f5f974c02d8364423e9d18ed61f2cc47d",
+  "final_public_status": "PASS_PUBLIC_SCOPE",
+  "actual_image_count": 3,
+  "actual_image_gaps": 44,
+  "original_complete_ledger_sha256": "afbf5d4aa0ae0f7c65cc20f934f70a3e18204528d5a68a87621567d75d898b6a",
+  "frozen_input_sha256": {
+    "preflight-public-catalogue.json": "222b70f1a3df9cfae5ab751207c90dca6692239ebd99c14b1399cb5ce7ce7871",
+    "manufacturer-plan.json": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb",
+    "sealed-final-fields.json": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+    "root-final-source-disposition.json": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+    "owner-final-readback.json": "70fc842ba0e0587c8f354cb8bfc4068178353a68a4f03065019dff1f801523d2",
+    "approved-existing-image-plan.json": "611fc6629dbbdb3b656ba277734d2b2206b452c3f51824de78d23bac339d6f19",
+    "root-media-visual-adoptions.json": "e60fc04be1799fa776aa4d36da15766357e7ecaa8966c1dd9db4e9bdc23990b6",
+    "existing-native-source-trace-final.json": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+    "own-logos-and-names-preflight.json": "6ce04230666044b7c6bf709678a40d42645b3f371925edf22689739864d1e959",
+    "logo-actual-owner-activation.json": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040",
+    "logo-actual-public-ru-en.json": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f",
+    "verify_public_result.py": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+    "input-integrity.json": "1e4f4a40523f267d4a5c4ad30d671c714d9834f9d4d229f1bdc2b8eac6f75272",
+    "structural-validation.json": "4de7cd3fab75d23bd2763b168e1db20c26725e2712bcf036ac263ded579da492",
+    "source151-final-factual-review.json": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+    "existing-media-audit-final.json": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8",
+    "verifier-offline-guards.json": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd",
+    "capture-adapter-independent-review.json": "c40f3934ed95d02e238f31736dfff488e821d3be5160aed8aa8eebf03e641bce",
+    "media-actual-owner-receipts.json": "cb14f936dc5ea5651ded358a3f3f6d75f33e2a1a5f7ddbd023d88f206e09dbb4",
+    "image-needed-queue.csv": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453",
+    "future-image-group-mapping.json": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8",
+    "image-needed-queue-validation.json": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487",
+    "future-image-policy-adoption.json": "852e33ad8ba3d65160d315ac2ed204653c4634424982d3330ee26277955b1601",
+    "research-input/CODEX_TASK.md": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0",
+    "research-input/KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "c3d3cb8df089eca6d39fa270f9debaaa7720962fbc4139e32263887fa032749f",
+    "research-input/README.md": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4",
+    "research-input/SHA256SUMS.txt": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7",
+    "research-input/SOURCE_CAPTURE_METHOD.md": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773",
+    "research-input/VALIDATE_DATASET.py": "89594f57b3a499f4a73eaf0c3f41b7b6cfced2a6320fee173f47cc5f1563e799",
+    "research-input/VALIDATION_REPORT.md": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5",
+    "research-input/kimmeria_candidates.csv": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556",
+    "research-input/kimmeria_candidates.jsonl": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99",
+    "research-input/kimmeria_excluded_conditions.csv": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b",
+    "research-input/kimmeria_hold_candidates.csv": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57",
+    "research-input/kimmeria_identifier_crosslinks.csv": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f",
+    "research-input/kimmeria_issue_queue.csv": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770",
+    "research-input/kimmeria_merchant_identifiers.csv": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834",
+    "research-input/kimmeria_observations.csv": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0",
+    "research-input/kimmeria_observations.jsonl": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d",
+    "research-input/kimmeria_review_candidates.csv": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880",
+    "research-input/kimmeria_scope_queue.csv": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545",
+    "research-input/kimmeria_sources.csv": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5",
+    "research-input/summary.json": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304"
+  }
+}

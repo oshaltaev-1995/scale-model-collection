@@ -1,0 +1,100 @@
+{
+  "original_trace_sha256": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+  "metadata_donor_records": 167,
+  "exact_native_lineage_records": 163,
+  "unique_native_SHA": 139,
+  "unresolved": 4,
+  "proof_scope": "Literal pointer normalization resolves historical v1 synthetic field names; original v1 preserved locally, never final proof. Lineage is not body approval.",
+  "accepted_sources": [
+    {
+      "candidate_id": "KIM-C0125",
+      "target_actual_uuid": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "source_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "source_media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+      "source_original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "byte_size": 1472892,
+      "native_technical": {
+        "sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+        "byte_size": 1472892,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "historical_proof_hashes": [
+        {
+          "original_file_sha256": "b46139406dea47b1f4d90a66f7af3b18d7f137bb1c6cf89c4282cc63d6dc539c",
+          "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+          "proof_fields_sha256": "c22c937b7991f925d50b89c4cf66abc48c9522ac2c321b5346bd000948562e66"
+        }
+      ]
+    },
+    {
+      "candidate_id": "KIM-C0150",
+      "target_actual_uuid": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "source_item_id": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+      "source_media_id": "d77278c1-f5c6-51ca-af6f-7da649e35b36",
+      "source_original_sha256": "823071423a829e19b127a55096416a3b007a4bc32360f7e4833e1e4bca3e8aad",
+      "byte_size": 881041,
+      "native_technical": {
+        "sha256": "823071423a829e19b127a55096416a3b007a4bc32360f7e4833e1e4bca3e8aad",
+        "byte_size": 881041,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "historical_proof_hashes": [
+        {
+          "original_file_sha256": "ac46a6258a333540e0dfc2019ef88ea8e819d18a16b907951ff9b54d8d013f58",
+          "proof_kind": "RETAINED_RAW_MEDIA_RECORD",
+          "proof_fields_sha256": "5df4a7e757a6485dacfc4ee17fb1eabeb3190539c21ac5ddcd9acb41686d0114"
+        }
+      ]
+    },
+    {
+      "candidate_id": "KIM-C0141",
+      "target_actual_uuid": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "source_item_id": "4b3f9308-e260-4828-b3f2-05ce70c64b44",
+      "source_media_id": "1f24cbc3-c06a-5709-abb6-d8f520745782",
+      "source_original_sha256": "fe65110317c2339583f3e0b9566700cdcb319bb2c24eb16cc01e02c8c5914f36",
+      "byte_size": 1453238,
+      "native_technical": {
+        "sha256": "fe65110317c2339583f3e0b9566700cdcb319bb2c24eb16cc01e02c8c5914f36",
+        "byte_size": 1453238,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "historical_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": "RETAINED_RAW_MEDIA_RECORD",
+          "proof_fields_sha256": "bf2cd348ea8231e4c2177cbe1b58928480a8155eee094fb06e77bb754f67be20"
+        }
+      ]
+    }
+  ]
+}

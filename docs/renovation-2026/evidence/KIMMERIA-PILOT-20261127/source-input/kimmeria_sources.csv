@@ -1,0 +1,32 @@
+﻿source_id,source_name,source_type,url,coverage,observation_count,note
+MCH,ModelCarsHeritage,RETAIL_CATALOGUE,https://www.modelcarsheritage.ru/model/kimmeriya-kimmeria.php,FULL_VISIBLE_LIST,37,Catalog list of ~31 Kimmeria 1:43 rows with displayed article strings; labels not confirmed by factory packaging
+MC1,Model-Car,RETAIL_CATALOGUE,https://model-car.ru/catalog/builders/kimmeria/,PAGE_1_OF_8,20,First product page (20 listings); kim/KIM vendor codes are not maker-authenticated
+MC4,Model-Car,RETAIL_CATALOGUE,https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4,PAGE_4_OF_8_OLDER_CACHE,20,"Historical cached fourth product page (20 listings), most without codes"
+BECHET,Бечетъ,BACKGROUND,https://bechet.su/statty/kimmeriya/,ARTICLE_ONLY,0,"History of workshop, galvanoplasty, bespoke models; not exhaustive model register"
+FORMULA143,Formula143,BACKGROUND,https://formula143.org/brands/kimmeria/,BRAND_NOTE_ONLY,0,"Historical overview, resin-model characterization that differs from galvanoplasty descriptions"
+DANIEL_BECK,Daniel Beck model collection,BACKGROUND,https://modelcars.mbeck.ch/model.php?id=UA&image=aflag_UA.gif&lang=e&mode=tour&num=0&type=welt,BACKGROUND_ONLY,0,"Independent background on Ukraine 1:43 handbuilt workshops including Techno Exclusive/Kimmeria, Vector, Kherson"
+RITMONEXX,Ritmonexx,COVERAGE_ONLY,https://ritmonexx.ru/manufacturer/kimmeriya-13,ARCHIVE_COUNT_ONLY,0,"Brand listing advertises archive of 202 items, but individual rows were not retrieved and are NOT counted as candidates"
+RADIATOR,Radiator,OUT_OF_SCOPE_REFERENCE,https://radiator.ks.ua/ru/brand/id/108/mashtab/4,NOT_COLLECTED_1_24,0,Kimmeria 1:24 merchandise exists; outside the 1:43 candidate registry
+MK24,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/24/,SELECTED_ROWS_FROM_PAGE,1,Archived page 24 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK25,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/25/,SELECTED_ROWS_FROM_PAGE,6,Archived page 25 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK32,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/32/,SELECTED_ROWS_FROM_PAGE,1,Archived page 32 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK34,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/34/,SELECTED_ROWS_FROM_PAGE,3,Archived page 34 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK40,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/40/,SELECTED_ROWS_FROM_PAGE,1,Archived page 40 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK43,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/43/,SELECTED_ROWS_FROM_PAGE,5,Archived page 43 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK58,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/58/,SELECTED_ROWS_FROM_PAGE,8,Archived page 58 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK60,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/60/,SELECTED_ROWS_FROM_PAGE,1,Archived page 60 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK71,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/71/,SELECTED_ROWS_FROM_PAGE,1,Archived page 71 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK75,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/75/,SELECTED_ROWS_FROM_PAGE,3,Archived page 75 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK92,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/92/,SELECTED_ROWS_FROM_PAGE,1,Archived page 92 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK93,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/93/,SELECTED_ROWS_FROM_PAGE,3,Archived page 93 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK95,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/95/,SELECTED_ROWS_FROM_PAGE,5,Archived page 95 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK97,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/97/,SELECTED_ROWS_FROM_PAGE,4,Archived page 97 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK101,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/101/,SELECTED_ROWS_FROM_PAGE,11,Archived page 101 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK103,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/103/,SELECTED_ROWS_FROM_PAGE,1,Archived page 103 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MK106,Mini-Koleso,RETAIL_ARCHIVE,https://www.mini-koleso.ru/catalog/27/106/,SELECTED_ROWS_FROM_PAGE,7,Archived page 106 includes Kimmeria products among other brands; only Kimmeria lines manually extracted
+MS18,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/250/18/,SELECTED_ROWS_FROM_PAGE,3,"Service vehicle category archive page 18, select Kimmeria items only"
+MS25,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/250/25/,SELECTED_ROWS_FROM_PAGE,2,"Service vehicle category archive page 25, select Kimmeria items only"
+MS71,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/250/71/,SELECTED_ROWS_FROM_PAGE,7,"Service vehicle category archive page 71, select Kimmeria items only"
+MS83,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/250/83/,SELECTED_ROWS_FROM_PAGE,1,"Service vehicle category archive page 83, select Kimmeria items only"
+MS104,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/250/104/,SELECTED_ROWS_FROM_PAGE,1,"Service vehicle category archive page 104, select Kimmeria items only"
+MG130,Mini-Koleso,RETAIL_CATEGORY,https://www.mini-koleso.ru/catalog/21/130/,SELECTED_ROWS_FROM_PAGE,1,Truck category page with additional Kimmeria listing

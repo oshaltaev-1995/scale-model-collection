@@ -1,0 +1,2655 @@
+{
+  "source_review_sha256": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+  "rows": [
+    {
+      "candidate_id": "KIM-C0014",
+      "target_actual_uuid": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. GenericMCH MAZ200 hypothesis narrowed to the actual currentblueflatbed; no historicalcolour catalogue inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MCH",
+        "original_observation_ids": "KIM-O0014",
+        "original_source_urls": "https://www.modelcarsheritage.ru/model/kimmeriya-kimmeria.php",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_7",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=7",
+          "listing_html_sha256": "5253b5276a3b1e4864bbd6d15b5d37e0fd63e8ecdb41694fc0b5b50b77fcefa5",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_200_onboard_blue_kimmeri/",
+          "title": "1:43 Маз 200 бортовой (голубой)",
+          "description": "Киммерия",
+          "merchant_code_raw": null,
+          "listing_image_url": "https://model-car.ru/upload/iblock/079/0799dd2ad8393efa39aa736ccc212c87.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0014",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_200_onboard_blue_kimmeri/",
+            "source_listing_html_sha256": "5253b5276a3b1e4864bbd6d15b5d37e0fd63e8ecdb41694fc0b5b50b77fcefa5",
+            "image_url": "https://model-car.ru/upload/iblock/079/0799dd2ad8393efa39aa736ccc212c87.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:47.706390+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0014-3dc56ae6ad1f.native",
+            "sha256": "577222fb5b47154f6f26569754f6049e1a1c2c19322f2252579d93f4eaab89d1",
+            "status": 200,
+            "bytes": 46266,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0052",
+      "target_actual_uuid": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MK43",
+        "original_observation_ids": "KIM-O0052",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/43/",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_8",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=8",
+          "listing_html_sha256": "a646c7bb74622a0db37957e87ad2cf695664182afdb4bfe1e7dffc2e1c7d0b39",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/nami_012_parovoy_gruzovik_na_shassi_yaaz_200/",
+          "title": "1:43 НАМИ-012 паровой грузовик на шасси ЯАЗ-200",
+          "description": "Киммерия / kim020",
+          "merchant_code_raw": "kim020",
+          "listing_image_url": "https://model-car.ru/upload/iblock/f33/f33825a1b6217cb073838317dd1c8726.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0052",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/nami_012_parovoy_gruzovik_na_shassi_yaaz_200/",
+            "source_listing_html_sha256": "a646c7bb74622a0db37957e87ad2cf695664182afdb4bfe1e7dffc2e1c7d0b39",
+            "image_url": "https://model-car.ru/upload/iblock/f33/f33825a1b6217cb073838317dd1c8726.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.271889+00:00",
+            "dimensions": [
+              1024,
+              682
+            ],
+            "path": "normal-source-facts-only/KIM-C0052-9e03aed607f5.native",
+            "sha256": "e62de37390138450f7040376be03e0633683b6675fd3c146f0822799da801c80",
+            "status": 200,
+            "bytes": 113006,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0063",
+      "target_actual_uuid": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. OnlyZIL130firebody is asserted; old63A subtype remains an unprovedrawclaim.",
+      "factual_evidence": {
+        "original_source_ids": "MK60;MS71",
+        "original_observation_ids": "KIM-O0063;KIM-O0106",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/60/;https://www.mini-koleso.ru/catalog/250/71/",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_5",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=5",
+          "listing_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_firefighter_tank_ac_30/",
+          "title": "1:43 ZiЛ 130 Пожарный цистерна АЦ-30",
+          "description": "Киммерия",
+          "merchant_code_raw": null,
+          "listing_image_url": "https://model-car.ru/upload/iblock/92d/92d1cd8b502d1ac9cca75b6cd0aedac5.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0063",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_firefighter_tank_ac_30/",
+            "source_listing_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+            "image_url": "https://model-car.ru/upload/iblock/92d/92d1cd8b502d1ac9cca75b6cd0aedac5.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.329335+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0063-f8ce8d721882.native",
+            "sha256": "d0177e011109ccfa5b77cc6e79ce938dea530e4fdc8a19cfe33b51906bfe81a7",
+            "status": 200,
+            "bytes": 128948,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0068",
+      "target_actual_uuid": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. Root FULL adopted correction: actual/currentUral55571ADPT vsrawMiniKolesoKrAZ55571. Originalclaim preserved; no imaginedKrAZrelease.",
+      "factual_evidence": {
+        "original_source_ids": "MK92",
+        "original_observation_ids": "KIM-O0068",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/92/",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_6",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=6",
+          "listing_html_sha256": "5c4bc64353a11b26ca02bd6ffe2c05a87c1a62b88bb0cfcbb58ed699f95791d1",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/ural_55571_car_diagnostic_fire_equipment_adpt_55571_my/",
+          "title": "1:43 Уральский грузовик  55571 Автомобиль диагностики пожарной техники АДПТ (55571)-031МИ",
+          "description": "Киммерия",
+          "merchant_code_raw": null,
+          "listing_image_url": "https://model-car.ru/upload/iblock/125/1257c1c88f80bc803be7a1e5d223302d.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0068",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ural_55571_car_diagnostic_fire_equipment_adpt_55571_my/",
+            "source_listing_html_sha256": "5c4bc64353a11b26ca02bd6ffe2c05a87c1a62b88bb0cfcbb58ed699f95791d1",
+            "image_url": "https://model-car.ru/upload/iblock/125/1257c1c88f80bc803be7a1e5d223302d.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.572422+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0068-99d5971f2431.native",
+            "sha256": "8f7a91be0d5b0f1b4b9b615ff991120ce343e155f45596611d9a561d5a36f9bc",
+            "status": 200,
+            "bytes": 56717,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0070",
+      "target_actual_uuid": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. Currentused/discountspecimen supports the ordinaryconditionerbody only. uzkim031 remains excludedconditioncode, not a newissue/article.",
+      "factual_evidence": {
+        "original_source_ids": "MK93",
+        "original_observation_ids": "KIM-O0070",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/93/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/utsenka_sm_opisanie_maz_500_konditsioner_aeroflot/",
+          "title": "1:43 УЦЕНКА! (См. Описание!) МАЗ 500 кондиционер \"Аэрофлот\"",
+          "description": "Киммерия / uzkim031",
+          "merchant_code_raw": "uzkim031",
+          "listing_image_url": "https://model-car.ru/upload/iblock/704/7046b630ccc1d2097a1e1681846ab2d7.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0070",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/utsenka_sm_opisanie_maz_500_konditsioner_aeroflot/",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/iblock/704/7046b630ccc1d2097a1e1681846ab2d7.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.641321+00:00",
+            "dimensions": [
+              170,
+              113
+            ],
+            "path": "normal-source-facts-only/KIM-C0070-7af3fd0bc6bd.native",
+            "sha256": "f2da2640d6a52ee0f170ed5346b8bb78dbdcd877f7a47d5b9a86fc9de9f0b4fa",
+            "status": 200,
+            "bytes": 7548,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0085",
+      "target_actual_uuid": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. Currentsource directlyidentifiesTLF15; olderTLFgenericwording retained without factoryarticlepromotion.",
+      "factual_evidence": {
+        "original_source_ids": "MK101",
+        "original_observation_ids": "KIM-O0085",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/101/",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_5",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=5",
+          "listing_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zis_150_tlf_15/",
+          "title": "1:43 Зис 150 TLF-15",
+          "description": "Киммерия",
+          "merchant_code_raw": null,
+          "listing_image_url": "https://model-car.ru/upload/iblock/a6f/a6fa03853f69c9f055b6c7f28982ef96.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0085",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zis_150_tlf_15/",
+            "source_listing_html_sha256": "b9a649fe20ef43ad5637bf25eb74893a7466876bbad77c6469f041614d302827",
+            "image_url": "https://model-car.ru/upload/iblock/a6f/a6fa03853f69c9f055b6c7f28982ef96.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.846830+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0085-a96ecc5fe0f4.native",
+            "sha256": "40a3715a6b90aa3b6b822a3b9e33dd70f3dc0c0833d0baa726d9943fec7f70d7",
+            "status": 200,
+            "bytes": 110942,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0095",
+      "target_actual_uuid": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred. Root FULL adopted narrowZIL4333firevehicle, omitting contradictory2.5-30/2.5-40/volumeindexes.",
+      "factual_evidence": {
+        "original_source_ids": "MK106",
+        "original_observation_ids": "KIM-O0095",
+        "original_source_urls": "https://www.mini-koleso.ru/catalog/27/106/",
+        "current_observed_product": {
+          "source_id": "MC_CURRENT_2",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=2&set_filter=y",
+          "listing_html_sha256": "83971634c349bb9e2d0465a60bda4853ef37e3ed15dfb4b7891aa78c210a5bfc",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4330_ac_2_5_40/",
+          "title": "1:43 ЗиЛ 4333 АЦ 2,5-30",
+          "description": "Киммерия",
+          "merchant_code_raw": null,
+          "listing_image_url": "https://model-car.ru/upload/iblock/7a8/7a818858186e5ced1adbdbabeb5887dc.jpg"
+        },
+        "direct_product_capture": null,
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0095",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4330_ac_2_5_40/",
+            "source_listing_html_sha256": "83971634c349bb9e2d0465a60bda4853ef37e3ed15dfb4b7891aa78c210a5bfc",
+            "image_url": "https://model-car.ru/upload/iblock/7a8/7a818858186e5ced1adbdbabeb5887dc.jpg",
+            "role": "CURRENT_EXPLICIT_KIMMERIA_1_43_LISTING_PHOTOGRAPH_NOT_INDIVIDUAL_PAGE_PROOF",
+            "at_utc": "2026-11-27T20:16:48.853085+00:00",
+            "dimensions": [
+              700,
+              525
+            ],
+            "path": "normal-source-facts-only/KIM-C0095-bf9793954f91.native",
+            "sha256": "fe4e988902ad51aa67539199f21af8a2d8fbda173b906f97985b1e027beff5b9",
+            "status": 200,
+            "bytes": 48630,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "CURRENT_PHYSICAL_COUNTERPART_PROPOSAL_REQUIRES_IDENTITY_REVIEW"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0107",
+      "target_actual_uuid": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4334_kung_military/",
+        "html_path": "hold-research/KIM-C0107-retry.html",
+        "html_sha256": "d2fb495330787d76ae51270af4be3c7cd1ebb29b0d9a92dce991d1b1efb38e70",
+        "current_h1": [
+          "ZiЛ 4334 кунг военный"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/272/800_533_10f21af4af7a050b36c8dbcbe5151bda2/272197f96bd2d172a0a6a4f0f9a898af.jpg",
+            "source_html_sha256": "d2fb495330787d76ae51270af4be3c7cd1ebb29b0d9a92dce991d1b1efb38e70",
+            "path": "hold-research/KIM-C0107-ADD-PHOTO01.native",
+            "sha256": "7fad3ee536d03014418504d7236e46af8524f4872b608215bba524993f8bb943",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 46377,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/23b/800_533_10f21af4af7a050b36c8dbcbe5151bda2/23b12bf40a89809a5671388ef63bb834.jpg",
+            "source_html_sha256": "d2fb495330787d76ae51270af4be3c7cd1ebb29b0d9a92dce991d1b1efb38e70",
+            "path": "hold-research/KIM-C0107-ADD-PHOTO02.native",
+            "sha256": "e453184a0d3e05bfa80008237738ba8f689e4665ae69310dbf03c23144205952",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 40552,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Closed tall box, side window/door and roof stowage on three-axle military chassis. The current page says military KUNG; field-kitchen equipment is not established."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0113",
+      "target_actual_uuid": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC1",
+        "original_observation_ids": "KIM-O0115",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+          "title": "1:43 IFA W-50 2-х кабинный",
+          "description": "Киммерия / kim049",
+          "merchant_code_raw": "kim049",
+          "listing_image_url": "https://model-car.ru/upload/iblock/027/0275ec8818cb92ae2a0784b13ec3a0af.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0113",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+          "at_utc": "2026-11-27T20:16:41.908870+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0113-detail.html",
+          "sha256": "9ed7359878b2afc170a4beb2d73b43a9799598cf910c66aeaf0167aac7704c39",
+          "h1": [
+            "IFA W-50 2-х кабинный"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/4f2/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/4f277f2d2a79da9c624e76adbd938d72.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/bff/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/bffefa8f86ac0fa15c63b018f0856bac.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/f68/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/f68953980f16a263268c1e647923fe9e.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/de8/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/de8077603ab6d4e035bdcd460922710e.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/cfb/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/cfb2b9c695ce20e315606f21cfeab2d1.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0113",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+            "source_html_sha256": "9ed7359878b2afc170a4beb2d73b43a9799598cf910c66aeaf0167aac7704c39",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/4f2/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/4f277f2d2a79da9c624e76adbd938d72.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:49.485328+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0113-1ee268c324f2.native",
+            "sha256": "73911643633c7573dbe0209792b014e1b77e5d870499be10b1c5de3ac6b52870",
+            "status": 200,
+            "bytes": 47758,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0113",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/ifa_w_50_2_cabin/",
+            "source_html_sha256": "9ed7359878b2afc170a4beb2d73b43a9799598cf910c66aeaf0167aac7704c39",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/bff/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/bffefa8f86ac0fa15c63b018f0856bac.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:49.493235+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0113-3d660404f130.native",
+            "sha256": "5442c23a0ba62f0408c4c2d8a288bc860b9da40400285ba40bbca549e22fd5b1",
+            "status": 200,
+            "bytes": 48841,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0114",
+      "target_actual_uuid": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC1",
+        "original_observation_ids": "KIM-O0116",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+          "title": "1:43 Ликинский автобус 5256, бело-зеленый",
+          "description": "Киммерия / kim052",
+          "merchant_code_raw": "kim052",
+          "listing_image_url": "https://model-car.ru/upload/iblock/bfa/nzuorjedsp29p025i7dsjz88hqi1t296.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0114",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+          "at_utc": "2026-11-27T20:16:42.791997+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0114-detail.html",
+          "sha256": "a64f5131bb3b24f68152a6dd850188cd1031725d08b2bd481a528365a857896b",
+          "h1": [
+            "Ликинский автобус 5256, бело-зеленый"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/565/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/vugipgmqj3mr9savanw6xz783oyxr8z4.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/8a2/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/e9r8wl0bbdnpnwftgxc77zmirhdfv0p4.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/129/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/tn6ovca81fqgb8er528b6plzwi4ahp1p.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/dca/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/7bqox9f9wasey1epralhtdv2kgsldlrz.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0114",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+            "source_html_sha256": "a64f5131bb3b24f68152a6dd850188cd1031725d08b2bd481a528365a857896b",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/565/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/vugipgmqj3mr9savanw6xz783oyxr8z4.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:49.801792+00:00",
+            "dimensions": [
+              1024,
+              683
+            ],
+            "path": "normal-source-facts-only/KIM-C0114-8ea78ebd57a4.native",
+            "sha256": "8ca30d85245d5db08b7e9985dd5beca06b88dcaf795f70fde8d6f26208c3e011",
+            "status": 200,
+            "bytes": 57593,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0114",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/likinskiy_avtobus_5256_belo_zelenyy/",
+            "source_html_sha256": "a64f5131bb3b24f68152a6dd850188cd1031725d08b2bd481a528365a857896b",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/8a2/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/e9r8wl0bbdnpnwftgxc77zmirhdfv0p4.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:49.801907+00:00",
+            "dimensions": [
+              1024,
+              683
+            ],
+            "path": "normal-source-facts-only/KIM-C0114-0ce8e57d6c95.native",
+            "sha256": "b92cb46bea53c6d774bb78842bd7e8f65a37d027c24fc40748fee8f3ccdde199",
+            "status": 200,
+            "bytes": 52892,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0115",
+      "target_actual_uuid": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC1",
+        "original_observation_ids": "KIM-O0117",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+          "title": "1:43 ЯАЗ 222 самосвал (песочный/серый)",
+          "description": "Киммерия / kim031",
+          "merchant_code_raw": "kim031",
+          "listing_image_url": "https://model-car.ru/upload/iblock/078/078d3cb0f2335a9817e4bc715deea6a3.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0115",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+          "at_utc": "2026-11-27T20:16:43.503100+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0115-detail.html",
+          "sha256": "50aa61097729c5c3c2323106e80a0c3edbb0da11010ecde541112452b000d5a4",
+          "h1": [
+            "ЯАЗ 222 самосвал (песочный/серый)"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/e97/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/e974b956582b728cbeaedf9efa6c2d4f.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/383/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/383544475901874e6e99743e9056e074.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/640/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/6405dd50723582e745018bd56305a5f6.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/8fa/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/8fa82327fe58bd897582ddaaab8b26ce.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/0c7/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/0c77bec46674ca561fa6130efebc0f56.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0115",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+            "source_html_sha256": "50aa61097729c5c3c2323106e80a0c3edbb0da11010ecde541112452b000d5a4",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/e97/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/e974b956582b728cbeaedf9efa6c2d4f.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.076788+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0115-227baad5d43e.native",
+            "sha256": "93145f6d0e220487bfdc774fe5147b87c7c72e89dcd9a177ae9f960fd3bcc2a5",
+            "status": 200,
+            "bytes": 46661,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0115",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/yaaz_222_samosval_pesochnyy_seryy/",
+            "source_html_sha256": "50aa61097729c5c3c2323106e80a0c3edbb0da11010ecde541112452b000d5a4",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/383/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/383544475901874e6e99743e9056e074.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.091922+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0115-914c69669329.native",
+            "sha256": "7515a0a555d089cc88c4c78afb9695b6add458e617b4e30da5dc9b13a8525354",
+            "status": 200,
+            "bytes": 43467,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0116",
+      "target_actual_uuid": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC1",
+        "original_observation_ids": "KIM-O0118",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+          "title": "1:43 Маз 205 самосвал со щебнем на ж/д (виньетка)",
+          "description": "Киммерия / kim030",
+          "merchant_code_raw": "kim030",
+          "listing_image_url": "https://model-car.ru/upload/iblock/005/0054a7186d854328f4950249cdbffcee.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0116",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+          "at_utc": "2026-11-27T20:16:44.207226+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0116-detail.html",
+          "sha256": "728e1a14335549b4aa3accc7084ec658998f896cde610fa803a95edc5b756271",
+          "h1": [
+            "Маз 205 самосвал со щебнем на ж/д (виньетка)"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/a52/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/a528f188027258ad3f8570a4a409e9a6.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/8bc/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/8bc53df3cbc4d3555dbc2ed197bcb9d2.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/e89/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/e89d1573065cad5e9571097afaf09467.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/650/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/650f23368713188ef39ea5b4b668036d.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/b2b/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/b2bcffe37a91714298ead719cf6f6403.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/8b1/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/8b14eb47b2c8f266074967a50ea20755.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0116",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+            "source_html_sha256": "728e1a14335549b4aa3accc7084ec658998f896cde610fa803a95edc5b756271",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/a52/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/a528f188027258ad3f8570a4a409e9a6.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.370562+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0116-6a2433c6667c.native",
+            "sha256": "22371e5fd522a8c11ce777813e5eabaf3dbbb8f606d94ac0c81138366d283731",
+            "status": 200,
+            "bytes": 80887,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0116",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/maz_205_samosval_so_shchebnem_na_zh_d_vinetka/",
+            "source_html_sha256": "728e1a14335549b4aa3accc7084ec658998f896cde610fa803a95edc5b756271",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/8bc/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/8bc53df3cbc4d3555dbc2ed197bcb9d2.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.387006+00:00",
+            "dimensions": [
+              1020,
+              680
+            ],
+            "path": "normal-source-facts-only/KIM-C0116-ca4b85d12fda.native",
+            "sha256": "ec74a2756b2e08f43e0675ea1edcadc2b10de1aa657b8cb6be7bb60609330e34",
+            "status": 200,
+            "bytes": 55572,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0117",
+      "target_actual_uuid": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_258_b1_s_p_p_tz_22_aeroport_vnukovo/",
+        "html_path": "hold-research/KIM-C0117.html",
+        "html_sha256": "78f73c8cd5627207597b0b77ab214a4ddba8d7069aaf6a6398ead0ec47747459",
+        "current_h1": [
+          "КрАЗ 258 Б1 с п/п ТЗ-22 Аэропорт Внуково"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/3f3/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/3f3e300bdee070372fc60025e3608f30.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "78f73c8cd5627207597b0b77ab214a4ddba8d7069aaf6a6398ead0ec47747459",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0117-PHOTO01.native",
+            "sha256": "5afe086bbd95ab71395004f1d7455501165f77ab8c1a1361ebe206058d760fc6",
+            "bytes": 51586,
+            "dimensions": [
+              1020,
+              680
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/083/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/0834180bda1c47dc41cebec401ff8533.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "78f73c8cd5627207597b0b77ab214a4ddba8d7069aaf6a6398ead0ec47747459",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0117-PHOTO02.native",
+            "sha256": "14108bf43a601c5e20102eefbbe4e9a011bfeda059736dd59226e461753b03f8",
+            "bytes": 65284,
+            "dimensions": [
+              1020,
+              680
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "One photographed coupled tractor and two-axle tank semitrailer, with Vnukovo lettering. This proves a listed complete configuration, not a factory single-box set."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0118",
+      "target_actual_uuid": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC1",
+        "original_observation_ids": "KIM-O0121",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/",
+        "current_observed_product": {
+          "source_id": "MC1",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/",
+          "listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+          "title": "1:43 ЗиЛ-131 Мусоровоз",
+          "description": "Киммерия / KIM030",
+          "merchant_code_raw": "KIM030",
+          "listing_image_url": "https://model-car.ru/upload/iblock/4a4/4a4fc4d03b39bdc274a68e3ebe697c87.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0118",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+          "at_utc": "2026-11-27T20:16:44.917049+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0118-detail.html",
+          "sha256": "2ce365ce1e5929a5afff93e5333cf5481d1b8ad3d32be4016f7b9ee0129d2265",
+          "h1": [
+            "ЗиЛ-131 Мусоровоз"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/595/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/5955358cf73f0ab430012ceb84d81d6f.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/968/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/968cf7ac01f07096d2e286b614d07a3d.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/9b3/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/9b36011bfe3ea20394a01872f4d2c9ab.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0118",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+            "source_html_sha256": "2ce365ce1e5929a5afff93e5333cf5481d1b8ad3d32be4016f7b9ee0129d2265",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/595/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/5955358cf73f0ab430012ceb84d81d6f.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.648264+00:00",
+            "dimensions": [
+              1024,
+              682
+            ],
+            "path": "normal-source-facts-only/KIM-C0118-509ac115ae81.native",
+            "sha256": "a6290e6c18eb8c3d7d15eb92570eb1ba91b9b9484a04ea2682a43c35091f6f75",
+            "status": 200,
+            "bytes": 52263,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0118",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_musorovoz/",
+            "source_html_sha256": "2ce365ce1e5929a5afff93e5333cf5481d1b8ad3d32be4016f7b9ee0129d2265",
+            "source_listing_html_sha256": "6763bfc497ad10045bbb90461dc5e257c2e03e22163bca20523ac3a96a8d2505",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/968/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/968cf7ac01f07096d2e286b614d07a3d.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.656826+00:00",
+            "dimensions": [
+              1024,
+              683
+            ],
+            "path": "normal-source-facts-only/KIM-C0118-f825fb313454.native",
+            "sha256": "6c702a0dd3f20b4a235d284794ea7924d3b6a815993399d37edb9ba6e20da1b7",
+            "status": 200,
+            "bytes": 54036,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0119",
+      "target_actual_uuid": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_tower_vehicle_vk_23/",
+        "html_path": "hold-research/KIM-C0119.html",
+        "html_sha256": "305c4798bf906137b0554367e57f625ee1e382c6b52709dd06a9aaaba7a12b10",
+        "current_h1": [
+          "ЗиЛ 157 автовышка ВК-23"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/d88/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/d881dc7b12e5bf2168fb3408f7691226.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "305c4798bf906137b0554367e57f625ee1e382c6b52709dd06a9aaaba7a12b10",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0119-PHOTO01.native",
+            "sha256": "701faf933ac6385a693f468fff5965ae9a6a9b12ff1a2f75f03ecd7f9b1fc488",
+            "bytes": 46518,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/678/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/678d7f038a0e6267979a716c8d3db51d.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "305c4798bf906137b0554367e57f625ee1e382c6b52709dd06a9aaaba7a12b10",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0119-PHOTO02.native",
+            "sha256": "4c052886864461968c890debaf49bb200cf25272270405bea41dde8386eb143a",
+            "bytes": 52399,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Long tubular aerial-platform structure with basket over an open three-axle truck bed. Current title VK-23 is retained; unverified VI-23 peer is not a second model."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0120",
+      "target_actual_uuid": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/yaz_210_prm_33/",
+        "html_path": "hold-research/KIM-C0120.html",
+        "html_sha256": "ef4059f5f013be11c0d707903b96038eb23e2fa7417502480dc6bb866d2bf019",
+        "current_h1": [
+          "ЯаЗ-210 ПРМ-33"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/921/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/92163e00d41ac070fef8e504e3309aca.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "ef4059f5f013be11c0d707903b96038eb23e2fa7417502480dc6bb866d2bf019",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0120-PHOTO01.native",
+            "sha256": "d60f872e4cd0e692cbdf73d708bc3df5e01da59be7e4f62a9d9eba8e22ae7b56",
+            "bytes": 47256,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/983/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/983c89ad373f58550241621b86aa06cf.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "ef4059f5f013be11c0d707903b96038eb23e2fa7417502480dc6bb866d2bf019",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0120-PHOTO02.native",
+            "sha256": "4cada3df81780ab812e30245e6143377e00663890c029493484f4df5332f8284",
+            "bytes": 45118,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Three-axle bonneted truck with tall enclosed equipment body, upper windows and side compartments. No unproved expansion of PRM is added."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0121",
+      "target_actual_uuid": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/saviem_renault_sg_4_2_kabinnyj_tent/",
+        "html_path": "hold-research/KIM-C0121.html",
+        "html_sha256": "b90852f2867dcb3da865f5045f8bc88ea4e00623d664de9c0d4c2aacf035ca1c",
+        "current_h1": [
+          "Saviem Renault SG 4 2-х кабинный (тент)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/a54/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/a5428f13fb39a4804a0646758ec6912f.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "b90852f2867dcb3da865f5045f8bc88ea4e00623d664de9c0d4c2aacf035ca1c",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0121-PHOTO01.native",
+            "sha256": "ae81e51b01deeda0d4ea04075f15ed50a83295caa37c362e83ab841607d56427",
+            "bytes": 33663,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/946/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/94697e459928e62bf79995ba68e8dd40.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "b90852f2867dcb3da865f5045f8bc88ea4e00623d664de9c0d4c2aacf035ca1c",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0121-PHOTO02.native",
+            "sha256": "48f2d1fe241feed8889abc46fa8a3205f526c7f9ca79d0d1e3fe734931530a58",
+            "bytes": 32509,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Cabover crew/double cab followed by covered cargo body; finished miniature visible from two angles."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0122",
+      "target_actual_uuid": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/5270_suburban_volzanin/",
+        "html_path": "hold-research/KIM-C0122.html",
+        "html_sha256": "f6f43b2ebbd380bfd49cb22de9153bd727d56c63dc64f39141364a3c34eddd5e",
+        "current_h1": [
+          "Волжанин 5270 пригородный"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/4f4/650_488_136b174b1950555a638f5e8daf8b3a351/4f4e981c80034cfd9ff9c8cafa1adeb5.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "f6f43b2ebbd380bfd49cb22de9153bd727d56c63dc64f39141364a3c34eddd5e",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0122-PHOTO01.native",
+            "sha256": "1f9aa64630a8cf9017ca006a770130afd5808c0eb0f34b27d146ad400e49c8bb",
+            "bytes": 35956,
+            "dimensions": [
+              650,
+              488
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "White/black complete single-deck bus; current source calls it suburban. No Saint Petersburg operation/geography assertion is added."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0123",
+      "target_actual_uuid": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_truck_compressor/",
+        "html_path": "hold-research/KIM-C0123.html",
+        "html_sha256": "d4e45ba74a8abf694fc84e2629ced3baa9cee4973edc9e9a17c165d6ccae94fb",
+        "current_h1": [
+          "Зил 130 аварийный грузовик с компрессором"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/acf/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/acfd39a0e1a75e2af9ae5dfd27bff997.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "d4e45ba74a8abf694fc84e2629ced3baa9cee4973edc9e9a17c165d6ccae94fb",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0123-PHOTO01.native",
+            "sha256": "77a0dbf3990edc5bc7c3541bce3e35193a23bbd54765f2fa18a0c0dfe7a240e9",
+            "bytes": 38270,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/e7d/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/e7d353588c4fe4ff9cea0a3fec700028.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "d4e45ba74a8abf694fc84e2629ced3baa9cee4973edc9e9a17c165d6ccae94fb",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0123-PHOTO02.native",
+            "sha256": "ee80f35de29625cc537155b1f5ae60690991e7aa6f679d4c315418b5abe113f6",
+            "bytes": 42362,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Yellow/red open platform with compressor-like equipment, hoses, racks and tubes. A separate lifting-boom variant is not established by these views."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0124",
+      "target_actual_uuid": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_to_502/",
+        "html_path": "hold-research/KIM-C0124.html",
+        "html_sha256": "1ca89fcd5b1d18188e09718ea89b6a9fb8f2ab7d6caf332b7447e7022751e802",
+        "current_h1": [
+          "ЗиЛ-130 КО-502"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/6d3/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/6d3c5f5a78656811015fdacfb76fcff5.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "1ca89fcd5b1d18188e09718ea89b6a9fb8f2ab7d6caf332b7447e7022751e802",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0124-PHOTO01.native",
+            "sha256": "fa2cbc60a2c060e692d4adf88ac254be817d3da4cedee599f370c8c0e7b3ebc1",
+            "bytes": 36249,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/f46/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/f4606d7acd1bf68772eb529e4cb30905.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "1ca89fcd5b1d18188e09718ea89b6a9fb8f2ab7d6caf332b7447e7022751e802",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0124-PHOTO02.native",
+            "sha256": "3d9e7b4d47b65dd5d120e6b85c969edea59cdd347bdfeb6842caab88ca9f535f",
+            "bytes": 35721,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Blue/grey tank body and rear hose reel. Current KO-502 designation retained without guessing tank contents or a more detailed service."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0125",
+      "target_actual_uuid": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_51_gray/",
+        "html_path": "hold-research/KIM-C0125.html",
+        "html_sha256": "030e689853caf927cdf80ecc82598774ffb5331cccf730004d7c444b39100536",
+        "current_h1": [
+          "Ким 10-51 (Серый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/73b/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/73ba416350116b8412f28a47dea05f60.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "030e689853caf927cdf80ecc82598774ffb5331cccf730004d7c444b39100536",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0125-PHOTO01.native",
+            "sha256": "adfafaf14c52e41a721cecc5a0538171cc525ead5784d4ccd2de68c5b4996a23",
+            "bytes": 28239,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/ba9/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/ba928c2eb0106c2de33f7a4bb5657de2.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "030e689853caf927cdf80ecc82598774ffb5331cccf730004d7c444b39100536",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0125-PHOTO02.native",
+            "sha256": "74ebd0818f5cf2e427391170cc4c2e60d10aabbb27c9c1697431b7d843b95bc8",
+            "bytes": 28136,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Grey two-door open convertible with folded top; actual front and rear-side views."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0126",
+      "target_actual_uuid": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/moskvitch_401_422_van/",
+        "html_path": "hold-research/KIM-C0126.html",
+        "html_sha256": "2e647d7cc8b7bb03a6e21f0815851ae4dc96986c8a44d08a2404b9c425d6ada4",
+        "current_h1": [
+          "Москвич 401-422 фургон"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/efe/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/efed53fa185407e3a2df81b2b4216e90.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "2e647d7cc8b7bb03a6e21f0815851ae4dc96986c8a44d08a2404b9c425d6ada4",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0126-PHOTO01.native",
+            "sha256": "3344252c9a1f363f0f598dd403b88cb4434e46f0c90ae2b189b8f79ae89219f2",
+            "bytes": 35033,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Enclosed delivery body with wood-style panel sides, photographed as a finished miniature."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0127",
+      "target_actual_uuid": "ffaad971-b488-473e-a47f-47605813718b",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/microcar_p_1_l_closed_gray/",
+        "html_path": "hold-research/KIM-C0127.html",
+        "html_sha256": "e02d6f5818e46590b1011601bb29f8d14438f86a0656d3989b8dff5cc78e1a19",
+        "current_h1": [
+          "Мотоколяска С-1-Л, закрытая (серый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/124/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/12430fc7268e6e9fa1220cea9a8f13a6.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e02d6f5818e46590b1011601bb29f8d14438f86a0656d3989b8dff5cc78e1a19",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0127-PHOTO01.native",
+            "sha256": "f0331993942eeee20782d1273d8878e6abd30e619f2e3b1d7b2ef6957f62ecb3",
+            "bytes": 23838,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/6ea/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/6ea93d3ccd871414681b22e57af62d35.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e02d6f5818e46590b1011601bb29f8d14438f86a0656d3989b8dff5cc78e1a19",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0127-PHOTO02.native",
+            "sha256": "25e19108b77a29a285b193f03a562a63b5486ba22aa8fa951f6be3b3124d2366",
+            "bytes": 23323,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Grey three-wheeled microcar with enclosed passenger body. Seller model label is retained without invented production years."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0128",
+      "target_actual_uuid": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133_kinosemochnaya_mosfilm/",
+        "html_path": "hold-research/KIM-C0128.html",
+        "html_sha256": "0e58c9c99b02a51e129843689421845fc49765b1f325644f736bcfa9f19a19c5",
+        "current_h1": [
+          "ЗиЛ 133 киносъемочная Мосфильм"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/4f1/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/4f1f2755d7b3751c294ae92cbd0292ca.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "0e58c9c99b02a51e129843689421845fc49765b1f325644f736bcfa9f19a19c5",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0128-PHOTO01.native",
+            "sha256": "ba1e8685b7824b1737759a0e8b02317c88411951522f854ee7ad235f2e46bdcd",
+            "bytes": 33614,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/f2d/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/f2d54f8051d625af62c19a90c030b908.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "0e58c9c99b02a51e129843689421845fc49765b1f325644f736bcfa9f19a19c5",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0128-PHOTO02.native",
+            "sha256": "d54c895563050677173b78e5895d319e9edada3887cfabd47cfed727e7fd6784",
+            "bytes": 34688,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Three-axle truck with tall film-service body and visible roof platform/large lighting equipment; Mosfilm lettering visible."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0129",
+      "target_actual_uuid": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_131_av_113/",
+        "html_path": "hold-research/KIM-C0129.html",
+        "html_sha256": "e41fa7d7c86ddf3e774d499b6b19daff04895bff8d11e00f63705913404d93f2",
+        "current_h1": [
+          "ЗиЛ 131 АВ 113"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/1ce/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/1ce11fadd1923a08320a86b88083c85e.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e41fa7d7c86ddf3e774d499b6b19daff04895bff8d11e00f63705913404d93f2",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0129-PHOTO01.native",
+            "sha256": "f04eea73a6eb654b36e39250a9a23b20634256c2ee1c43d3de220d4dd050d99c",
+            "bytes": 41027,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/440/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/440e10136960df988acdd55d37a04908.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e41fa7d7c86ddf3e774d499b6b19daff04895bff8d11e00f63705913404d93f2",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0129-PHOTO02.native",
+            "sha256": "1e9639c79c83dcdce2df78268ad54c789b34544cf4d8fcf5dcca288f8255c247",
+            "bytes": 39361,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "One coupled three-axle tractor and long red fire semitrailer; AV-113 marking readable. No extra standalone trailer card is inferred."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0130",
+      "target_actual_uuid": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_255_truck_crane_ks_3575_green/",
+        "html_path": "hold-research/KIM-C0130.html",
+        "html_sha256": "dadefebcfcf74f068201f710accea8d6372343c97c5af38703f3e8aa7731f259",
+        "current_h1": [
+          "КрАЗ 255 автокран КС-3575 (зеленый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/f92/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/f9249efa8bed58776b74935a7899b5c3.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "dadefebcfcf74f068201f710accea8d6372343c97c5af38703f3e8aa7731f259",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0130-PHOTO01.native",
+            "sha256": "cc7cdfe4a1008f0e07df129273c3caa2ef4386a740b1c835ae8fdc98a3ef1472",
+            "bytes": 41315,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/722/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/722cc0c60796f0994ffdf78971c569be.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "dadefebcfcf74f068201f710accea8d6372343c97c5af38703f3e8aa7731f259",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0130-PHOTO02.native",
+            "sha256": "1a19082853002b5740330667d8c4f46910853337f8e260a409ac1b30c01eb664",
+            "bytes": 38842,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Green three-axle heavy chassis with crane equipment; complete finished model visible."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0131",
+      "target_actual_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4331_ac_4_40/",
+        "html_path": "hold-research/KIM-C0131.html",
+        "html_sha256": "5fe9ddfac19dfeec803eda99aa9f2f7555cade3e58015bd921fea050d80623df",
+        "current_h1": [
+          "ЗиЛ 4331 АЦ 4-40"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/83c/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/83c01262f576e2b958633210b7955a79.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "5fe9ddfac19dfeec803eda99aa9f2f7555cade3e58015bd921fea050d80623df",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0131-PHOTO01.native",
+            "sha256": "0eb60e3c9077e764150dd3d88ea2231b64b1de53d731a32e666144a358db8e34",
+            "bytes": 44305,
+            "dimensions": [
+              700,
+              525
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/1fe/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/1fecb4bb427461b813034099b46d5678.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "5fe9ddfac19dfeec803eda99aa9f2f7555cade3e58015bd921fea050d80623df",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0131-PHOTO02.native",
+            "sha256": "1c6e8aff94d0714d99a46dbefeb521286b40166a4e9d18a29b7bc5bd0915a645",
+            "bytes": 45007,
+            "dimensions": [
+              700,
+              525
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Red crew-cab fire tanker with side equipment body; AC-4-40 source/visible lettering, no seller 1968 year carried into fields."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0132",
+      "target_actual_uuid": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kenworth_aero_chernyy/",
+        "html_path": "hold-research/KIM-C0132.html",
+        "html_sha256": "5453618a0367fe1ad7008eb42a6577b243e954e7731f73ed964d81fdb0ce01d2",
+        "current_h1": [
+          "Kenworth Aero (черный)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/a61/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/a61d96ebb9c68d94b3ed2789253c7b8a.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "5453618a0367fe1ad7008eb42a6577b243e954e7731f73ed964d81fdb0ce01d2",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0132-PHOTO01.native",
+            "sha256": "c649158764e284eb30aa291faa7a1e8c9637a1ee79632683f707d391ec1666c3",
+            "bytes": 32744,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/72f/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/72f55c724564df756552d232fe7de3b8.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "5453618a0367fe1ad7008eb42a6577b243e954e7731f73ed964d81fdb0ce01d2",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0132-PHOTO02.native",
+            "sha256": "5225a08ecf13b123b051379cd3ea5d02029ced132c67a0ec278b6069a5b988f0",
+            "bytes": 32807,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Black three-axle cabover tractor with raised roof. K100/Aerodyne/engine variants are not authenticated; raw Aero shorthand is audit-only."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0133",
+      "target_actual_uuid": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/ford_9000_krasnyy/",
+        "html_path": "hold-research/KIM-C0133.html",
+        "html_sha256": "7a7d8174dbf3403bce3532d2bf4c1d0912570f654fbfe6ae129d93b8b21bdf94",
+        "current_h1": [
+          "Ford 9000 (красный)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/c52/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/c52d0a91fb4c122544f9bf082e167b14.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "7a7d8174dbf3403bce3532d2bf4c1d0912570f654fbfe6ae129d93b8b21bdf94",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0133-PHOTO01.native",
+            "sha256": "acc862a2704a86b6e07b226e5a1373631737ad962e2765a25ec56eecc7c2811f",
+            "bytes": 32536,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/762/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/762680aedf610b35dc1c4fa5b6221395.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "7a7d8174dbf3403bce3532d2bf4c1d0912570f654fbfe6ae129d93b8b21bdf94",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0133-PHOTO02.native",
+            "sha256": "7bcb618cab344b27cf485cfa4f4af92359725308fdacce0cb0fcdf3d1d36cee2",
+            "bytes": 32559,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Red/orange three-axle bonneted tractor. Source 9000 is retained; no LTL/LNT or engine subdivision inferred."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0134",
+      "target_actual_uuid": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zheltyy/",
+        "html_path": "hold-research/KIM-C0134.html",
+        "html_sha256": "66daaccd4c31de006cc0694ef42b0f30b1923e065a77140a5c133e8b1e7ad494",
+        "current_h1": [
+          "КаЗ 608 самосвал (желтый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/53c/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/53c7614807c85277b2eedf54760373e9.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "66daaccd4c31de006cc0694ef42b0f30b1923e065a77140a5c133e8b1e7ad494",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0134-PHOTO01.native",
+            "sha256": "752a7a0c02b691ef42cb369b7ed1d34f0d1b08740615c4f0297fb5bd71ce66ae",
+            "bytes": 33545,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/44f/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/44f44860fdf7f801d9fba83ba53bd00a.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "66daaccd4c31de006cc0694ef42b0f30b1923e065a77140a5c133e8b1e7ad494",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0134-PHOTO02.native",
+            "sha256": "5b07b7f64d0f94e8fdfe754690728c78d19354b7d5de1af1de4266795e433314",
+            "bytes": 26917,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Yellow two-axle cabover dump truck with raised open tub. Exact source 608 is not authenticated and is omitted from public model fields."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0135",
+      "target_actual_uuid": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kaz_608_samosval_zelenyy/",
+        "html_path": "hold-research/KIM-C0135.html",
+        "html_sha256": "1fbf28112b5ccc82c7937ca6cac0947bdeefc1fb7b1c457d30605a0c4171f716",
+        "current_h1": [
+          "КаЗ 608 самосвал (зеленый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/538/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/53816b5884bd3ed36e586a80fa0ab660.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "1fbf28112b5ccc82c7937ca6cac0947bdeefc1fb7b1c457d30605a0c4171f716",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0135-PHOTO01.native",
+            "sha256": "722f5e58f3768a3f0481f5eb59213abd20a3333d05c335baaaceca214a0a8900",
+            "bytes": 28556,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/29d/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/29d67648c645692231b253ab42b0265d.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "1fbf28112b5ccc82c7937ca6cac0947bdeefc1fb7b1c457d30605a0c4171f716",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0135-PHOTO02.native",
+            "sha256": "f706430a9ea36ba3179b9056897a166414495f64ffd9b37e980be55db861b8b5",
+            "bytes": 30457,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Green two-axle cabover dump truck, separate current product URL/photos from yellow C134. Same-body paint is not automatically merged into another release."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0136",
+      "target_actual_uuid": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/maz_510_dump_truck_blue/",
+        "html_path": "hold-research/KIM-C0136.html",
+        "html_sha256": "bc7cac7b5bad11b541ce530c187029a1ac00bff865528cabe5cfab3357890388",
+        "current_h1": [
+          "МаЗ 510 самосвал (синий)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/2eb/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/2eb7be1cc6d9a4e358d4c28b03897bf0.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "bc7cac7b5bad11b541ce530c187029a1ac00bff865528cabe5cfab3357890388",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0136-PHOTO01.native",
+            "sha256": "289fb8a8ab3af91609227a940db0fbf8bf90af04a05a08039d272faf54472111",
+            "bytes": 38087,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/0fa/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/0fa281f9c5e1fd9fe1e4b98658cf7a9f.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "bc7cac7b5bad11b541ce530c187029a1ac00bff865528cabe5cfab3357890388",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0136-PHOTO02.native",
+            "sha256": "6f57870093e34bfa8b0bfb58a3d00991e201ef96c13e5c625ba426ee01a50601",
+            "bytes": 34875,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Blue dump truck with distinctive offset single-seat cab and raised tub; separate MCH generic execution is not physically proved."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0137",
+      "target_actual_uuid": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kamaz_53229_cop_3575/",
+        "html_path": "hold-research/KIM-C0137.html",
+        "html_sha256": "8933158dcd9fe52cedcc85bc3c517fe5fe499564558742a9edd8cc9a471b2afa",
+        "current_h1": [
+          "Камский грузовик 53229 КС - 3575"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/431/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/43195eae1a669394c24ba769479820ba.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "8933158dcd9fe52cedcc85bc3c517fe5fe499564558742a9edd8cc9a471b2afa",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0137-PHOTO01.native",
+            "sha256": "c071e5edbed130ee6a5e273265ceda6e5d0cec5e40603de96227f11caf4742d5",
+            "bytes": 34132,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/714/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/714272cf9652e86158bf9097cec740ce.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "8933158dcd9fe52cedcc85bc3c517fe5fe499564558742a9edd8cc9a471b2afa",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0137-PHOTO02.native",
+            "sha256": "185c74f4a9e2a48c61edca04994f63861f0d6ac1759536884475622aeb04a1ee",
+            "bytes": 33660,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Three-axle grey KamAZ cab/chassis with yellow crane; KS-3575 visible on equipment."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0138",
+      "target_actual_uuid": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_133gya_tent/",
+        "html_path": "hold-research/KIM-C0138.html",
+        "html_sha256": "e97c9829321007a9ebda991980b06f9a71d3e7c0a21a591a97844a53b0b2a190",
+        "current_h1": [
+          "ЗиЛ 133ГЯ тент"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/93d/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/93d6561cbc58ede52b1d01ccd958ebb0.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e97c9829321007a9ebda991980b06f9a71d3e7c0a21a591a97844a53b0b2a190",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0138-PHOTO01.native",
+            "sha256": "d23207d5689d0b577755f3d273fa69f6c8d4346b8fd7c76094bb5c7cc6358ba8",
+            "bytes": 31803,
+            "dimensions": [
+              700,
+              467
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/4fc/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/4fc01e997d0545af24cec3390d03d547.jpg",
+            "individual_page_status": 200,
+            "source_html_sha256": "e97c9829321007a9ebda991980b06f9a71d3e7c0a21a591a97844a53b0b2a190",
+            "evidence_role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "path": "hold-research/KIM-C0138-PHOTO02.native",
+            "sha256": "15c1cb8dec5d3d3c3ca47c682efca987972acd0994cde958da3e5ab6150d4113",
+            "bytes": 36385,
+            "dimensions": [
+              700,
+              467
+            ]
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Blue six-wheel/three-axle canvas cargo truck with rounded 130-family front. GYa/G1/G2/engine not authenticated, so only source 133 family is public."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0139",
+      "target_actual_uuid": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/gaz_63_excavator_et_151/",
+        "html_path": "hold-research/KIM-C0139-retry.html",
+        "html_sha256": "a9b9628fabe38d4a8f976ba8ecaa0094cad06b2d9d86b783d853afa63eeac27d",
+        "current_h1": [
+          "Горький-63 экскаватор Э-151"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/124/124ae816a0f2c92c13bfb2dd4965ad51.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0139-PHOTO01.native",
+            "sha256": "243e520c90259bd94f17a255c453d6d74efdf2262a578045ad7a49fb7dac4ea8",
+            "bytes": 47115,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/a0b/800_533_10f21af4af7a050b36c8dbcbe5151bda2/a0b765d0b0da8d7fd3f449b3e2768c13.jpg",
+            "source_html_sha256": "a9b9628fabe38d4a8f976ba8ecaa0094cad06b2d9d86b783d853afa63eeac27d",
+            "path": "hold-research/KIM-C0139-ADD-PHOTO01.native",
+            "sha256": "072827d5a20e31b2a533d8117b10b3e2f9f1f8a76ce7e33506dd1088fa3a31e9",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 38155,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Bonneted truck-mounted excavator with visible boom/bucket on miniature base under display cover."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0140",
+      "target_actual_uuid": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kraz_6322_amg_1/",
+        "html_path": "hold-research/KIM-C0140-retry.html",
+        "html_sha256": "9a9764ad93d7e0c499e26f4d28c25e85cbe7a3aa3d5ab311fd43826c552501d3",
+        "current_h1": [
+          "КрАЗ 6322 АМГ-1"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/9ea/9eae8dcf5a320345f3f8eac043e141a2.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0140-PHOTO01.native",
+            "sha256": "7bbd3a876775c7f44961fca681770e0a4492e5a5fc3e5e7358ec99499a389160",
+            "bytes": 65695,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/d10/800_533_10f21af4af7a050b36c8dbcbe5151bda2/d10707e8213df91690e30db4b871db25.jpg",
+            "source_html_sha256": "9a9764ad93d7e0c499e26f4d28c25e85cbe7a3aa3d5ab311fd43826c552501d3",
+            "path": "hold-research/KIM-C0140-ADD-PHOTO01.native",
+            "sha256": "de57055096eb50a0e0d678fd37a1aa91a21ce2b8e433ca4c2af06c3a6ea55657",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 47733,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Yellow/red three-axle emergency-service box truck, side doors/windows and emergency-assistance lettering. AMG expansion is not guessed."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0141",
+      "target_actual_uuid": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/moskvitch_400_convertible_grey/",
+        "html_path": "hold-research/KIM-C0141-retry.html",
+        "html_sha256": "3ae5229950ea47996d1ac464da7b5f5189bb5b35e2b8c73e880ef486d76110c9",
+        "current_h1": [
+          "Москвич 400 кабриолет (серый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/992/992a8fa03f2673678a0993ceb0bbcb7c.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0141-PHOTO01.native",
+            "sha256": "1d0fe9ea614e0adc7a806e92c32a2cdef9c3a90c1fc1610e99f36af682490b08",
+            "bytes": 34689,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/78a/800_533_10f21af4af7a050b36c8dbcbe5151bda2/78ab8c247e4ef2f4b1bc065a7f6e27d6.jpg",
+            "source_html_sha256": "3ae5229950ea47996d1ac464da7b5f5189bb5b35e2b8c73e880ef486d76110c9",
+            "path": "hold-research/KIM-C0141-ADD-PHOTO01.native",
+            "sha256": "6bdea771f44e80a359542333318f3c41caf9b244cb5ab803feb0ec4f73844e5a",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 34168,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Open passenger body with folded canvas top; underside also photographed. Seller grey colour is retained as attributed metadata, not measured from lit pixels."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0142",
+      "target_actual_uuid": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/moskvich_423_green/",
+        "html_path": "hold-research/KIM-C0142-retry.html",
+        "html_sha256": "ceae0396f6176db618a3d9b250563046feac0a13f72caafb3c9abacf18d829ef",
+        "current_h1": [
+          "Москвич 423 (зеленый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/ec5/ec53a0f6bc3a3a4c7674e203242511b3.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0142-PHOTO01.native",
+            "sha256": "6a27f2c4bcb0ced19727eef2a631637b419f810ded56bd6e81d2c87f4ac29c34",
+            "bytes": 34609,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/2da/800_533_10f21af4af7a050b36c8dbcbe5151bda2/2dae59ff6f0f616db7d8a55404e217d5.jpg",
+            "source_html_sha256": "ceae0396f6176db618a3d9b250563046feac0a13f72caafb3c9abacf18d829ef",
+            "path": "hold-research/KIM-C0142-ADD-PHOTO01.native",
+            "sha256": "44289aca68952455ed42da944cea72dd074ca67387e0110e6e3384b91027ad32",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 37113,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Green enclosed estate body, multiple side windows, finished model plus underside view."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0143",
+      "target_actual_uuid": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC4",
+        "original_observation_ids": "KIM-O0146",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+        "current_observed_product": {
+          "source_id": "MC4",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+          "listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+          "title": "1:43 ZiЛ-157 роторный снегочиститель",
+          "description": "Киммерия / KMR001",
+          "merchant_code_raw": "KMR001",
+          "listing_image_url": "https://model-car.ru/upload/iblock/7b6/7b625f4f553858c52fae9a6e663c77a7.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0143",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+          "at_utc": "2026-11-27T20:16:45.564484+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0143-detail.html",
+          "sha256": "cffc90bf783bd6251b90f75e2d23a9be0d897a6bea22068b98400edd4b15ec3e",
+          "h1": [
+            "ZiЛ-157 роторный снегочиститель"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/7b6/800_533_10f21af4af7a050b36c8dbcbe5151bda2/7b625f4f553858c52fae9a6e663c77a7.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/bb8/800_533_10f21af4af7a050b36c8dbcbe5151bda2/bb885802b8d52da4582ba62d20be71cc.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/39b/800_533_10f21af4af7a050b36c8dbcbe5151bda2/39b2384554970e9e601c777c3d311e7b.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/6e7/800_533_10f21af4af7a050b36c8dbcbe5151bda2/6e7aa6af4ed3ca4ab94cee6f0aa24907.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0143",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+            "source_html_sha256": "cffc90bf783bd6251b90f75e2d23a9be0d897a6bea22068b98400edd4b15ec3e",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/7b6/800_533_10f21af4af7a050b36c8dbcbe5151bda2/7b625f4f553858c52fae9a6e663c77a7.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.927545+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0143-5b396a955c6a.native",
+            "sha256": "7cf7abe2201d284dd4f955f3a940f59256225a847b1fff2a4141b2b8ac4ecbb0",
+            "status": 200,
+            "bytes": 42637,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0143",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rotary_negociating/",
+            "source_html_sha256": "cffc90bf783bd6251b90f75e2d23a9be0d897a6bea22068b98400edd4b15ec3e",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/bb8/800_533_10f21af4af7a050b36c8dbcbe5151bda2/bb885802b8d52da4582ba62d20be71cc.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:50.942991+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0143-a37924be3951.native",
+            "sha256": "f95a8f5a0fa7a5cfb0335993318e85222642076b0a90a0cd0417bfbe97b659d3",
+            "status": 200,
+            "bytes": 37899,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0144",
+      "target_actual_uuid": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC4",
+        "original_observation_ids": "KIM-O0147",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+        "current_observed_product": {
+          "source_id": "MC4",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+          "listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+          "title": "1:43 ZiЛ-157 РМ43",
+          "description": "Киммерия / KMR003",
+          "merchant_code_raw": "KMR003",
+          "listing_image_url": "https://model-car.ru/upload/iblock/3ca/3cab5e5b150a1c8a3347242de0daba83.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0144",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+          "at_utc": "2026-11-27T20:16:46.274788+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0144-detail.html",
+          "sha256": "0e54bb20547eb41d6fdab92e3d12674f353e677557b49e28d9b28331b13268f8",
+          "h1": [
+            "ZiЛ-157 РМ43"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/3ca/800_533_10f21af4af7a050b36c8dbcbe5151bda2/3cab5e5b150a1c8a3347242de0daba83.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/5db/800_533_10f21af4af7a050b36c8dbcbe5151bda2/5dbceb232564b76247607991f41895de.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/122/800_533_10f21af4af7a050b36c8dbcbe5151bda2/1220f996826f8f1e4df4aacb9e199bd3.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/129/800_533_10f21af4af7a050b36c8dbcbe5151bda2/129bec60400e63c96fef5a30e97d8a11.jpg"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0144",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+            "source_html_sha256": "0e54bb20547eb41d6fdab92e3d12674f353e677557b49e28d9b28331b13268f8",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/3ca/800_533_10f21af4af7a050b36c8dbcbe5151bda2/3cab5e5b150a1c8a3347242de0daba83.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:51.169675+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0144-a5257915dab8.native",
+            "sha256": "ee834497f8abf111b50cc6b5c1fdb3caff55cc2001dec5e7a303d6a9497fb5de",
+            "status": 200,
+            "bytes": 45641,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0144",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_157_rm/",
+            "source_html_sha256": "0e54bb20547eb41d6fdab92e3d12674f353e677557b49e28d9b28331b13268f8",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/5db/800_533_10f21af4af7a050b36c8dbcbe5151bda2/5dbceb232564b76247607991f41895de.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:51.170212+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0144-8f033b63cca7.native",
+            "sha256": "a1c02d447fbf1ca37eec0ad0830af4b4f86e823aea553b7df0f4e76a4cbe9a87",
+            "status": 200,
+            "bytes": 46817,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0145",
+      "target_actual_uuid": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "reason": "Personally inspected actualfinishedcurrent Kimmeria specimen with explicitnominal1:43 listing/product attribution. No authenticatedfactoryarticle or releaseyear inferred.",
+      "factual_evidence": {
+        "original_source_ids": "MC4",
+        "original_observation_ids": "KIM-O0148",
+        "original_source_urls": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+        "current_observed_product": {
+          "source_id": "MC4",
+          "listing_url": "https://model-car.ru/catalog/builders/kimmeria/?PAGEN_1=4",
+          "listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+          "title": "1:43 ZiЛ-130 комбикормовоз",
+          "description": "Киммерия / KMR002",
+          "merchant_code_raw": "KMR002",
+          "listing_image_url": "https://model-car.ru/upload/iblock/8e3/8e35c478f50532767f201023fe53d672.jpg"
+        },
+        "direct_product_capture": {
+          "candidate_id": "KIM-C0145",
+          "product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+          "at_utc": "2026-11-27T20:16:46.992983+00:00",
+          "status": 200,
+          "path": "normal-source-facts-only/KIM-C0145-detail.html",
+          "sha256": "fb3de5b62c0012d195f41c40a023d5336c5fcbd0012f8353c627303fee12f3d2",
+          "h1": [
+            "ZiЛ-130 комбикормовоз"
+          ],
+          "observed_gallery_urls": [
+            "https://model-car.ru/upload/resize_cache/iblock/8e3/800_533_10f21af4af7a050b36c8dbcbe5151bda2/8e35c478f50532767f201023fe53d672.jpg",
+            "https://model-car.ru/upload/resize_cache/iblock/ec7/800_533_10f21af4af7a050b36c8dbcbe5151bda2/gsmdrzg0lwn3wn54pn2m1kgybqmhwm6f.png",
+            "https://model-car.ru/upload/resize_cache/iblock/26f/800_533_10f21af4af7a050b36c8dbcbe5151bda2/6mpg26z5vyhjxxfeora6c7dex4o7wfjs.png",
+            "https://model-car.ru/upload/resize_cache/iblock/374/800_533_10f21af4af7a050b36c8dbcbe5151bda2/csl10s71ck5qwc2x30kf1k6dnmh0ezgt.png"
+          ]
+        },
+        "selected_actual_photos": [
+          {
+            "candidate_id": "KIM-C0145",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+            "source_html_sha256": "fb3de5b62c0012d195f41c40a023d5336c5fcbd0012f8353c627303fee12f3d2",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/8e3/800_533_10f21af4af7a050b36c8dbcbe5151bda2/8e35c478f50532767f201023fe53d672.jpg",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:51.430926+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0145-90b5cdb610f2.native",
+            "sha256": "8a4d9724d7a318069d0147b06daff30bc607ae90cd2ffd4dca75c6199f136565",
+            "status": 200,
+            "bytes": 47086,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          },
+          {
+            "candidate_id": "KIM-C0145",
+            "source_product_url": "https://model-car.ru/catalog/builders/kimmeria/zil_130_kombikormovoj/",
+            "source_html_sha256": "fb3de5b62c0012d195f41c40a023d5336c5fcbd0012f8353c627303fee12f3d2",
+            "source_listing_html_sha256": "9eb42c767d6390876833284cf5573d2fd3590c525ab51d5d8b7db83a54a2e868",
+            "image_url": "https://model-car.ru/upload/resize_cache/iblock/ec7/800_533_10f21af4af7a050b36c8dbcbe5151bda2/gsmdrzg0lwn3wn54pn2m1kgybqmhwm6f.png",
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY",
+            "at_utc": "2026-11-27T20:16:51.445916+00:00",
+            "dimensions": [
+              800,
+              533
+            ],
+            "path": "normal-source-facts-only/KIM-C0145-4f281f89eb2c.native",
+            "sha256": "47ec946fb195541eaa220b5daff2e243963a97dc9b7e3f325984c7a990eb04df",
+            "status": 200,
+            "bytes": 318641,
+            "asset_role": "FACTS_ONLY_NEVER_OMA_UPLOAD_OR_GENERATOR_INPUT"
+          }
+        ],
+        "source_correspondence_role": "EXACT_ORIGINAL_MODEL_CAR_LISTING"
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0146",
+      "target_actual_uuid": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/k_1_tram_crane_putilov/",
+        "html_path": "hold-research/KIM-C0146-retry.html",
+        "html_sha256": "cbaef5531341ce1d7d8e1ac3c70e233da611ba93f378562fd9fae3d40207ebd7",
+        "current_h1": [
+          "К - 1, трамвай-кран \"Путиловского завода\""
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/62c/62c5c72d86169bb4d8985c24fd4d487d.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0146-PHOTO01.native",
+            "sha256": "f07123fd624844cfb5d89d78dbe1a7a2d52570d5e6708688456167f4d3f9fec6",
+            "bytes": 58877,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/c48/800_533_10f21af4af7a050b36c8dbcbe5151bda2/c480ca7531a96b164f5930a4e41d153c.jpg",
+            "source_html_sha256": "cbaef5531341ce1d7d8e1ac3c70e233da611ba93f378562fd9fae3d40207ebd7",
+            "path": "hold-research/KIM-C0146-ADD-PHOTO01.native",
+            "sha256": "7a0a46f6d49da03a45453a1d9ab126988935280e58af46e21806c3e1e763c749",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 40625,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Yellow rail-mounted crane model with red deck and suspended hook. Current commercial page attributes it to Kimmeria; no MTC commission or 50-piece edition assertion is made."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0147",
+      "target_actual_uuid": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zis_et_134_series_no_3/",
+        "html_path": "hold-research/KIM-C0147-retry.html",
+        "html_sha256": "b589214ae1b637cad5622e9b86b25e1a2d0abee2111d1647e4ed38099bf308eb",
+        "current_h1": [
+          "Зис-Э-134 Серия №3"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/ed1/ed1207995b9dc7dcec0f41ead514cd35.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0147-PHOTO01.native",
+            "sha256": "8400100d1dbee80d7af7174376be8490d1b27795e0f1906a90091d27b79b570c",
+            "bytes": 59406,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/77d/800_533_10f21af4af7a050b36c8dbcbe5151bda2/77d396c3924d997a0d2653f19c7e161f.jpg",
+            "source_html_sha256": "b589214ae1b637cad5622e9b86b25e1a2d0abee2111d1647e4ed38099bf308eb",
+            "path": "hold-research/KIM-C0147-ADD-PHOTO01.native",
+            "sha256": "b83119f544bf7b6a505aa326f1ceace250ef9540272c12ffc5d3fd7318682750",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 57530,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Eight-wheel/four-axle canvas experimental vehicle on a model base, also rear view. Seller Series No.3 wording is kept raw, not treated as a catalogue issue or authenticated technical subindex."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0148",
+      "target_actual_uuid": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/semi_tk_22_khaki/",
+        "html_path": "hold-research/KIM-C0148-retry.html",
+        "html_sha256": "694361c8419cb6513b8cbdce98a9407e7e2efebfd3f5472e32c086f1024e4f6d",
+        "current_h1": [
+          "полуприцеп ТЗ-22 хаки"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/eaa/eaa6b273d080e1ca58de40d6078d63d5.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0148-PHOTO01.native",
+            "sha256": "edde1f6c053ae1505118dc9672bfaf5e6eefc0627801d342e94ddabcaa0ac8f2",
+            "bytes": 50290,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/048/800_533_10f21af4af7a050b36c8dbcbe5151bda2/0485de38734deeb1818854f7bd1321ad.jpg",
+            "source_html_sha256": "694361c8419cb6513b8cbdce98a9407e7e2efebfd3f5472e32c086f1024e4f6d",
+            "path": "hold-research/KIM-C0148-ADD-PHOTO01.native",
+            "sha256": "4f2b5206bed88bc2d1f25136ec84d6d2843f7bf10862df932891fcc7a478578b",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 38989,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Individually listed two-axle khaki tank semitrailer, landing legs and top rails. Distinct product scope from complete C117 combination, not a fabricated component extraction."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0149",
+      "target_actual_uuid": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/zil_4975_blue_bird_side/",
+        "html_path": "hold-research/KIM-C0149-retry.html",
+        "html_sha256": "602f8ec061e2350bf2d2aedb0ba81f78d39ae2c9994f6ea94eb185a717aad918",
+        "current_h1": [
+          "ZiЛ 4975 \"Синяя птица\" бортовой"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/b13/b13003378a9d41c4b2b026d5b736fb0a.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0149-PHOTO01.native",
+            "sha256": "cf1397cac5f1823311261ec42d18f3a9b3e1e8ebf4e8dfc7a6a13222ba7199e7",
+            "bytes": 69563,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/ebf/800_533_10f21af4af7a050b36c8dbcbe5151bda2/ebf4dad9e22be9f63327dc46775cd23d.jpg",
+            "source_html_sha256": "602f8ec061e2350bf2d2aedb0ba81f78d39ae2c9994f6ea94eb185a717aad918",
+            "path": "hold-research/KIM-C0149-ADD-PHOTO01.native",
+            "sha256": "4583051e617bdab8c6f79016f6c3a12a1b3fd6036b1742ffb4a3c730b904efc8",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 44963,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Conventional bonneted six-wheel/three-axle truck with open bed and crane equipment, visible in two actual full source photographs. It is not identified as an amphibious ZIL-4906 merely from the Blue Bird name; retain the current source ZIL-4975 designation."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0150",
+      "target_actual_uuid": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/kim_10_50_grey_/",
+        "html_path": "hold-research/KIM-C0150-retry.html",
+        "html_sha256": "b503ec0263e84eed7363f536645163b3387e1cd4125135e7589698b7f156343e",
+        "current_h1": [
+          "Ким 10-50 (Серый)"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/8f1/8f1740f51e721dfda9fcbe7ed0a4d6f8.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0150-PHOTO01.native",
+            "sha256": "1b01caac44646956a4f0a5826eef98825fa8b1678e8165c265aaacf31062adaa",
+            "bytes": 33230,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/9d9/800_533_10f21af4af7a050b36c8dbcbe5151bda2/9d9973f8c85d3dfa2ba6606580a3322a.jpg",
+            "source_html_sha256": "b503ec0263e84eed7363f536645163b3387e1cd4125135e7589698b7f156343e",
+            "path": "hold-research/KIM-C0150-ADD-PHOTO01.native",
+            "sha256": "bce7e9fb235a7666a10158ab64d9584ce4c32faf6238d622e093f3ae92c1c669",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 36090,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Grey closed two-door passenger body; actual complete model and underside views."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    },
+    {
+      "candidate_id": "KIM-C0151",
+      "target_actual_uuid": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "reason": "CurrentindividualcommercialKimmeriaproduct and personallyinspectedmodel support this exactbody; seepeercurrentevidence andtypednarrowing.",
+      "factual_evidence": {
+        "source_url": "https://model-car.ru/catalog/builders/kimmeria/btr_40a_of_sptu/",
+        "html_path": "hold-research/KIM-C0151-retry.html",
+        "html_sha256": "1c4f2462e2c949a886a11e958a85648eac82ad413709e8c6c849c49210b9ff96",
+        "current_h1": [
+          "БТР 40А ЗПТУ"
+        ],
+        "manufacturer_as_current_page": "Киммерия",
+        "scale_as_current_page": "1:43",
+        "photos": [
+          {
+            "url": "https://model-car.ru/upload/iblock/d62/d6276282b4d75a30a138a18228cf05ab.jpg",
+            "individual_page_status": 503,
+            "source_html_sha256": null,
+            "evidence_role": "CURRENT_LISTING_PHOTO_ONLY_INDIVIDUAL_PAGE_UNAVAILABLE",
+            "path": "hold-research/KIM-C0151-PHOTO01.native",
+            "sha256": "19abfef882651bd91e2fcb465e87d3f145d11e900fad4bba6144cc3ef8459a00",
+            "bytes": 39939,
+            "dimensions": [
+              800,
+              533
+            ]
+          },
+          {
+            "url": "https://model-car.ru/upload/resize_cache/iblock/1a4/800_533_10f21af4af7a050b36c8dbcbe5151bda2/1a47e3195ba8164bcd16df2c64af7386.jpg",
+            "source_html_sha256": "1c4f2462e2c949a886a11e958a85648eac82ad413709e8c6c849c49210b9ff96",
+            "path": "hold-research/KIM-C0151-ADD-PHOTO01.native",
+            "sha256": "8b82afe0f47ba624104ee1f0bee8c5481c041b570a464efeee996ac75f850869",
+            "dimensions": [
+              800,
+              533
+            ],
+            "bytes": 40381,
+            "role": "CURRENT_INDIVIDUAL_PRODUCT_GALLERY_FACTS_ONLY_NO_UPLOAD_NO_GENERATOR"
+          }
+        ],
+        "photo_pixel_role": "FACTS_ONLY_NOT_OMA_ASSET_NOT_GENERATOR_INPUT",
+        "organization_count_for_live_individual_evidence": 1,
+        "factory_packaging_authenticated": false,
+        "factory_article_authenticated": false,
+        "evidence_limit": "Current retailer individual attribution + scale + actual finished-model photos. Not an authenticated manufacturer catalogue, not independently proved shipping date or unique boxed factory release.",
+        "personal_review": {
+          "contact_sheets_viewed": true,
+          "all_images_individually_full_resolution_viewed": false,
+          "configuration_findings": "Four-wheel open armoured body with twin anti-aircraft weapon mounting. Seller ZPTU raw term retained; no guessed exact weapon index."
+        }
+      },
+      "physical_and_identity_review_facts": [],
+      "provenance_notes": []
+    }
+  ]
+}

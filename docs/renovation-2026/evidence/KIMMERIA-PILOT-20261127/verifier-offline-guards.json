@@ -1,0 +1,192 @@
+{
+  "status": "PASS_OFFLINE_ACTUAL_SOURCE_SYNTHETIC_PUBLICATION_ONLY",
+  "tests_passed": 36,
+  "tests": [
+    {
+      "name": "actual sealed47 and source151 exact47/104 no aliases accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "all47 article/date/year/series/issue NULL",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "source151 missing row rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "held source creates a card rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved factory article rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved release date rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved series rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unknown brand rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "wrong manufacturer rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic complete Owner47 exact19 accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "missing Owner rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "changed Owner19 hash rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "partial actual UUID set rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate actual UUID rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "generation call rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "explicit zero image scope accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "synthetic nonzero media relational guard accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial image scope rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "wrong originalSHA rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "missing body adoption rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "actual nativePNG and literal completedOwner pointer accepted (no target adoption claimed)",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "all three current root-adopted existing native lineage pointers accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "literal Owner witness false rejected after valid rehash",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "literal Owner draft state rejected after valid rehash",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unknown lineage proof kind rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic guarded published event lineage branch accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "synthetic guarded event pending processing rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "changed native expectedSHA rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "generic13 separate from22direct maker census accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "old fields changed rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unbound framework rejects network entrypoint",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "complete actual-source47/old2923 pipeline with synthetic Owner/media/body/grants reaches final PASS",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "complete zero-media pipeline reaches final PASS",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full pipeline rejects changed pinned source bytes before fake transport",
+      "status": "PASS_REJECTED",
+      "type": "AssertionError"
+    },
+    {
+      "name": "full pipeline rejects altered old public timestamp",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects a different freshly granted mediaUUID",
+      "status": "PASS_REJECTED",
+      "type": "AssertionError"
+    }
+  ],
+  "framework_sha256": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+  "capture_adapter_sha256": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157",
+  "test_helper_sha256": "a82e388c2e61efdabda2c116c2df640e4f98a83262e1237c0def7491c2774eea",
+  "actual_sealed_fields_sha256": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+  "source_disposition_sha256": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+  "baseline_sha256": "222b70f1a3df9cfae5ab751207c90dca6692239ebd99c14b1399cb5ce7ce7871",
+  "actual_source_scope": {
+    "source_groups": 151,
+    "approved_cards": 47,
+    "HOLD_sources": 104,
+    "confirmed_aliases": 0,
+    "article_count": 0
+  },
+  "fixture_limits": "Actual source47/151, old2923 baseline and one exact existing PNG/actual completed Owner pointer. Publication UUIDs, Owner47 hash, target media, original witness flag and transport/image bodies are SYNTHETIC. Two complete adapters ran only against fake transport in deleted temporary directories. No final actual publication/Owner/media/NET proof claimed.",
+  "final_actual_inputs_bound": false,
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

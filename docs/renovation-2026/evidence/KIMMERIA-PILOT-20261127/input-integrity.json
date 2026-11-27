@@ -1,0 +1,111 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-27T19:56:44.927698+00:00",
+  "source_archive": "KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+  "archive_bytes": 129052,
+  "archive_sha256": "fc2106102ef6b8b6bdf037c16abf55304d87b7c1aa0e4fab95ec650742dce26b",
+  "members": [
+    {
+      "path": "CODEX_TASK.md",
+      "bytes": 3193,
+      "sha256": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0"
+    },
+    {
+      "path": "KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx",
+      "bytes": 86818,
+      "sha256": "c3d3cb8df089eca6d39fa270f9debaaa7720962fbc4139e32263887fa032749f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3985,
+      "sha256": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 1740,
+      "sha256": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7"
+    },
+    {
+      "path": "SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1850,
+      "sha256": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773"
+    },
+    {
+      "path": "VALIDATE_DATASET.py",
+      "bytes": 1983,
+      "sha256": "89594f57b3a499f4a73eaf0c3f41b7b6cfced2a6320fee173f47cc5f1563e799"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "bytes": 769,
+      "sha256": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5"
+    },
+    {
+      "path": "kimmeria_candidates.csv",
+      "bytes": 61965,
+      "sha256": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556"
+    },
+    {
+      "path": "kimmeria_candidates.jsonl",
+      "bytes": 146681,
+      "sha256": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99"
+    },
+    {
+      "path": "kimmeria_excluded_conditions.csv",
+      "bytes": 496,
+      "sha256": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b"
+    },
+    {
+      "path": "kimmeria_hold_candidates.csv",
+      "bytes": 18973,
+      "sha256": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57"
+    },
+    {
+      "path": "kimmeria_identifier_crosslinks.csv",
+      "bytes": 480,
+      "sha256": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f"
+    },
+    {
+      "path": "kimmeria_issue_queue.csv",
+      "bytes": 2629,
+      "sha256": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770"
+    },
+    {
+      "path": "kimmeria_merchant_identifiers.csv",
+      "bytes": 5990,
+      "sha256": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834"
+    },
+    {
+      "path": "kimmeria_observations.csv",
+      "bytes": 35939,
+      "sha256": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0"
+    },
+    {
+      "path": "kimmeria_observations.jsonl",
+      "bytes": 82199,
+      "sha256": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d"
+    },
+    {
+      "path": "kimmeria_review_candidates.csv",
+      "bytes": 43414,
+      "sha256": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880"
+    },
+    {
+      "path": "kimmeria_scope_queue.csv",
+      "bytes": 10327,
+      "sha256": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545"
+    },
+    {
+      "path": "kimmeria_sources.csv",
+      "bytes": 6230,
+      "sha256": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1075,
+      "sha256": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304"
+    }
+  ],
+  "source_code_executed": false,
+  "production_mutations": false
+}

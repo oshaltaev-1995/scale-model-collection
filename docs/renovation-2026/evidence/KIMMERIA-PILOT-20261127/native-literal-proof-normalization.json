@@ -1,0 +1,1231 @@
+{
+  "schema": "KIMMERIYA_LITERAL_NATIVE_PROOF_NORMALIZATION_RECEIPT_V1",
+  "status": "PASS_ALL_PROOF_FIELDS_EXACT_ACTUAL_POINTERS",
+  "at_utc": "2026-11-27T20:39:07.800501+00:00",
+  "previous_v1_sha256": "c5e4cf053788e7cc33462f66b8d6a61391440391ac36c189ba71b6ebc2a88e23",
+  "v2_sha256": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+  "changed_proofs": [
+    {
+      "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+      "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/33/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "0d4d2436-65b1-4ca6-aa79-2942aa8c7fce",
+      "source_media_id": "886fc53c-7e78-54f2-a0b1-4f5bc3ca4df0",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/32/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "0df3f4a4-2bda-542c-a0df-0706130c257a",
+      "source_media_id": "7c46a631-394d-5951-b5d4-4f56f9a59993",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "published-interim-2.json",
+        "path_string_sha256": "18f231e136485ce559521413a779579854ffe994a657d426fa3a297946a596a5",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/9",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "source_media_id": "e892e0c5-daf1-5762-a5bf-d0c625d48cca",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "2d8675d7b9c9f24d28334515c06bd372a0e6c47e54d760d957ec42309d356436",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/190501",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+      "source_media_id": "6671ee3b-7299-5953-a8d5-7e9e3f12d758",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "2d8675d7b9c9f24d28334515c06bd372a0e6c47e54d760d957ec42309d356436",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/113017",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "2a225f56-d503-4d01-9d0a-c95d37824d03",
+      "source_media_id": "4ca916e8-a4c0-5c12-ab64-0e90a66180e5",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "first-publication-results.json",
+        "path_string_sha256": "06fea1114a90a8402016bb0a4b9cd5a6d9aefa8fda25d0dfbec2aa14c040f73d",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/5",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "2ac2c3e9-5fac-47a7-8f36-a5f89c55c5b9",
+      "source_media_id": "b24444c4-cbc0-5e12-a43e-7f0d8dc0e348",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/29/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "2af46421-c301-4955-90ec-6b8459dc0d52",
+      "source_media_id": "bf5cde15-b366-5bea-8678-ecf45f5a2704",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-56618A97C3DD",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+      "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "first-publication-results.json",
+        "path_string_sha256": "06fea1114a90a8402016bb0a4b9cd5a6d9aefa8fda25d0dfbec2aa14c040f73d",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/1",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "32d01e1f-9d6e-4143-9e75-b48a9501f8df",
+      "source_media_id": "87a07dd5-60cd-55d0-aa69-7c6c600e04c2",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/17/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "35ac0dba-d5b9-4b46-8158-078003e23322",
+      "source_media_id": "15dd5242-d595-5d48-9a3a-8be5367a8057",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/26/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+      "source_media_id": "eb478174-b5d2-55cf-9564-9aabce97cc00",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-5DD91A56370C",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "41ede761-5406-45bf-a6ad-14123e04519b",
+      "source_media_id": "7ab40aba-7b61-5625-808e-1b7887c1a346",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "02193a6d3ed4002a65d1f8ab134614251f50ca53aa93cfa2179649687ee89466",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/SSM1026",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "41fe5d52-992a-5aa9-8a40-826fb036789a",
+      "source_media_id": "9f6df12a-55f5-5624-9a6b-bda49915d8ff",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "committed-132.json",
+        "path_string_sha256": "b9b3f00979edc3e4f46d9231b49b082ae87592310dce9e149ecec7928c7d3912",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/56",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "437eb2cf-dfde-4afe-ad96-ef877ce5b2b5",
+      "source_media_id": "768de4fb-1dc0-5ae1-a84e-3ab756718ae5",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-6A4C2FC9C24D",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "source_media_id": "205c890d-714f-5808-ab24-0d957b6a2c9e",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "f7348c82bfa223e9afa4eccf2ca743d194ba8cdf1c2e22efb3a0621b85af1de3",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/ELECON-BASE-ZIL131-CANVAS",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "523826ce-4016-42fc-a7c6-75869fe0d5a4",
+      "source_media_id": "05c58d84-0241-51b2-b2d0-fe1aa8cf31dc",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "1-80-sealed-after.json",
+        "path_string_sha256": "35f8539607d6b2d8e8e7e96c56af792c658dc3eda5ecd7c1bc4044748a592ef1",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/77",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "5380baa7-02ad-4e4e-ae77-7272d539e23d",
+      "source_media_id": "1640b7ba-04dc-5a70-9878-29888dce43ad",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-E37BC9F9EE3B",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "53e9b772-5b33-4d39-a6c9-e2592ce14f35",
+      "source_media_id": "77b4d0c3-755c-5bee-9890-5ac7c4e1695c",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-50F12C8FFCC9",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "55c6f867-d1ae-4e5f-ae1d-f377766a1521",
+      "source_media_id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/5/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+      "source_media_id": "d663d091-591f-5679-b0c6-443fe9e14eda",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/22/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "5c36b9e7-591f-4acf-b182-a3d7b4f02297",
+      "source_media_id": "bb810c4c-86ac-5304-9da1-63f2bb944965",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/16/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "63cb911e-41a3-5e1d-b318-afbb3fb46c0d",
+      "source_media_id": "9b77087c-338b-5cc6-8442-4580729e406c",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "committed-132.json",
+        "path_string_sha256": "b9b3f00979edc3e4f46d9231b49b082ae87592310dce9e149ecec7928c7d3912",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/40",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+      "source_media_id": "8a213aa2-f119-5581-9d30-389ce73e93bd",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "1-80-sealed-after.json",
+        "path_string_sha256": "35f8539607d6b2d8e8e7e96c56af792c658dc3eda5ecd7c1bc4044748a592ef1",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/79",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "653728fd-664f-46fe-a09a-3a1acf7d6142",
+      "source_media_id": "2fbefa45-73b8-5ef3-bb66-98f8fae72140",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "first-publication-results.json",
+        "path_string_sha256": "06fea1114a90a8402016bb0a4b9cd5a6d9aefa8fda25d0dfbec2aa14c040f73d",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/6",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "66d81011-9049-4006-99f7-17019997f79e",
+      "source_media_id": "c249a7ae-6c09-5b57-88ad-8edb361b815e",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "1-80-sealed-after.json",
+        "path_string_sha256": "35f8539607d6b2d8e8e7e96c56af792c658dc3eda5ecd7c1bc4044748a592ef1",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/63",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "7e846b8c-ebd6-4853-85cd-29e19ae6e6c9",
+      "source_media_id": "6600ae03-254d-5c29-b36d-05ea6aab0284",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "02193a6d3ed4002a65d1f8ab134614251f50ca53aa93cfa2179649687ee89466",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/SSM1054",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "8272065e-9355-4c0f-9cab-49e2d68a5b58",
+      "source_media_id": "285b20dd-b72c-5a6c-8a26-436fec9a6c24",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "6367d1f6575c7e4eae0b41194a1e6d5752b39ef503e45f08f4d7a69d6ff097d0",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/MODIMIO~1TRUCK-MAIN~1052",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "87c47f2c-4269-4136-8ae7-32340a14c9b2",
+      "source_media_id": "54dd93fb-c3a5-529b-8100-bee3c81c721b",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "ba86caf829ba5d506ccc422a71e750261a59c7edea8dbbef4acbacddbcdac105",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/IST180",
+      "literal_fields": [
+        "media_id",
+        "item_id",
+        "sha256",
+        "state",
+        "owner_server_original_sha_verified",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+      "source_media_id": "8e7e4599-ac0a-53fa-a644-3bf17ffe72a5",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-first-16.json",
+        "path_string_sha256": "76687fd14fdbb87da22b12fc6f47b1e201ef744c8b073f4fc571ddea52c15ad4",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/2/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/14/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "8e095632-d281-4eab-b938-360fd985f965",
+      "source_media_id": "bd16eea8-8875-5dfb-88e4-1d9498ecc6d7",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/35/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "921c5cdd-e6b9-5cf1-8d63-20db6ff21bd3",
+      "source_media_id": "3fe3b2f1-9687-51f3-a548-c1b458a5a052",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "published-interim-2.json",
+        "path_string_sha256": "18f231e136485ce559521413a779579854ffe994a657d426fa3a297946a596a5",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/69",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "9cb02433-6b1b-45da-91c5-0e4de193b327",
+      "source_media_id": "91d9a9dd-1cc2-5208-832f-4bec6be84ecd",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "6367d1f6575c7e4eae0b41194a1e6d5752b39ef503e45f08f4d7a69d6ff097d0",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/MODIMIO~1TRUCK-MAIN~1036",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "a320e2e6-12ba-53b4-b336-97addb0fbc7c",
+      "source_media_id": "f77b52d5-7867-5b2b-8555-7b33ed9c7dd1",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "committed-final.json",
+        "path_string_sha256": "3318716b81510c61e62e47857c9b72ed77406bc7ef060a52bbfbbdb4ef2ef483",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/77",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+      "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-first-16.json",
+        "path_string_sha256": "76687fd14fdbb87da22b12fc6f47b1e201ef744c8b073f4fc571ddea52c15ad4",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/15/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "aa8befb0-5627-44e9-882b-0ed1063dec91",
+      "source_media_id": "794f4a7a-a405-5fab-b6ff-51ad697d4d58",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/21/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "b3d9e94f-71d6-4521-ba67-332b46e5509f",
+      "source_media_id": "d6fcf7ea-e2d1-5827-8a13-6e6eaeb1c954",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "ba86caf829ba5d506ccc422a71e750261a59c7edea8dbbef4acbacddbcdac105",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/IST097",
+      "literal_fields": [
+        "media_id",
+        "item_id",
+        "sha256",
+        "state",
+        "owner_server_original_sha_verified",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "source_media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "2d8675d7b9c9f24d28334515c06bd372a0e6c47e54d760d957ec42309d356436",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/190511",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "c8e4e2f2-925a-4019-b4de-2dd008217575",
+      "source_media_id": "d829bbbb-7a66-5f3b-a88c-3efa24be1548",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/40/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "c90262cd-2b9e-4433-a631-1b49b5a28c86",
+      "source_media_id": "9f3d521b-93cf-5fa0-9437-47ff06fafcd8",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "6367d1f6575c7e4eae0b41194a1e6d5752b39ef503e45f08f4d7a69d6ff097d0",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/MODIMIO~1TRUCK-MAIN~1034",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "c9c80e2c-40f8-4063-9425-fae56cdd483d",
+      "source_media_id": "75887fe1-0408-5e7d-95a5-4b94c28137c2",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "first-publication-results.json",
+        "path_string_sha256": "06fea1114a90a8402016bb0a4b9cd5a6d9aefa8fda25d0dfbec2aa14c040f73d",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/7",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "cc04e934-bc7e-4c61-bc7d-f7d3a763ba14",
+      "source_media_id": "d3778814-9e35-5cf2-a590-e40978f23708",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "386bbfb3cc56697ad74eb6221223e86d4f17dd96d02846f80eb401a09049dd6e",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/AIST-C-14C6FA1CB6C6",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "cc945188-fd25-4733-a783-bc71d74a36b5",
+      "source_media_id": "18fe5931-dbdd-59ba-81e7-58ce0d897242",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "1-80-sealed-after.json",
+        "path_string_sha256": "35f8539607d6b2d8e8e7e96c56af792c658dc3eda5ecd7c1bc4044748a592ef1",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/5",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "source_media_id": "f8e5bf82-a839-5076-a005-0e89d5ea8835",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "2d8675d7b9c9f24d28334515c06bd372a0e6c47e54d760d957ec42309d356436",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/190502",
+      "literal_fields": [
+        "media_id",
+        "target_item_id",
+        "original_sha256",
+        "state",
+        "actual_owner_original_sha_witness"
+      ]
+    },
+    {
+      "source_item_id": "df325d61-7461-4cfc-aa3f-e45ed7ecf065",
+      "source_media_id": "5c48c0d9-3e2d-534e-b66b-bc93b59f2c4e",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/48/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "e0e18601-5295-53f3-89e2-8ef59c8d83d9",
+      "source_media_id": "ffb989c7-cbbb-5cda-b5e7-3c72302ff14e",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "published-interim-2.json",
+        "path_string_sha256": "18f231e136485ce559521413a779579854ffe994a657d426fa3a297946a596a5",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/16",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "e2ea5395-03f8-41ee-9bc6-296a644477e9",
+      "source_media_id": "e598984d-5a60-5704-a2a2-1a51806bd998",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/19/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "e55324b4-9cb9-4931-a221-d8a307f3e8fe",
+      "source_media_id": "c49177d8-b55f-5657-a73d-c5340964ccae",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-first-16.json",
+        "path_string_sha256": "76687fd14fdbb87da22b12fc6f47b1e201ef744c8b073f4fc571ddea52c15ad4",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/10/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "e65bca42-4f2d-4895-8dbd-8823fd857846",
+      "source_media_id": "cd8e6e68-8b02-5069-9fe6-2693c8e5a15c",
+      "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "production-mutation-ledger.json",
+        "path_string_sha256": "ba86caf829ba5d506ccc422a71e750261a59c7edea8dbbef4acbacddbcdac105",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/media/IST031",
+      "literal_fields": [
+        "media_id",
+        "item_id",
+        "sha256",
+        "state",
+        "owner_server_original_sha_verified",
+        "rights_basis",
+        "content_kind",
+        "prototype_granularity"
+      ]
+    },
+    {
+      "source_item_id": "e8decfed-0183-4495-afd0-53b8113873a7",
+      "source_media_id": "71aeff64-1392-5fb6-9f28-07d75e1d4809",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/46/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "f050facd-c98e-5e16-96ce-f7f56de01d03",
+      "source_media_id": "c19d9221-157b-5ba6-b3e7-a70fccbbb0e6",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "published-interim-2.json",
+        "path_string_sha256": "18f231e136485ce559521413a779579854ffe994a657d426fa3a297946a596a5",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/36",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "f7ab4e4a-0b9f-47f9-9651-ec9347bad975",
+      "source_media_id": "d1c0d272-b35a-5ee2-be57-d7d445746fbe",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/51/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    },
+    {
+      "source_item_id": "fc9807cc-3596-40dd-8139-4a93501eed8e",
+      "source_media_id": "e37dd85b-818f-5f16-8085-e868afc6c7eb",
+      "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+      "file": {
+        "local_provenance_basename": "guest-final-54.json",
+        "path_string_sha256": "6da7521665020b4ef0615ac563afd587ef0294b6402f891dca48e71f10600756",
+        "absolute_path_not_copied": true
+      },
+      "pointer": "/rows/49/publication",
+      "literal_fields": [
+        "item_id",
+        "event_type",
+        "verified_at",
+        "current_step",
+        "event_number",
+        "issue_number",
+        "quick_status",
+        "master_sha256",
+        "processing_status",
+        "prototype_granularity",
+        "published_event_media_id"
+      ]
+    }
+  ],
+  "proof_count_checked": 163,
+  "all_native_and_currentbindings_unchanged": true,
+  "production_mutations": false,
+  "generation_calls": 0
+}

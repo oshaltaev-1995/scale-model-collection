@@ -1,0 +1,513 @@
+{
+  "schema": "KIMMERIA_BOUNDED_TEXT_EVIDENCE_MANIFEST_V1",
+  "status": "PASS_ACTUAL47_MEDIA3_GAPS44_COMPLETE",
+  "builder_sha256": "faa597f78ab62938cebf8b9ca4fec958a1aba40e04dcd2fdbe5f8ba1b19309c9",
+  "at_utc": "2026-11-27T20:57:08.592229+00:00",
+  "counts": {
+    "source_groups": 151,
+    "observations": 154,
+    "published_cards": 47,
+    "actual_media": 3,
+    "distinct_native_originals": 3,
+    "gaps": 44,
+    "source_HOLD": 104,
+    "future_planning": 42,
+    "future_body_review": 2,
+    "original_text_members_copied": 18
+  },
+  "original_inputs_sha256": {
+    "preflight-public-catalogue.json": "222b70f1a3df9cfae5ab751207c90dca6692239ebd99c14b1399cb5ce7ce7871",
+    "manufacturer-plan.json": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb",
+    "sealed-final-fields.json": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+    "root-final-source-disposition.json": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+    "owner-final-readback.json": "70fc842ba0e0587c8f354cb8bfc4068178353a68a4f03065019dff1f801523d2",
+    "approved-existing-image-plan.json": "611fc6629dbbdb3b656ba277734d2b2206b452c3f51824de78d23bac339d6f19",
+    "root-media-visual-adoptions.json": "e60fc04be1799fa776aa4d36da15766357e7ecaa8966c1dd9db4e9bdc23990b6",
+    "existing-native-source-trace-final.json": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+    "own-logos-and-names-preflight.json": "6ce04230666044b7c6bf709678a40d42645b3f371925edf22689739864d1e959",
+    "logo-actual-owner-activation.json": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040",
+    "logo-actual-public-ru-en.json": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f",
+    "verify_public_result.py": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+    "input-integrity.json": "1e4f4a40523f267d4a5c4ad30d671c714d9834f9d4d229f1bdc2b8eac6f75272",
+    "structural-validation.json": "4de7cd3fab75d23bd2763b168e1db20c26725e2712bcf036ac263ded579da492",
+    "source151-final-factual-review.json": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+    "existing-media-audit-final.json": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8",
+    "verifier-offline-guards.json": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd",
+    "capture-adapter-independent-review.json": "c40f3934ed95d02e238f31736dfff488e821d3be5160aed8aa8eebf03e641bce",
+    "media-actual-owner-receipts.json": "cb14f936dc5ea5651ded358a3f3f6d75f33e2a1a5f7ddbd023d88f206e09dbb4",
+    "image-needed-queue.csv": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453",
+    "future-image-group-mapping.json": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8",
+    "image-needed-queue-validation.json": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487",
+    "future-image-policy-adoption.json": "852e33ad8ba3d65160d315ac2ed204653c4634424982d3330ee26277955b1601",
+    "research-input/CODEX_TASK.md": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0",
+    "research-input/KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "c3d3cb8df089eca6d39fa270f9debaaa7720962fbc4139e32263887fa032749f",
+    "research-input/README.md": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4",
+    "research-input/SHA256SUMS.txt": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7",
+    "research-input/SOURCE_CAPTURE_METHOD.md": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773",
+    "research-input/VALIDATE_DATASET.py": "89594f57b3a499f4a73eaf0c3f41b7b6cfced2a6320fee173f47cc5f1563e799",
+    "research-input/VALIDATION_REPORT.md": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5",
+    "research-input/kimmeria_candidates.csv": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556",
+    "research-input/kimmeria_candidates.jsonl": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99",
+    "research-input/kimmeria_excluded_conditions.csv": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b",
+    "research-input/kimmeria_hold_candidates.csv": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57",
+    "research-input/kimmeria_identifier_crosslinks.csv": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f",
+    "research-input/kimmeria_issue_queue.csv": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770",
+    "research-input/kimmeria_merchant_identifiers.csv": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834",
+    "research-input/kimmeria_observations.csv": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0",
+    "research-input/kimmeria_observations.jsonl": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d",
+    "research-input/kimmeria_review_candidates.csv": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880",
+    "research-input/kimmeria_scope_queue.csv": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545",
+    "research-input/kimmeria_sources.csv": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5",
+    "research-input/summary.json": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304",
+    "final-public-verification-actual.json": "501d755ca4e7ab9ec1af42b5426bf35907d865eda77a7d2dedb634a696d85702",
+    "production-mutation-ledger.json": "afbf5d4aa0ae0f7c65cc20f934f70a3e18204528d5a68a87621567d75d898b6a",
+    "production-mutation-ledger-frozen.json": "1a18af0a27c293437e5882e5c385510f5f974c02d8364423e9d18ed61f2cc47d"
+  },
+  "not_standalone_replay_kit": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/.gitattributes",
+      "bytes": 78,
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "role": "Preserve original source/verification bytes"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/README.md",
+      "bytes": 734,
+      "sha256": "e34b420fee5fe0cc4e822a4ec1d187f3c254f4b3878c7199964c94af4e99ae56",
+      "role": "Packet scope/replay limitations"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/baseline-bounded-summary.json",
+      "bytes": 441,
+      "sha256": "54795fd3638e89f3e9b74d07fbe0b99812e95cdf74bfd68389f520946b04dbf4",
+      "role": "Bounded fresh baseline input SHA and counts"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/capture-adapter-independent-review.json",
+      "bytes": 3055,
+      "sha256": "c40f3934ed95d02e238f31736dfff488e821d3be5160aed8aa8eebf03e641bce",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "capture-adapter-independent-review.json",
+      "original_input_sha256": "c40f3934ed95d02e238f31736dfff488e821d3be5160aed8aa8eebf03e641bce"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/capture_and_verify_public.py",
+      "bytes": 11872,
+      "sha256": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157",
+      "role": "Exact retained bounded text",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/existing-media-audit-final.public.json",
+      "bytes": 145573,
+      "sha256": "9aa4ac58f79c2fd48f444971a7275cc3265e1f2dd45605f7dfd1d235a683ac48",
+      "role": "All47 finite dispositions and factual-photo metadata; no native/history paths",
+      "original_input": "existing-media-audit-final.json",
+      "original_input_sha256": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/final-public-verification-summary.json",
+      "bytes": 38907,
+      "sha256": "c6a56ea505c3a1cf3291e85be8a8a74f9b0112bbca4da7c9d974069345f2b022",
+      "role": "Actual complete network PASS coupling and scoped decoded model/logo body facts"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/future-image-group-mapping.json",
+      "bytes": 32633,
+      "sha256": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "future-image-group-mapping.json",
+      "original_input_sha256": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/future-image-policy-adoption.json",
+      "bytes": 544,
+      "sha256": "852e33ad8ba3d65160d315ac2ed204653c4634424982d3330ee26277955b1601",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "future-image-policy-adoption.json",
+      "original_input_sha256": "852e33ad8ba3d65160d315ac2ed204653c4634424982d3330ee26277955b1601"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/image-needed-queue-validation.json",
+      "bytes": 1502,
+      "sha256": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "image-needed-queue-validation.json",
+      "original_input_sha256": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/image-needed-queue.csv",
+      "bytes": 26916,
+      "sha256": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453",
+      "role": "Exact retained bounded text",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/input-integrity.json",
+      "bytes": 3555,
+      "sha256": "1e4f4a40523f267d4a5c4ad30d671c714d9834f9d4d229f1bdc2b8eac6f75272",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "1e4f4a40523f267d4a5c4ad30d671c714d9834f9d4d229f1bdc2b8eac6f75272"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/logo-actual-owner-activation.json",
+      "bytes": 1614,
+      "sha256": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/logo-actual-public-ru-en.json",
+      "bytes": 4990,
+      "sha256": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/logo-target-preflight.json",
+      "bytes": 2718,
+      "sha256": "8881e834cd448223ea1142e70f2163a05495caefa5c63ad87e5876dac5e66a65",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "logo-target-preflight.json",
+      "original_input_sha256": "8881e834cd448223ea1142e70f2163a05495caefa5c63ad87e5876dac5e66a65"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/manufacturer-plan.json",
+      "bytes": 933,
+      "sha256": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/media-actual-owner-receipts.json",
+      "bytes": 3091,
+      "sha256": "cb14f936dc5ea5651ded358a3f3f6d75f33e2a1a5f7ddbd023d88f206e09dbb4",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "media-actual-owner-receipts.json",
+      "original_input_sha256": "cb14f936dc5ea5651ded358a3f3f6d75f33e2a1a5f7ddbd023d88f206e09dbb4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/native-lineage-bounded-summary.json",
+      "bytes": 3719,
+      "sha256": "d6294d2c1a2cd0ffba45d1649f3f811f00d8f51ff01bc1b51ed625d50dd683c7",
+      "role": "Bounded exact source IDs and SHA; no native paths/raw historical proof"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/native-literal-proof-normalization.json",
+      "bytes": 43065,
+      "sha256": "c36b87f043a910e148c94ec167b6d334e507494709559a8d8a9fe33879532618",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "native-literal-proof-normalization.json",
+      "original_input_sha256": "a06a4e351adbcc02ca22bd84cdcd0249d81a65de0357922327f40fa6877b59b6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/own-logos-and-names-preflight.json",
+      "bytes": 4762,
+      "sha256": "e72d938ab03218fc0a3bda1f9ec3c31d3b4ccbe87dcb3efbf7eef7a34725892e",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "6ce04230666044b7c6bf709678a40d42645b3f371925edf22689739864d1e959"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/owner-final-readback.json",
+      "bytes": 5668,
+      "sha256": "70fc842ba0e0587c8f354cb8bfc4068178353a68a4f03065019dff1f801523d2",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "70fc842ba0e0587c8f354cb8bfc4068178353a68a4f03065019dff1f801523d2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/owner-target-preflight.json",
+      "bytes": 468,
+      "sha256": "b90564c330bec15ead14e7e1595470d1261289adc8fdf31f0cc0d31c80fd455f",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "owner-target-preflight.json",
+      "original_input_sha256": "b90564c330bec15ead14e7e1595470d1261289adc8fdf31f0cc0d31c80fd455f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/production-mutation-ledger-summary.json",
+      "bytes": 20654,
+      "sha256": "09fe48f9fa7af617a52a87432eb4d18021301913aadc865f9913556dca120ffa",
+      "role": "Actual COMPLETE ledger/3 media/Owner references; full input hashes"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/root-final-source-disposition.json",
+      "bytes": 8255,
+      "sha256": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/root-full-visual-adoption-source-record.json",
+      "bytes": 3550,
+      "sha256": "6da19c9d014bc0e14bf59c9bc88de2a128ada7a63700a7aabada9a6444e9dd00",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "root-full-visual-adoption-source-record.json",
+      "original_input_sha256": "6da19c9d014bc0e14bf59c9bc88de2a128ada7a63700a7aabada9a6444e9dd00"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/root-media-visual-adoptions.json",
+      "bytes": 2111,
+      "sha256": "e60fc04be1799fa776aa4d36da15766357e7ecaa8966c1dd9db4e9bdc23990b6",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "e60fc04be1799fa776aa4d36da15766357e7ecaa8966c1dd9db4e9bdc23990b6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/sealed-final-fields.json",
+      "bytes": 55923,
+      "sha256": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/selected47-factual-source-evidence.json",
+      "bytes": 145894,
+      "sha256": "df1c62c4eb5a42b7de6f565e560b41175ed079ef0386797d8e79d1c833a39a86",
+      "role": "47 card factual source metadata; no photographs or HTML"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/CODEX_TASK.md",
+      "bytes": 3193,
+      "sha256": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/CODEX_TASK.md",
+      "original_input_sha256": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/README.md",
+      "bytes": 3985,
+      "sha256": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/README.md",
+      "original_input_sha256": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/SHA256SUMS.txt",
+      "bytes": 1740,
+      "sha256": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/SHA256SUMS.txt",
+      "original_input_sha256": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1850,
+      "sha256": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/VALIDATION_REPORT.md",
+      "bytes": 769,
+      "sha256": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/VALIDATION_REPORT.md",
+      "original_input_sha256": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_candidates.csv",
+      "bytes": 61965,
+      "sha256": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_candidates.csv",
+      "original_input_sha256": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_candidates.jsonl",
+      "bytes": 146681,
+      "sha256": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_candidates.jsonl",
+      "original_input_sha256": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_excluded_conditions.csv",
+      "bytes": 496,
+      "sha256": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_excluded_conditions.csv",
+      "original_input_sha256": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_hold_candidates.csv",
+      "bytes": 18973,
+      "sha256": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_hold_candidates.csv",
+      "original_input_sha256": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_identifier_crosslinks.csv",
+      "bytes": 480,
+      "sha256": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_identifier_crosslinks.csv",
+      "original_input_sha256": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_issue_queue.csv",
+      "bytes": 2629,
+      "sha256": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_issue_queue.csv",
+      "original_input_sha256": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_merchant_identifiers.csv",
+      "bytes": 5990,
+      "sha256": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_merchant_identifiers.csv",
+      "original_input_sha256": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_observations.csv",
+      "bytes": 35939,
+      "sha256": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_observations.csv",
+      "original_input_sha256": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_observations.jsonl",
+      "bytes": 82199,
+      "sha256": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_observations.jsonl",
+      "original_input_sha256": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_review_candidates.csv",
+      "bytes": 43414,
+      "sha256": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_review_candidates.csv",
+      "original_input_sha256": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_scope_queue.csv",
+      "bytes": 10327,
+      "sha256": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_scope_queue.csv",
+      "original_input_sha256": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/kimmeria_sources.csv",
+      "bytes": 6230,
+      "sha256": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/kimmeria_sources.csv",
+      "original_input_sha256": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-input/summary.json",
+      "bytes": 1075,
+      "sha256": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304",
+      "role": "Exact retained bounded text",
+      "original_input": "research-input/summary.json",
+      "original_input_sha256": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_coverage_gap_note.md",
+      "bytes": 4651,
+      "sha256": "18b8de461697dff265ac64631bd60369e1c330b4c6afba31090d42a083825126",
+      "role": "Finite source limitations unchanged",
+      "original_input": "report-proposal/kimmeria_coverage_gap_note.md",
+      "original_input_sha256": "18b8de461697dff265ac64631bd60369e1c330b4c6afba31090d42a083825126"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_db_reconciliation.csv",
+      "bytes": 107040,
+      "sha256": "0d60b70f05bd24d582c4465ccf5866b6344a971eb3d37cc328332dd2081b00f0",
+      "role": "Final derivative with actual47 UUID/3media; original draft SHA retained",
+      "original_input": "report-proposal/kimmeria_db_reconciliation.csv",
+      "original_input_sha256": "6eb83ca215588e8bc2d3b1abf5f3802ae692449fa272d542d8f70603291cbd00"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_execution_report.md",
+      "bytes": 6499,
+      "sha256": "2fe7426923c6fcd9696605491093de557435c49e4973a7b83c8ff078ba95241c",
+      "role": "Final six-output execution report"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_identity_conflicts.csv",
+      "bytes": 5759,
+      "sha256": "3778b278ab53c859a866cd8a76e82e68fedab2a2237cff0cf8d16eacd68ab511",
+      "role": "Final derivative with actual47 UUID/3media; original draft SHA retained",
+      "original_input": "report-proposal/kimmeria_identity_conflicts.csv",
+      "original_input_sha256": "a9a39d379aef2d798745ff8fa5724f1c7738a7bca971cd5099e7a9f4c0ec1931"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_media_gaps.csv",
+      "bytes": 15843,
+      "sha256": "7da681af54823105df639cff7d4d1bc6bdc32a7078fa995625c15166a895a017",
+      "role": "Final derivative with actual47 UUID/3media; original draft SHA retained",
+      "original_input": "report-proposal/kimmeria_media_gaps.csv",
+      "original_input_sha256": "af6a388310d4297c731d2cd9b9a548c929400f87c59c12a223d12d3a7fcaf6f4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/source-reconciliation/kimmeria_qa_followups.csv",
+      "bytes": 82071,
+      "sha256": "c72230c2b9fd4e916b678ee7a3b7c39b7bb91b36151961aa6a41b2b491a50fef",
+      "role": "Final derivative with actual47 UUID/3media; original draft SHA retained",
+      "original_input": "report-proposal/kimmeria_qa_followups.csv",
+      "original_input_sha256": "35780143e3abd94567e307361bace5a3902ecd4e44f246634292fd8249f7e796"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/structural-validation.json",
+      "bytes": 551759,
+      "sha256": "4de7cd3fab75d23bd2763b168e1db20c26725e2712bcf036ac263ded579da492",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "4de7cd3fab75d23bd2763b168e1db20c26725e2712bcf036ac263ded579da492"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/test_final_guards_offline.py",
+      "bytes": 20504,
+      "sha256": "a82e388c2e61efdabda2c116c2df640e4f98a83262e1237c0def7491c2774eea",
+      "role": "Exact retained bounded text",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "a82e388c2e61efdabda2c116c2df640e4f98a83262e1237c0def7491c2774eea"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/verification-helpers/aist-verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "role": "Exact imported transport/image helper; original runtime SHA pinned"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/verifier-offline-guards.json",
+      "bytes": 6045,
+      "sha256": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd",
+      "role": "Curated JSON; original SHA retained",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/KIMMERIA-PILOT-20261127/verify_public_result.py",
+      "bytes": 13841,
+      "sha256": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+      "role": "Exact retained bounded text",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-27-KIMMERIA-PRODUCTION-IMPORT.md",
+      "bytes": 6532,
+      "sha256": "f515fca830a39b729630300876a75eee05c9fc22cfe1675c070148708fd6023d",
+      "role": "Main factual final report"
+    }
+  ]
+}

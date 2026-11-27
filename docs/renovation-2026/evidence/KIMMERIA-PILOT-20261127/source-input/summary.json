@@ -1,0 +1,25 @@
+{
+  "dataset": "KIMMERIA_OMA_VERSTAS_RESEARCH",
+  "research_date": "2026-11-23",
+  "manufacturer": "Киммерия / Kimmeria",
+  "status": "RESEARCH_ONLY_NOT_IMPORT_READY",
+  "candidate_groups": 151,
+  "review": 105,
+  "hold": 46,
+  "observations": 154,
+  "sources_used_for_rows": 26,
+  "all_source_records": 31,
+  "source_domain_count": 8,
+  "retailer_code_observations": 37,
+  "scope_review": 22,
+  "excluded_condition_rows": 1,
+  "code_collisions_to_review": 4,
+  "issue_queue": 14,
+  "notes": [
+    "Group keys are namespace plus exact code, or a source-observation id if no code. Counts are not the number of unique, authentic factory issues.",
+    "Original manufacturer packaging not inspected. 202-item archive count from Ritmonexx not independently enumerated.",
+    "Model-Car 1/8 and cached 4/8 pages only; Mini-Koleso selected pages, not exhaustive",
+    "User collection DB, GitHub and prod inaccessible/uninspected; import prohibited",
+    "No images or copyrighted catalogue text copied. Research data includes brief titles and metadata, links only."
+  ]
+}

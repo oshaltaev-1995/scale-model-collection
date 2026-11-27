@@ -1,0 +1,123 @@
+{
+  "schema": "KIMMERIYA_ACTUAL_LOGO_RU_EN_V1",
+  "status": "PASS_BOTH_LOCALES_EXACT_EXPECTED_LOGO_BODY",
+  "at_utc": "2026-11-27T20:16:54.827351+00:00",
+  "source_sha256": "fb5f577d5112331f7b6fff193d500dba25633c6cd5d166ec169efb4cf02c71f1",
+  "expected_body_sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+  "source_preflight_sha256": "6ce04230666044b7c6bf709678a40d42645b3f371925edf22689739864d1e959",
+  "target_preflight_sha256": "8881e834cd448223ea1142e70f2163a05495caefa5c63ad87e5876dac5e66a65",
+  "rows": [
+    {
+      "locale": "ru",
+      "target_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "current_item_count_observed": 0,
+      "public_projection": {
+        "id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Киммерия",
+        "created_at": "2026-11-27T20:11:56.290228Z",
+        "updated_at": "2026-11-27T20:11:57.208474Z",
+        "description": "Производитель коллекционных моделей автомобилей и специальной техники «Киммерия». В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "Киммерия",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+      "body_bytes": 39598,
+      "dimensions": [
+        960,
+        620
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T20:16:52.626633+00:00",
+        "http_status": 200,
+        "bytes": 1064,
+        "content_type": "application/json",
+        "sha256": "1a522cb47fcfc10c76bd2fdd1156952ad63dd8622dd9d17ed55aa8f6f8021377",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "locale": "ru"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T20:16:53.253702+00:00",
+        "http_status": 200,
+        "bytes": 39598,
+        "content_type": "image/webp",
+        "sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "locale": "en",
+      "target_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "current_item_count_observed": 0,
+      "public_projection": {
+        "id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "name": "Kimmeria",
+        "created_at": "2026-11-27T20:11:56.290228Z",
+        "updated_at": "2026-11-27T20:11:57.208474Z",
+        "description": "Manufacturer of collectible models of vehicles and special-purpose equipment. This section contains verified Kimmeria models and their variants.",
+        "display_name": "Kimmeria",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+      "body_bytes": 39598,
+      "dimensions": [
+        960,
+        620
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T20:16:53.534869+00:00",
+        "http_status": 200,
+        "bytes": 914,
+        "content_type": "application/json",
+        "sha256": "e9fd7a83f80d51ff99602f3d4a9dc6bbc6c7ac453f2b3b66ba1a2acacc718cbe",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/cfc2e979-c4ef-4722-bd8a-662935675a20",
+        "locale": "en"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T20:16:54.810914+00:00",
+        "http_status": 200,
+        "bytes": 39598,
+        "content_type": "image/webp",
+        "sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    }
+  ],
+  "scope_limit": "Root may resume separately authorized card publication after terminal logo success. Current counts and timestamps are observed, not asserted to remain zero. This receipt does not verify final card fields.",
+  "authorization_or_cookies_used": false,
+  "signed_URLs_persisted": false,
+  "body_files_saved": false,
+  "additional_production_mutations": false,
+  "generation_calls": 0
+}

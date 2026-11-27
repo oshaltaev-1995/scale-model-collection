@@ -1,0 +1,35 @@
+{
+  "schema": "KIMMERIA_ROOT_MEDIA_VISUAL_ADOPTIONS_FINAL_V1",
+  "adoptions": {
+    "KIM-C0125": {
+      "accepted": true,
+      "source_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "source_media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+      "source_original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "root_viewed_FULL_actual_target_and_native": true,
+      "reason": "Visible base body, cab/window and open/closed-roof configuration compatible; colour and fine casting details waived. Unseen rear details not asserted."
+    },
+    "KIM-C0150": {
+      "accepted": true,
+      "source_item_id": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+      "source_media_id": "d77278c1-f5c6-51ca-af6f-7da649e35b36",
+      "source_original_sha256": "823071423a829e19b127a55096416a3b007a4bc32360f7e4833e1e4bca3e8aad",
+      "root_viewed_FULL_actual_target_and_native": true,
+      "reason": "Visible base body, cab/window and open/closed-roof configuration compatible; colour and fine casting details waived. Unseen rear details not asserted."
+    },
+    "KIM-C0141": {
+      "accepted": true,
+      "source_item_id": "4b3f9308-e260-4828-b3f2-05ce70c64b44",
+      "source_media_id": "1f24cbc3-c06a-5709-abb6-d8f520745782",
+      "source_original_sha256": "fe65110317c2339583f3e0b9566700cdcb319bb2c24eb16cc01e02c8c5914f36",
+      "root_viewed_FULL_actual_target_and_native": true,
+      "reason": "Preferred known native has matching open four-door body/window frames, folded top and plain front bumper; colour and fine casting details not promised."
+    }
+  },
+  "review_not_adopted": {
+    "KIM-C0126": "Native AL077 front/nose/grille geometry differs from actual horizontal-bar-front wood van.",
+    "KIM-C0116": "Closest MAZ205 remains body/configuration and diorama/load-scope review; no binding approved.",
+    "KIM-C0136": "ROOT FULL viewed both target photos and native: actual has a tall box-shaped front motor cover and broad vertical panel; native has a low rounded sloping nose. Major front geometry differs."
+  },
+  "final_media_scope_not_yet_sealed": false
+}

@@ -1,0 +1,1234 @@
+{
+  "schema": "KIMMERIA_COMPLETED_FINAL_ANONYMOUS_SCOPE_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-27T20:52:20.096667+00:00",
+  "completed_at_utc": "2026-11-27T20:52:49.390092+00:00",
+  "new_item_count": 47,
+  "new_primary_media_count": 3,
+  "remaining_image_gap_candidate_ids": [
+    "KIM-C0014",
+    "KIM-C0052",
+    "KIM-C0063",
+    "KIM-C0068",
+    "KIM-C0070",
+    "KIM-C0085",
+    "KIM-C0095",
+    "KIM-C0107",
+    "KIM-C0113",
+    "KIM-C0114",
+    "KIM-C0115",
+    "KIM-C0116",
+    "KIM-C0117",
+    "KIM-C0118",
+    "KIM-C0119",
+    "KIM-C0120",
+    "KIM-C0121",
+    "KIM-C0122",
+    "KIM-C0123",
+    "KIM-C0124",
+    "KIM-C0126",
+    "KIM-C0127",
+    "KIM-C0128",
+    "KIM-C0129",
+    "KIM-C0130",
+    "KIM-C0131",
+    "KIM-C0132",
+    "KIM-C0133",
+    "KIM-C0134",
+    "KIM-C0135",
+    "KIM-C0136",
+    "KIM-C0137",
+    "KIM-C0138",
+    "KIM-C0139",
+    "KIM-C0140",
+    "KIM-C0142",
+    "KIM-C0143",
+    "KIM-C0144",
+    "KIM-C0145",
+    "KIM-C0146",
+    "KIM-C0147",
+    "KIM-C0148",
+    "KIM-C0149",
+    "KIM-C0151"
+  ],
+  "logo_checks": [
+    {
+      "locale": "en",
+      "body": {
+        "at_utc": "2026-11-27T20:52:40.049866+00:00",
+        "http_status": 200,
+        "bytes": 39598,
+        "content_type": "image/webp",
+        "sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          620
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "body": {
+        "at_utc": "2026-11-27T20:52:40.036979+00:00",
+        "http_status": 200,
+        "bytes": 39598,
+        "content_type": "image/webp",
+        "sha256": "5bbcd85468dc0812179a2d2fa46d04b20815700a102055b68960bca6d2de5a72",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          620
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  ],
+  "detail_checks": [
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0128",
+      "item_id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0128",
+      "item_id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0119",
+      "item_id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0119",
+      "item_id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0132",
+      "item_id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0132",
+      "item_id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0150",
+      "item_id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:41.775996+00:00",
+          "http_status": 200,
+          "bytes": 29350,
+          "content_type": "image/webp",
+          "sha256": "90119c2a1aff9467da103893f36a547e1d9c1ed4a06eeed28d1f41999f56a28a",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:42.459426+00:00",
+          "http_status": 200,
+          "bytes": 59504,
+          "content_type": "image/webp",
+          "sha256": "df5ecdb564e05ac9ad835277bc11a6340799a93301a334fae669106c520f9ca9",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:41.025657+00:00",
+            "http_status": 200,
+            "bytes": 2022,
+            "content_type": "application/json",
+            "sha256": "c9f9713d04c20778262ccba18a2d5992d8fa42fd7ad5f0d1443e011db52b1fc3",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=KIM-10-50+saloon&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:41.312566+00:00",
+            "http_status": 200,
+            "bytes": 2022,
+            "content_type": "application/json",
+            "sha256": "b44a4fd2fe31f4aa4e8063972be30d4f61616e287005812197403ba6329fef26",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=KIM-10-50+saloon&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0150",
+      "item_id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:41.808457+00:00",
+          "http_status": 200,
+          "bytes": 29350,
+          "content_type": "image/webp",
+          "sha256": "90119c2a1aff9467da103893f36a547e1d9c1ed4a06eeed28d1f41999f56a28a",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:42.489973+00:00",
+          "http_status": 200,
+          "bytes": 59504,
+          "content_type": "image/webp",
+          "sha256": "df5ecdb564e05ac9ad835277bc11a6340799a93301a334fae669106c520f9ca9",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:41.044805+00:00",
+            "http_status": 200,
+            "bytes": 2188,
+            "content_type": "application/json",
+            "sha256": "b6645382924a4400b932574c7a222bfe8600f58607ac26a21076801872ae18f7",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9A%D0%98%D0%9C-10-50%2C+%D1%81%D0%B5%D0%B4%D0%B0%D0%BD&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:41.337256+00:00",
+            "http_status": 200,
+            "bytes": 2188,
+            "content_type": "application/json",
+            "sha256": "2ca9f07f356f144f9fb4ddf0a0d6bbe2f6fb2ba717ac5c11c7b2811c48cee7ca",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9A%D0%98%D0%9C-10-50%2C+%D1%81%D0%B5%D0%B4%D0%B0%D0%BD&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0134",
+      "item_id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0134",
+      "item_id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0118",
+      "item_id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0118",
+      "item_id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0116",
+      "item_id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0116",
+      "item_id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0120",
+      "item_id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0120",
+      "item_id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0085",
+      "item_id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0085",
+      "item_id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0124",
+      "item_id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0124",
+      "item_id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0123",
+      "item_id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0123",
+      "item_id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0107",
+      "item_id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0107",
+      "item_id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0125",
+      "item_id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:43.791162+00:00",
+          "http_status": 200,
+          "bytes": 27258,
+          "content_type": "image/webp",
+          "sha256": "5bae567f51c59ba6936c9ec12bb61988ee6be6aaffe43bde25f513739226579f",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:44.400437+00:00",
+          "http_status": 200,
+          "bytes": 55158,
+          "content_type": "image/webp",
+          "sha256": "614050f319b6477ef528f8e576086d60e87d64dcfd520e05c2f7c445e5c6065d",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:43.046269+00:00",
+            "http_status": 200,
+            "bytes": 2032,
+            "content_type": "application/json",
+            "sha256": "f1a6e802c50a3ac6ee5ee4faa684031cfebe132a3bbf27c00226a67750121336",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=KIM-10-51+convertible&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:43.344187+00:00",
+            "http_status": 200,
+            "bytes": 2032,
+            "content_type": "application/json",
+            "sha256": "d687d5b80d3c7294eb2e3bcb865dab4591b8f9ee8ea5bc0c484f34edad6e6fc7",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=KIM-10-51+convertible&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0125",
+      "item_id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:43.794263+00:00",
+          "http_status": 200,
+          "bytes": 27258,
+          "content_type": "image/webp",
+          "sha256": "5bae567f51c59ba6936c9ec12bb61988ee6be6aaffe43bde25f513739226579f",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:44.388814+00:00",
+          "http_status": 200,
+          "bytes": 55158,
+          "content_type": "image/webp",
+          "sha256": "614050f319b6477ef528f8e576086d60e87d64dcfd520e05c2f7c445e5c6065d",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:43.043976+00:00",
+            "http_status": 200,
+            "bytes": 2204,
+            "content_type": "application/json",
+            "sha256": "e5a41f964d782a906088551b0bf435e690276cafb93bbcd4ec652986723b4281",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9A%D0%98%D0%9C-10-51%2C+%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D0%BE%D0%BB%D0%B5%D1%82&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:43.346840+00:00",
+            "http_status": 200,
+            "bytes": 2204,
+            "content_type": "application/json",
+            "sha256": "fe41fedef06bd4e278598e36a2489edec1667e94a17f42855db517c5089cede0",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9A%D0%98%D0%9C-10-51%2C+%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D0%BE%D0%BB%D0%B5%D1%82&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0140",
+      "item_id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0140",
+      "item_id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0115",
+      "item_id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0115",
+      "item_id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0136",
+      "item_id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0136",
+      "item_id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0148",
+      "item_id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0148",
+      "item_id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0113",
+      "item_id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0113",
+      "item_id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0149",
+      "item_id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0149",
+      "item_id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0068",
+      "item_id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0068",
+      "item_id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0070",
+      "item_id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0070",
+      "item_id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0126",
+      "item_id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0126",
+      "item_id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0129",
+      "item_id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0129",
+      "item_id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0052",
+      "item_id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0052",
+      "item_id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0135",
+      "item_id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0135",
+      "item_id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0114",
+      "item_id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0114",
+      "item_id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0117",
+      "item_id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0117",
+      "item_id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0130",
+      "item_id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0130",
+      "item_id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0139",
+      "item_id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0139",
+      "item_id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0122",
+      "item_id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0122",
+      "item_id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0144",
+      "item_id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0144",
+      "item_id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0095",
+      "item_id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0095",
+      "item_id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0146",
+      "item_id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0146",
+      "item_id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0014",
+      "item_id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0014",
+      "item_id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0121",
+      "item_id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0121",
+      "item_id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0142",
+      "item_id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0142",
+      "item_id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0137",
+      "item_id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0137",
+      "item_id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0147",
+      "item_id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0147",
+      "item_id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0143",
+      "item_id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0143",
+      "item_id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0141",
+      "item_id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:48.407864+00:00",
+          "http_status": 200,
+          "bytes": 29476,
+          "content_type": "image/webp",
+          "sha256": "839afe464503f4e3d3ba7fa967a9ffc11d870c254007a9c41b9f1a9c16adfc98",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:49.245536+00:00",
+          "http_status": 200,
+          "bytes": 59732,
+          "content_type": "image/webp",
+          "sha256": "fc9bcc519a3a0c389d710998f0c7333a296ac7114b3c138589fc2aeb107c7f01",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:47.489626+00:00",
+            "http_status": 200,
+            "bytes": 2041,
+            "content_type": "application/json",
+            "sha256": "306e34ff803c68ac9a61ca78e44e024c89507e928625633035580f4526033d9f",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=Moskvich-400+convertible&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:47.935897+00:00",
+            "http_status": 200,
+            "bytes": 2041,
+            "content_type": "application/json",
+            "sha256": "86fb03e10a1610abac1aad9f40ae726aaf306c3950375acb2189bc49327c7862",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=Moskvich-400+convertible&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0141",
+      "item_id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-27T20:52:48.266088+00:00",
+          "http_status": 200,
+          "bytes": 29476,
+          "content_type": "image/webp",
+          "sha256": "839afe464503f4e3d3ba7fa967a9ffc11d870c254007a9c41b9f1a9c16adfc98",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-27T20:52:48.771361+00:00",
+          "http_status": 200,
+          "bytes": 59732,
+          "content_type": "image/webp",
+          "sha256": "fc9bcc519a3a0c389d710998f0c7333a296ac7114b3c138589fc2aeb107c7f01",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-27T20:52:47.502938+00:00",
+            "http_status": 200,
+            "bytes": 2219,
+            "content_type": "application/json",
+            "sha256": "062c5fd57e1beb7c0ad193ac9648023994305469ef81a7b759c21a7b062e122e",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87-400%2C+%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D0%BE%D0%BB%D0%B5%D1%82&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-27T20:52:47.795911+00:00",
+            "http_status": 200,
+            "bytes": 2219,
+            "content_type": "application/json",
+            "sha256": "5f326f89434d1a7c760852e00d0ccb47dd28e117fc346f431114a206f06e7192",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87-400%2C+%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D0%BE%D0%BB%D0%B5%D1%82&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0063",
+      "item_id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0063",
+      "item_id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0145",
+      "item_id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0145",
+      "item_id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0133",
+      "item_id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0133",
+      "item_id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0131",
+      "item_id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0131",
+      "item_id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0151",
+      "item_id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0151",
+      "item_id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0138",
+      "item_id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0138",
+      "item_id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "KIM-C0127",
+      "item_id": "ffaad971-b488-473e-a47f-47605813718b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "KIM-C0127",
+      "item_id": "ffaad971-b488-473e-a47f-47605813718b",
+      "image_bodies": null
+    }
+  ],
+  "transient_transport_recoveries": [],
+  "input_pins": {
+    "preflight-public-catalogue.json": "222b70f1a3df9cfae5ab751207c90dca6692239ebd99c14b1399cb5ce7ce7871",
+    "manufacturer-plan.json": "d80cb6645d208be96c6f4ff1e0d96cc5492a0911c829b29966d33ee0d2f800cb",
+    "sealed-final-fields.json": "ce47c1945094e42fb2d09299f120a2005a32e6c802c61d53513f0b4054983e7c",
+    "root-final-source-disposition.json": "57703b2752947958d59fb58e69f9d69ff62152f2c4aa814f49d4ec47adf3b9d8",
+    "owner-final-readback.json": "70fc842ba0e0587c8f354cb8bfc4068178353a68a4f03065019dff1f801523d2",
+    "approved-existing-image-plan.json": "611fc6629dbbdb3b656ba277734d2b2206b452c3f51824de78d23bac339d6f19",
+    "root-media-visual-adoptions.json": "e60fc04be1799fa776aa4d36da15766357e7ecaa8966c1dd9db4e9bdc23990b6",
+    "existing-native-source-trace-final.json": "8614c6a46fbad97cbe690a8398e3c3b9ec266bcabebe119b33ed5c2c3e57baec",
+    "own-logos-and-names-preflight.json": "6ce04230666044b7c6bf709678a40d42645b3f371925edf22689739864d1e959",
+    "logo-actual-owner-activation.json": "cf9d69fdcc8c1c31789941081bd3805949bc8f57a81e0d5be3f0f2fc18e33040",
+    "logo-actual-public-ru-en.json": "c3c4f8309c2cb84a1a253b67e67624fed71994c9d7e4bd0b9c4029cea36c487f",
+    "verify_public_result.py": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+    "input-integrity.json": "1e4f4a40523f267d4a5c4ad30d671c714d9834f9d4d229f1bdc2b8eac6f75272",
+    "structural-validation.json": "4de7cd3fab75d23bd2763b168e1db20c26725e2712bcf036ac263ded579da492",
+    "source151-final-factual-review.json": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+    "existing-media-audit-final.json": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8",
+    "verifier-offline-guards.json": "5d572aa87019e031f011e9c5ed20722b7a7670622a986a1504bfb63cca5a88fd",
+    "capture-adapter-independent-review.json": "c40f3934ed95d02e238f31736dfff488e821d3be5160aed8aa8eebf03e641bce",
+    "media-actual-owner-receipts.json": "cb14f936dc5ea5651ded358a3f3f6d75f33e2a1a5f7ddbd023d88f206e09dbb4",
+    "image-needed-queue.csv": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453",
+    "future-image-group-mapping.json": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8",
+    "image-needed-queue-validation.json": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487",
+    "future-image-policy-adoption.json": "852e33ad8ba3d65160d315ac2ed204653c4634424982d3330ee26277955b1601",
+    "research-input/CODEX_TASK.md": "6bdc96ad1f68b35e010eac5d85be9b4172be2a4b170a3c33e800857bd9112ab0",
+    "research-input/KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx": "c3d3cb8df089eca6d39fa270f9debaaa7720962fbc4139e32263887fa032749f",
+    "research-input/README.md": "2dae0427b050765fc7f2f7bd834dd60d21bb5a6596a80335f79725e0b9ac43e4",
+    "research-input/SHA256SUMS.txt": "1151f88974e3aabb83b060b86f9b077c961dfa7d236b388c7d168d2e1c3ec6c7",
+    "research-input/SOURCE_CAPTURE_METHOD.md": "b9860c3886e0666daf7673353ff4bbaf3ed240d4363e97697d7384af8423a773",
+    "research-input/VALIDATE_DATASET.py": "89594f57b3a499f4a73eaf0c3f41b7b6cfced2a6320fee173f47cc5f1563e799",
+    "research-input/VALIDATION_REPORT.md": "db0af10acfc83f03187b6e344ecfe74ba90fb0038784fca1b13b2bb997ec25d5",
+    "research-input/kimmeria_candidates.csv": "a44a53a79717ba6474cd04d99c4573246560e9cdd3f0e2a90551b1cef8230556",
+    "research-input/kimmeria_candidates.jsonl": "0e7594947b3e9ad4758792f0ea3ad918e8ca9232b1c2da0c8c894e7ade072c99",
+    "research-input/kimmeria_excluded_conditions.csv": "252fba4f56c4f75285905c27c316f43879e40f2713297c754486025f20098c8b",
+    "research-input/kimmeria_hold_candidates.csv": "ba18ff4557c881603723a637c10ba1b96af1ca1cf6d4690b8b5e8cbfb618ac57",
+    "research-input/kimmeria_identifier_crosslinks.csv": "ee09ba81c7429b7a012f3d4067ea8dc423ecb2fbdd551758506fd91ded53919f",
+    "research-input/kimmeria_issue_queue.csv": "c7770a40f1e144f77abd0897429b1cd52653fd3927fc2a7800ad005b6e0df770",
+    "research-input/kimmeria_merchant_identifiers.csv": "4b30f45ddef1268d7c197748a40b773037679da9fd8a7341f59246ec69dbe834",
+    "research-input/kimmeria_observations.csv": "03586c7a82e2ab836d8cdd3181a0aadb323f6ba38247f1246488c5f3bdc9b4f0",
+    "research-input/kimmeria_observations.jsonl": "b2ce0d3bac17b8ca65d0fd80060b4451493f7d7bb45963c51a9ee47e52e9140d",
+    "research-input/kimmeria_review_candidates.csv": "7dd33cd2df57f904843136240a712fcc2d720340b53754931f5f50a943bfe880",
+    "research-input/kimmeria_scope_queue.csv": "c9ccf155d4674ccfc3f2a91a4a1f89cd481e3c9f24831024a56d542e35912545",
+    "research-input/kimmeria_sources.csv": "4d6ec73d173ca8db1540b47314013f43174e6a7e4e29c2e5968ac521d57db7b5",
+    "research-input/summary.json": "790f295211185300d831ccd649ff9275bdae34a321904380a3fb3e4a7edca304"
+  },
+  "owner19_projection_sha256": "f7fb253aace6a2f83744cafc11474870ae9850cde016cb46c682e0506bc68698",
+  "runtime_sha256": "5073458bf4bf5a521bb9ad5050156aa0425c37399258ba18ec454fbe5b652157",
+  "ledger_sha256_at_capture": "1a18af0a27c293437e5882e5c385510f5f974c02d8364423e9d18ed61f2cc47d",
+  "framework_sha256": "4bb370847c9885ed4b218e0e6551416626291bdede5c486da14e26128cb15659",
+  "old_2923_items_exact_RU_EN": true,
+  "old_22_known_makers_exact_RU_EN": true,
+  "old_14_series_exact_RU_EN": true,
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "is_atomic_database_snapshot": false,
+  "original_full_capture_sha256": "501d755ca4e7ab9ec1af42b5426bf35907d865eda77a7d2dedb634a696d85702",
+  "global_items": 2970,
+  "global_primary_media_references": 1360,
+  "known_makers": 23,
+  "series_count": 14,
+  "request_count": 212,
+  "raw_global_census_omitted": true
+}

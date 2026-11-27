@@ -1,0 +1,13 @@
+{
+  "schema": "KIMMERIA_ROOT_FUTURE_IMAGE_POLICY_ADOPTION_V1",
+  "status": "ADOPTED_CONSERVATIVE_44_GAP_PLANNING_ONLY",
+  "at_utc": "2026-11-27T20:52:19.385159+00:00",
+  "source_audit_sha256": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8",
+  "queue_validation_sha256": "8cfb3dfb5eae7bb2bb3dcef2b73950f57fbffa5747d9f9844b300ff8141e8487",
+  "gap_cards": 44,
+  "planning_slots": 42,
+  "configuration_review_slots": 2,
+  "not_proven_minimal_generation_calls": true,
+  "new_generation_allowed": false,
+  "generation_calls": 0
+}

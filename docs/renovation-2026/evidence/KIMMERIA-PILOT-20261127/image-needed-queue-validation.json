@@ -1,0 +1,43 @@
+{
+  "schema": "KIMMERIA_FINAL_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS_EXACT_47_MINUS_3_EQUALS_44_ACTUAL_UUIDS",
+  "at_utc": "2026-11-27T20:51:51.257945+00:00",
+  "counts": {
+    "source_hypotheses": 151,
+    "actual_published_cards": 47,
+    "actual_reused_media_bindings": 3,
+    "distinct_reused_native_originals": 3,
+    "gap_cards": 44,
+    "future_conservative_slots": 44,
+    "future_planning_slots": 42,
+    "future_body_review_slots": 2,
+    "metadata_donor_records": 167,
+    "exact_native_lineage_records": 163,
+    "unique_native_SHA": 139,
+    "unresolved_native_records": 4,
+    "actual_HOLD_source_rows": 104
+  },
+  "pins": [
+    {
+      "file": "existing-media-audit-final.json",
+      "sha256": "0a481cae3edd0584a7015502f638d7207bcf4782d9c5599255f6dc189785b7e8"
+    },
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "518a19f96d3e5ab2f25fe0339c56f915ebd47f2da1b76767af97e178c90f5453"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "9913e0fbc878d5b6ef0f4b2d02fa81b773cc8e94c20177b01a559c85b78d91c8"
+    }
+  ],
+  "all_target_UUIDs_equal_actual_owner_and_ledger": true,
+  "all47_fields_equal_sealed_plan": true,
+  "actual_three_media_excluded_from_queue": true,
+  "group_candidates_partition_exact44": true,
+  "all_included_factual_photo_SHA_rehashed": true,
+  "selected_three_native_original_SHA_rehashed": true,
+  "CSV_UTF8_no_BOM_LF_only": true,
+  "actual_public_scope_verification_claimed": false,
+  "new_generation_allowed": false
+}

@@ -1,0 +1,131 @@
+{
+  "status": "PASS_OFFLINE_FRAMEWORK_ONLY",
+  "tests_passed": 25,
+  "tests": [
+    {
+      "name": "real proposed fields / synthetic complete Owner19",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "one source supports two real body configurations",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "historical unsealed proposal rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "missing source rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "held source creation rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "derived card without source rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong maker rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "unexpected series rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "missing Owner rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "changed Owner hash rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "partial ledger rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "repeated actual UUID rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "generation forbidden",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "explicit zero media accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "explicit nonzero synthetic media accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial media rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong donor media rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong original SHA rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "missing visual adoption rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "old item changed rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "old items unchanged accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "generic11 and direct20 kept separate",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "unbound final execution rejected before HTTP",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic native PNG+historical pointer accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "changed native SHA rejected",
+      "status": "PASS_REJECTED",
+      "failure_type": "VerificationFailure"
+    }
+  ],
+  "framework_sha256": "b22388cdff88fd7aa8e56301a1ed255bf806282ed20cc1144c6a4b1085f570f2",
+  "test_code_sha256": "16925358af1f892a41ce32459aadac448c4baf7178fd23e1f6f164ebdc08fe63",
+  "fixture_proposed_field_sha256": "02278cb49ab0e4eb3ceb64c9a5912c74dfdd17e6d1735d6f84460f8aa022f618",
+  "scope": "Actual proposed fields plus clearly synthetic UUID/Owner/media/native fixtures. No final actual binding, no full HTTP capture implemented.",
+  "final_actual_inputs_bound": false,
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

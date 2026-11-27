@@ -1,0 +1,238 @@
+{
+  "schema": "RUSSKAYA_MINIATYURA_SOURCE_KEYS_AND_HEADERS_V1",
+  "at_utc": "2026-11-27T19:09:24.543535+00:00",
+  "tables": [
+    {
+      "file": "rm_article_observations.csv",
+      "rows": 63,
+      "headers_ordered": [
+        "observation_id",
+        "source_id",
+        "base_model_id",
+        "candidate_id",
+        "claim_type",
+        "observed_label_compact",
+        "details",
+        "notes",
+        "source_url",
+        "capture_mode",
+        "verified_packaging"
+      ],
+      "source_key": "observation_id",
+      "sha256": "5027163e61f9d19128e570dfc37af680e809a923bbb086aa36ad2141f5f41ff3"
+    },
+    {
+      "file": "rm_base_models.csv",
+      "rows": 6,
+      "headers_ordered": [
+        "base_model_id",
+        "prototype_family",
+        "name_ru",
+        "name_en",
+        "chassis_or_parent",
+        "body_ru",
+        "body_en",
+        "reported_release_period",
+        "scale_reported",
+        "workshop",
+        "legal_name_claimed",
+        "article_manufacturer_confirmed",
+        "official_article",
+        "evidence_source_ids",
+        "evidence_urls",
+        "status",
+        "publication_gate"
+      ],
+      "source_key": "base_model_id",
+      "sha256": "343c5a137b65b54007ff091c2470305c23357db4efafe6c0b894540e31ada2f7"
+    },
+    {
+      "file": "rm_candidates.csv",
+      "rows": 15,
+      "headers_ordered": [
+        "candidate_id",
+        "base_model_id",
+        "manufacturer",
+        "manufacturer_alias",
+        "prototype",
+        "chassis_or_parent",
+        "model_title_ru",
+        "model_title_en",
+        "body_variant",
+        "paint_or_livery",
+        "scale_reported",
+        "manufacturer_article_verified",
+        "manufacturer_article_raw",
+        "retailer_article_raw",
+        "release_year_exact",
+        "production_period_assertion",
+        "evidence_source_ids",
+        "evidence_urls",
+        "evidence_quality",
+        "preliminary_status",
+        "identity_gate",
+        "image_gate",
+        "publication_gate",
+        "notes"
+      ],
+      "source_key": "candidate_id",
+      "sha256": "548999dd881ebe66a9869c67a7b2804f330e4c2c1a0e11de3bcaeaab87a82ced"
+    },
+    {
+      "file": "rm_cross_brand_provenance.csv",
+      "rows": 4,
+      "headers_ordered": [
+        "link_id",
+        "brand_from",
+        "brand_to",
+        "prototype",
+        "claim",
+        "evidence_source_ids",
+        "evidence_urls",
+        "catalogue_handling"
+      ],
+      "source_key": "link_id",
+      "sha256": "f8d3ae1b24b15650b7b348b7785dc741c07b4cced6081cc95c3d64cd5ada7e60"
+    },
+    {
+      "file": "rm_excluded_misattributions.csv",
+      "rows": 6,
+      "headers_ordered": [
+        "exclusion_id",
+        "claimed_item",
+        "status",
+        "reason_detail",
+        "evidence_source_ids",
+        "evidence_urls",
+        "publication_gate"
+      ],
+      "source_key": "exclusion_id",
+      "sha256": "c37a53b2898ada5ecdf0d649009f7c6b4c2de25a40044ec8b973c6276d0f6570"
+    },
+    {
+      "file": "rm_hold_queue.csv",
+      "rows": 16,
+      "headers_ordered": [
+        "hold_id",
+        "target_id",
+        "issue",
+        "why_on_hold",
+        "necessary_evidence",
+        "evidence_source_ids",
+        "evidence_urls",
+        "status",
+        "publication_gate"
+      ],
+      "source_key": "hold_id",
+      "sha256": "806c36f745a50f2b31d49be9864d104b2e699de2ff44bef7d52a069bb8018ab2"
+    },
+    {
+      "file": "rm_retailer_codes.csv",
+      "rows": 5,
+      "headers_ordered": [
+        "code_raw",
+        "associated_candidate_id",
+        "reported_by",
+        "evidence_source_id",
+        "source_url",
+        "manufacturer_article_verified",
+        "code_origin",
+        "reason"
+      ],
+      "source_key": "code_raw",
+      "sha256": "29538db7797894c0b9f7116644ad4451d607ddd75f3221fbd97be51cb70f55b9"
+    },
+    {
+      "file": "rm_variant_features.csv",
+      "rows": 19,
+      "headers_ordered": [
+        "feature_id",
+        "base_model_id",
+        "feature_ru",
+        "feature_type",
+        "details",
+        "evidence_source_ids",
+        "evidence_urls",
+        "recommended_handling",
+        "verified_against_photo"
+      ],
+      "source_key": "feature_id",
+      "sha256": "bf67088b0981ed37ec09a3299a1785ce0b855d0c2f6714ceccdc7ce0d776a1c7"
+    },
+    {
+      "file": "sources.csv",
+      "rows": 20,
+      "headers_ordered": [
+        "source_id",
+        "name",
+        "source_type",
+        "url",
+        "capture_mode",
+        "limitations",
+        "accessed_date",
+        "manufacturer_primary"
+      ],
+      "source_key": "source_id",
+      "sha256": "3e32c46545c574dfb24bf2acdf25fc2400f278fe9e27725c1a83985fb209191f"
+    }
+  ],
+  "JSONL": {
+    "file": "rm_candidates.jsonl",
+    "rows": 15,
+    "candidate_key": "candidate_id",
+    "exact_CSV_dict_equivalence": true,
+    "all_values_strings": true
+  },
+  "reference_delimiters": {
+    "evidence_source_ids": ";",
+    "evidence_urls": " | "
+  },
+  "reference_target_types": {
+    "candidate.base_model_id": "RM-F family",
+    "observation.candidate_id": "optional RM-C candidate",
+    "observation.base_model_id": "optional RM-F family",
+    "hold_queue.target_id": "RM-C candidate OR RM-F family",
+    "retailer_codes.associated_candidate_id": "RM-C candidate OR RM-F family despite narrow raw column name"
+  },
+  "retailer_target_namespace_resolution": [
+    {
+      "row_ordinal": 1,
+      "code_raw": "М.1375",
+      "raw_field": "associated_candidate_id",
+      "raw_value": "RM-C013",
+      "resolved_target_kind": "candidate"
+    },
+    {
+      "row_ordinal": 2,
+      "code_raw": "М.1376",
+      "raw_field": "associated_candidate_id",
+      "raw_value": "RM-C006",
+      "resolved_target_kind": "candidate"
+    },
+    {
+      "row_ordinal": 3,
+      "code_raw": "М.1755",
+      "raw_field": "associated_candidate_id",
+      "raw_value": "RM-C007",
+      "resolved_target_kind": "candidate"
+    },
+    {
+      "row_ordinal": 4,
+      "code_raw": "М.1756",
+      "raw_field": "associated_candidate_id",
+      "raw_value": "RM-C002",
+      "resolved_target_kind": "candidate"
+    },
+    {
+      "row_ordinal": 5,
+      "code_raw": "NXXX",
+      "raw_field": "associated_candidate_id",
+      "raw_value": "RM-F04",
+      "resolved_target_kind": "family"
+    }
+  ],
+  "source_only_observation_ids": [
+    "RM-O048"
+  ],
+  "IDs_are_source_scoped_research_keys_not_factoryarticles_or_OMA_UUIDs": true
+}

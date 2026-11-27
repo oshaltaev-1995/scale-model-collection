@@ -1,0 +1,14 @@
+{
+  "status": "PASS_EXACT_POST_SOVIET_REMAKES_CATALOGUE",
+  "started_at_utc": "2026-11-27T19:07:58.636713+00:00",
+  "completed_at_utc": "2026-11-27T19:08:16.887779+00:00",
+  "total": 2845,
+  "primary_media_reference_count": 1356,
+  "target_public_candidates": [],
+  "known_makers": 20,
+  "series": 14,
+  "brands": 50,
+  "scales": 1,
+  "request_count": 110,
+  "sha256": "b71c9508e9b6931600a3ad3637cd932ece8b6e40cde4995412ab6ebe7fd22370"
+}

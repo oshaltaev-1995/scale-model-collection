@@ -1,0 +1,123 @@
+{
+  "schema": "RUSSIAN_MINIATURE_ACTUAL_LOGO_RU_EN_V1",
+  "status": "PASS_BOTH_LOCALES_EXACT_EXPECTED_LOGO_BODY",
+  "at_utc": "2026-11-27T19:22:44.977371+00:00",
+  "source_sha256": "de84929653af873aaef5ea31f4634653cfdd8bf2736dc92b725ba951154312d9",
+  "expected_body_sha256": "2c09fff998e18f5ddb5fc8b557b4b214ec76ee390ac3006b775d633aafeecab9",
+  "source_preflight_sha256": "f120639d81aefcf179d465df017084faccfaa635e02b82dd7071c19d33c329e5",
+  "target_preflight_sha256": "7f5ec8c0313c68d7818c1cd7d9c5ccdb550832fa280803aac67a291ef54f67cc",
+  "rows": [
+    {
+      "locale": "ru",
+      "target_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "current_item_count_observed": 9,
+      "public_projection": {
+        "id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "name": "Русская миниатюра",
+        "created_at": "2026-11-27T19:10:44.946945Z",
+        "updated_at": "2026-11-27T19:10:53.192227Z",
+        "description": "Производитель коллекционных моделей автомобилей УАЗ и ГАЗ в масштабе 1:43. В линейке «Русской миниатюры» представлены бортовые грузовики, фургоны, цистерны и пожарные автомобили.",
+        "display_name": "Русская миниатюра",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "2c09fff998e18f5ddb5fc8b557b4b214ec76ee390ac3006b775d633aafeecab9",
+      "body_bytes": 49554,
+      "dimensions": [
+        960,
+        578
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T19:22:43.574546+00:00",
+        "http_status": 200,
+        "bytes": 1147,
+        "content_type": "application/json",
+        "sha256": "d57db22eb941b40b29cfb57d37e84e23551dfa04936c59d2c8149e6e96e080b1",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "locale": "ru"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T19:22:44.226076+00:00",
+        "http_status": 200,
+        "bytes": 49554,
+        "content_type": "image/webp",
+        "sha256": "2c09fff998e18f5ddb5fc8b557b4b214ec76ee390ac3006b775d633aafeecab9",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "locale": "en",
+      "target_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "current_item_count_observed": 9,
+      "public_projection": {
+        "id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "name": "Russian Miniature",
+        "created_at": "2026-11-27T19:10:44.946945Z",
+        "updated_at": "2026-11-27T19:10:53.192227Z",
+        "description": "Manufacturer of 1:43 scale models of UAZ and GAZ vehicles. The Russian Miniature range includes flatbed trucks, vans, tankers and fire engines.",
+        "display_name": "Russian Miniature",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "nonlogo_metadata_unchanged_except_count_and_timestamp": true,
+      "actual_and_expected_body_sha256": "2c09fff998e18f5ddb5fc8b557b4b214ec76ee390ac3006b775d633aafeecab9",
+      "body_bytes": 49554,
+      "dimensions": [
+        960,
+        578
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T19:22:44.490782+00:00",
+        "http_status": 200,
+        "bytes": 931,
+        "content_type": "application/json",
+        "sha256": "8097cbd52626303cc1e719fb970d57a63716b973565ed3fc0dd5380305cbce77",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "locale": "en"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T19:22:44.962408+00:00",
+        "http_status": 200,
+        "bytes": 49554,
+        "content_type": "image/webp",
+        "sha256": "2c09fff998e18f5ddb5fc8b557b4b214ec76ee390ac3006b775d633aafeecab9",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    }
+  ],
+  "scope_limit": "Root resumed separately authorized card publication after terminal logo success. Current counts and timestamps are observed, not asserted to remain zero. This receipt does not verify final card fields.",
+  "authorization_or_cookies_used": false,
+  "signed_URLs_persisted": false,
+  "body_files_saved": false,
+  "additional_production_mutations": false,
+  "generation_calls": 0
+}

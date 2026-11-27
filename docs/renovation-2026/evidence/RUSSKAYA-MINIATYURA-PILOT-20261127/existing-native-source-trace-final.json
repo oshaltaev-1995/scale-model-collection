@@ -1,0 +1,375 @@
+{
+  "schema": "RM_FINITE_FAMILY_SOURCE_NATIVE_TRACE_V1",
+  "at_utc": "2026-11-27T19:10:32.789345+00:00",
+  "scope": "6 name/numeric-prefiltered donors across every current manufacturer/series; native identity only, not body-equipment approval.",
+  "metadata_files_examined": 96,
+  "rows": [
+    {
+      "source_item_id": "2eb63360-d260-444a-9f78-1fefbda4a50b",
+      "source_media_id": "6b833d04-fb3f-50e8-ad6a-7058525ed756",
+      "source_title": "UAZ-33036",
+      "source_manufacturer": "DeAgostini",
+      "status": "EXACT_NATIVE_ORIGINAL_FOUND_NOT_VISUAL_APPROVAL",
+      "original_sha_candidates": [
+        "c891ee7ef7953c3d225cdab25715e214535d55585aa9c398c64802dd389b9135"
+      ],
+      "historical_metadata_evidence": [
+        {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/logs/inventory-before-extra-replacements.private.json",
+          "pointer": "/media/57",
+          "file_sha256": "3c1cee098da5ecab44ee7001b4f4710f28ea392f78891fe9299ad87661eeb0a9",
+          "fields": {
+            "id": "6b833d04-fb3f-50e8-ad6a-7058525ed756",
+            "catalogue_item_id": "2eb63360-d260-444a-9f78-1fefbda4a50b",
+            "original_target_catalogue_item_id": "2eb63360-d260-444a-9f78-1fefbda4a50b",
+            "sha256": "c891ee7ef7953c3d225cdab25715e214535d55585aa9c398c64802dd389b9135",
+            "byte_size": 1076106,
+            "width": 1536,
+            "height": 1024,
+            "original_filename": "normalized-215-84638dce0a31-soc1canvas.png",
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "native_matches": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/masters/normalized-215-84638dce0a31-soc1canvas.png",
+          "sha256": "c891ee7ef7953c3d225cdab25715e214535d55585aa9c398c64802dd389b9135",
+          "byte_size": 1076106,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "lossless": true,
+          "no_EXIF": true,
+          "no_XMP": true,
+          "master_gate": true
+        }
+      ],
+      "canonical_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/masters/normalized-215-84638dce0a31-soc1canvas.png",
+        "sha256": "c891ee7ef7953c3d225cdab25715e214535d55585aa9c398c64802dd389b9135",
+        "byte_size": 1076106,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "physical_style_target_QA_required": true
+    },
+    {
+      "source_item_id": "2edad608-ae01-40d8-9813-f21a63bdd9f0",
+      "source_media_id": "021f579e-bbc3-584e-a3de-b13fb5877019",
+      "source_title": "ГАЗ-66",
+      "source_manufacturer": "DeAgostini",
+      "status": "EXACT_NATIVE_ORIGINAL_FOUND_NOT_VISUAL_APPROVAL",
+      "original_sha_candidates": [
+        "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446"
+      ],
+      "historical_metadata_evidence": [
+        {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/current-qa/guest-final-54.json",
+          "pointer": "/rows/39/publication",
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "fields": {
+            "item_id": "2edad608-ae01-40d8-9813-f21a63bdd9f0",
+            "event_type": "published",
+            "verified_at": "2026-11-16T22:27:42.111359+00:00",
+            "current_step": "completed",
+            "event_number": 1,
+            "issue_number": "40",
+            "quick_status": "published",
+            "master_sha256": "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "021f579e-bbc3-584e-a3de-b13fb5877019",
+            "id": "021f579e-bbc3-584e-a3de-b13fb5877019",
+            "sha256": "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446"
+          }
+        }
+      ],
+      "native_matches": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/40-master-v1.png",
+          "sha256": "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446",
+          "byte_size": 1037283,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "lossless": true,
+          "no_EXIF": true,
+          "no_XMP": true,
+          "master_gate": true
+        }
+      ],
+      "canonical_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/40-master-v1.png",
+        "sha256": "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446",
+        "byte_size": 1037283,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "physical_style_target_QA_required": true
+    },
+    {
+      "source_item_id": "316549c6-296b-560a-8613-aa5716a8410d",
+      "source_media_id": "ee15ef49-0078-5aad-9125-5466384d1e86",
+      "source_title": "UAZ-452D",
+      "source_manufacturer": "DeAgostini",
+      "status": "EXACT_NATIVE_ORIGINAL_FOUND_NOT_VISUAL_APPROVAL",
+      "original_sha_candidates": [
+        "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0"
+      ],
+      "historical_metadata_evidence": [
+        {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-BEST-20261117/evidence/published-interim-2.json",
+          "pointer": "/rows/72",
+          "file_sha256": "e22a8e59c8c21fcdd15180b99e888323c5de2891135f1a5cd3d781c998d63ba2",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "fields": {
+            "item_id": "316549c6-296b-560a-8613-aa5716a8410d",
+            "event_type": "published",
+            "verified_at": "2026-11-17T04:42:46.147268+00:00",
+            "current_step": "completed",
+            "event_number": 1,
+            "issue_number": "73",
+            "quick_status": "published",
+            "master_sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "ee15ef49-0078-5aad-9125-5466384d1e86",
+            "id": "ee15ef49-0078-5aad-9125-5466384d1e86",
+            "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0"
+          }
+        }
+      ],
+      "native_matches": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-101-8cd5ddc32deb-cover1.png",
+          "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+          "byte_size": 927942,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "lossless": true,
+          "no_EXIF": true,
+          "no_XMP": true,
+          "master_gate": true
+        }
+      ],
+      "canonical_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-101-8cd5ddc32deb-cover1.png",
+        "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+        "byte_size": 927942,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "physical_style_target_QA_required": true
+    },
+    {
+      "source_item_id": "868bfc3e-444d-4935-a56a-568b1cf7e014",
+      "source_media_id": "d2b34d50-0968-5968-ae16-51d9dfe6e7e8",
+      "source_title": "UAZ-452D",
+      "source_manufacturer": "DeAgostini",
+      "status": "EXACT_NATIVE_ORIGINAL_FOUND_NOT_VISUAL_APPROVAL",
+      "original_sha_candidates": [
+        "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0"
+      ],
+      "historical_metadata_evidence": [
+        {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/logs/inventory-final.private.json",
+          "pointer": "/media/117",
+          "file_sha256": "1182e828c4289ea5efe2fcaee41f2e2c4ed044287a6d56acea62bdd53cb0d6f4",
+          "fields": {
+            "id": "d2b34d50-0968-5968-ae16-51d9dfe6e7e8",
+            "catalogue_item_id": "868bfc3e-444d-4935-a56a-568b1cf7e014",
+            "original_target_catalogue_item_id": "868bfc3e-444d-4935-a56a-568b1cf7e014",
+            "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+            "byte_size": 927942,
+            "width": 1536,
+            "height": 1024,
+            "original_filename": "normalized-101-8cd5ddc32deb-cover1.png",
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        }
+      ],
+      "native_matches": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-101-8cd5ddc32deb-cover1.png",
+          "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+          "byte_size": 927942,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "lossless": true,
+          "no_EXIF": true,
+          "no_XMP": true,
+          "master_gate": true
+        }
+      ],
+      "canonical_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-101-8cd5ddc32deb-cover1.png",
+        "sha256": "e365f5e066c27e320a59d1d7b12e08985353e59aa55702346e02a73e4e1f4ba0",
+        "byte_size": 927942,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "physical_style_target_QA_required": true
+    },
+    {
+      "source_item_id": "e4c06d7f-f14c-455e-9979-eb0274edb4ff",
+      "source_media_id": "cccfb977-a28c-5e4d-b21f-6771718dd6da",
+      "source_title": "АС-3902 (ГАЗ-66) ВГСЧ",
+      "source_manufacturer": "DeAgostini",
+      "status": "EXACT_NATIVE_ORIGINAL_FOUND_NOT_VISUAL_APPROVAL",
+      "original_sha_candidates": [
+        "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e"
+      ],
+      "historical_metadata_evidence": [
+        {
+          "file": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/current-qa/1-80-sealed-after.json",
+          "pointer": "/rows/78",
+          "file_sha256": "f438f5245e0ffc44acbb433a22eea3d43d89c7580cfc66dcecc3cce33b026266",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "fields": {
+            "item_id": "e4c06d7f-f14c-455e-9979-eb0274edb4ff",
+            "event_type": "published",
+            "verified_at": "2026-11-17T04:24:22.685569+00:00",
+            "current_step": "completed",
+            "event_number": 1,
+            "issue_number": "79",
+            "quick_status": "published",
+            "master_sha256": "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "cccfb977-a28c-5e4d-b21f-6771718dd6da",
+            "id": "cccfb977-a28c-5e4d-b21f-6771718dd6da",
+            "sha256": "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e"
+          }
+        }
+      ],
+      "native_matches": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/41-80/masters/79-master-v1.png",
+          "sha256": "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e",
+          "byte_size": 918614,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "lossless": true,
+          "no_EXIF": true,
+          "no_XMP": true,
+          "master_gate": true
+        }
+      ],
+      "canonical_native": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/41-80/masters/79-master-v1.png",
+        "sha256": "660f1b755a1c2df24df908b0ea757286b3f3020f76b1dd74795acb0f239b374e",
+        "byte_size": 918614,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "physical_style_target_QA_required": true
+    },
+    {
+      "source_item_id": "ec615161-e180-45a2-b840-88aed47a278b",
+      "source_media_id": "3f9dcb32-2773-5b8b-be8a-e6c49d781376",
+      "source_title": "UAZ-3303 (T12.02) «Kubanets»",
+      "source_manufacturer": "DeAgostini",
+      "status": "NATIVE_TRACE_REVIEW",
+      "original_sha_candidates": [],
+      "historical_metadata_evidence": [],
+      "native_matches": [],
+      "canonical_native": null,
+      "physical_style_target_QA_required": true
+    }
+  ],
+  "exact_native_count": 5,
+  "proof_limits": [
+    "Retained Owner original metadata is historical; current media binding is independently frozen in fresh public baseline.",
+    "No raw auth fields or signed grants are read into output.",
+    "Lossless native WebP is disclosed, never converted into PNG.",
+    "Visual/prototype/equipment suitability is separate and mandatory."
+  ],
+  "production_mutations": false,
+  "generation_calls": 0
+}

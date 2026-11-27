@@ -1,0 +1,56 @@
+{
+  "status": "PASS_REPORT_PROPOSAL_DERIVED_FROM_ACTUAL_NET_AND_OWNER",
+  "input_NET_sha256": "46802354e350c5b4dba929b6f1ddd9ad51eb40938692df62efde8a56cdc5332b",
+  "frozen_ledger_sha256": "b4cb1e50585e0b20ba72239bde8819fced094f4179242144734d229f286c7e60",
+  "counts": {
+    "source_rows": 15,
+    "included_source_anchors": 8,
+    "published_cards": 9,
+    "no_extra_observations": 3,
+    "actual_HOLD_candidates": 4,
+    "media_bindings": 0,
+    "image_gaps": 9,
+    "planning_slots": 8,
+    "donor_REVIEW_slots": 1,
+    "generation_calls": 0,
+    "HOLD_decision_topic_rows": 27
+  },
+  "files": {
+    "RUSSKAYA_MINIATYURA_GAP_REPORT.md": {
+      "bytes": 8580,
+      "sha256": "1098fa5eff4b761ed09afc645b3eeb88f259652c979ebe986daf717442536ae9"
+    },
+    "RUSSKAYA_MINIATYURA_MATCH_MATRIX.csv": {
+      "bytes": 14810,
+      "sha256": "b4f22790c45a861568ec1a442da685ceb28955cb1cb40eb8f7aa8c76b461f7c3"
+    },
+    "RUSSKAYA_MINIATYURA_HOLD_DECISIONS.csv": {
+      "bytes": 16983,
+      "sha256": "c7585f674688dc98fbc3ed3d8f9b4e2b8a48b3985530bbd8f58d2c6eb78ab78a"
+    },
+    "RUSSKAYA_MINIATYURA_IMAGE_DONOR_MATRIX.csv": {
+      "bytes": 19759,
+      "sha256": "1db0b1737fdd8f2261a1d0f28aa286816c3e2a452c968152208d42d14e207642"
+    },
+    "2026-11-27-RUSSKAYA-MINIATYURA-PRODUCTION-IMPORT.md": {
+      "bytes": 4126,
+      "sha256": "d411590ad9ded1b58650f8d5e99126b4ae034f2bedcd796e3f292707e4bff37f"
+    }
+  },
+  "production_mutations": false,
+  "HTTP_requests": 0,
+  "frozen_inputs_modified": false,
+  "report_links_are_proposed_final_evidence_relative_paths": true,
+  "root_final_curation_and_ledger_closeout_not_performed_here": true,
+  "independent_actual_receipt_checks": {
+    "old2845_exact_projection_RU_EN": true,
+    "new9_IDs_names_no_primary_or_series_RU_EN": true,
+    "actual_global2854_primaryrefs1356": true,
+    "direct_maker_checks42": true,
+    "actual_logo_checks2": true,
+    "actual_detail_checks": 18,
+    "no_second_HTTP_run": true
+  },
+  "Owner_readback_file_sha256": "be5e7a04e38d92a049d569a4008a1e2f11cf61baeb27718fbd8e3d7d830b23ab",
+  "Owner19_projection_sha256": "d3ecb9b7feb1f2e14c507f0f20f3b3273045f2fcd23f28dcf3a70fd33a334a96"
+}

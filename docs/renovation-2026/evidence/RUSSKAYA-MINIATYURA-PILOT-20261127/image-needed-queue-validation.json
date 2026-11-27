@@ -1,0 +1,35 @@
+{
+  "schema": "RUSSIAN_MINIATURE_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS_EXACT_ACTUAL9_COMPLEMENT_ZERO_REUSE",
+  "at_utc": "2026-11-27T19:24:58.418263+00:00",
+  "counts": {
+    "cards": 9,
+    "adopted_media_bindings": 0,
+    "gap_unique_candidates": 9,
+    "gap_unique_actual_uuids": 9,
+    "singleton_slots": 9,
+    "planning_slots": 8,
+    "known_donor_review_slots": 1
+  },
+  "final_fields_sha256": "aeb1208f158e50a39091fa78dd623a6321db2bea90a4734948b564bcf2d2004e",
+  "ledger_snapshot_sha256": "2e48c081469c0f106c21c6c5f4e66f2f787845f509dd062880fd0fc8c05c651c",
+  "pins": [
+    {
+      "file": "existing-media-audit-final.json",
+      "sha256": "a740e6d607e15c5c8cab8c8bdd891f6ca7754f1c3295e1f5b2afaf34baf9acb6"
+    },
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "27f7f7452f8bd2db961be285c31d7306f29be89140308308a4a4d03c319ac50d"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "276cc4194b98f368dd5b7f6cf11e0111847657311527fe131eae4e2237b42b86"
+    }
+  ],
+  "all_actual_UUIDs_equal_ledger": true,
+  "all_factual_photos_SHA_recomputed": true,
+  "source_hypotheses_all15_accounted": true,
+  "new_generation_allowed": false,
+  "claim_limit": "Checks queue identity, bytes and finite QA disposition. Does not independently assert final public verification or authorize new images."
+}

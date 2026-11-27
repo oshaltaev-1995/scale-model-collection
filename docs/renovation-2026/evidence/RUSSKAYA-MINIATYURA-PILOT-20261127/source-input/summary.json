@@ -1,0 +1,21 @@
+{
+  "research_date": "2026-11-20",
+  "scope": "Русская миниатюра, 1:43, approx 1993-1999",
+  "status": "RESEARCH_ONLY_DO_NOT_IMPORT_OR_PUBLISH",
+  "base_families": 6,
+  "candidate_hypotheses": 15,
+  "candidates_review": 9,
+  "candidates_hold": 6,
+  "observations": 63,
+  "features": 19,
+  "hold_topics": 16,
+  "excluded_misattributions": 6,
+  "merchant_or_serial_codes": 5,
+  "cross_brand_provenance_links": 4,
+  "sources": 20,
+  "source_domains": 12,
+  "manufacturer_articles_verified": 0,
+  "primary_factory_sources_verified": 0,
+  "actual_new_oma_items": "NOT_CHECKED",
+  "photos_bundled": 0
+}

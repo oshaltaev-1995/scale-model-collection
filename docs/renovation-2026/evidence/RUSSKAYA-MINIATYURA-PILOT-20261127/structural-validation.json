@@ -1,0 +1,1921 @@
+{
+  "schema": "RUSSKAYA_MINIATYURA_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_STRUCTURAL_WITH_TWO_NONBLOCKING_NAMESPACE_NOTES",
+  "at_utc": "2026-11-27T19:09:24.543535+00:00",
+  "input_sha256": {
+    "rm_candidates.jsonl": "3c5433df64efa4c13c71f2e8a10bc391d27ed1bb9e0b0351e4947eb553ccd872",
+    "CODEX_TASK.md": "7f261a300e1f32cd6b6b18f72887f5d0b93ee987506b699cea335fb008b560bc",
+    "summary.json": "a97fd3fb3d7fdfac3ae0d558d3f1baa014a59669ac7dec90b83c576efe6598bf",
+    "rm_base_models.csv": "343c5a137b65b54007ff091c2470305c23357db4efafe6c0b894540e31ada2f7",
+    "SOURCE_CAPTURE_METHOD.md": "3a7eb24ef7337a75d79a3d47b3b6c7d81ae671d3981cb0962f7fe5245dd17ea7",
+    "VALIDATE_DATASET.py": "19f78759d0a1317c9cd0832150ff6538c14052a1074f931eaeb921c297aeb53a",
+    "RUSSKAYA_MINIATYURA_OMA_VERSTAS_RESEARCH_2026-11-20.xlsx": "a9107fdd7c3cdfa449dca0e3d4ee7275e9135031c15396e57d1b29c118190084",
+    "rm_cross_brand_provenance.csv": "f8d3ae1b24b15650b7b348b7785dc741c07b4cced6081cc95c3d64cd5ada7e60",
+    "rm_variant_features.csv": "bf67088b0981ed37ec09a3299a1785ce0b855d0c2f6714ceccdc7ce0d776a1c7",
+    "README.md": "d92e32ac4929da7674de1614423865c8fbb40bb5667b9c9567a1c3d385361ee5",
+    "rm_hold_queue.csv": "806c36f745a50f2b31d49be9864d104b2e699de2ff44bef7d52a069bb8018ab2",
+    "schema_notes.json": "18bf07ac59055c623bc1fddbbcbd52257db91ad27cc7a69f8f2efb80c1db02ae",
+    "rm_excluded_misattributions.csv": "c37a53b2898ada5ecdf0d649009f7c6b4c2de25a40044ec8b973c6276d0f6570",
+    "SHA256SUMS.txt": "09cca729057797560cc2ca00926f6deb8f737231c27bf1ea31f409199fa14be7",
+    "VALIDATION_REPORT.md": "ad5b23fd143a88019c854784882d9a4446250700a30592f1a0182c6475e82118",
+    "rm_article_observations.csv": "5027163e61f9d19128e570dfc37af680e809a923bbb086aa36ad2141f5f41ff3",
+    "rm_retailer_codes.csv": "29538db7797894c0b9f7116644ad4451d607ddd75f3221fbd97be51cb70f55b9",
+    "rm_candidates.csv": "548999dd881ebe66a9869c67a7b2804f330e4c2c1a0e11de3bcaeaab87a82ced",
+    "sources.csv": "3e32c46545c574dfb24bf2acdf25fc2400f278fe9e27725c1a83985fb209191f"
+  },
+  "manifest_files_checked": 18,
+  "total_source_files": 19,
+  "counts": {
+    "base_families": 6,
+    "candidates": 15,
+    "candidate_REVIEW": 9,
+    "candidate_HOLD": 6,
+    "observations": 63,
+    "features": 19,
+    "hold_topics": 16,
+    "exclusions": 6,
+    "merchant_or_serial_codes": 5,
+    "cross_brand_provenance": 4,
+    "sources": 20,
+    "source_domains": 12,
+    "worksheets": 10,
+    "confirmed_manufacturer_articles": 0
+  },
+  "checks_passed": 412,
+  "checks": [
+    {
+      "check": "19 ordinary source files / no symlinks",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 CODEX_TASK.md",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 README.md",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 RUSSKAYA_MINIATYURA_OMA_VERSTAS_RESEARCH_2026-11-20.xlsx",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 SOURCE_CAPTURE_METHOD.md",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 VALIDATE_DATASET.py",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 VALIDATION_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_article_observations.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_base_models.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_candidates.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_candidates.jsonl",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_cross_brand_provenance.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_excluded_misattributions.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_hold_queue.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_retailer_codes.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 rm_variant_features.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 schema_notes.json",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 sources.csv",
+      "passed": true
+    },
+    {
+      "check": "Source manifest SHA256 summary.json",
+      "passed": true
+    },
+    {
+      "check": "Exactly18declared source members; checksum file itself separate",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_article_observations.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_article_observations.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_base_models.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_base_models.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_candidates.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_candidates.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_cross_brand_provenance.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_cross_brand_provenance.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_excluded_misattributions.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_excluded_misattributions.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_hold_queue.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_hold_queue.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_retailer_codes.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_retailer_codes.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers rm_variant_features.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV rm_variant_features.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers sources.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact-string CSV sources.csv",
+      "passed": true
+    },
+    {
+      "check": "Nine UTF8-BOM CSV tables as declared",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_base_models.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_candidates.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_article_observations.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_variant_features.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_hold_queue.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_excluded_misattributions.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_retailer_codes.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount rm_cross_brand_provenance.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact declared rowcount sources.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_base_models.csv/base_model_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_candidates.csv/candidate_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_article_observations.csv/observation_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_variant_features.csv/feature_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_hold_queue.csv/hold_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_excluded_misattributions.csv/exclusion_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_retailer_codes.csv/code_raw",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys rm_cross_brand_provenance.csv/link_id",
+      "passed": true
+    },
+    {
+      "check": "Unique nonblank source keys sources.csv/source_id",
+      "passed": true
+    },
+    {
+      "check": "Exact family/candidate source namespaces",
+      "passed": true
+    },
+    {
+      "check": "Exact63 observation IDs",
+      "passed": true
+    },
+    {
+      "check": "Exact source key sequence rm_variant_features.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact source key sequence rm_hold_queue.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact source key sequence rm_excluded_misattributions.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact source key sequence rm_cross_brand_provenance.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact source key sequence sources.csv",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line1",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line2",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line3",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line4",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line5",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line6",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line7",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line8",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line9",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line10",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line11",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line12",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line13",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line14",
+      "passed": true
+    },
+    {
+      "check": "JSONL exact string object at line15",
+      "passed": true
+    },
+    {
+      "check": "All15 JSONL dictionaries exactly equal CSV candidate rows and order",
+      "passed": true
+    },
+    {
+      "check": "9 REVIEW /6 HOLD candidate flags, not publication permission",
+      "passed": true
+    },
+    {
+      "check": "All15 candidate→family links valid",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 1",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 2",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 3",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 4",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 5",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 6",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 7",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 8",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 9",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 10",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 11",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 12",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 13",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 14",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 15",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 16",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 17",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 18",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 19",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 20",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 21",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 22",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 23",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 24",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 25",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 26",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 27",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 28",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 29",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 30",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 31",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 32",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 33",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 34",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 35",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 36",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 37",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 38",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 39",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 40",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 41",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 42",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 43",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 44",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 45",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 46",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 47",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 48",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 49",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 50",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 51",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 52",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 53",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 54",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 55",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 56",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 57",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 58",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 59",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 60",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 61",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 62",
+      "passed": true
+    },
+    {
+      "check": "Observation scalar source+URL exact 63",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_base_models.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_base_models.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_candidates.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_candidates.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_cross_brand_provenance.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_cross_brand_provenance.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_cross_brand_provenance.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_cross_brand_provenance.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_cross_brand_provenance.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_cross_brand_provenance.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_cross_brand_provenance.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_cross_brand_provenance.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_excluded_misattributions.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_excluded_misattributions.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_hold_queue.csv/16",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_hold_queue.csv/16",
+      "passed": true
+    },
+    {
+      "check": "Retailcode scalar source+URL exact 1",
+      "passed": true
+    },
+    {
+      "check": "Retailcode scalar source+URL exact 2",
+      "passed": true
+    },
+    {
+      "check": "Retailcode scalar source+URL exact 3",
+      "passed": true
+    },
+    {
+      "check": "Retailcode scalar source+URL exact 4",
+      "passed": true
+    },
+    {
+      "check": "Retailcode scalar source+URL exact 5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/1",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/2",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/3",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/4",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/5",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/6",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/7",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/8",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/9",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/10",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/11",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/12",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/13",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/14",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/15",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/16",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/16",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/17",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/17",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/18",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/18",
+      "passed": true
+    },
+    {
+      "check": "Source refs resolve rm_variant_features.csv/19",
+      "passed": true
+    },
+    {
+      "check": "Ordered source-ID/URL relation exact rm_variant_features.csv/19",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O001",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O002",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O003",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O004",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O005",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O006",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O007",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O008",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O009",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O010",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O011",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O012",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O013",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O014",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O015",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O016",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O016",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O017",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O017",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O018",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O018",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O019",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O019",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O020",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O021",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O022",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O022",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O023",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O023",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O024",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O024",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O025",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O025",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O026",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O026",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O027",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O027",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O028",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O028",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O029",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O029",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O030",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O030",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O031",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O031",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O032",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O032",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O033",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O033",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O034",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O034",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O035",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O035",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O036",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O036",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O037",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O037",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O038",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O038",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O039",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O039",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O040",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O040",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O041",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O041",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O042",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O042",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O043",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O044",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O045",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O046",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O047",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O047",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O048",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O049",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O050",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O050",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O051",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O051",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O052",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O052",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O053",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O054",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O054",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O055",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O055",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O056",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O056",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O057",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O057",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O058",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O058",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O059",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O059",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O060",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O060",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O061",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O061",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O062",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O062",
+      "passed": true
+    },
+    {
+      "check": "Nullable observation targets valid RM-O063",
+      "passed": true
+    },
+    {
+      "check": "Observation candidate/family consistent RM-O063",
+      "passed": true
+    },
+    {
+      "check": "Feature→family refs valid",
+      "passed": true
+    },
+    {
+      "check": "All16 HOLD topic targets resolve candidate-or-family",
+      "passed": true
+    },
+    {
+      "check": "Retailcode target resolves candidate-or-family union",
+      "passed": true
+    },
+    {
+      "check": "12 distinct source hostnames /20 sources",
+      "passed": true
+    },
+    {
+      "check": "Public source URLsyntax only; no live reachability claim",
+      "passed": true
+    },
+    {
+      "check": "Source accessed dates validISO",
+      "passed": true
+    },
+    {
+      "check": "Raw candidates contain zero confirmedarticles/exactyears; original archivegate preserved",
+      "passed": true
+    },
+    {
+      "check": "Sixfamilyarticlesempty/all20 primaryfactoryflagsNO",
+      "passed": true
+    },
+    {
+      "check": "Five merchant/serial codes not verifiedfactoryarticles",
+      "passed": true
+    },
+    {
+      "check": "All14 summary controls equal source tables",
+      "passed": true
+    },
+    {
+      "check": "XLSX CRC/ZIP integrity",
+      "passed": true
+    },
+    {
+      "check": "Unique bounded OOXML package paths",
+      "passed": true
+    },
+    {
+      "check": "Bounded OOXML part lengths",
+      "passed": true
+    },
+    {
+      "check": "Ten sourceworkbook sheets",
+      "passed": true
+    },
+    {
+      "check": "No workbook formulas/external relationships/macros/defined-name expressions",
+      "passed": true
+    },
+    {
+      "check": "No externaldata connections/embeddedobjects/media parts",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Candidates",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Base families",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Observations",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Variant features",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection HOLD queue",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Misattributions",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Seller codes",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Cross-brand",
+      "passed": true
+    },
+    {
+      "check": "Exact all-field CSV→XLSX projection Sources",
+      "passed": true
+    },
+    {
+      "check": "All9 workbookGuide count controls reconcile",
+      "passed": true
+    },
+    {
+      "check": "One source-only observation explicit, not missing identity manufactured",
+      "passed": true
+    },
+    {
+      "check": "All19 originalsourcefiles and workbook byte-unchanged",
+      "passed": true
+    }
+  ],
+  "structural_errors": [],
+  "schema_notes": [
+    {
+      "kind": "NARROW_COLUMN_LABEL_HAS_FAMILY_TARGET",
+      "file": "rm_retailer_codes.csv",
+      "field": "associated_candidate_id",
+      "code_raw": "NXXX",
+      "actual_target": "RM-F04",
+      "finding": "Intendedfamily-levelserialclaim resolves, but column name alone suggests candidate-only. Preserve raw and use target_kind in derivedmetadata; notdangling."
+    },
+    {
+      "kind": "SOURCE_ONLY_OBSERVATION",
+      "file": "rm_article_observations.csv",
+      "observation_id": "RM-O048",
+      "finding": "Both candidate/family fields blank; sourceID/URL valid. Preserve as dataset/source-level observation, never synthesize a productID."
+    }
+  ],
+  "source_key_schema_sha256": "9580a68638203a802ded630121f03dad5833287035de9edb3bb64d1b6411af9e",
+  "raw15_snapshot_sha256": "bf11b851bdebbd7b485ab8515d175266e66d3dc069abc4163c6fb2f3df1f034d",
+  "family_candidate_cardinalities": {
+    "RM-F01": 2,
+    "RM-F02": 2,
+    "RM-F03": 1,
+    "RM-F04": 6,
+    "RM-F05": 3,
+    "RM-F06": 1
+  },
+  "observation_scope_counts": {
+    "explicit_candidate": 39,
+    "family_only": 23,
+    "source_only": 1
+  },
+  "source_hosts": {
+    "43forum.ru": 2,
+    "lmccforum.lviv.ua": 1,
+    "mossarincotex.forumbb.ru": 2,
+    "autohobbi.com": 1,
+    "modelcarfoto.ru": 1,
+    "www.smodels.kz": 1,
+    "www.vitber.com": 3,
+    "meshok.net": 4,
+    "ukrmodels.org.ua": 1,
+    "www.gruzovikpress.ru": 1,
+    "scalebay.ru": 1,
+    "www.youtube.com": 2
+  },
+  "CSV_formula_prefix_cells_preserved_as_raw": [],
+  "XLSX_formula_prefix_text_cells": [],
+  "workbook": {
+    "sha256_before": "a9107fdd7c3cdfa449dca0e3d4ee7275e9135031c15396e57d1b29c118190084",
+    "sha256_after": "a9107fdd7c3cdfa449dca0e3d4ee7275e9135031c15396e57d1b29c118190084",
+    "sheets": {
+      "Candidates": {
+        "rows": 16,
+        "columns": 24,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 384
+        },
+        "xml_part": "xl/worksheets/sheet1.xml"
+      },
+      "Base families": {
+        "rows": 7,
+        "columns": 17,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 119
+        },
+        "xml_part": "xl/worksheets/sheet2.xml"
+      },
+      "Observations": {
+        "rows": 64,
+        "columns": 11,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 704
+        },
+        "xml_part": "xl/worksheets/sheet3.xml"
+      },
+      "Variant features": {
+        "rows": 20,
+        "columns": 9,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 180
+        },
+        "xml_part": "xl/worksheets/sheet4.xml"
+      },
+      "HOLD queue": {
+        "rows": 17,
+        "columns": 9,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 153
+        },
+        "xml_part": "xl/worksheets/sheet5.xml"
+      },
+      "Misattributions": {
+        "rows": 7,
+        "columns": 7,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 49
+        },
+        "xml_part": "xl/worksheets/sheet6.xml"
+      },
+      "Seller codes": {
+        "rows": 6,
+        "columns": 8,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 48
+        },
+        "xml_part": "xl/worksheets/sheet7.xml"
+      },
+      "Cross-brand": {
+        "rows": 5,
+        "columns": 8,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 40
+        },
+        "xml_part": "xl/worksheets/sheet8.xml"
+      },
+      "Sources": {
+        "rows": 21,
+        "columns": 8,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 168
+        },
+        "xml_part": "xl/worksheets/sheet9.xml"
+      },
+      "Guide": {
+        "rows": 19,
+        "columns": 2,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 29,
+          "n": 9
+        },
+        "xml_part": "xl/worksheets/sheet10.xml"
+      }
+    },
+    "CSV_projection_checks": {
+      "Candidates": {
+        "source_csv": "rm_candidates.csv",
+        "data_rows": 15,
+        "header_columns": 24,
+        "exact_all_cells": true
+      },
+      "Base families": {
+        "source_csv": "rm_base_models.csv",
+        "data_rows": 6,
+        "header_columns": 17,
+        "exact_all_cells": true
+      },
+      "Observations": {
+        "source_csv": "rm_article_observations.csv",
+        "data_rows": 63,
+        "header_columns": 11,
+        "exact_all_cells": true
+      },
+      "Variant features": {
+        "source_csv": "rm_variant_features.csv",
+        "data_rows": 19,
+        "header_columns": 9,
+        "exact_all_cells": true
+      },
+      "HOLD queue": {
+        "source_csv": "rm_hold_queue.csv",
+        "data_rows": 16,
+        "header_columns": 9,
+        "exact_all_cells": true
+      },
+      "Misattributions": {
+        "source_csv": "rm_excluded_misattributions.csv",
+        "data_rows": 6,
+        "header_columns": 7,
+        "exact_all_cells": true
+      },
+      "Seller codes": {
+        "source_csv": "rm_retailer_codes.csv",
+        "data_rows": 5,
+        "header_columns": 8,
+        "exact_all_cells": true
+      },
+      "Cross-brand": {
+        "source_csv": "rm_cross_brand_provenance.csv",
+        "data_rows": 4,
+        "header_columns": 8,
+        "exact_all_cells": true
+      },
+      "Sources": {
+        "source_csv": "sources.csv",
+        "data_rows": 20,
+        "header_columns": 8,
+        "exact_all_cells": true
+      }
+    },
+    "formulas": [],
+    "external_relationships": [],
+    "macros": [],
+    "defined_names": [],
+    "cell_type_counts": {
+      "str": 1874,
+      "n": 9
+    },
+    "read_only_OOXML_reader": true,
+    "sourcecode_or_formulas_executed": false,
+    "source_workbook_rewritten_rendered_or_recalculated": false
+  },
+  "authority_note": "Current explicit user productionauthorization overrides archive operational read-only/no-branch/no-push wording. Factual gates remain. This subtask itself performed only local structural reads and writes these3 ignoredJSONreceipts.",
+  "modeling_limits": [
+    "6families do not prove6SKU;15candidate hypotheses do not imply15cards.",
+    "9REVIEW and6HOLD are sourcepreliminary flags;16HOLDtopics are a separate questiontable.",
+    "19features are revisionnotes, not a Cartesian product of releases.",
+    "5merchant/serialcodes remain quarantined;0confirmedfactoryarticles.",
+    "All source references/URLs checked structurally, not currentpublic availability or bodyphotos."
+  ],
+  "source_files_changed": false,
+  "archive_VALIDATION_CODE_executed": false,
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "Git_or_ledger_mutations": false,
+  "generation_calls": 0
+}

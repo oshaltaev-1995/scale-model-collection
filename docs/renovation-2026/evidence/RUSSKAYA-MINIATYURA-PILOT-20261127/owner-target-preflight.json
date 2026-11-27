@@ -1,0 +1,35 @@
+{
+  "status": "PASS_NO_OWNER_TARGET_MATCH",
+  "at_utc": "2026-11-27T19:07:21.762840+00:00",
+  "method": "Ordinary authenticated Owner manage UI, manufacturer search across all states; series Russian name search. No production writes.",
+  "manufacturer_queries": [
+    {
+      "query": "миниат",
+      "count": 0
+    },
+    {
+      "query": "Miniature",
+      "count": 0
+    },
+    {
+      "query": "Russkaya",
+      "count": 0
+    },
+    {
+      "query": "Эллипс",
+      "count": 0
+    },
+    {
+      "query": "Ellips",
+      "count": 0
+    }
+  ],
+  "series_queries": [
+    {
+      "query": "миниат",
+      "count": 0
+    }
+  ],
+  "browser_tab_id": "575505244",
+  "production_mutations": false
+}

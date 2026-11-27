@@ -1,0 +1,83 @@
+{
+  "schema": "ROOT_FINAL_RM15_TO_9_SOURCE_DISPOSITION_V1",
+  "status": "ROOT_ADOPTED_SOURCE15_TO_APPROVED9",
+  "source_rows": 15,
+  "approved_candidate_ids": [
+    "RM-C001",
+    "RM-C003",
+    "RM-C005",
+    "RM-C006",
+    "RM-C008",
+    "RM-C008-TANKER",
+    "RM-C012",
+    "RM-C013",
+    "RM-C014"
+  ],
+  "source_to_cards": {
+    "RM-C001": [
+      "RM-C001"
+    ],
+    "RM-C002": [],
+    "RM-C003": [
+      "RM-C003"
+    ],
+    "RM-C004": [],
+    "RM-C005": [
+      "RM-C005"
+    ],
+    "RM-C006": [
+      "RM-C006"
+    ],
+    "RM-C007": [],
+    "RM-C008": [
+      "RM-C008",
+      "RM-C008-TANKER"
+    ],
+    "RM-C009": [],
+    "RM-C010": [],
+    "RM-C011": [],
+    "RM-C012": [
+      "RM-C012"
+    ],
+    "RM-C013": [
+      "RM-C013"
+    ],
+    "RM-C014": [
+      "RM-C014"
+    ],
+    "RM-C015": []
+  },
+  "included_source_ids": [
+    "RM-C001",
+    "RM-C003",
+    "RM-C005",
+    "RM-C006",
+    "RM-C008",
+    "RM-C012",
+    "RM-C013",
+    "RM-C014"
+  ],
+  "no_new_card_source_ids": [
+    "RM-C002",
+    "RM-C004",
+    "RM-C007",
+    "RM-C009",
+    "RM-C010",
+    "RM-C011",
+    "RM-C015"
+  ],
+  "source_review_path": "source15-final-factual-review-v2.json",
+  "source_review_sha256": "b065e31ea0f25fd496d1264b5b9452bad5684e055102a8ed07e036921bf8ee2f",
+  "root_policy": "Named actual factoryliveries remain distinct fromplain body; onlysimplecolour/productionrevisionclaims maptoexistingbase;4actualphoto gapsHOLD. SourceC008 legitimatelyone-to-many; derivedkeynotSKU.",
+  "root_additional_FULL_views": [
+    "AH-15-01.native",
+    "AH-15-06.native",
+    "AH-39-01.native",
+    "AH-39-04.native",
+    "AH-19-03.native",
+    "AH-19-08.native",
+    "AH-21-01.native",
+    "AH-27-01.native"
+  ],
+  "new_generation_allowed": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "ROOT_APPROVED_EXISTING_RM_MEDIA_SCOPE_V1",
+  "status": "SEALED_EXPLICIT_ZERO_BINDINGS",
+  "at_utc": "2026-11-27T19:24:46.873229+00:00",
+  "rows": [],
+  "approved_native_original_count": 0,
+  "remaining_image_gap_candidate_ids": [
+    "RM-C001",
+    "RM-C003",
+    "RM-C005",
+    "RM-C006",
+    "RM-C008",
+    "RM-C008-TANKER",
+    "RM-C012",
+    "RM-C013",
+    "RM-C014"
+  ],
+  "basis": "Finite full-catalogue metadata prefilter and retained-native trace; exact target compatibility not established for proposed UAZ and GAZ donors; specialised body/livery candidates not interchangeable. No new generation.",
+  "new_generation_allowed": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "RUSSIAN_MINIATURE_FUTURE_IMAGE_GROUP_MAPPING_V1",
+  "status": "PLANNING_ONLY_NO_GENERATION_AUTHORIZED",
+  "adopted_cards": 9,
+  "actual_existing_media_reuse": 0,
+  "gap_cards": 9,
+  "groups": [
+    {
+      "group_id": "RM-IMG-C001",
+      "candidate_ids": [
+        "RM-C001"
+      ],
+      "target_actual_uuids": [
+        "268680c2-83d5-4b8f-b952-e5605e9e41cf"
+      ],
+      "status": "KNOWN_DONOR_REVIEW",
+      "reason_ru": "На фактическом УАЗ-452Д AH-27 видны два раздельных задних окна кабины и низкая платформа; native e365 показывает одно широкое заднее окно и более высокий металлический борт. Различие не объявлено только цветом или ошибкой отливки. Без отдельного принятия совместимости привязка не предлагается. Цвет сам по себе не препятствие.",
+      "physical_prototype": "UAZ-452D",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C003",
+      "candidate_ids": [
+        "RM-C003"
+      ],
+      "target_actual_uuids": [
+        "1467eabd-e644-4fb6-aad4-a4aa8794a952"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Для отдельного кузова КУНГ УАЗ-452Д подходящий retained native не найден в конечной выборке. Бортовой УАЗ-452Д, длинный тентованный УАЗ-33036 и автобус Кубанец не заменяют этот кузов.",
+      "physical_prototype": "UAZ-452D",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C005",
+      "candidate_ids": [
+        "RM-C005"
+      ],
+      "target_actual_uuids": [
+        "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Открытая пожарная надстройка АС-65(452Д)-111 не совпадает с бортовой платформой, закрытым УАЗ-452В, фургоном или тентованным УАЗ-33036. Подходящей собственной иллюстрации в конечной выборке нет.",
+      "physical_prototype": "UAZ-452D",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C006",
+      "candidate_ids": [
+        "RM-C006"
+      ],
+      "target_actual_uuids": [
+        "8c339428-1955-454c-8d79-a538be30c49f"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "На actual AH-21/23 ГАЗ-66-02 видна передняя лебёдка с выступающим узлом/роликами; собственный native40 ГАЗ-66 её не показывает. Не принимается совпадение по одному названию шасси и открытой платформе.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C008",
+      "candidate_ids": [
+        "RM-C008"
+      ],
+      "target_actual_uuids": [
+        "4df833d8-c60a-481d-ad2a-889e92ee4d9e"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Для UN бортового ГАЗ-66 нет собственного native с подходящими обозначениями UN; обычная окраска не заменяет специальную ливрею по текущей политике. У ближайшего native40 также отсутствует видимая передняя лебёдка фактической модели.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": true,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C008-TANKER",
+      "candidate_ids": [
+        "RM-C008-TANKER"
+      ],
+      "target_actual_uuids": [
+        "0a6341c5-538b-4eb3-9eb3-d501e6abd987"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Для отдельной UN цистерны нет соответствующего собственного native с требуемым круглым цистерновым кузовом и UN обозначениями. Бортовой ГАЗ-66/закрытый АС-3902 не заменяют цистерну.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": true,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C012",
+      "candidate_ids": [
+        "RM-C012"
+      ],
+      "target_actual_uuids": [
+        "9adc6f2c-601f-4bb3-afc2-ea04fb36b805"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Для круглой цистерны МЗ-66 на ГАЗ-66-05 подходящей собственной иллюстрации не найдено в конечной выборке. Бортовая платформа и закрытая спасательная надстройка являются другими кузовами.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C013",
+      "candidate_ids": [
+        "RM-C013"
+      ],
+      "target_actual_uuids": [
+        "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Aeroflot — фактическая круглая цистерна, не пожарная надстройка. Нет собственного native соответствующего кузова с необходимыми обозначениями Аэрофлот. Разрешение игнорировать обычный цвет не распространено автоматически на эту специальную ливрею.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": true,
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "RM-IMG-C014",
+      "candidate_ids": [
+        "RM-C014"
+      ],
+      "target_actual_uuids": [
+        "998b60cc-77db-439d-8dad-bc83dfc5410c"
+      ],
+      "status": "PLANNING",
+      "reason_ru": "Прямоугольная пожарная надстройка АЦ-30(66)-184 требует подходящего кузова и оборудования; не подменяется круглой МЗ-66, АЦ-30(66)-146, обычным бортовым ГАЗ-66 или фургоном АС-3902.",
+      "physical_prototype": "GAZ-66",
+      "special_livery_required": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "scope_limit": "Nine conservative singleton planning/review slots, not minimum image jobs or generation calls."
+}

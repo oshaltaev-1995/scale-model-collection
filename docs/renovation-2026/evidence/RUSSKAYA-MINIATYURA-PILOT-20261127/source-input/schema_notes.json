@@ -1,0 +1,20 @@
+{
+  "dataset_version": "research.v1.0",
+  "fields_kind": {
+    "candidate_id": "synthetic dataset research ID, NOT factory article or OMA UUID",
+    "base_model_id": "synthetic family identifier",
+    "manufacturer_article_raw": "blank until factory packaging/doc evidence",
+    "production_period_assertion": "estimate, not verified factory date",
+    "evidence_source_ids": "semicolon-delimited foreign IDs in sources.csv",
+    "publication_gate": "hard-block all imports/publications"
+  },
+  "semantic_rules": [
+    "do not interpret seller code as factory article",
+    "do not split tooling revisions into independent cards without proof",
+    "do not merge collectible products by historical vehicle prototype alone",
+    "source indexed only is weaker than open page or physically inspected item",
+    "no production changes permitted"
+  ],
+  "primary_source_provenance": "NO",
+  "source_claims_are_untrusted_for_automation": true
+}

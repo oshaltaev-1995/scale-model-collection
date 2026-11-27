@@ -1,0 +1,25 @@
+{
+  "status": "PARENT_EXPLICIT_PHYSICAL_NINE_ADOPTION_RECORDED_BY_SOURCE_AGENT",
+  "at_utc": "2026-11-27T19:15:39.540366+00:00",
+  "source_of_authority": "Parentrootmessage afterpersonallyFULLviewedactualimages; productiononlyroot,separateexactfieldsealrequired.",
+  "adoption": {
+    "physical_scope": 9,
+    "source_observation_one_to_many": "RM-C008 → UNflatbed andderivedRM-C008-TANKER",
+    "personally_FULL_viewed": [
+      "S07-01",
+      "S07-07",
+      "S08-01",
+      "S08-03",
+      "S18-01",
+      "AH-15-01",
+      "AH-15-06",
+      "AH-39-01",
+      "AH-39-04",
+      "AH-19-03",
+      "AH-19-08"
+    ],
+    "decision": "Ninephysicalconfigurations/namedliveriesadopted; exactAS65/AC30184prototypecodeunprovedandnotpubliclyclaimed. No factoryarticle."
+  },
+  "source_review_sha256": "b065e31ea0f25fd496d1264b5b9452bad5684e055102a8ed07e036921bf8ee2f",
+  "production_mutations_by_source_agent": false
+}

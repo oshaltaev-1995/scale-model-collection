@@ -1,0 +1,28 @@
+{
+  "status": "ROOT_REVIEWED_MANUFACTURER_METADATA_PLAN",
+  "at_utc": "2026-11-27T19:10:17.683999+00:00",
+  "authority": "Current user requested Russkaya Miniatyura same authorised production method; archive read-only/publication permission requests are superseded. Identity and evidence gates retained.",
+  "manufacturer": {
+    "name": "Русская миниатюра",
+    "display_name_ru": "Русская миниатюра",
+    "display_name_en": "Russian Miniature",
+    "description_ru": "Производитель коллекционных моделей автомобилей УАЗ и ГАЗ в масштабе 1:43. В линейке «Русской миниатюры» представлены бортовые грузовики, фургоны, цистерны и пожарные автомобили.",
+    "description_en": "Manufacturer of 1:43 scale models of UAZ and GAZ vehicles. The Russian Miniature range includes flatbed trucks, vans, tankers and fire engines.",
+    "official_website_url": null,
+    "is_catalogue_placeholder": false,
+    "display_order": 130,
+    "editorial_state": "published"
+  },
+  "series_creation": false,
+  "unverified_legal_entity_city_dates_not_asserted": true,
+  "root_FULL_actual_source_images_viewed": [
+    "source-photos-facts-only/S07-01.native",
+    "source-photos-facts-only/S07-07.native",
+    "source-photos-facts-only/S08-01.native",
+    "source-photos-facts-only/S08-03.native",
+    "source-photos-facts-only/S18-01.native"
+  ],
+  "source_facts": "RM maker name and scale printed on original photographed GAZ66 box; underside RM/GAZ66; actual whiteUNopenflatbed and yellowAeroflotfuelbody; UAZ452Dflatbed actualphoto. Sources are facts-only and not upload assets.",
+  "root_own_logo_FULL_viewed": true,
+  "new_generation_allowed": false
+}

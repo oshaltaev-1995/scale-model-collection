@@ -1,0 +1,11 @@
+{
+  "status": "ROOT_ADOPTED_ZERO_COMPATIBLE_BINDINGS",
+  "at_utc": "2026-11-27T19:24:46.873229+00:00",
+  "adoptions": {},
+  "root_FULL_own_native_files_viewed": [
+    "artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-101-8cd5ddc32deb-cover1.png",
+    "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/40-master-v1.png"
+  ],
+  "root_decision": "Do not approve image reuse solely by chassis name. GAZ target haswinch; donor40doesnot. UAZ cab/window/bed correspondence remains unproven. Body/livery-specific versions have no accepted existing native. This is not a declaration that the prior public artwork is invalid for all its existing uses.",
+  "new_generation_allowed": false
+}

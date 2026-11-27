@@ -1,0 +1,1161 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "ff0e4f67a2421ee31cd53d965fc851efe76b89a8c26ebffdd70882286a324b9f",
+  "raw_count": 21,
+  "effective_published_count": 21,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-105301",
+      "comparison_code_key_not_factory_article": "105301",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105301 — ГАЗ-53Ф — морковный",
+        "display_name_ru": "ГАЗ-53Ф, с номерными знаками — морковный",
+        "display_name_en": "GAZ-53F, With Registration Plates — Carrot Red",
+        "description_ru": "Модель бортового грузовика ГАЗ-53Ф морковного цвета с номерными знаками марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the carrot-red GAZ-53F flatbed truck with registration plates.",
+        "article_number": "105301",
+        "issue_number": null,
+        "prototype_model": "GAZ-53F",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Carrot Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual carrot/red GAZ53F flatbed miniature with visible black registration plate.",
+        "factory_article_verified": true,
+        "factory_article_proof": "PRIMARY_DISTRIBUTOR_RELEASE_PUBLICATION_WITH_BOUND_CODE_AND_ACTUAL_RETAIL_MINIATURE",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morkovnyy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105301-MODEL-CAR.jpg",
+          "sha256": "4e418a78d185f644ab1d9a5b4df22f97c097eeefda672015693fd7bbf07ce2c5",
+          "bytes": 272260,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/iblock/cb2/cb2e839a03be2148d63aeaef4271fd90.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105301-1",
+      "comparison_code_key_not_factory_article": "105301-1",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105301-1 — ГАЗ-53Ф — морковный без номерных знаков",
+        "display_name_ru": "ГАЗ-53Ф, без номерных знаков — морковный",
+        "display_name_en": "GAZ-53F, Without Registration Plates — Carrot Red",
+        "description_ru": "Модель бортового грузовика ГАЗ-53Ф морковного цвета без номерных знаков марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the carrot-red GAZ-53F flatbed truck without registration plates.",
+        "article_number": "105301-1",
+        "issue_number": null,
+        "prototype_model": "GAZ-53F",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Carrot Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual matching carrot/red GAZ53F flatbed miniature without registration marking; distinct finished miniature decoration, not a third tooling.",
+        "factory_article_verified": true,
+        "factory_article_proof": "PRIMARY_DISTRIBUTOR_RELEASE_PUBLICATION_WITH_BOUND_CODE_AND_ACTUAL_RETAIL_MINIATURE",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morkovnyy_bez_nomernykh_znakov/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105301-1-MODEL-CAR.jpg",
+          "sha256": "d68a070bd2e8d8cfa988879bfd1b2b0d850fe04aa1263c41b337fcf39607d432",
+          "bytes": 268182,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/iblock/f09/f096d4a598c2bd53351d0c029b4c7738.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105302",
+      "comparison_code_key_not_factory_article": "105302",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105302 — ГАЗ-53Ф — адриатика",
+        "display_name_ru": "ГАЗ-53Ф, с номерными знаками — морская волна",
+        "display_name_en": "GAZ-53F, With Registration Plates — Sea Wave",
+        "description_ru": "Модель бортового грузовика ГАЗ-53Ф цвета морской волны с номерными знаками марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the sea-wave GAZ-53F flatbed truck with registration plates.",
+        "article_number": "105302",
+        "issue_number": null,
+        "prototype_model": "GAZ-53F",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Sea Wave",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual teal/adriatica GAZ53F flatbed inside brandedDiPbox, body registration lettering visible. Only this member verified;105302-1 held pending its own physical evidence.",
+        "factory_article_verified": true,
+        "factory_article_proof": "PRIMARY_DISTRIBUTOR_RELEASE_PUBLICATION_WITH_BOUND_CODE_AND_ACTUAL_RETAIL_MINIATURE",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_adriatika/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105302-MODEL-CAR.jpg",
+          "sha256": "581fba09d326302cdc0a6476293b1a315bbd661b6ab50c388cf8e8bfe175239e",
+          "bytes": 299105,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/iblock/156/1566b26bfee7e439b1f286b703290fbd.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105302-1",
+      "comparison_code_key_not_factory_article": "105302-1",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105302-1 — ГАЗ-53Ф — адриатика без номерных знаков",
+        "display_name_ru": "ГАЗ-53Ф, без номерных знаков — морская волна",
+        "display_name_en": "GAZ-53F, Without Registration Plates — Sea Wave",
+        "description_ru": "Модель бортового грузовика ГАЗ-53Ф цвета морской волны без номерных знаков марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the sea-wave GAZ-53F flatbed truck without registration plates.",
+        "article_number": "105302-1",
+        "issue_number": null,
+        "prototype_model": "GAZ-53F",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Sea Wave",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual teal/sea-wave GAZ53F flatbed with blank registration areas; distinct finished no-number version compared with the marked302. Official-hosted alfavit publication explicitly identifies both unnumbered suffixes.",
+        "factory_article_verified": true,
+        "factory_article_proof": "PRIMARY_RELEASE_PUBLICATION_AND_CURRENT_ACTUAL_MINIATURE_PHOTO",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morskaya_volna_bez_nomernykh_znakov/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/105302-1-current-photo.jpg",
+          "sha256": "6d8566322f0907ab51bf94d759e665c889135fa223293e52dd7e0017526b7262",
+          "bytes": 153187,
+          "source_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morskaya_volna_bez_nomernykh_znakov/",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105305",
+      "comparison_code_key_not_factory_article": "105305",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105305 — ГАЗ-53А АНМ-53А ассенизационная машина",
+        "display_name_ru": "ГАЗ-53А АНМ-53А — зелёный / голубой",
+        "display_name_en": "GAZ-53A ANM-53A — Green / Light Blue",
+        "description_ru": "Модель ассенизационного автомобиля АНМ-53А на шасси ГАЗ-53А с зелёной кабиной и голубой цистерной марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ANM-53A vacuum truck on the GAZ-53A chassis with a green cab and light-blue tank.",
+        "article_number": "105305",
+        "issue_number": null,
+        "prototype_model": "ANM-53A (GAZ-53A)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Olive Green / Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual green cab/light-blue tank vacuum-truck miniature; readable photographed originalDiPplinth art.105305. Distinct top hose routing from318, plus different markings/finish.",
+        "factory_article_verified": true,
+        "factory_article_proof": "ACTUAL_ORIGINAL_DIP_DISPLAY_BASE_LABEL",
+        "source_urls": [
+          "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-20.jpg",
+          "sha256": "5370385b6887768f5cb0f0ba5eedf799b406e28cfba466df08c19fc34c339dcb",
+          "bytes": 107070,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-21.jpg",
+          "sha256": "0f90ba30a17b277e340a7e39d176b9487a6e677a08dff649555b69661db8d824",
+          "bytes": 111538,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-28.jpg",
+          "sha256": "21a9f132a23cb247dff6e7ea31aba53cb6d1e65b3c399d5231343ed261e142d8",
+          "bytes": 99118,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105318",
+      "comparison_code_key_not_factory_article": "105318",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105318 — ГАЗ-53А АНМ-53А ассенизационная машина, другое исполнение",
+        "display_name_ru": "ГАЗ-53А АНМ-53А — голубой",
+        "display_name_en": "GAZ-53A ANM-53A — Light Blue",
+        "description_ru": "Модель ассенизационного автомобиля АНМ-53А на шасси ГАЗ-53А с голубой кабиной и цистерной марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ANM-53A vacuum truck on the GAZ-53A chassis with a light-blue cab and tank.",
+        "article_number": "105318",
+        "issue_number": null,
+        "prototype_model": "ANM-53A (GAZ-53A)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual all-light-blue vacuum-truck miniature; photographed originalDiPcertificate explicitly art.105318, linked to the owner photograph sequence. Flexible top hose and rear vacuum equipment viewed; distinct from305.",
+        "factory_article_verified": true,
+        "factory_article_proof": "ACTUAL_ORIGINAL_DIP_AUTHENTICITY_CERTIFICATE",
+        "source_urls": [
+          "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-1.jpg",
+          "sha256": "ec98ac71f68cc394027df6cf3044ad1112c606b5a8354825ac8a5a5e6fcf7ccb",
+          "bytes": 88692,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-17.jpg",
+          "sha256": "6947a84f091b6365d887928ab83d665e4441a8ccb21326b2b9dda881e1dea2ed",
+          "bytes": 83312,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/ANM-collector-photo-18.jpg",
+          "sha256": "fef95bba5946a1961df249b32f9c52c85d2e34f87d8015ad2008a93eb1bb43a0",
+          "bytes": 87254,
+          "source_url": "https://rudiecast.blogspot.com/2017/04/53-1971-1981-dip-models.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105323",
+      "comparison_code_key_not_factory_article": "105323",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105323 — ГАЗ-53А АЦ-4,2 Огнеопасно",
+        "display_name_ru": "ГАЗ-53-12 АЦ-4,2 «Огнеопасно» — голубой / оранжевый",
+        "display_name_en": "GAZ-53-12 AC-4.2 Fuel Tanker — Blue / Orange",
+        "description_ru": "Модель автоцистерны АЦ-4,2 на шасси ГАЗ-53-12 с голубой кабиной, оранжевой цистерной и обозначениями опасного груза марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-4.2 fuel tanker on the GAZ-53-12 chassis with a blue cab, orange tank and hazardous-load markings.",
+        "article_number": "105323",
+        "issue_number": null,
+        "prototype_model": "AC-4.2 (GAZ-53-12)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Orangefuelbody,bluecab; visiblehazardplacards;03-97MZB.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_UNDERSIDE_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/806.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/806-page-3.png",
+          "sha256": "b9cfca9329d3b3942feee0f567fc8dcf6c413381f79cefba17d94d988e8203d4",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/806-page-4.png",
+          "sha256": "36f89a22408c2773c887925741cfda3a7800848bf3f1e53ad806ac9797863cdc",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105324",
+      "comparison_code_key_not_factory_article": "105324",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105324 — ГАЗ-53А АЦ-4,2 Огнеопасно, другое исполнение",
+        "display_name_ru": "ГАЗ-53-12 АЦ-4,2 «Огнеопасно» — светло-голубой / синий",
+        "display_name_en": "GAZ-53-12 AC-4.2 Fuel Tanker — Light Blue / Blue",
+        "description_ru": "Модель автоцистерны АЦ-4,2 на шасси ГАЗ-53-12 со светло-голубой кабиной и синей цистерной с надписью «Огнеопасно» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-4.2 fuel tanker on the GAZ-53-12 chassis with a light-blue cab and blue tank bearing flammable-load lettering.",
+        "article_number": "105324",
+        "issue_number": null,
+        "prototype_model": "AC-4.2 (GAZ-53-12)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Bluefuelbody/lightbluecab;90-81MNYa.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_UNDERSIDE_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/806.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/806-page-3.png",
+          "sha256": "b9cfca9329d3b3942feee0f567fc8dcf6c413381f79cefba17d94d988e8203d4",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/806-page-4.png",
+          "sha256": "36f89a22408c2773c887925741cfda3a7800848bf3f1e53ad806ac9797863cdc",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105330",
+      "comparison_code_key_not_factory_article": "105330",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105330 — ГАЗ-53А АЦУ-10 1980",
+        "display_name_ru": "ГАЗ-53А АЦУ-10, Вологодская область — красный / белый",
+        "display_name_en": "GAZ-53A ACU-10, Vologda Region — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦУ-10 на шасси ГАЗ-53А в красно-белом исполнении с регистрационными обозначениями Вологодской области марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ACU-10 fire tanker on the GAZ-53A chassis in red and white with Vologda Region registration markings.",
+        "article_number": "105330",
+        "issue_number": null,
+        "prototype_model": "ACU-10 (GAZ-53A)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Plainwhitecabdoors; blackwheels; registration94-45voTs.",
+        "factory_article_verified": true,
+        "factory_article_proof": "ARTICLE_VERIFIED_PRIMARY_PRODUCT_PUBLICATION",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/2priziv.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/2priziv-page-3.png",
+          "sha256": "6220c22cb2d1bdfbd9c2df7755dd59c75de80b5af8a28061642bbbab9fb1638f",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105331",
+      "comparison_code_key_not_factory_article": "105331",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105331 — ГАЗ-53А АЦУ-10 1980, другое исполнение",
+        "display_name_ru": "ГАЗ-53А АЦУ-10 «ДЛГ» — красный / белый",
+        "display_name_en": "GAZ-53A ACU-10 “DLG” — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦУ-10 на шасси ГАЗ-53А в красно-белом исполнении с эмблемами «ДЛГ» на дверях марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ACU-10 fire tanker on the GAZ-53A chassis in red and white with DLG door emblems.",
+        "article_number": "105331",
+        "issue_number": null,
+        "prototype_model": "ACU-10 (GAZ-53A)",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "DLGdoorgraphics; whiterims; registration76-66zhil.",
+        "factory_article_verified": true,
+        "factory_article_proof": "ARTICLE_VERIFIED_PRIMARY_PRODUCT_PUBLICATION",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/2priziv.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/2priziv-page-3.png",
+          "sha256": "6220c22cb2d1bdfbd9c2df7755dd59c75de80b5af8a28061642bbbab9fb1638f",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105334",
+      "comparison_code_key_not_factory_article": "105334",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105334 — ГАЗ-53 АЦ-30-106Г",
+        "display_name_ru": "ГАЗ-53-12 АЦ-30-106Г «Володарск 101» — красный / белый",
+        "display_name_en": "GAZ-53-12 AC-30-106G “Volodarsk 101” — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦ-30(53-12)-106Г в красно-белом исполнении «Володарск 101» с одним центральным проблесковым маяком марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-30(53-12)-106G fire tanker in the red-and-white Volodarsk 101 finish with a single central roof beacon.",
+        "article_number": "105334",
+        "issue_number": null,
+        "prototype_model": "AC-30(53-12)-106G",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Volodarsk101; one centralblue beacon; ladders.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/nastpozh.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-5.png",
+          "sha256": "d22d43531e33b96d17bbda530471a9029396fdd76e5e399771b20fc128872265",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-6.png",
+          "sha256": "3b89296fe943a864cf6f0ce309dd0a45ef9881c2c26369c2c5d8fb23ce359349",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105335",
+      "comparison_code_key_not_factory_article": "105335",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105335 — ГАЗ-53 АЦ-30-106Г, исполнение 2",
+        "display_name_ru": "ГАЗ-53-12 АЦ-30-106Г «Шухободь 47» — красный / белый",
+        "display_name_en": "GAZ-53-12 AC-30-106G “Shukhobod 47” — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦ-30(53-12)-106Г в красно-белом исполнении «Шухободь 47» с двумя маяками на крыше и противотуманными фарами марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-30(53-12)-106G fire tanker in the red-and-white Shukhobod 47 finish with two roof beacons and fog lamps.",
+        "article_number": "105335",
+        "issue_number": null,
+        "prototype_model": "AC-30(53-12)-106G",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Shukhobod47; two roofbeacons andbumper foglamps.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/nastpozh.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-5.png",
+          "sha256": "d22d43531e33b96d17bbda530471a9029396fdd76e5e399771b20fc128872265",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-6.png",
+          "sha256": "3b89296fe943a864cf6f0ce309dd0a45ef9881c2c26369c2c5d8fb23ce359349",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105336",
+      "comparison_code_key_not_factory_article": "105336",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105336 — ГАЗ-53 АЦ-30-106Г, исполнение 3",
+        "display_name_ru": "ГАЗ-53-12 АЦ-30-106Г «СПАС» — красный / белый",
+        "display_name_en": "GAZ-53-12 AC-30-106G “SPAS” — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦ-30(53-12)-106Г в красно-белом исполнении «СПАС» с дополнительным сигнальным оборудованием на крыше и чехлом решётки радиатора марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-30(53-12)-106G fire tanker in the red-and-white SPAS finish with additional roof signalling equipment and a grille cover.",
+        "article_number": "105336",
+        "issue_number": null,
+        "prototype_model": "AC-30(53-12)-106G",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "SPAS; roofspeaker/beaconunit,bumperfogs,physicalgrillecover.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/nastpozh.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-5.png",
+          "sha256": "d22d43531e33b96d17bbda530471a9029396fdd76e5e399771b20fc128872265",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-6.png",
+          "sha256": "3b89296fe943a864cf6f0ce309dd0a45ef9881c2c26369c2c5d8fb23ce359349",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105337",
+      "comparison_code_key_not_factory_article": "105337",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105337 — ГАЗ-53 АЦ-30-106Г, базовый выпуск с декалями",
+        "display_name_ru": "ГАЗ-53-12 АЦ-30-106Г, без обозначений — красный / белый",
+        "display_name_en": "GAZ-53-12 AC-30-106G, Unmarked — Red / White",
+        "description_ru": "Модель пожарной автоцистерны АЦ-30(53-12)-106Г в красно-белом исполнении без регистрационных обозначений и с двумя маяками на крыше марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the AC-30(53-12)-106G fire tanker in an unmarked red-and-white finish with two roof beacons.",
+        "article_number": "105337",
+        "issue_number": null,
+        "prototype_model": "AC-30(53-12)-106G",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Unmarkedfinishedtruck; two roofbeacons. Decals supplied separately do notmeanalreadyapplied.",
+        "factory_article_verified": true,
+        "factory_article_proof": "FACTORY_ARTICLE_VERIFIED_BY_PICTURED_LABEL",
+        "source_urls": [
+          "https://forum.dipmodels.com/pdf/nastpozh.pdf"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-5.png",
+          "sha256": "d22d43531e33b96d17bbda530471a9029396fdd76e5e399771b20fc128872265",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/nastpozh-page-6.png",
+          "sha256": "3b89296fe943a864cf6f0ce309dd0a45ef9881c2c26369c2c5d8fb23ce359349",
+          "role": "ACTUAL_DIP_MINIATURE_PHOTO_WITHIN_PRIMARY_PDF_FACTS_ONLY"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111903",
+      "comparison_code_key_not_factory_article": "111903",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111903 — ЗИЛ-118КА скорая помощь с интерьером",
+        "display_name_ru": "ЗИЛ-118КА, специализированная скорая помощь — бежевый / красный",
+        "display_name_en": "ZIL-118KA, Specialist Ambulance — Beige / Red",
+        "description_ru": "Модель специализированного автомобиля скорой помощи ЗИЛ-118КА в бежево-красном исполнении с высокой крышей и двумя синими маяками марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-118KA specialist ambulance in beige and red with a raised roof and two blue beacons.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-118KA",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual cream/red ZIL118KA ambulance with raised roof, two blue beacons, no central black roof unit visible in its primary photo.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_118_ka_ambulance_interior/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111903-MODEL-CAR.jpg",
+          "sha256": "4c4077554e7397866f777186c97197d04792183a1c72b08e3972aed08408c08a",
+          "bytes": 49430,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/iblock/9ce/9ce0ef75fb3ebdadf56514fed22fe39f.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111904",
+      "comparison_code_key_not_factory_article": "111904",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111904 — ЗИЛ-118КА скорая помощь с интерьером, другое исполнение",
+        "display_name_ru": "ЗИЛ-118КА, скорая помощь «03» — бежевый / красный",
+        "display_name_en": "ZIL-118KA, Ambulance “03” — Beige / Red",
+        "description_ru": "Модель специализированного автомобиля скорой помощи ЗИЛ-118КА в бежево-красном исполнении с обозначением «03» и дополнительным оборудованием на крыше марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-118KA specialist ambulance in beige and red with 03 markings and additional roof equipment.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-118KA",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual cream/red ZIL118KA ambulance with two blue beacons PLUS central black roof unit and extra small red roof lamp; large03side marking. Physical equipment differs from111903.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_qa_ambulance/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111904-MODEL-CAR.jpg",
+          "sha256": "0273efd149a7b6f8ce9375712f025b7847cfe5cbf0347ff7f1603ddce29dc9fa",
+          "bytes": 162540,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/iblock/07d/07d09ea4e51aae7136acfb3b7167ba64.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141215",
+      "comparison_code_key_not_factory_article": "141215",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141215 — Москвич-412ИЭ ПМГ Донецк УССР",
+        "display_name_ru": "Москвич-412ИЭ «ПМГ 343», Жданов — жёлтый / синий",
+        "display_name_en": "Moskvich-412IE “PMG 343”, Zhdanov — Yellow / Blue",
+        "description_ru": "Модель милицейского автомобиля Москвич-412ИЭ «ПМГ 343» города Жданова в жёлто-синем исполнении с маяком на крыше и фарой-искателем марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE PMG 343 police car from Zhdanov in yellow and blue with a roof beacon and searchlight.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual yellow/blue412IE police miniature with blue roof beacon, wing searchlight, antenna, doorPMG343andregistration04-35ДОМ. Current primaryAdlerentryexplicitly saysг.Жданов,УССР; do not rename toДонецк or infercityfromplatealone.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1973-/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141215-ADLER.jpg",
+          "sha256": "0de635a01d72ea5bc15f00bbaf115f82875a638fd41ce137b51d96f700287733",
+          "bytes": 122464,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://www.adler-m.ru/upload/iblock/7c9/7c91dcbb2297746ebc9170a744fa87eb.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145033",
+      "comparison_code_key_not_factory_article": "145033",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145033 — УАЗ-450 фургон 1959",
+        "display_name_ru": "УАЗ-450, авиационная реклама — бирюзовый / жёлтый",
+        "display_name_en": "UAZ-450, Aviation Advertising — Turquoise / Yellow",
+        "description_ru": "Модель фургона УАЗ-450 с авиационной рекламой в бирюзово-жёлтом исполнении с коричневой крышей марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the UAZ-450 van with aviation advertising in turquoise and yellow with a brown roof.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise / Yellow / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual turquoise/yellow450van with brown roof and aviation-themedgraphics. Some lettering in suppliedprimaryphotois pixelated; do not reconstruct the obscured words.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-450-1959-/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145033-ADLER.jpg",
+          "sha256": "3bd64fb8e4d964b743f579492181f3063d6f13cfad28019e0a3f10ad29b8962a",
+          "bytes": 89792,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://www.adler-m.ru/upload/iblock/b11/b1176cc6329fc883939ece6ea630f710.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145034",
+      "comparison_code_key_not_factory_article": "145034",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145034 — УАЗ-450 фургон 1959, другое исполнение",
+        "display_name_ru": "УАЗ-450 «Ткани» — жёлтый",
+        "display_name_en": "UAZ-450 “Fabrics” — Yellow",
+        "description_ru": "Модель фургона УАЗ-450 жёлтого цвета с рекламой тканей и синим оформлением марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the yellow UAZ-450 van with fabric advertising and blue graphics.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual yellow UAZ450 van, blue fabric graphic and readable ТКАНИ advertising. Native current gallery view confirms the finish separately from the turquoise/yellow aviation and turquoise books vans.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_furgon_1959_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/145034-observed-current-gallery-1.jpg",
+          "sha256": "39a9b4a8a0fcf8cfed4882fd15dc283ee6f8471bd4404d410beb213c15f2d371",
+          "bytes": 61286,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/5eb/1020_720_11ff741f1e017fa45fab4d99c0a98eb9e/1wlt9gvdwzt3kzzhjv8wypd6ngi6epnx.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145035",
+      "comparison_code_key_not_factory_article": "145035",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145035 — УАЗ-450 фургон 1959, исполнение 3",
+        "display_name_ru": "УАЗ-450 «Книги» — бирюзовый",
+        "display_name_en": "UAZ-450 “Books” — Turquoise",
+        "description_ru": "Модель фургона УАЗ-450 бирюзового цвета с рекламой книг и коричневым чехлом решётки радиатора марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the turquoise UAZ-450 van with book advertising and a brown grille cover.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual turquoise450van with prominent book-themed printedpanels andbrown grillecover, КНИГА-ЛУЧШИЙПОДАРОК sidebanner. Distinct release finish andvisiblefrontcoverequipment.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_BY_THIS_REVIEW",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-450-1959-_2/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145035-ADLER.jpg",
+          "sha256": "67828f6a4d0fa1fa9450f704f8d0fcb1f0da70d15813e5a1ba9a902a77059871",
+          "bytes": 157162,
+          "dimensions": null,
+          "product_url": null,
+          "image_url": "https://www.adler-m.ru/upload/iblock/bdc/bdc7df9a659a7580c83f19da9f727df3.jpg",
+          "role": null
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-500002A",
+      "comparison_code_key_not_factory_article": "500002A",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "500002A — Adler Trumpf Junior Cabrio оранжевый Кавказская пленница",
+        "display_name_ru": "Adler Trumpf Junior Cabriolet «Кавказская пленница» — оранжевый",
+        "display_name_en": "Adler Trumpf Junior Cabriolet, Film Version — Orange",
+        "description_ru": "Модель кабриолета Adler Trumpf Junior оранжевого цвета со сложенным чёрным верхом, показанного в фильме «Кавказская пленница» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the orange Adler Trumpf Junior cabriolet with a folded black roof, as portrayed in the film Kavkazskaya Plennitsa.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Adler Trumpf Junior Cabriolet",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_release_facts": "Actual completed orange open cabriolet with folded black roof, separate front wings and pale tyre sidewalls. Current retailer binds500002A to DiP1:43ready-madecar; it is not an accessory despite the500xxxprefix. Original package code not pictured here.",
+        "factory_article_verified": false,
+        "factory_article_proof": "UNVERIFIED_FACTORY_CODE_RETAILER_CROSSWALK_ONLY",
+        "source_urls": [
+          "https://modelki.com.ua/avtomobili-legkovye/14086-1-43-adler-trumpf-junior-iz-k-f-kavkazskaya-plennica-avtomobil-byvalogo.html"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/500002A-modelki-photo.jpg",
+          "sha256": "46dfd2f690d157fb2f4eff8a75b502941c6f6d805328e6aa05cb91db3a63aa0f",
+          "bytes": 14048,
+          "source_url": "https://modelki.com.ua/avtomobili-legkovye/14086-1-43-adler-trumpf-junior-iz-k-f-kavkazskaya-plennica-avtomobil-byvalogo.html",
+          "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema": "DIP_EXISTING_MEDIA_AUDIT_FINAL_V1",
+  "at_utc": "2026-11-27T07:46:13.915383+00:00",
+  "status": "FINAL17_ADOPTED_7_PNG_208_GAPS_8_CLOSE_DONOR_REVIEW",
+  "scope": "Suitability and native lineage of illustrations only. Actual miniature release identity, preserved colour/livery metadata and final publication verification are separate.",
+  "approved_candidate_files": [
+    "media-upload-ready-part1.json",
+    "media-upload-ready-part2.json",
+    "media-upload-ready-part3.json",
+    "media-upload-ready-part4-livery-proposed.json",
+    "media-upload-ready-part5.json",
+    "media-upload-review-part6-gaz53f.json",
+    "media-upload-ready-part6b-gaz53f-additional.json",
+    "media-upload-review-part7-zil130.json"
+  ],
+  "root_adopted_graphics_only": [
+    "101203",
+    "101206",
+    "101207",
+    "113017"
+  ],
+  "root_adopted_source_label_conflict_config": [
+    "105301",
+    "105301-1",
+    "105302",
+    "105302-1"
+  ],
+  "individually_checked_same_config_additional": [
+    "105302-1"
+  ],
+  "rows": [
+    {
+      "family": "Moskvich412",
+      "targets": [
+        "141202",
+        "141203",
+        "141211",
+        "141212",
+        "141214",
+        "141215"
+      ],
+      "status": "NO_UNCONDITIONAL_APPROVAL",
+      "findings": "Rect-lamp202/203 differ from round-lamp211/212/214; stockrectnative has uncoveredsteelwheelsversusactualsmoothhubcaps (rootreview). All9current412publicimagesreviewed; roundIZHsourcecfe445 has differenthorizontalgrille, ralliesaddfog/rack/guards, policeaddsbeacon. Round211/212 have fender-mountedmirror while214doesnot visiblyhaveit; do notmergefuturejobsmerelybyroundlamps.",
+      "evidence": "existing-donor-public-facts-only/moskvich412-current-image-receipt.json"
+    },
+    {
+      "family": "GAZ51A",
+      "targets": [
+        "105101",
+        "105103"
+      ],
+      "donor": "b7712c78-f58b-4869-8b9e-f17ad2f273f7",
+      "status": "MEDIA_REVIEW_NOT_APPROVED",
+      "findings": "Native147 shows amber marker lamps above the main headlamps; actual DiP markers are lower/outboard. Alternative current ae12 image was captured and is byte-identical to the same source depiction. No unconditional body/equipment approval; one close-donor review slot for two cards."
+    },
+    {
+      "family": "GAZ53earlylate",
+      "targets": [
+        "105311",
+        "105312",
+        "105321",
+        "105322"
+      ],
+      "donors": [
+        "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+        "e6de7b8b-2302-46d8-9666-05760300c369"
+      ],
+      "status": "REJECT_FOR_LOWER_HEADLAMP_TARGETS",
+      "findings": "BothnativeNAPillustrationshave largemainlampsABOVEsmallmarkers; theseactual53A/53-12targetphotoshave largemainlampsBELOWmarkers. Sameupper-lampillustrationseparatelyrootadoptedforactual53F105301/301-1/302/302-1;sourceold53Alabelconflictretained."
+    },
+    {
+      "family": "GAZ53F emergency",
+      "targets": [
+        "105303"
+      ],
+      "status": "ORDINARY_F_DONOR_REJECTED",
+      "findings": "Actualemergencyminiaturehaslower-main-lampfront,winterradiatorcover,andlargeequipmentcabinetintheflatbed. Rootordinaryupper-lampFadoptiondoesnotcoverit."
+    },
+    {
+      "family": "ZIL4102",
+      "targets": [
+        "241020"
+      ],
+      "donor": "cbaaf929-9e62-42e0-85cb-a94bfcaacb26",
+      "status": "REJECT_ACTUAL_BODY_FASCIA",
+      "findings": "Registerednative110has talluprightcentralgrilleandblockyquad-roundlampclusters;actualDiPmodelhas lowwidegrille, lowrectangularlights anddifferentbonnet/window/bodygeometry. Paintwaivercannotresolve."
+    },
+    {
+      "family": "GL1",
+      "targets": [
+        "100311",
+        "100312"
+      ],
+      "donor": "6a5d5049-f07d-486c-af78-849205d46763",
+      "status": "REJECT_BOTH_CURRENT_DONORS",
+      "findings": "Both current6a5d andcc13 donor images were captured and found to share the same silver oval-nose streamliner depiction. Actual black and red DiP vehicles have different nose/cockpit/wheel-cover body configurations. Both source images rejected; future black/red jobs remain separate."
+    },
+    {
+      "family": "GAZ64",
+      "targets": [
+        "106401"
+      ],
+      "donor": "a0810bd6-9607-4864-980f-31677a1f29ab",
+      "status": "REJECT_OBSERVED_PHYSICAL_OMISSIONS",
+      "findings": "ActualDiP750pxphotohas three raisedtriangularbonnetfeatures and visiblebody-mountedaxe; selectednativeGAP014doesnotdepictthese. No unprovedGAZ67reclassification is asserted."
+    },
+    {
+      "family": "ZIL118KA",
+      "targets": [
+        "111903",
+        "111904"
+      ],
+      "donor": "a9cb983d-a510-4d1b-8707-a0dd68942636",
+      "status": "REJECT_ROOF_BODY_EQUIPMENT",
+      "findings": "Native245has smoothlyraisedcontinuousfrontroof andextraairconbox; actualDiP903/904have abruptsteppedhighrearboxroofwithlowfrontbeaconplatform.903and904also differ inactualfrontroofcrosslampversushorn/redlampfitments; no genericambulancereuse."
+    },
+    {
+      "family": "ZAZ965AE",
+      "targets": [
+        "196506"
+      ],
+      "donors": [
+        "46ebeb82-87ad-416c-baf4-dae8c862f4a4",
+        "dc9cf544-c446-4078-b289-21e9916d70fd"
+      ],
+      "status": "REVIEW_NOT_APPROVED",
+      "findings": "NAPbluehas largeovalfrontchromegrille notshown onactualDiPblueexportmodel; rejectthatversion. ALwhiteAEhas closerfront/body butrearventprofilecontourrequiresrootvisualjudgment; noapprovalyet. Fullobservedactualphotos196506-independent-full1/2saved."
+    },
+    {
+      "family": "ZIS101",
+      "targets": [
+        "110101"
+      ],
+      "donor": "a7c0f928-eb51-4e27-8781-b75f95dc0880",
+      "status": "REJECT_ALL3_CURRENT_CLOSED101_DONORS",
+      "findings": "Native84 has wide oval grille; actual110101 has narrow tapered grille. Current95f55 andab612 derivative bodies were captured and are the same incompatible depiction. No101A substitution, no old source record/image repair."
+    },
+    {
+      "family": "GAZ12special",
+      "targets": [
+        "101204",
+        "101208"
+      ],
+      "status": "ORDINARY_DONOR_REJECTED_PHYSICAL_FIXTURES",
+      "findings": "204additionalcircularfrontgrillefixtureprovedbyfullactualphotosandplate10-11;208physicaltaxiflagobservedbyroot. Threegraphics-onlytaxis203/206/207separatelyrootadoptedwithordinarysedanPNG; no extensiontoequipmentvariants."
+    },
+    {
+      "family": "ZIL130",
+      "targets": [
+        "113001",
+        "113002",
+        "113015",
+        "113016",
+        "113017",
+        "113018",
+        "113028"
+      ],
+      "status": "ONLY113017_NATIVE05_ADOPTED",
+      "findings": "Actual full source photos individually viewed. Only113017 lower large lamps/upper round markers, no three roof cones, ordinary short empty wooden bed/no extra fogs matches existing native05; root expressly adopted omitted printed anniversary graphics.001/015 upper large lamps;002/028 three orange roof cones;016 adds bumper fogs;018 high wood extensions and extinguisher. Do not extend native05 by name."
+    },
+    {
+      "family": "ZIL138",
+      "targets": [
+        "113004"
+      ],
+      "status": "REJECT_FRONT_MARKERS_AND_MIRROR_HARDWARE",
+      "findings": "Actual rescued full photo has upper large lamps/lower small lamps and simple mirrors; native39 has lower large lamps/rectangular upper markers and different mirror braces. Side gas cylinder alone does not justify reuse."
+    },
+    {
+      "family": "ZILMMZ555",
+      "targets": [
+        "155501",
+        "155502",
+        "155503",
+        "155504",
+        "155505"
+      ],
+      "status": "REJECT_NATIVE09_BODY_EQUIPMENT",
+      "findings": "Actual photographs show high triangular dump-body lifting lugs absent from native09.501/502 have early upper large lamps and no overcab shield.503 has overcab shield, bumper foglamps and extinguisher.504 has lower large lamps/three roof cones.505 has upper lamps and shield/no visible bumper fogs. These are not a paint-only family."
+    },
+    {
+      "family": "ZIS110B",
+      "targets": [
+        "111024"
+      ],
+      "status": "REJECT_PLAIN_OPEN_NATIVE108",
+      "findings": "Actual black parade model has front round fixture and interior standing handrail/raised side window pieces; plain native108 does not show them."
+    },
+    {
+      "family": "ZIL112S",
+      "targets": [
+        "111213",
+        "111214"
+      ],
+      "status": "REJECT_PLAIN_NATIVE119",
+      "findings": "Actual chassis2 cars have roll hoop/exposed side exhaust/bonnet equipment not depicted by current native119. Future2 jobs remain separate conservatively; no assumed equality of blue56 andwhite83 unseen details."
+    },
+    {
+      "family": "Granta2191",
+      "targets": [
+        "221911",
+        "221912",
+        "221913"
+      ],
+      "status": "CLOSE_DONOR_REVIEW_NOT_ADOPTED",
+      "findings": "Three actual1020px detail photos individually viewed against native5: body/front/sloping hatch compatible, but apparent multi-spoke geometry differs. Owner paint waiver does not automatically waive wheel structure. One review slot for3cards; no upload."
+    },
+    {
+      "family": "UAZ450",
+      "targets": [
+        "145032",
+        "145033",
+        "145034",
+        "145035"
+      ],
+      "status": "NO_NEW_APPROVED_REUSE_AT_FREEZE",
+      "findings": "Root froze17adopted targets. Existing source cd465 depicts a bare solid-panel advertising van; DiP family includes glazing differences,145035physical winter grille cover and145031 reverse hinges. No blanket UAZ450 donor adoption or broad family future group."
+    },
+    {
+      "family": "False_name_hits",
+      "targets": [
+        "109303",
+        "109304",
+        "231635",
+        "115001"
+      ],
+      "status": "REJECT_FAMILY_NAME_ONLY_REUSE",
+      "findings": "Current GAZ93B depicts ordinary flatbed rather than actual dump body; Patriot pickup donor has hard canopy rather than actual open bed; current ZIS150 open flatbed cannot substitute for actual raised-canvas target."
+    }
+  ],
+  "old_catalogue_repairs": false,
+  "production_mutations": false,
+  "generation_calls": 0,
+  "counts": {
+    "fresh_baseline_items": 1464,
+    "name_prefilter_donor_candidates": 121,
+    "exact_current_media_to_native_lineage_found": 98,
+    "adopted_target_cards": 17,
+    "adopted_native_originals": 7,
+    "missing_cards": 208,
+    "close_donor_review_cards": 8,
+    "close_donor_review_slots": 4,
+    "definite_future_master_jobs_conservative": 160,
+    "total_future_planning_slots": 164
+  },
+  "native_lineage_limits": "Current public API establishes item/media UUID. OriginalSHA comes from retained authenticated Owner original-media DTOs or guarded successful historical publication event records, then exact local byte hash/PNG1536x1024 decode. Public WebP derivative hashes are not used to claim original-byte equality. No WebP derivative converted/uploaded.",
+  "immutable_final_outputs": [
+    {
+      "file": "media-upload-plan.json",
+      "sha256": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf"
+    },
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "0ca499c8f0eab51613b7673ca2817d4498319f592f492051ee6580405f7e194c"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "568403c518d5f57d791bfea9cbc5cce1b88170b3a1e5a3efdaa8bd2688df718f"
+    },
+    {
+      "file": "image-needed-queue-validation.json",
+      "sha256": "87a9e7f38930958464ea44059c979088464afa166cd5d13c5aa34d13cc4f7b14"
+    },
+    {
+      "file": "future-image-policy-adoption.json",
+      "sha256": "2658a021362778417b744ddd8a0988b3b7a3529d8416b7c2a3d7c1303dc07870"
+    },
+    {
+      "file": "existing-native-source-trace-v3-r7-witnesses.json",
+      "sha256": "a0241e0f12d7394b9f2613d6fd2fe4191e9feb3590ec081f0e96a4c0ffaa23a9"
+    }
+  ],
+  "foreign_photo_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT",
+  "new_generation_allowed": false,
+  "transformations_this_task": 0,
+  "image_transformations_scope": "Zero transformations of canonical assets selected for upload. Analysis-only contact sheets/derivative displays were used for factual inspection and are not public assets, generator inputs or replacements for native originals.",
+  "queue_factual_enrichment_receipt": {
+    "file": "future-queue-factual-tag-enrichment.json",
+    "sha256": "2d59640ddd837196429aa4678fa87d17b7ef7678ed5cb7b9013f539be33f75e9"
+  }
+}

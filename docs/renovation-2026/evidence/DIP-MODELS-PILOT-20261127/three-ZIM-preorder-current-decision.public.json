@@ -1,0 +1,129 @@
+{
+  "schema": "DIP_THREE_ZIM_ANNOUNCED_ONLY_COUNTERPROOF_V1",
+  "at_utc": "2026-11-27T07:08:55.087098+00:00",
+  "decision": "ANNOUNCED_ONLY_HOLD_ALL_THREE_NO_PRODUCTION_CARDS",
+  "codes": [
+    "101222",
+    "101223",
+    "101234"
+  ],
+  "current_date": "2026-11-27",
+  "proof": "All three current UNO pages explicitly say upcoming andMay2027. MODEL-CAR bodies separately show expected15.03.2027;Adler101234describesfeatures thatWILLchangeinseriesproduction. Productphotographs are notshipmentproof.",
+  "source_capture_receipt_sha256": "1cf7992209a669cc2ec1900a428fcde2e3f98556f8521c924891f17cb93bc289",
+  "sources": [
+    {
+      "article": "101234",
+      "source": "ADLER",
+      "source_url": "https://www.adler-m.ru/catalog/dip-models/1-43-2-1957-_1/",
+      "http_status": 200,
+      "html_sha256": "25f241db442a8c4b63cb7dbb527ac9bbffa70c6c1821bb1d8587205c78391baf",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101234-ADLER.html",
+      "future_2027_signals": []
+    },
+    {
+      "article": "101223",
+      "source": "ADLER",
+      "source_url": "https://www.adler-m.ru/catalog/dip-models/1-43-1971-/",
+      "http_status": 200,
+      "html_sha256": "c585ffbeb01b3e1bdc9290ce563dfb5bdd84606b6e6a99f3bb9049733ba3ef27",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101223-ADLER.html",
+      "future_2027_signals": []
+    },
+    {
+      "article": "101222",
+      "source": "ADLER",
+      "source_url": "https://www.adler-m.ru/catalog/dip-models/1-43-1965-/",
+      "http_status": 200,
+      "html_sha256": "51184040b6c4d6aad9f2e1bc4d97d0f45d74401063fa12f80b556a87e7153af6",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101222-ADLER.html",
+      "future_2027_signals": []
+    },
+    {
+      "article": "101234",
+      "source": "MODEL-CAR",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/sanitarnyy_avtomobil_g_leningrad_1957_g/",
+      "http_status": 200,
+      "html_sha256": "0f6822fcff2d7deafe792521e2511f7f040fddd215775876af61493768b40efa",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101234-MODEL-CAR.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "аб: 1:43 Материал: смола Ориентировочная дата поступления в продажу: 15.03.2027 Нет в наличии announcement Подписаться cancel Отписаться Внимание! Цены на модели по предзаказу могут быть изменены без предв"
+        }
+      ]
+    },
+    {
+      "article": "101223",
+      "source": "MODEL-CAR",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/katafalk_tartuskogo_ozra_1971_g/",
+      "http_status": 200,
+      "html_sha256": "462089c3bd57f07ccd3c53825768d9e32749c4d99c6cc2f2bd06d7771697c98f",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101223-MODEL-CAR.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "аб: 1:43 Материал: смола Ориентировочная дата поступления в продажу: 15.03.2027 Нет в наличии announcement Подписаться cancel Отписаться Внимание! Цены на модели по предзаказу могут быть изменены без предв"
+        }
+      ]
+    },
+    {
+      "article": "101222",
+      "source": "MODEL-CAR",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/paradnyy_faeton_g_sverdlovsk_1965_g/",
+      "http_status": 200,
+      "html_sha256": "1ad7fd9ae5b8503d376818072800d3327355e230c6781f505963d30c5065707f",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101222-MODEL-CAR.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "аб: 1:43 Материал: смола Ориентировочная дата поступления в продажу: 15.03.2027 Нет в наличии announcement Подписаться cancel Отписаться Внимание! Цены на модели по предзаказу могут быть изменены без предв"
+        }
+      ]
+    },
+    {
+      "article": "101234",
+      "source": "UNO",
+      "source_url": "https://unomag.ru/101234-sanitarnyy-avtomobil-g-leningrad-1957-g",
+      "http_status": 200,
+      "html_sha256": "bc2d6db7bf146c939aad520044e77f27652fca9a951cba7567750ef8df09f2f9",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101234-UNO.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "асштаб 1:43 Ожидаемая цена 19,000 р. Не является игрушкой, 14+ Наличие май 2027 Подпишитесь на уведомление о поступлении товара на склад: Уведомить Рекомендуем... (2) 1:43 ЗИМ 12, Автолегенды СССР. Лучшее "
+        }
+      ]
+    },
+    {
+      "article": "101223",
+      "source": "UNO",
+      "source_url": "https://unomag.ru/101223-katafalk-tartuskogo-ozra-1971-g",
+      "http_status": 200,
+      "html_sha256": "91e9988455201dafd364c09b1891203d891fae100b40e50223ed9d8be5e3a5f2",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101223-UNO.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "асштаб 1:43 Ожидаемая цена 19,000 р. Не является игрушкой, 14+ Наличие май 2027 Подпишитесь на уведомление о поступлении товара на склад: Уведомить Рекомендуем... (3) 1:43 ЗИМ 12, Автолегенды СССР. Лучшее "
+        }
+      ]
+    },
+    {
+      "article": "101222",
+      "source": "UNO",
+      "source_url": "https://unomag.ru/101222-paradnyy-faeton-g-sverdlovsk-1965-g",
+      "http_status": 200,
+      "html_sha256": "11cf21e9fc609c4feb7a7f0c57b798350411713cc0a8f3adca67560bbc3805d4",
+      "path": "work/dip-models-pilot-20261127/three-ZIM-preorder-countercheck/101222-UNO.html",
+      "future_2027_signals": [
+        {
+          "pattern": "2027",
+          "context": "асштаб 1:43 Ожидаемая цена 19,000 р. Не является игрушкой, 14+ Наличие май 2027 Подпишитесь на уведомление о поступлении товара на склад: Уведомить Рекомендуем... (7) 1:43 MERCEDES-BENZ 200V G5 W152 Gebirg"
+        }
+      ]
+    }
+  ],
+  "sealed_batch08_modified": false,
+  "production_mutations": false,
+  "not_a_never_made_claim": true
+}

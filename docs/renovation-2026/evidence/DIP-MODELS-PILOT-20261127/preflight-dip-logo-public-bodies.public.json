@@ -1,0 +1,60 @@
+{
+  "schema": "DIP_EXISTING_PUBLIC_LOGO_PREFLIGHT_V1",
+  "status": "PASS_EXISTING_PUBLIC_BODIES_CAPTURED",
+  "maker_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "locales": [
+    {
+      "locale": "ru",
+      "actual_fresh_maker_response_sha256": "d8613275bb96b9fc0da7f8292f38e9a3968d88e28acfdf035ae5aa90f74d32b7",
+      "public_logo_present": true,
+      "maker_updated_at": "2026-10-22T06:48:30.851909Z",
+      "request_at_utc": "2026-11-27T06:33:54.453823+00:00",
+      "source_URL_not_persisted": true,
+      "HTTP_status": 200,
+      "content_type": "image/webp",
+      "bytes": 41774,
+      "sha256": "8b033c178b730bac32096ded880bc7637605d3bee61f67d66791f618f366513e",
+      "dimensions": [
+        960,
+        632
+      ],
+      "format": "WEBP",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    {
+      "locale": "en",
+      "actual_fresh_maker_response_sha256": "1a2286f18b534f7d45b8200d2c61de420d7d3bbe5716125dcbb9cb7aef1094e0",
+      "public_logo_present": true,
+      "maker_updated_at": "2026-10-22T06:48:30.851909Z",
+      "request_at_utc": "2026-11-27T06:33:55.370617+00:00",
+      "source_URL_not_persisted": true,
+      "HTTP_status": 200,
+      "content_type": "image/webp",
+      "bytes": 41774,
+      "sha256": "8b033c178b730bac32096ded880bc7637605d3bee61f67d66791f618f366513e",
+      "dimensions": [
+        960,
+        632
+      ],
+      "format": "WEBP",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "no_EXIF": true,
+      "no_XMP": true
+    }
+  ],
+  "production_mutations": false,
+  "image_body_files_written": 0,
+  "cookies_or_auth_used": false,
+  "no_dimension_assumption": true,
+  "signed_URLs_persisted": false
+}

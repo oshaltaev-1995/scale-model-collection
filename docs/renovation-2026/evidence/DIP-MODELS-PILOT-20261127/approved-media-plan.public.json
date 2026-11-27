@@ -1,0 +1,794 @@
+{
+  "schema": "DIP_EXISTING_MEDIA_UPLOAD_PLAN_V1",
+  "at_utc": "2026-11-27T07:40:33.627942+00:00",
+  "status": "SEALED_READY_FOR_OWNER_UI_UPLOAD",
+  "target_articles": 17,
+  "unique_originals": 7,
+  "baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22",
+  "rows": [
+    {
+      "article_as_source": "101201",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_title": "ZIM-12",
+      "source_manufacturer": "DeAgostini",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/normalized-03-d8b14b997b51.png",
+      "byte_size": 683862,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "4e999dd2-84f3-4d63-a609-bff675368c54",
+      "source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101201-MODEL-CAR.jpg",
+        "sha256": "42c33dc6dbee3886b1878d0ad5bfc9d7a7bf64ea24d045c2f68ef5ce1a060740",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_tirazh_256_shtuk/"
+      },
+      "physical_QA": "Actual101201black and101202cherry miniatures show ordinary closed GAZ12ZIM sedan body, matching split-front glazing, six-light side glazing, bonnet/nose, grille and round headlamps, bumper overriders and ordinary equipment. No taxi roof sign, beacon or changed body is visible. Colour-only difference waived.",
+      "style_QA": "Existing previously approved1536x1024 opaque PNG, warm catalogue background and noseLEFTthree-quarter view; exact retainedsource bytes, no transformations forDiP.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; allactualrelease metadata preserved.",
+      "historical_normalization_note": "Original source master was historically normalized before source publication; exact existingsource bytes retained, noDiPconversion/resizing.",
+      "native_lineage_evidence": {
+        "trace_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/donor-png-trace-part1.json",
+        "trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+        "prior_IST_plan_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/media-upload-plan.json",
+        "prior_IST_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part1.json",
+        "sha256": "b38f9c4a9190f5773bd24f3d33fcfc624dc630533527bec864b1c1eedcadda73"
+      }
+    },
+    {
+      "article_as_source": "101202",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_title": "ZIM-12",
+      "source_manufacturer": "DeAgostini",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/normalized-03-d8b14b997b51.png",
+      "byte_size": 683862,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "5ada0487-1634-474c-a875-45f80c90d0ff",
+      "source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101202-MODEL-CAR.jpg",
+        "sha256": "d5f359808eb9243e2c92953de8e0e36a7ef7c4cac615570182fca1641c41a5f7",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_cherry_circulation_256_pieces/"
+      },
+      "physical_QA": "Actual101201black and101202cherry miniatures show ordinary closed GAZ12ZIM sedan body, matching split-front glazing, six-light side glazing, bonnet/nose, grille and round headlamps, bumper overriders and ordinary equipment. No taxi roof sign, beacon or changed body is visible. Colour-only difference waived.",
+      "style_QA": "Existing previously approved1536x1024 opaque PNG, warm catalogue background and noseLEFTthree-quarter view; exact retainedsource bytes, no transformations forDiP.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; allactualrelease metadata preserved.",
+      "historical_normalization_note": "Original source master was historically normalized before source publication; exact existingsource bytes retained, noDiPconversion/resizing.",
+      "native_lineage_evidence": {
+        "trace_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/donor-png-trace-part1.json",
+        "trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+        "prior_IST_plan_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/media-upload-plan.json",
+        "prior_IST_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part1.json",
+        "sha256": "b38f9c4a9190f5773bd24f3d33fcfc624dc630533527bec864b1c1eedcadda73"
+      }
+    },
+    {
+      "article_as_source": "190501",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "8182e519-9068-489d-86b1-7379d5c43421",
+      "source_media_id": "d2d16ef3-15fb-5fac-a906-b42a398cb3f3",
+      "source_title": "КИМ 10-50 - белый",
+      "source_original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/corrections-package/masters/NAP-KIM1050-white-AL51-v1.png",
+      "byte_size": 1483019,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190501-MODEL-CAR.jpg",
+        "sha256": "1038f7ee3dc0aad077ed71e6816866c30bc5de270114969e34ecb188c0c7e3ca",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/kim_10_50_red/",
+        "dimensions": [
+          670,
+          396
+        ]
+      },
+      "physical_QA": "Closed two-doorKIM10-50sedan: matching splitwindscreen, ordinaryroof, grille/bonnet sidevents, roundfrontlamps and wheelhubcap configuration; noextraexternal equipment.",
+      "style_QA": "Exact existing Owner-approved1536x1024PNG onwarmcataloguebackground, noseLEFTthreequarterview. NoDiPtransform/generation.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Colour may differ from the actualDiPminiature; actualrelease facts remain unchanged.",
+      "historical_normalization_note": "Exact historical registered source-original bytes retained. Any priornormalization/recolouring predatesDiP reuse; no newtransform performed.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part2.json",
+        "sha256": "fdd1695eaed99b8b8297784c104dcb798010b6e2a56f6588ee78bca81b621102"
+      }
+    },
+    {
+      "article_as_source": "190502",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "8182e519-9068-489d-86b1-7379d5c43421",
+      "source_media_id": "d2d16ef3-15fb-5fac-a906-b42a398cb3f3",
+      "source_title": "КИМ 10-50 - белый",
+      "source_original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/corrections-package/masters/NAP-KIM1050-white-AL51-v1.png",
+      "byte_size": 1483019,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190502-UNO.jpg",
+        "sha256": "961f610b824c57a94a2e45116bfffe6f778930c906c3c69b68a159ac1003d642",
+        "product_url": "https://unomag.ru/190502-kim-10-50-1940-seryy",
+        "dimensions": [
+          330,
+          260
+        ]
+      },
+      "physical_QA": "Same closedKIM10-50body as190501 across actualgrayminiature; colourdifference only.",
+      "style_QA": "Exact existing Owner-approved1536x1024PNG onwarmcataloguebackground, noseLEFTthreequarterview. NoDiPtransform/generation.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Colour may differ from the actualDiPminiature; actualrelease facts remain unchanged.",
+      "historical_normalization_note": "Exact historical registered source-original bytes retained. Any priornormalization/recolouring predatesDiP reuse; no newtransform performed.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part2.json",
+        "sha256": "fdd1695eaed99b8b8297784c104dcb798010b6e2a56f6588ee78bca81b621102"
+      }
+    },
+    {
+      "article_as_source": "190511",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "ec9fe383-5d5d-4465-af23-a43c74d414eb",
+      "source_media_id": "ac08217b-51b4-5a3b-8290-02f03c69f82e",
+      "source_title": "КИМ 10-51 - серый",
+      "source_original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/corrections-package/masters/NAP-KIM1051-donor-v3.png",
+      "byte_size": 1472892,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190511-UNO.jpg",
+        "sha256": "d5c089b2259edbe8e6ea425b02da630ce0b4f0e901c38510031c1d61b18937e7",
+        "product_url": "https://unomag.ru/190511-kim-10-51-kabriolet-1941-bezhevyy",
+        "dimensions": [
+          330,
+          260
+        ]
+      },
+      "physical_QA": "OpenKIM10-51body: sideframes removed, upright splitwindscreen, folded softtop behindrear seats, ordinarynose/sidevents and wheelhubcaps; doesnotuseclosed10-50image.",
+      "style_QA": "Exact existing Owner-approved1536x1024PNG onwarmcataloguebackground, noseLEFTthreequarterview. NoDiPtransform/generation.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Colour may differ from the actualDiPminiature; actualrelease facts remain unchanged.",
+      "historical_normalization_note": "Exact historical registered source-original bytes retained. Any priornormalization/recolouring predatesDiP reuse; no newtransform performed.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part2.json",
+        "sha256": "fdd1695eaed99b8b8297784c104dcb798010b6e2a56f6588ee78bca81b621102"
+      }
+    },
+    {
+      "article_as_source": "196501",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_title": "ZAZ-965 \"Zaporozhets\"",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-131-816fc850488a-canvas1.png",
+      "byte_size": 942994,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "c7c17316-ebef-485b-b6b5-0007a2ba2dde",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196501-UNO.jpg",
+        "sha256": "606c62c5d7bff7abc19be4b3bf9184aad92cc720c11e73928bd539e68be21c91",
+        "product_url": "https://unomag.ru/196501-zaz-965-1960-svetlo-goluboy",
+        "dimensions": [
+          330,
+          260
+        ]
+      },
+      "physical_QA": "OrdinaryearlyZAZ965closedbody: single-piecewindscreen, rear-hingeddoors, earlyfender-topmarker lamps, bonnetcentrechrome/redstar, curvedfrontmoulding, framedrear-quartervents and ordinaryhubcaps. All3actualminiatures visibly sharethisconfiguration acrosscolourfinishes; no postal conversion or extraexternal equipment. Doesnotcover965S or later965AE.",
+      "style_QA": "Exact existing Owner-approved1536x1024opaquePNG,warmbackground,noseLEFTthree-quarter; noDiPtransform.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; actualrelease metadata preserved.",
+      "historical_normalization_note": "Exacthistorical registeredoriginal master; priornormalizationpredatesDiP. No newimageconversion/resizing/generation.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part3.json",
+        "sha256": "86d67c88aebeab1b6433b227f613af0eed1a727ea0006d9eb63efdd23f0f8649"
+      }
+    },
+    {
+      "article_as_source": "196502",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_title": "ZAZ-965 \"Zaporozhets\"",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-131-816fc850488a-canvas1.png",
+      "byte_size": 942994,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "fa94dcc9-e790-4ecd-b1ff-0b3441f5c0f9",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196502-UNO.jpg",
+        "sha256": "35d352a8e3edc1e291160bc8b989d78c3e3bfa834184744bb28e284ed7abe5d5",
+        "product_url": "https://unomag.ru/196502-zaz-965-1960-svetlo-seryy",
+        "dimensions": [
+          330,
+          260
+        ]
+      },
+      "physical_QA": "OrdinaryearlyZAZ965closedbody: single-piecewindscreen, rear-hingeddoors, earlyfender-topmarker lamps, bonnetcentrechrome/redstar, curvedfrontmoulding, framedrear-quartervents and ordinaryhubcaps. All3actualminiatures visibly sharethisconfiguration acrosscolourfinishes; no postal conversion or extraexternal equipment. Doesnotcover965S or later965AE.",
+      "style_QA": "Exact existing Owner-approved1536x1024opaquePNG,warmbackground,noseLEFTthree-quarter; noDiPtransform.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; actualrelease metadata preserved.",
+      "historical_normalization_note": "Exacthistorical registeredoriginal master; priornormalizationpredatesDiP. No newimageconversion/resizing/generation.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part3.json",
+        "sha256": "86d67c88aebeab1b6433b227f613af0eed1a727ea0006d9eb63efdd23f0f8649"
+      }
+    },
+    {
+      "article_as_source": "196503",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_title": "ZAZ-965 \"Zaporozhets\"",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-101-153-20261115/masters/normalized-131-816fc850488a-canvas1.png",
+      "byte_size": 942994,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "03a83b75-c7ec-412b-9e8e-1f532e0491e4",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196503-UNO.jpg",
+        "sha256": "6275024a4d9120ff81a47df0ea6a74b42ff8da29f99281cd7779effb0097c137",
+        "product_url": "https://unomag.ru/196503-zaz-965-1962-biryuzovyy",
+        "dimensions": [
+          330,
+          260
+        ]
+      },
+      "physical_QA": "OrdinaryearlyZAZ965closedbody: single-piecewindscreen, rear-hingeddoors, earlyfender-topmarker lamps, bonnetcentrechrome/redstar, curvedfrontmoulding, framedrear-quartervents and ordinaryhubcaps. All3actualminiatures visibly sharethisconfiguration acrosscolourfinishes; no postal conversion or extraexternal equipment. Doesnotcover965S or later965AE.",
+      "style_QA": "Exact existing Owner-approved1536x1024opaquePNG,warmbackground,noseLEFTthree-quarter; noDiPtransform.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; actualrelease metadata preserved.",
+      "historical_normalization_note": "Exacthistorical registeredoriginal master; priornormalizationpredatesDiP. No newimageconversion/resizing/generation.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part3.json",
+        "sha256": "86d67c88aebeab1b6433b227f613af0eed1a727ea0006d9eb63efdd23f0f8649"
+      }
+    },
+    {
+      "article_as_source": "101203",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_title": "ZIM-12",
+      "source_manufacturer": "DeAgostini",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/normalized-03-d8b14b997b51.png",
+      "byte_size": 683862,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "7d4fb061-94d4-43cd-b4d7-52c9c3ccbe57",
+      "source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/101203-independent-full-1.jpg",
+        "sha256": "452d35b94412baa9d2ccf14512453c1ed789719c14640902772632924e4a7330",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_zim_taksi/"
+      },
+      "physical_QA": "Full actualminiaturephoto shows ordinaryclosedGAZ12ZIMbody and ordinaryfrontgrille/bumper, with no roofsign/beacon/taxiflag/front-centre fixture. Checkerstripe/doorlettering/registrationandpaintdiffer only; noextraexterior equipment is removed by ordinarybasevehicleimage.",
+      "style_QA": "Existing previously approved1536x1024 opaque PNG, warm catalogue background and noseLEFTthree-quarter view; exact retainedsource bytes, no transformations forDiP.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated base-vehicle illustration reused. ActualDiPtaxispecificpaint/checkers/lettering are preserved in cardmetadata but are not depicted exactly in the image.",
+      "historical_normalization_note": "Original source master was historically normalized before source publication; exact existingsource bytes retained, noDiPconversion/resizing.",
+      "native_lineage_evidence": {
+        "trace_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/donor-png-trace-part1.json",
+        "trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+        "prior_IST_plan_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/media-upload-plan.json",
+        "prior_IST_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+      },
+      "new_generation_allowed": false,
+      "root_graphics_only_adoption_required": true,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part4-livery-proposed.json",
+        "sha256": "5c7fb6ecec3ddb5ce5589ced7f5030e9b396cddb772c50eba15d0faacef236fe"
+      }
+    },
+    {
+      "article_as_source": "101206",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_title": "ZIM-12",
+      "source_manufacturer": "DeAgostini",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/normalized-03-d8b14b997b51.png",
+      "byte_size": 683862,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "3c091d13-2554-4d4c-bbb8-bfee346d8ea3",
+      "source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/101206-independent-full-1.jpg",
+        "sha256": "638bea7190baadcd57325f3d1ece425e27fe2505566dbccdb43610576a5f53f2",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_novosibirsk_1957_g/"
+      },
+      "physical_QA": "Full actualminiaturephoto shows ordinaryclosedGAZ12ZIMbody and ordinaryfrontgrille/bumper, with no roofsign/beacon/taxiflag/front-centre fixture. Checkerstripe/doorlettering/registrationandpaintdiffer only; noextraexterior equipment is removed by ordinarybasevehicleimage.",
+      "style_QA": "Existing previously approved1536x1024 opaque PNG, warm catalogue background and noseLEFTthree-quarter view; exact retainedsource bytes, no transformations forDiP.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated base-vehicle illustration reused. ActualDiPtaxispecificpaint/checkers/lettering are preserved in cardmetadata but are not depicted exactly in the image.",
+      "historical_normalization_note": "Original source master was historically normalized before source publication; exact existingsource bytes retained, noDiPconversion/resizing.",
+      "native_lineage_evidence": {
+        "trace_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/donor-png-trace-part1.json",
+        "trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+        "prior_IST_plan_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/media-upload-plan.json",
+        "prior_IST_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+      },
+      "new_generation_allowed": false,
+      "root_graphics_only_adoption_required": true,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part4-livery-proposed.json",
+        "sha256": "5c7fb6ecec3ddb5ce5589ced7f5030e9b396cddb772c50eba15d0faacef236fe"
+      }
+    },
+    {
+      "article_as_source": "101207",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_title": "ZIM-12",
+      "source_manufacturer": "DeAgostini",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/normalized-03-d8b14b997b51.png",
+      "byte_size": 683862,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "noEXIF": true,
+      "noXMP": true,
+      "target_actual_uuid": "2a8477e5-1cd1-4db4-9226-4349c28ceab4",
+      "source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/101207-independent-full-1.jpg",
+        "sha256": "5e6e85cef15b649f54b52982930b738fa327e5838a09629974ca5661c0260811",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_moskva_1960_e_gg/"
+      },
+      "physical_QA": "Full actualminiaturephoto shows ordinaryclosedGAZ12ZIMbody and ordinaryfrontgrille/bumper, with no roofsign/beacon/taxiflag/front-centre fixture. Checkerstripe/doorlettering/registrationandpaintdiffer only; noextraexterior equipment is removed by ordinarybasevehicleimage.",
+      "style_QA": "Existing previously approved1536x1024 opaque PNG, warm catalogue background and noseLEFTthree-quarter view; exact retainedsource bytes, no transformations forDiP.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated base-vehicle illustration reused. ActualDiPtaxispecificpaint/checkers/lettering are preserved in cardmetadata but are not depicted exactly in the image.",
+      "historical_normalization_note": "Original source master was historically normalized before source publication; exact existingsource bytes retained, noDiPconversion/resizing.",
+      "native_lineage_evidence": {
+        "trace_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/donor-png-trace-part1.json",
+        "trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+        "prior_IST_plan_path": "<LOCAL_HOME>/Code/scale-model-collection/work/ist-models-pilot-20261126/media-upload-plan.json",
+        "prior_IST_plan_sha256": "ed9c800c79b4dfeb24d6fa3e19c05e7a30e44e1c3b895f2c9d9f5340f5a93fbc"
+      },
+      "new_generation_allowed": false,
+      "root_graphics_only_adoption_required": true,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part4-livery-proposed.json",
+        "sha256": "5c7fb6ecec3ddb5ce5589ced7f5030e9b396cddb772c50eba15d0faacef236fe"
+      }
+    },
+    {
+      "article_as_source": "111002",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "f3ebbc9c-3d4c-4377-9959-f677c18a9046",
+      "source_media_id": "e7b7ac94-5363-5cfd-bb80-8a37d6b1350a",
+      "source_title": "ЗиС-110 - чёрный",
+      "source_original_sha256": "3c6ae3167e296746828cda6ab1b6f75b6bb6cd257c7d39527b270504cfae07ed",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-passenger484-500-root/child-prep15/masters/NAP-P106A-v4.png",
+      "byte_size": 1440729,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "a4ddf8bc-cbf1-43ec-af93-86e3b31720db",
+      "actual_source_photos": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/111002-independent-full-1.jpg",
+          "sha256": "ac2528e2fa6bfb4a7cc4293595b76179b35537da5808dc68d681d7470ae37503",
+          "bytes": 56309,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "actual_observed_photo_url": "https://model-car.ru/upload/resize_cache/iblock/c23/800_600_10f21af4af7a050b36c8dbcbe5151bda2/c2345d6b18fb21c708661c4e06eb5ba8.jpg",
+          "role": "OBSERVED_DETAIL_PAGE_IMAGE_UNREVIEWED_FACTS_ONLY"
+        },
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/111002-independent-full-2.jpg",
+          "sha256": "05856b2efcc5794ebf8031a997b04b54a594648aca6fdca2c2717201acd8dfc6",
+          "bytes": 51714,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "actual_observed_photo_url": "https://model-car.ru/upload/resize_cache/iblock/e5f/800_600_10f21af4af7a050b36c8dbcbe5151bda2/e5f8f28ee37defdcf739d63cfb59d5c0.jpg",
+          "role": "OBSERVED_DETAIL_PAGE_IMAGE_UNREVIEWED_FACTS_ONLY"
+        }
+      ],
+      "physical_QA": "Twoactualfullproductphotos show ordinaryclosedZiS110limousine: matching splitwindscreen,six-light sideglazing, tallcentralgrille with horizontalfenderbars, roundmainlamps, hoodredflag, smoothhubcaps and roofaerial. Whitewall/interior/bodypaint differenceswaived; no taxi sign/beacon/camera orambulanceconversion. CorrectredflagNAPsource choseninsteadofoldsilveryornamentmaster.",
+      "style_QA": "Existing Owner-approved1536x1024opaquePNG,warmbackground,noseLEFTthreequarter; noDiPtransform.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated prototype illustration reused. Paint may differ from actualDiPminiature; actualrelease facts preserved.",
+      "historical_normalization_note": "Exacthistorical registeredNAPsource-original PNG; allpriorpreparation predatesDiP. No newimageconversion/resizing/generation.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e",
+        "current_public_binding_baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part5.json",
+        "sha256": "4ca66663fdff2acab8c7c821b765c78efee442b5c71555d6bf54a0ac3ac1a2b3"
+      }
+    },
+    {
+      "article_as_source": "105301",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_title": "GAZ-53A flatbed — light blue",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP035-v1.png",
+      "byte_size": 1538196,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "c7f4c85a-b969-4171-b43e-e22684ee75d1",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105301-MODEL-CAR.jpg",
+        "sha256": "4e418a78d185f644ab1d9a5b4df22f97c097eeefda672015693fd7bbf07ce2c5",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morkovnyy/",
+        "dimensions": [
+          1000,
+          705
+        ]
+      },
+      "physical_findings": "Actual105301/105301-1/105302GAZ53Fminiatures have largeheadlampsABOVEsmallmarkers, ordinaryverticalslotgrille and ordinaryhigh-sidedflatbed. ExistingNAPPNGalsohas thisupper-headlampfront; noextracargo/cabinet orservicegear. Contrast: actualDiP53A105311/312and53-12105321/322have headlampsBELOWmarkers, so thisPNGwasexplicitlyrejectedforthose.",
+      "source_catalogue_name_contradiction": "Current sourcecard is labelledGAZ53A, but illustratedupper-headlampfrontmatches thisobservedGAZ53Fconfiguration. This doesnotproveeveryhiddenchassis/detailidentical; rootmustview/adoptactualbodyappropriateness. Do notalteroldsourcecard.",
+      "root_visual_adoption_required": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated illustration selected by actual visible front/body configuration. ActualDiPpaint/plates may differ. Sourcecataloguelabelconflict retained in research trail, not silentlyrepaired.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-review-part6-gaz53f.json",
+        "sha256": "c479808a404dcf4d24173510259d5cc9d671a4e9e62a637141697fe830f12a59"
+      }
+    },
+    {
+      "article_as_source": "105301-1",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_title": "GAZ-53A flatbed — light blue",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP035-v1.png",
+      "byte_size": 1538196,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "87d07ba5-e136-44b7-bbc5-e9222df36b5c",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105301-1-MODEL-CAR.jpg",
+        "sha256": "d68a070bd2e8d8cfa988879bfd1b2b0d850fe04aa1263c41b337fcf39607d432",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morkovnyy_bez_nomernykh_znakov/",
+        "dimensions": [
+          1000,
+          705
+        ]
+      },
+      "physical_findings": "Actual105301/105301-1/105302GAZ53Fminiatures have largeheadlampsABOVEsmallmarkers, ordinaryverticalslotgrille and ordinaryhigh-sidedflatbed. ExistingNAPPNGalsohas thisupper-headlampfront; noextracargo/cabinet orservicegear. Contrast: actualDiP53A105311/312and53-12105321/322have headlampsBELOWmarkers, so thisPNGwasexplicitlyrejectedforthose.",
+      "source_catalogue_name_contradiction": "Current sourcecard is labelledGAZ53A, but illustratedupper-headlampfrontmatches thisobservedGAZ53Fconfiguration. This doesnotproveeveryhiddenchassis/detailidentical; rootmustview/adoptactualbodyappropriateness. Do notalteroldsourcecard.",
+      "root_visual_adoption_required": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated illustration selected by actual visible front/body configuration. ActualDiPpaint/plates may differ. Sourcecataloguelabelconflict retained in research trail, not silentlyrepaired.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-review-part6-gaz53f.json",
+        "sha256": "c479808a404dcf4d24173510259d5cc9d671a4e9e62a637141697fe830f12a59"
+      }
+    },
+    {
+      "article_as_source": "105302",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_title": "GAZ-53A flatbed — light blue",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP035-v1.png",
+      "byte_size": 1538196,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "4dbd1edc-b105-427f-b848-81ca0ff0a2af",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105302-MODEL-CAR.jpg",
+        "sha256": "581fba09d326302cdc0a6476293b1a315bbd661b6ab50c388cf8e8bfe175239e",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_adriatika/",
+        "dimensions": [
+          1020,
+          720
+        ]
+      },
+      "physical_findings": "Actual105301/105301-1/105302GAZ53Fminiatures have largeheadlampsABOVEsmallmarkers, ordinaryverticalslotgrille and ordinaryhigh-sidedflatbed. ExistingNAPPNGalsohas thisupper-headlampfront; noextracargo/cabinet orservicegear. Contrast: actualDiP53A105311/312and53-12105321/322have headlampsBELOWmarkers, so thisPNGwasexplicitlyrejectedforthose.",
+      "source_catalogue_name_contradiction": "Current sourcecard is labelledGAZ53A, but illustratedupper-headlampfrontmatches thisobservedGAZ53Fconfiguration. This doesnotproveeveryhiddenchassis/detailidentical; rootmustview/adoptactualbodyappropriateness. Do notalteroldsourcecard.",
+      "root_visual_adoption_required": true,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated illustration selected by actual visible front/body configuration. ActualDiPpaint/plates may differ. Sourcecataloguelabelconflict retained in research trail, not silentlyrepaired.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e"
+      },
+      "new_generation_allowed": false,
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-review-part6-gaz53f.json",
+        "sha256": "c479808a404dcf4d24173510259d5cc9d671a4e9e62a637141697fe830f12a59"
+      }
+    },
+    {
+      "article_as_source": "105302-1",
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_title": "GAZ-53A flatbed — light blue",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP035-v1.png",
+      "byte_size": 1538196,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "target_actual_uuid": "33755647-8042-432e-96ea-1bcdad00c19d",
+      "actual_source_photo": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/conflict-review-evidence/105302-1-current-photo.jpg",
+        "sha256": "6d8566322f0907ab51bf94d759e665c889135fa223293e52dd7e0017526b7262",
+        "bytes": 153187,
+        "source_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_53f_1963_morskaya_volna_bez_nomernykh_znakov/",
+        "actual_photo_url": "https://model-car.ru/upload/iblock/e4e/e4ed75192284cc0b08e128b76b14ba12.jpg",
+        "role": "ACTUAL_PHOTOGRAPH_FACTS_ONLY_NO_UPLOAD_NO_GENERATION",
+        "individually_viewed": true
+      },
+      "physical_findings": "Individually viewed actual1020pxcurrentminiaturephoto: upperlargeheadlamps/lower smallmarkers, sameplainverticalslotfront/splitwindscreen/cab/highordinaryflatbed/wheelhardware as root-adopted105301/105301-1/105302. Registrationblankareasarevisible. Noadditionalcargo/cabinet/serviceequipment. Notinferredfromsuffix.",
+      "source_catalogue_name_contradiction": "Current sourcecard is labelledGAZ53A, but illustratedupper-headlampfrontmatches thisobservedGAZ53Fconfiguration. This doesnotproveeveryhiddenchassis/detailidentical; rootmustview/adoptactualbodyappropriateness. Do notalteroldsourcecard.",
+      "root_visual_adoption_required": false,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing Owner-approved generated illustration selected by actual visible front/body configuration. ActualDiPpaint/plates may differ. Sourcecataloguelabelconflict retained in research trail, not silentlyrepaired.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v2-complete.json",
+        "sha256": "9e900da46388c66eb21833c3d3a7bd662673e85157ecf5013d300c5e4851105e"
+      },
+      "new_generation_allowed": false,
+      "candidate_id": "DIP-105302-1",
+      "root_authority": "Parentexplicitlyadoptedthethree53Frowsanddirectedcheckingactualfourthphoto beforeadding; thisindividualphotocomparison supports sameadoptedphysicalconfiguration.",
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-ready-part6b-gaz53f-additional.json",
+        "sha256": "a385f70a9cd168b3000e7e8ab1a032884ebbdf4038b2b8712b486658b780e6d1"
+      }
+    },
+    {
+      "article_as_source": "113017",
+      "target_actual_uuid": "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+      "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+      "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+      "source_title": "ZiL-130",
+      "source_original_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "upload_path": "<LOCAL_HOME>/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-05-v1-1c93e8bda01e.png",
+      "byte_size": 922304,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "actual_source_photos": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/source-detail-facts-only/113017-independent-full-1.jpg",
+          "sha256": "9e39f52ea2b36f861e41ab680d7bb6c7c0da954b4ec472e23603f09a704c4493",
+          "visually_reviewed": true,
+          "role": "FACTS_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "physical_QA": "Full1020px actual113017 photo has ordinaryshortflatbedbody, lowerlargeheadlamps/upperROUNDsmallmarkers, splitwindscreen, twoflatrectangularmirrors, ordinarybedheight, no threeconicalorange rooflamps, no additionalbumperfogs/bedextensions/cabinet. Fullnativeissue05 has compatiblevisiblelayout. Anniversaryhood/doorgraphics andplates wouldnotbedepicted; no physicalfixturevisible. Paintdiffers. Rootmustreview/adoptgraphics-onlyinterpretation. Noassertionofhiddenchassisyear or mechanicalidentity.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "provenance_note": "Existing generated base-vehicle illustration; actual DiP paint, registration and anniversary graphics may differ and are preserved in card metadata. Exact commemorative graphics are not depicted.",
+      "native_lineage_evidence": {
+        "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/existing-native-source-trace-v3-r7-witnesses.json",
+        "sha256": "a0241e0f12d7394b9f2613d6fd2fe4191e9feb3590ec081f0e96a4c0ffaa23a9",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+      },
+      "new_generation_allowed": false,
+      "status": "ROOT_ADOPTED_BODY_STYLE_NATIVE_PASS",
+      "adoption_evidence": "Root current-task explicit adoption: ordinary body PASS; graphics-only101203/206/207 and113017 expressly adopted; GAZ53F105301/301-1/302/302-1 expressly adopted with oldsource label conflict disclosed.",
+      "candidate_receipt": {
+        "path": "media-upload-review-part7-zil130.json",
+        "sha256": "f121cc6427daa2b5a11b1bc6df92e31dae377e81b6d8157a20f7cbee0506eed5"
+      }
+    }
+  ],
+  "pending_actual_UUID_articles": [],
+  "media_scope": "Existing Owner-approved generated base-vehicle illustrations; actual DiP colour/livery/release metadata preserved. Paint waived by owner; taxi/anniversary graphics-only reuse explicitly editorially adopted by root. No physical equipment waiver.",
+  "source_lineage_limits": "Fresh anonymous API proves current media UUID binding; retained historical authenticated Owner DTO or guarded successful publication event supplies original masterSHA. Not a claim that public API exposes originalSHA.",
+  "generation_calls": 0,
+  "new_generation_allowed": false,
+  "transformations_this_task": 0,
+  "production_mutations_by_builder": false
+}

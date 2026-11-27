@@ -1,0 +1,28 @@
+{
+  "schema": "DIP_ROOT_PUBLICATION_SCOPE_AMENDMENT_V1",
+  "at_utc": "2026-11-27T07:08:35.813258+00:00",
+  "status": "ROOT_ADOPTED_FACTUAL_EXCLUSIONS_BEFORE_PUBLICATION",
+  "affected_batch": {
+    "filename": "publication-plan-batch-08.json",
+    "original_sha256": "ab608aa85ef1c1dc30727408c5f1fa9c191a5a8ede7db6d887100126bfd6842b",
+    "original_count": 4,
+    "effective_count": 1,
+    "include_candidate_ids": [
+      "DIP-113040"
+    ],
+    "exclude_candidate_ids": [
+      "DIP-101222",
+      "DIP-101223",
+      "DIP-101234"
+    ]
+  },
+  "excluded_disposition": "ANNOUNCED_ONLY_FINISHED_PREPRODUCTION_SPECIMEN_NOT_SHIPPED_RELEASE_VERIFIED",
+  "reason": "New current primary retailer/distributor counterevidence:101234 expected15March2027; officialAdler states serial model WILLhave different bonnetlogo. Bechet categorizesallthreeascomingsoon/expected. Actualminiaturephotographs thereforedo notproveshippedhistoricalreleases inthesethreecases.",
+  "source_urls": [
+    "https://model-car.ru/catalog/brands/gorkiy/sanitarnyy_avtomobil_g_leningrad_1957_g/"
+  ],
+  "none_of_excluded_rows_ever_published_by_root": true,
+  "original_sealed_batch_unchanged": true,
+  "operational_publication_authorization_unchanged": true,
+  "no_other_approved_row_changed": true
+}

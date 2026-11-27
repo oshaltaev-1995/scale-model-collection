@@ -1,0 +1,178 @@
+{
+  "schema": "DIP_SOURCE_RECONCILIATION_LOCAL_VALIDATION_V1",
+  "at_utc": "2026-11-27T07:59:28.259385+00:00",
+  "status": "PASS_SOURCE_INTEGRITY_SEALED_BATCH_DISJOINTNESS_AND_ACTUAL_UUID_MAPPING",
+  "source_archive_sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4",
+  "declared_checksums": [
+    {
+      "path": "DIP_CONFLICTS_AND_RULES.csv",
+      "sha256": "6a5f9e6b003f06cd76923f9c4a96f1607f734b915f7aefc05851e029a53b6b4e"
+    },
+    {
+      "path": "DIP_MODELS_REGISTER_RECONCILED.csv",
+      "sha256": "20a1ed8341e06d3bc47b529423a8f199c1a49a172ae02a0b07708e0b8912e6bf"
+    },
+    {
+      "path": "DIP_MODELS_SOURCE_REPORT.md",
+      "sha256": "97a3bf06de0fe69f7bb78e3236b5ff9b748a33b61a1d0e39021a503d1f42b7ce"
+    },
+    {
+      "path": "DIP_PAGE_COVERAGE.csv",
+      "sha256": "d424fafbf2c0498b8a3e976ff2a895f5204d2fd9230a89267f30790712f59218"
+    },
+    {
+      "path": "DIP_READY_MADE_CANDIDATES.csv",
+      "sha256": "975a37a1b087ad8b091f085e07384d6fb8b47a7bc51b063c40ea04198daa1b67"
+    },
+    {
+      "path": "DIP_SETS_KITS_ACCESSORIES.csv",
+      "sha256": "224ba2006ecfafccf79fc678408ec3a430a4af61423439b8bdfabef44f262e84"
+    },
+    {
+      "path": "DIP_SOURCE_INDEX.csv",
+      "sha256": "4b9e74026f4d37f00ab2e49673602a24d122baa92996c3c292486f744d090cb8"
+    },
+    {
+      "path": "DIP_STATS.json",
+      "sha256": "8612aecb6e1ba13c6574edbbd688a89748e833bd946aacce948ed645054e2246"
+    },
+    {
+      "path": "PACKAGE_README.md",
+      "sha256": "5a119d35f119ae47190fda259e710a2a2469dbb91b1a7286bf768db728336abf"
+    },
+    {
+      "path": "README_FOR_CODEX.md",
+      "sha256": "1e44876ed0713b0ce1b666aa09d24c64045d2330c515f3060c7c8ea6bf3c2082"
+    },
+    {
+      "path": "DIP_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.xlsx",
+      "sha256": "296a99b440b5443784db18340e6ad24259fbe620950831f6192390d41c7c0b63"
+    }
+  ],
+  "checksum_count": 11,
+  "register_rows": 349,
+  "ordinary_rows": 308,
+  "excluded_rows": 41,
+  "sealed_candidate_count": 225,
+  "actual_UUID_count": 225,
+  "actual_ledger_sha256": "b46139406dea47b1f4d90a66f7af3b18d7f137bb1c6cf89c4282cc63d6dc539c",
+  "sealed_batches": [
+    {
+      "path": "publication-plan-batch-01.json",
+      "sha256": "4b32ad0e77b9fa7bdd5ab91dba8c1e08e745b6a71f776b26e87e10077623f667",
+      "count": 11
+    },
+    {
+      "path": "publication-plan-batch-02.json",
+      "sha256": "d3736111f899d36c98b553c330ee36cad347e975d43e09d5926da5020d2c0dc8",
+      "count": 2
+    },
+    {
+      "path": "publication-plan-batch-03.json",
+      "sha256": "ff0e4f67a2421ee31cd53d965fc851efe76b89a8c26ebffdd70882286a324b9f",
+      "count": 21
+    },
+    {
+      "path": "publication-plan-batch-04.json",
+      "sha256": "3b38ab125fc8678986ce3b98223c26aaa8a2a4d6b61b744f74bb5cb717b316b0",
+      "count": 24
+    },
+    {
+      "path": "publication-plan-batch-05.json",
+      "sha256": "5df99db339bcff5eb3461c0e58f16fb318103619ca44927bf8c60503baeff614",
+      "count": 22
+    },
+    {
+      "path": "publication-plan-batch-06.json",
+      "sha256": "a8e7f00575c4e319d856290fc94428fdd43db2e0b9013fb5bf38f4fc0bcf8ed2",
+      "count": 18
+    },
+    {
+      "path": "publication-plan-batch-07.json",
+      "sha256": "3b96e48a0bddc4e3e8cdd9832b36db9290d8dcf02779df237161893c4d7ea464",
+      "count": 23
+    },
+    {
+      "path": "publication-plan-batch-08.json",
+      "sha256": "ab608aa85ef1c1dc30727408c5f1fa9c191a5a8ede7db6d887100126bfd6842b",
+      "count": 4
+    },
+    {
+      "path": "publication-plan-batch-09.json",
+      "sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+      "count": 21
+    },
+    {
+      "path": "publication-plan-batch-10.json",
+      "sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+      "count": 20
+    },
+    {
+      "path": "publication-plan-batch-11.json",
+      "sha256": "5eb6cc9e5cf4e3cb5f2dae4052a785c6f4fc5a9cc5fe616ee4df62084dd0b6f1",
+      "count": 23
+    },
+    {
+      "path": "publication-plan-batch-12.json",
+      "sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+      "count": 15
+    },
+    {
+      "path": "publication-plan-batch-90.json",
+      "sha256": "a6d6cc596875802e5bbbad8596990c801a75f37cec71e51e2e4fdd513792248f",
+      "count": 6
+    },
+    {
+      "path": "publication-plan-batch-91.json",
+      "sha256": "c6247392315114ac76648ce63d8aa09efc5f888e912ac4b911361099301a8507",
+      "count": 15
+    },
+    {
+      "path": "publication-plan-batch-92.json",
+      "sha256": "4cd4d55f5421b4b65feab85f4320f94dbd7990f9af6c752f751dc1bf95d5232c",
+      "count": 3
+    }
+  ],
+  "output_files": [
+    {
+      "path": "publication-plan.json",
+      "bytes": 1351587,
+      "sha256": "24774184fdb05a767cbe827452f3bf01bc7bc99f138197cabb1de5145c2ee73b"
+    },
+    {
+      "path": "DIP_IMPORT_GAP_REPORT.md",
+      "bytes": 3179,
+      "sha256": "bf4a1e4e5219c053c1d7f1630ed7165a9d3c8f0663476bba8e678646304a7677"
+    },
+    {
+      "path": "DIP_MATCH_MATRIX.csv",
+      "bytes": 152477,
+      "sha256": "4bf1672e6e5da66bff281138f1f2581abd80c07b551d657901db0d0a6090f68f"
+    },
+    {
+      "path": "DIP_HOLD_DECISIONS.csv",
+      "bytes": 45383,
+      "sha256": "3e0cbb7acba302f290a91e9935e31e3c1cd4b8ab84a880ffc39f45589c09f333"
+    },
+    {
+      "path": "DIP_IMAGE_DONOR_MATRIX.csv",
+      "bytes": 36171,
+      "sha256": "e800898c98871f8d319d0dd2465664fa6d9c3642581711316313d9e73df94017"
+    }
+  ],
+  "all_original_inputs_unchanged": true,
+  "all_sealed_batches_unchanged": true,
+  "production_mutations": 0,
+  "root_ledger_modified": false,
+  "scope_limit": "Local source/plan/actual-ledger mapping only. No claim of finalpublicPASS.",
+  "prior_validation_sha256": "a040c662326be8d2b0f3abcafe6e9e8e6407e60bfcff265221da9c2f7620f1c1",
+  "raw_sealed_proposal_count": 228,
+  "effective_approved_candidate_count": 225,
+  "root_scope_amendment_sha256": "46f4f6daf09882a975a3ee513ccdc52c3eb293be92e98d434e66d7a3c7c8cb71",
+  "all_existing_batch_hashes_match_prior_validation": true,
+  "all_UI_tuple_source_plan_hashes_match": true,
+  "excluded_preproduction_candidates_never_published": true,
+  "old1464UUIDs_not_reassigned": true,
+  "all_brand_and_scale_IDs_valid_against_frozen_baseline": true,
+  "all_unknown_years_release_dates_series_issues_NULL": true
+}

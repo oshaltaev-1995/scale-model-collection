@@ -1,0 +1,269 @@
+{
+  "schema": "DIP_ACTUAL_SCHEMA_OFFLINE_GUARDS_V2",
+  "status": "PASS",
+  "at_utc": "2026-11-27T07:57:00.899993+00:00",
+  "script_sha256": "6b8306f51116ad33db6cadba7911739cb0b8b25eaf30cdaa17872c486645430c",
+  "check_count": 33,
+  "checks": [
+    {
+      "case": "Unbound final inputs refuse beforeHTTP",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual archive and11declared checksums",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual sealed plans andexact3ZIM amendment; syntheticcompleteIDs",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Missing approved item",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Wrongcode",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Draft target",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Announcedonly101222 rejected",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Changed sealedbatchSHA",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Unbound amendmentSHA",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Changed amendmentmembership",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Explicit zeroimage scope",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Zeroimage cannot concealmedia",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual articlekeyed media schema with retained exactnativePNG",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Mediareject target_item_id",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Mediareject original_sha256",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Mediareject actual_owner_original_sha_witness",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Mediareject state",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Partialnonzero media scope",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Newgeneration allowance",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual Owner receipt schema complete syntheticUUID coverage",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Partial Owner fieldcoverage",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Missing actual Englishdescription witness",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual79Owner projection independently recomputed from exactsealedfields andrealcreateUUIDs",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Wrong actualOwner projectionSHA rejected",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Exact finalroot225ledger and identical immutable snapshot",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual final225publishedUUIDs match15sealedplans and3exclusions",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Exact sealed final17target7native planSHA",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual all17published registrations and7exactretained opaquePNG masters",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual17scope missingone registration rejected",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Actual final225Owner projection independently recomputed c102hash",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Exactoldprojection preserved",
+      "expected": "ACCEPT",
+      "status": "PASS"
+    },
+    {
+      "case": "Oldfielddrift updated_at",
+      "expected": "REJECT",
+      "status": "PASS"
+    },
+    {
+      "case": "Oldfielddrift primary_image",
+      "expected": "REJECT",
+      "status": "PASS"
+    }
+  ],
+  "actual_sealed_batch_count": 15,
+  "actual_raw_plan_rows": 228,
+  "actual_effective_plan_rows": 225,
+  "actual_excluded_candidates": [
+    "DIP-101222",
+    "DIP-101223",
+    "DIP-101234"
+  ],
+  "current_live_ledger_rows_at_test": 225,
+  "synthetic_completions_are_not_production_evidence": true,
+  "final_actual_ledger_bound": true,
+  "network_calls": 0,
+  "production_mutations": false,
+  "source_preservation": {
+    "source_archive_sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4",
+    "original_archive_unchanged": true,
+    "declared_member_checksums_recomputed": 11,
+    "all_11_original_checksums": "PASS",
+    "archive_builder_code_executed": false,
+    "intake_audit_sha256": "3db0abff362635e094ae8a83a9f9391f54da5f8e3366d2c192b12b59513afa6f"
+  },
+  "actual_delegated79Owner_projection_check": {
+    "status": "PASS_BOUND_ACTUAL_OWNER_READBACKS",
+    "unique_target_ids": 79,
+    "fields": [
+      "article_number",
+      "colour_name",
+      "description_en",
+      "description_ru",
+      "display_name_en",
+      "display_name_ru",
+      "editorial_state",
+      "issue_number",
+      "manufacturer_id",
+      "name",
+      "prototype_model",
+      "prototype_production_years",
+      "prototype_production_years_source",
+      "release_date",
+      "series_id"
+    ],
+    "receipts": [
+      {
+        "path": "owner-readback-delegated-batches09-to12.json",
+        "sha256": "67fcbd61b06110e31254e393e2762e252cd8582cf2f983dc67f881d10cf72056"
+      }
+    ],
+    "owner_projection_hashes_independently_recomputed": [
+      {
+        "path": "owner-readback-delegated-batches09-to12.json",
+        "sha256": "8f2dbc519ae19a3a4689ac76642cf361b8e81544ffc58fbc74236ed239faaf88",
+        "targets": 79
+      }
+    ],
+    "independently_exposed_anonymously": false
+  },
+  "actual_final225Owner_projection_check": {
+    "status": "PASS_BOUND_ACTUAL_OWNER_READBACKS",
+    "unique_target_ids": 225,
+    "fields": [
+      "article_number",
+      "colour_name",
+      "description_en",
+      "description_ru",
+      "display_name_en",
+      "display_name_ru",
+      "editorial_state",
+      "issue_number",
+      "manufacturer_id",
+      "name",
+      "prototype_model",
+      "prototype_production_years",
+      "prototype_production_years_source",
+      "release_date",
+      "series_id"
+    ],
+    "receipts": [
+      {
+        "path": "owner-final225-readback.json",
+        "sha256": "d83a49d83dd20c3e35758f1204ed6441413c289a6dae8cab306684cee90889e4"
+      }
+    ],
+    "owner_projection_hashes_independently_recomputed": [
+      {
+        "path": "owner-final225-readback.json",
+        "sha256": "c102bab783bfbe3b50e5e060615d6f5081d9ba88f721d7850baf1f39d1fea502",
+        "targets": 225
+      }
+    ],
+    "independently_exposed_anonymously": false
+  },
+  "actual_final_media_targets_checked": 17,
+  "actual_final_distinct_native_masters_checked": 7,
+  "actual_final_ledger_sha256": "4144e91603ba56ff22c7c8a1aa9ea20b2e3a96e5abad7351c9d1a72bc1e8590c",
+  "actual_final_media_plan_sha256": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf"
+}

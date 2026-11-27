@@ -1,0 +1,175 @@
+{
+  "schema": "DIP_CHILD_ACTUAL_OWNER_UI_PUBLISH_RECEIPTS_V1",
+  "batch": 10,
+  "own_browser_tab_id": "575504881",
+  "source_plan_sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+  "count": 20,
+  "status": "ALL20_ACTUAL_CREATE_UUIDS_AND_PUBLISHED_ACKNOWLEDGEMENTS_OBSERVED_PENDING_EXACT_OWNER_READBACK",
+  "publication_completed_at_utc": "2026-11-27T07:21:56.474Z",
+  "rows": [
+    {
+      "candidate_id": "DIP-155501",
+      "comparison_code_key": "155501",
+      "id": "a41cb843-2263-4aa0-8f34-ade6b4896c18",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155502",
+      "comparison_code_key": "155502",
+      "id": "0553bea3-6cf6-4916-a8c6-3fe5d10d2682",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155504",
+      "comparison_code_key": "155504",
+      "id": "d001aa59-0c7c-40a4-a0fc-067cf00ea476",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155505",
+      "comparison_code_key": "155505",
+      "id": "9a0ee4a4-9e28-40fc-9067-8c6c386b351b",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165104",
+      "comparison_code_key": "165104",
+      "id": "3f5647cd-2a4e-4c63-b298-daf26cf600b0",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165105",
+      "comparison_code_key": "165105",
+      "id": "502ba34d-6792-4cf3-9731-7bf37e268350",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165106",
+      "comparison_code_key": "165106",
+      "id": "c06436b4-facc-4ce4-80e2-b19b5f8179f7",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165107",
+      "comparison_code_key": "165107",
+      "id": "4c273ed1-6ea1-46f4-becd-0a5ffd2358cb",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168506",
+      "comparison_code_key": "168506",
+      "id": "3cec18a0-a36a-4e88-96b2-8eb26a76ad9a",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168510",
+      "comparison_code_key": "168510",
+      "id": "43457a52-73aa-4ab4-8897-84795f2cba1a",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168511",
+      "comparison_code_key": "168511",
+      "id": "fb6393b8-dc67-4729-9a82-9aa54f7d920b",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190001",
+      "comparison_code_key": "190001",
+      "id": "581e29a5-67f2-467a-88fa-716c631434c5",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190501",
+      "comparison_code_key": "190501",
+      "id": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190502",
+      "comparison_code_key": "190502",
+      "id": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190511",
+      "comparison_code_key": "190511",
+      "id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196501",
+      "comparison_code_key": "196501",
+      "id": "c7c17316-ebef-485b-b6b5-0007a2ba2dde",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196502",
+      "comparison_code_key": "196502",
+      "id": "fa94dcc9-e790-4ecd-b1ff-0b3441f5c0f9",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196503",
+      "comparison_code_key": "196503",
+      "id": "03a83b75-c7ec-412b-9e8e-1f532e0491e4",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196505",
+      "comparison_code_key": "196505",
+      "id": "0905aa24-3ac1-4445-9baf-e91e60a69d75",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196506",
+      "comparison_code_key": "196506",
+      "id": "8aab0a18-1702-4d99-81db-36c73c7f4044",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    }
+  ],
+  "generation_calls": 0,
+  "images_uploaded": 0,
+  "shared_ledger_modified": false,
+  "exact_owner_field_readback": "PENDING"
+}

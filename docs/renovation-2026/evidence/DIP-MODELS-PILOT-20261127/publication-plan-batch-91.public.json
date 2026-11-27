@@ -1,0 +1,849 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "c6247392315114ac76648ce63d8aa09efc5f888e912ac4b911361099301a8507",
+  "raw_count": 15,
+  "effective_published_count": 15,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-113013",
+      "comparison_code_key_not_factory_article": "113013",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113013 — ЗИЛ КО-002 пожарная автоцистерна",
+        "display_name_ru": "ЗИЛ КО-002, пожарная автоцистерна — красный / белый",
+        "display_name_en": "ZIL KO-002 Fire Tanker — Red / White",
+        "description_ru": "Модель пожарной автоцистерны КО-002 на шасси ЗИЛ в красно-белом исполнении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the KO-002 fire tanker on a ZIL chassis in red and white.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL KO-002 Fire Tanker",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualred/whitebonnetedtwo-axletanker withwhitecabdoors,tankstripe,topgear andfrontpumpfittings.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_ko_002_pozharnaya_avtotsisternaya_1991_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113013-gallery1.jpg",
+          "sha256": "00d45d9422409c3d8a290915c0cfd2df68e2b46159d96cfaa50f0cb1c5100ddf",
+          "bytes": 34219,
+          "dimensions": [
+            800,
+            565
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/08a/800_565_10f21af4af7a050b36c8dbcbe5151bda2/08a7e2d2b0a56d51367e993e12a09658.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111024",
+      "comparison_code_key_not_factory_article": "111024",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111024 — ЗИС-110Б открытый фаэтон Н. Хрущёв 1958",
+        "display_name_ru": "ЗИС-110Б, открытый парадный фаэтон — чёрный",
+        "display_name_en": "ZIS-110B Open Parade Phaeton — Black",
+        "description_ru": "Модель открытого парадного фаэтона ЗИС-110Б чёрного цвета со светлым салоном марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the black ZIS-110B open parade phaeton with a pale interior.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110B Open Phaeton",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualblackfourdooropenphaeton,foldedtop,paleinterior,additionalwindscreenpanels/frontfittings;notclosedordinary110.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110b_otkrytyy_faeton_khrushchyev_n_s_1958_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/111024-gallery1.jpg",
+          "sha256": "6f6290d087d5fd264e41ceb8817958aa54db636eb91f2c81f84b19d9393e7ea8",
+          "bytes": 49379,
+          "dimensions": [
+            902,
+            618
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/15a/902_618_1d2a34ce3e2f83c58823ae31eab9382f9/15afeda179e3b117fc02e073cc764f4c.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-110101",
+      "comparison_code_key_not_factory_article": "110101",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "110101 — ЗИС-101 бирюзовый",
+        "display_name_ru": "ЗИС-101 — бирюзовый",
+        "display_name_en": "ZIS-101 — Turquoise",
+        "description_ru": "Модель закрытого автомобиля ЗИС-101 бирюзового цвета марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the turquoise closed-body ZIS-101 car.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-101",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "ActualclosedlongbodiedearlyZIS101,roundedtail,side-mountedspares,tallnarrowgrille.Pagetypos1927notadopted.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zis_101_leningrad_1927_goluboy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/110101-gallery1.jpg",
+          "sha256": "3ace579c4362d3999343fff8f7cf6ac0c18c448e6fe786e2d6dac89099b7d9be",
+          "bytes": 62729,
+          "dimensions": [
+            1000,
+            706
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/3bc/1000_706_1f216ff18500552f22603a2d154093721/3bcb2ab4fa27ed093d5e05b41608d9f6.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-243271",
+      "comparison_code_key_not_factory_article": "243271",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "243271 — КамАЗ-4326 Дакар 2018 №500 победитель",
+        "display_name_ru": "КамАЗ-4326 «Дакар 2018», №500 — синий / белый",
+        "display_name_en": "KamAZ-4326, Dakar 2018 No.500 — Blue / White",
+        "description_ru": "Модель раллийного грузовика КамАЗ-4326 с номером 500 в сине-белом многокрасочном оформлении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the KamAZ-4326 rally truck with race number500 and blue-and-white sponsor graphics.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-4326 Rally",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White / Multicolour",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualtworaceaxles,caboveroffroadbody,racenumber500,sponsorgraphics,roof/frontprotection;notroadflatbed.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kamaz_4326_ralli_dakar_2018_no_500_pobeditel/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/243271-gallery1.jpg",
+          "sha256": "eeecfaa6b6892c0c1ec528ba67e1694af26186bffbd2f1a83f2c3d3b28edddbd",
+          "bytes": 83508,
+          "dimensions": [
+            1000,
+            750
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/d7a/1000_750_1f216ff18500552f22603a2d154093721/d7af024c3eeefdf2904960a84b0d556d.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-243273",
+      "comparison_code_key_not_factory_article": "243273",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "243273 — КамАЗ-4326 Дакар 2018 №507 3-е место",
+        "display_name_ru": "КамАЗ-4326 «Дакар 2018», №507 — синий / белый",
+        "display_name_en": "KamAZ-4326, Dakar 2018 No.507 — Blue / White",
+        "description_ru": "Модель раллийного грузовика КамАЗ-4326 с номером 507 в сине-белом многокрасочном оформлении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the KamAZ-4326 rally truck with race number507 and blue-and-white sponsor graphics.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-4326 Rally",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White / Multicolour",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualrallyminiatureonblackdisplaybase,racenumber507,largeoffroadtyres,roofgear andsponsorgraphics.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kamaz_4326_ralli_dakar_2018_507_3_e_mesto/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/243273-gallery1.jpg",
+          "sha256": "e4b6ee577fef9f72b36cce13590032baed003e24973082a15b081be81663704e",
+          "bytes": 57404,
+          "dimensions": [
+            761,
+            537
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/48e/761_537_1646d87190f5b54bc23c976998d563476/48e5f176eff7fb117a3fbc02de10d05f.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105350",
+      "comparison_code_key_not_factory_article": "105350",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105350 — ГАЗ-53 37112 Почта",
+        "display_name_ru": "ГАЗ-53 ГЗСА-37112 «Почта» — голубой / тёмно-зелёный",
+        "display_name_en": "GAZ-53 GZSA-37112 “Post” — Light Blue / Dark Green",
+        "description_ru": "Модель почтового фургона ГЗСА-37112 на шасси ГАЗ-53 с голубой кабиной и тёмно-зелёным кузовом марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GZSA-37112 postal van on a GAZ-53 chassis with a light-blue cab and dark-green body.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53 GZSA-37112 Postal Van",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue / Dark Green / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualhighpostalboxvan,twohighsidewindows,whiteПОЧТАstripe,DiPdisplaybase;plinthSKUtootinyforindependentexactread.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkovskiy_avtomobil_gzsa_37112_pochta/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/105350-gallery1.jpg",
+          "sha256": "c1fab6ffae15b8b2fa32649c96e00e8a2d8e5540be0fa50e5d9d17e525e7de85",
+          "bytes": 53931,
+          "dimensions": [
+            1000,
+            706
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/a89/1000_706_1f216ff18500552f22603a2d154093721/a89c032dc1a97be6a5f16b9bfa0146de.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105307",
+      "comparison_code_key_not_factory_article": "105307",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105307 — ГАЗ-53А автолавка 664",
+        "display_name_ru": "ГАЗ-53А / КАвЗ-664 «Автолавка» — белый / синий",
+        "display_name_en": "GAZ-53A / KAvZ-664 Mobile Shop — White / Blue",
+        "description_ru": "Модель автолавки КАвЗ-664 на шасси ГАЗ-53А в бело-синем исполнении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the KAvZ-664 mobile shop on a GAZ-53A chassis in white and blue.",
+        "article_number": "105307",
+        "issue_number": null,
+        "prototype_model": "GAZ-53A KAvZ-664 Mobile Shop",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualhighmobile-shopbox withАвтолавкаgraphics,sidepanels/windowsand originalDiPplinthlegiblyарт.105307/1:43.",
+        "factory_article_verified": true,
+        "factory_article_proof": "ORIGINAL_DIP_PLINTH_ART105307_READABLE",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kavz_664_avtolavka/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/105307-gallery1.jpg",
+          "sha256": "10956e574ec5826c51a2f7a6a5c630c8bfe016f9d39168474bba9acd36d4f59d",
+          "bytes": 46032,
+          "dimensions": [
+            1000,
+            706
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/151/1000_706_1f216ff18500552f22603a2d154093721/151cb375fd17fdd35c15dfa6b5044a44.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113004",
+      "comparison_code_key_not_factory_article": "113004",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113004 — ЗИЛ-138 Автоэкспорт красный/синий",
+        "display_name_ru": "ЗИЛ-138 «Автоэкспорт» — красный / синий",
+        "display_name_en": "ZIL-138 “Autoexport” — Red / Blue",
+        "description_ru": "Модель бортового грузовика ЗИЛ-138 с красной кабиной, синим кузовом и цилиндрическим баллоном сбоку марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-138 flatbed truck with a red cab, blue cargo bed and side-mounted cylinder.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-138",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualredcab/bluebedtruckwithlargeredsidecylinder;physicalfuelsystemequipmentcannotbeignoredforordinary130reuse.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_138_avtoeksport_1977_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113004-gallery1.png",
+          "sha256": "6f5f6625a56c3d8c96ed72a69ccc430a5224aca39adbfcd26eecd3a38453d656",
+          "bytes": 457804,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/b5f/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/hbxxy2yaep0ehjg4lsacprc0zsv0r1uv.png",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113003",
+      "comparison_code_key_not_factory_article": "113003",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113003 — ЗИЛ-431410 1990",
+        "display_name_ru": "ЗИЛ-431410, бортовой — голубой / хаки",
+        "display_name_en": "ZIL-431410 Flatbed — Light Blue / Khaki",
+        "description_ru": "Модель бортового грузовика ЗИЛ-431410 с голубой кабиной и кузовом цвета хаки марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-431410 flatbed truck with a light-blue cab and khaki cargo bed.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-431410",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light Blue / Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualbluecab/khakiwoodenstylebed,whitefrontgrillewithlateheadlamplayout,threeamberroofmarkers.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_431410_1990_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113003-gallery1.png",
+          "sha256": "d1e24da5aacc90fae17a3c13952de340959e63a76318055c188202fe7a5ecfce",
+          "bytes": 430000,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/cb4/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/l7hizjvvw6xs1harrk3bpuwovwc5aw28.png",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113002",
+      "comparison_code_key_not_factory_article": "113002",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113002 — ЗИЛ-130 серо-голубой",
+        "display_name_ru": "ЗИЛ-130, бортовой — серо-голубой",
+        "display_name_en": "ZIL-130 Flatbed — Grey Blue",
+        "description_ru": "Модель бортового грузовика ЗИЛ-130 в серо-голубом исполнении с белой облицовкой передка марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the grey-blue ZIL-130 flatbed truck with a white front grille surround.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualbluecab+bed,whitegrille,roofmarkersanddooremblem;laterheadlamp/grilleconfiguration.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_1983_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113002-gallery1.png",
+          "sha256": "f96961fcbe4f848bf2954c74777d867290ea7f0320ab9d2ff88b8ce6d6627f5f",
+          "bytes": 435609,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/343/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/v0x3cw306z76c0s60zl369ey5om06ue8.png",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113001",
+      "comparison_code_key_not_factory_article": "113001",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113001 — ЗИЛ-130 05.1974",
+        "display_name_ru": "ЗИЛ-130, бортовой — зелёный",
+        "display_name_en": "ZIL-130 Flatbed — Green",
+        "description_ru": "Модель бортового грузовика ЗИЛ-130 зелёного цвета с белой облицовкой передка и регистрационными обозначениями марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the green ZIL-130 flatbed truck with a white front grille surround and registration markings.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualgreencab+bed,three-horizontal-openingearliergrille,distinctplate/bedmarkings;donotassumesamelate130nose.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_05_1974_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113001-gallery1.jpg",
+          "sha256": "80a12626b0a67fe5c1b4937d42fa4b9762e7e2600707cf16903c7673afba80a7",
+          "bytes": 54827,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/b1a/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/b1a5b675f6db492932cdd74e41d128e4.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111033",
+      "comparison_code_key_not_factory_article": "111033",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111033 — ЗИС-110А скорая помощь белый",
+        "display_name_ru": "ЗИС-110А «Скорая помощь» — белый",
+        "display_name_en": "ZIS-110A Ambulance — White",
+        "description_ru": "Модель санитарного автомобиля ЗИС-110А белого цвета с высокой крышей и обозначениями красного креста марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the white ZIS-110A ambulance with a raised roof and red-cross markings.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110A Ambulance",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualraised-roofwhiteambulancewithroofredcrosssign;closedstandard110donorbodydoesnotmatchroof.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/111033-gallery1.jpg",
+          "sha256": "f251728b38e72249503740648844cf25efee6e7304fe597544dd306c86a1af4e",
+          "bytes": 49861,
+          "dimensions": [
+            930,
+            625
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/63c/930_625_1776a6f69988beb98093655f3219efcd0/63cce30d5fdeb78be48be278f71e13ec.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115001",
+      "comparison_code_key_not_factory_article": "115001",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115001 — ЗИС-150 бортовой с тентом",
+        "display_name_ru": "ЗИС-150, бортовой с тентом — зелёный / бежевый",
+        "display_name_en": "ZIS-150 Canvas-Covered Flatbed — Green / Beige",
+        "description_ru": "Модель бортового грузовика ЗИС-150 с зелёной кабиной и бежевым тентом марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIS-150 flatbed truck with a green cab and beige canvas cover.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150 Canvas-Covered Flatbed",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Olive Green / Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actuallongtwo-axlebonnetedtruck,woodenbedunderlargebeigecanvas,splitwindscreen andgreen cab.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_150_s_tentom/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/115001-gallery1.jpg",
+          "sha256": "f2621474425b60116380ab9265d7a1609a1870224e6ed71a7cc41579260767ee",
+          "bytes": 37629,
+          "dimensions": [
+            1024,
+            682
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/44a/1024_682_1d98e13e52cf08fb758edfe663bf3a2bf/44ac0b4292c9e3f6ce1f0664be9c5329.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112708",
+      "comparison_code_key_not_factory_article": "112708",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112708 — ЗИЛ-127 Ленинград–Сланцы",
+        "display_name_ru": "ЗИЛ-127 «Ленинград — Сланцы» — кремовый / серебристый",
+        "display_name_en": "ZIL-127 “Leningrad — Slantsy” — Cream / Silver",
+        "description_ru": "Модель автобуса ЗИЛ-127 в кремово-серебристом исполнении с указателями маршрута «Ленинград — Сланцы» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-127 coach in cream and silver with Leningrad–Slantsy route signs.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Silver / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualribbed-sidedrearenginecoach,creamupperbody,silverlowerbody,roofrackandsource-boundrouteboards.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_127_1964g_marshrut_leningrad_slantsy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/112708-gallery1.jpg",
+          "sha256": "a54d1f382a30aea14622c930f3fb77bf92adc9261eef8ca7e8257f5b014abe0e",
+          "bytes": 63245,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/741/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/741c8ea46b9f4f9cbc580b97ad11b21c.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-243274",
+      "comparison_code_key_not_factory_article": "243274",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "243274 — КамАЗ-4326 Дакар 2018 №502 Д. Сотников",
+        "display_name_ru": "КамАЗ-4326 «Дакар 2018», №502 — синий / белый",
+        "display_name_en": "KamAZ-4326, Dakar 2018 No.502 — Blue / White",
+        "description_ru": "Модель раллийного грузовика КамАЗ-4326 с номером 502 в сине-белом многокрасочном оформлении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the KamAZ-4326 rally truck with race number502 and blue-and-white sponsor graphics.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-4326 Rally",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White / Multicolour",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "actual_physical_facts": "Actualrallyminiatureonblackbase,racenumber502,roofventintakes/protectionandsponsorgraphics.",
+        "factory_article_verified": false,
+        "factory_article_proof": "RETAILER_CODE_ONLY_ORIGINAL_FACTORY_SKU_NOT_INDEPENDENTLY_READ",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kamaz_4326_502_ralli_dakar_2018_peru_boliviya_argentina_sotnikov_akhmadeev_mustafin/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/243274-gallery1.jpg",
+          "sha256": "8ec44328e226ce8b280e53779a16e5e7108fc3ab863c58364e23c7ea935bea5a",
+          "bytes": 78689,
+          "dimensions": [
+            1000,
+            750
+          ],
+          "url_observed_in_actual_HTML": "https://model-car.ru/upload/resize_cache/iblock/56d/1000_750_1f216ff18500552f22603a2d154093721/56dc5e2e6d66ce82e4070ef0ae700412.jpg",
+          "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

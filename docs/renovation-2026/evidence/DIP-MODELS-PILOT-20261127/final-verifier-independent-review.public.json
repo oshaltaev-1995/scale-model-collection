@@ -1,0 +1,66 @@
+{
+  "schema": "DIP_FINAL_VERIFIER_INDEPENDENT_REVIEW_V1",
+  "at_utc": "2026-11-27T07:58:06.454853+00:00",
+  "status": "PASS_INDEPENDENT_STATIC_AND_LOCAL_INPUT_REVIEW",
+  "reviewed_script_sha256": "6b8306f51116ad33db6cadba7911739cb0b8b25eaf30cdaa17872c486645430c",
+  "offline_guard_receipt": {
+    "file": "verifier-offline-guard-checks-v2.json",
+    "sha256": "c74da151bd756da55540b2e7398cfa300e95ac902a3e4536229657d158a022fb",
+    "checks": 33,
+    "all_PASS": true,
+    "network_calls": 0,
+    "test_script": "check_verifier_offline_v2.py",
+    "test_script_sha256": "5a57f1e1d10940dc30bc8473a0dadcd7a8375353636600ab595c74e35ff981ce"
+  },
+  "actual_input_pins": {
+    "production-mutation-ledger.json": "4144e91603ba56ff22c7c8a1aa9ea20b2e3a96e5abad7351c9d1a72bc1e8590c",
+    "production-mutation-ledger-at-final-verification.json": "4144e91603ba56ff22c7c8a1aa9ea20b2e3a96e5abad7351c9d1a72bc1e8590c",
+    "owner-final225-readback.json": "d83a49d83dd20c3e35758f1204ed6441413c289a6dae8cab306684cee90889e4",
+    "preflight-public-catalogue.json": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22",
+    "media-upload-plan.json": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf",
+    "preflight-dip-logo-public-bodies.json": "4289d19d3c2040992e9b545fed70cd232970b730f27f144fad2504b69dba2f50",
+    "publication-scope-amendment.json": "46f4f6daf09882a975a3ee513ccdc52c3eb293be92e98d434e66d7a3c7c8cb71",
+    "three-ZIM-preorder-current-decision.json": "d77085080c7fa37d5c08b8b04934733c47843f508910a27109850b9cfffc9808",
+    "root-narrow-identity-adoption.json": "b7c52972554b4af13d21da3388d65746df7987434fdca09f6cb43abeeca40fec",
+    "narrow-three-identity-decisions.json": "9667d71ef873c8724931e6b3a66b93201a7bd56bdceaa1d9e2e2bc387c4960ce"
+  },
+  "independent_actual_local_execution": {
+    "functions": [
+      "guard_final_inputs",
+      "catalogue_scope",
+      "media_scope",
+      "owner_field_witnesses"
+    ],
+    "network_forbidden_at_urlopen": true,
+    "raw_sealed_rows": 228,
+    "exact_exclusions": 3,
+    "effective_published_UUIDs": 225,
+    "actual_media_bindings": 17,
+    "distinct_native_PNG_originals": 7,
+    "native_byte_size_SHA_and_1536x1024_opaque_decode": "PASS",
+    "owner_fields_per_card": 19,
+    "owner_exact225_projection_sha256_recomputed": "c102bab783bfbe3b50e5e060615d6f5081d9ba88f721d7850baf1f39d1fea502",
+    "source11checksums_independently_checked_before_final_binding": "PASS"
+  },
+  "static_checks": {
+    "exact_final_ledger4144_and_identical_snapshot_required": true,
+    "exact_final_Owner_filename_d83a_accepted_and_pinned": true,
+    "Owner_source15batch_SHA_inventory_and_amendment_checked": true,
+    "media_plan7baa_exact17targets7native_required": true,
+    "only_HTTPS_GET_anonymous_no_auth_cookies_private_DB_or_production_mutations": true,
+    "full_old1464_RU_EN_projection_timestamps_media_binding_preservation_required": true,
+    "new225_detail_and_list_RU_EN_fields_required": true,
+    "all17_fresh_gallery_and_detail_WebP_bodies_decoded_with_expected_dimensions_no_EXIF_XMP": true,
+    "old_DiP_logo_RU_EN_exact_byte_SHA960x632_transparency_preservation_required": true,
+    "other13known_makers_brand50_scale1_preservation_required": true,
+    "signed_grants_in_memory_only_and_bodies_not_saved": true,
+    "public_derivative_SHA_not_claimed_to_prove_PNG_originalSHA": true,
+    "new_local_receipt_only_no_overwrite": true
+  },
+  "resolved_finding": "Initial owner-readback-* filename guard rejected actual owner-final225-readback.json. Final code permits the exact separately pinned final filename/hash; malformed or incomplete Owner coverage remains rejected.",
+  "review_network_calls": 0,
+  "production_mutations": false,
+  "source_or_ledger_or_queue_changes": false,
+  "public_verification_result": "NOT_RUN_BY_THIS_REVIEWER_ROOT_SEPARATE_NETWORK_PASS_REQUIRED",
+  "blockers": []
+}

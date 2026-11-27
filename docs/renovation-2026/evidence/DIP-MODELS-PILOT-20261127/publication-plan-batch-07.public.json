@@ -1,0 +1,1320 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "3b96e48a0bddc4e3e8cdd9832b36db9290d8dcf02779df237161893c4d7ea464",
+  "raw_count": 23,
+  "effective_published_count": 23,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-113015",
+      "comparison_code_key_not_factory_article": "113015",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113015 — ЗИЛ-130 бортовой",
+        "display_name_ru": "ЗИЛ-130 — бортовой, синий",
+        "display_name_en": "ZIL-130 — Flatbed, Blue",
+        "description_ru": "Коллекционная модель «ЗИЛ-130 — бортовой, синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130 — Flatbed, Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab and open wooden flatbed; white front grille, ordinary two-axle chassis.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_gruzovik_130_bortovoy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113015-MODEL-CAR.jpg",
+          "sha256": "ddb19bff5aaf902bad37d6c94578201953f9ef4efb8e9f00fcd3fda8ad5fd526",
+          "bytes": 6589,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_gruzovik_130_bortovoy/",
+          "image_url": "https://model-car.ru/upload/iblock/2f5/2f56e5942bdb3ae2cb703f8d80c4db6e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113016",
+      "comparison_code_key_not_factory_article": "113016",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113016 — ЗИЛ-130 бортовой 1985",
+        "display_name_ru": "ЗИЛ-130 — бортовой, хаки / синий",
+        "display_name_en": "ZIL-130 — Flatbed, Khaki / Blue",
+        "description_ru": "Коллекционная модель «ЗИЛ-130 — бортовой, хаки / синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130 — Flatbed, Khaki / Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki cab, blue wooden flatbed, black wheels; not merged with bluecabvariant.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_bortovoy_1985/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113016-MODEL-CAR.jpg",
+          "sha256": "e7bea922ed0d2ae1fc3641325a179a2b823e56144ca478d43a181f50a59ed331",
+          "bytes": 6503,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_130_bortovoy_1985/",
+          "image_url": "https://model-car.ru/upload/iblock/add/addc29c5cd3cac83328690cadcd19e74.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113017",
+      "comparison_code_key_not_factory_article": "113017",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113017 — ЗИЛ-130 Олимпиада-80",
+        "display_name_ru": "ЗИЛ-130 — «Олимпиада-80»",
+        "display_name_en": "ZIL-130 — “Olympics80”",
+        "description_ru": "Коллекционная модель «ЗИЛ-130 — «Олимпиада-80»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130 — “Olympics80”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue flatbed miniature with source-attestedOlympics80graphics.80is replicatedliverytext,not miniature releasedate.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_seriya_olimpiada_80/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113017-MODEL-CAR.jpg",
+          "sha256": "afa8957833789a6c2eaaf76497a23e2f15dba4fc5f6dbef587e935baa9651150",
+          "bytes": 6556,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_130_seriya_olimpiada_80/",
+          "image_url": "https://model-car.ru/upload/iblock/b2a/b2a47b245642ba142a9e961ad2952fb3.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113018",
+      "comparison_code_key_not_factory_article": "113018",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113018 — ЗИЛ-130 Автоэкспорт 1983",
+        "display_name_ru": "ЗИЛ-130 — «Автоэкспорт»",
+        "display_name_en": "ZIL-130 — “Avtoexport”",
+        "description_ru": "Коллекционная модель «ЗИЛ-130 — «Автоэкспорт»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130 — “Avtoexport”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual green cab and yellow flatbed with tall crates/load; cargo configuration preserved.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_1983_avtoeksport/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113018-MODEL-CAR.jpg",
+          "sha256": "cb2f2c8a773f8d85c7f4be3eb0db703f0f791c07031aaa7bd74d1a4cc1214286",
+          "bytes": 7552,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_130_1983_avtoeksport/",
+          "image_url": "https://model-car.ru/upload/iblock/b5f/b5f9e5ae5eba8a7b442c5d6421f7c5a2.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113019",
+      "comparison_code_key_not_factory_article": "113019",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113019 — ЗИЛ АЦПТ-4,1 Москва 1986",
+        "display_name_ru": "ЗИЛ АЦПТ-4,1 — Москва",
+        "display_name_en": "ZIL ATsPT-4.1 — Moscow",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦПТ-4,1 — Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsPT-4.1 — Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsPT-4.1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual milk tanker, khaki cab, white/blue rounded tank with MOLОKOlettering and top hatches.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_moskva_1986_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113019-MODEL-CAR.jpg",
+          "sha256": "c81284675ce885208c0dd07e2aaa5cb1a6a316bbf87046e03ccf3e2d609fe7c7",
+          "bytes": 8852,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_moskva_1986_g/",
+          "image_url": "https://model-car.ru/upload/iblock/e33/ojoqf0yrd18bsleekfwm7a521iimvxlb.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113020",
+      "comparison_code_key_not_factory_article": "113020",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113020 — ЗИЛ АЦПТ-4,1 Ленинград 1967",
+        "display_name_ru": "ЗИЛ АЦПТ-4,1 — Ленинград",
+        "display_name_en": "ZIL ATsPT-4.1 — Leningrad",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦПТ-4,1 — Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsPT-4.1 — Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsPT-4.1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Yellow / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual tanker with beige cab, yellow/green rounded tank and milk lettering.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_leningrad_1967_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113020-MODEL-CAR.jpg",
+          "sha256": "dae4a89eb3126d198da868317fd3ba91ae7e8e6b3f749e359cae4e46fe957b1a",
+          "bytes": 7622,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_leningrad_1967_g/",
+          "image_url": "https://model-car.ru/upload/iblock/11d/cvp1h2amkcrjkymdqm2xbe1kx0rq27zu.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113021",
+      "comparison_code_key_not_factory_article": "113021",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113021 — ЗИЛ АЦПТ-4,1 Нижнеангарск БАМ 1974",
+        "display_name_ru": "ЗИЛ АЦПТ-4,1 — Нижнеангарск, БАМ",
+        "display_name_en": "ZIL ATsPT-4.1 — Nizhneangarsk, BAM",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦПТ-4,1 — Нижнеангарск, БАМ» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsPT-4.1 — Nizhneangarsk, BAM.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsPT-4.1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab and khaki rounded tank with milk graphics and roofcargo; distinct painted release.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_nizhneangarsk_bam_1974_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113021-MODEL-CAR.jpg",
+          "sha256": "2b32bbd48af2726c722790477263c43bf40d637f608c11f5db40f95a18364399",
+          "bytes": 7297,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_nizhneangarsk_bam_1974_g/",
+          "image_url": "https://model-car.ru/upload/iblock/3c9/zudy9u7xm3g75stjoso0a19j9u0wn2k6.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113022",
+      "comparison_code_key_not_factory_article": "113022",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113022 — ЗИЛ АЦПТ-4,1 Республика Калмыкия 1993",
+        "display_name_ru": "ЗИЛ АЦПТ-4,1 — Республика Калмыкия",
+        "display_name_en": "ZIL ATsPT-4.1 — Republic of Kalmykia",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦПТ-4,1 — Республика Калмыкия» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsPT-4.1 — Republic of Kalmykia.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsPT-4.1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-blue cab, blue water tank with whitewaterlettering and tank hatches.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_respublika_kalmykiya_1993/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113022-MODEL-CAR.jpg",
+          "sha256": "285413d8ec3044fa69fdab7fc2fffa8bf9c9257525cf653530c54759d10ac109",
+          "bytes": 8057,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtotsisterna_atspt_4_1_respublika_kalmykiya_1993/",
+          "image_url": "https://model-car.ru/upload/iblock/3b7/bk0nac4sj99j25xnjin2hrbpq27cv6sd.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113023",
+      "comparison_code_key_not_factory_article": "113023",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113023 — ЗИЛ ПР-130 пескоразбрасыватель Ленинград 1968",
+        "display_name_ru": "ЗИЛ ПР-130 — пескоразбрасыватель, Ленинград",
+        "display_name_en": "ZIL PR-130 — Gritter, Leningrad",
+        "description_ru": "Коллекционная модель «ЗИЛ ПР-130 — пескоразбрасыватель, Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PR-130 — Gritter, Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PR-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue truck, grey hopper and front snowplough; specialised rear spreader body.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_leningrad_1968_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113023-MODEL-CAR.jpg",
+          "sha256": "9f38402ecd3a2e72b58bb44bd38663f908257a530825ba910fc1dc8ceae3c8cb",
+          "bytes": 7546,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_leningrad_1968_g/",
+          "image_url": "https://model-car.ru/upload/iblock/da4/hmrlekj103kpu3cwxsjuzrfbj2tdk03i.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113024",
+      "comparison_code_key_not_factory_article": "113024",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113024 — ЗИЛ ПР-130 пескоразбрасыватель Москва 1977",
+        "display_name_ru": "ЗИЛ ПР-130 — пескоразбрасыватель, Москва",
+        "display_name_en": "ZIL PR-130 — Gritter, Moscow",
+        "description_ru": "Коллекционная модель «ЗИЛ ПР-130 — пескоразбрасыватель, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PR-130 — Gritter, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PR-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki cab, orange hopper/plough and rear spreader body.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_moskva_1977_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113024-MODEL-CAR.jpg",
+          "sha256": "d1c4a0f94f04c2a4fa484e26f23ddf3cbbdbcd3a35c037e3044730f73a7d1cbf",
+          "bytes": 8427,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_moskva_1977_g/",
+          "image_url": "https://model-car.ru/upload/iblock/b77/26fqbcrn3gitg2r6oxgva0fd8cb48l1q.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113025",
+      "comparison_code_key_not_factory_article": "113025",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113025 — ЗИЛ ПР-130 аэропорт Кольцово 1980-е",
+        "display_name_ru": "ЗИЛ ПР-130 — аэропорт Кольцово",
+        "display_name_en": "ZIL PR-130 — Koltsovo Airport",
+        "description_ru": "Коллекционная модель «ЗИЛ ПР-130 — аэропорт Кольцово» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PR-130 — Koltsovo Airport.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PR-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow airport gritter with yellow hopper/front plough and roof light; preserveequipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_sverdlovsk_aeroport_koltsovo_1980_e_gg/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113025-MODEL-CAR.jpg",
+          "sha256": "707d242c56d737b71fdab2f429418549d4a1efd697eb0dd19764b878837e0b6b",
+          "bytes": 9396,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_sverdlovsk_aeroport_koltsovo_1980_e_gg/",
+          "image_url": "https://model-car.ru/upload/iblock/1d4/1eglvdhwvnl2ypw0jnnm0i500bkop704.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113026",
+      "comparison_code_key_not_factory_article": "113026",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113026 — ЗИЛ АС-157 обслуживание самолётов Шереметьево 1977",
+        "display_name_ru": "ЗИЛ АС-157 — аэропорт Шереметьево",
+        "display_name_en": "ZIL AS-157 — Sheremetyevo Airport",
+        "description_ru": "Коллекционная модель «ЗИЛ АС-157 — аэропорт Шереметьево» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL AS-157 — Sheremetyevo Airport.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL AS-157",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Dark green / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual aircraft-service miniature with yellow rear workbody and raised metalrailingplatform, not ordinary flatbed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_dlya_obsluzhivaniya_samolyetov_as_157_moskva_aeroport_sheremetevo_1977_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113026-MODEL-CAR.jpg",
+          "sha256": "3737eafb44f4877e4b74bcf9e4673438a7ea47053402df551a71148678d7cf5b",
+          "bytes": 8559,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_dlya_obsluzhivaniya_samolyetov_as_157_moskva_aeroport_sheremetevo_1977_g/",
+          "image_url": "https://model-car.ru/upload/iblock/954/8b388xivktozhtj28nxq8bnchu90y61l.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113027",
+      "comparison_code_key_not_factory_article": "113027",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113027 — ЗИЛ АС-157 обслуживание самолётов Пулково 1986",
+        "display_name_ru": "ЗИЛ АС-157 — аэропорт Пулково",
+        "display_name_en": "ZIL AS-157 — Pulkovo Airport",
+        "description_ru": "Коллекционная модель «ЗИЛ АС-157 — аэропорт Пулково» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL AS-157 — Pulkovo Airport.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL AS-157",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow airport-service miniature with elevated-railing workplatform; preservephysicalequipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_dlya_obsluzhivaniya_samolyetov_as_157_leningrad_aeroport_pulkovo_1986_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113027-MODEL-CAR.jpg",
+          "sha256": "b2c7eaa2f55ffa317df50917a8fc1269e00a6ce246b86c037750b6002e7fce4c",
+          "bytes": 10413,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_dlya_obsluzhivaniya_samolyetov_as_157_leningrad_aeroport_pulkovo_1986_g/",
+          "image_url": "https://model-car.ru/upload/iblock/6a7/80xlx9ri2dbn3y65so1v0u2j52cu0tgl.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113028",
+      "comparison_code_key_not_factory_article": "113028",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113028 — ЗИЛ-130 бортовой 1982",
+        "display_name_ru": "ЗИЛ-130 — бортовой, зелёный",
+        "display_name_en": "ZIL-130 — Flatbed, Green",
+        "description_ru": "Коллекционная модель «ЗИЛ-130 — бортовой, зелёный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130 — Flatbed, Green.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual green cab and wooden flatbed with white grille and black wheels.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_130_bortovoy_1982_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113028-MODEL-CAR.jpg",
+          "sha256": "e0acd57b03902f4166490e491baa1c3270284379c32d199f9bf691bce55f5213",
+          "bytes": 6949,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_130_bortovoy_1982_g/",
+          "image_url": "https://model-car.ru/upload/iblock/c47/c478303d86275cf1ce381216eb96458c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113029",
+      "comparison_code_key_not_factory_article": "113029",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113029 — ЗИЛ У-94 фургон Комбинат №14 Мосплодоовощтранс",
+        "display_name_ru": "ЗИЛ У-94 — «Мосплодоовощтранс», комбинат №14",
+        "display_name_en": "ZIL U-94 — Mosplodoovoshchtrans, PlantNo.14",
+        "description_ru": "Коллекционная модель «ЗИЛ У-94 — «Мосплодоовощтранс», комбинат №14» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL U-94 — Mosplodoovoshchtrans, PlantNo.14.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL U-94",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab, white tall delivery box and red chassis/tank detail; reproduced service lettering.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_furgon_u_94_kombinat_14_mosplodoovoshchtrans/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113029-MODEL-CAR.jpg",
+          "sha256": "cc7c287707e5e79da37ea70e2ca3b4846aa87f3b8590b1581664007ac5591d9b",
+          "bytes": 7570,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_furgon_u_94_kombinat_14_mosplodoovoshchtrans/",
+          "image_url": "https://model-car.ru/upload/iblock/52f/52f656360e3c652989fc1a9346ffcc6b.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113041",
+      "comparison_code_key_not_factory_article": "113041",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113041 — ЗИЛ МВ-1 водозаправочная Толмачёво 1984",
+        "display_name_ru": "ЗИЛ МВ-1 — аэропорт Толмачёво",
+        "display_name_en": "ZIL MV-1 — Tolmachevo Airport",
+        "description_ru": "Коллекционная модель «ЗИЛ МВ-1 — аэропорт Толмачёво» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL MV-1 — Tolmachevo Airport.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL MV-1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow cab, white water tank and airport servicebody; separatewater-supplyconfiguration.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/mashina_vodozapravochnaya_mv_1_novosibirsk_aeroport_tolmachyevo_1984_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113041-MODEL-CAR.jpg",
+          "sha256": "a4c99e696b32bd009d81a9e3942f198e908ecce4c7d3d6736cb937c53a6e3484",
+          "bytes": 8238,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/mashina_vodozapravochnaya_mv_1_novosibirsk_aeroport_tolmachyevo_1984_g/",
+          "image_url": "https://model-car.ru/upload/iblock/de2/c0eve0x59as47xnxv8yz9h251g9t3emb.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113042",
+      "comparison_code_key_not_factory_article": "113042",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113042 — ЗИЛ ПР-130 пескоразбрасыватель Автоэкспорт 1971",
+        "display_name_ru": "ЗИЛ ПР-130 — «Автоэкспорт»",
+        "display_name_en": "ZIL PR-130 — “Avtoexport”",
+        "description_ru": "Коллекционная модель «ЗИЛ ПР-130 — «Автоэкспорт»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PR-130 — “Avtoexport”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PR-130",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab with red hopper, front plough and red wheels; exportequipmentfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_avtoeksport_1971_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113042-MODEL-CAR.jpg",
+          "sha256": "6558d67c003d2f0991728d7e3a4ceb0e875dba9a62341a7e1faa7bbbefe2e000",
+          "bytes": 8837,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/peskorazbrasyvatel_pr_130_avtoeksport_1971_g/",
+          "image_url": "https://model-car.ru/upload/iblock/d6f/uu820iv014qetf9dvbzrwx581e0pb9sv.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113043",
+      "comparison_code_key_not_factory_article": "113043",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113043 — ЗИЛ-130В1 седельный тягач, 15-й автокомбинат 1977",
+        "display_name_ru": "ЗИЛ-130В1 — седельный тягач, 15-й автокомбинат",
+        "display_name_en": "ZIL-130V1 — Tractor,15th Motor Transport Enterprise",
+        "description_ru": "Коллекционная модель «ЗИЛ-130В1 — седельный тягач, 15-й автокомбинат» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130V1 — Tractor,15th Motor Transport Enterprise.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130V1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual two-axle tractor unit with short frame, fifth-wheel coupling and khaki cab; notflatbed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_130v1_15_y_avtokombinat_madt_1977_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113043-MODEL-CAR.jpg",
+          "sha256": "f35dea139d43989e3d16d5feec6c3b58b003f21198799afc23dca4847a4fe89f",
+          "bytes": 6847,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_130v1_15_y_avtokombinat_madt_1977_g/",
+          "image_url": "https://model-car.ru/upload/iblock/a8c/qwtnucz5nn01u2wz6clfnt042e7nugx8.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113044",
+      "comparison_code_key_not_factory_article": "113044",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113044 — ЗИЛ-441510 тягач Краснодарский край 1990",
+        "display_name_ru": "ЗИЛ-441510 — седельный тягач, Краснодарский край",
+        "display_name_en": "ZIL-441510 — Tractor, Krasnodar Region",
+        "description_ru": "Коллекционная модель «ЗИЛ-441510 — седельный тягач, Краснодарский край» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-441510 — Tractor, Krasnodar Region.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-441510",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-blue short-frame tractor unit with fifth wheel and white front grille.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_441510_krasnodarskiy_kray_1990_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113044-MODEL-CAR.jpg",
+          "sha256": "e6c95bc78b107d6f1fe236be8713d2bbe40bf19008c69a1bfdb2ec68ec06cf64",
+          "bytes": 6701,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_441510_krasnodarskiy_kray_1990_g/",
+          "image_url": "https://model-car.ru/upload/iblock/8ec/c6ci8b9vf9b4dkuhxczexbhii3lxx422.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113045",
+      "comparison_code_key_not_factory_article": "113045",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113045 — ЗИЛ-130В1 седельный тягач Автоэкспорт 1982",
+        "display_name_ru": "ЗИЛ-130В1 — седельный тягач, «Автоэкспорт»",
+        "display_name_en": "ZIL-130V1 — Tractor,“Avtoexport”",
+        "description_ru": "Коллекционная модель «ЗИЛ-130В1 — седельный тягач, «Автоэкспорт»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-130V1 — Tractor,“Avtoexport”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130V1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red tractor unit with white front grille and short fifth-wheel frame.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_130v1_avtoeksport_1982_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113045-MODEL-CAR.jpg",
+          "sha256": "70cebf8cacc61a9d352cddd10116b231a941c0a375395877e81386f872249792",
+          "bytes": 8146,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sedelnyy_tyagach_130v1_avtoeksport_1982_g/",
+          "image_url": "https://model-car.ru/upload/iblock/006/uy0tfglm71qgen6gtt3iaakcdocqemw5.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113047",
+      "comparison_code_key_not_factory_article": "113047",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113047 — ЗИЛ ПМ-130Б поливомоечный Москва 1973",
+        "display_name_ru": "ЗИЛ ПМ-130Б — поливомоечная машина, Москва",
+        "display_name_en": "ZIL PM-130B — Watering truck, Moscow",
+        "description_ru": "Коллекционная модель «ЗИЛ ПМ-130Б — поливомоечная машина, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PM-130B — Watering truck, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PM-130B",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab/orange low tank with front snowplough and road-cleaning equipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_polivomoechnyy_pm_130b_1973_g_moskva/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113047-MODEL-CAR.jpg",
+          "sha256": "25a37a9b16361506b3b9494d8fec9149074cf22a554ece7e5d8e26d18b87b666",
+          "bytes": 7302,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_polivomoechnyy_pm_130b_1973_g_moskva/",
+          "image_url": "https://model-car.ru/upload/iblock/b0b/pg10xjzm1tx897dkkrjkmtvweyqux11e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113050",
+      "comparison_code_key_not_factory_article": "113050",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113050 — АМУР-53131",
+        "display_name_ru": "АМУР-53131 — бортовой, синий",
+        "display_name_en": "AMUR-53131 — Flatbed, Blue",
+        "description_ru": "Коллекционная модель «АМУР-53131 — бортовой, синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: AMUR-53131 — Flatbed, Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AMUR-53131",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue flatbed with square AMUR front/cab; no AMURbrandlookupavailable, fullmarquepreservedintitle.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/amur_53131_2005_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113050-MODEL-CAR.jpg",
+          "sha256": "5c999205511150b1bd163851509c8b18b09c6053de89a2a5dec067c3bce9990c",
+          "bytes": 7603,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/amur_53131_2005_g/",
+          "image_url": "https://model-car.ru/upload/iblock/e92/e9210beb8efeb6dc6ee9c1259e6ce031.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113052",
+      "comparison_code_key_not_factory_article": "113052",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113052 — АМУР-53131 2005",
+        "display_name_ru": "АМУР-531310 — «Горгаз», Ростов",
+        "display_name_en": "AMUR-531310 — Gorgaz, Rostov",
+        "description_ru": "Коллекционная модель «АМУР-531310 — «Горгаз», Ростов» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: AMUR-531310 — Gorgaz, Rostov.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AMUR-531310",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow specialised enclosed emergency-service truck. Currentretailertitleidentifies531310,notshortarchive53131; specificreleasekeptwithsourcecorrection.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/amur_531310_2005_gorgaz_g_rostov/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113052-MODEL-CAR.jpg",
+          "sha256": "f60ae66b4dab9a1292b5519672ca7573674d7ab185eca94b7982d41867d08f81",
+          "bytes": 8598,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/amur_531310_2005_gorgaz_g_rostov/",
+          "image_url": "https://model-car.ru/upload/iblock/d04/d04a2fa56d75defcb726f7822e43c064.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

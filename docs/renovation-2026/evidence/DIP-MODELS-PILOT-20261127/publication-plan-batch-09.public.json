@@ -1,0 +1,1206 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+  "raw_count": 21,
+  "effective_published_count": 21,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-113053",
+      "comparison_code_key_not_factory_article": "113053",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113053 — ЗИЛ АЦТ-8МУ Приозерск",
+        "display_name_ru": "ЗИЛ АЦТ-8МУ — Приозерск",
+        "display_name_en": "ZIL ATsT-8MU — Priozersk",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦТ-8МУ — Приозерск» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsT-8MU — Priozersk.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsT-8MU",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki cab, white/red rounded tank and warning beacon; specialised tanker notflatbed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/atst_8mu_g_priozersk_2000_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113053-MODEL-CAR.jpg",
+          "sha256": "d6aa240c583fa6a3540bb14422da48f60095712192fa93c3cbd51d434a316c9c",
+          "bytes": 6995,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/atst_8mu_g_priozersk_2000_g/",
+          "image_url": "https://model-car.ru/upload/iblock/22e/22e6a02e6e854c13ed26ccd1569a267c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113067",
+      "comparison_code_key_not_factory_article": "113067",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113067 — ЗИЛ ПМ-130Б поливомоечный Богашево 1982",
+        "display_name_ru": "ЗИЛ ПМ-130Б — аэропорт Богашево",
+        "display_name_en": "ZIL PM-130B — Bogashevo Airport",
+        "description_ru": "Коллекционная модель «ЗИЛ ПМ-130Б — аэропорт Богашево» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL PM-130B — Bogashevo Airport.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL PM-130B",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow airport wateringtruck with red/white warning band and front redplough; specialisedtankbody.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_polivomoechnyy_pm_130b_tomsk_aeroport_bogashevo_1982_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113067-MODEL-CAR.jpg",
+          "sha256": "612c6407ed3e93a3a1d3de7551fc669c39e8e5b9a75ce2c4b2f8ded7337568c6",
+          "bytes": 8859,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_polivomoechnyy_pm_130b_tomsk_aeroport_bogashevo_1982_g/",
+          "image_url": "https://model-car.ru/upload/iblock/f7a/95rpaur7t4nhy9o6fa503lwcf2j4affk.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115101",
+      "comparison_code_key_not_factory_article": "115101",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115101 — ЗИС-151 бортовой с тентом и лебёдкой",
+        "display_name_ru": "ЗИС-151 — бортовой с тентом и лебёдкой",
+        "display_name_en": "ZIS-151 — Canvas-covered flatbed with winch",
+        "description_ru": "Коллекционная модель «ЗИС-151 — бортовой с тентом и лебёдкой» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-151 — Canvas-covered flatbed with winch.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Dark green / Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual three-axle darkgreen miniature with raised beige canvas, front winch and rearbedconfiguration.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_1951_s_tentom/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115101-MODEL-CAR.jpg",
+          "sha256": "e21ca238418394db3b56d015880f1c74d002c5d3a321dd2b4e39cb498d5fa9a2",
+          "bytes": 174510,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_1951_s_tentom/",
+          "image_url": "https://model-car.ru/upload/iblock/2d0/2d094420fbc3ae2b9f90a8ec4ef41700.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115102",
+      "comparison_code_key_not_factory_article": "115102",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115102 — ЗИС-151 ТехПомощь бортовой с аксессуарами",
+        "display_name_ru": "ЗИС-151 — «Техпомощь», с аксессуарами",
+        "display_name_en": "ZIS-151 — Technical assistance, with accessories",
+        "description_ru": "Коллекционная модель «ЗИС-151 — «Техпомощь», с аксессуарами» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-151 — Technical assistance, with accessories.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual finished yellow/red three-axle truck with openflatbed, rails and separate technicalassistanceaccessories; noextra independentcardforlooseparts.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_tekhpomoshch/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115102-MODEL-CAR.jpg",
+          "sha256": "bfc343733019585ec7f2e333a51f38ecf8e11f076c320112b02df05c05e44a39",
+          "bytes": 30721,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_tekhpomoshch/",
+          "image_url": "https://model-car.ru/upload/iblock/c2d/ofdojjg17ieqtuxmi2cscide3l2euv5p.png",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115104",
+      "comparison_code_key_not_factory_article": "115104",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115104 — ЗИС-151 ТехПомощь бортовой с тентом зелёный/бежевый",
+        "display_name_ru": "ЗИС-151 — «Техпомощь», Мосстройтранс",
+        "display_name_en": "ZIS-151 — Technical assistance, Mosstroytrans",
+        "description_ru": "Коллекционная модель «ЗИС-151 — «Техпомощь», Мосстройтранс» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-151 — Technical assistance, Mosstroytrans.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual green/beige three-axle finishedtruck with raisedcanvas and technicalserviceaccessories; distinctpaintedrelease.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_tekhpomoshch_avtokombinat_1_mosstroytransa/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115104-MODEL-CAR.jpg",
+          "sha256": "8e93a620b8b1860356f2bbf1cd97747656bb0ae804feca4a8fcd14848d04c5ee",
+          "bytes": 205464,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_151_tekhpomoshch_avtokombinat_1_mosstroytransa/",
+          "image_url": "https://model-car.ru/upload/iblock/68e/68e2a8a66a3a4f971e0b8963c01c6661.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115109",
+      "comparison_code_key_not_factory_article": "115109",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115109 — АРС-12Д авторазливочная станция 1953",
+        "display_name_ru": "ЗИС-151 АРС-12Д — авторазливочная станция",
+        "display_name_en": "ZIS-151 ARS-12D — Liquid distribution station",
+        "description_ru": "Коллекционная модель «ЗИС-151 АРС-12Д — авторазливочная станция» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-151 ARS-12D — Liquid distribution station.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151 ARS-12D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual three-axle khaki distributiontanker miniature with exposedrearhose/equipment body.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtorazlivochnaya_stantsiya_ars_12d_1953_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115109-MODEL-CAR.jpg",
+          "sha256": "359cb9d17e0171943a95bb2a905846d7f8d2ece6b624b784add1ee635ae39601",
+          "bytes": 6504,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtorazlivochnaya_stantsiya_ars_12d_1953_g/",
+          "image_url": "https://model-car.ru/upload/iblock/630/hyue9tsi2q32shebqq9t16za5dlc3tqb.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115110",
+      "comparison_code_key_not_factory_article": "115110",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115110 — АРС-12Д пожарная цистерна 1956",
+        "display_name_ru": "ЗИС-151 АРС-12Д — пожарная цистерна",
+        "display_name_en": "ZIS-151 ARS-12D — Fire tanker",
+        "description_ru": "Коллекционная модель «ЗИС-151 АРС-12Д — пожарная цистерна» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-151 ARS-12D — Fire tanker.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151 ARS-12D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual three-axle khakicab with red firetanker/hoseequipment; preservespecialbody,notordinarycanvastruck.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/pozharnaya_tsisterna_na_shassi_ars_12d_1956_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115110-MODEL-CAR.jpg",
+          "sha256": "10b93b53f957c51b3fc06ee4f89b0ff27935720db5eaf553d92105f6d7d168bf",
+          "bytes": 6980,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/pozharnaya_tsisterna_na_shassi_ars_12d_1956_g/",
+          "image_url": "https://model-car.ru/upload/iblock/8a5/lqacdo83gd4zmp69kxtnqx2ajl4j01fj.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145001",
+      "comparison_code_key_not_factory_article": "145001",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145001 — УАЗ-450Д бортовой синий",
+        "display_name_ru": "УАЗ-450Д — бортовой, синий",
+        "display_name_en": "UAZ-450D — Flatbed, Blue",
+        "description_ru": "Коллекционная модель «УАЗ-450Д — бортовой, синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D — Flatbed, Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue cab-overminiature with openwoodenflatbed and tworearsides,early450front.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_450d_blue/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145001-MODEL-CAR.jpg",
+          "sha256": "a7eed05090ef5ec7bf528c6e1ba1b1e2240501696c76874faa956b579e0e9799",
+          "bytes": 105081,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_450d_blue/",
+          "image_url": "https://model-car.ru/upload/iblock/675/6755ad24fd61bf6958b38cbc7be9c5df.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145002",
+      "comparison_code_key_not_factory_article": "145002",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145002 — УАЗ-450Д бежевый/бордовый",
+        "display_name_ru": "УАЗ-450Д — бортовой, бежевый / бордовый",
+        "display_name_en": "UAZ-450D — Flatbed, Beige / Burgundy",
+        "description_ru": "Коллекционная модель «УАЗ-450Д — бортовой, бежевый / бордовый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D — Flatbed, Beige / Burgundy.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Burgundy",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige/burgundycab and burgundywoodenflatbed; independentphysicalpaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_450d_beige_and_claret_300_limit/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145002-MODEL-CAR.jpg",
+          "sha256": "083cf10e41446aba7dde22d0c6f38dc66b28e3e5b8bc76ae7f2d29563480150e",
+          "bytes": 65163,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_450d_beige_and_claret_300_limit/",
+          "image_url": "https://model-car.ru/upload/iblock/167/16799f93d2821708f2e2376ec068033f.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145003",
+      "comparison_code_key_not_factory_article": "145003",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145003 — УАЗ-450Д Военная автоинспекция МО СССР 1962",
+        "display_name_ru": "УАЗ-450Д — Военная автоинспекция МО СССР",
+        "display_name_en": "UAZ-450D — USSR military traffic inspection",
+        "description_ru": "Коллекционная модель «УАЗ-450Д — Военная автоинспекция МО СССР» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D — USSR military traffic inspection.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki miniatureflatbed with militaryinspectionmarkings, side-rails and bedaccessories. Archive1962/currentretail1963year conflict omitted.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_voennaya_avtoinspektsiya_mo_sssr_1963_g_s_aksessuarami_v_kuzove/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145003-MODEL-CAR.jpg",
+          "sha256": "e581603c908db419cd262ab875a7884817cab2f988c24d51979718a6e83bbb98",
+          "bytes": 6143,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_voennaya_avtoinspektsiya_mo_sssr_1963_g_s_aksessuarami_v_kuzove/",
+          "image_url": "https://model-car.ru/upload/iblock/82e/237vwslbkirkgibcdn8mtk123xlrnriv.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145004",
+      "comparison_code_key_not_factory_article": "145004",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145004 — УАЗ-450Д Аварийная Горгаз Душанбе 1963",
+        "display_name_ru": "УАЗ-450Д — «Аварийная», Горгаз, Душанбе",
+        "display_name_en": "UAZ-450D — Gorgaz emergency service, Dushanbe",
+        "description_ru": "Коллекционная модель «УАЗ-450Д — «Аварийная», Горгаз, Душанбе» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D — Gorgaz emergency service, Dushanbe.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige miniaturecab, grey flatbed with serviceaccessories/rails and separate pump/toolobjects.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_avariynaya_gorgaz_dushanbe_tadzhikistan_1963_g_s_aksessuarami_v_kuzove/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145004-MODEL-CAR.jpg",
+          "sha256": "8ec892fe56c3f5b44487934e54497ebdc8ba0baddf940721e056d77eba7123a6",
+          "bytes": 7998,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_avariynaya_gorgaz_dushanbe_tadzhikistan_1963_g_s_aksessuarami_v_kuzove/",
+          "image_url": "https://model-car.ru/upload/iblock/885/tj8btc8ggkh3l3gdtwy5j26xt6mu1qkn.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145005",
+      "comparison_code_key_not_factory_article": "145005",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145005 — УАЗ-450Д АКД-64 передвижной армейский кинотеатр",
+        "display_name_ru": "УАЗ-450Д АКД-64 — передвижной армейский кинотеатр",
+        "display_name_en": "UAZ-450D AKD-64 — Mobile army cinema",
+        "description_ru": "Коллекционная модель «УАЗ-450Д АКД-64 — передвижной армейский кинотеатр» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D AKD-64 — Mobile army cinema.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D AKD-64",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki specialised cinema-bodyminiature shownwith screen/projectorequipment and looseaccessories; notordinaryemptyflatbed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/450d_akd_64_peredvizhnoy_armeyskiy_kinoteatr/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145005-MODEL-CAR.jpg",
+          "sha256": "c98b04be4817b94d1af41d1d958cc62779a1305601816b1fc65094c6d7052011",
+          "bytes": 7258,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/450d_akd_64_peredvizhnoy_armeyskiy_kinoteatr/",
+          "image_url": "https://model-car.ru/upload/iblock/0da/idje8gp6l47jb0ogg6eeinwogep88e29.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145006",
+      "comparison_code_key_not_factory_article": "145006",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145006 — УАЗ-450Д РА-10 разогрев асфальта Москва 1965",
+        "display_name_ru": "УАЗ-450Д РА-10 — машина для разогрева асфальта, Москва",
+        "display_name_en": "UAZ-450D RA-10 — Asphalt heater, Moscow",
+        "description_ru": "Коллекционная модель «УАЗ-450Д РА-10 — машина для разогрева асфальта, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D RA-10 — Asphalt heater, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D RA-10",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white/blue specialisedbox-bodyminiature; asphalt-heatingequipmentretained.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/450d_ra_10_moskva_1965_g_mashina_dlya_razogreva_asfalta/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145006-MODEL-CAR.jpg",
+          "sha256": "138db445a83ab51a076b09b6f74b3746e3ad8d250b6ea5409175751be0a41a48",
+          "bytes": 6934,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/450d_ra_10_moskva_1965_g_mashina_dlya_razogreva_asfalta/",
+          "image_url": "https://model-car.ru/upload/iblock/a45/zjc7e52zgohyaul2be3846r9noy450uf.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145007",
+      "comparison_code_key_not_factory_article": "145007",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145007 — УАЗ-450Д Вологда 1965",
+        "display_name_ru": "УАЗ-450Д — Водоканал, Вологда",
+        "display_name_en": "UAZ-450D — Vodokanal, Vologda",
+        "description_ru": "Коллекционная модель «УАЗ-450Д — Водоканал, Вологда» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D — Vodokanal, Vologda.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellowishcab and beigewoodenflatbed miniature with source-identifiedmunicipalservice.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_trest_vodokanal_g_vologda_1965_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145007-MODEL-CAR.jpg",
+          "sha256": "3a17faf367f4a747ef55a5f967c7960cddbe663591df226e9f7715477dc88dfe",
+          "bytes": 6488,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_450d_trest_vodokanal_g_vologda_1965_g/",
+          "image_url": "https://model-car.ru/upload/iblock/8cb/ngmbpsccpdjxf63e59dl71cfdjhvdq3h.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145011",
+      "comparison_code_key_not_factory_article": "145011",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145011 — УАЗ-450Д автомобиль дымоудаления АДУ Москва 1975",
+        "display_name_ru": "УАЗ-450Д АДУ — автомобиль дымоудаления",
+        "display_name_en": "UAZ-450D ADU — Smoke extraction vehicle",
+        "description_ru": "Коллекционная модель «УАЗ-450Д АДУ — автомобиль дымоудаления» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450D ADU — Smoke extraction vehicle.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450D ADU",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red/white miniature with largesilver smoke-extractionfan/equipment inrearbedspecialbody.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450d_avtomobil_dymoudaleniya/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145011-MODEL-CAR.jpg",
+          "sha256": "d2178cac268600a15f890fd840e8cfdfecd73203ad3b0d19eef5f611ca29464d",
+          "bytes": 7968,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450d_avtomobil_dymoudaleniya/",
+          "image_url": "https://model-car.ru/upload/iblock/056/vi9s2zyowszvkqq1q4xg0nz2x5roqjto.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145021",
+      "comparison_code_key_not_factory_article": "145021",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145021 — УАЗ-450А Передвижная пожарная лаборатория Новосибирск 1962",
+        "display_name_ru": "УАЗ-450А — передвижная пожарная лаборатория, Новосибирск",
+        "display_name_en": "UAZ-450A — Mobile fire laboratory, Novosibirsk",
+        "description_ru": "Коллекционная модель «УАЗ-450А — передвижная пожарная лаборатория, Новосибирск» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450A — Mobile fire laboratory, Novosibirsk.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow/red glazedlaboratoryvan with roofrail/equipment and visible exterior details; specialisedroofnotordinaryminibus.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_peredvizhnaya_pozharnaya_laboratoriya_s_intererom_g_novosibirsk_1962_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145021-MODEL-CAR.jpg",
+          "sha256": "8b9e43db471c8bed9f51f45142214c049cf0b6172108b3e4418f80053e77dfff",
+          "bytes": 8394,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_peredvizhnaya_pozharnaya_laboratoriya_s_intererom_g_novosibirsk_1962_g/",
+          "image_url": "https://model-car.ru/upload/iblock/677/3cw8m8vzpvprus6vs6ydsogm12ns0iio.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145022",
+      "comparison_code_key_not_factory_article": "145022",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145022 — УАЗ-450А Милиция Запорожье 1963",
+        "display_name_ru": "УАЗ-450А — милиция, Запорожье",
+        "display_name_en": "UAZ-450A — Militsiya, Zaporozhye",
+        "description_ru": "Коллекционная модель «УАЗ-450А — милиция, Запорожье» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450A — Militsiya, Zaporozhye.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual turquoise glazed policevan with lightstripe and rooftopdetails; sourceattestsinterior, nounseeninteriorinvented.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_militsiya_s_intererom_g_zaporozhe_ussr_1963_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145022-MODEL-CAR.jpg",
+          "sha256": "d1c29a8a4962becf5d8157c496381a41a4ab8c8ed1f437e22568313540039efb",
+          "bytes": 7416,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_militsiya_s_intererom_g_zaporozhe_ussr_1963_g/",
+          "image_url": "https://model-car.ru/upload/iblock/69d/1jj212ki912cml3jier2ah3qjqpbcrpw.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145023",
+      "comparison_code_key_not_factory_article": "145023",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145023 — УАЗ-450А Скорая медицинская помощь Аксай 1967",
+        "display_name_ru": "УАЗ-450А — скорая медицинская помощь, Аксай",
+        "display_name_en": "UAZ-450A — Ambulance, Aksay",
+        "description_ru": "Коллекционная модель «УАЗ-450А — скорая медицинская помощь, Аксай» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450A — Ambulance, Aksay.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream medicalvan with medicalcross and sideglazing; sourcecivilianmedicalinteriornotfour-stretcherarmyvariant.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_skoraya_meditsinskaya_pomoshch_interer_grazhdanskoy_skoroy_g_aksay_1967/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145023-MODEL-CAR.jpg",
+          "sha256": "4372e7862c3cfa425b62b80e7fd15a7c2f80660e06a517e0ccc32bf97f90adaf",
+          "bytes": 6670,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_skoraya_meditsinskaya_pomoshch_interer_grazhdanskoy_skoroy_g_aksay_1967/",
+          "image_url": "https://model-car.ru/upload/iblock/370/wmb3015iw0xd0my3d38vju98tbuxuwqj.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145025",
+      "comparison_code_key_not_factory_article": "145025",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145025 — УАЗ-450А Медицинская помощь МО СССР 1962",
+        "display_name_ru": "УАЗ-450А — медицинская помощь МО СССР",
+        "display_name_en": "UAZ-450A — USSR military medical service",
+        "description_ru": "Коллекционная модель «УАЗ-450А — медицинская помощь МО СССР» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450A — USSR military medical service.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki medicalvan with redcross and sideglazing; currentretailerspecifiesarmyfour-stretcherinterior, keptdistinctfromcivilianmedicalvariant.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_meditsinskaya_pomoshch_mo_sssr_1962_g_interer_armeyskiy_4_nosilok/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145025-MODEL-CAR.jpg",
+          "sha256": "5c050863c2d914e04fd214329ca1bd600bb81de89b96da43fc59f4ef8e4fef6f",
+          "bytes": 24942,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_meditsinskaya_pomoshch_mo_sssr_1962_g_interer_armeyskiy_4_nosilok/",
+          "image_url": "https://model-car.ru/upload/iblock/78c/ld1x18ujnnlari304ke4j02afs3nkfmm.png",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145031",
+      "comparison_code_key_not_factory_article": "145031",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145031 — УАЗ-450 ранний двери обратного открывания Москва 1958",
+        "display_name_ru": "УАЗ-450 — ранний, двери обратного открывания",
+        "display_name_en": "UAZ-450 — Early rear-hinged-door version",
+        "description_ru": "Коллекционная модель «УАЗ-450 — ранний, двери обратного открывания» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450 — Early rear-hinged-door version.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450 Early",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream panelvan with earlyoppositely-hingedfrontdoors and early450fascia; sourceidentifiesdoorconfiguration.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_ranniy_s_obratnym_otkryvaniem_dverey_moskva_1958_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145031-MODEL-CAR.jpg",
+          "sha256": "369eb620174e650fd4629f7cf807854f4f129b1dc536ba4767dcc7ba2a182962",
+          "bytes": 5759,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_ranniy_s_obratnym_otkryvaniem_dverey_moskva_1958_g/",
+          "image_url": "https://model-car.ru/upload/iblock/7e8/n5ole43v0tvvt3es93pgc51llq4weykw.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145032",
+      "comparison_code_key_not_factory_article": "145032",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145032 — УАЗ-450 Post Эстония 1960",
+        "display_name_ru": "УАЗ-450 — «Post», Эстония",
+        "display_name_en": "UAZ-450 — “Post”, Estonia",
+        "description_ru": "Коллекционная модель «УАЗ-450 — «Post», Эстония» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-450 — “Post”, Estonia.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-450",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue closedpostalpanelvan with postgraphics, early450fascia and solidrearbodypanels.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_post_estoniya_1960_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145032-MODEL-CAR.jpg",
+          "sha256": "c1763e337a75e95bb1a6d1d50ea6b10c8ada306abe8ed4daed52905d6b3ad6ef",
+          "bytes": 7856,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_post_estoniya_1960_g/",
+          "image_url": "https://model-car.ru/upload/iblock/792/xuim3qaej1x8g2fsumu9py72x12o91ur.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

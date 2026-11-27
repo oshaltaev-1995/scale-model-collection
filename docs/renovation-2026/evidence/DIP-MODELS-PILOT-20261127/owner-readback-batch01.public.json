@@ -1,0 +1,42 @@
+{
+  "schema": "DIP_ACTUAL_OWNER_UI_READBACK_V1",
+  "at_utc": "2026-11-27T06:48:49.843Z",
+  "actual_browser_authenticated_GET": true,
+  "total_at_readback": 11,
+  "exact_fields_checked": 11,
+  "batches": [
+    1
+  ],
+  "mismatches": [],
+  "checked_fields": [
+    "manufacturer_id",
+    "name",
+    "display_name_ru",
+    "display_name_en",
+    "description_ru",
+    "description_en",
+    "article_number",
+    "prototype_model",
+    "colour_name",
+    "series_id",
+    "issue_number",
+    "prototype_production_years",
+    "prototype_production_years_source",
+    "release_date",
+    "display_order",
+    "editorial_state"
+  ],
+  "UUIDs": [
+    "4583fc41-a90a-4064-a25f-f41b9fabb9af",
+    "835190f4-f139-4485-a3cc-4736a6da1afa",
+    "4294ee5f-00c3-4309-bb2b-de137cf1e3ac",
+    "4c04a69c-fe32-41e9-9f08-d05485503684",
+    "6019bfa2-996c-4d82-9399-643fde915bd8",
+    "1fc48c7a-68b7-4bfb-89c0-6c4cda0993bf",
+    "cf11adba-5e0d-4900-8d11-795808ab3a60",
+    "f1f77492-6f14-4027-b705-e7f1e2ba5ba1",
+    "ce44ee6f-2a4a-4a92-a3c6-074e930e2e9b",
+    "225b4395-f851-447a-aa0c-4a70c14716c9",
+    "f1ac7ba6-0289-455f-b9de-06a1b6c329ae"
+  ]
+}

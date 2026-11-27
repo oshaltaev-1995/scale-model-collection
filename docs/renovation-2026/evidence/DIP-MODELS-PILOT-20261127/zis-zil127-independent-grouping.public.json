@@ -1,0 +1,135 @@
+{
+  "schema": "DIP_ZIS_ZIL127_INDEPENDENT_FUTURE_GROUPING_V1",
+  "at_utc": "2026-11-27T07:38:17.900882+00:00",
+  "status": "VISIBLE_BODY_EQUIPMENT_COMPATIBLE_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+  "candidate_count": 7,
+  "proposed_master_jobs": 1,
+  "groups": [
+    {
+      "group_id": "ZIS_ZIL127_STANDARD_INTERCITY_BODY",
+      "articles": [
+        "112701",
+        "112702",
+        "112704",
+        "112705",
+        "112706",
+        "112707",
+        "112708"
+      ],
+      "decision": "ONE_BASE_VEHICLE_MASTER_CONDITIONAL_ON_ROOT_EDITORIAL_GRAPHICS_ADOPTION",
+      "physical_basis": [
+        "Same full-length ribbed intercity coach body, axle positions and rear engine/vent body.",
+        "Two primary round headlamps with matching lower front/bumper lamp arrangement visible at available angles; no snowplough or extra service apparatus.",
+        "Same tall paired front windshield panes, driver/front door glazing and repeated side-window divisions with narrow upper ventilation panes.",
+        "Same long roof-side rail structure/attachments and paired sculpted rear roof air scoops, no luggage rack or roof beacon added.",
+        "Front roof horn arrangement and exterior mirrors appear compatible in the higher-resolution driver-side views; opposite-side views do not show an incompatible extra unit.",
+        "Differences observed are paint, wheel paint, route boards, fleet numbers, decorative side stars/printed lettering, and ZISversusZILname/badge lettering. Physical miniature releases remain separate cards."
+      ],
+      "confidence_limits": [
+        "All7actual source photographs were individually viewed: resolutions661–1020pxwide, not170pxthumbnails.",
+        "Each release presently has one captured angle; not every rear detail and passenger-door leaf arrangement is directly visible in every image. No claim of identical unseen interior, underside or microscopic hardware.",
+        "No directly observed physical equipment contradiction requires a split in this bounded review. Future master QA must verify both passenger/driver sides against actual target-specific facts.",
+        "Root must explicitly adopt sharing across printed route/service graphics; owner paint waiver alone does not authorize arbitrary service-equipment substitution."
+      ]
+    }
+  ],
+  "photo_evidence": [
+    {
+      "article": "112701",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112701-MODEL-CAR.jpg",
+      "sha256": "c39adb95048a14e334751e4269978baba1bbcc60e69601b020f7b553778d8d57",
+      "dimensions": [
+        724,
+        483
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_moskva_leningrad/",
+      "source_image_url": "https://model-car.ru/upload/iblock/d58/d580446e28a8d3119c4b71bd0e769fb3.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112702",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112702-MODEL-CAR.jpg",
+      "sha256": "38285dd41cf56ad87be0e58b835e0ca64a9fcab864e8327b75d352febb64675d",
+      "dimensions": [
+        670,
+        396
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_simferopol_kiev/",
+      "source_image_url": "https://model-car.ru/upload/iblock/71f/71f64b360a0ba95ab6d73a2f2b55ea8f.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112704",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112704-MODEL-CAR.jpg",
+      "sha256": "a60243058c9013470273ac12ceef664cc8c1037f9014d971db864de2398ae7ca",
+      "dimensions": [
+        661,
+        441
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_pyatigorsk/",
+      "source_image_url": "https://model-car.ru/upload/iblock/d25/d2515c5ca20f6d891a13d8ad6f862fc3.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112705",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112705-MODEL-CAR.jpg",
+      "sha256": "d05468b5ef79152c2b5e9a32699a6ae0bd138ca2b771d55de819d2ebcdd8a839",
+      "dimensions": [
+        661,
+        441
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_rostov_na_donu/",
+      "source_image_url": "https://model-car.ru/upload/iblock/4aa/4aa8b43bf14c95af7589d75edc173181.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112706",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112706-MODEL-CAR.jpg",
+      "sha256": "9b181f7ca4878499eed02c29473f8356f4f6bd608ba6c58a382d0512218ac4b8",
+      "dimensions": [
+        661,
+        441
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_riga_leningrad/",
+      "source_image_url": "https://model-car.ru/upload/iblock/781/7811445d51244542f2055c80bbe43f4e.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112707",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112707-MODEL-CAR.jpg",
+      "sha256": "9b2092033fbb32d83ffc2a4598e01c9d3a8f361d1d8aa0db05d76a222cc31bf6",
+      "dimensions": [
+        800,
+        600
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_leningrad_moskva/",
+      "source_image_url": "https://model-car.ru/upload/iblock/c7d/c7df8ebfc8948b98e523a0dba04d9733.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    },
+    {
+      "article": "112708",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/old-page-fallback-facts-only/112708-gallery1.jpg",
+      "sha256": "a54d1f382a30aea14622c930f3fb77bf92adc9261eef8ca7e8257f5b014abe0e",
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/zil_127_1964g_marshrut_leningrad_slantsy/",
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/741/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/741c8ea46b9f4f9cbc580b97ad11b21c.jpg",
+      "individually_visually_reviewed": true,
+      "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATOR_INPUT"
+    }
+  ],
+  "source_plans_modified": false,
+  "queue_files_modified": false,
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "foreign_pixels_uploaded_or_used_for_generation": 0,
+  "no_new_network_research_performed": true
+}

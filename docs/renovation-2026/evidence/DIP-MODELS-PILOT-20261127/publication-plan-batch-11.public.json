@@ -1,0 +1,1324 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "5eb6cc9e5cf4e3cb5f2dae4052a785c6f4fc5a9cc5fe616ee4df62084dd0b6f1",
+  "raw_count": 23,
+  "effective_published_count": 23,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-220450",
+      "comparison_code_key_not_factory_article": "220450",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "220450 — Петрович 204-50 4х4 чёрный/зелёный",
+        "display_name_ru": "Петрович 4×4 — чёрный / зелёный",
+        "display_name_en": "Petrovich 4x4 — Black / Green",
+        "description_ru": "Коллекционная модель «Петрович 4×4 — чёрный / зелёный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Petrovich 4x4 — Black / Green.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Petrovich 4x4",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual four-wheeled expeditionvehicle with large tyres, rectangular cabin, roofrackandspare. Model-car20450vsUNO20460subindexconflict; deliberatelynarrowedtophysical4x4identity,nofactorysubindexclaim.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/petrovich_204_60_4x4_2014_black_green/",
+          "https://unomag.ru/220450-petrovich-204-60-4h4-2014-cherno-zelenyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/220450-MODEL-CAR.jpg",
+          "sha256": "8049d735b56f8443f40b9da95724e71db93b77495cc4772b434bb1a6d6b2f993",
+          "bytes": 228557,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/petrovich_204_60_4x4_2014_black_green/",
+          "image_url": "https://model-car.ru/upload/iblock/099/0998f02905ab8f8c24c8ddf0315b8108.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-220452",
+      "comparison_code_key_not_factory_article": "220452",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "220452 — Петрович 204-50 4х4 МЧС",
+        "display_name_ru": "Петрович 204-50 4×4 — МЧС",
+        "display_name_en": "Petrovich 204-50 4x4 — EMERCOM",
+        "description_ru": "Коллекционная модель «Петрович 204-50 4×4 — МЧС» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Petrovich 204-50 4x4 — EMERCOM.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Petrovich 204-50 4x4",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whiteEMERCOM4x4miniaturewithorangeline, roofrackandspare; fourlargeoffroadtyres, not6x6.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/petrovich_204_60_4x4_mes_2014/",
+          "https://unomag.ru/220452-petrovich-204-50-4h4-mchs-2014-belyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/220452-MODEL-CAR.jpg",
+          "sha256": "cef521644ceda670830ca224f3307c30961bf7399cc7891f6b5ee70ec699f209",
+          "bytes": 159697,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/petrovich_204_60_4x4_mes_2014/",
+          "image_url": "https://model-car.ru/upload/iblock/80f/80fb8f8405bd2b65823d2981b60f9876.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221701",
+      "comparison_code_key_not_factory_article": "221701",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221701 — Lada Priora TMS сине-зелёный металлик",
+        "display_name_ru": "Lada Priora TMS — сине-зелёный металлик",
+        "display_name_en": "Lada Priora TMS — Blue-green metallic",
+        "description_ru": "Коллекционная модель «Lada Priora TMS — сине-зелёный металлик» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora TMS — Blue-green metallic.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora TMS",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue-green metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual TMSsedan onnamedplinthwithbodykit, large rearspoilerandsilveralloywheels; notrestyledstock2170.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221701-lada-priora-tms-2010-sine-zelenyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221701-UNO.jpg",
+          "sha256": "7b4bd5fceca35e68cec1e888b4efc55cefeb8a9411a0e92864a8c98791462d76",
+          "bytes": 66677,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221701-lada-priora-tms-2010-sine-zelenyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/7b9/14e/eb7/7b914eeb726169fe72b90906fd1f5a5d-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221702",
+      "comparison_code_key_not_factory_article": "221702",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221702 — Lada Priora TMS белый",
+        "display_name_ru": "Lada Priora TMS — белый",
+        "display_name_en": "Lada Priora TMS — White",
+        "description_ru": "Коллекционная модель «Lada Priora TMS — белый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora TMS — White.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora TMS",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whiteTMSsedan onnamedplinth, bodykitandrearspoiler; separatepaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221702-lada-priora-tms-2010-white"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221702-UNO.jpg",
+          "sha256": "e63a3a12786dc28fe6cf100fc380beda989954e3f29d2e69ac844c1ce6cee3d5",
+          "bytes": 65678,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221702-lada-priora-tms-2010-white",
+          "image_url": "https://unomag.ru/image/cache/data/products/b3d/9c8/06d/b3d9c806d10aaa28fb0562f5bd4c8cc5-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221703",
+      "comparison_code_key_not_factory_article": "221703",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221703 — Lada Priora WTCC №19 Repsol К. Ладыгин",
+        "display_name_ru": "Lada Priora WTCC №19 — Repsol",
+        "display_name_en": "Lada Priora WTCC No.19 — Repsol",
+        "description_ru": "Коллекционная модель «Lada Priora WTCC №19 — Repsol» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora WTCC No.19 — Repsol.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora WTCC",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red/whiteracingcar with19,Repsolgraphics,largewingandracebodykit; noordinarysedandonorassumed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/lada_priora_wtcc_2009_k_ladygin_19/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221703-MODEL-CAR.jpg",
+          "sha256": "67d9d8b7a07b9498fddab865b079ebdbdf2aa0e099d32c04d3255c322835bb9f",
+          "bytes": 10594,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/lada_priora_wtcc_2009_k_ladygin_19/",
+          "image_url": "https://model-car.ru/upload/iblock/e95/zlw9ongnc2ibw8m0nen1q2ihzpzkrm5u.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221704",
+      "comparison_code_key_not_factory_article": "221704",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221704 — Lada Priora WTCC №36 Томпсон",
+        "display_name_ru": "Lada Priora WTCC №36",
+        "display_name_en": "Lada Priora WTCC No.36",
+        "description_ru": "Коллекционная модель «Lada Priora WTCC №36» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora WTCC No.36.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora WTCC",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red/whiteracingcar with36andlargewing. Duplicate damaged-stocklistingisnotextraissue; onemodelcard.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/lada_priora_wtcc_2009_j_tompson_36/",
+          "https://model-car.ru/catalog/builders/dip_models/markdown_lada_priora_wtcc_2009_j_tompson_36/",
+          "https://unomag.ru/221704-lada-priora-wtcc-j-tompson-2009-krasnyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221704-MODEL-CAR.jpg",
+          "sha256": "d49ee4e25e4dcc0d3d9bd69f585becd8c881c2189060d72d592aa96b03cc7cc4",
+          "bytes": 10823,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/lada_priora_wtcc_2009_j_tompson_36/",
+          "image_url": "https://model-car.ru/upload/iblock/343/rqh432po2oxgdve92u8i3hlx5tgdez88.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221705",
+      "comparison_code_key_not_factory_article": "221705",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221705 — Lada Priora WTCC №18 Repsol ван Лаген",
+        "display_name_ru": "Lada Priora WTCC №18 — Repsol",
+        "display_name_en": "Lada Priora WTCC No.18 — Repsol",
+        "description_ru": "Коллекционная модель «Lada Priora WTCC №18 — Repsol» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora WTCC No.18 — Repsol.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora WTCC",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red/whiteRepsolracingminiature with18andracingbodykit/largewing.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221705-lada-priora-wtcc-v-lagen-2009-krasnyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221705-UNO.jpg",
+          "sha256": "c96db899696c59bc7a1272daa47d7a23d14fa48abc802b844193fb9ed732eb12",
+          "bytes": 98713,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221705-lada-priora-wtcc-v-lagen-2009-krasnyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/5c3/665/e53/5c3665e531f53268005e4fa41784b029-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221707",
+      "comparison_code_key_not_factory_article": "221707",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221707 — Lada Priora 2170 седан Папирус 2015",
+        "display_name_ru": "Lada Priora 2170 — седан, «Папирус»",
+        "display_name_en": "Lada Priora 2170 — Sedan, Papyrus",
+        "description_ru": "Коллекционная модель «Lada Priora 2170 — седан, «Папирус»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2170 — Sedan, Papyrus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2170",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Papyrus metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual restyledordinarysedan inbeige/greymetallic, differentfrontfascia/bodyfromTMS.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221707-vaz-2170-sedan-2015-papirus"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221707-UNO.jpg",
+          "sha256": "dfb9c351d63505e17b5c07e8229931a6ec48a67a2eea02d4c02c2609526589e8",
+          "bytes": 60033,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221707-vaz-2170-sedan-2015-papirus",
+          "image_url": "https://unomag.ru/image/cache/data/products/c5f/5a4/d9c/c5f5a4d9cf1b8909f34120fee60c1f58-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221708",
+      "comparison_code_key_not_factory_article": "221708",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221708 — Lada Priora 2170 седан чёрный",
+        "display_name_ru": "Lada Priora 2170 — седан, чёрный",
+        "display_name_en": "Lada Priora 2170 — Sedan, Black",
+        "description_ru": "Коллекционная модель «Lada Priora 2170 — седан, чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2170 — Sedan, Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2170",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blackrestyledstocksedan withordinaryrearbodyandfrontfascia; notoldTMSspoilerbody.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221708-vaz-2170-sedan-2015-chernyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221708-UNO.jpg",
+          "sha256": "d84a93c4a013168cf961dbca753a573a986a11c8b2e040899ce8427bd4628fcd",
+          "bytes": 51027,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221708-vaz-2170-sedan-2015-chernyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/90b/24a/403/90b24a4035ceb7aa8cfca64d8bcfe990-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221711",
+      "comparison_code_key_not_factory_article": "221711",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221711 — Lada Priora 2171 универсал Белое облако",
+        "display_name_ru": "Lada Priora 2171 — универсал, «Белое облако»",
+        "display_name_en": "Lada Priora 2171 — Estate, White Cloud",
+        "description_ru": "Коллекционная модель «Lada Priora 2171 — универсал, «Белое облако»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2171 — Estate, White Cloud.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2171",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White Cloud",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whiterestyledestatewithroofrailsandextendedrearloadbody; notsedan/hatchback.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221711-vaz-2171-universal-2015-beloe-oblako"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221711-UNO.jpg",
+          "sha256": "23d5baab175347e0497022e6455ca287f6801f9baf52c235ebd74538d78f4999",
+          "bytes": 60457,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221711-vaz-2171-universal-2015-beloe-oblako",
+          "image_url": "https://unomag.ru/image/cache/data/products/371/dae/5f0/371dae5f0ff35f016a4f4e782f6c45d1-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221712",
+      "comparison_code_key_not_factory_article": "221712",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221712 — Lada Priora 2171 универсал Портвейн",
+        "display_name_ru": "Lada Priora 2171 — универсал, «Портвейн»",
+        "display_name_en": "Lada Priora 2171 — Estate, Portvein",
+        "description_ru": "Коллекционная модель «Lada Priora 2171 — универсал, «Портвейн»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2171 — Estate, Portvein.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2171",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Portvein metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual burgundyestatewithroofrails; currentretailpaintnamePortveinpreserved.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221712-vaz-2171-universal-portveyn"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221712-UNO.jpg",
+          "sha256": "c778832a987ba25700708d03d0df400adfa2afb20154aed7ac697dbb3fe51c35",
+          "bytes": 65265,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221712-vaz-2171-universal-portveyn",
+          "image_url": "https://unomag.ru/image/cache/data/products/871/838/d55/871838d5576f5d32f33e09e30848324f-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221713",
+      "comparison_code_key_not_factory_article": "221713",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221713 — Lada Priora 2171 универсал Одиссей",
+        "display_name_ru": "Lada Priora 2171 — универсал, «Одиссей»",
+        "display_name_en": "Lada Priora 2171 — Estate, Odyssey",
+        "description_ru": "Коллекционная модель «Lada Priora 2171 — универсал, «Одиссей»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2171 — Estate, Odyssey.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2171",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Odyssey metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blueestatewithroofrails; distinctpaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221713-vaz-2171-universal-odissey"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221713-UNO.jpg",
+          "sha256": "c458bf524956496b48d7effb99085450da1e3b5e60d10d46cae662d9f7d0eecd",
+          "bytes": 49162,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221713-vaz-2171-universal-odissey",
+          "image_url": "https://unomag.ru/image/cache/data/products/003/0c0/e59/0030c0e59ecfb1dbdf31ef771f9fee8b-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221721",
+      "comparison_code_key_not_factory_article": "221721",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221721 — Lada Priora 2172 хэтчбек белый",
+        "display_name_ru": "Lada Priora 2172 — хэтчбек, «Белое облако»",
+        "display_name_en": "Lada Priora 2172 — Hatchback, White Cloud",
+        "description_ru": "Коллекционная модель «Lada Priora 2172 — хэтчбек, «Белое облако»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2172 — Hatchback, White Cloud.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2172",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White Cloud",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whitefive-doorhatchback with shortslopingrearbody, notestate.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221721-vaz-2172-hetchbek-beloe-oblako"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221721-UNO.jpg",
+          "sha256": "97a67ca4ef1e411d0ceb02ff04d78d8799f6fb55d7626162160a5c506783576d",
+          "bytes": 59881,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221721-vaz-2172-hetchbek-beloe-oblako",
+          "image_url": "https://unomag.ru/image/cache/data/products/9d2/fae/3d6/9d2fae3d6859ede7ed0b380ac9d06297-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221722",
+      "comparison_code_key_not_factory_article": "221722",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221722 — Lada Priora 2172 хэтчбек Кварц",
+        "display_name_ru": "Lada Priora 2172 — хэтчбек, «Кварц»",
+        "display_name_en": "Lada Priora 2172 — Hatchback, Quartz",
+        "description_ru": "Коллекционная модель «Lada Priora 2172 — хэтчбек, «Кварц»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2172 — Hatchback, Quartz.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2172",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Quartz metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual grey/greenishmetallicfive-doorhatchback; sourcepaintnameQuartz.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221722-volzhskiy-avtomobil-2172-hetchbek-kvarc"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221722-UNO.jpg",
+          "sha256": "117bd80a28aea894f9b1b64540ff9377a9d0ba97001d9325ca30888fbe890e43",
+          "bytes": 53261,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221722-volzhskiy-avtomobil-2172-hetchbek-kvarc",
+          "image_url": "https://unomag.ru/image/cache/data/products/4df/e18/dee/4dfe18dee6d6e813e26ac1677b4b2289-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221723",
+      "comparison_code_key_not_factory_article": "221723",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221723 — Lada Priora 2172 хэтчбек сине-зелёный металлик",
+        "display_name_ru": "Lada Priora 2172 — хэтчбек, сине-зелёный металлик",
+        "display_name_en": "Lada Priora 2172 — Hatchback, Blue-green metallic",
+        "description_ru": "Коллекционная модель «Lada Priora 2172 — хэтчбек, сине-зелёный металлик» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Priora 2172 — Hatchback, Blue-green metallic.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Priora 2172",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue-green metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue-greenfive-doorhatchback withshortrearbody.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221723-vaz-2172-hetchbek-2015-sine-zelenyy-met"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221723-UNO.jpg",
+          "sha256": "5cfb4ae2aa6c690f69867e1907f6cf4906e1de5776837d02173cce9078127a2c",
+          "bytes": 51891,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221723-vaz-2172-hetchbek-2015-sine-zelenyy-met",
+          "image_url": "https://unomag.ru/image/cache/data/products/e26/931/60f/e2693160fd07a053c394b8b693ed8867-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221901",
+      "comparison_code_key_not_factory_article": "221901",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221901 — Lada Granta 2190 Норма Рислинг",
+        "display_name_ru": "Lada Granta 2190 «Норма» — «Рислинг»",
+        "display_name_en": "Lada Granta 2190 Norma — Riesling",
+        "description_ru": "Коллекционная модель «Lada Granta 2190 «Норма» — «Рислинг»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2190 Norma — Riesling.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2190 Norma",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light grey metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual lightgreysedan, Norma trimsourceidentity; noLuxorrestyledfasciainferred.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221901-volzhskiy-2190-lada-granta-norma-2012-light-grey"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221901-UNO.jpg",
+          "sha256": "b4c5135c39d6b52bfc3e3c9abc7d065ce233654f17c3da476e558b14b6034300",
+          "bytes": 54117,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221901-volzhskiy-2190-lada-granta-norma-2012-light-grey",
+          "image_url": "https://unomag.ru/image/cache/data/products/08b/b10/c25/08bb10c25223f4bf677a90a9b1f078fd-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221902",
+      "comparison_code_key_not_factory_article": "221902",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221902 — Lada Granta 2190 Норма Борнео",
+        "display_name_ru": "Lada Granta 2190 «Норма» — «Борнео»",
+        "display_name_en": "Lada Granta 2190 Norma — Borneo",
+        "description_ru": "Коллекционная модель «Lada Granta 2190 «Норма» — «Борнео»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2190 Norma — Borneo.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2190 Norma",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Borneo metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual darkgreysedan withNormasourcetrimandBorneopaint.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221902-volzhskiy-2190-lada-granta-norma-2012-borneo"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221902-UNO.jpg",
+          "sha256": "b7b0db1d9adbaa55b7ae941316344ae4bca069a4b368ebbff651312c415aac36",
+          "bytes": 50705,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221902-volzhskiy-2190-lada-granta-norma-2012-borneo",
+          "image_url": "https://unomag.ru/image/cache/data/products/a9e/7be/e22/a9e7bee22a42cd619ded7071c381438d-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221903",
+      "comparison_code_key_not_factory_article": "221903",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221903 — Lada Granta 2190 Люкс Белое облако",
+        "display_name_ru": "Lada Granta 2190 «Люкс» — «Белое облако»",
+        "display_name_en": "Lada Granta 2190 Lux — White Cloud",
+        "description_ru": "Коллекционная модель «Lada Granta 2190 «Люкс» — «Белое облако»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2190 Lux — White Cloud.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2190 Lux",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White Cloud",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whiteLuxsedan withdifferentbumper/foglampequipmentfromNormatrim; trimnotpaintalone.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221903-volzhskiy-avtomobil-2190-lux-2015-beloe-oblako"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221903-UNO.jpg",
+          "sha256": "35f1a3b1faf7ee0279fb660b98c4771274ef6321f913a6bfc36025c460ae0779",
+          "bytes": 46051,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221903-volzhskiy-avtomobil-2190-lux-2015-beloe-oblako",
+          "image_url": "https://unomag.ru/image/cache/data/products/c27/6c7/fdd/c276c7fdd2ce2152ce92ac04c5e5c4ba-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221904",
+      "comparison_code_key_not_factory_article": "221904",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221904 — Lada Granta 2190 Люкс Портвейн",
+        "display_name_ru": "Lada Granta 2190 «Люкс» — «Портвейн»",
+        "display_name_en": "Lada Granta 2190 Lux — Portvein",
+        "description_ru": "Коллекционная модель «Lada Granta 2190 «Люкс» — «Портвейн»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2190 Lux — Portvein.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2190 Lux",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Portvein metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual burgundyLuxsedan withLuxfrontbumper/foglampequipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221904-vaz-2190-lux-2015-portveyn"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221904-UNO.jpg",
+          "sha256": "011edf86d4e7df9baa5a5055a8f860fdb2ff34a4e3cf36df7ba62aee2734b7cb",
+          "bytes": 52409,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221904-vaz-2190-lux-2015-portveyn",
+          "image_url": "https://unomag.ru/image/cache/data/products/ebb/a74/01a/ebba7401ab5d525252bc7ef608311f47-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221905",
+      "comparison_code_key_not_factory_article": "221905",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221905 — Lada Granta 2190 Норма Космос",
+        "display_name_ru": "Lada Granta 2190 «Норма» — «Космос»",
+        "display_name_en": "Lada Granta 2190 Norma — Cosmos",
+        "description_ru": "Коллекционная модель «Lada Granta 2190 «Норма» — «Космос»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2190 Norma — Cosmos.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2190 Norma",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blackNormasedan; separatefactorypaintfinishratherthanextraunpaintedalias.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221905-volzhskiy-2190-lada-granta-norma-2012-kosmos"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221905-UNO.jpg",
+          "sha256": "f82facea867abd4e49588f1a4fe21df5e5e66513af1890a0632fc2440a4052db",
+          "bytes": 49177,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221905-volzhskiy-2190-lada-granta-norma-2012-kosmos",
+          "image_url": "https://unomag.ru/image/cache/data/products/254/ff9/3e1/254ff93e174bd2e37788ffcf278c0fdd-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221911",
+      "comparison_code_key_not_factory_article": "221911",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221911 — Lada Granta 2191 лифтбек Белое облако 2014",
+        "display_name_ru": "Lada Granta 2191 — лифтбек, «Белое облако»",
+        "display_name_en": "Lada Granta 2191 — Liftback, White Cloud",
+        "description_ru": "Коллекционная модель «Lada Granta 2191 — лифтбек, «Белое облако»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2191 — Liftback, White Cloud.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2191",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White Cloud",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual whiteGrantaliftback with slopedtailgateanddifferentrearbodyfrom2190sedan.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221911-lada-granta-2191-liftbek-2014-beloe-oblako"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221911-UNO.jpg",
+          "sha256": "97ce09402120473c5f6cd61901317c33b943369cd229893dc028f6fcbeb7e184",
+          "bytes": 59006,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221911-lada-granta-2191-liftbek-2014-beloe-oblako",
+          "image_url": "https://unomag.ru/image/cache/data/products/8f1/0c0/53e/8f10c053e301c154f354ae12c2b21bd6-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221912",
+      "comparison_code_key_not_factory_article": "221912",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221912 — Lada Granta 2191 лифтбек Магма 2014",
+        "display_name_ru": "Lada Granta 2191 — лифтбек, «Магма»",
+        "display_name_en": "Lada Granta 2191 — Liftback, Magma",
+        "description_ru": "Коллекционная модель «Lada Granta 2191 — лифтбек, «Магма»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2191 — Liftback, Magma.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2191",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Magma metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual orangeliftback withsourcepaintnameMagma.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221912-lada-granta-2191-liftbek-2014-magma"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221912-UNO.jpg",
+          "sha256": "d19230936d503b618978599dde1e6355af0b68015eeee77fce4971e9416d8078",
+          "bytes": 70371,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221912-lada-granta-2191-liftbek-2014-magma",
+          "image_url": "https://unomag.ru/image/cache/data/products/5e5/f18/fed/5e5f18fedc06b9084c82dac8caf488f2-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-221913",
+      "comparison_code_key_not_factory_article": "221913",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "221913 — Lada Granta 2191 лифтбек Персей 2014",
+        "display_name_ru": "Lada Granta 2191 — лифтбек, «Персей»",
+        "display_name_en": "Lada Granta 2191 — Liftback, Perseus",
+        "description_ru": "Коллекционная модель «Lada Granta 2191 — лифтбек, «Персей»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Lada Granta 2191 — Liftback, Perseus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Lada Granta 2191",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Perseus metallic",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual darkblue/purpleliftback; sourcepaintnamePerseus, separatephysicalfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/221913-lada-granta-2191-liftbek-2014-persey"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/221913-UNO.jpg",
+          "sha256": "ba397a3b0920269a38f497dff1d8ed5d1384b59103270745c86461bc712500f8",
+          "bytes": 63653,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/221913-lada-granta-2191-liftbek-2014-persey",
+          "image_url": "https://unomag.ru/image/cache/data/products/52c/88b/e77/52c88be77a606141a438e3f5d262364f-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

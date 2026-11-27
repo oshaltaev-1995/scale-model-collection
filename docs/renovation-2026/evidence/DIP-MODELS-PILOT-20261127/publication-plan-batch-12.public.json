@@ -1,0 +1,867 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+  "raw_count": 15,
+  "effective_published_count": 15,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-229061",
+      "comparison_code_key_not_factory_article": "229061",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "229061 — ЗИЛ-29061 шнекороторный снегоболотоход",
+        "display_name_ru": "ЗИЛ-29061 — шнекороторный снегоболотоход",
+        "display_name_en": "ZIL-29061 — Screw-propelled all-terrain vehicle",
+        "description_ru": "Коллекционная модель «ЗИЛ-29061 — шнекороторный снегоболотоход» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-29061 — Screw-propelled all-terrain vehicle.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-29061",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual specialised blue/white amphibiousminiature with two screw-rotor drums, notwheeledtruck; noordinarydonor.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_29061_all_terrain_vehicle/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/229061-MODEL-CAR.jpg",
+          "sha256": "77e046584d74e5a3c5eb5337812b7d40167245261ebb0c9f830fa2088ffbef38",
+          "bytes": 179151,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_29061_all_terrain_vehicle/",
+          "image_url": "https://model-car.ru/upload/iblock/c0d/c0d1678c83fd0e64e813f0d35ed23df3.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-231631",
+      "comparison_code_key_not_factory_article": "231631",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "231631 — УАЗ Патриот 3163 4х4 чёрный",
+        "display_name_ru": "УАЗ-3163 «Патриот» — чёрный",
+        "display_name_en": "UAZ-3163 Patriot — Black",
+        "description_ru": "Коллекционная модель «УАЗ-3163 «Патриот» — чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ-3163 Patriot — Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-3163 Patriot",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual black five-door SUV with roofrails and ordinaryroof, pre-restylingfrontconfiguration.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_3163_patriot_4x4_black/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/231631-MODEL-CAR.jpg",
+          "sha256": "d1eb8758a13f1d1840af3780fe0784c88dda8056ede972171df72c70ca856dae",
+          "bytes": 120202,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_3163_patriot_4x4_black/",
+          "image_url": "https://model-car.ru/upload/iblock/3fb/3fb7f71f775253e8204a8f76ea31a022.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-231632",
+      "comparison_code_key_not_factory_article": "231632",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "231632 — УАЗ Патриот ДПС",
+        "display_name_ru": "УАЗ «Патриот» — ДПС",
+        "display_name_en": "UAZ Patriot — Traffic police",
+        "description_ru": "Коллекционная модель «УАЗ «Патриот» — ДПС» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ Patriot — Traffic police.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ Patriot",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white/bluepolice SUV with red/bluerooflightbar and specificbarredrear-sideglazing; notordinaryblackSUVbody/equipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_patriot_2010_dps/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/231632-MODEL-CAR.jpg",
+          "sha256": "040cde424e4ac95af6825ab64d733831ecf06bf4e1454a236e173f79cf2301aa",
+          "bytes": 121708,
+          "dimensions": [
+            567,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_patriot_2010_dps/",
+          "image_url": "https://model-car.ru/upload/iblock/d07/d0718d5a651075d476801b58fd45a4ad.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-231635",
+      "comparison_code_key_not_factory_article": "231635",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "231635 — УАЗ Патриот пикап красный",
+        "display_name_ru": "УАЗ «Патриот» — пикап, красный",
+        "display_name_en": "UAZ Patriot — Pickup, Red",
+        "description_ru": "Коллекционная модель «УАЗ «Патриот» — пикап, красный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ Patriot — Pickup, Red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ Patriot Pickup",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red double-cab pickup with openrearloadbox, differentroof/rearbodyfromSUV.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_3163_patriot_pickup_4x4_red/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/231635-MODEL-CAR.jpg",
+          "sha256": "eda90e6d3a646b4c8a4110ad6086132c165e1979806691d8be490f3eb38c6566",
+          "bytes": 118889,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_3163_patriot_pickup_4x4_red/",
+          "image_url": "https://model-car.ru/upload/iblock/010/0101c1c248f971266c247b59357c4045.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-231637",
+      "comparison_code_key_not_factory_article": "231637",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "231637 — УАЗ Патриот Cargo",
+        "display_name_ru": "УАЗ «Патриот» Cargo — белый",
+        "display_name_en": "UAZ Patriot Cargo — White",
+        "description_ru": "Коллекционная модель «УАЗ «Патриот» Cargo — белый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: UAZ Patriot Cargo — White.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ Patriot Cargo",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white single-cabutilitytruck with greyopenflatbed, differentcabandwheelbasefromdoublecabpickup.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/uaz_patriot_cargo_white/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/231637-MODEL-CAR.jpg",
+          "sha256": "415cd0a72415a18b1d5b9b448349ede5c18a6f9bf541329e0f7517c938fcafe3",
+          "bytes": 160121,
+          "dimensions": [
+            800,
+            600
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/uaz_patriot_cargo_white/",
+          "image_url": "https://model-car.ru/upload/iblock/b2b/b2b06e10bdba386e1c256874eaf082b0.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-232702",
+      "comparison_code_key_not_factory_article": "232702",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "232702 — ПАЗ-3270 Ижорский завод",
+        "display_name_ru": "ПАЗ-3270 — Ижорский завод",
+        "display_name_en": "PAZ-3270 — Izhora plant",
+        "description_ru": "Коллекционная модель «ПАЗ-3270 — Ижорский завод» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: PAZ-3270 — Izhora plant.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-3270",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue / Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-blue/cream hoodedbusminiature with Izhora sourceidentity; noyearunverified.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kurganskiy_avtobus_3270_izhorskiy_zavod/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/232702-MODEL-CAR.jpg",
+          "sha256": "92e382f43c2924c601438d8b27ae641a310ccbb7e1662a4495916e4797c5ed05",
+          "bytes": 8583,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/kurganskiy_avtobus_3270_izhorskiy_zavod/",
+          "image_url": "https://model-car.ru/upload/iblock/415/41577347a08e8f36d3f410ce95cc5ecc.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-235460",
+      "comparison_code_key_not_factory_article": "235460",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "235460 — Петрович 354-60 6х6 красный",
+        "display_name_ru": "Петрович 6×6 — красный",
+        "display_name_en": "Petrovich 6x6 — Red",
+        "description_ru": "Коллекционная модель «Петрович 6×6 — красный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Petrovich 6x6 — Red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Petrovich 6x6",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual six-wheeled expeditionminiature with orange-red/blackbody, roofrack,spareandlargeoffroadtyres. Retail35460/3546indexvariationsnotasserted asfactorysubindex.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/petrovich_354_60_6x6_2014_red/",
+          "https://unomag.ru/235460-petrovich-3546-6h6-krasnyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/235460-MODEL-CAR.jpg",
+          "sha256": "b14171ac6453e080983a41c524cd010add5349f7b0644151d4a0ba23d87cd167",
+          "bytes": 369134,
+          "dimensions": [
+            963,
+            680
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/petrovich_354_60_6x6_2014_red/",
+          "image_url": "https://model-car.ru/upload/iblock/78c/78c624609777f1c3d5dd52dcdceacffc.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-235461",
+      "comparison_code_key_not_factory_article": "235461",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "235461 — Петрович 354-60 6х6 зелёный камуфляж",
+        "display_name_ru": "Петрович 6×6 — зелёный камуфляж",
+        "display_name_en": "Petrovich 6x6 — Green camouflage",
+        "description_ru": "Коллекционная модель «Петрович 6×6 — зелёный камуфляж» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Petrovich 6x6 — Green camouflage.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Petrovich 6x6",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green camouflage",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual six-wheeled expeditionminiature with green/blackcamouflage, roofrackandspare; separatephysicalpaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/petrovich_354_60_6x6_2014_green_camouflage/",
+          "https://unomag.ru/235461-petrovich-3546-6h6-zelenyy-kamuflirovannyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/235461-MODEL-CAR.jpg",
+          "sha256": "fc943eb9bd5b3d32336ecb9ef806dfdf240e902d5f21b402312a580cf507f858",
+          "bytes": 346639,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/petrovich_354_60_6x6_2014_green_camouflage/",
+          "image_url": "https://model-car.ru/upload/iblock/38b/38b33460d1bc2bffbdda1f973c9e3d8d.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-241020",
+      "comparison_code_key_not_factory_article": "241020",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "241020 — ЗИЛ-4102 чёрный",
+        "display_name_ru": "ЗИЛ-4102 — чёрный",
+        "display_name_en": "ZIL-4102 — Black",
+        "description_ru": "Коллекционная модель «ЗИЛ-4102 — чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-4102 — Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4102",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blacklongfour-doorcarminiature. Discount/conditionwordУценкаisnotnewreleaseidentity; noseparatedamaged-stockcard.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/the_markdowns_zil_4102_black/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/241020-MODEL-CAR.jpg",
+          "sha256": "8ce1fcbb3bc431e1f4fbfd44e56a6979caee42ed60a67aee6a99de9e62de4755",
+          "bytes": 129319,
+          "dimensions": [
+            1024,
+            722
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/the_markdowns_zil_4102_black/",
+          "image_url": "https://model-car.ru/upload/iblock/50a/50abd6312befe61687ab4051cd8bbc9e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-307203",
+      "comparison_code_key_not_factory_article": "307203",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "307203 — М-72 с установкой 82-мм миномёта 1942",
+        "display_name_ru": "М-72 — с установкой 82-мм миномёта",
+        "display_name_en": "M-72 — With 82 mm mortar installation",
+        "description_ru": "Коллекционная модель «М-72 — с установкой 82-мм миномёта» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: M-72 — With 82 mm mortar installation.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "M-72 Mortar",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki motorcycleandarmedsidecar miniature with foldedmortar/equipment; noordinarysidecarreusewithoutphysicalequipmentmatch.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/mototsikl_m_72_s_ustanovkoy_82_mm_minomyeta_1942_g/",
+          "https://unomag.ru/307203-motocikl-m-72-s-ustanovkoy-82-mm-minometa-1942-g"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/307203-MODEL-CAR.jpg",
+          "sha256": "46822ce3c9aae3b2fbb237657fadcbd5e4b01423f380360e4c726e0940c1e0c8",
+          "bytes": 8938,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/mototsikl_m_72_s_ustanovkoy_82_mm_minomyeta_1942_g/",
+          "image_url": "https://model-car.ru/upload/iblock/d91/d913e8b6b017103600c6dd050c173a90.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-307204",
+      "comparison_code_key_not_factory_article": "307204",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "307204 — ММЗ М-72 1941 хаки",
+        "display_name_ru": "ММЗ М-72 — хаки",
+        "display_name_en": "MMZ M-72 — Khaki",
+        "description_ru": "Коллекционная модель «ММЗ М-72 — хаки» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: MMZ M-72 — Khaki.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MMZ M-72",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki motorcycminiaturewithsidecar and rearstowage. Currentretailer1946vsarchive1941conflict: noyearinlocalizedtitleortypedfield; MMZnotmappedtoMinskbrand.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/307204-motocikl-mmz-m-72-1946-g-haki"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/307204-UNO.jpg",
+          "sha256": "4217afc2167ec1f1a6562240e9b8079eaa12d498cff78581745c7ea61572c7ce",
+          "bytes": 54572,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/307204-motocikl-mmz-m-72-1946-g-haki",
+          "image_url": "https://unomag.ru/image/cache/data/products/bcc/ca7/3cf/bccca73cfdd9920cfefbb4c342c9c078-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-307206",
+      "comparison_code_key_not_factory_article": "307206",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "307206 — ИМЗ М-72 1955 с коляской бежевый",
+        "display_name_ru": "ИМЗ М-72М — с коляской, бежевый",
+        "display_name_en": "IMZ M-72M — With sidecar, Beige",
+        "description_ru": "Коллекционная модель «ИМЗ М-72М — с коляской, бежевый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: IMZ M-72M — With sidecar, Beige.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "IMZ M-72M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige motorcyclewithsidecar, blackseatsandrearspare; currentretailerexplicitM72McorrectsarchivegenericrootM72.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/307206-motocikl-imz-m-72m-1955-bezhevyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/307206-UNO.jpg",
+          "sha256": "7fdeb095898af0c2b62a5b8166148793bd6eb8de5b980a750fee7c6132971418",
+          "bytes": 61817,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/307206-motocikl-imz-m-72m-1955-bezhevyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/706/426/e7d/706426e7d6f726f5faaf2c06bb609307-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-412412",
+      "comparison_code_key_not_factory_article": "412412",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "93132cdb-fe76-409e-b2b7-db8676feb35b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "412412 — Aurus Komendant Universe Black",
+        "display_name_ru": "Aurus Komendant — Universe Black",
+        "display_name_en": "Aurus Komendant — Universe Black",
+        "description_ru": "Коллекционная модель «Aurus Komendant — Universe Black» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Aurus Komendant — Universe Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Aurus Komendant",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Universe Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blackluxurySUVminiature, ordinaryroofwithoutbluebeacon; separatesharedpaintfromGONequipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/aurus_komendant_g_moskva_2024_universe_black/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/412412-MODEL-CAR.jpg",
+          "sha256": "40dab059ca8116392f005d5b638965f5e2389c94ea5d7a460b7d86e7c59e5e77",
+          "bytes": 6990,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/aurus_komendant_g_moskva_2024_universe_black/",
+          "image_url": "https://model-car.ru/upload/iblock/df1/q8euo62myovxjy2apc99ndmmlygl2a7z.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-412413",
+      "comparison_code_key_not_factory_article": "412413",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "93132cdb-fe76-409e-b2b7-db8676feb35b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "412413 — Aurus Komendant Copper Dusk",
+        "display_name_ru": "Aurus Komendant — Copper Dusk",
+        "display_name_en": "Aurus Komendant — Copper Dusk",
+        "description_ru": "Коллекционная модель «Aurus Komendant — Copper Dusk» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Aurus Komendant — Copper Dusk.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Aurus Komendant",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Copper Dusk",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual copper-brownluxurySUVminiature, ordinaryroofwithoutpolicebeacon; separatefactorypaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/aurus_senat_kabriolet_s_otkrytym_tentom_2019_pulsar_blue/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/412413-MODEL-CAR.jpg",
+          "sha256": "d52b2cc96c26602d8fd82f343b0fb161fb1db29005372281fbbfc4d2f983d646",
+          "bytes": 8449,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/aurus_senat_kabriolet_s_otkrytym_tentom_2019_pulsar_blue/",
+          "image_url": "https://model-car.ru/upload/iblock/925/d81ck9fwhn1xgics8wthvr5kxjjdhngi.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-412414",
+      "comparison_code_key_not_factory_article": "412414",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "93132cdb-fe76-409e-b2b7-db8676feb35b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "412414 — Aurus Komendant Москва 2024 ГОН",
+        "display_name_ru": "Aurus Komendant — ГОН, Москва",
+        "display_name_en": "Aurus Komendant — GON, Moscow",
+        "description_ru": "Коллекционная модель «Aurus Komendant — ГОН, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Aurus Komendant — GON, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Aurus Komendant GON",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blackluxurySUVminiature with visible blueroofbeacon; notpaint-onlyequivalentofordinaryKomendant.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/model_412414/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/412414-MODEL-CAR.jpg",
+          "sha256": "b692aed860a0f83b6f406438969e8b31f6e6490b44c543bf4eecf8d7494f7b14",
+          "bytes": 6663,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/model_412414/",
+          "image_url": "https://model-car.ru/upload/iblock/7c7/dtaay0albttj5erqy9c77ig6umnnvert.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

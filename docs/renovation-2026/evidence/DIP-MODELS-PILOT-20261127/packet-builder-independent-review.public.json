@@ -1,0 +1,27 @@
+{
+  "schema": "DIP_BOUNDED_PACKET_BUILDER_INDEPENDENT_REVIEW_V1",
+  "at_utc": "2026-11-27T07:50:00.867383+00:00",
+  "status": "PASS_STATIC_INDEPENDENT_REVIEW_NO_EXECUTION",
+  "reviewed_builder_sha256": "9ec4782fe1a0aff65ddf6800713396685a94611a556c75ba0229e5992c341d5e",
+  "reviewed_scope": "Actual225/17/7 Owner/public completed evidence and bounded privacy-redacted text packet, no production effects",
+  "checks": {
+    "requires_actual_public_PASS225_17_208_and_old1464_preserved": true,
+    "requires_exact_Owner225_UUIDs_and_independent_projection_SHA": true,
+    "requires_actual_COMPLETE225_published_17original_SHA_witnesses_7distinct": true,
+    "preserved_logo_existing_SHA_960x632": true,
+    "exact_at_verification_ledger_retained_by_SHA": true,
+    "source228_minus3_equals225_26articles_199NULL_11checksum_register349": true,
+    "source_reconciliation_output_batch_byte_pins_checked": true,
+    "queue208_160definite_plus4review_counts_and_output_SHA_pins": true,
+    "curates225photo_path_SHA_metadata_without_binary_images": true,
+    "perbatch_physical_release_facts_omission_corrected": true,
+    "home_email_signed_query_redaction_and_text_suffix_only_before_tracked_rename": true,
+    "refuses_existing_dest_report_staging": true,
+    "staging_before_tracked_destination_writes": true,
+    "no_network_browser_Git_or_production_operations": true
+  },
+  "earlier_review_minor_finding": "Initial builder4361cd... omitted physical_release_facts from perbatch derivatives; source agent added this field. No material blocker remains.",
+  "limits": "Static review of guarded builder; actual generated packet hashes/counts/privacy require final concrete packet review after root final public PASS. No execution of builder by reviewer.",
+  "tracked_writes_by_reviewer": false,
+  "production_mutations": false
+}

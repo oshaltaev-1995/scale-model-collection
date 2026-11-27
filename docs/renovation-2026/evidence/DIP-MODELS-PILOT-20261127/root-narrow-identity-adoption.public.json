@@ -1,0 +1,21 @@
+{
+  "schema": "DIP_ROOT_NARROW_IDENTITY_ADOPTION_V1",
+  "at_utc": "2026-11-27T07:27:36.889066+00:00",
+  "status": "ROOT_EXPLICITLY_ADOPTED_THREE_NARROW_PHYSICAL_RELEASES",
+  "decision_path": "narrow-three-identity-decisions.json",
+  "decision_sha256": "9667d71ef873c8724931e6b3a66b93201a7bd56bdceaa1d9e2e2bc387c4960ce",
+  "candidate_ids": [
+    "DIP-110202",
+    "DIP-165111",
+    "DIP-221706"
+  ],
+  "authority": "Root collaboration instruction explicitly adopted these3 decisions before batch92 preparation; root remains sole production publisher.",
+  "constraints": {
+    "all_factory_articles_null": true,
+    "no_exact_A_or_year_claim_for110202": true,
+    "vehicle_brand_null_for165111": true,
+    "221706_use_UNO_stock_sedan_evidence_not_Modelcar_SC001": true,
+    "retain_raw_archive_conflicts": true,
+    "no_new_images": true
+  }
+}

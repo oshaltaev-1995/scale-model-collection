@@ -1,0 +1,138 @@
+{
+  "schema": "DIP_UNIFIED_SOURCE_AND_PUBLICATION_SNAPSHOT_V1",
+  "prepared_at_utc": "2026-11-27T07:59:28.259385+00:00",
+  "status": "WORKING_RECONCILIATION_ACTUAL_OWNER_LEDGER_FROZEN_AT_READ_NOT_FINAL_PUBLIC_ACCEPTANCE",
+  "source_archive_sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4",
+  "source_declared_checksum_count": 11,
+  "source_register_count": 349,
+  "source_ordinary_candidate_count": 308,
+  "source_excluded_nonordinary_count": 41,
+  "source_historical_completeness_claimed": false,
+  "baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22",
+  "source_key_counts": {
+    "UNRESOLVED_AFTER_BOUNDED_LIVE_RESEARCH": 72,
+    "PUBLISHED_RELEASE_VERIFIED": 225,
+    "MULTI_SET_OR_BOOK": 10,
+    "ACCESSORY_NOT_MODEL": 14,
+    "ANNOUNCED_ONLY_FINISHED_PREPRODUCTION_SPECIMEN_NOT_SHIPPED_RELEASE_VERIFIED": 3,
+    "DISTRIBUTOR_DECAL_VARIANT": 2,
+    "ANNOUNCED_ONLY_PENDING_RELEASE_PROOF": 6,
+    "COMPONENT_DISPLAY": 2,
+    "RETAIL_EVIDENCE_NEEDS_VISUAL_CROSSWALK": 2,
+    "NON_VEHICLE_MODEL": 2,
+    "KIT_OR_COMPONENT": 11
+  },
+  "sealed_batches": [
+    {
+      "path": "publication-plan-batch-01.json",
+      "sha256": "4b32ad0e77b9fa7bdd5ab91dba8c1e08e745b6a71f776b26e87e10077623f667",
+      "count": 11
+    },
+    {
+      "path": "publication-plan-batch-02.json",
+      "sha256": "d3736111f899d36c98b553c330ee36cad347e975d43e09d5926da5020d2c0dc8",
+      "count": 2
+    },
+    {
+      "path": "publication-plan-batch-03.json",
+      "sha256": "ff0e4f67a2421ee31cd53d965fc851efe76b89a8c26ebffdd70882286a324b9f",
+      "count": 21
+    },
+    {
+      "path": "publication-plan-batch-04.json",
+      "sha256": "3b38ab125fc8678986ce3b98223c26aaa8a2a4d6b61b744f74bb5cb717b316b0",
+      "count": 24
+    },
+    {
+      "path": "publication-plan-batch-05.json",
+      "sha256": "5df99db339bcff5eb3461c0e58f16fb318103619ca44927bf8c60503baeff614",
+      "count": 22
+    },
+    {
+      "path": "publication-plan-batch-06.json",
+      "sha256": "a8e7f00575c4e319d856290fc94428fdd43db2e0b9013fb5bf38f4fc0bcf8ed2",
+      "count": 18
+    },
+    {
+      "path": "publication-plan-batch-07.json",
+      "sha256": "3b96e48a0bddc4e3e8cdd9832b36db9290d8dcf02779df237161893c4d7ea464",
+      "count": 23
+    },
+    {
+      "path": "publication-plan-batch-08.json",
+      "sha256": "ab608aa85ef1c1dc30727408c5f1fa9c191a5a8ede7db6d887100126bfd6842b",
+      "count": 4
+    },
+    {
+      "path": "publication-plan-batch-09.json",
+      "sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+      "count": 21
+    },
+    {
+      "path": "publication-plan-batch-10.json",
+      "sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+      "count": 20
+    },
+    {
+      "path": "publication-plan-batch-11.json",
+      "sha256": "5eb6cc9e5cf4e3cb5f2dae4052a785c6f4fc5a9cc5fe616ee4df62084dd0b6f1",
+      "count": 23
+    },
+    {
+      "path": "publication-plan-batch-12.json",
+      "sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+      "count": 15
+    },
+    {
+      "path": "publication-plan-batch-90.json",
+      "sha256": "a6d6cc596875802e5bbbad8596990c801a75f37cec71e51e2e4fdd513792248f",
+      "count": 6
+    },
+    {
+      "path": "publication-plan-batch-91.json",
+      "sha256": "c6247392315114ac76648ce63d8aa09efc5f888e912ac4b911361099301a8507",
+      "count": 15
+    },
+    {
+      "path": "publication-plan-batch-92.json",
+      "sha256": "4cd4d55f5421b4b65feab85f4320f94dbd7990f9af6c752f751dc1bf95d5232c",
+      "count": 3
+    }
+  ],
+  "raw_sealed_proposal_count": 228,
+  "approved_effective_candidate_count": 225,
+  "actual_created_UUID_count": 225,
+  "actual_published_count": 225,
+  "actual_published_media_count": 17,
+  "factory_articles_asserted": 26,
+  "factory_articles_NULL": 199,
+  "held_sealed_proposals": [
+    {
+      "candidate_id": "DIP-101222",
+      "comparison_code_key": "101222",
+      "disposition": "ANNOUNCED_ONLY_FINISHED_PREPRODUCTION_SPECIMEN_NOT_SHIPPED_RELEASE_VERIFIED",
+      "reason": "New current primary retailer/distributor counterevidence:101234 expected15March2027; officialAdler states serial model WILLhave different bonnetlogo. Bechet categorizesallthreeascomingsoon/expected. Actualminiaturephotographs thereforedo notproveshippedhistoricalreleases inthesethreecases."
+    },
+    {
+      "candidate_id": "DIP-101223",
+      "comparison_code_key": "101223",
+      "disposition": "ANNOUNCED_ONLY_FINISHED_PREPRODUCTION_SPECIMEN_NOT_SHIPPED_RELEASE_VERIFIED",
+      "reason": "New current primary retailer/distributor counterevidence:101234 expected15March2027; officialAdler states serial model WILLhave different bonnetlogo. Bechet categorizesallthreeascomingsoon/expected. Actualminiaturephotographs thereforedo notproveshippedhistoricalreleases inthesethreecases."
+    },
+    {
+      "candidate_id": "DIP-101234",
+      "comparison_code_key": "101234",
+      "disposition": "ANNOUNCED_ONLY_FINISHED_PREPRODUCTION_SPECIMEN_NOT_SHIPPED_RELEASE_VERIFIED",
+      "reason": "New current primary retailer/distributor counterevidence:101234 expected15March2027; officialAdler states serial model WILLhave different bonnetlogo. Bechet categorizesallthreeascomingsoon/expected. Actualminiaturephotographs thereforedo notproveshippedhistoricalreleases inthesethreecases."
+    }
+  ],
+  "root_scope_amendment_sha256": "46f4f6daf09882a975a3ee513ccdc52c3eb293be92e98d434e66d7a3c7c8cb71",
+  "research_limits": [
+    "349iscomparisonrecordsNOTverifiedfactoryreleasecount;308ishistoricalcandidatecountNOTautomaticimports.",
+    "Closedforumcataloguewasnotread; noauthenticationbypass.",
+    "MCH12pagesdirectGET403; successfulretailcapturesandboundedfallbackrecordedseparately.",
+    "Prototypeyearsandminiaturereleasedatesremainindependent; unverifiedyears/runs/seriesNULL.",
+    "Oldpublicmetadata/mediareferencespreservationrequiresfinalseparateverifier; oldimagebodiesnotfullyhashed."
+  ],
+  "image_policy": "No new generation or foreign-picture publication; ownerpaintwaiver does not waive body/equipment."
+}

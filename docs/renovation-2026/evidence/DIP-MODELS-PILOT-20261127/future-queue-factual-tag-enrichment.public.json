@@ -1,0 +1,137 @@
+{
+  "schema": "DIP_QUEUE_FACTUAL_TAG_ENRICHMENT_V1",
+  "reason": "Preserve first sealed queue, then improve16fallback equipment tags from actual_physical_facts and visible_facts already present in sealed91/92. No membership, UUID, grouping, counts, adoption, source-plan, ledger or production changes.",
+  "preserved_v1": [
+    {
+      "file": "image-needed-queue-v1-sealed.csv",
+      "sha256": "bfcf9adedbf76fba7e8699838a10ae82d241f902354db6b5e80650ef7301fe54"
+    },
+    {
+      "file": "future-image-group-mapping-v1-sealed.json",
+      "sha256": "11a221d18091ff1b836c5154ec7d07c41820c397ccb4c8b6239fa9e6c3ecb505"
+    },
+    {
+      "file": "image-needed-queue-validation-v1-sealed.json",
+      "sha256": "49e5354c85dcba4415bd457cb4cc0275b26712557c8cc4b68a5d7df70c02360d"
+    }
+  ],
+  "expected_counts_unchanged": true,
+  "status": "PASS_ONLY_FACTUAL_TEXT_ENRICHED_SCOPE_UUID_GROUPS_COUNTS_UNCHANGED",
+  "actual_changed_rows": [
+    {
+      "article": "105307",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "105350",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "110101",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "110202",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "112708",
+      "changed_fields": [
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "113001",
+      "changed_fields": [
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "113002",
+      "changed_fields": [
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "113003",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "113013",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "115001",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "165111",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "221706",
+      "changed_fields": [
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "243271",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "243273",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    },
+    {
+      "article": "243274",
+      "changed_fields": [
+        "canonical_physical_configuration",
+        "equipment_tags"
+      ]
+    }
+  ],
+  "final_outputs": [
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "0ca499c8f0eab51613b7673ca2817d4498319f592f492051ee6580405f7e194c"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "568403c518d5f57d791bfea9cbc5cce1b88170b3a1e5a3efdaa8bd2688df718f"
+    },
+    {
+      "file": "image-needed-queue-validation.json",
+      "sha256": "87a9e7f38930958464ea44059c979088464afa166cd5d13c5aa34d13cc4f7b14"
+    }
+  ]
+}

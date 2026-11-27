@@ -1,0 +1,649 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "4b32ad0e77b9fa7bdd5ab91dba8c1e08e745b6a71f776b26e87e10077623f667",
+  "raw_count": 11,
+  "effective_published_count": 11,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-105142",
+      "comparison_code_key_not_factory_article": "105142",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105142 — ГАЗ-51 КИ-51 С Новым годом!",
+        "display_name_ru": "ГАЗ-51 КИ-51 «С Новым годом!»",
+        "display_name_en": "GAZ-51 KI-51 “Happy New Year!”",
+        "description_ru": "Модель фургона ГАЗ-51 КИ-51 с новогодним оформлением марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-51 KI-51 van with New Year decorations.",
+        "article_number": "105142",
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / Multicolour",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Finished green miniature van with multicoloured holiday graphics; rounded van roof, full front fenders and running boards.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-51-51-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_51_furgon_ki_51_s_novym_godom_/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105142-ADLER.jpg",
+          "sha256": "a2bdec94dc3f3740a12ef2e73e2ecd2ba3d28060d778ba7dad2953d2a1cd63b8",
+          "bytes": 48040,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-51-51-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/3bf/3bf93dcdbb1b47b1249bec4056971dea.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105357",
+      "comparison_code_key_not_factory_article": "105357",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105357 — ГАЗ-53А АЦПТ-3,3 Молоко 1973",
+        "display_name_ru": "ГАЗ-53А АЦПТ-3,3 «Молоко»",
+        "display_name_en": "GAZ-53A ATsPT-3.3 “Milk”",
+        "description_ru": "Модель автоцистерны АЦПТ-3,3 на шасси ГАЗ-53А с надписью «Молоко» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ATsPT-3.3 milk tanker on the GAZ-53A chassis.",
+        "article_number": "105357",
+        "issue_number": null,
+        "prototype_model": "GAZ-53A ATsPT-3.3",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki / Yellow / Turquoise",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual miniature has khaki cab, yellow milk tank and turquoise side equipment; two axles, rounded tank and twin top hatches.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-3-3-53-1973-/",
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_tsisterna_atspt_3_3_53a_moloko_1973_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105357-ADLER.jpg",
+          "sha256": "9ca3d90cc63cb3f20eea30b08e365fbd8625e169680126b5e4415df0f78948ae",
+          "bytes": 115050,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-3-3-53-1973-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/1f4/1f4b39a70d52b9e02bae585ca3d22a92.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-115108",
+      "comparison_code_key_not_factory_article": "115108",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "115108 — Передвижная РЛС П-3А Печора 1952",
+        "display_name_ru": "ЗИС-151 П-3А «Печора»",
+        "display_name_en": "ZIS-151 P-3A “Pechora”",
+        "description_ru": "Модель передвижной радиолокационной станции П-3А «Печора» на шасси ЗИС-151 марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the P-3A “Pechora” mobile radar vehicle on the ZIS-151 chassis.",
+        "article_number": "115108",
+        "issue_number": null,
+        "prototype_model": "ZIS-151 P-3A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual three-axle khaki miniature with tall rectangular equipment body, no invented deployed antenna configuration.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-3-/",
+          "https://model-car.ru/catalog/builders/dip_models/peredvizhnaya_rls_p_3a_pechora_1952_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/115108-ADLER.jpg",
+          "sha256": "bb6add5a54c83b8c073f13fec3dea2be6aef844abac83f74e3f4125176f45032",
+          "bytes": 116152,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-3-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/12a/12a22840c56fdb96e65b9120e445df81.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141202",
+      "comparison_code_key_not_factory_article": "141202",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141202 — Москвич-412ИЭ 1974 Лазурь",
+        "display_name_ru": "Москвич-412ИЭ — «Лазурь»",
+        "display_name_en": "Moskvich-412IE — “Lazur”",
+        "description_ru": "Модель седана Москвич-412ИЭ в окраске «Лазурь» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE sedan in “Lazur” blue.",
+        "article_number": "141202",
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Azure blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue sedan with rectangular front lamps. Colour name corroborated in Model-car and UNO listings.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1974-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_412ie_1974_g_lazur/",
+          "https://unomag.ru/141202-azlk-412ie-1974-g-lazur"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141202-ADLER.jpg",
+          "sha256": "ce3c89856acca9ec7a68ddfa7cdb88003bc17102c39c4c90fa0a1a1f278f350e",
+          "bytes": 169162,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-412-1974-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/5f7/5f7bb38ca0b313202486163745a9d065.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141203",
+      "comparison_code_key_not_factory_article": "141203",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141203 — Москвич-412ИЭ 1974 Золотое руно",
+        "display_name_ru": "Москвич-412ИЭ — «Золотое руно»",
+        "display_name_en": "Moskvich-412IE — “Golden Fleece”",
+        "description_ru": "Модель седана Москвич-412ИЭ в окраске «Золотое руно» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE sedan in “Golden Fleece” yellow.",
+        "article_number": "141203",
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Golden yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual golden-yellow sedan with rectangular front lamps. Colour name corroborated in Model-car and UNO listings.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1974-_1/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_412ie_1974_g_zolotoe_runo/",
+          "https://unomag.ru/141203-sovetskiy-avtomobil-tip-412ie-1974-g-zolotoe-runo"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141203-ADLER.jpg",
+          "sha256": "26678172236cf9afd6777ea69d1e6b989aa7029b60aafb79e0ea3ff892807e3c",
+          "bytes": 126810,
+          "dimensions": [
+            1020,
+            721
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-412-1974-_1/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/ec6/ec63a6eef491396ddcf23a3f76567e05.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141211",
+      "comparison_code_key_not_factory_article": "141211",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141211 — Москвич-412ИЭ 1979 Пламя 42",
+        "display_name_ru": "Москвич-412ИЭ — «Пламя»",
+        "display_name_en": "Moskvich-412IE — “Plamya”",
+        "description_ru": "Модель седана Москвич-412ИЭ в окраске «Пламя» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE sedan in “Plamya” orange.",
+        "article_number": "141211",
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual orange sedan. No year is asserted as a release date.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1979-42-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_412ie_1979_g_plamya/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141211-ADLER.jpg",
+          "sha256": "73a4e38ae10ee177eabcfeb6b0508295d894ad64d82fe7ecc2263d22e7ec4f77",
+          "bytes": 124119,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-412-1979-42-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/784/784092185ccb3fc5c850d2e9db0719d6.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141212",
+      "comparison_code_key_not_factory_article": "141212",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141212 — Москвич-412ИЭ 1979 Ангара",
+        "display_name_ru": "Москвич-412ИЭ — «Ангара»",
+        "display_name_en": "Moskvich-412IE — “Angara”",
+        "description_ru": "Модель седана Москвич-412ИЭ в окраске «Ангара» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE sedan in “Angara” pale blue.",
+        "article_number": "141212",
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-blue sedan. Archive and Adler describe1979 while Model-car says1974; prototype year deliberately omitted, physical colour identity unambiguous.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1979-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_412ie_1974_g_angara/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141212-ADLER.jpg",
+          "sha256": "6764be3de0f8d7167e6c2fbe26e756822e1cf68c56ee507d653daeec380cf006",
+          "bytes": 113202,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-412-1979-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/200/20081d7bc6d67c73ea07b1a4716338f7.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-141214",
+      "comparison_code_key_not_factory_article": "141214",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "141214 — Москвич-412ИЭ 1973 Амазон зелёный 55",
+        "display_name_ru": "Москвич-412ИЭ — «Амазон зелёный 55»",
+        "display_name_en": "Moskvich-412IE — “Amazon Green 55”",
+        "description_ru": "Модель седана Москвич-412ИЭ в окраске «Амазон зелёный 55» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the Moskvich-412IE sedan in “Amazon Green 55”.",
+        "article_number": "141214",
+        "issue_number": null,
+        "prototype_model": "Moskvich-412IE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Amazon Green 55",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual olive-green sedan. Archive says1973 while current official Adler and Model-car say1975; prototype year deliberately omitted.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-412-1973-55-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_412ie_1975_g_amazon_zelenyy_55/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/141214-ADLER.jpg",
+          "sha256": "40575be88675b7b0af88b87dc4c1469731df48d804ea718e0cef0cc1d026330b",
+          "bytes": 112646,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-412-1973-55-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/1d1/1d1442f1439ce9e7542cacb6f50fda7b.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-145024",
+      "comparison_code_key_not_factory_article": "145024",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "145024 — УАЗ-450А ведомственный автобус Ленинград 1965",
+        "display_name_ru": "УАЗ-450А — ведомственный автобус, Ленинград",
+        "display_name_en": "UAZ-450A — Departmental bus, Leningrad",
+        "description_ru": "Модель ведомственного автобуса УАЗ-450А в ленинградском исполнении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the UAZ-450A departmental bus in the Leningrad variant.",
+        "article_number": "145024",
+        "issue_number": null,
+        "prototype_model": "UAZ-450A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Coffee with milk",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige/coffee-coloured glazed van/minibus; exact raw source450A uses Latin A, display normalized to CyrillicА/RomanA.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-450a-1965-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450a_vedomstvennyy_avtobus_g_leningrad_1965_g_kofe_s_molokom/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/145024-ADLER.jpg",
+          "sha256": "721c8b5012f492a17944c16adfb2f7d759596d99a6f5b614504f60b1212b8fa8",
+          "bytes": 94076,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-450a-1965-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/e97/e97616031a3ff85f5acebc4c7e5b5722.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-155503",
+      "comparison_code_key_not_factory_article": "155503",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "155503 — ЗИЛ-ММЗ-555 самосвал Автоэкспорт 1965",
+        "display_name_ru": "ЗИЛ-ММЗ-555 — «Автоэкспорт»",
+        "display_name_en": "ZIL-MMZ-555 — “Avtoexport”",
+        "description_ru": "Модель самосвала ЗИЛ-ММЗ-555 в исполнении «Автоэкспорт» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the ZIL-MMZ-555 dump truck in the “Avtoexport” variant.",
+        "article_number": "155503",
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual miniature yellow cab and yellow dump body over red chassis; white wheels and export graphics.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-555-1965-/",
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_avtoeksport_1965_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/155503-ADLER.jpg",
+          "sha256": "e8ac78f8d73e727571990f83742c539b635707c1b6b20e3a37048d5dfdffa456",
+          "bytes": 254852,
+          "dimensions": [
+            1021,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-555-1965-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/2d2/2d2dc0787d7903a1bb07561bbb9bf60a.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-165110",
+      "comparison_code_key_not_factory_article": "165110",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "165110 — ПАЗ-651А Ахун–Сочи 1968",
+        "display_name_ru": "ПАЗ-651А — «Ахун — Сочи»",
+        "display_name_en": "PAZ-651A — “Akhun — Sochi”",
+        "description_ru": "Модель автобуса ПАЗ-651А с маршрутом «Ахун — Сочи» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the PAZ-651A bus with the “Akhun — Sochi” route.",
+        "article_number": "165110",
+        "issue_number": null,
+        "prototype_model": "PAZ-651A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue/white hooded bus miniature with roof equipment and visible route board.",
+        "factory_article_verified": true,
+        "factory_article_basis": "Exact DiP article supplied by the official Adler-M distributor catalogue and corroborated by an independent current retailer listing.",
+        "source_urls": [
+          "https://www.adler-m.ru/catalog/dip-models/1-43-651-1968-/",
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtobus_tip_651a_akhun_sochi_1968_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/165110-ADLER.jpg",
+          "sha256": "1689601613183b8125ea55f6c9bdf8b43bcc2c4055ee727be9f76e95f710d1bd",
+          "bytes": 108092,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://www.adler-m.ru/catalog/dip-models/1-43-651-1968-/",
+          "image_url": "https://www.adler-m.ru/upload/iblock/1f0/1f0426c86ff63f55e13c7b8ee8072940.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

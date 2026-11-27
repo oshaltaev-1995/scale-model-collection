@@ -1,0 +1,117 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "d3736111f899d36c98b553c330ee36cad347e975d43e09d5926da5020d2c0dc8",
+  "raw_count": 2,
+  "effective_published_count": 2,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-101201",
+      "comparison_code_key_not_factory_article": "101201",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101201 — ГАЗ-12 ЗИМ — чёрный",
+        "display_name_ru": "ГАЗ-12 ЗИМ — чёрный",
+        "display_name_en": "GAZ-12 ZIM — Black",
+        "description_ru": "Модель седана ГАЗ-12 ЗИМ чёрного цвета марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM sedan in black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_tirazh_256_shtuk/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101201-MODEL-CAR.jpg",
+          "sha256": "42c33dc6dbee3886b1878d0ad5bfc9d7a7bf64ea24d045c2f68ef5ce1a060740",
+          "bytes": 216135,
+          "dimensions": [
+            640,
+            480
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_tirazh_256_shtuk/",
+          "image_url": "https://model-car.ru/upload/iblock/60e/60ebb57fac0115037136c026b6ccbee3.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101202",
+      "comparison_code_key_not_factory_article": "101202",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101202 — ГАЗ-12 ЗИМ — вишнёвый",
+        "display_name_ru": "ГАЗ-12 ЗИМ — вишнёвый",
+        "display_name_en": "GAZ-12 ZIM — Cherry Red",
+        "description_ru": "Модель седана ГАЗ-12 ЗИМ вишнёвого цвета марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM sedan in cherry red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cherry Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_cherry_circulation_256_pieces/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101202-MODEL-CAR.jpg",
+          "sha256": "d5f359808eb9243e2c92953de8e0e36a7ef7c4cac615570182fca1641c41a5f7",
+          "bytes": 62266,
+          "dimensions": [
+            726,
+            484
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_gaz_12_cherry_circulation_256_pieces/",
+          "image_url": "https://model-car.ru/upload/iblock/93c/93cc3e245ca1bf182f186d05bcf9c474.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

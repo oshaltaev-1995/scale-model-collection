@@ -1,0 +1,134 @@
+{
+  "schema": "DIP_THREE_NARROW_IDENTITY_DECISIONS_V1",
+  "at_utc": "2026-11-27T07:19:12.381164+00:00",
+  "status": "THREE_PHYSICAL_RELEASES_SUPPORTED_AT_NARROW_SCOPE_ROOT_ADOPTION_REQUIRED",
+  "rows": [
+    {
+      "comparison_code_key": "165111",
+      "decision": "CREATE_NARROW_PHYSICAL_RELEASE_WITH_FACTORY_ARTICLE_NULL",
+      "display_name_ru": "ПАЗ-651 — штабной автобус, Калуга",
+      "display_name_en": "PAZ-651 — Staff bus, Kaluga",
+      "prototype_model": "PAZ-651",
+      "colour_name": "Olive green",
+      "visible_facts": [
+        "Olive bonneted651-family bus miniature with blank destination boxes and three visible low roof ventilator units",
+        "No roof rack visible in the actual full-size photograph"
+      ],
+      "scope_limits": [
+        "Archive652B is contradicted by actual bonneted body and current retailer651A title",
+        "Publish651-family withoutA/year claim; keep652B raw archival name in provenance"
+      ],
+      "distinct_from": "Already planned165110 is blue-white Ahun–Sochi route finish; independently viewed its actual ADLER photo and this olive Staff finish. Neither photo has a roof rack.",
+      "article_number": null,
+      "evidence": {
+        "source": "MODEL-CAR",
+        "article": "165111",
+        "title": "1:43 Советский автобус \"тип 651А\", «Штабной» г. Калуга – 1970е гг.",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtobus_tip_651a_shtabnoy_g_kaluga_1970e_gg/",
+        "image_url": "https://model-car.ru/upload/iblock/2ed/s0ujy09mea82qel3g6yp9ghpfya6jgw6.jpg",
+        "http_status": 200,
+        "html_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/165111-MODEL-CAR.html",
+        "html_sha256": "3291828b91bc0a4c5d63f847c987b2bbb8ddb1d80791c5232f1d27a2b49c00fc",
+        "html_bytes": 484856,
+        "actual_photo_url": "https://model-car.ru/upload/resize_cache/iblock/488/1020_720_11ff741f1e017fa45fab4d99c0a98eb9e/s12vy23w07704gtwf561znjmrljh9lyi.jpg",
+        "photo_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/165111-MODEL-CAR-actual.jpg",
+        "photo_sha256": "87b709618013cce2e122ef11d7b933153d525d29a35758921eb9cdccc699659d",
+        "photo_bytes": 58108,
+        "photo_dimensions": [
+          1020,
+          720
+        ],
+        "format": "JPEG",
+        "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+      },
+      "photos_viewed_actual": true,
+      "foreign_image_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+    },
+    {
+      "comparison_code_key": "110202",
+      "decision": "CREATE_NARROW_PHYSICAL_RELEASE_WITH_FACTORY_ARTICLE_NULL",
+      "display_name_ru": "ЗИС-102 — кабриолет, серый",
+      "display_name_en": "ZIS-102 — Cabriolet, Grey",
+      "prototype_model": "ZIS-102",
+      "colour_name": "Grey",
+      "visible_facts": [
+        "Grey four-door open tourer miniature with folded black soft top and grey-blue interior",
+        "Running boards, split windshield and side-mounted spare wheels visible"
+      ],
+      "scope_limits": [
+        "Retail title says102A while archive says102; publish102-family withoutA/year claim",
+        "Retailer code110202 remains comparison provenance, not verified factory article"
+      ],
+      "distinct_from": "Already planned110201 is cherry-red open102; this actual grey physical finish is separate. Paint waiver is for illustrations, not release-card merging.",
+      "article_number": null,
+      "evidence": {
+        "source": "MODEL-CAR",
+        "article": "110202",
+        "title": "1:43 Московский автомобиль 102А Фаэтон, серый",
+        "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_102a_faeton_seryy/",
+        "image_url": "https://model-car.ru/upload/iblock/98e/98ea881891d30a0b7651da5745559615.jpg",
+        "http_status": 200,
+        "html_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/110202-MODEL-CAR.html",
+        "html_sha256": "67240b4db325a0760456f269b5d6a89ecb9205db713f76161573bfbd9981eb48",
+        "html_bytes": 484451,
+        "actual_photo_url": "https://model-car.ru/upload/resize_cache/iblock/6f4/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/6f49452699d9da7bb4539b7ec165dbb2.jpg",
+        "photo_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/110202-MODEL-CAR-actual.jpg",
+        "photo_sha256": "69bce2c4341e79acbce6db6bc8526d98d3ea02fcab09b87032a3e5821b14c705",
+        "photo_bytes": 45998,
+        "photo_dimensions": [
+          1020,
+          721
+        ],
+        "format": "JPEG",
+        "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+      },
+      "photos_viewed_actual": true,
+      "foreign_image_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+    },
+    {
+      "comparison_code_key": "221706",
+      "decision": "CREATE_NARROW_PHYSICAL_RELEASE_WITH_FACTORY_ARTICLE_NULL_REQUIRES_ROOT_ADOPTION",
+      "display_name_ru": "Lada Priora 2170 — седан, зелёно-синий металлик",
+      "display_name_en": "Lada Priora 2170 — Sedan, Green-blue metallic",
+      "prototype_model": "Lada Priora 2170",
+      "colour_name": "Green-blue metallic",
+      "visible_facts": [
+        "Actual UNO photo is a stock four-door green-blue metallic sedan with no large rear wing or TMS body kit",
+        "Distinct from source221701 TMS2010 photo with large rear wing and TMS-labelled display base"
+      ],
+      "scope_limits": [
+        "MODEL-CAR221706 photo is wrongly bound blackSC001 TMS; exclude that image/evidence for stock body",
+        "UNO current card explicitly bindsDiPModels/221706/1:43 and stock sedan photo",
+        "No2015/year or exact factory-SKU assertion; only UNO330x260 view inspected"
+      ],
+      "distinct_from": "Other planned stock2170 sedans221707 Papyrus and221708 Black have different physical finishes; TMS221701 is a different equipped body. No second green-blue stock2170 in current sealed plans.",
+      "article_number": null,
+      "evidence": {
+        "source": "UNO",
+        "article": "221706",
+        "title": "1:43 ВАЗ 2170 Седан (2015), зелено-синий мет",
+        "product_url": "https://unomag.ru/221706-volzhskiy-avtomobil-2170-sedan-2015-zeleno-siniy-met",
+        "image_url": "https://unomag.ru/image/cache/data/products/770/ed2/bd1/770ed2bd167f5f39a25bdec4d0ca8c8b-330x260.jpg",
+        "http_status": 200,
+        "html_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/221706-UNO.html",
+        "html_sha256": "cd2a9d5613661323cfd6dc69a28a5a650ad4bd7df5a0509c22559a524bb857c3",
+        "html_bytes": 420276,
+        "actual_photo_url": "https://unomag.ru/image/cache/data/products/770/ed2/bd1/770ed2bd167f5f39a25bdec4d0ca8c8b-330x260.jpg",
+        "photo_path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/narrow-identity-facts-only/221706-UNO-actual.jpg",
+        "photo_sha256": "f35610818b0deeac9fb0289cdab130e9bd5d36c031d60896e895764cfe0fdb6c",
+        "photo_bytes": 51793,
+        "photo_dimensions": [
+          330,
+          260
+        ],
+        "format": "JPEG",
+        "role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+      },
+      "photos_viewed_actual": true,
+      "foreign_image_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION"
+    }
+  ],
+  "production_mutations": false,
+  "generation_calls": 0,
+  "sealed_existing_plans_edited": false
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "DIP_FUTURE_IMAGE_POLICY_ADOPTION_V1",
+  "at_utc": "2026-11-27T07:44:53.945658+00:00",
+  "status": "ROOT_EDITORIAL_FUTURE_GROUPING_ADOPTED_NO_GENERATION",
+  "owner_explicit_policy": "Paint colour may differ in reused base-vehicle illustrations; actual miniature colour/release facts remain unchanged. Physical body/modification/equipment must match.",
+  "root_editorial_interpretation": "Printed graphics/route boards/race numbers and service lettering may be omitted in specifically reviewed physical groups. This is root editorial interpretation of owner colour waiver, not a claim that owner individually named these liveries.",
+  "root_explicitly_adopted_future_print_only_groups": {
+    "GAZ51_KI51_BARE_VAN": [
+      "105104",
+      "105105",
+      "105107",
+      "105109",
+      "105142",
+      "105150",
+      "105189"
+    ],
+    "ZIS_ZIL127_INTERCITY": [
+      "112701",
+      "112702",
+      "112704",
+      "112705",
+      "112706",
+      "112707",
+      "112708"
+    ],
+    "GAZ51_ATSU20_60": [
+      "105130",
+      "105132"
+    ],
+    "GAZ53A_ACU10": [
+      "105330",
+      "105331"
+    ],
+    "PRIORA_WTCC": [
+      "221703",
+      "221704",
+      "221705"
+    ],
+    "KAVZ685M_STANDARD_BUS": [
+      "168506",
+      "168511"
+    ],
+    "PETROVICH4X4": [
+      "220450",
+      "220452"
+    ],
+    "PETROVICH6X6": [
+      "235460",
+      "235461"
+    ],
+    "ZIL130_EARLY_UPPER_HEADLAMPS": [
+      "113001",
+      "113015"
+    ],
+    "ZIL555_EARLY_NO_OVERCAB_SHIELD": [
+      "155501",
+      "155502"
+    ]
+  },
+  "conditions": [
+    "Match actually visible body/glazing/front/equipment, not prototype name alone. Wheel paint waived; wheel geometry not automatically waived.",
+    "Do not omit actual beacons, horns, roofracks, winter radiator covers, foglamps, side rails, high cargo extensions, hose-routing differences or different doors.",
+    "127coach shared job has bounded one-angle-per-release limits. Curtains/interior details are not proved identical; exact badge/route/printed decoration not promised. If future finalmaster makes materially different physical curtain/equipment visible, split rather than assume equivalence.",
+    "Future planning counts are conservative estimates of distinct configurations, not an absolute minimum and not generator-call counts.",
+    "No generation is authorized or started by these planning files."
+  ],
+  "media_plan_separately_frozen": {
+    "file": "media-upload-plan.json",
+    "sha256": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf",
+    "targets": 17,
+    "native_originals": 7
+  },
+  "proof_kind": "CHILD_RECEIPT_OF_ROOT_EXPLICIT_CURRENT_TASK_EDITORIAL_ADOPTION",
+  "production_mutations": false,
+  "generation_calls": 0
+}

@@ -1,0 +1,2172 @@
+{
+  "schema": "DIP_MODELS_PRODUCTION_MUTATION_LEDGER_V1",
+  "state": "ALL_APPROVED_ITEMS_PUBLISHED_PENDING_FINAL_VERIFICATION",
+  "baseline_sha256": "592d584fc4d355516c80891d3affbc234f911d68d3a4cc86de77a54922cf7b22",
+  "manufacturer": {
+    "id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+    "name": "DiP Models",
+    "display_name_ru": "DiP Models",
+    "display_name_en": "DiP Models",
+    "description_ru": "Коллекционные модели DiP Models в масштабе 1:43. Выпуски и исполнения проверяются по доступным каталогам, сведениям дистрибьютора и фотографиям готовых миниатюр.",
+    "description_en": "DiP Models collectible models in 1:43 scale. Releases and variants are checked against available catalogues, distributor information and photographs of finished miniatures.",
+    "website_url": null,
+    "display_order": 901,
+    "is_catalogue_placeholder": true,
+    "status": "published",
+    "created_this_task": false,
+    "description_updated_via_actual_owner_ui": true,
+    "owner_ui_save_status": "Запись каталога сохранена."
+  },
+  "owner_preflight": {
+    "at_utc": "2026-11-27T06:38:41.705Z",
+    "actual_authenticated_owner_browser_GET": true,
+    "all_state_DiP_item_count": 0,
+    "all_state_manufacturer_count": 14,
+    "all_state_DiP_manufacturer_matches": 1,
+    "all_manufacturers_published": true
+  },
+  "logo": {
+    "action": "PRESERVE_EXISTING",
+    "preflight_public_body_sha256": "8b033c178b730bac32096ded880bc7637605d3bee61f67d66791f618f366513e",
+    "dimensions": [
+      960,
+      632
+    ],
+    "uploads": 0
+  },
+  "new_items": [
+    {
+      "candidate_id": "DIP-105142",
+      "comparison_code_key": "105142",
+      "id": "4583fc41-a90a-4064-a25f-f41b9fabb9af",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105357",
+      "comparison_code_key": "105357",
+      "id": "835190f4-f139-4485-a3cc-4736a6da1afa",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-115108",
+      "comparison_code_key": "115108",
+      "id": "4294ee5f-00c3-4309-bb2b-de137cf1e3ac",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141202",
+      "comparison_code_key": "141202",
+      "id": "4c04a69c-fe32-41e9-9f08-d05485503684",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141203",
+      "comparison_code_key": "141203",
+      "id": "6019bfa2-996c-4d82-9399-643fde915bd8",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141211",
+      "comparison_code_key": "141211",
+      "id": "1fc48c7a-68b7-4bfb-89c0-6c4cda0993bf",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141212",
+      "comparison_code_key": "141212",
+      "id": "cf11adba-5e0d-4900-8d11-795808ab3a60",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141214",
+      "comparison_code_key": "141214",
+      "id": "f1f77492-6f14-4027-b705-e7f1e2ba5ba1",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-145024",
+      "comparison_code_key": "145024",
+      "id": "ce44ee6f-2a4a-4a92-a3c6-074e930e2e9b",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-155503",
+      "comparison_code_key": "155503",
+      "id": "225b4395-f851-447a-aa0c-4a70c14716c9",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-165110",
+      "comparison_code_key": "165110",
+      "id": "f1ac7ba6-0289-455f-b9de-06a1b6c329ae",
+      "state": "published",
+      "batch": 1,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101201",
+      "comparison_code_key": "101201",
+      "id": "4e999dd2-84f3-4d63-a609-bff675368c54",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101202",
+      "comparison_code_key": "101202",
+      "id": "5ada0487-1634-474c-a875-45f80c90d0ff",
+      "state": "published",
+      "batch": 2,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105301",
+      "comparison_code_key": "105301",
+      "id": "c7f4c85a-b969-4171-b43e-e22684ee75d1",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105301-1",
+      "comparison_code_key": "105301-1",
+      "id": "87d07ba5-e136-44b7-bbc5-e9222df36b5c",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105302",
+      "comparison_code_key": "105302",
+      "id": "4dbd1edc-b105-427f-b848-81ca0ff0a2af",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105302-1",
+      "comparison_code_key": "105302-1",
+      "id": "33755647-8042-432e-96ea-1bcdad00c19d",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105305",
+      "comparison_code_key": "105305",
+      "id": "aaea5493-e690-4d50-bb0f-7dbe2e131b50",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105318",
+      "comparison_code_key": "105318",
+      "id": "f1606ab2-d85e-4805-81c4-6855a5ab9125",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105323",
+      "comparison_code_key": "105323",
+      "id": "951d7f0d-05a6-4425-956a-ec77094d246a",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105324",
+      "comparison_code_key": "105324",
+      "id": "98667b4f-ed2b-475c-9e34-b968157342aa",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105330",
+      "comparison_code_key": "105330",
+      "id": "fee3bd44-0414-4d23-8075-d12458d46819",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105331",
+      "comparison_code_key": "105331",
+      "id": "0c45c5dc-8ed9-424b-808d-9956984ea2a1",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105334",
+      "comparison_code_key": "105334",
+      "id": "7f0e9b19-46f1-43a1-bfe2-0ad3e5f8705f",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105335",
+      "comparison_code_key": "105335",
+      "id": "215f15c1-6b1c-4394-9ba2-efe2882109f8",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105336",
+      "comparison_code_key": "105336",
+      "id": "143abceb-94bc-4150-9a69-74d6814b3c81",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105337",
+      "comparison_code_key": "105337",
+      "id": "013fb555-6a1e-4b23-999f-9716575a8fc0",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111903",
+      "comparison_code_key": "111903",
+      "id": "f790a53f-ae88-454f-b435-6fda8f113d9d",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111904",
+      "comparison_code_key": "111904",
+      "id": "0b55a036-f03c-41cd-95c1-42724ae10784",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-141215",
+      "comparison_code_key": "141215",
+      "id": "192d4181-b3e4-4253-974c-170295f1731d",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-145033",
+      "comparison_code_key": "145033",
+      "id": "fb1b8d87-31a9-4a36-a0a9-a6ea3f201071",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-145034",
+      "comparison_code_key": "145034",
+      "id": "c7dadc61-c35a-4a98-b835-1098dafeb425",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-145035",
+      "comparison_code_key": "145035",
+      "id": "67d7b0f1-c6c8-40b4-a458-50f2d0104e5a",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-500002A",
+      "comparison_code_key": "500002A",
+      "id": "de906165-7ece-4601-b5aa-fe4d30a0c063",
+      "state": "published",
+      "batch": 3,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-100203",
+      "comparison_code_key": "100203",
+      "id": "61fb70d0-55b7-4a83-b5e8-e066348281e7",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-100311",
+      "comparison_code_key": "100311",
+      "id": "2c5fcfa5-0e66-4c87-b7cd-b180f5bf076c",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-100312",
+      "comparison_code_key": "100312",
+      "id": "f4ff4af8-d1ad-431a-918f-531d12476e09",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101221",
+      "comparison_code_key": "101221",
+      "id": "a6797194-947d-4499-8cd7-3d184e8aee4c",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101230",
+      "comparison_code_key": "101230",
+      "id": "f730d387-c97a-4281-b10e-f3fe91d6d682",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101231",
+      "comparison_code_key": "101231",
+      "id": "9d7e0d2f-0ef3-4ee0-bf76-27399ffa3ea2",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101233",
+      "comparison_code_key": "101233",
+      "id": "9983c372-18bb-4f06-bcee-d351707c8a25",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105101",
+      "comparison_code_key": "105101",
+      "id": "b386427b-7c85-461a-ba40-ea24db0e4d77",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105103",
+      "comparison_code_key": "105103",
+      "id": "f8e38935-6ad4-4430-b0d6-48648b9b6fea",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105104",
+      "comparison_code_key": "105104",
+      "id": "742a42be-a823-4e03-88d8-91a4297bf467",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105105",
+      "comparison_code_key": "105105",
+      "id": "c8807d5a-0ba8-426a-98a3-04703975a6bd",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105106",
+      "comparison_code_key": "105106",
+      "id": "a73b7967-8e04-4419-b4c9-fce8402322aa",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105107",
+      "comparison_code_key": "105107",
+      "id": "0103d6c6-7f07-434c-8f8f-e03a60db3720",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105109",
+      "comparison_code_key": "105109",
+      "id": "bcbeb1be-6aca-4780-839e-3eded8922a43",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105116",
+      "comparison_code_key": "105116",
+      "id": "520d0858-b747-426d-acae-f0cbb290ba2e",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105117",
+      "comparison_code_key": "105117",
+      "id": "857d9130-e831-47db-aad7-38f7e6a63430",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105118",
+      "comparison_code_key": "105118",
+      "id": "dc8a87a9-2fa5-46e5-a7f8-0fd54018c161",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105119",
+      "comparison_code_key": "105119",
+      "id": "b1cde589-2b6f-467b-89e0-1ce6b0f5ba68",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105130",
+      "comparison_code_key": "105130",
+      "id": "5d165f16-d84b-4243-afbc-fb5f4f94fbb6",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105132",
+      "comparison_code_key": "105132",
+      "id": "361979e0-a816-453f-bb11-af2f84dfffb8",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105150",
+      "comparison_code_key": "105150",
+      "id": "2e1c8aa8-6a76-4160-a9bd-671bfb67a4d2",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105170",
+      "comparison_code_key": "105170",
+      "id": "7e475594-b4c7-401c-ad99-1e751f221fab",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105173",
+      "comparison_code_key": "105173",
+      "id": "0c8e4c21-f20d-4b6e-b9cd-61d7f89074d8",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105189",
+      "comparison_code_key": "105189",
+      "id": "5ac70709-3d14-4451-85c1-2e9368550bac",
+      "state": "published",
+      "batch": 4,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105303",
+      "comparison_code_key": "105303",
+      "id": "967aabed-b825-47e0-8591-1caad278e622",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105311",
+      "comparison_code_key": "105311",
+      "id": "f1d26cbe-0654-46ca-a7e9-b31997482a52",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105312",
+      "comparison_code_key": "105312",
+      "id": "07a93b5e-3b27-4a69-a208-6769f2487d8d",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105313",
+      "comparison_code_key": "105313",
+      "id": "a07c23cf-3175-49df-bc8b-3b05b61ab2db",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105321",
+      "comparison_code_key": "105321",
+      "id": "dc24b2c7-bb1d-44f6-b3c4-2929ecb4062a",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105322",
+      "comparison_code_key": "105322",
+      "id": "3dee2cd9-658a-4799-8c0c-722b5fd14c97",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105353",
+      "comparison_code_key": "105353",
+      "id": "78c0838b-5adc-45c9-81c1-3500e7bbfd7e",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105354",
+      "comparison_code_key": "105354",
+      "id": "aa24fc94-c9a7-4a70-9566-db0bf7e59ff7",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105355",
+      "comparison_code_key": "105355",
+      "id": "34bc5016-78a2-4a67-8656-bdc35d66c0a1",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105356",
+      "comparison_code_key": "105356",
+      "id": "ce5205f9-ff3f-447d-87a4-b2de77c41beb",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-106302",
+      "comparison_code_key": "106302",
+      "id": "b3dcd6d9-f29d-458a-b95f-0c5e7d9f5e4d",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-106303",
+      "comparison_code_key": "106303",
+      "id": "59233fd6-f7c6-49f3-af7d-57371b76ea12",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-106304",
+      "comparison_code_key": "106304",
+      "id": "023a22f2-c013-4271-a76b-be6c614ced46",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-106401",
+      "comparison_code_key": "106401",
+      "id": "5e018d96-46fa-4904-9019-0ddfda38890a",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-109303",
+      "comparison_code_key": "109303",
+      "id": "2b33ca0e-3c2e-47d3-9001-9fbd385eb1c7",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-109304",
+      "comparison_code_key": "109304",
+      "id": "15fd989e-9304-4d30-a305-627bab10e59e",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110103",
+      "comparison_code_key": "110103",
+      "id": "193aed56-8ee1-429d-aee3-8ecfbbf8351f",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110104",
+      "comparison_code_key": "110104",
+      "id": "819b6c55-e706-481a-8173-51b072c978f4",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110105",
+      "comparison_code_key": "110105",
+      "id": "020c185a-822d-4fbf-b556-4f7f658a9650",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110106",
+      "comparison_code_key": "110106",
+      "id": "23a813fd-8c18-4e85-8578-6763d8a143ae",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110107",
+      "comparison_code_key": "110107",
+      "id": "e9a6de1c-443e-43c7-89e5-966e2f2474b5",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110201",
+      "comparison_code_key": "110201",
+      "id": "5c0d9f6c-8c54-455d-9dad-0d8559ddaf4c",
+      "state": "published",
+      "batch": 5,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110203",
+      "comparison_code_key": "110203",
+      "id": "88c51312-a93e-4fd7-b13f-3b5c0b1a1574",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111002",
+      "comparison_code_key": "111002",
+      "id": "a4ddf8bc-cbf1-43ec-af93-86e3b31720db",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111030",
+      "comparison_code_key": "111030",
+      "id": "aea0ab09-dfad-436e-8c6d-f300a53fe7f1",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111032",
+      "comparison_code_key": "111032",
+      "id": "0bf8f4ce-404b-4e18-a72f-324c0cc022d8",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111035",
+      "comparison_code_key": "111035",
+      "id": "8309c0ee-5f2b-4af7-8cac-77c260cfcaba",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111036",
+      "comparison_code_key": "111036",
+      "id": "a57655ce-f0d6-4228-b7d5-c44ed4e30705",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111201",
+      "comparison_code_key": "111201",
+      "id": "c554d0cf-2e31-44c5-9d9c-41b50e6c016c",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111202",
+      "comparison_code_key": "111202",
+      "id": "55e3f16d-dda3-4adf-87d8-7f83b14a1787",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111205",
+      "comparison_code_key": "111205",
+      "id": "b4fec102-83ab-40c8-a42c-05a3f72bbe21",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111213",
+      "comparison_code_key": "111213",
+      "id": "fb19db36-4370-4f6a-885e-4c8fdc583d22",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111214",
+      "comparison_code_key": "111214",
+      "id": "cf9f367a-670a-4628-a142-7925edc085d0",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112701",
+      "comparison_code_key": "112701",
+      "id": "f96ef3f7-d945-47bd-bd5a-b89913310a69",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112702",
+      "comparison_code_key": "112702",
+      "id": "013f5d5d-b9e6-4b9e-9aa2-441731e58838",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112704",
+      "comparison_code_key": "112704",
+      "id": "17682cf2-d7c5-4cb4-9ea3-8aa5a317c75e",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112705",
+      "comparison_code_key": "112705",
+      "id": "6a43eeb2-fb9b-422c-b5aa-377a173a981f",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112706",
+      "comparison_code_key": "112706",
+      "id": "df08749a-7d2b-420b-aa01-b7bb74ca5ece",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112707",
+      "comparison_code_key": "112707",
+      "id": "8a57aade-3bff-473d-86b0-dccfa5d50cda",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113014",
+      "comparison_code_key": "113014",
+      "id": "5d190c66-039d-4cf6-8262-7256ae60d746",
+      "state": "published",
+      "batch": 6,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113015",
+      "comparison_code_key": "113015",
+      "id": "82bb0e3a-9847-40d8-a793-5145c0ebec7c",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113016",
+      "comparison_code_key": "113016",
+      "id": "68fe30b7-ae00-4f93-8b69-fa5ebca69730",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113017",
+      "comparison_code_key": "113017",
+      "id": "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113018",
+      "comparison_code_key": "113018",
+      "id": "77ba7299-7bb9-4b12-b103-5f4eb46d7ec5",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113019",
+      "comparison_code_key": "113019",
+      "id": "148f6be1-e71c-46ae-b80b-3daa349d8b2c",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113020",
+      "comparison_code_key": "113020",
+      "id": "ba024ed2-e70c-4fa5-966c-e2e9a7ae4021",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113053",
+      "comparison_code_key": "113053",
+      "id": "3549dda6-219d-4169-a513-b79f39c896a7",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-113067",
+      "comparison_code_key": "113067",
+      "id": "4b508693-ab24-48af-954d-61f92a7f4f8c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115101",
+      "comparison_code_key": "115101",
+      "id": "65961567-8afc-4d33-b145-126ba59a9054",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115102",
+      "comparison_code_key": "115102",
+      "id": "d494eef7-c12c-4e2c-a541-beeaea1e02a6",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115104",
+      "comparison_code_key": "115104",
+      "id": "5594d885-fea6-4b3b-9ff2-e998483a9317",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115109",
+      "comparison_code_key": "115109",
+      "id": "0797ec32-59a4-4bfa-838d-c1b5e957aa9a",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115110",
+      "comparison_code_key": "115110",
+      "id": "753df5f3-4cfa-4385-8085-a1f04eca005d",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145001",
+      "comparison_code_key": "145001",
+      "id": "3f47f167-3bcf-4fc3-beb6-f9cad8e6ba7b",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145002",
+      "comparison_code_key": "145002",
+      "id": "47b14bf9-569b-4529-a413-736e5d6baefd",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145003",
+      "comparison_code_key": "145003",
+      "id": "74af914b-e2da-4f95-a42c-996a47139dd1",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145004",
+      "comparison_code_key": "145004",
+      "id": "d1c5496f-54be-4515-a530-38a906fe694d",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145005",
+      "comparison_code_key": "145005",
+      "id": "6d865a5c-6a83-47fb-ba31-3734deb8cb68",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145006",
+      "comparison_code_key": "145006",
+      "id": "36952abf-817a-46ea-a248-23119124390e",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145007",
+      "comparison_code_key": "145007",
+      "id": "7fbc8059-4c19-44ee-a916-54bc6516fb3c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145011",
+      "comparison_code_key": "145011",
+      "id": "2674475b-abf1-4ee7-a804-095643a62285",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145021",
+      "comparison_code_key": "145021",
+      "id": "7b216982-e709-418e-ad75-cf04c7480745",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145022",
+      "comparison_code_key": "145022",
+      "id": "d26d35e1-0456-4cc4-832a-fc66551935b6",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145023",
+      "comparison_code_key": "145023",
+      "id": "94b9c1d8-4be8-48af-865a-79582dbb29d2",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145025",
+      "comparison_code_key": "145025",
+      "id": "b0547d07-183e-49b2-9a52-569777157813",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145031",
+      "comparison_code_key": "145031",
+      "id": "2fb385d0-c015-4665-9721-8ea75a9e519c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145032",
+      "comparison_code_key": "145032",
+      "id": "0d013ebf-de90-4ed5-89d0-88b7745442b9",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155501",
+      "comparison_code_key": "155501",
+      "id": "a41cb843-2263-4aa0-8f34-ade6b4896c18",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155502",
+      "comparison_code_key": "155502",
+      "id": "0553bea3-6cf6-4916-a8c6-3fe5d10d2682",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155504",
+      "comparison_code_key": "155504",
+      "id": "d001aa59-0c7c-40a4-a0fc-067cf00ea476",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-155505",
+      "comparison_code_key": "155505",
+      "id": "9a0ee4a4-9e28-40fc-9067-8c6c386b351b",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165104",
+      "comparison_code_key": "165104",
+      "id": "3f5647cd-2a4e-4c63-b298-daf26cf600b0",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165105",
+      "comparison_code_key": "165105",
+      "id": "502ba34d-6792-4cf3-9731-7bf37e268350",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165106",
+      "comparison_code_key": "165106",
+      "id": "c06436b4-facc-4ce4-80e2-b19b5f8179f7",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-165107",
+      "comparison_code_key": "165107",
+      "id": "4c273ed1-6ea1-46f4-becd-0a5ffd2358cb",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168506",
+      "comparison_code_key": "168506",
+      "id": "3cec18a0-a36a-4e88-96b2-8eb26a76ad9a",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168510",
+      "comparison_code_key": "168510",
+      "id": "43457a52-73aa-4ab4-8897-84795f2cba1a",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-168511",
+      "comparison_code_key": "168511",
+      "id": "fb6393b8-dc67-4729-9a82-9aa54f7d920b",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190001",
+      "comparison_code_key": "190001",
+      "id": "581e29a5-67f2-467a-88fa-716c631434c5",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190501",
+      "comparison_code_key": "190501",
+      "id": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190502",
+      "comparison_code_key": "190502",
+      "id": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-190511",
+      "comparison_code_key": "190511",
+      "id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196501",
+      "comparison_code_key": "196501",
+      "id": "c7c17316-ebef-485b-b6b5-0007a2ba2dde",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196502",
+      "comparison_code_key": "196502",
+      "id": "fa94dcc9-e790-4ecd-b1ff-0b3441f5c0f9",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196503",
+      "comparison_code_key": "196503",
+      "id": "03a83b75-c7ec-412b-9e8e-1f532e0491e4",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196505",
+      "comparison_code_key": "196505",
+      "id": "0905aa24-3ac1-4445-9baf-e91e60a69d75",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-196506",
+      "comparison_code_key": "196506",
+      "id": "8aab0a18-1702-4d99-81db-36c73c7f4044",
+      "state": "published",
+      "batch": 10,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-220450",
+      "comparison_code_key": "220450",
+      "id": "1ff5f0a8-7040-4ee9-9c41-b1fbcf67a3c6",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-220452",
+      "comparison_code_key": "220452",
+      "id": "14458a0c-bd21-4156-bcad-7cddc86d3dd9",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221701",
+      "comparison_code_key": "221701",
+      "id": "cad9b801-9141-4580-b75f-8c9fa65d579c",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221702",
+      "comparison_code_key": "221702",
+      "id": "387d2c43-2d35-47e6-a103-d280d6b5da72",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221703",
+      "comparison_code_key": "221703",
+      "id": "23e17a21-22d5-4699-aa02-fd1c769ccdbb",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221704",
+      "comparison_code_key": "221704",
+      "id": "a9f4ea80-8a2d-40b2-8c1c-1f6f486818e8",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221705",
+      "comparison_code_key": "221705",
+      "id": "037725ec-abf6-4379-b398-b0de978c8b0e",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221707",
+      "comparison_code_key": "221707",
+      "id": "86d26f1d-4990-4c0b-baa8-033531d3e6d2",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221708",
+      "comparison_code_key": "221708",
+      "id": "abe2e3a9-6a8e-413b-acba-ef69bec222c7",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221711",
+      "comparison_code_key": "221711",
+      "id": "75b295f0-0822-4dcd-ae22-ae5937f781a7",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221712",
+      "comparison_code_key": "221712",
+      "id": "4ed379cc-ef93-4ccc-9981-e39ed35bd5ab",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221713",
+      "comparison_code_key": "221713",
+      "id": "b5346dcf-78fa-47b6-99d0-5d45cff397b0",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221721",
+      "comparison_code_key": "221721",
+      "id": "cd745dbf-c588-4215-b36f-d0fed19cc5e8",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221722",
+      "comparison_code_key": "221722",
+      "id": "263cb256-e6ff-42e1-b472-94e374e5da3e",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221723",
+      "comparison_code_key": "221723",
+      "id": "d90ce9c9-c960-4052-bfb1-6e03d040064c",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221901",
+      "comparison_code_key": "221901",
+      "id": "289157d0-9781-4436-8ff5-95a6eae92aed",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221902",
+      "comparison_code_key": "221902",
+      "id": "e7ece8fe-e3df-45aa-b381-218fb46a9334",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221903",
+      "comparison_code_key": "221903",
+      "id": "44e02093-f900-4a53-8b4a-7172c8c3655e",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221904",
+      "comparison_code_key": "221904",
+      "id": "b27fe4ac-1e28-4713-9b18-2571e5a74bfe",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221905",
+      "comparison_code_key": "221905",
+      "id": "191bfc71-88fb-45cc-9b2b-321d57fb880d",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221911",
+      "comparison_code_key": "221911",
+      "id": "39c26c00-056f-4803-b389-ea203320916b",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221912",
+      "comparison_code_key": "221912",
+      "id": "65ca8a82-25cf-4569-9ea6-4047a648ea03",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-221913",
+      "comparison_code_key": "221913",
+      "id": "76805ba5-0861-47d0-84a5-a3b707dbc0fd",
+      "state": "published",
+      "batch": 11,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-229061",
+      "comparison_code_key": "229061",
+      "id": "ae4b1877-cef5-40ce-871e-850db6208bca",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231631",
+      "comparison_code_key": "231631",
+      "id": "999d81bc-5e51-4077-bcbe-e49693b4df8b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231632",
+      "comparison_code_key": "231632",
+      "id": "a4d9e55c-9ce7-45d7-b086-5a752f7101cd",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231635",
+      "comparison_code_key": "231635",
+      "id": "9b94727d-3c15-4086-a94f-6f15f285ff53",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231637",
+      "comparison_code_key": "231637",
+      "id": "087d5b98-91ab-4385-9db7-e26d5acce771",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-232702",
+      "comparison_code_key": "232702",
+      "id": "398e851e-ccf1-4a08-bee4-a28b51c4705b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-235460",
+      "comparison_code_key": "235460",
+      "id": "20ba68c7-e0fe-4ce3-a2b5-943409429e32",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-235461",
+      "comparison_code_key": "235461",
+      "id": "c4e1003b-472e-44fd-aa73-97ca9e1d04af",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-241020",
+      "comparison_code_key": "241020",
+      "id": "66b0901b-2490-4b3b-850d-6cff601adbb1",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307203",
+      "comparison_code_key": "307203",
+      "id": "2e6674b3-4fdd-4614-bc24-81f70f866a5c",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307204",
+      "comparison_code_key": "307204",
+      "id": "0e78c612-8d1c-4e15-aa26-7e15fefeb7da",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307206",
+      "comparison_code_key": "307206",
+      "id": "0be5d2cd-97c0-45de-bc97-7b94e94c6282",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412412",
+      "comparison_code_key": "412412",
+      "id": "ead4c0c3-7a4d-4e5f-8c42-855d70a1ca90",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412413",
+      "comparison_code_key": "412413",
+      "id": "9e04665b-528d-4d12-8e33-61a74976baa4",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412414",
+      "comparison_code_key": "412414",
+      "id": "dbfcdd20-bee7-4dca-89cf-dbd687648c0b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-113021",
+      "comparison_code_key": "113021",
+      "id": "8c2eaac7-a0c2-4a7b-9ce3-2708614b86b2",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113022",
+      "comparison_code_key": "113022",
+      "id": "bf6ab003-45c5-4c17-ad1a-5978e9f1e47d",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113023",
+      "comparison_code_key": "113023",
+      "id": "7fea9988-5c45-42e2-8399-8b00d6cfe73b",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113024",
+      "comparison_code_key": "113024",
+      "id": "f9f1de14-b775-4352-97ea-6794289bcf2e",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113025",
+      "comparison_code_key": "113025",
+      "id": "5618a0bf-868d-4b93-af1f-31750f4a352c",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113026",
+      "comparison_code_key": "113026",
+      "id": "10cca456-705c-4f85-a78a-1b795f700166",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113027",
+      "comparison_code_key": "113027",
+      "id": "a4c7ffdc-f89e-4c79-b246-8bcd1176448b",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113028",
+      "comparison_code_key": "113028",
+      "id": "e37b0c1a-25fc-4b1c-8ce6-5e0052a91045",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113029",
+      "comparison_code_key": "113029",
+      "id": "3b9582bb-e6fc-4609-a24a-7006150b8ff7",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113041",
+      "comparison_code_key": "113041",
+      "id": "9fef60f7-0c4d-49ec-92ca-b724d3104183",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113042",
+      "comparison_code_key": "113042",
+      "id": "a83ada8c-45a1-473d-9454-94eea3802e26",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113043",
+      "comparison_code_key": "113043",
+      "id": "d02c9a16-3db8-48c9-a75a-e25fbbd34503",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113044",
+      "comparison_code_key": "113044",
+      "id": "6e782a09-59e7-4639-92ea-04b215646c55",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113045",
+      "comparison_code_key": "113045",
+      "id": "193fef1d-065d-4550-aed8-8bb12eca1a1d",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113047",
+      "comparison_code_key": "113047",
+      "id": "9e21e7c2-8958-4ef0-b67a-02cc0e732802",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113050",
+      "comparison_code_key": "113050",
+      "id": "2dd4d74d-3735-4c41-84e6-d5b9b3f90223",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113052",
+      "comparison_code_key": "113052",
+      "id": "38eb1751-01e6-4444-89d7-941f87a615a2",
+      "state": "published",
+      "batch": 7,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113040",
+      "comparison_code_key": "113040",
+      "id": "d36e603c-2ae9-4c38-845e-91ef8482b688",
+      "state": "published",
+      "batch": 8,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101203",
+      "comparison_code_key": "101203",
+      "id": "7d4fb061-94d4-43cd-b4d7-52c9c3ccbe57",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101204",
+      "comparison_code_key": "101204",
+      "id": "8f7d83c8-28a5-40af-9342-4002ebd904ef",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101205",
+      "comparison_code_key": "101205",
+      "id": "3266d79f-da56-4ab9-9e0e-f3f8e03f8182",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101206",
+      "comparison_code_key": "101206",
+      "id": "3c091d13-2554-4d4c-bbb8-bfee346d8ea3",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101207",
+      "comparison_code_key": "101207",
+      "id": "2a8477e5-1cd1-4db4-9226-4349c28ceab4",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-101208",
+      "comparison_code_key": "101208",
+      "id": "88c4bc7a-d682-4ba8-aff2-2fca95bcabc2",
+      "state": "published",
+      "batch": 90,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113013",
+      "comparison_code_key": "113013",
+      "id": "65305f1b-4b97-47e8-84d3-78c6649ab615",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111024",
+      "comparison_code_key": "111024",
+      "id": "07f5d98c-9e36-4b7e-8701-e4e309c45f54",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110101",
+      "comparison_code_key": "110101",
+      "id": "5e59dc17-8642-4ea0-8712-ea91a59373c3",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-243271",
+      "comparison_code_key": "243271",
+      "id": "964cf1c2-b87d-46c9-a161-8b9fd56837ae",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-243273",
+      "comparison_code_key": "243273",
+      "id": "3047b164-ec8d-4a3a-ab42-1e20df29e51c",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105350",
+      "comparison_code_key": "105350",
+      "id": "390b521b-e2ad-4360-841f-1d446585d2c2",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-105307",
+      "comparison_code_key": "105307",
+      "id": "95297915-9331-4c23-a95a-9d6f439a99a0",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113004",
+      "comparison_code_key": "113004",
+      "id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113003",
+      "comparison_code_key": "113003",
+      "id": "92f95c3b-9eb0-4099-9be9-e0069ffa2241",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113002",
+      "comparison_code_key": "113002",
+      "id": "1d813f9f-6343-4c4d-a15c-6a2be8082e16",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-113001",
+      "comparison_code_key": "113001",
+      "id": "0d9142e0-57c8-44f1-9f3b-049db602b2de",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-111033",
+      "comparison_code_key": "111033",
+      "id": "337d9e6f-bc4e-41d0-9696-e028121149cd",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-115001",
+      "comparison_code_key": "115001",
+      "id": "55e5c55d-cad8-4684-9242-e90f4d58e075",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-112708",
+      "comparison_code_key": "112708",
+      "id": "816cf0b1-7a32-4c40-8395-7e39ea95754a",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-243274",
+      "comparison_code_key": "243274",
+      "id": "8bfa363c-b7c1-40e4-817d-44f59740d72a",
+      "state": "published",
+      "batch": 91,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-110202",
+      "comparison_code_key": "110202",
+      "id": "327abc6f-0c27-4c63-9332-5884908e301a",
+      "state": "published",
+      "batch": 92,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-165111",
+      "comparison_code_key": "165111",
+      "id": "a732a1d6-a8c7-4abc-9f7d-3a2ff9183581",
+      "state": "published",
+      "batch": 92,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    },
+    {
+      "candidate_id": "DIP-221706",
+      "comparison_code_key": "221706",
+      "id": "f2e186a6-554a-4674-ab1b-5d87f5093fca",
+      "state": "published",
+      "batch": 92,
+      "witness": "actual_root_Chrome_Owner_UI_create_UUID_and_publication_status"
+    }
+  ],
+  "media": {
+    "101202": {
+      "article": "101202",
+      "target_item_id": "5ada0487-1634-474c-a875-45f80c90d0ff",
+      "media_id": "c1607cd8-3fd4-5ce0-ab59-9eb849f9e864",
+      "state": "published",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "selection_fingerprint": "a101c65b0c3c123262952ab1a51a81cbc8705e0218b662133721aae517567d53",
+      "publication_fingerprint": "6c693a4d55909cae9865b36fdcaab5fe36856e62f992d0d3bf9bc03c02397625",
+      "actual_owner_original_sha_witness": true,
+      "approved_media_batch": 1
+    },
+    "101201": {
+      "article": "101201",
+      "target_item_id": "4e999dd2-84f3-4d63-a609-bff675368c54",
+      "media_id": "456f80cd-af7e-5b93-855e-6686dbcc0d01",
+      "state": "published",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "selection_fingerprint": "624ee5eb423bfe9869fbb44e40cc42e46cb56dbcb6ceb54b197eb48adb9bd8b5",
+      "publication_fingerprint": "ba1007a8dd9f6011c8d08edc7531b2211cf08f90485a6316665b376434a53c0f",
+      "actual_owner_original_sha_witness": true,
+      "approved_media_batch": 1
+    },
+    "190501": {
+      "article": "190501",
+      "target_item_id": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "source_item_id": "8182e519-9068-489d-86b1-7379d5c43421",
+      "source_media_id": "d2d16ef3-15fb-5fac-a906-b42a398cb3f3",
+      "source_original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "state": "published",
+      "media_id": "e892e0c5-daf1-5762-a5bf-d0c625d48cca",
+      "selection_fingerprint": "37f02fa1523992b3328991bed38a8625c7f8bac4348637e911d844314e8ef5a0",
+      "publication_fingerprint": "850833f6ea9be07a17e01ea9b76d19c892975b57d7ac8b269b8ab8d37506c9bb",
+      "original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "actual_owner_original_sha_witness": true
+    },
+    "190502": {
+      "article": "190502",
+      "target_item_id": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "source_item_id": "8182e519-9068-489d-86b1-7379d5c43421",
+      "source_media_id": "d2d16ef3-15fb-5fac-a906-b42a398cb3f3",
+      "source_original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "state": "published",
+      "media_id": "f8e5bf82-a839-5076-a005-0e89d5ea8835",
+      "selection_fingerprint": "c252e141202607c1f8228e5a50d0b745ea3bf94ee2f8f91c6744fb7ba5c34425",
+      "publication_fingerprint": "0ec4af0d374e9b76c2403383c5e241819f617402daba855dd50f977ac0075c1b",
+      "original_sha256": "6c6e952cf7364c1761e466648061c6b734781147c7e44a217cae762d79129414",
+      "actual_owner_original_sha_witness": true
+    },
+    "190511": {
+      "article": "190511",
+      "target_item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "source_item_id": "ec9fe383-5d5d-4465-af23-a43c74d414eb",
+      "source_media_id": "ac08217b-51b4-5a3b-8290-02f03c69f82e",
+      "source_original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "state": "published",
+      "media_id": "2fea6e43-8e5a-5c66-b641-58c1dae49c27",
+      "selection_fingerprint": "84adbc4b658abd173a6ee78334593419fbcc25f9dce7bedeaaa8a2890b8ed7b2",
+      "publication_fingerprint": "056ff455aec5f9a12f535ef141e1aa7fb09a936aa23919ed5fa0128209a06fe5",
+      "original_sha256": "5581bb86f8b3e066852837430caca5bf5f6380154f721205760a8a010b76c6c9",
+      "actual_owner_original_sha_witness": true
+    },
+    "196501": {
+      "article": "196501",
+      "target_item_id": "c7c17316-ebef-485b-b6b5-0007a2ba2dde",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "state": "published",
+      "media_id": "44879d0f-8911-5cb5-9fb3-7b6e5ecccd71",
+      "selection_fingerprint": "e25e5c9654b73397eb83c10df463e4e04aedab56f2ec7bb7a9e22b43f04ec5b1",
+      "publication_fingerprint": "e391e0430c8822394ffa7096c06a51ae5e5cb988f249bd1cbc94175e2c8d53e1",
+      "original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "actual_owner_original_sha_witness": true
+    },
+    "196502": {
+      "article": "196502",
+      "target_item_id": "fa94dcc9-e790-4ecd-b1ff-0b3441f5c0f9",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "state": "published",
+      "media_id": "edfccc2f-e332-5919-aaf3-ca07cd659d9c",
+      "selection_fingerprint": "131c26b605ae3b3c265ee3c9506e5965004d4ee1a520caa08951be1413c82640",
+      "publication_fingerprint": "248272b7f9b8039e3bd3a25b6edb0470313f4dc2dbb5580b6f37bb3e3d61c834",
+      "original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "actual_owner_original_sha_witness": true
+    },
+    "196503": {
+      "article": "196503",
+      "target_item_id": "03a83b75-c7ec-412b-9e8e-1f532e0491e4",
+      "source_item_id": "10987c7d-4a24-4606-a711-748bd95d6a6f",
+      "source_media_id": "c7baa2e0-3f51-529a-a89b-1da45ceddd51",
+      "source_original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "state": "published",
+      "media_id": "6bd5fccd-6795-5772-99f3-2be45335a89f",
+      "selection_fingerprint": "3982c41d16667be750e74ea4ca3b8602359f12078ac2e5cb35b9ba6669eb8021",
+      "publication_fingerprint": "4201e6432210f4b73975bd4c22e3b013d7bc837b85ada6d643e9bbfb76e3ac99",
+      "original_sha256": "a3ab8d4c3de5458e56d554d1230269d15b311d5946c3070d4a0a359dd690bd61",
+      "actual_owner_original_sha_witness": true
+    },
+    "101203": {
+      "article": "101203",
+      "target_item_id": "7d4fb061-94d4-43cd-b4d7-52c9c3ccbe57",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "state": "published",
+      "media_id": "770347f1-8bfb-56b3-a88d-6dd58f303c28",
+      "selection_fingerprint": "569d3b2ea39f4ad75ed3386b6e1af56672cc17b7ca5ffb3922db3ea7ef118cb9",
+      "publication_fingerprint": "97fc7400a02d9c700975024a473c364771ec9611f22eee3381e9ad04179b6c8e",
+      "original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "actual_owner_original_sha_witness": true
+    },
+    "101206": {
+      "article": "101206",
+      "target_item_id": "3c091d13-2554-4d4c-bbb8-bfee346d8ea3",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "state": "published",
+      "media_id": "5a401673-1263-5894-84a6-c5fc5b18b979",
+      "selection_fingerprint": "b322f41fc54feb6b567d3d45bf4f5fff539a9312d7e587944b6c97b132115f7d",
+      "publication_fingerprint": "7d7ea4594dbee0bc2bf9d80fa4cd3fe349739d01e39c6c6c4801b266a187b519",
+      "original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "actual_owner_original_sha_witness": true
+    },
+    "101207": {
+      "article": "101207",
+      "target_item_id": "2a8477e5-1cd1-4db4-9226-4349c28ceab4",
+      "source_item_id": "245ffac2-6320-45af-a9c5-535d692edfc8",
+      "source_media_id": "ea7ab0d3-b686-5d4d-89a5-a585ac2036d5",
+      "source_original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "state": "published",
+      "media_id": "669a8e25-f55f-5a37-a1a7-b960b81f4568",
+      "selection_fingerprint": "12a970cb0d94b7c5915346e986f84e8446300709155631d4d211ecfccfeb51aa",
+      "publication_fingerprint": "afb1596c08afa17c9c98350c58ed2f24090cb4d85e85b8855a5f9ca04ee59017",
+      "original_sha256": "98027d3dec3dab5485863690c2f63eeafa4c800ae24c859dadfbd4a4e8c2b291",
+      "actual_owner_original_sha_witness": true
+    },
+    "111002": {
+      "article": "111002",
+      "target_item_id": "a4ddf8bc-cbf1-43ec-af93-86e3b31720db",
+      "source_item_id": "f3ebbc9c-3d4c-4377-9959-f677c18a9046",
+      "source_media_id": "e7b7ac94-5363-5cfd-bb80-8a37d6b1350a",
+      "source_original_sha256": "3c6ae3167e296746828cda6ab1b6f75b6bb6cd257c7d39527b270504cfae07ed",
+      "state": "published",
+      "media_id": "717fda0d-25c5-5729-91c0-21c595910305",
+      "selection_fingerprint": "a6ab4f8c73b872cd7d06c871e6a5bda18ef2693529d3b33048641dd9da67e273",
+      "publication_fingerprint": "23613ce7ca2cad6a23470f4b02c9ccfc495b8fb4514afdf82181ec0dc4b4e903",
+      "original_sha256": "3c6ae3167e296746828cda6ab1b6f75b6bb6cd257c7d39527b270504cfae07ed",
+      "actual_owner_original_sha_witness": true
+    },
+    "105301": {
+      "article": "105301",
+      "target_item_id": "c7f4c85a-b969-4171-b43e-e22684ee75d1",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "state": "published",
+      "media_id": "0bbb60b1-a9a9-5a0f-b482-cfcc9947b8b1",
+      "selection_fingerprint": "5b04c0d6892d092532bc30694d02cd268959a64ff8bd1df59b0a7a922e683bd9",
+      "publication_fingerprint": "bdaf68e7e27926e4695bb179f7785708603ce8fbc46c258d23f376d1307c904d",
+      "original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "actual_owner_original_sha_witness": true
+    },
+    "105301-1": {
+      "article": "105301-1",
+      "target_item_id": "87d07ba5-e136-44b7-bbc5-e9222df36b5c",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "state": "published",
+      "media_id": "7ab14a35-32d3-5108-84bf-0745ecb535de",
+      "selection_fingerprint": "65862e85525129ed4fc413a4df169a27ee6b95915647695e0daf7657b31a69fb",
+      "publication_fingerprint": "8fe8b1288af408104bb69de63f8105dc60021462f36033f3be5ac0dda6a064cc",
+      "original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "actual_owner_original_sha_witness": true
+    },
+    "105302": {
+      "article": "105302",
+      "target_item_id": "4dbd1edc-b105-427f-b848-81ca0ff0a2af",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "state": "published",
+      "media_id": "506c98cb-4175-53ee-b7e7-277684c429d1",
+      "selection_fingerprint": "be697aca47bfbcde27ac83b2eee0a2f0aed443005687f998f89071ecb393c2a7",
+      "publication_fingerprint": "8fec84da4d5a9ff65005ff07d48129861df6f8c5b6236cc1e8a12fc12559e83e",
+      "original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "actual_owner_original_sha_witness": true
+    },
+    "105302-1": {
+      "article": "105302-1",
+      "target_item_id": "33755647-8042-432e-96ea-1bcdad00c19d",
+      "source_item_id": "75389b3a-989e-49d9-93fb-fef04fd4b34a",
+      "source_media_id": "0bc5bb8b-13e6-55ab-8702-7a6f6c6f7723",
+      "source_original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "state": "published",
+      "media_id": "c4057753-dc8c-5318-b070-9a7c3cce127d",
+      "selection_fingerprint": "fa2f75c7f0644e05509aae82b2fa3e731cb4f1cdb8c1a873dbb0f74c4759afcf",
+      "publication_fingerprint": "67e5305d71a81b89746eed08c74491fc6c7766e57c7eaf1b8c9d3d3763b1760c",
+      "original_sha256": "bc35808cc51d3c2c7b46155d6e1506faedf325ccfac438635ac3c2ac77591a9d",
+      "actual_owner_original_sha_witness": true
+    },
+    "113017": {
+      "article": "113017",
+      "target_item_id": "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+      "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+      "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+      "source_original_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "state": "published",
+      "media_id": "6671ee3b-7299-5953-a8d5-7e9e3f12d758",
+      "selection_fingerprint": "81f0837b12ccc1f2cc32186032004fb71f79004e30d381d08e26474c89652683",
+      "publication_fingerprint": "1d0b6388039f61da590094869664af2f5cc4784b70d86c8dc0c558870d31a22c",
+      "original_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "actual_owner_original_sha_witness": true
+    }
+  },
+  "generation_calls": 0,
+  "code_deployment": false,
+  "direct_database_mutation": false,
+  "publication_scope_sealed": true,
+  "delegated_UI_evidence": {
+    "batches": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "actual_cards": 79,
+    "readback_file": "owner-readback-delegated-batches09-to12.json",
+    "readback_sha256": "67fcbd61b06110e31254e393e2762e252cd8582cf2f983dc67f881d10cf72056",
+    "independent_sealed_plan_projection_sha256": "8f2dbc519ae19a3a4689ac76642cf361b8e81544ffc58fbc74236ed239faaf88",
+    "dedicated_browser_tab_id": "575504881",
+    "own_tab_closed_after_verification": true
+  },
+  "approved_item_count": 225,
+  "publication_batches": [
+    {
+      "filename": "publication-plan-batch-01.json",
+      "sha256": "4b32ad0e77b9fa7bdd5ab91dba8c1e08e745b6a71f776b26e87e10077623f667",
+      "count": 11
+    },
+    {
+      "filename": "publication-plan-batch-02.json",
+      "sha256": "d3736111f899d36c98b553c330ee36cad347e975d43e09d5926da5020d2c0dc8",
+      "count": 2
+    },
+    {
+      "filename": "publication-plan-batch-03.json",
+      "sha256": "ff0e4f67a2421ee31cd53d965fc851efe76b89a8c26ebffdd70882286a324b9f",
+      "count": 21
+    },
+    {
+      "filename": "publication-plan-batch-04.json",
+      "sha256": "3b38ab125fc8678986ce3b98223c26aaa8a2a4d6b61b744f74bb5cb717b316b0",
+      "count": 24
+    },
+    {
+      "filename": "publication-plan-batch-05.json",
+      "sha256": "5df99db339bcff5eb3461c0e58f16fb318103619ca44927bf8c60503baeff614",
+      "count": 22
+    },
+    {
+      "filename": "publication-plan-batch-06.json",
+      "sha256": "a8e7f00575c4e319d856290fc94428fdd43db2e0b9013fb5bf38f4fc0bcf8ed2",
+      "count": 18
+    },
+    {
+      "filename": "publication-plan-batch-07.json",
+      "sha256": "3b96e48a0bddc4e3e8cdd9832b36db9290d8dcf02779df237161893c4d7ea464",
+      "count": 23
+    },
+    {
+      "filename": "publication-plan-batch-08.json",
+      "sha256": "ab608aa85ef1c1dc30727408c5f1fa9c191a5a8ede7db6d887100126bfd6842b",
+      "count": 4
+    },
+    {
+      "filename": "publication-plan-batch-09.json",
+      "sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+      "count": 21
+    },
+    {
+      "filename": "publication-plan-batch-10.json",
+      "sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+      "count": 20
+    },
+    {
+      "filename": "publication-plan-batch-11.json",
+      "sha256": "5eb6cc9e5cf4e3cb5f2dae4052a785c6f4fc5a9cc5fe616ee4df62084dd0b6f1",
+      "count": 23
+    },
+    {
+      "filename": "publication-plan-batch-12.json",
+      "sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+      "count": 15
+    },
+    {
+      "filename": "publication-plan-batch-90.json",
+      "sha256": "a6d6cc596875802e5bbbad8596990c801a75f37cec71e51e2e4fdd513792248f",
+      "count": 6
+    },
+    {
+      "filename": "publication-plan-batch-91.json",
+      "sha256": "c6247392315114ac76648ce63d8aa09efc5f888e912ac4b911361099301a8507",
+      "count": 15
+    },
+    {
+      "filename": "publication-plan-batch-92.json",
+      "sha256": "4cd4d55f5421b4b65feab85f4320f94dbd7990f9af6c752f751dc1bf95d5232c",
+      "count": 3
+    }
+  ],
+  "approved_media_plan": {
+    "path": "media-upload-plan.json",
+    "sha256": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf",
+    "target_count": 17,
+    "unique_original_sha_count": 7
+  },
+  "owner_field_readbacks": [
+    {
+      "path": "owner-final225-readback.json",
+      "sha256": "d83a49d83dd20c3e35758f1204ed6441413c289a6dae8cab306684cee90889e4"
+    }
+  ]
+}

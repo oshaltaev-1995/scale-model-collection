@@ -1,0 +1,159 @@
+{
+  "schema": "DIP_SOURCE_RELATIONS_XLSX_READ_ONLY_V1",
+  "status": "PASS_EXPLICIT_LOCALIZED_HEADER_AND_COLUMN_PROJECTION_PARITY",
+  "original_tables_unchanged": true,
+  "xlsx_sha256": "296a99b440b5443784db18340e6ad24259fbe620950831f6192390d41c7c0b63",
+  "sheets": [
+    {
+      "sheet": "Обзор",
+      "data_rows": 12,
+      "columns": 7,
+      "formula_count": 0,
+      "exact_csv_matches": []
+    },
+    {
+      "sheet": "Реестр 349",
+      "data_rows": 349,
+      "columns": 14,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_MODELS_REGISTER_RECONCILED.csv"
+      ],
+      "csv_projection_file": "DIP_MODELS_REGISTER_RECONCILED.csv",
+      "column_mapping": [
+        "article_as_source",
+        "editorial_name_ru",
+        "record_kind",
+        "release_status",
+        "production_action",
+        "scale_as_source",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes",
+        "evidence_class",
+        "identity_status",
+        "collector_family",
+        "model_photo_reuse"
+      ],
+      "exact_data_projection_parity": true
+    },
+    {
+      "sheet": "Готовые 308",
+      "data_rows": 308,
+      "columns": 10,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_READY_MADE_CANDIDATES.csv"
+      ],
+      "csv_projection_file": "DIP_READY_MADE_CANDIDATES.csv",
+      "column_mapping": [
+        "article_as_source",
+        "editorial_name_ru",
+        "record_kind",
+        "release_status",
+        "production_action",
+        "scale_as_source",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes"
+      ],
+      "exact_data_projection_parity": true
+    },
+    {
+      "sheet": "Не авто 41",
+      "data_rows": 41,
+      "columns": 10,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_SETS_KITS_ACCESSORIES.csv"
+      ],
+      "csv_projection_file": "DIP_SETS_KITS_ACCESSORIES.csv",
+      "column_mapping": [
+        "article_as_source",
+        "editorial_name_ru",
+        "record_kind",
+        "release_status",
+        "production_action",
+        "scale_as_source",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes"
+      ],
+      "exact_data_projection_parity": true
+    },
+    {
+      "sheet": "Конфликты",
+      "data_rows": 21,
+      "columns": 4,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_CONFLICTS_AND_RULES.csv"
+      ],
+      "csv_projection_file": "DIP_CONFLICTS_AND_RULES.csv",
+      "column_mapping": [
+        "code",
+        "issue",
+        "decision",
+        "source_url"
+      ],
+      "exact_data_projection_parity": true
+    },
+    {
+      "sheet": "Источники",
+      "data_rows": 24,
+      "columns": 5,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_SOURCE_INDEX.csv"
+      ],
+      "csv_projection_file": "DIP_SOURCE_INDEX.csv",
+      "column_mapping": [
+        "source",
+        "url",
+        "authority",
+        "scope",
+        "limitations"
+      ],
+      "exact_data_projection_parity": true
+    },
+    {
+      "sheet": "Покрытие",
+      "data_rows": 12,
+      "columns": 5,
+      "formula_count": 0,
+      "exact_csv_matches": [
+        "DIP_PAGE_COVERAGE.csv"
+      ],
+      "csv_projection_file": "DIP_PAGE_COVERAGE.csv",
+      "column_mapping": [
+        "page",
+        "url",
+        "extraction_state",
+        "rows_cited_in_research",
+        "release_completeness"
+      ],
+      "exact_data_projection_parity": true
+    }
+  ],
+  "register_349_equals_disjoint_308_ready_plus_41_excluded": true,
+  "unique_article_keys": 349,
+  "ready_scale_counts": {
+    "1:43": 308
+  },
+  "excluded_kinds": {
+    "MULTI_SET_OR_BOOK": 10,
+    "ACCESSORY_NOT_MODEL": 14,
+    "DISTRIBUTOR_DECAL_VARIANT": 2,
+    "COMPONENT_DISPLAY": 2,
+    "NON_VEHICLE_MODEL": 2,
+    "KIT_OR_COMPONENT": 11
+  },
+  "formula_count": 0,
+  "archive_scripts_present": false,
+  "archive_code_executed": false,
+  "six_data_sheet_projections_exact": true,
+  "overview_sheet_role": "Human summary; not a row-for-row CSV projection"
+}

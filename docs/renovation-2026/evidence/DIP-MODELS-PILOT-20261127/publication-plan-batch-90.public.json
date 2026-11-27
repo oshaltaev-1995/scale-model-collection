@@ -1,0 +1,338 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "a6d6cc596875802e5bbbad8596990c801a75f37cec71e51e2e4fdd513792248f",
+  "raw_count": 6,
+  "effective_published_count": 6,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-101203",
+      "comparison_code_key_not_factory_article": "101203",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101203 — ГАЗ-12 ЗИМ — Такси",
+        "display_name_ru": "ГАЗ-12 ЗИМ — такси, серый",
+        "display_name_en": "GAZ-12 ZIM — Taxi, Grey",
+        "description_ru": "Модель автомобиля такси ГАЗ-12 ЗИМ серого цвета марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM taxi in grey.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_zim_taksi/",
+          "https://unomag.ru/101203-zim-12-taksi-seryy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101203-MODEL-CAR.jpg",
+          "sha256": "b01a0c4e7a4caaa170839bb9000be7f56c0aff416fe95b60799e45a3340d72e0",
+          "bytes": 94421,
+          "dimensions": [
+            756,
+            504
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_zim_taksi/",
+          "image_url": "https://model-car.ru/upload/iblock/e06/e0667011824e2574d048efa6eed8f388.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101204",
+      "comparison_code_key_not_factory_article": "101204",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101204 — ГАЗ-12 ЗИМ — автомобиль Василия Сталина, Москва 1952",
+        "display_name_ru": "ГАЗ-12 ЗИМ — автомобиль В. И. Сталина",
+        "display_name_en": "GAZ-12 ZIM — V. I. Stalin’s Car",
+        "description_ru": "Модель автомобиля ГАЗ-12 ЗИМ в исполнении «Автомобиль В. И. Сталина» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM in the “V. I. Stalin’s Car” variant.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/lichnyy_avtomobil_v_i_stalina_moskva_1952_g_chernyy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101204-MODEL-CAR.jpg",
+          "sha256": "3722e3b11ce9e8d948f4dad21e97d9eefecab6b0b99be7653d3cbf77e53caab6",
+          "bytes": 6761,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/lichnyy_avtomobil_v_i_stalina_moskva_1952_g_chernyy/",
+          "image_url": "https://model-car.ru/upload/iblock/e11/e11a1300a7f3ec78d6e3c58df42db443.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101205",
+      "comparison_code_key_not_factory_article": "101205",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101205 — ГАЗ-12 ЗИМ — Пожарная Охрана, Ленинград 1959",
+        "display_name_ru": "ГАЗ-12 ЗИМ — «Пожарная охрана», Ленинград",
+        "display_name_en": "GAZ-12 ZIM — Fire Service, Leningrad",
+        "description_ru": "Модель автомобиля ГАЗ-12 ЗИМ с оформлением «Пожарная охрана», Ленинград марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM fire-service car, Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_pozharnaya_okhrana_g_leningrad_1959_g/",
+          "https://unomag.ru/101205-zim-pozharnaya-ohrana-g-leningrad-1959-g"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101205-MODEL-CAR.jpg",
+          "sha256": "93e6c283091705889b728f0a2700809612eab8a0929fdd1664ade8bdd4dc8164",
+          "bytes": 7268,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_pozharnaya_okhrana_g_leningrad_1959_g/",
+          "image_url": "https://model-car.ru/upload/iblock/647/sjleuounp5brl6c2jcbr9zx5hpammk4g.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101206",
+      "comparison_code_key_not_factory_article": "101206",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101206 — ГАЗ-12 ЗИМ — Такси Новосибирск 1957",
+        "display_name_ru": "ГАЗ-12 ЗИМ — такси, Новосибирск",
+        "display_name_en": "GAZ-12 ZIM — Taxi, Novosibirsk",
+        "description_ru": "Модель автомобиля такси ГАЗ-12 ЗИМ в новосибирском исполнении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM taxi in the Novosibirsk variant.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_novosibirsk_1957_g/",
+          "https://unomag.ru/101206-zim-taksi-g-novosibirsk-1957-g"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101206-MODEL-CAR.jpg",
+          "sha256": "e65073ea0d5fc590e8d2fcaacead23e1f79cf217e223df487456ad98f1610c63",
+          "bytes": 5997,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_novosibirsk_1957_g/",
+          "image_url": "https://model-car.ru/upload/iblock/24d/lalbgijgnphqwqfvjg5hmkikihah5052.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101207",
+      "comparison_code_key_not_factory_article": "101207",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101207 — ГАЗ-12 ЗИМ — Такси Москва 1960-е",
+        "display_name_ru": "ГАЗ-12 ЗИМ — такси, Москва",
+        "display_name_en": "GAZ-12 ZIM — Taxi, Moscow",
+        "description_ru": "Модель автомобиля такси ГАЗ-12 ЗИМ в московском исполнении марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM taxi in the Moscow variant.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_moskva_1960_e_gg/",
+          "https://unomag.ru/101207-zim-taksi-g-moskva-1960-e-gg"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101207-MODEL-CAR.jpg",
+          "sha256": "bc580f00d7ad97191b3bb1c13740476774e17243848c4c2e6de638936c977c02",
+          "bytes": 5945,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_moskva_1960_e_gg/",
+          "image_url": "https://model-car.ru/upload/iblock/3f1/hsovm226vf70bi862hpdxu4jjpswbdfl.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101208",
+      "comparison_code_key_not_factory_article": "101208",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101208 — ГАЗ-12 ЗИМ — Такси Москва 1962",
+        "display_name_ru": "ГАЗ-12 ЗИМ — такси, Москва, с флажком",
+        "display_name_en": "GAZ-12 ZIM — Taxi, Moscow, with Flag",
+        "description_ru": "Модель автомобиля такси ГАЗ-12 ЗИМ в московском исполнении с флажком марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model of the GAZ-12 ZIM taxi in the Moscow variant with a flag.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "factory_article_verified": false,
+        "factory_article_basis": "Retailer article crosswalk only; no claim of independently verified original factory label in this root draft.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_moskva_1962_g/",
+          "https://unomag.ru/101208-zim-taksi-g-moskva-1962-g"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101208-MODEL-CAR.jpg",
+          "sha256": "47bff8613ff7cefb93756bfc2b0c010acedddc35029bc29fd47ea68cf53466a9",
+          "bytes": 6432,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_taksi_g_moskva_1962_g/",
+          "image_url": "https://model-car.ru/upload/iblock/1b2/l4w2z81vgymtv3vj4gdpdrrnheymddki.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "donor_media_id": null,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "body_equipment_match_required": true
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

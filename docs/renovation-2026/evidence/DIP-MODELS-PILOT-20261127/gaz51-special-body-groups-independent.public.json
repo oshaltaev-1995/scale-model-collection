@@ -1,0 +1,460 @@
+{
+  "schema": "DIP_GAZ51_SPECIAL_BODY_INDEPENDENT_FUTURE_GROUPING_V1",
+  "at_utc": "2026-11-27T07:32:35.796299+00:00",
+  "status": "PASS_BOUNDED_PHYSICAL_REVIEW_ROOT_GRAPHICS_ADOPTION_REQUIRED",
+  "scope_sealed_candidate_articles": [
+    "105104",
+    "105105",
+    "105107",
+    "105109",
+    "105142",
+    "105150",
+    "105189",
+    "105170",
+    "105173",
+    "105116",
+    "105117",
+    "105118",
+    "105119",
+    "105106"
+  ],
+  "candidate_count": 14,
+  "conditional_future_master_groups": 8,
+  "conditional_jobs_saved_vs_one_per_card": 6,
+  "groups": [
+    {
+      "group_id": "KI51_BARE_ROOF_BARE_GRILLE",
+      "articles": [
+        "105104",
+        "105105",
+        "105107",
+        "105109",
+        "105142",
+        "105150",
+        "105189"
+      ],
+      "decision": "CONDITIONAL_SAME_BODY_EQUIPMENT_IF_ROOT_ADOPTS_GRAPHICS_ONLY_DIFFERENCE",
+      "physical_basis": "Same visible standard rounded-roof KI-51 cargo body, solid side panels, GAZ-51 cab/front/fenders and running boards; no roof rack, winter grille cover, horn or service beacon seen. Colour, wheel paint and printed delivery graphics differ. Each release remains a separate card.",
+      "limits": "Shared front/side/roof geometry is directly visible. Not all rear-door/opposite-side fine details have been independently viewed; native generation QA must retain actual structural details. Printed livery beyond owner paint waiver requires explicit root editorial adoption."
+    },
+    {
+      "group_id": "KI51_ROOF_RACK",
+      "articles": [
+        "105170"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Large wire roof luggage rack with raised perimeter and substantial rear overhang clearly visible through original display box in1020px source photograph."
+    },
+    {
+      "group_id": "KI51_QUILTED_GRILLE_COVER",
+      "articles": [
+        "105173"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Brown quilted winter radiator cover across cab front with triangular central opening; this is a physical cover, not only printed graphics."
+    },
+    {
+      "group_id": "AM3_SINGLE_ROUND_ROOF_DEVICE",
+      "articles": [
+        "105116"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Blue/red AM-3 miniature has one round front cab-roof device; exact device function not asserted. Roof vents and slatted side windows directly visible."
+    },
+    {
+      "group_id": "AM3_BLUE_ROOF_BEACON",
+      "articles": [
+        "105117"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Yellow/blue AM-3 miniature has visible blue cab-roof warning beacon; do not reuse bare-roof or twin-horn vehicle as only paint difference."
+    },
+    {
+      "group_id": "AM3_NO_FRONT_ROOF_WARNING_UNIT",
+      "articles": [
+        "105118"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Beige medical AM-3 has no front cab-roof warning unit visible in two full actual photographs; van roof vents remain. Not equivalent to horn/beacon configurations."
+    },
+    {
+      "group_id": "AM3_TWIN_ROOF_HORNS",
+      "articles": [
+        "105119"
+      ],
+      "decision": "SEPARATE_PHYSICAL_EQUIPMENT",
+      "physical_basis": "Turquoise AM-3 has two prominent horn mouths at front cab roof, distinctly different from single round device and blue beacon."
+    },
+    {
+      "group_id": "PU20_ROAD_SWEEPER",
+      "articles": [
+        "105106"
+      ],
+      "decision": "SEPARATE_SPECIAL_BODY",
+      "physical_basis": "Large rounded yellow sweeping-equipment housing and blue working body; not KI-51 cargo van or AM-3 passenger/transport body."
+    }
+  ],
+  "absent_from_current_sealed_scope_not_included": {
+    "AF51": [
+      "105111",
+      "105112"
+    ],
+    "MZ51M": [
+      "105113",
+      "105114",
+      "105115"
+    ]
+  },
+  "do_not_merge_by_root_GAZ51_name": [
+    "KI-51cargo",
+    "AF-51othercargo-bodyiflaterconfirmed",
+    "AM-3slatted-glazingbody",
+    "PU-20sweeper",
+    "MZ-51Mtankeriflaterconfirmed"
+  ],
+  "photo_evidence": [
+    {
+      "article": "105104",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105104-MODEL-CAR.jpg",
+      "sha256": "7a21dc7710c1fbed65fde222388925cee72a58c978010fb2a681c7cd83d33eb8",
+      "dimensions": [
+        750,
+        533
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_beer_1953/",
+      "source_image_url": "https://model-car.ru/upload/iblock/280/2808c7777008e4af3b683e40ad807426.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105105",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105105-MODEL-CAR.jpg",
+      "sha256": "0125e40ee8636a9ac2c80b807b462b19cf2fa1cf1b8b94b298f894bcc02346fc",
+      "dimensions": [
+        537,
+        411
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/51_gas_van_tableware/",
+      "source_image_url": "https://model-car.ru/upload/iblock/788/788dfff9d8bc5111f549fbab71735d39.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105107",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105107-MODEL-CAR.jpg",
+      "sha256": "e44c2f308283adeaf7b47b6c398dd43f0a80a7ef9fff0f2258d0e64e4bfee650",
+      "dimensions": [
+        680,
+        520
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gas_51_van_aeroflot/",
+      "source_image_url": "https://model-car.ru/upload/iblock/e85/e85cdb7ee62b00e5761bae83371fc2ec.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105109",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105109-MODEL-CAR.jpg",
+      "sha256": "ce9f18b64d417cc85bbcab24ea41b3cd5bf11c0bd86dd96e0d1a7783474eee64",
+      "dimensions": [
+        661,
+        441
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_kyrgyzstan/",
+      "source_image_url": "https://model-car.ru/upload/iblock/49f/49f52eaeb3d8007eb6684ee495613a7d.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105142",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105142-ADLER.jpg",
+      "sha256": "a2bdec94dc3f3740a12ef2e73e2ecd2ba3d28060d778ba7dad2953d2a1cd63b8",
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_url": "https://www.adler-m.ru/catalog/dip-models/1-43-51-51-/",
+      "source_image_url": "https://www.adler-m.ru/upload/iblock/3bf/3bf93dcdbb1b47b1249bec4056971dea.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105150",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105150-MODEL-CAR.jpg",
+      "sha256": "2dde31b068b2b62667e97ff98dc080edb846812ff5a389c64fd07a9d1f6875ab",
+      "dimensions": [
+        170,
+        113
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/ki_51_sovetskoe_viski/",
+      "source_image_url": "https://model-car.ru/upload/iblock/8d5/l93kst8qs6lbbf0o7rzsu0drsg6gr2wq.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105150",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105150-full-1.jpg",
+      "sha256": "d3f2681346b14a3d0b6d47cea7e9cd5cafa502ff94ab2588b98112068ad0c132",
+      "bytes": 73868,
+      "dimensions": [
+        1020,
+        680
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/8db/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/guzt0y88he37th1tfgx5t6qogksm50s9.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/ki_51_sovetskoe_viski/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105150",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105150-full-2.jpg",
+      "sha256": "8dc4325ee5376a9a0df4106ae4f1209973f9b74a94ff953e8eec8d56e2d61c2c",
+      "bytes": 67469,
+      "dimensions": [
+        1020,
+        680
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/427/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/iezje1spw5ge9pwpznne6an704fzlpu9.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/ki_51_sovetskoe_viski/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105189",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105189-MODEL-CAR.jpg",
+      "sha256": "28b799f5e70c6eae935cbdcaa85a93a8c7317dc8a738a66ab0633e6e3ccbe3db",
+      "dimensions": [
+        170,
+        119
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/furgon_ki_51_syr_mosmoloko/",
+      "source_image_url": "https://model-car.ru/upload/iblock/bf7/rgtly054ciiax94d3uafmapnpkikn9gj.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105189",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105189-full-1.jpg",
+      "sha256": "003b3cb19883857c43957fd4a7d324663448813053b5ec260f076eb13a1e9d2b",
+      "bytes": 59012,
+      "dimensions": [
+        1021,
+        720
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/5cc/1021_720_1142d4f08550e3301c4c76709deaa5beb/r250u7akczjany4juqmjnrblf0b43cnw.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/furgon_ki_51_syr_mosmoloko/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105189",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105189-full-2.jpg",
+      "sha256": "a6b41f292ee012df9bc3b27c75f15987dcfb15c02f4a0b149a837876f38338f6",
+      "bytes": 65102,
+      "dimensions": [
+        1021,
+        720
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/887/1021_720_1142d4f08550e3301c4c76709deaa5beb/676c50q0a9p70hiwpye5mxpna5jwv8nm.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/furgon_ki_51_syr_mosmoloko/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105170",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105170-MODEL-CAR.jpg",
+      "sha256": "a03b1a115ff5f05626669b4d8e5ec86b867402a62f6ff20895a5328983cf5dfb",
+      "dimensions": [
+        1020,
+        720
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_promtovary_1953/",
+      "source_image_url": "https://model-car.ru/upload/iblock/86c/86cc9609855f61dac57e7f4079bd3d7e.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105173",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105173-MODEL-CAR.jpg",
+      "sha256": "034822565caa5879328c6827177507451b4e5411577abf331cc99f252513a7c0",
+      "dimensions": [
+        1020,
+        720
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_kremy_1953/",
+      "source_image_url": "https://model-car.ru/upload/iblock/9b4/9b4ee4512b962dca2df4278bde12f85c.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105116",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105116-MODEL-CAR.jpg",
+      "sha256": "b8355382ad0314b5ecda11fa313509352d2f650971de565fa23808dd3052fe25",
+      "dimensions": [
+        170,
+        120
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1957_g_avtomobil_militseyskiy_tretya_model/",
+      "source_image_url": "https://model-car.ru/upload/iblock/44f/2wm6209nq8dj2gmkdw7zcqca6pr8d3g2.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105116",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105116-full-1.jpg",
+      "sha256": "1b3e6e07ca7a62417a78cca2b05960d3ee38623166fdff9ed54a7ea8624cba0d",
+      "bytes": 49277,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/b60/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/x128zrwomoks6xh8st2e4cw85oqi270i.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1957_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105116",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105116-full-2.jpg",
+      "sha256": "5b3f87503e7cf853699a2dbeadc5024b554c62682caa51a327475e18d05b83da",
+      "bytes": 50024,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/bc2/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/pqcmymqh1llm1242l87hr1znn2kvm72s.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1957_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105117",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105117-MODEL-CAR.jpg",
+      "sha256": "d184a36e725d7c5353c7348f4a00cd8eb5a20daefba42c3dc12d2ea2cfaa502b",
+      "dimensions": [
+        170,
+        120
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1975_g_avtomobil_militseyskiy_tretya_model/",
+      "source_image_url": "https://model-car.ru/upload/iblock/316/mx2ne86b9pmanv89agxkv2gt8dx874cr.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105117",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105117-full-1.jpg",
+      "sha256": "cccfe3c5b433f97d0cbcf55b0be748f4ce6ad08fa4f6a7a4656052bdd676e49c",
+      "bytes": 47585,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/9e6/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/5ngq06hdtdk1uljruejk9floet5uhsdq.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1975_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105117",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105117-full-2.jpg",
+      "sha256": "20526afc133a5fbefd773269aea7ff546b2aeef61502d87df116cf035479bcec",
+      "bytes": 49128,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/e6a/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/8crificovlrlpn8ac6kq8u7p96evbjra.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1975_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105118",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105118-MODEL-CAR.jpg",
+      "sha256": "3d9b5312fc8f1d353ed2741844316aeac92004ba196e0aed5504796c574dbf3f",
+      "dimensions": [
+        170,
+        120
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1970_g_spetsialnaya_meditsinskaya_sluzhba_g_leningrad/",
+      "source_image_url": "https://model-car.ru/upload/iblock/e6c/gymb17w9tcmfx69ys4l6jbuy9s0v9idm.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105118",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105118-full-1.jpg",
+      "sha256": "bf5fa99eb6d52650c5dcfb8cc1968015670948d1184f84f447d30dea92998d86",
+      "bytes": 46233,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/482/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/r06jh2sc2oyrnen78pnjx1ojj48j3d3h.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1970_g_spetsialnaya_meditsinskaya_sluzhba_g_leningrad/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105118",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105118-full-2.jpg",
+      "sha256": "9e5a214fd1e4168516a205b1c76ead9bf08c87466d3766be247bb41c7d3c2f9b",
+      "bytes": 44449,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/aba/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/qjbf9sm1vtqaywjkbox8ebnnfktpeetf.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1970_g_spetsialnaya_meditsinskaya_sluzhba_g_leningrad/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105119",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105119-MODEL-CAR.jpg",
+      "sha256": "ce05cc00380a051cf26b29d62f517cf7393663488df6bc53851817c82e36854f",
+      "dimensions": [
+        170,
+        120
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1965_g_avtomobil_militseyskiy_tretya_model/",
+      "source_image_url": "https://model-car.ru/upload/iblock/f80/2fiq4ssmxtdzkwvzyg7tapsqg5bhffvk.jpg",
+      "visually_reviewed": true
+    },
+    {
+      "article": "105119",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105119-full-1.jpg",
+      "sha256": "86856790bcf7eca8475725133cab8a1ecf621b52ac3db622238049e84396aa6c",
+      "bytes": 46873,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/9de/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/bl2wpgoaagbjqrspd30at3xrjru7vypa.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1965_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105119",
+      "visually_reviewed": true,
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/future-image-group-audit/105119-full-2.jpg",
+      "sha256": "e709dd73b2c2fe7a402dc366700aae5ab0d0889a97a29168e2eaa5a92d5d680b",
+      "bytes": 47101,
+      "dimensions": [
+        1020,
+        721
+      ],
+      "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/038/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/b9w69hbx5bpqngaj2tichvsaqhfgs9ay.jpg",
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1965_g_avtomobil_militseyskiy_tretya_model/",
+      "role": "FACTS_ONLY_NO_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "article": "105106",
+      "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105106-MODEL-CAR.jpg",
+      "sha256": "db2a61f00da8db2249462656a68ae840ba8d50dfec209ec6cf746181a5fb6eff",
+      "dimensions": [
+        500,
+        375
+      ],
+      "source_url": "https://model-car.ru/catalog/builders/dip_models/gas_51a_ip_20_sweeper_sweeping_machine/",
+      "source_image_url": "https://model-car.ru/upload/iblock/b05/b0529251053ba0b8f525303e21c2bc10.jpg",
+      "visually_reviewed": true
+    }
+  ],
+  "extra_capture_receipt_sha256": "5294bfbb3b008918cdd55dcfc34e944ea994d4d5e7a19818e19826ecccadec3b",
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "foreign_pixels_uploaded_or_used_for_generation": 0,
+  "sealed_plan_files_modified": false,
+  "queue_files_modified": false,
+  "physical_release_cards_merged": 0
+}

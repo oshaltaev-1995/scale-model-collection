@@ -1,0 +1,1378 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "3b38ab125fc8678986ce3b98223c26aaa8a2a4d6b61b744f74bb5cb717b316b0",
+  "raw_count": 24,
+  "effective_published_count": 24,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-100203",
+      "comparison_code_key_not_factory_article": "100203",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "100203 — АРЕМКУЗ Такси — зелёный/чёрный",
+        "display_name_ru": "АРЕМКУЗ — такси, зелёный / чёрный",
+        "display_name_en": "Aremkuz taxi — Green / Black",
+        "description_ru": "Коллекционная модель «АРЕМКУЗ — такси, зелёный / чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: Aremkuz taxi — Green / Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AREMKUZ Taxi",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual green taxi miniature with black fenders and roof; tall upright enclosed passenger body. Aremkuz is retained as the body/prototype identity; no unsupported vehicle-brand lookup assigned.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_a_aremkuz_taxi/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/100203-MODEL-CAR.jpg",
+          "sha256": "560a57b93d777aac78546be9daf446629f02819526268a955aa21960561c5dc3",
+          "bytes": 84717,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_a_aremkuz_taxi/",
+          "image_url": "https://model-car.ru/upload/iblock/67c/67cf2d5144b0822c447fc51fd576869a.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-100311",
+      "comparison_code_key_not_factory_article": "100311",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "100311 — Гоночный Липгарта-1, ГЛ-1",
+        "display_name_ru": "ГЛ-1 — чёрный",
+        "display_name_en": "GL-1 — Black",
+        "description_ru": "Коллекционная модель «ГЛ-1 — чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GL-1 — Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GL-1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual black racing miniature with enclosed canopy; structurally different from the red long-nose GL-1 variant100312.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_ch_1_1938_black/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/100311-MODEL-CAR.jpg",
+          "sha256": "66ba7a425621d631ad9f637529c1ed5755a7a973d93eb3530a80ebb00c5291e5",
+          "bytes": 6970,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_ch_1_1938_black/",
+          "image_url": "https://model-car.ru/upload/iblock/868/76981lqo1u2lg1kz5yj1h4slo0affaqx.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-100312",
+      "comparison_code_key_not_factory_article": "100312",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "100312 — Гоночный Липгарта-1, ГЛ-1, другое исполнение",
+        "display_name_ru": "ГЛ-1 — красный",
+        "display_name_en": "GL-1 — Red",
+        "description_ru": "Коллекционная модель «ГЛ-1 — красный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GL-1 — Red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GL-1",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red racing miniature with long faired nose, enclosed canopy and red wheel covers; structurally different from black100311.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_gl_1_1940/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/100312-MODEL-CAR.jpg",
+          "sha256": "8b03ca9560fb2c29fe3a9a323a284f80090f01804136ff50420ef5c4a39bdd54",
+          "bytes": 94819,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_gl_1_1940/",
+          "image_url": "https://model-car.ru/upload/iblock/2c7/2c70e35903d9bc7dd137238ee38f404c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101221",
+      "comparison_code_key_not_factory_article": "101221",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101221 — ГАЗ-12 ЗИМ фаэтон с тентом — серый",
+        "display_name_ru": "ГАЗ-12 ЗИМ — фаэтон с тентом",
+        "display_name_en": "GAZ-12 ZIM — Phaeton with raised top",
+        "description_ru": "Коллекционная модель «ГАЗ-12 ЗИМ — фаэтон с тентом» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-12 ZIM — Phaeton with raised top.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Grey / Olive grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual grey phaeton miniature with raised fabric top; open-top and ordinary closed sedan donors require separate body checks.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_12_faeton_s_tentom_seryy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101221-MODEL-CAR.jpg",
+          "sha256": "6e78b0ae6cc4df5dd67616f5e3b92351da75a230aa1d899151b3b7796d469f84",
+          "bytes": 6082,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_12_faeton_s_tentom_seryy/",
+          "image_url": "https://model-car.ru/upload/iblock/627/62791bdbd36c3a792b0894b240361877.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101230",
+      "comparison_code_key_not_factory_article": "101230",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101230 — ГАЗ-12 ЗИМ — скорая помощь Ленинград 1956",
+        "display_name_ru": "ГАЗ-12 ЗИМ — скорая помощь, Ленинград",
+        "display_name_en": "GAZ-12 ZIM — Ambulance, Leningrad",
+        "description_ru": "Коллекционная модель «ГАЗ-12 ЗИМ — скорая помощь, Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-12 ZIM — Ambulance, Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue and cream ambulance sedan with roof medical lamp and medical striping; special equipment preserved.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_zim_skoraya_pomoshch_leningrad_1956/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101230-MODEL-CAR.jpg",
+          "sha256": "8f5da94def16b84b127293b3744d576eba9311c0e7c649ce44212a16b0b92c7b",
+          "bytes": 121913,
+          "dimensions": [
+            800,
+            565
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_zim_skoraya_pomoshch_leningrad_1956/",
+          "image_url": "https://model-car.ru/upload/iblock/f7b/f7b7a2890995cb560a5573198fac1b6f.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101231",
+      "comparison_code_key_not_factory_article": "101231",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101231 — ГАЗ-12 ЗИМ — скорая помощь Харьков 1955",
+        "display_name_ru": "ГАЗ-12 ЗИМ — скорая помощь, Харьков",
+        "display_name_en": "GAZ-12 ZIM — Ambulance, Kharkov",
+        "description_ru": "Коллекционная модель «ГАЗ-12 ЗИМ — скорая помощь, Харьков» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-12 ZIM — Ambulance, Kharkov.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 ZIM",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream sedan with red medical striping and roof medical lamp.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_ambulance_kharkov_1955/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101231-MODEL-CAR.jpg",
+          "sha256": "b137d3ce3af8ba9b7c2df2fcc2736854b53a4a222546d8cec8661d058472a284",
+          "bytes": 120584,
+          "dimensions": [
+            1024,
+            722
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_ambulance_kharkov_1955/",
+          "image_url": "https://model-car.ru/upload/iblock/65d/65d5713b321ff5fa12d30b31e1340c80.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-101233",
+      "comparison_code_key_not_factory_article": "101233",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "101233 — ГАЗ-12 М-12Б — Ленинград 1955",
+        "display_name_ru": "ГАЗ-12 М-12Б — Ленинград",
+        "display_name_en": "GAZ-12 M-12B — Leningrad",
+        "description_ru": "Коллекционная модель «ГАЗ-12 М-12Б — Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-12 M-12B — Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-12 M-12B",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream medical sedan miniature; current Model-car and UNO bothidentifyM-12B. Unverified prototype year omitted.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zim_m_12b_leningrad_1955_g/",
+          "https://unomag.ru/101233-zim-m-12b-leningrad-1955-g"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/101233-MODEL-CAR.jpg",
+          "sha256": "89c54ad5f17f8217819563d5ef7604cec72038f9ebb41c3c9c41c6edd7b359c3",
+          "bytes": 6328,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zim_m_12b_leningrad_1955_g/",
+          "image_url": "https://model-car.ru/upload/iblock/dc8/dc8bc8f1daa27165c774561aa5398183.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105101",
+      "comparison_code_key_not_factory_article": "105101",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105101 — ГАЗ-51А бортовой",
+        "display_name_ru": "ГАЗ-51А — бортовой, песочный",
+        "display_name_en": "GAZ-51A — Flatbed, Sand",
+        "description_ru": "Коллекционная модель «ГАЗ-51А — бортовой, песочный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51A — Flatbed, Sand.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Sand / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual sandy cab open wooden flatbed miniature; full front fenders and vertical-bar grille.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_51a_sandy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105101-MODEL-CAR.jpg",
+          "sha256": "d5f8f1d6c24b4fde265336662379e04af28b58586bc116f87c70fae70f9e19ff",
+          "bytes": 53447,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_51a_sandy/",
+          "image_url": "https://model-car.ru/upload/iblock/814/81453119c0c113c73788bf07816a3074.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105103",
+      "comparison_code_key_not_factory_article": "105103",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105103 — ГАЗ-51А бортовой образца 1957",
+        "display_name_ru": "ГАЗ-51А — бортовой, тёмно-зелёный",
+        "display_name_en": "GAZ-51A — Flatbed, Dark green",
+        "description_ru": "Коллекционная модель «ГАЗ-51А — бортовой, тёмно-зелёный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51A — Flatbed, Dark green.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Dark green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual dark-green cab and wooden open flatbed miniature with printed registration and markings.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_51a_1957_metal/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105103-MODEL-CAR.jpg",
+          "sha256": "09fe2d00a3dc6dc475f1020b8ed63ad5fc7e63e7553afac032edc48ee9eed6ab",
+          "bytes": 83133,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_51a_1957_metal/",
+          "image_url": "https://model-car.ru/upload/iblock/3fb/3fb158f08bc249b628ee658edb7f4228.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105104",
+      "comparison_code_key_not_factory_article": "105104",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105104 — ГАЗ-51 КИ-51 фургон Пиво",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Пиво»",
+        "display_name_en": "GAZ-51 KI-51 — “Beer”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Пиво»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Beer”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale green / Cream / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual rounded-roof KI-51 delivery van miniature with beer graphics, pale-green/cream cab and cream/brown box body.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_beer_1953/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105104-MODEL-CAR.jpg",
+          "sha256": "7a21dc7710c1fbed65fde222388925cee72a58c978010fb2a681c7cd83d33eb8",
+          "bytes": 71309,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_beer_1953/",
+          "image_url": "https://model-car.ru/upload/iblock/280/2808c7777008e4af3b683e40ad807426.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105105",
+      "comparison_code_key_not_factory_article": "105105",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105105 — ГАЗ-51 КИ-51 фургон Посуда",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Посуда»",
+        "display_name_en": "GAZ-51 KI-51 — “Tableware”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Посуда»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Tableware”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Pale blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual rounded-roof delivery van with tableware graphics and blue/pale-blue/white paint.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/51_gas_van_tableware/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105105-MODEL-CAR.jpg",
+          "sha256": "0125e40ee8636a9ac2c80b807b462b19cf2fa1cf1b8b94b298f894bcc02346fc",
+          "bytes": 84429,
+          "dimensions": [
+            537,
+            411
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/51_gas_van_tableware/",
+          "image_url": "https://model-car.ru/upload/iblock/788/788dfff9d8bc5111f549fbab71735d39.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105106",
+      "comparison_code_key_not_factory_article": "105106",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105106 — ГАЗ-51 ПУ-20 подметально-уборочная",
+        "display_name_ru": "ГАЗ-51А ПУ-20 — подметально-уборочная машина",
+        "display_name_en": "GAZ-51A PU-20 — Road sweeper",
+        "description_ru": "Коллекционная модель «ГАЗ-51А ПУ-20 — подметально-уборочная машина» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51A PU-20 — Road sweeper.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51A PU-20",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Yellow",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual road-sweeper miniature with large yellow rounded equipment hood and blue chassis/body; not an ordinary box van.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_51a_ip_20_sweeper_sweeping_machine/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105106-MODEL-CAR.jpg",
+          "sha256": "db2a61f00da8db2249462656a68ae840ba8d50dfec209ec6cf746181a5fb6eff",
+          "bytes": 30916,
+          "dimensions": [
+            500,
+            375
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_51a_ip_20_sweeper_sweeping_machine/",
+          "image_url": "https://model-car.ru/upload/iblock/b05/b0529251053ba0b8f525303e21c2bc10.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105107",
+      "comparison_code_key_not_factory_article": "105107",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105107 — ГАЗ-51 КИ-51 фургон Аэрофлот",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Аэрофлот»",
+        "display_name_en": "GAZ-51 KI-51 — “Aeroflot”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Аэрофлот»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Aeroflot”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Orange",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual rounded-roof van with Aeroflot lettering and large orange/blue side graphics.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gas_51_van_aeroflot/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105107-MODEL-CAR.jpg",
+          "sha256": "e44c2f308283adeaf7b47b6c398dd43f0a80a7ef9fff0f2258d0e64e4bfee650",
+          "bytes": 169131,
+          "dimensions": [
+            680,
+            520
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gas_51_van_aeroflot/",
+          "image_url": "https://model-car.ru/upload/iblock/e85/e85cdb7ee62b00e5761bae83371fc2ec.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105109",
+      "comparison_code_key_not_factory_article": "105109",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105109 — ГАЗ-51 фургон Киргизстан, кабина АВТОЗАВОД им. Молотова",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Киргизстан»",
+        "display_name_en": "GAZ-51 KI-51 — “Kyrgyzstan”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Киргизстан»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Kyrgyzstan”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise / Green / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual rounded-roof van with Kyrgyzstan lettering and turquoise/green/white graphics; no unverified year asserted.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_kyrgyzstan/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105109-MODEL-CAR.jpg",
+          "sha256": "ce9f18b64d417cc85bbcab24ea41b3cd5bf11c0bd86dd96e0d1a7783474eee64",
+          "bytes": 49497,
+          "dimensions": [
+            661,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gaz_51_truck_kyrgyzstan/",
+          "image_url": "https://model-car.ru/upload/iblock/49f/49f52eaeb3d8007eb6684ee495613a7d.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105116",
+      "comparison_code_key_not_factory_article": "105116",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105116 — ГАЗ-51 АМ-3 автомобиль милицейский 1957",
+        "display_name_ru": "ГАЗ-51 АМ-3 — милиция, синий",
+        "display_name_en": "GAZ-51 AM-3 — Militsiya, Blue",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АМ-3 — милиция, синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 AM-3 — Militsiya, Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 AM-3",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual enclosed AM-3 police transport miniature, blue with red stripe, barred or slatted rear side windows and roof equipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/am_3_1957_g_avtomobil_militseyskiy_tretya_model/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105116-MODEL-CAR.jpg",
+          "sha256": "b8355382ad0314b5ecda11fa313509352d2f650971de565fa23808dd3052fe25",
+          "bytes": 7411,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1957_g_avtomobil_militseyskiy_tretya_model/",
+          "image_url": "https://model-car.ru/upload/iblock/44f/2wm6209nq8dj2gmkdw7zcqca6pr8d3g2.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105117",
+      "comparison_code_key_not_factory_article": "105117",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105117 — ГАЗ-51 АМ-3 автомобиль милицейский 1975",
+        "display_name_ru": "ГАЗ-51 АМ-3 — милиция, жёлтый",
+        "display_name_en": "GAZ-51 AM-3 — Militsiya, Yellow",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АМ-3 — милиция, жёлтый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 AM-3 — Militsiya, Yellow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 AM-3",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual yellow AM-3 police transport with blue side stripe, roof equipment and barred or slatted rear side windows.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/am_3_1975_g_avtomobil_militseyskiy_tretya_model/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105117-MODEL-CAR.jpg",
+          "sha256": "d184a36e725d7c5353c7348f4a00cd8eb5a20daefba42c3dc12d2ea2cfaa502b",
+          "bytes": 8084,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1975_g_avtomobil_militseyskiy_tretya_model/",
+          "image_url": "https://model-car.ru/upload/iblock/316/mx2ne86b9pmanv89agxkv2gt8dx874cr.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105118",
+      "comparison_code_key_not_factory_article": "105118",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105118 — ГАЗ-51 АМ-3 Специальная медицинская служба Ленинград 1970",
+        "display_name_ru": "ГАЗ-51 АМ-3 — специальная медицинская служба, Ленинград",
+        "display_name_en": "GAZ-51 AM-3 — Special medical service, Leningrad",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АМ-3 — специальная медицинская служба, Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 AM-3 — Special medical service, Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 AM-3",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige enclosed AM-3 transport miniature with medical-service identity; no invented glazing or equipment details.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/am_3_1970_g_spetsialnaya_meditsinskaya_sluzhba_g_leningrad/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105118-MODEL-CAR.jpg",
+          "sha256": "3d9b5312fc8f1d353ed2741844316aeac92004ba196e0aed5504796c574dbf3f",
+          "bytes": 6920,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1970_g_spetsialnaya_meditsinskaya_sluzhba_g_leningrad/",
+          "image_url": "https://model-car.ru/upload/iblock/e6c/gymb17w9tcmfx69ys4l6jbuy9s0v9idm.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105119",
+      "comparison_code_key_not_factory_article": "105119",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105119 — ГАЗ-51 АМ-3 автомобиль милицейский 1965",
+        "display_name_ru": "ГАЗ-51 АМ-3 — милиция, бирюзовый",
+        "display_name_en": "GAZ-51 AM-3 — Militsiya, Turquoise",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АМ-3 — милиция, бирюзовый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 AM-3 — Militsiya, Turquoise.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 AM-3",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual turquoise enclosed AM-3 police transport with light stripe and slatted or barred rear windows.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/am_3_1965_g_avtomobil_militseyskiy_tretya_model/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105119-MODEL-CAR.jpg",
+          "sha256": "ce05cc00380a051cf26b29d62f517cf7393663488df6bc53851817c82e36854f",
+          "bytes": 7402,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/am_3_1965_g_avtomobil_militseyskiy_tretya_model/",
+          "image_url": "https://model-car.ru/upload/iblock/f80/2fiq4ssmxtdzkwvzyg7tapsqg5bhffvk.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105130",
+      "comparison_code_key_not_factory_article": "105130",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105130 — ГАЗ-51 АЦУ-20(51)-60",
+        "display_name_ru": "ГАЗ-51 АЦУ-20(51)-60 — красный / белый",
+        "display_name_en": "GAZ-51 ATsU-20(51)-60 — Red / White",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АЦУ-20(51)-60 — красный / белый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 ATsU-20(51)-60 — Red / White.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 ATsU-20(51)-60",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual red fire tanker with white cab doors/bonnet stripes and rear hose equipment; distinct physical finish from all-red105132.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/atsu_20_51_60_1977/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105130-MODEL-CAR.jpg",
+          "sha256": "3035886b08c59995338487c9c328fe30eec73c68e061e59eac189a4c268cb617",
+          "bytes": 118749,
+          "dimensions": [
+            679,
+            479
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/atsu_20_51_60_1977/",
+          "image_url": "https://model-car.ru/upload/iblock/c82/c82cc2266a04737c04e48d98c46c5090.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105132",
+      "comparison_code_key_not_factory_article": "105132",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105132 — ГАЗ-51 АЦУ-20(51)-60, другое исполнение",
+        "display_name_ru": "ГАЗ-51 АЦУ-20(51)-60 — красный",
+        "display_name_en": "GAZ-51 ATsU-20(51)-60 — Red",
+        "description_ru": "Коллекционная модель «ГАЗ-51 АЦУ-20(51)-60 — красный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 ATsU-20(51)-60 — Red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 ATsU-20(51)-60",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual all-red fire tanker with rear hose equipment; distinct finish from red/white105130, not an extra generic alias.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/atsu_20_51_60_1962/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105132-MODEL-CAR.jpg",
+          "sha256": "d17aa3981209952f27a59d6effe7c89b147146280e0364a2459230f80848f415",
+          "bytes": 259335,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/atsu_20_51_60_1962/",
+          "image_url": "https://model-car.ru/upload/iblock/51b/51bb7c95638e37d683bcbb5dd5dbb755.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105150",
+      "comparison_code_key_not_factory_article": "105150",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105150 — ГАЗ-51 КИ-51 Советское Виски",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Советское виски»",
+        "display_name_en": "GAZ-51 KI-51 — “Soviet Whisky”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Советское виски»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Soviet Whisky”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Yellow / Brown",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual finished yellow/brown KI-51 van on DiP display plinth with whisky graphics.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/ki_51_sovetskoe_viski/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105150-MODEL-CAR.jpg",
+          "sha256": "2dde31b068b2b62667e97ff98dc080edb846812ff5a389c64fd07a9d1f6875ab",
+          "bytes": 10563,
+          "dimensions": [
+            170,
+            113
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/ki_51_sovetskoe_viski/",
+          "image_url": "https://model-car.ru/upload/iblock/8d5/l93kst8qs6lbbf0o7rzsu0drsg6gr2wq.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105170",
+      "comparison_code_key_not_factory_article": "105170",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105170 — ГАЗ-51 КИ-51 Промтовары",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Промтовары»",
+        "display_name_en": "GAZ-51 KI-51 — “Manufactured Goods”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Промтовары»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Manufactured Goods”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Pale blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual boxed finished miniature with DiP retail box and protective gloves; blue van and goods graphics.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_promtovary_1953/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105170-MODEL-CAR.jpg",
+          "sha256": "a03b1a115ff5f05626669b4d8e5ec86b867402a62f6ff20895a5328983cf5dfb",
+          "bytes": 117852,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_promtovary_1953/",
+          "image_url": "https://model-car.ru/upload/iblock/86c/86cc9609855f61dac57e7f4079bd3d7e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105173",
+      "comparison_code_key_not_factory_article": "105173",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105173 — ГАЗ-51 КИ-51 Кремы",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Кремы»",
+        "display_name_en": "GAZ-51 KI-51 — “Creams”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Кремы»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Creams”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green / Pale green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual finished green/pale-green van with creams graphics; source photo carriesAdler-Mwatermark but no arbitrary SKU inference from watermark.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_kremy_1953/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105173-MODEL-CAR.jpg",
+          "sha256": "034822565caa5879328c6827177507451b4e5411577abf331cc99f252513a7c0",
+          "bytes": 109739,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gorkiy_ki_51_furgon_kremy_1953/",
+          "image_url": "https://model-car.ru/upload/iblock/9b4/9b4ee4512b962dca2df4278bde12f85c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-105189",
+      "comparison_code_key_not_factory_article": "105189",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "105189 — КИ-51 Сыр Мосмолоко",
+        "display_name_ru": "ГАЗ-51 КИ-51 — «Сыр — Мосмолоко»",
+        "display_name_en": "GAZ-51 KI-51 — “Cheese — Mosmoloko”",
+        "description_ru": "Коллекционная модель «ГАЗ-51 КИ-51 — «Сыр — Мосмолоко»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GAZ-51 KI-51 — “Cheese — Mosmoloko”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-51 KI-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue/white rounded-roof van with cheese/Mosmoloko graphics, physically photographed in current retail catalogue.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer article retained in provenance only; original packaging code not independently bound here.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/furgon_ki_51_syr_mosmoloko/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/105189-MODEL-CAR.jpg",
+          "sha256": "28b799f5e70c6eae935cbdcaa85a93a8c7317dc8a738a66ab0633e6e3ccbe3db",
+          "bytes": 7694,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/furgon_ki_51_syr_mosmoloko/",
+          "image_url": "https://model-car.ru/upload/iblock/bf7/rgtly054ciiax94d3uafmapnpkikn9gj.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

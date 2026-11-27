@@ -1,0 +1,135 @@
+{
+  "schema": "DIP_CHILD_ACTUAL_OWNER_UI_PUBLISH_RECEIPTS_V1",
+  "batch": 12,
+  "own_browser_tab_id": "575504881",
+  "source_plan_sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+  "count": 15,
+  "status": "ALL15_ACTUAL_CREATE_UUIDS_AND_PUBLISHED_ACKNOWLEDGEMENTS_OBSERVED",
+  "publication_completed_at_utc": "2026-11-27T07:27:33.110Z",
+  "rows": [
+    {
+      "candidate_id": "DIP-229061",
+      "comparison_code_key": "229061",
+      "id": "ae4b1877-cef5-40ce-871e-850db6208bca",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231631",
+      "comparison_code_key": "231631",
+      "id": "999d81bc-5e51-4077-bcbe-e49693b4df8b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231632",
+      "comparison_code_key": "231632",
+      "id": "a4d9e55c-9ce7-45d7-b086-5a752f7101cd",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231635",
+      "comparison_code_key": "231635",
+      "id": "9b94727d-3c15-4086-a94f-6f15f285ff53",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-231637",
+      "comparison_code_key": "231637",
+      "id": "087d5b98-91ab-4385-9db7-e26d5acce771",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-232702",
+      "comparison_code_key": "232702",
+      "id": "398e851e-ccf1-4a08-bee4-a28b51c4705b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-235460",
+      "comparison_code_key": "235460",
+      "id": "20ba68c7-e0fe-4ce3-a2b5-943409429e32",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-235461",
+      "comparison_code_key": "235461",
+      "id": "c4e1003b-472e-44fd-aa73-97ca9e1d04af",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-241020",
+      "comparison_code_key": "241020",
+      "id": "66b0901b-2490-4b3b-850d-6cff601adbb1",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307203",
+      "comparison_code_key": "307203",
+      "id": "2e6674b3-4fdd-4614-bc24-81f70f866a5c",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307204",
+      "comparison_code_key": "307204",
+      "id": "0e78c612-8d1c-4e15-aa26-7e15fefeb7da",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-307206",
+      "comparison_code_key": "307206",
+      "id": "0be5d2cd-97c0-45de-bc97-7b94e94c6282",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412412",
+      "comparison_code_key": "412412",
+      "id": "ead4c0c3-7a4d-4e5f-8c42-855d70a1ca90",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412413",
+      "comparison_code_key": "412413",
+      "id": "9e04665b-528d-4d12-8e33-61a74976baa4",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-412414",
+      "comparison_code_key": "412414",
+      "id": "dbfcdd20-bee7-4dca-89cf-dbd687648c0b",
+      "state": "published",
+      "batch": 12,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandpublishedacknowledgement"
+    }
+  ],
+  "generation_calls": 0,
+  "images_uploaded": 0,
+  "shared_ledger_modified": false,
+  "exact_owner_field_readback": "Recorded separately in owner-readback-delegated-batches09-to12.json"
+}

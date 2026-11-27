@@ -1,0 +1,1035 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "a8e7f00575c4e319d856290fc94428fdd43db2e0b9013fb5bf38f4fc0bcf8ed2",
+  "raw_count": 18,
+  "effective_published_count": 18,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-110203",
+      "comparison_code_key_not_factory_article": "110203",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "110203 — ЗИС-102 фаэтон №9 вишнёвый",
+        "display_name_ru": "ЗИС-102 — фаэтон №9, вишнёвый",
+        "display_name_en": "ZIS-102 — Phaeton No.9, Cherry red",
+        "description_ru": "Коллекционная модель «ЗИС-102 — фаэтон №9, вишнёвый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-102 — Phaeton No.9, Cherry red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-102",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cherry red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual open cherry-red phaeton with side number9, folded dark top and whitewall wheels.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_102_faeton_g_moskva_1940_g_vishnevyy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/110203-MODEL-CAR.jpg",
+          "sha256": "76ad8abe4ce0b5f80483e073e7d9bf7375c6995fed05273ad2c386e68f3e2c75",
+          "bytes": 6165,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_102_faeton_g_moskva_1940_g_vishnevyy/",
+          "image_url": "https://model-car.ru/upload/iblock/30f/30f3020f38fefd2db57b930153116d23.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111002",
+      "comparison_code_key_not_factory_article": "111002",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111002 — ЗИС-110 синий",
+        "display_name_ru": "ЗИС-110 — синий",
+        "display_name_en": "ZIS-110 — Blue",
+        "description_ru": "Коллекционная модель «ЗИС-110 — синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-110 — Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Dark blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual dark-blue closed limousine on DiP display base; unverified256editionclaim omitted.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110_siniy_tirazh_256_shtuk/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111002-MODEL-CAR.jpg",
+          "sha256": "e5ef56398ede9a9e81dec1f3d318c36b82b2d117335ce2a82128fe91653aa1a8",
+          "bytes": 82569,
+          "dimensions": [
+            800,
+            600
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110_siniy_tirazh_256_shtuk/",
+          "image_url": "https://model-car.ru/upload/iblock/c23/c2345d6b18fb21c708661c4e06eb5ba8.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111030",
+      "comparison_code_key_not_factory_article": "111030",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111030 — ЗИС-110 скорая помощь Москва 1948",
+        "display_name_ru": "ЗИС-110 — скорая помощь, Москва",
+        "display_name_en": "ZIS-110 — Ambulance, Moscow",
+        "description_ru": "Коллекционная модель «ЗИС-110 — скорая помощь, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-110 — Ambulance, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream ambulance sedan with redcross glazing markings and roof medical lamp; not ordinary sedan equipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110_skoraya_pomoshch_moskva_1948/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111030-MODEL-CAR.jpg",
+          "sha256": "816a63cea691a1bc2f9d0b59ed288192acc369f9d960de5dd60be62e76ebe2b2",
+          "bytes": 116312,
+          "dimensions": [
+            800,
+            565
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110_skoraya_pomoshch_moskva_1948/",
+          "image_url": "https://model-car.ru/upload/iblock/07e/07e5426e27f94fdf560099f54fed6ca9.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111032",
+      "comparison_code_key_not_factory_article": "111032",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111032 — ЗИС-110А скорая помощь Москва 1965",
+        "display_name_ru": "ЗИС-110А — скорая помощь, Москва, чёрный",
+        "display_name_en": "ZIS-110A — Ambulance, Moscow, Black",
+        "description_ru": "Коллекционная модель «ЗИС-110А — скорая помощь, Москва, чёрный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-110A — Ambulance, Moscow, Black.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Black",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual black medical limousine with roof lamp, medical glazing markings and exterior rear detail.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1965_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111032-MODEL-CAR.jpg",
+          "sha256": "8df8473a20f520718cb9aa5447eba21e231a817f129280782579150609bcb996",
+          "bytes": 138356,
+          "dimensions": [
+            1024,
+            722
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1965_g/",
+          "image_url": "https://model-car.ru/upload/iblock/c70/c7085fd89dfd622e05933d177cdd77c1.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111035",
+      "comparison_code_key_not_factory_article": "111035",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111035 — ЗИС-110А скорая помощь Москва кремовый",
+        "display_name_ru": "ЗИС-110А — скорая помощь, Москва, кремовый",
+        "display_name_en": "ZIS-110A — Ambulance, Moscow, Cream",
+        "description_ru": "Коллекционная модель «ЗИС-110А — скорая помощь, Москва, кремовый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-110A — Ambulance, Moscow, Cream.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream medical limousine with roof lamp and medical side-glazing markings.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1955_bezhevyy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111035-MODEL-CAR.jpg",
+          "sha256": "09d0670ba92b5860a3683cdd587caf477378d00fbc3ab44eb36d7a80a113f9b0",
+          "bytes": 89905,
+          "dimensions": [
+            679,
+            479
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1955_bezhevyy/",
+          "image_url": "https://model-car.ru/upload/iblock/8a3/8a3e4d06fac79e39a90709550b25f118.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111036",
+      "comparison_code_key_not_factory_article": "111036",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111036 — ЗИС-110А скорая помощь Москва серый",
+        "display_name_ru": "ЗИС-110А — скорая помощь, Москва, серый",
+        "display_name_en": "ZIS-110A — Ambulance, Moscow, Grey",
+        "description_ru": "Коллекционная модель «ЗИС-110А — скорая помощь, Москва, серый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-110A — Ambulance, Moscow, Grey.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-110A",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-grey medical limousine with roof lamp and medical markings; distinct physical paint finish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1955_seryy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111036-MODEL-CAR.jpg",
+          "sha256": "8b41ebad1972a329301443994d1793aedde0d0932fe70508755550dc28699dad",
+          "bytes": 95584,
+          "dimensions": [
+            679,
+            479
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_110a_skoraya_pomoshch_moskva_1955_seryy/",
+          "image_url": "https://model-car.ru/upload/iblock/650/650ad2bc2fe9cc6e0aec715b9b17f1e9.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111201",
+      "comparison_code_key_not_factory_article": "111201",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111201 — ЗИС-112 №6 длинная база",
+        "display_name_ru": "ЗИС-112 №6 — длинная база, закрытый",
+        "display_name_en": "ZIS-112 No.6 — Long wheelbase, Closed",
+        "description_ru": "Коллекционная модель «ЗИС-112 №6 — длинная база, закрытый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-112 No.6 — Long wheelbase, Closed.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-112 LWB",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual long-wheelbase blue/white racing car with enclosed canopy and visible side6; distinct roof configuration from111202.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_dlinnaya_baza_6/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111201-MODEL-CAR.jpg",
+          "sha256": "e3aea7ca0a0683c90abaa883b375bbd783b9d31ca5b495832fdf41124ea6fdc9",
+          "bytes": 47248,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_dlinnaya_baza_6/",
+          "image_url": "https://model-car.ru/upload/iblock/eb1/eb1e6220e9fdfdda5ded6d444acaecb2.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111202",
+      "comparison_code_key_not_factory_article": "111202",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111202 — ЗИС-112",
+        "display_name_ru": "ЗИС-112 — длинная база, открытый",
+        "display_name_en": "ZIS-112 — Long wheelbase, Open",
+        "description_ru": "Коллекционная модель «ЗИС-112 — длинная база, открытый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-112 — Long wheelbase, Open.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-112 LWB",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual long-wheelbase blue/white racer with open cockpit and long rear deck; not closed-canopy111201.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_lwb_1953_otkrytyy/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111202-MODEL-CAR.jpg",
+          "sha256": "0a7e80dd9aa5df6df968d346a171fd38cf1056d7d7a5c66826d2db0c2c76612f",
+          "bytes": 45171,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_lwb_1953_otkrytyy/",
+          "image_url": "https://model-car.ru/upload/iblock/799/799f91857a3f02d02c55a9b8f2fe18b8.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111205",
+      "comparison_code_key_not_factory_article": "111205",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111205 — ЗИС-112 №46 короткая база открытый",
+        "display_name_ru": "ЗИС-112 №46 — короткая база, открытый",
+        "display_name_en": "ZIS-112 No.46 — Short wheelbase, Open",
+        "description_ru": "Коллекционная модель «ЗИС-112 №46 — короткая база, открытый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-112 No.46 — Short wheelbase, Open.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-112 SWB",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual open-cockpit short-wheelbase racer on labelled DiP plinth; source identificationNo46retained, no year asserted.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_46_korotkaya_baza_otkrytyy_1956/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111205-MODEL-CAR.jpg",
+          "sha256": "4fbed73009bb9ea371344cfb652539824547b9347b06ee4df3a55e60afa386c8",
+          "bytes": 166435,
+          "dimensions": [
+            1020,
+            720
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_112_46_korotkaya_baza_otkrytyy_1956/",
+          "image_url": "https://model-car.ru/upload/iblock/921/92126ab84939ba1722dc9d5b56a3d895.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111213",
+      "comparison_code_key_not_factory_article": "111213",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111213 — ЗИЛ-112С №56 шасси №2",
+        "display_name_ru": "ЗИЛ-112С №56 — шасси №2",
+        "display_name_en": "ZIL-112S No.56 — Chassis No.2",
+        "description_ru": "Коллекционная модель «ЗИЛ-112С №56 — шасси №2» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-112S No.56 — Chassis No.2.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-112S",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual open blue/white racing miniature with56onbonnetandsides, roll hoop and white wheels. ChassisNo2is sourceidentity, not separate bareframe.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_112s_chassis_2_1962/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111213-MODEL-CAR.jpg",
+          "sha256": "979be0cb47488e462e5ed33a2a2934d1177342ccdf71663766d7d873142dbcca",
+          "bytes": 69232,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_112s_chassis_2_1962/",
+          "image_url": "https://model-car.ru/upload/iblock/7b1/7b1933196792ed67b0afabf99699334c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-111214",
+      "comparison_code_key_not_factory_article": "111214",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "111214 — ЗИЛ-112С №83 шасси №2",
+        "display_name_ru": "ЗИЛ-112С №83 — шасси №2",
+        "display_name_en": "ZIL-112S No.83 — Chassis No.2",
+        "description_ru": "Коллекционная модель «ЗИЛ-112С №83 — шасси №2» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-112S No.83 — Chassis No.2.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-112S",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white open racing miniature with83onbonnetandsides, roll hoop and white wheels.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/zil_s_chassis_2_1967/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/111214-MODEL-CAR.jpg",
+          "sha256": "9b89439f1ed36dd7765051214f8d72edce11d579f5076afc8720b7ff56736885",
+          "bytes": 32665,
+          "dimensions": [
+            661,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/zil_s_chassis_2_1967/",
+          "image_url": "https://model-car.ru/upload/iblock/ca3/ca3b3a9ef85a186c531a19cbe81c2a64.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112701",
+      "comparison_code_key_not_factory_article": "112701",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112701 — ЗИС-127 Москва–Ленинград",
+        "display_name_ru": "ЗИС-127 — «Москва — Ленинград»",
+        "display_name_en": "ZIS-127 — “Moscow — Leningrad”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Москва — Ленинград»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Moscow — Leningrad”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual long-distance bus miniature with cream upperbody and green sideband/wheels; route identity from current retail title.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_moskva_leningrad/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112701-MODEL-CAR.jpg",
+          "sha256": "c39adb95048a14e334751e4269978baba1bbcc60e69601b020f7b553778d8d57",
+          "bytes": 40449,
+          "dimensions": [
+            724,
+            483
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_moskva_leningrad/",
+          "image_url": "https://model-car.ru/upload/iblock/d58/d580446e28a8d3119c4b71bd0e769fb3.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112702",
+      "comparison_code_key_not_factory_article": "112702",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112702 — ЗИС-127 Симферополь–Киев",
+        "display_name_ru": "ЗИС-127 — «Симферополь — Киев»",
+        "display_name_en": "ZIS-127 — “Simferopol — Kyiv”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Симферополь — Киев»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Simferopol — Kyiv”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream/blue intercity bus miniature with decorative side ornament and blue wheels.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_simferopol_kiev/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112702-MODEL-CAR.jpg",
+          "sha256": "38285dd41cf56ad87be0e58b835e0ca64a9fcab864e8327b75d352febb64675d",
+          "bytes": 243003,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_simferopol_kiev/",
+          "image_url": "https://model-car.ru/upload/iblock/71f/71f64b360a0ba95ab6d73a2f2b55ea8f.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112704",
+      "comparison_code_key_not_factory_article": "112704",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112704 — ЗИС-127 Ставрополь–Пятигорск",
+        "display_name_ru": "ЗИС-127 — «Ставрополь — Пятигорск»",
+        "display_name_en": "ZIS-127 — “Stavropol — Pyatigorsk”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Ставрополь — Пятигорск»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Stavropol — Pyatigorsk”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual pale-blue intercity bus with red band and wheels; route identity corroborated in retail title.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_pyatigorsk/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112704-MODEL-CAR.jpg",
+          "sha256": "a60243058c9013470273ac12ceef664cc8c1037f9014d971db864de2398ae7ca",
+          "bytes": 38177,
+          "dimensions": [
+            661,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_pyatigorsk/",
+          "image_url": "https://model-car.ru/upload/iblock/d25/d2515c5ca20f6d891a13d8ad6f862fc3.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112705",
+      "comparison_code_key_not_factory_article": "112705",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112705 — ЗИС-127 Ставрополь–Ростов-на-Дону",
+        "display_name_ru": "ЗИС-127 — «Ставрополь — Ростов-на-Дону»",
+        "display_name_en": "ZIS-127 — “Stavropol — Rostov-on-Don”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Ставрополь — Ростов-на-Дону»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Stavropol — Rostov-on-Don”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white/red intercity bus on clear DiP plinth; distinct route release rather than extra packaging record.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_rostov_na_donu/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112705-MODEL-CAR.jpg",
+          "sha256": "d05468b5ef79152c2b5e9a32699a6ae0bd138ca2b771d55de819d2ebcdd8a839",
+          "bytes": 43394,
+          "dimensions": [
+            661,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_stavropol_rostov_na_donu/",
+          "image_url": "https://model-car.ru/upload/iblock/4aa/4aa8b43bf14c95af7589d75edc173181.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112706",
+      "comparison_code_key_not_factory_article": "112706",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112706 — ЗИС-127 Riga–Leningrad",
+        "display_name_ru": "ЗИС-127 — «Рига — Ленинград»",
+        "display_name_en": "ZIS-127 — “Riga — Leningrad”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Рига — Ленинград»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Riga — Leningrad”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white/red intercity bus on clear plinth; current source independently identifies Riga route. No unverifiedyear assigned.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_riga_leningrad/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112706-MODEL-CAR.jpg",
+          "sha256": "9b181f7ca4878499eed02c29473f8356f4f6bd608ba6c58a382d0512218ac4b8",
+          "bytes": 41299,
+          "dimensions": [
+            661,
+            441
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_riga_leningrad/",
+          "image_url": "https://model-car.ru/upload/iblock/781/7811445d51244542f2055c80bbe43f4e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-112707",
+      "comparison_code_key_not_factory_article": "112707",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "112707 — ЗИС-127 Ленинград–Москва",
+        "display_name_ru": "ЗИС-127 — «Ленинград — Москва»",
+        "display_name_en": "ZIS-127 — “Leningrad — Moscow”",
+        "description_ru": "Коллекционная модель «ЗИС-127 — «Ленинград — Москва»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIS-127 — “Leningrad — Moscow”.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-127",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream bus with red side-window surround and red wheels, separate painted finish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_leningrad_moskva/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/112707-MODEL-CAR.jpg",
+          "sha256": "9b2092033fbb32d83ffc2a4598e01c9d3a8f361d1d8aa0db05d76a222cc31bf6",
+          "bytes": 251368,
+          "dimensions": [
+            800,
+            600
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/moskovskiy_avtomobil_127_marshrut_leningrad_moskva/",
+          "image_url": "https://model-car.ru/upload/iblock/c7d/c7df8ebfc8948b98e523a0dba04d9733.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-113014",
+      "comparison_code_key_not_factory_article": "113014",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "113014 — ЗИЛ АЦТ-8 Пропан-огнеопасно Свердловск",
+        "display_name_ru": "ЗИЛ АЦТ-8 — Свердловск",
+        "display_name_en": "ZIL ATsT-8 — Sverdlovsk",
+        "description_ru": "Коллекционная модель «ЗИЛ АЦТ-8 — Свердловск» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL ATsT-8 — Sverdlovsk.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL ATsT-8",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White / Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual specialised rounded tanker miniature with blue cab, white/red tank and visible tank markings; no ordinaryflatbed reuse withoutbodymatch.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/atst_8_g_sverdlovsk_1990_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/113014-MODEL-CAR.jpg",
+          "sha256": "5476b570b8bef92a9707763963f1257cd47bba7624d5bf27dc503c1784cc46cd",
+          "bytes": 6923,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/atst_8_g_sverdlovsk_1990_g/",
+          "image_url": "https://model-car.ru/upload/iblock/eee/eee2047e87df56afde896fa663539ee4.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

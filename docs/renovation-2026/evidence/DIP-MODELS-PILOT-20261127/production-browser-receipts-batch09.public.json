@@ -1,0 +1,183 @@
+{
+  "schema": "DIP_CHILD_ACTUAL_OWNER_UI_PUBLISH_RECEIPTS_V1",
+  "batch": 9,
+  "own_browser_tab_id": "575504881",
+  "source_plan_sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+  "count": 21,
+  "status": "ALL21_ACTUAL_CREATE_UUIDS_AND_PUBLISHED_ACKNOWLEDGEMENTS_OBSERVED_PENDING_EXACT_OWNER_READBACK",
+  "publication_completed_at_utc": "2026-11-27T07:18:47.492Z",
+  "rows": [
+    {
+      "candidate_id": "DIP-113053",
+      "comparison_code_key": "113053",
+      "id": "3549dda6-219d-4169-a513-b79f39c896a7",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-113067",
+      "comparison_code_key": "113067",
+      "id": "4b508693-ab24-48af-954d-61f92a7f4f8c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115101",
+      "comparison_code_key": "115101",
+      "id": "65961567-8afc-4d33-b145-126ba59a9054",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115102",
+      "comparison_code_key": "115102",
+      "id": "d494eef7-c12c-4e2c-a541-beeaea1e02a6",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115104",
+      "comparison_code_key": "115104",
+      "id": "5594d885-fea6-4b3b-9ff2-e998483a9317",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115109",
+      "comparison_code_key": "115109",
+      "id": "0797ec32-59a4-4bfa-838d-c1b5e957aa9a",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-115110",
+      "comparison_code_key": "115110",
+      "id": "753df5f3-4cfa-4385-8085-a1f04eca005d",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145001",
+      "comparison_code_key": "145001",
+      "id": "3f47f167-3bcf-4fc3-beb6-f9cad8e6ba7b",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145002",
+      "comparison_code_key": "145002",
+      "id": "47b14bf9-569b-4529-a413-736e5d6baefd",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145003",
+      "comparison_code_key": "145003",
+      "id": "74af914b-e2da-4f95-a42c-996a47139dd1",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145004",
+      "comparison_code_key": "145004",
+      "id": "d1c5496f-54be-4515-a530-38a906fe694d",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145005",
+      "comparison_code_key": "145005",
+      "id": "6d865a5c-6a83-47fb-ba31-3734deb8cb68",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145006",
+      "comparison_code_key": "145006",
+      "id": "36952abf-817a-46ea-a248-23119124390e",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145007",
+      "comparison_code_key": "145007",
+      "id": "7fbc8059-4c19-44ee-a916-54bc6516fb3c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145011",
+      "comparison_code_key": "145011",
+      "id": "2674475b-abf1-4ee7-a804-095643a62285",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145021",
+      "comparison_code_key": "145021",
+      "id": "7b216982-e709-418e-ad75-cf04c7480745",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145022",
+      "comparison_code_key": "145022",
+      "id": "d26d35e1-0456-4cc4-832a-fc66551935b6",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145023",
+      "comparison_code_key": "145023",
+      "id": "94b9c1d8-4be8-48af-865a-79582dbb29d2",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145025",
+      "comparison_code_key": "145025",
+      "id": "b0547d07-183e-49b2-9a52-569777157813",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145031",
+      "comparison_code_key": "145031",
+      "id": "2fb385d0-c015-4665-9721-8ea75a9e519c",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    },
+    {
+      "candidate_id": "DIP-145032",
+      "comparison_code_key": "145032",
+      "id": "0d013ebf-de90-4ed5-89d0-88b7745442b9",
+      "state": "published",
+      "batch": 9,
+      "witness": "ActualchildCUAOwnerUIworkspaceUUIDandЗаписькаталогаопубликованаacknowledgement"
+    }
+  ],
+  "generation_calls": 0,
+  "images_uploaded": 0,
+  "shared_ledger_modified": false,
+  "exact_owner_field_readback": "PENDING"
+}

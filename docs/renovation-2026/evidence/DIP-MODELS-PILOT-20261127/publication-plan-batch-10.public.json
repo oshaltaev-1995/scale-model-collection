@@ -1,0 +1,1151 @@
+{
+  "schema": "DIP_SEALED_BATCH_PUBLIC_DERIVATIVE_V1",
+  "original_sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+  "raw_count": 20,
+  "effective_published_count": 20,
+  "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+  "rows": [
+    {
+      "candidate_id": "DIP-155501",
+      "comparison_code_key_not_factory_article": "155501",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "155501 — ЗИЛ-ММЗ-555 самосвал Астрахань ДСТ №1 1966",
+        "display_name_ru": "ЗИЛ-ММЗ-555 — ДСТ №1, Астрахань",
+        "display_name_en": "ZIL-MMZ-555 — DSTNo.1, Astrakhan",
+        "description_ru": "Коллекционная модель «ЗИЛ-ММЗ-555 — ДСТ №1, Астрахань» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-MMZ-555 — DSTNo.1, Astrakhan.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beige miniature dumptruck, whitefrontgrille and upturnedrearbodyedge; sourcecityvariantretained.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_astrakhan_dst_1_1966_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/155501-MODEL-CAR.jpg",
+          "sha256": "80d32e3321db3a2b4db1015de35d03d30ef290b750837df65a696c7466d540d4",
+          "bytes": 6645,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_astrakhan_dst_1_1966_g/",
+          "image_url": "https://model-car.ru/upload/iblock/501/4mqk1bu128rb5m5epkugh22gmeg08flj.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-155502",
+      "comparison_code_key_not_factory_article": "155502",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "155502 — ЗИЛ-ММЗ-555 самосвал Тында Мостострой-10 1971",
+        "display_name_ru": "ЗИЛ-ММЗ-555 — «Мостострой-10», Тында",
+        "display_name_en": "ZIL-MMZ-555 — Mostostroy10, Tynda",
+        "description_ru": "Коллекционная модель «ЗИЛ-ММЗ-555 — «Мостострой-10», Тында» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-MMZ-555 — Mostostroy10, Tynda.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khakidumptruck with darkwheels and sourceserviceidentity.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_tynda_mostostroy_10_1971_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/155502-MODEL-CAR.jpg",
+          "sha256": "520cb83e44a4376060d3c032b4f97bffe93e2eba20268dc9abee21233fc0439b",
+          "bytes": 6080,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_tynda_mostostroy_10_1971_g/",
+          "image_url": "https://model-car.ru/upload/iblock/d76/a2s59kurp3r72j30mnsckmsiybjjuowo.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-155504",
+      "comparison_code_key_not_factory_article": "155504",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "155504 — ЗИЛ-ММЗ-555 самосвал Телави Грузия 1980",
+        "display_name_ru": "ЗИЛ-ММЗ-555 — Телави, Грузия",
+        "display_name_en": "ZIL-MMZ-555 — Telavi, Georgia",
+        "description_ru": "Коллекционная модель «ЗИЛ-ММЗ-555 — Телави, Грузия» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-MMZ-555 — Telavi, Georgia.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual bluedumptruck with whitegrille and bluebody; independentphysicalfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_telavi_gruziya_1980_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/155504-MODEL-CAR.jpg",
+          "sha256": "b123fdb551f547e93d33781f245df6a2640ea672ac4931f8cb3b0c4789e6fa08",
+          "bytes": 6801,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_telavi_gruziya_1980_g/",
+          "image_url": "https://model-car.ru/upload/iblock/0f5/dtyvg1zqr10xccuqlergdkvulliu43us.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-155505",
+      "comparison_code_key_not_factory_article": "155505",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "155505 — ЗИЛ-ММЗ-555 самосвал Великолукское АТХ 1976",
+        "display_name_ru": "ЗИЛ-ММЗ-555 — Великолукское АТХ",
+        "display_name_en": "ZIL-MMZ-555 — Velikiye Luki motor transport enterprise",
+        "description_ru": "Коллекционная модель «ЗИЛ-ММЗ-555 — Великолукское АТХ» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZIL-MMZ-555 — Velikiye Luki motor transport enterprise.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual greendumptruck with whitegrille and darkwheels; sourceenterpriseidentityretained.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_velikolukskoe_atkh_1976_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/155505-MODEL-CAR.jpg",
+          "sha256": "83006187f01a392778068035ce082c04e60676c169dcdaa7a14b869f56817eb2",
+          "bytes": 6231,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtomobil_samosval_mmz_555_velikolukskoe_atkh_1976_g/",
+          "image_url": "https://model-car.ru/upload/iblock/3ca/a6ud8icc8mw6cgpdjwtuy10qxszqqq0a.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-165104",
+      "comparison_code_key_not_factory_article": "165104",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "165104 — ПАЗ-651 Скорая медицинская помощь Ленинград 1957",
+        "display_name_ru": "ПАЗ-651 — скорая медицинская помощь, Ленинград",
+        "display_name_en": "PAZ-651 — Ambulance, Leningrad",
+        "description_ru": "Коллекционная модель «ПАЗ-651 — скорая медицинская помощь, Ленинград» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: PAZ-651 — Ambulance, Leningrad.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream hoodedambulanceminibus with redcross and roofdetails; donotomitmedicalequipment.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtobus_651_skoraya_meditsinskaya_pomoshch_g_leningrad_1957_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/165104-MODEL-CAR.jpg",
+          "sha256": "8623e1915d5d22dbb87980083e177e4c4aa205691c9b2af0c0acb1a0c810b8a6",
+          "bytes": 7242,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtobus_651_skoraya_meditsinskaya_pomoshch_g_leningrad_1957_g/",
+          "image_url": "https://model-car.ru/upload/iblock/69c/sbnh83ci51qq273i44ru2fh8tc7fd3uw.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-165105",
+      "comparison_code_key_not_factory_article": "165105",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "e4385a97-ef84-4b82-ac7d-fd2bf47dc0f7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "165105 — ПАЗ-651 агитационный Ростов-на-Дону 1958",
+        "display_name_ru": "ПАЗ-651 — агитационный автобус, Ростов-на-Дону",
+        "display_name_en": "PAZ-651 — Agitation bus, Rostov-on-Don",
+        "description_ru": "Коллекционная модель «ПАЗ-651 — агитационный автобус, Ростов-на-Дону» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: PAZ-651 — Agitation bus, Rostov-on-Don.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PAZ-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue/white hoodedbus with redwheels and largeexteriorroofloudspeaker/railconfiguration; notordinarybusroof.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtobus_651_agitatsionnyy_g_rostov_na_donu_1958_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/165105-MODEL-CAR.jpg",
+          "sha256": "d8e76eeec14929a43be64b828783fec9669a9b88435cddb3bf9bec68d7ee2e2b",
+          "bytes": 7967,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtobus_651_agitatsionnyy_g_rostov_na_donu_1958_g/",
+          "image_url": "https://model-car.ru/upload/iblock/ee9/uo9dh5nk8s2qwb32uhxgck37l5cj1fa0.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-165106",
+      "comparison_code_key_not_factory_article": "165106",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "165106 — ПАЗ-651 автобус 1952",
+        "display_name_ru": "ГЗА-651 — автобус, бордовый / кремовый",
+        "display_name_en": "GZA-651 — Bus, Burgundy / Cream",
+        "description_ru": "Коллекционная модель «ГЗА-651 — автобус, бордовый / кремовый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: GZA-651 — Bus, Burgundy / Cream.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GZA-651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Burgundy / Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual burgundy/cream hoodedbusminiature. CurrentretailerexplicitlyGZA651ratherthanarchivePAZ651; nosupportedGZAbrandlookupsoNULL.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/gza_651_1952_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/165106-MODEL-CAR.jpg",
+          "sha256": "9a77a86e6e0a903ea5e2ddde0f5abd60e9fd9e8e084369fa4fb9351fbb38189d",
+          "bytes": 6717,
+          "dimensions": [
+            170,
+            119
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/gza_651_1952_g/",
+          "image_url": "https://model-car.ru/upload/iblock/5b5/fl9xuoa4twpgwgdefbc3de10dn1n2exv.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-165107",
+      "comparison_code_key_not_factory_article": "165107",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "165107 — ПАЗ-651 автобус выставка ЦПКиО Москва 1951",
+        "display_name_ru": "Автобус 651 — Выставка ЦПКиО, Москва",
+        "display_name_en": "651 bus — GorkyPark exhibition, Moscow",
+        "description_ru": "Коллекционная модель «Автобус 651 — Выставка ЦПКиО, Москва» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: 651 bus — GorkyPark exhibition, Moscow.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "651",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / Cream",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue/cream hoodedbus. Retailerlabelonlytype651; archivePAZand1951arenotblindlyassignedtofactoryidentity. Fullrawrecordpreserved,marquelookupNULL.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtobus_tip_651_vystavka_tspkio_im_gorkogo_moskva_1951_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/165107-MODEL-CAR.jpg",
+          "sha256": "c9bc19b18d050c53390022bf9890ca7c93b8324d34af302707f257971c7f49e2",
+          "bytes": 7221,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtobus_tip_651_vystavka_tspkio_im_gorkogo_moskva_1951_g/",
+          "image_url": "https://model-car.ru/upload/iblock/061/zuoas2e0m2gdifqb7fgr1wi1lenbz61m.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-168506",
+      "comparison_code_key_not_factory_article": "168506",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "168506 — КАвЗ-685М 1985",
+        "display_name_ru": "КАвЗ-685М — автобус",
+        "display_name_en": "KAvZ-685M — Bus",
+        "description_ru": "Коллекционная модель «КАвЗ-685М — автобус» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KAvZ-685M — Bus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-685M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "White / Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual white/grey hoodedbusminiature, later685Msourceidentity; KAvZlookupabsent.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtobus_685m_1985_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/168506-MODEL-CAR.jpg",
+          "sha256": "4b43b344c7c4fd5fa8896179044c76bbd6cb1f558230829ad184349c2606a680",
+          "bytes": 6605,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtobus_685m_1985_g/",
+          "image_url": "https://model-car.ru/upload/iblock/45d/nso7xqst5s663khxle5dlfii6hhvn8bn.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-168510",
+      "comparison_code_key_not_factory_article": "168510",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "168510 — КАвЗ-685 служебный МО СССР 1978",
+        "display_name_ru": "КАвЗ-685 — служебный МО СССР",
+        "display_name_en": "KAvZ-685 — USSR Ministry of Defence servicebus",
+        "description_ru": "Коллекционная модель «КАвЗ-685 — служебный МО СССР» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KAvZ-685 — USSR Ministry of Defence servicebus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-685",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Khaki",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual khaki hoodedbus miniature, armyservicemarkings and sourceidentity; KAvZbrandNULLwithfullmarqueintitle.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/avtobus_685_sluzhebnyy_mo_sssr_1978_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/168510-MODEL-CAR.jpg",
+          "sha256": "3e00f339c2559865994ee4b84ce213da872202cb03ce41dc3866a251f9be4cfd",
+          "bytes": 7501,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/avtobus_685_sluzhebnyy_mo_sssr_1978_g/",
+          "image_url": "https://model-car.ru/upload/iblock/60e/a4gcsc4njio2h52i1gnm6y38z51958zr.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-168511",
+      "comparison_code_key_not_factory_article": "168511",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "168511 — КАвЗ-685М пункт эмоциональной разгрузки ГАИ 1978",
+        "display_name_ru": "КАвЗ-685М — пункт эмоциональной разгрузки ГАИ",
+        "display_name_en": "KAvZ-685M — Traffic police emotional relief centre",
+        "description_ru": "Коллекционная модель «КАвЗ-685М — пункт эмоциональной разгрузки ГАИ» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KAvZ-685M — Traffic police emotional relief centre.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAvZ-685M",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue / White",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue/white hoodedservicebus with GAIgraphics; sourceidentitypreserved,noyearclaim.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/punkt_emotsionalnoy_razgruzki_gai_1978_g/"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/168511-MODEL-CAR.jpg",
+          "sha256": "fc380d07daea9e2e0c480b434bd8cd86e5ee4b06957690116cd65a4a01eecdfd",
+          "bytes": 8011,
+          "dimensions": [
+            170,
+            120
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/punkt_emotsionalnoy_razgruzki_gai_1978_g/",
+          "image_url": "https://model-car.ru/upload/iblock/b76/ab8zla8mhoz5d8doj74vyy6uipcojk7e.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-190001",
+      "comparison_code_key_not_factory_article": "190001",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "190001 — ЛАСЗ Старт микроавтобус",
+        "display_name_ru": "ЛАСЗ «Старт» — микроавтобус",
+        "display_name_en": "LASZ “Start” — Minibus",
+        "description_ru": "Коллекционная модель «ЛАСЗ «Старт» — микроавтобус» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: LASZ “Start” — Minibus.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LASZ Start",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Cream / Burgundy",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual cream/burgundyfibreglass-bodiedminibus, panoramicwindows and distinctive rearfins; LASZbrandlookupabsent.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/minibus_start_lasz/",
+          "https://unomag.ru/190001-lasz-start-mikroavtobus-bezhevyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190001-MODEL-CAR.jpg",
+          "sha256": "ccbbfc3739b833e82e8507dffdf0f1460ad6da3605f7f02dc0ab5d8e4fc0117b",
+          "bytes": 100552,
+          "dimensions": [
+            750,
+            533
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/minibus_start_lasz/",
+          "image_url": "https://model-car.ru/upload/iblock/260/2609f63b96b43c0b10a11cb14739ed0c.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-190501",
+      "comparison_code_key_not_factory_article": "190501",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "dfe6a607-8be1-489a-9dc8-03e5d970fb39",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "190501 — КИМ-10-50 красный",
+        "display_name_ru": "КИМ-10-50 — красный",
+        "display_name_en": "KIM-10-50 — Red",
+        "description_ru": "Коллекционная модель «КИМ-10-50 — красный» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KIM-10-50 — Red.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KIM-10-50",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Red",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual redclosedtwo-door miniature with verticalgrille, noopenroofconversion.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://model-car.ru/catalog/builders/dip_models/kim_10_50_red/",
+          "https://unomag.ru/190501-kim-10-50-1940-krasnyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190501-MODEL-CAR.jpg",
+          "sha256": "1038f7ee3dc0aad077ed71e6816866c30bc5de270114969e34ecb188c0c7e3ca",
+          "bytes": 58682,
+          "dimensions": [
+            670,
+            396
+          ],
+          "product_url": "https://model-car.ru/catalog/builders/dip_models/kim_10_50_red/",
+          "image_url": "https://model-car.ru/upload/iblock/5df/5df08927a53a12ffdd0feb8c4037a42b.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-190502",
+      "comparison_code_key_not_factory_article": "190502",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "dfe6a607-8be1-489a-9dc8-03e5d970fb39",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "190502 — КИМ-10-50 серый",
+        "display_name_ru": "КИМ-10-50 — серый",
+        "display_name_en": "KIM-10-50 — Grey",
+        "description_ru": "Коллекционная модель «КИМ-10-50 — серый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KIM-10-50 — Grey.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KIM-10-50",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual greyclosedtwo-doorminiature on labelledDiPplinth; separatepaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/190502-kim-10-50-1940-seryy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190502-UNO.jpg",
+          "sha256": "961f610b824c57a94a2e45116bfffe6f778930c906c3c69b68a159ac1003d642",
+          "bytes": 65654,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/190502-kim-10-50-1940-seryy",
+          "image_url": "https://unomag.ru/image/cache/data/products/f21/0c4/78e/f210c478ea80f600790b5c5ef7f6f33d-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-190511",
+      "comparison_code_key_not_factory_article": "190511",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "dfe6a607-8be1-489a-9dc8-03e5d970fb39",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "190511 — КИМ-10-51",
+        "display_name_ru": "КИМ-10-51 — кабриолет, бежевый",
+        "display_name_en": "KIM-10-51 — Cabriolet, Beige",
+        "description_ru": "Коллекционная модель «КИМ-10-51 — кабриолет, бежевый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: KIM-10-51 — Cabriolet, Beige.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KIM-10-51",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Beige",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual beigeopencabriolet, sidewindowframesandfoldedblackroof; separatebodyfrom10-50closed.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/190511-kim-10-51-kabriolet-1941-bezhevyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/190511-UNO.jpg",
+          "sha256": "d5c089b2259edbe8e6ea425b02da630ce0b4f0e901c38510031c1d61b18937e7",
+          "bytes": 57688,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/190511-kim-10-51-kabriolet-1941-bezhevyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/46d/0b4/787/46d0b4787d3d8dc6f48f3495064bc397-330x260.JPG",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-196501",
+      "comparison_code_key_not_factory_article": "196501",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "196501 — ЗАЗ-965 светло-голубой",
+        "display_name_ru": "ЗАЗ-965 — светло-голубой",
+        "display_name_en": "ZAZ-965 — Pale blue",
+        "description_ru": "Коллекционная модель «ЗАЗ-965 — светло-голубой» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZAZ-965 — Pale blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-965",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Pale blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual paleblueclosed965miniature; finefront/rereardetailsnotinferredfromfamilyalone.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/196501-zaz-965-1960-svetlo-goluboy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196501-UNO.jpg",
+          "sha256": "606c62c5d7bff7abc19be4b3bf9184aad92cc720c11e73928bd539e68be21c91",
+          "bytes": 48652,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/196501-zaz-965-1960-svetlo-goluboy",
+          "image_url": "https://unomag.ru/image/cache/data/products/00e/2cd/4ff/00e2cd4ffd6d7d16cce9654dea779483-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-196502",
+      "comparison_code_key_not_factory_article": "196502",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "196502 — ЗАЗ-965 светло-серый",
+        "display_name_ru": "ЗАЗ-965 — светло-серый",
+        "display_name_en": "ZAZ-965 — Light grey",
+        "description_ru": "Коллекционная модель «ЗАЗ-965 — светло-серый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZAZ-965 — Light grey.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-965",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Light grey",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual lightgreyclosed965miniature; separatephysicalpaintfinish.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/196502-zaz-965-1960-svetlo-seryy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196502-UNO.jpg",
+          "sha256": "35d352a8e3edc1e291160bc8b989d78c3e3bfa834184744bb28e284ed7abe5d5",
+          "bytes": 49486,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/196502-zaz-965-1960-svetlo-seryy",
+          "image_url": "https://unomag.ru/image/cache/data/products/293/525/91b/29352591b0e6139c3a3bbca19af477ab-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-196503",
+      "comparison_code_key_not_factory_article": "196503",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "196503 — ЗАЗ-965 светло-зелёный",
+        "display_name_ru": "ЗАЗ-965 — бирюзовый",
+        "display_name_en": "ZAZ-965 — Turquoise",
+        "description_ru": "Коллекционная модель «ЗАЗ-965 — бирюзовый» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZAZ-965 — Turquoise.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-965",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Turquoise",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual greenish-turquoise965miniature. CurrentretailercolourTurquoisepreferredoverarchivegenericlightgreen.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/196503-zaz-965-1962-biryuzovyy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196503-UNO.jpg",
+          "sha256": "6275024a4d9120ff81a47df0ea6a74b42ff8da29f99281cd7779effb0097c137",
+          "bytes": 57464,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/196503-zaz-965-1962-biryuzovyy",
+          "image_url": "https://unomag.ru/image/cache/data/products/233/e4a/28c/233e4a28cfb1114e2757ef357ec19558-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-196505",
+      "comparison_code_key_not_factory_article": "196505",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "196505 — ЗАЗ-965С Связь 1962",
+        "display_name_ru": "ЗАЗ-965С — «Связь»",
+        "display_name_en": "ZAZ-965S — Postal service",
+        "description_ru": "Коллекционная модель «ЗАЗ-965С — «Связь»» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZAZ-965S — Postal service.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-965S",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Sea green",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual postal965Sminiature with specificsolidrear-sidewindowpanelsandservicelettering; notordinarypassengerglazing.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/196505-zaz-965s-amp-quot-svyaz-amp-quot-1962-morskaya-volna"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196505-UNO.jpg",
+          "sha256": "6eabea5d36410c096c57f58bbd9ab21cb71760c4f67ec89b848235ba0f37d4d9",
+          "bytes": 62080,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/196505-zaz-965s-amp-quot-svyaz-amp-quot-1962-morskaya-volna",
+          "image_url": "https://unomag.ru/image/cache/data/products/06b/cf9/3a4/06bcf93a4f4b58e1e51e557dbce864de-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "DIP-196506",
+      "comparison_code_key_not_factory_article": "196506",
+      "effective_action": "PUBLISHED_RELEASE_VERIFIED",
+      "catalogue_fields": {
+        "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+        "series_id": null,
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "name": "196506 — ЗАЗ-965АЭ Ялта синий 1967",
+        "display_name_ru": "ЗАЗ-965АЭ — «Ялта», синий",
+        "display_name_en": "ZAZ-965AE — “Yalta”, Blue",
+        "description_ru": "Коллекционная модель «ЗАЗ-965АЭ — «Ялта», синий» марки DiP Models в масштабе 1:43.",
+        "description_en": "DiP Models 1:43 scale model: ZAZ-965AE — “Yalta”, Blue.",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-965AE",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "colour_name": "Blue",
+        "release_date": null,
+        "aliases": []
+      },
+      "release_identity": {
+        "physical_variant_evidence": "Actual blue965AEminiaturewithwhitesidestripeandYaltasourceidentity; distinctsourcevariation,noyearassigned.",
+        "factory_article_verified": false,
+        "factory_article_basis": "Current retailer code retained in provenance; no original factory label independently bound in this cohort.",
+        "source_urls": [
+          "https://unomag.ru/196506-zaz-965ae-amp-quot-yalta-amp-quot-1967-siniy"
+        ]
+      },
+      "photo_metadata_only": [
+        {
+          "path": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/candidate-facts-only/196506-UNO.jpg",
+          "sha256": "a2e5a14bcc4c1081fb1ea7343a99470299b946fe3e6318692fab8cd8709b48b7",
+          "bytes": 49944,
+          "dimensions": [
+            330,
+            260
+          ],
+          "product_url": "https://unomag.ru/196506-zaz-965ae-amp-quot-yalta-amp-quot-1967-siniy",
+          "image_url": "https://unomag.ru/image/cache/data/products/213/0c5/39f/2130c539fd3398e1922542a32a26f833-330x260.jpg",
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_PUBLIC_UPLOAD"
+        }
+      ],
+      "original_media_field_present": true,
+      "media_policy": {
+        "generation_allowed": false,
+        "publish_without_image_allowed_after_release_identity_confirmed": true,
+        "paint_only_difference_allowed": true,
+        "preserve_actual_miniature_colour": true,
+        "body_equipment_match_required": true,
+        "donor_media_id": null,
+        "image_qa": "PENDING_PARALLEL_AUDIT"
+      },
+      "new_generation_allowed": false
+    }
+  ]
+}

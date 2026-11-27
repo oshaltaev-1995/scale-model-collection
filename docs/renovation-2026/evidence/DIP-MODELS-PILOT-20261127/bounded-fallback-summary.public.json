@@ -1,0 +1,525 @@
+{
+  "schema": "DIP_ADDITIONAL_READY_RECOMMENDATIONS_FINITE_PASS_V1",
+  "at_utc": "2026-11-27T07:12:54.961319+00:00",
+  "status": "FIFTEEN_ACTUAL_PHYSICAL_RELEASES_CONFIRMED",
+  "original_missing_count": 101,
+  "page_URLs_attempted": 10,
+  "pages_inaccessible": [
+    17,
+    20
+  ],
+  "observed_listing_rows": 145,
+  "observed_distinct_codes": 118,
+  "actual_selected_missing_detail_targets": 36,
+  "current_complete_HTML_and_native_photo_captures": 15,
+  "held_detail_capture_failures": 21,
+  "all_original_missing101_dispositions": [
+    {
+      "comparison_code_key": "000001",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "101220",
+      "decision": "ROOT_GAZ12_RESERVED_NOT_CHANGED_BY_THIS_AGENT",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "101232",
+      "decision": "ROOT_GAZ12_RESERVED_NOT_CHANGED_BY_THIS_AGENT",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105111",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105112",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105113",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105114",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105115",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105131",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105141",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105171",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105172",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105302-1",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105305",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105307",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105314",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105315",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105316",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105317",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105318",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105319",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105320",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105323",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105324",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105325",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105326",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105327",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105328",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105330",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105331",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105332",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105333",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105334",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105335",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105336",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105337",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "105350",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "109302",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "109305",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "110101",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "110102",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111003",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111020",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111021",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111023",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111024",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111025",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111031",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111033",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111037",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111211",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111212",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111215",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111216",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111501",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111902",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111905",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "111906",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "112708",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "112709",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "112710",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "112901",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "112902",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113001",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113002",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113003",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113004",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113005",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113006",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113007",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113008",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113009",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113012",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "113013",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "115001",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "115003",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "115103",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165101",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165102",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165103",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165222",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165223",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165224",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "165225",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "166102",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "168501",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "168502",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "168503",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "168504",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "168505",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "231638",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "232701",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "232703",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "232704",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "232705",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "243268",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "243271",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "243273",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "243274",
+      "decision": "CONFIRMED_PHYSICAL_RELEASE_RECOMMENDED_BATCH91",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "243275",
+      "decision": "HOLD_NOT_VERIFIED_IN_FINITE_PASS",
+      "never_made_claim": false
+    },
+    {
+      "comparison_code_key": "500002A",
+      "decision": "ALREADY_IN_OTHER_SEALED_PLAN_NO_DUPLICATE",
+      "never_made_claim": false
+    }
+  ],
+  "source_capture_receipt_sha256": "31ea7be688ed6e55f185fd905c2989e0ddb8a84daa6fc11eb1274067eab2f689",
+  "no_exhaustive_or_never_made_claim": true
+}

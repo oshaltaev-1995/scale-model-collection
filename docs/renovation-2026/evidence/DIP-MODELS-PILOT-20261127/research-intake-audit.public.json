@@ -1,0 +1,172 @@
+{
+  "schema": "DIP_MODELS_RESEARCH_INTAKE_V1",
+  "source_archive": "<LOCAL_HOME>/Desktop/Каталог/Новые датасеты с лого/Датасеты по производителям/DIP_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+  "source_archive_sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4",
+  "bytes": 98520,
+  "safe_zip_members": 12,
+  "extracted_to": "<LOCAL_HOME>/Code/scale-model-collection/work/dip-models-pilot-20261127/research-input",
+  "declared_checksum_count": 11,
+  "all_declared_checksums": "PASS",
+  "checksums": [
+    {
+      "path": "DIP_CONFLICTS_AND_RULES.csv",
+      "expected": "6a5f9e6b003f06cd76923f9c4a96f1607f734b915f7aefc05851e029a53b6b4e",
+      "actual": "6a5f9e6b003f06cd76923f9c4a96f1607f734b915f7aefc05851e029a53b6b4e",
+      "pass": true
+    },
+    {
+      "path": "DIP_MODELS_REGISTER_RECONCILED.csv",
+      "expected": "20a1ed8341e06d3bc47b529423a8f199c1a49a172ae02a0b07708e0b8912e6bf",
+      "actual": "20a1ed8341e06d3bc47b529423a8f199c1a49a172ae02a0b07708e0b8912e6bf",
+      "pass": true
+    },
+    {
+      "path": "DIP_MODELS_SOURCE_REPORT.md",
+      "expected": "97a3bf06de0fe69f7bb78e3236b5ff9b748a33b61a1d0e39021a503d1f42b7ce",
+      "actual": "97a3bf06de0fe69f7bb78e3236b5ff9b748a33b61a1d0e39021a503d1f42b7ce",
+      "pass": true
+    },
+    {
+      "path": "DIP_PAGE_COVERAGE.csv",
+      "expected": "d424fafbf2c0498b8a3e976ff2a895f5204d2fd9230a89267f30790712f59218",
+      "actual": "d424fafbf2c0498b8a3e976ff2a895f5204d2fd9230a89267f30790712f59218",
+      "pass": true
+    },
+    {
+      "path": "DIP_READY_MADE_CANDIDATES.csv",
+      "expected": "975a37a1b087ad8b091f085e07384d6fb8b47a7bc51b063c40ea04198daa1b67",
+      "actual": "975a37a1b087ad8b091f085e07384d6fb8b47a7bc51b063c40ea04198daa1b67",
+      "pass": true
+    },
+    {
+      "path": "DIP_SETS_KITS_ACCESSORIES.csv",
+      "expected": "224ba2006ecfafccf79fc678408ec3a430a4af61423439b8bdfabef44f262e84",
+      "actual": "224ba2006ecfafccf79fc678408ec3a430a4af61423439b8bdfabef44f262e84",
+      "pass": true
+    },
+    {
+      "path": "DIP_SOURCE_INDEX.csv",
+      "expected": "4b9e74026f4d37f00ab2e49673602a24d122baa92996c3c292486f744d090cb8",
+      "actual": "4b9e74026f4d37f00ab2e49673602a24d122baa92996c3c292486f744d090cb8",
+      "pass": true
+    },
+    {
+      "path": "DIP_STATS.json",
+      "expected": "8612aecb6e1ba13c6574edbbd688a89748e833bd946aacce948ed645054e2246",
+      "actual": "8612aecb6e1ba13c6574edbbd688a89748e833bd946aacce948ed645054e2246",
+      "pass": true
+    },
+    {
+      "path": "PACKAGE_README.md",
+      "expected": "5a119d35f119ae47190fda259e710a2a2469dbb91b1a7286bf768db728336abf",
+      "actual": "5a119d35f119ae47190fda259e710a2a2469dbb91b1a7286bf768db728336abf",
+      "pass": true
+    },
+    {
+      "path": "README_FOR_CODEX.md",
+      "expected": "1e44876ed0713b0ce1b666aa09d24c64045d2330c515f3060c7c8ea6bf3c2082",
+      "actual": "1e44876ed0713b0ce1b666aa09d24c64045d2330c515f3060c7c8ea6bf3c2082",
+      "pass": true
+    },
+    {
+      "path": "DIP_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.xlsx",
+      "expected": "296a99b440b5443784db18340e6ad24259fbe620950831f6192390d41c7c0b63",
+      "actual": "296a99b440b5443784db18340e6ad24259fbe620950831f6192390d41c7c0b63",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "DIP_CONFLICTS_AND_RULES.csv": {
+      "rows": 21,
+      "columns": [
+        "code",
+        "issue",
+        "decision",
+        "source_url"
+      ]
+    },
+    "DIP_MODELS_REGISTER_RECONCILED.csv": {
+      "rows": 349,
+      "columns": [
+        "article_as_source",
+        "editorial_name_ru",
+        "scale_as_source",
+        "record_kind",
+        "evidence_class",
+        "release_status",
+        "identity_status",
+        "production_action",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes",
+        "collector_family",
+        "model_photo_reuse"
+      ]
+    },
+    "DIP_PAGE_COVERAGE.csv": {
+      "rows": 12,
+      "columns": [
+        "page",
+        "url",
+        "extraction_state",
+        "rows_cited_in_research",
+        "release_completeness"
+      ]
+    },
+    "DIP_READY_MADE_CANDIDATES.csv": {
+      "rows": 308,
+      "columns": [
+        "article_as_source",
+        "editorial_name_ru",
+        "scale_as_source",
+        "record_kind",
+        "evidence_class",
+        "release_status",
+        "identity_status",
+        "production_action",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes",
+        "collector_family",
+        "model_photo_reuse"
+      ]
+    },
+    "DIP_SETS_KITS_ACCESSORIES.csv": {
+      "rows": 41,
+      "columns": [
+        "article_as_source",
+        "editorial_name_ru",
+        "scale_as_source",
+        "record_kind",
+        "evidence_class",
+        "release_status",
+        "identity_status",
+        "production_action",
+        "source_url",
+        "extra_source_url",
+        "source_organisation",
+        "review_notes",
+        "collector_family",
+        "model_photo_reuse"
+      ]
+    },
+    "DIP_SOURCE_INDEX.csv": {
+      "rows": 24,
+      "columns": [
+        "source",
+        "url",
+        "authority",
+        "scope",
+        "limitations"
+      ]
+    }
+  },
+  "archive_scripts_present": [],
+  "archive_scripts_executed": false,
+  "original_archive_modified": false,
+  "source_scale_claim": "1:43; not physically measured",
+  "generation_allowed": false,
+  "colour_reuse_waiver": "Owner permits paint-only differences; physical body/equipment must still match. Actual metadata preserved."
+}

@@ -1,0 +1,2680 @@
+{
+  "schema": "DIP_FUTURE_IMAGE_GROUPS_V1",
+  "at_utc": "2026-11-27T07:49:04.271699+00:00",
+  "status": "SEALED_FINAL225_SCOPE_208_GAPS_NO_GENERATION",
+  "counts": {
+    "published_scope_cards": 225,
+    "approved_reuse_cards": 17,
+    "approved_native_originals": 7,
+    "missing_image_cards": 208,
+    "definite_new_image_cards": 200,
+    "close_donor_review_cards": 8,
+    "definite_future_master_jobs_conservative": 160,
+    "close_donor_review_slots": 4,
+    "total_conservative_planning_slots": 164,
+    "cards_saved_by_shared_future_configuration": 44
+  },
+  "source_scope": [
+    {
+      "file": "publication-plan-batch-01.json",
+      "sha256": "4b32ad0e77b9fa7bdd5ab91dba8c1e08e745b6a71f776b26e87e10077623f667",
+      "raw_rows": 11
+    },
+    {
+      "file": "publication-plan-batch-02.json",
+      "sha256": "d3736111f899d36c98b553c330ee36cad347e975d43e09d5926da5020d2c0dc8",
+      "raw_rows": 2
+    },
+    {
+      "file": "publication-plan-batch-03.json",
+      "sha256": "ff0e4f67a2421ee31cd53d965fc851efe76b89a8c26ebffdd70882286a324b9f",
+      "raw_rows": 21
+    },
+    {
+      "file": "publication-plan-batch-04.json",
+      "sha256": "3b38ab125fc8678986ce3b98223c26aaa8a2a4d6b61b744f74bb5cb717b316b0",
+      "raw_rows": 24
+    },
+    {
+      "file": "publication-plan-batch-05.json",
+      "sha256": "5df99db339bcff5eb3461c0e58f16fb318103619ca44927bf8c60503baeff614",
+      "raw_rows": 22
+    },
+    {
+      "file": "publication-plan-batch-06.json",
+      "sha256": "a8e7f00575c4e319d856290fc94428fdd43db2e0b9013fb5bf38f4fc0bcf8ed2",
+      "raw_rows": 18
+    },
+    {
+      "file": "publication-plan-batch-07.json",
+      "sha256": "3b96e48a0bddc4e3e8cdd9832b36db9290d8dcf02779df237161893c4d7ea464",
+      "raw_rows": 23
+    },
+    {
+      "file": "publication-plan-batch-08.json",
+      "sha256": "ab608aa85ef1c1dc30727408c5f1fa9c191a5a8ede7db6d887100126bfd6842b",
+      "raw_rows": 4
+    },
+    {
+      "file": "publication-plan-batch-09.json",
+      "sha256": "b2fe98a0976f4432f5eff980c4d9a8aedf2d4eb868802dc2793d658828c72795",
+      "raw_rows": 21
+    },
+    {
+      "file": "publication-plan-batch-10.json",
+      "sha256": "c64fb5d6ba0f05703770f08144cdc2e177e9bffe2407ff2cf036f59889b08780",
+      "raw_rows": 20
+    },
+    {
+      "file": "publication-plan-batch-11.json",
+      "sha256": "5eb6cc9e5cf4e3cb5f2dae4052a785c6f4fc5a9cc5fe616ee4df62084dd0b6f1",
+      "raw_rows": 23
+    },
+    {
+      "file": "publication-plan-batch-12.json",
+      "sha256": "8a6954a342b63d737c3f1c2d2c5e3315385e9b1e22d1cec44f1605a0ca680f47",
+      "raw_rows": 15
+    },
+    {
+      "file": "publication-plan-batch-90.json",
+      "sha256": "a6d6cc596875802e5bbbad8596990c801a75f37cec71e51e2e4fdd513792248f",
+      "raw_rows": 6
+    },
+    {
+      "file": "publication-plan-batch-91.json",
+      "sha256": "c6247392315114ac76648ce63d8aa09efc5f888e912ac4b911361099301a8507",
+      "raw_rows": 15
+    },
+    {
+      "file": "publication-plan-batch-92.json",
+      "sha256": "4cd4d55f5421b4b65feab85f4320f94dbd7990f9af6c752f751dc1bf95d5232c",
+      "raw_rows": 3
+    }
+  ],
+  "scope_amendment_sha256": "46f4f6daf09882a975a3ee513ccdc52c3eb293be92e98d434e66d7a3c7c8cb71",
+  "media_plan_sha256": "7baa4adfd730420d464c7cdc12dc55e49dc2bf82117c578d470b9993cc52ffbf",
+  "actual_ledger_sha256_at_binding": "edf63793e02c7531f31a90d0c545359ebf92334dd17f8959a0bfd633f80ed5a1",
+  "paint_policy": "Owner expressly permits paint colour differences for base-vehicle image reuse; actual miniature colour remains in card metadata.",
+  "graphics_policy": "Root editorially adopts specific printed-livery-only future groups where visible physical equipment matches. This is not a claim that owner individually named all service liveries.",
+  "groups": [
+    {
+      "group_id": "AURUS_KOMENDANT_ORDINARY",
+      "articles": [
+        "412412",
+        "412413"
+      ],
+      "physical_configuration": "Aurus Komendant ordinary SUV; no roof beacon; GON412414 remains separate",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "ead4c0c3-7a4d-4e5f-8c42-855d70a1ca90",
+        "9e04665b-528d-4d12-8e33-61a74976baa4"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_100203",
+      "articles": [
+        "100203"
+      ],
+      "physical_configuration": "AREMKUZ Taxi; Actual green taxi miniature with black fenders and roof; tall upright enclosed passenger body. Aremkuz is retained as the body/prototype identity; no unsupported vehicle-brand lookup assigned.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "61fb70d0-55b7-4a83-b5e8-e066348281e7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_100311",
+      "articles": [
+        "100311"
+      ],
+      "physical_configuration": "GL-1; Actual black racing miniature with enclosed canopy; structurally different from the red long-nose GL-1 variant100312.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2c5fcfa5-0e66-4c87-b7cd-b180f5bf076c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_100312",
+      "articles": [
+        "100312"
+      ],
+      "physical_configuration": "GL-1; Actual red racing miniature with long faired nose, enclosed canopy and red wheel covers; structurally different from black100311.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f4ff4af8-d1ad-431a-918f-531d12476e09"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101204",
+      "articles": [
+        "101204"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; ZIM; large round chrome-faced front-centre fixture, function unspecified",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "8f7d83c8-28a5-40af-9342-4002ebd904ef"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101205",
+      "articles": [
+        "101205"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; Exact adopted miniature photo/configuration in sealed release_identity; no broad family-only image substitution.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "3266d79f-da56-4ab9-9e0e-f3f8e03f8182"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101208",
+      "articles": [
+        "101208"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; ZIM taxi; physical external taxi flag",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "88c4bc7a-d682-4ba8-aff2-2fca95bcabc2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101221",
+      "articles": [
+        "101221"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; ZIM phaeton; raised fabric top",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a6797194-947d-4499-8cd7-3d184e8aee4c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101230",
+      "articles": [
+        "101230"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; Actual blue and cream ambulance sedan with roof medical lamp and medical striping; special equipment preserved.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f730d387-c97a-4281-b10e-f3fe91d6d682"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101231",
+      "articles": [
+        "101231"
+      ],
+      "physical_configuration": "GAZ-12 ZIM; Actual cream sedan with red medical striping and roof medical lamp.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9d7e0d2f-0ef3-4ee0-bf76-27399ffa3ea2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_101233",
+      "articles": [
+        "101233"
+      ],
+      "physical_configuration": "GAZ-12 M-12B; Actual cream medical sedan miniature; current Model-car and UNO bothidentifyM-12B. Unverified prototype year omitted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9983c372-18bb-4f06-bcee-d351707c8a25"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105106",
+      "articles": [
+        "105106"
+      ],
+      "physical_configuration": "GAZ-51A PU-20; Actual road-sweeper miniature with large yellow rounded equipment hood and blue chassis/body; not an ordinary box van.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a73b7967-8e04-4419-b4c9-fce8402322aa"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105116",
+      "articles": [
+        "105116"
+      ],
+      "physical_configuration": "GAZ-51 AM-3; AM-3 van; one round front roof device",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "520d0858-b747-426d-acae-f0cbb290ba2e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105117",
+      "articles": [
+        "105117"
+      ],
+      "physical_configuration": "GAZ-51 AM-3; AM-3 van; blue roof beacon",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "857d9130-e831-47db-aad7-38f7e6a63430"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105118",
+      "articles": [
+        "105118"
+      ],
+      "physical_configuration": "GAZ-51 AM-3; AM-3 van; no front roof device",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "dc8a87a9-2fa5-46e5-a7f8-0fd54018c161"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105119",
+      "articles": [
+        "105119"
+      ],
+      "physical_configuration": "GAZ-51 AM-3; AM-3 van; twin front roof horns",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "b1cde589-2b6f-467b-89e0-1ce6b0f5ba68"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105170",
+      "articles": [
+        "105170"
+      ],
+      "physical_configuration": "GAZ-51 KI-51; KI-51 van; large wire roofrack with rear overhang",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "7e475594-b4c7-401c-ad99-1e751f221fab"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105173",
+      "articles": [
+        "105173"
+      ],
+      "physical_configuration": "GAZ-51 KI-51; KI-51 van; quilted winter radiator cover with triangular opening",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0c8e4c21-f20d-4b6e-b9cd-61d7f89074d8"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105303",
+      "articles": [
+        "105303"
+      ],
+      "physical_configuration": "GAZ-53F; Actual miniature flatbed with yellow/red cab and large blue equipment boxes in red bed; not an empty ordinary flatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "967aabed-b825-47e0-8591-1caad278e622"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105305",
+      "articles": [
+        "105305"
+      ],
+      "physical_configuration": "ANM-53A (GAZ-53A); ANM-53A vacuum tanker; specific305 top hose routing",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "aaea5493-e690-4d50-bb0f-7dbe2e131b50"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105307",
+      "articles": [
+        "105307"
+      ],
+      "physical_configuration": "GAZ-53A KAvZ-664 Mobile Shop; Actualhighmobile-shopbox withАвтолавкаgraphics,sidepanels/windowsand originalDiPplinthlegiblyарт.105307/1:43.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "95297915-9331-4c23-a95a-9d6f439a99a0"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105318",
+      "articles": [
+        "105318"
+      ],
+      "physical_configuration": "ANM-53A (GAZ-53A); ANM-53A vacuum tanker; specific318 flexible top hose routing",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f1606ab2-d85e-4805-81c4-6855a5ab9125"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105323",
+      "articles": [
+        "105323"
+      ],
+      "physical_configuration": "AC-4.2 (GAZ-53-12); Orangefuelbody,bluecab; visiblehazardplacards;03-97MZB.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "951d7f0d-05a6-4425-956a-ec77094d246a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105324",
+      "articles": [
+        "105324"
+      ],
+      "physical_configuration": "AC-4.2 (GAZ-53-12); Bluefuelbody/lightbluecab;90-81MNYa.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "98667b4f-ed2b-475c-9e34-b968157342aa"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105334",
+      "articles": [
+        "105334"
+      ],
+      "physical_configuration": "AC-30(53-12)-106G; ATs-30(53-12)-106G; one central blue beacon; ladders",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "7f0e9b19-46f1-43a1-bfe2-0ad3e5f8705f"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105335",
+      "articles": [
+        "105335"
+      ],
+      "physical_configuration": "AC-30(53-12)-106G; ATs-30(53-12)-106G; two roof beacons; bumper foglamps",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "215f15c1-6b1c-4394-9ba2-efe2882109f8"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105336",
+      "articles": [
+        "105336"
+      ],
+      "physical_configuration": "AC-30(53-12)-106G; ATs-30(53-12)-106G; roof speaker/beacon unit; bumper fogs; grille cover",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "143abceb-94bc-4150-9a69-74d6814b3c81"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105337",
+      "articles": [
+        "105337"
+      ],
+      "physical_configuration": "AC-30(53-12)-106G; ATs-30(53-12)-106G; two roof beacons; unapplied decals do not change equipment",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "013fb555-6a1e-4b23-999f-9716575a8fc0"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105350",
+      "articles": [
+        "105350"
+      ],
+      "physical_configuration": "GAZ-53 GZSA-37112 Postal Van; Actualhighpostalboxvan,twohighsidewindows,whiteПОЧТАstripe,DiPdisplaybase;plinthSKUtootinyforindependentexactread.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "390b521b-e2ad-4360-841f-1d446585d2c2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105353",
+      "articles": [
+        "105353"
+      ],
+      "physical_configuration": "GAZ-53A; Actual blue flatbed miniature with Olympiad graphics and roof detail.80is historical liverytext, not miniature releaseyear.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "78c0838b-5adc-45c9-81c1-3500e7bbfd7e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105354",
+      "articles": [
+        "105354"
+      ],
+      "physical_configuration": "GAZ-53N; Actual khaki flatbed miniature with military markings and black wheels; source53Ndesignation preserved.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "aa24fc94-c9a7-4a70-9566-db0bf7e59ff7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105355",
+      "articles": [
+        "105355"
+      ],
+      "physical_configuration": "GAZ-53-12 ASTB-53-12; Actual specialised rack body carrying red gas cylinders over blue cab; not an empty flatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "34bc5016-78a2-4a67-8656-bdc35d66c0a1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105356",
+      "articles": [
+        "105356"
+      ],
+      "physical_configuration": "GAZ-53-12 ATsPT-3.3; Actual blue cab and yellow milk tanker with twin top hatches; later white-front53-12cab.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "ce5205f9-ff3f-447d-87a4-b2de77c41beb"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_105357",
+      "articles": [
+        "105357"
+      ],
+      "physical_configuration": "GAZ-53A ATsPT-3.3; Actual miniature has khaki cab, yellow milk tank and turquoise side equipment; two axles, rounded tank and twin top hatches.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "835190f4-f139-4485-a3cc-4736a6da1afa"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_106302",
+      "articles": [
+        "106302"
+      ],
+      "physical_configuration": "GAZ-63 ATsUP-20(63)-60; Actual red all-wheel-drive fire tanker with taller chassis and hose equipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "b3dcd6d9-f29d-458a-b95f-0c5e7d9f5e4d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_106303",
+      "articles": [
+        "106303"
+      ],
+      "physical_configuration": "GAZ-63; Actual dark-green all-wheel-drive wooden flatbed miniature, no canvas cover.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "59233fd6-f7c6-49f3-af7d-57371b76ea12"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_106304",
+      "articles": [
+        "106304"
+      ],
+      "physical_configuration": "GAZ-63 AM-2; Actual enclosed blue police transport with red stripe, barred/slatted glazing and roof equipment; taller63chassis.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "023a22f2-c013-4271-a76b-be6c614ced46"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_106401",
+      "articles": [
+        "106401"
+      ],
+      "physical_configuration": "GAZ-64; Actual open khaki four-wheel-drive miniature with windshield raised, folded rear canvas and rear spare wheel.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5e018d96-46fa-4904-9019-0ddfda38890a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_109303",
+      "articles": [
+        "109303"
+      ],
+      "physical_configuration": "GAZ-93B; Actual sand-coloured cab and dark-green dump body miniature.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2b33ca0e-3c2e-47d3-9001-9fbd385eb1c7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_109304",
+      "articles": [
+        "109304"
+      ],
+      "physical_configuration": "GAZ-93B; Actual green cab and light-grey dump body miniature; separate physical paint finish.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "15fd989e-9304-4d30-a305-627bab10e59e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110101",
+      "articles": [
+        "110101"
+      ],
+      "physical_configuration": "ZIS-101; ActualclosedlongbodiedearlyZIS101,roundedtail,side-mountedspares,tallnarrowgrille.Pagetypos1927notadopted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5e59dc17-8642-4ea0-8712-ea91a59373c3"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110103",
+      "articles": [
+        "110103"
+      ],
+      "physical_configuration": "ZIS-101; Actual black closed limousine with whitewall wheels, front embassy/fender details; no unverifiedyear asserted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "193aed56-8ee1-429d-aee3-8ecfbbf8351f"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110104",
+      "articles": [
+        "110104"
+      ],
+      "physical_configuration": "ZIS-101A; Actual black101Alimousine with later rounded radiator/front fascia; do not substitute101front.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "819b6c55-e706-481a-8173-51b072c978f4"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110105",
+      "articles": [
+        "110105"
+      ],
+      "physical_configuration": "ZIS-101; Actual red limousine with visible fire-service graphics and exterior roof/front details.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "020c185a-822d-4fbf-b556-4f7f658a9650"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110106",
+      "articles": [
+        "110106"
+      ],
+      "physical_configuration": "ZIS-101; Actual dark-blue closed limousine in taxi variant; fullsourcecode remains retail provenance.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "23a813fd-8c18-4e85-8578-6763d8a143ae"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110107",
+      "articles": [
+        "110107"
+      ],
+      "physical_configuration": "ZIS-101A; Actual olive-green101Aclosed limousine with later rounded front fascia; no prototypeyear asserted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "e9a6de1c-443e-43c7-89e5-966e2f2474b5"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110201",
+      "articles": [
+        "110201"
+      ],
+      "physical_configuration": "ZIS-102; Actual open cherry-red cabriolet with folded roof and whitewall wheels; not ordinary closed101body.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5c0d9f6c-8c54-455d-9dad-0d8559ddaf4c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110202",
+      "articles": [
+        "110202"
+      ],
+      "physical_configuration": "ZIS-102; Grey four-door open tourer miniature with folded black soft top and grey-blue interior; Running boards, split windshield and side-mounted spare wheels visible",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "327abc6f-0c27-4c63-9332-5884908e301a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_110203",
+      "articles": [
+        "110203"
+      ],
+      "physical_configuration": "ZIS-102; Actual open cherry-red phaeton with side number9, folded dark top and whitewall wheels.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "88c51312-a93e-4fd7-b13f-3b5c0b1a1574"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111024",
+      "articles": [
+        "111024"
+      ],
+      "physical_configuration": "ZIS-110B Open Phaeton; 110B open parade car; front circular fixture and interior standing handrail",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "07f5d98c-9e36-4b7e-8701-e4e309c45f54"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111030",
+      "articles": [
+        "111030"
+      ],
+      "physical_configuration": "ZIS-110; Actual cream ambulance sedan with redcross glazing markings and roof medical lamp; not ordinary sedan equipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "aea0ab09-dfad-436e-8c6d-f300a53fe7f1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111032",
+      "articles": [
+        "111032"
+      ],
+      "physical_configuration": "ZIS-110A; Actual black medical limousine with roof lamp, medical glazing markings and exterior rear detail.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0bf8f4ce-404b-4e18-a72f-324c0cc022d8"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111033",
+      "articles": [
+        "111033"
+      ],
+      "physical_configuration": "ZIS-110A Ambulance; 110A ambulance; raised rear roof; check exact roof lamp arrangement",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "337d9e6f-bc4e-41d0-9696-e028121149cd"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111201",
+      "articles": [
+        "111201"
+      ],
+      "physical_configuration": "ZIS-112 LWB; Actual long-wheelbase blue/white racing car with enclosed canopy and visible side6; distinct roof configuration from111202.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "c554d0cf-2e31-44c5-9d9c-41b50e6c016c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111202",
+      "articles": [
+        "111202"
+      ],
+      "physical_configuration": "ZIS-112 LWB; Actual long-wheelbase blue/white racer with open cockpit and long rear deck; not closed-canopy111201.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "55e3f16d-dda3-4adf-87d8-7f83b14a1787"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111205",
+      "articles": [
+        "111205"
+      ],
+      "physical_configuration": "ZIS-112 SWB; Actual open-cockpit short-wheelbase racer on labelled DiP plinth; source identificationNo46retained, no year asserted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "b4fec102-83ab-40c8-a42c-05a3f72bbe21"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111213",
+      "articles": [
+        "111213"
+      ],
+      "physical_configuration": "ZIL-112S; Actual open blue/white racing miniature with56onbonnetandsides, roll hoop and white wheels. ChassisNo2is sourceidentity, not separate bareframe.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "fb19db36-4370-4f6a-885e-4c8fdc583d22"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111214",
+      "articles": [
+        "111214"
+      ],
+      "physical_configuration": "ZIL-112S; Actual white open racing miniature with83onbonnetandsides, roll hoop and white wheels.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "cf9f367a-670a-4628-a142-7925edc085d0"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111903",
+      "articles": [
+        "111903"
+      ],
+      "physical_configuration": "ZIL-118KA; 118KA; stepped high rear roof; two blue beacons; no central black pod",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f790a53f-ae88-454f-b435-6fda8f113d9d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_111904",
+      "articles": [
+        "111904"
+      ],
+      "physical_configuration": "ZIL-118KA; 118KA; stepped high rear roof; two blue beacons plus central black roof pod and extra red lamp",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0b55a036-f03c-41cd-95c1-42724ae10784"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113003",
+      "articles": [
+        "113003"
+      ],
+      "physical_configuration": "ZIL-431410; Actualbluecab/khakiwoodenstylebed,whitefrontgrillewithlateheadlamplayout,threeamberroofmarkers.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "92f95c3b-9eb0-4099-9be9-e0069ffa2241"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113004",
+      "articles": [
+        "113004"
+      ],
+      "physical_configuration": "ZIL-138; 138 gas truck; side gas cylinder; actual upper-lamp front differs from retained native later rectangular-marker front",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "59b927f8-bf82-49fc-a6bd-b7e199221feb"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113013",
+      "articles": [
+        "113013"
+      ],
+      "physical_configuration": "ZIL KO-002 Fire Tanker; Actualred/whitebonnetedtwo-axletanker withwhitecabdoors,tankstripe,topgear andfrontpumpfittings.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "65305f1b-4b97-47e8-84d3-78c6649ab615"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113014",
+      "articles": [
+        "113014"
+      ],
+      "physical_configuration": "ZIL ATsT-8; Actual specialised rounded tanker miniature with blue cab, white/red tank and visible tank markings; no ordinaryflatbed reuse withoutbodymatch.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5d190c66-039d-4cf6-8262-7256ae60d746"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113016",
+      "articles": [
+        "113016"
+      ],
+      "physical_configuration": "ZIL-130; lower lamps; three orange roof cones; additional yellow bumper fogs",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "68fe30b7-ae00-4f93-8b69-fa5ebca69730"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113018",
+      "articles": [
+        "113018"
+      ],
+      "physical_configuration": "ZIL-130; lower lamps; three orange roof cones; high wooden side extensions and behind-cab extinguisher",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "77ba7299-7bb9-4b12-b103-5f4eb46d7ec5"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113019",
+      "articles": [
+        "113019"
+      ],
+      "physical_configuration": "ZIL ATsPT-4.1; Actual milk tanker, khaki cab, white/blue rounded tank with MOLОKOlettering and top hatches.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "148f6be1-e71c-46ae-b80b-3daa349d8b2c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113020",
+      "articles": [
+        "113020"
+      ],
+      "physical_configuration": "ZIL ATsPT-4.1; Actual tanker with beige cab, yellow/green rounded tank and milk lettering.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "ba024ed2-e70c-4fa5-966c-e2e9a7ae4021"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113021",
+      "articles": [
+        "113021"
+      ],
+      "physical_configuration": "ZIL ATsPT-4.1; Actual blue cab and khaki rounded tank with milk graphics and roofcargo; distinct painted release.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "8c2eaac7-a0c2-4a7b-9ce3-2708614b86b2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113022",
+      "articles": [
+        "113022"
+      ],
+      "physical_configuration": "ZIL ATsPT-4.1; Actual pale-blue cab, blue water tank with whitewaterlettering and tank hatches.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "bf6ab003-45c5-4c17-ad1a-5978e9f1e47d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113023",
+      "articles": [
+        "113023"
+      ],
+      "physical_configuration": "ZIL PR-130; Actual blue truck, grey hopper and front snowplough; specialised rear spreader body.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "7fea9988-5c45-42e2-8399-8b00d6cfe73b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113024",
+      "articles": [
+        "113024"
+      ],
+      "physical_configuration": "ZIL PR-130; Actual khaki cab, orange hopper/plough and rear spreader body.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f9f1de14-b775-4352-97ea-6794289bcf2e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113025",
+      "articles": [
+        "113025"
+      ],
+      "physical_configuration": "ZIL PR-130; Actual yellow airport gritter with yellow hopper/front plough and roof light; preserveequipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5618a0bf-868d-4b93-af1f-31750f4a352c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113026",
+      "articles": [
+        "113026"
+      ],
+      "physical_configuration": "ZIL AS-157; Actual aircraft-service miniature with yellow rear workbody and raised metalrailingplatform, not ordinary flatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "10cca456-705c-4f85-a78a-1b795f700166"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113027",
+      "articles": [
+        "113027"
+      ],
+      "physical_configuration": "ZIL AS-157; Actual yellow airport-service miniature with elevated-railing workplatform; preservephysicalequipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a4c7ffdc-f89e-4c79-b246-8bcd1176448b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113029",
+      "articles": [
+        "113029"
+      ],
+      "physical_configuration": "ZIL U-94; Actual blue cab, white tall delivery box and red chassis/tank detail; reproduced service lettering.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "3b9582bb-e6fc-4609-a24a-7006150b8ff7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113040",
+      "articles": [
+        "113040"
+      ],
+      "physical_configuration": "ZIL-130 Cab-chassis; Actual complete offered miniature with blue full cab, both axles/wheels and bare frame behind cab, intentionally no cargo body. Root explicitly includes this ready-made cab-chassis release; not the excluded115002-DIScomponentorakit. No ordinary flatbed image automatically accepted.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d36e603c-2ae9-4c38-845e-91ef8482b688"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113041",
+      "articles": [
+        "113041"
+      ],
+      "physical_configuration": "ZIL MV-1; Actual yellow cab, white water tank and airport servicebody; separatewater-supplyconfiguration.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9fef60f7-0c4d-49ec-92ca-b724d3104183"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113042",
+      "articles": [
+        "113042"
+      ],
+      "physical_configuration": "ZIL PR-130; Actual blue cab with red hopper, front plough and red wheels; exportequipmentfinish.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a83ada8c-45a1-473d-9454-94eea3802e26"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113043",
+      "articles": [
+        "113043"
+      ],
+      "physical_configuration": "ZIL-130V1; Actual two-axle tractor unit with short frame, fifth-wheel coupling and khaki cab; notflatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d02c9a16-3db8-48c9-a75a-e25fbbd34503"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113044",
+      "articles": [
+        "113044"
+      ],
+      "physical_configuration": "ZIL-441510; Actual pale-blue short-frame tractor unit with fifth wheel and white front grille.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "6e782a09-59e7-4639-92ea-04b215646c55"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113045",
+      "articles": [
+        "113045"
+      ],
+      "physical_configuration": "ZIL-130V1; Actual red tractor unit with white front grille and short fifth-wheel frame.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "193fef1d-065d-4550-aed8-8bb12eca1a1d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113047",
+      "articles": [
+        "113047"
+      ],
+      "physical_configuration": "ZIL PM-130B; Actual blue cab/orange low tank with front snowplough and road-cleaning equipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9e21e7c2-8958-4ef0-b67a-02cc0e732802"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113050",
+      "articles": [
+        "113050"
+      ],
+      "physical_configuration": "AMUR-53131; Actual blue flatbed with square AMUR front/cab; no AMURbrandlookupavailable, fullmarquepreservedintitle.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2dd4d74d-3735-4c41-84e6-d5b9b3f90223"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113052",
+      "articles": [
+        "113052"
+      ],
+      "physical_configuration": "AMUR-531310; Actual yellow specialised enclosed emergency-service truck. Currentretailertitleidentifies531310,notshortarchive53131; specificreleasekeptwithsourcecorrection.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "38eb1751-01e6-4444-89d7-941f87a615a2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113053",
+      "articles": [
+        "113053"
+      ],
+      "physical_configuration": "ZIL ATsT-8MU; Actual khaki cab, white/red rounded tank and warning beacon; specialised tanker notflatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "3549dda6-219d-4169-a513-b79f39c896a7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_113067",
+      "articles": [
+        "113067"
+      ],
+      "physical_configuration": "ZIL PM-130B; Actual yellow airport wateringtruck with red/white warning band and front redplough; specialisedtankbody.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "4b508693-ab24-48af-954d-61f92a7f4f8c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115001",
+      "articles": [
+        "115001"
+      ],
+      "physical_configuration": "ZIS-150 Canvas-Covered Flatbed; Actuallongtwo-axlebonnetedtruck,woodenbedunderlargebeigecanvas,splitwindscreen andgreen cab.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "55e5c55d-cad8-4684-9242-e90f4d58e075"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115101",
+      "articles": [
+        "115101"
+      ],
+      "physical_configuration": "ZIS-151; Actual three-axle darkgreen miniature with raised beige canvas, front winch and rearbedconfiguration.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "65961567-8afc-4d33-b145-126ba59a9054"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115102",
+      "articles": [
+        "115102"
+      ],
+      "physical_configuration": "ZIS-151; Actual finished yellow/red three-axle truck with openflatbed, rails and separate technicalassistanceaccessories; noextra independentcardforlooseparts.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d494eef7-c12c-4e2c-a541-beeaea1e02a6"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115104",
+      "articles": [
+        "115104"
+      ],
+      "physical_configuration": "ZIS-151; Actual green/beige three-axle finishedtruck with raisedcanvas and technicalserviceaccessories; distinctpaintedrelease.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "5594d885-fea6-4b3b-9ff2-e998483a9317"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115108",
+      "articles": [
+        "115108"
+      ],
+      "physical_configuration": "ZIS-151 P-3A; Actual three-axle khaki miniature with tall rectangular equipment body, no invented deployed antenna configuration.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "4294ee5f-00c3-4309-bb2b-de137cf1e3ac"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115109",
+      "articles": [
+        "115109"
+      ],
+      "physical_configuration": "ZIS-151 ARS-12D; Actual three-axle khaki distributiontanker miniature with exposedrearhose/equipment body.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0797ec32-59a4-4bfa-838d-c1b5e957aa9a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_115110",
+      "articles": [
+        "115110"
+      ],
+      "physical_configuration": "ZIS-151 ARS-12D; Actual three-axle khakicab with red firetanker/hoseequipment; preservespecialbody,notordinarycanvastruck.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "753df5f3-4cfa-4385-8085-a1f04eca005d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_141214",
+      "articles": [
+        "141214"
+      ],
+      "physical_configuration": "Moskvich-412IE; round main lamps; fine vertical grille; NO visible fender mirror; smooth hubcaps",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f1f77492-6f14-4027-b705-e7f1e2ba5ba1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_141215",
+      "articles": [
+        "141215"
+      ],
+      "physical_configuration": "Moskvich-412IE; 412IE police; blue beacon, wing searchlight and antenna",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "192d4181-b3e4-4253-974c-170295f1731d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145003",
+      "articles": [
+        "145003"
+      ],
+      "physical_configuration": "UAZ-450D; 450D military-inspection flatbed; additional bed side rails/accessories",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "74af914b-e2da-4f95-a42c-996a47139dd1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145004",
+      "articles": [
+        "145004"
+      ],
+      "physical_configuration": "UAZ-450D; 450D service flatbed; rails plus pump/tool accessories",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d1c5496f-54be-4515-a530-38a906fe694d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145005",
+      "articles": [
+        "145005"
+      ],
+      "physical_configuration": "UAZ-450D AKD-64; Actual khaki specialised cinema-bodyminiature shownwith screen/projectorequipment and looseaccessories; notordinaryemptyflatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "6d865a5c-6a83-47fb-ba31-3734deb8cb68"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145006",
+      "articles": [
+        "145006"
+      ],
+      "physical_configuration": "UAZ-450D RA-10; Actual white/blue specialisedbox-bodyminiature; asphalt-heatingequipmentretained.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "36952abf-817a-46ea-a248-23119124390e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145011",
+      "articles": [
+        "145011"
+      ],
+      "physical_configuration": "UAZ-450D ADU; Actual red/white miniature with largesilver smoke-extractionfan/equipment inrearbedspecialbody.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2674475b-abf1-4ee7-a804-095643a62285"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145021",
+      "articles": [
+        "145021"
+      ],
+      "physical_configuration": "UAZ-450A; Actual yellow/red glazedlaboratoryvan with roofrail/equipment and visible exterior details; specialisedroofnotordinaryminibus.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "7b216982-e709-418e-ad75-cf04c7480745"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145022",
+      "articles": [
+        "145022"
+      ],
+      "physical_configuration": "UAZ-450A; Actual turquoise glazed policevan with lightstripe and rooftopdetails; sourceattestsinterior, nounseeninteriorinvented.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d26d35e1-0456-4cc4-832a-fc66551935b6"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145023",
+      "articles": [
+        "145023"
+      ],
+      "physical_configuration": "UAZ-450A; Actual cream medicalvan with medicalcross and sideglazing; sourcecivilianmedicalinteriornotfour-stretcherarmyvariant.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "94b9c1d8-4be8-48af-865a-79582dbb29d2"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145024",
+      "articles": [
+        "145024"
+      ],
+      "physical_configuration": "UAZ-450A; Actual beige/coffee-coloured glazed van/minibus; exact raw source450A uses Latin A, display normalized to CyrillicА/RomanA.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "ce44ee6f-2a4a-4a92-a3c6-074e930e2e9b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145025",
+      "articles": [
+        "145025"
+      ],
+      "physical_configuration": "UAZ-450A; Actual khaki medicalvan with redcross and sideglazing; currentretailerspecifiesarmyfour-stretcherinterior, keptdistinctfromcivilianmedicalvariant.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "b0547d07-183e-49b2-9a52-569777157813"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145031",
+      "articles": [
+        "145031"
+      ],
+      "physical_configuration": "UAZ-450 Early; early450 van; reverse-hinged front doors",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2fb385d0-c015-4665-9721-8ea75a9e519c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145032",
+      "articles": [
+        "145032"
+      ],
+      "physical_configuration": "UAZ-450; Actual blue closedpostalpanelvan with postgraphics, early450fascia and solidrearbodypanels.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0d013ebf-de90-4ed5-89d0-88b7745442b9"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145033",
+      "articles": [
+        "145033"
+      ],
+      "physical_configuration": "UAZ-450; 450 van with aviation graphics; match actual glazing/roof before future master",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "fb1b8d87-31a9-4a36-a0a9-a6ea3f201071"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145034",
+      "articles": [
+        "145034"
+      ],
+      "physical_configuration": "UAZ-450; 450 fabric-advert van; solid rear side panels",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "c7dadc61-c35a-4a98-b835-1098dafeb425"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_145035",
+      "articles": [
+        "145035"
+      ],
+      "physical_configuration": "UAZ-450; 450 books van; glazing and physical brown radiator cover; not bare van",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "67d7b0f1-c6c8-40b4-a458-50f2d0104e5a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_155503",
+      "articles": [
+        "155503"
+      ],
+      "physical_configuration": "ZIL-MMZ-555; 555 export; overcab shield, lifting lugs, bumper fogs and behind-cab extinguisher",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "225b4395-f851-447a-aa0c-4a70c14716c9"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_155504",
+      "articles": [
+        "155504"
+      ],
+      "physical_configuration": "ZIL-MMZ-555; 555; lower large lamps; three orange roof cones; overcab shield; lifting lugs",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "d001aa59-0c7c-40a4-a0fc-067cf00ea476"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_155505",
+      "articles": [
+        "155505"
+      ],
+      "physical_configuration": "ZIL-MMZ-555; 555; upper large lamps; overcab shield; lifting lugs; no extra bumper fogs visible",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9a0ee4a4-9e28-40fc-9067-8c6c386b351b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165104",
+      "articles": [
+        "165104"
+      ],
+      "physical_configuration": "PAZ-651; Actual cream hoodedambulanceminibus with redcross and roofdetails; donotomitmedicalequipment.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "3f5647cd-2a4e-4c63-b298-daf26cf600b0"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165105",
+      "articles": [
+        "165105"
+      ],
+      "physical_configuration": "PAZ-651; Actual blue/white hoodedbus with redwheels and largeexteriorroofloudspeaker/railconfiguration; notordinarybusroof.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "502ba34d-6792-4cf3-9731-7bf37e268350"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165106",
+      "articles": [
+        "165106"
+      ],
+      "physical_configuration": "GZA-651; Actual burgundy/cream hoodedbusminiature. CurrentretailerexplicitlyGZA651ratherthanarchivePAZ651; nosupportedGZAbrandlookupsoNULL.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "c06436b4-facc-4ce4-80e2-b19b5f8179f7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165107",
+      "articles": [
+        "165107"
+      ],
+      "physical_configuration": "651; Actual blue/cream hoodedbus. Retailerlabelonlytype651; archivePAZand1951arenotblindlyassignedtofactoryidentity. Fullrawrecordpreserved,marquelookupNULL.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "4c273ed1-6ea1-46f4-becd-0a5ffd2358cb"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165110",
+      "articles": [
+        "165110"
+      ],
+      "physical_configuration": "PAZ-651A; Actual blue/white hooded bus miniature with roof equipment and visible route board.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "f1ac7ba6-0289-455f-b9de-06a1b6c329ae"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_165111",
+      "articles": [
+        "165111"
+      ],
+      "physical_configuration": "651-family bus; Olive bonneted651-family bus miniature with blank destination boxes and three visible low roof ventilator units; No roof rack visible in the actual full-size photograph",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a732a1d6-a8c7-4abc-9f7d-3a2ff9183581"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_168510",
+      "articles": [
+        "168510"
+      ],
+      "physical_configuration": "KAvZ-685; Actual khaki hoodedbus miniature, armyservicemarkings and sourceidentity; KAvZbrandNULLwithfullmarqueintitle.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "43457a52-73aa-4ab4-8897-84795f2cba1a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_190001",
+      "articles": [
+        "190001"
+      ],
+      "physical_configuration": "LASZ Start; Actual cream/burgundyfibreglass-bodiedminibus, panoramicwindows and distinctive rearfins; LASZbrandlookupabsent.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "581e29a5-67f2-467a-88fa-716c631434c5"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_196505",
+      "articles": [
+        "196505"
+      ],
+      "physical_configuration": "ZAZ-965S; Actual postal965Sminiature with specificsolidrear-sidewindowpanelsandservicelettering; notordinarypassengerglazing.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0905aa24-3ac1-4445-9baf-e91e60a69d75"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_196506",
+      "articles": [
+        "196506"
+      ],
+      "physical_configuration": "ZAZ-965AE; Actual blue965AEminiaturewithwhitesidestripeandYaltasourceidentity; distinctsourcevariation,noyearassigned.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "REVIEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "8aab0a18-1702-4d99-81db-36c73c7f4044"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_229061",
+      "articles": [
+        "229061"
+      ],
+      "physical_configuration": "ZIL-29061; Actual specialised blue/white amphibiousminiature with two screw-rotor drums, notwheeledtruck; noordinarydonor.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "ae4b1877-cef5-40ce-871e-850db6208bca"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_231631",
+      "articles": [
+        "231631"
+      ],
+      "physical_configuration": "UAZ-3163 Patriot; Actual black five-door SUV with roofrails and ordinaryroof, pre-restylingfrontconfiguration.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "999d81bc-5e51-4077-bcbe-e49693b4df8b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_231632",
+      "articles": [
+        "231632"
+      ],
+      "physical_configuration": "UAZ Patriot; Patriot police; red/blue lightbar and barred rear-side glazing",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "a4d9e55c-9ce7-45d7-b086-5a752f7101cd"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_231635",
+      "articles": [
+        "231635"
+      ],
+      "physical_configuration": "UAZ Patriot Pickup; Patriot double-cab pickup; OPEN load box; retained current donor has canopy",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "9b94727d-3c15-4086-a94f-6f15f285ff53"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_231637",
+      "articles": [
+        "231637"
+      ],
+      "physical_configuration": "UAZ Patriot Cargo; Patriot Cargo; single cab and open flatbed; different wheelbase",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "087d5b98-91ab-4385-9db7-e26d5acce771"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_232702",
+      "articles": [
+        "232702"
+      ],
+      "physical_configuration": "PAZ-3270; Actual pale-blue/cream hoodedbusminiature with Izhora sourceidentity; noyearunverified.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "398e851e-ccf1-4a08-bee4-a28b51c4705b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_241020",
+      "articles": [
+        "241020"
+      ],
+      "physical_configuration": "ZIL-4102; Actual blacklongfour-doorcarminiature. Discount/conditionwordУценкаisnotnewreleaseidentity; noseparatedamaged-stockcard.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "66b0901b-2490-4b3b-850d-6cff601adbb1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_243271",
+      "articles": [
+        "243271"
+      ],
+      "physical_configuration": "KamAZ-4326 Rally; Actualtworaceaxles,caboveroffroadbody,racenumber500,sponsorgraphics,roof/frontprotection;notroadflatbed.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "964cf1c2-b87d-46c9-a161-8b9fd56837ae"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_243273",
+      "articles": [
+        "243273"
+      ],
+      "physical_configuration": "KamAZ-4326 Rally; Actualrallyminiatureonblackdisplaybase,racenumber507,largeoffroadtyres,roofgear andsponsorgraphics.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "3047b164-ec8d-4a3a-ab42-1e20df29e51c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_243274",
+      "articles": [
+        "243274"
+      ],
+      "physical_configuration": "KamAZ-4326 Rally; Actualrallyminiatureonblackbase,racenumber502,roofventintakes/protectionandsponsorgraphics.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "8bfa363c-b7c1-40e4-817d-44f59740d72a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_307203",
+      "articles": [
+        "307203"
+      ],
+      "physical_configuration": "M-72 Mortar; Actual khaki motorcycleandarmedsidecar miniature with foldedmortar/equipment; noordinarysidecarreusewithoutphysicalequipmentmatch.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "2e6674b3-4fdd-4614-bc24-81f70f866a5c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_307204",
+      "articles": [
+        "307204"
+      ],
+      "physical_configuration": "MMZ M-72; Actual khaki motorcycminiaturewithsidecar and rearstowage. Currentretailer1946vsarchive1941conflict: noyearinlocalizedtitleortypedfield; MMZnotmappedtoMinskbrand.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0e78c612-8d1c-4e15-aa26-7e15fefeb7da"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_307206",
+      "articles": [
+        "307206"
+      ],
+      "physical_configuration": "IMZ M-72M; Actual beige motorcyclewithsidecar, blackseatsandrearspare; currentretailerexplicitM72McorrectsarchivegenericrootM72.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "0be5d2cd-97c0-45de-bc97-7b94e94c6282"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_412414",
+      "articles": [
+        "412414"
+      ],
+      "physical_configuration": "Aurus Komendant GON; Komendant GON; physical blue roof beacon",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "dbfcdd20-bee7-4dca-89cf-dbd687648c0b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "CONFIG_500002A",
+      "articles": [
+        "500002A"
+      ],
+      "physical_configuration": "Adler Trumpf Junior Cabriolet; Actual completed orange open cabriolet with folded black roof, separate front wings and pale tyre sidewalls. Current retailer binds500002A to DiP1:43ready-madecar; it is not an accessory despite the500xxxprefix. Original package code not pictured here.",
+      "policy_basis": "singleton_conservative",
+      "job_kind": "NEW",
+      "card_count": 1,
+      "actual_item_uuids": [
+        "de906165-7ece-4601-b5aa-fe4d30a0c063"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ51A_ORDINARY_FLATBED",
+      "articles": [
+        "105101",
+        "105103"
+      ],
+      "physical_configuration": "GAZ-51A; ordinary wooden flatbed; lower/outboard front markers",
+      "policy_basis": "paint",
+      "job_kind": "REVIEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "b386427b-7c85-461a-ba40-ea24db0e4d77",
+        "f8e38935-6ad4-4430-b0d6-48648b9b6fea"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ51_ATSU20_60",
+      "articles": [
+        "105130",
+        "105132"
+      ],
+      "physical_configuration": "GAZ-51 ATsU-20(51)-60 fire tanker; same visible hose/top equipment",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "5d165f16-d84b-4243-afbc-fb5f4f94fbb6",
+        "361979e0-a816-453f-bb11-af2f84dfffb8"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ51_KI51_BARE_VAN",
+      "articles": [
+        "105104",
+        "105105",
+        "105107",
+        "105109",
+        "105142",
+        "105150",
+        "105189"
+      ],
+      "physical_configuration": "GAZ-51 KI-51 rounded-roof van; no wire roofrack; no quilted radiator cover",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 7,
+      "actual_item_uuids": [
+        "742a42be-a823-4e03-88d8-91a4297bf467",
+        "c8807d5a-0ba8-426a-98a3-04703975a6bd",
+        "0103d6c6-7f07-434c-8f8f-e03a60db3720",
+        "bcbeb1be-6aca-4780-839e-3eded8922a43",
+        "4583fc41-a90a-4064-a25f-f41b9fabb9af",
+        "2e1c8aa8-6a76-4160-a9bd-671bfb67a4d2",
+        "5ac70709-3d14-4451-85c1-2e9368550bac"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ5312_ORDINARY_FLATBED",
+      "articles": [
+        "105321",
+        "105322"
+      ],
+      "physical_configuration": "GAZ-53-12 later fascia; ordinary wooden flatbed",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "dc24b2c7-bb1d-44f6-b3c4-2929ecb4062a",
+        "3dee2cd9-658a-4799-8c0c-722b5fd14c97"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ53A_ACU10",
+      "articles": [
+        "105330",
+        "105331"
+      ],
+      "physical_configuration": "GAZ-53A ATsU-10 fire tanker; one central blue beacon; same tank/hoses",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "fee3bd44-0414-4d23-8075-d12458d46819",
+        "0c45c5dc-8ed9-424b-808d-9956984ea2a1"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GAZ53A_ORDINARY_FLATBED",
+      "articles": [
+        "105311",
+        "105312",
+        "105313"
+      ],
+      "physical_configuration": "GAZ-53A; lower large headlamps/upper small markers; ordinary wooden bed",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "f1d26cbe-0654-46ca-a7e9-b31997482a52",
+        "07a93b5e-3b27-4a69-a208-6769f2487d8d",
+        "a07c23cf-3175-49df-bc8b-3b05b61ab2db"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GRANTA2190_LUX",
+      "articles": [
+        "221903",
+        "221904"
+      ],
+      "physical_configuration": "Lada Granta 2190 Lux sedan; Lux front bumper and foglamp equipment",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "44e02093-f900-4a53-8b4a-7172c8c3655e",
+        "b27fe4ac-1e28-4713-9b18-2571e5a74bfe"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GRANTA2190_NORMA",
+      "articles": [
+        "221901",
+        "221902",
+        "221905"
+      ],
+      "physical_configuration": "Lada Granta 2190 Norma sedan; keep Norma front trim separate from Lux foglamp equipment",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "289157d0-9781-4436-8ff5-95a6eae92aed",
+        "e7ece8fe-e3df-45aa-b381-218fb46a9334",
+        "191bfc71-88fb-45cc-9b2b-321d57fb880d"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "GRANTA2191_LIFTBACK",
+      "articles": [
+        "221911",
+        "221912",
+        "221913"
+      ],
+      "physical_configuration": "Lada Granta 2191 pre-2018 liftback; actual twin/split-spoke alloy-wheel configuration",
+      "policy_basis": "paint",
+      "job_kind": "REVIEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "39c26c00-056f-4803-b389-ea203320916b",
+        "65ca8a82-25cf-4569-9ea6-4047a648ea03",
+        "76805ba5-0861-47d0-84a5-a3b707dbc0fd"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "KAVZ685M_STANDARD_BUS",
+      "articles": [
+        "168506",
+        "168511"
+      ],
+      "physical_configuration": "KAvZ-685M; same visible hooded bus body/front/glazing; no added exterior emergency unit",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "3cec18a0-a36a-4e88-96b2-8eb26a76ad9a",
+        "fb6393b8-dc67-4729-9a82-9aa54f7d920b"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "MOSKVICH412_RECT_SMOOTH_HUBCAPS",
+      "articles": [
+        "141202",
+        "141203"
+      ],
+      "physical_configuration": "Moskvich-412IE; rectangular main lamps; smooth hubcaps",
+      "policy_basis": "paint",
+      "job_kind": "REVIEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "4c04a69c-fe32-41e9-9f08-d05485503684",
+        "6019bfa2-996c-4d82-9399-643fde915bd8"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "MOSKVICH412_ROUND_WINGMIRROR",
+      "articles": [
+        "141211",
+        "141212"
+      ],
+      "physical_configuration": "Moskvich-412IE; round lamps/fine vertical grille; fender mirror; smooth hubcaps",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "1fc48c7a-68b7-4bfb-89c0-6c4cda0993bf",
+        "cf11adba-5e0d-4900-8d11-795808ab3a60"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PETROVICH4X4",
+      "articles": [
+        "220450",
+        "220452"
+      ],
+      "physical_configuration": "Petrovich 4x4; large tyres, roofrack/spare and same visible expedition body; no observed extra service beacon",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "1ff5f0a8-7040-4ee9-9c41-b1fbcf67a3c6",
+        "14458a0c-bd21-4156-bcad-7cddc86d3dd9"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PETROVICH6X6",
+      "articles": [
+        "235460",
+        "235461"
+      ],
+      "physical_configuration": "Petrovich 6x6; same visible roofrack/spare, cargo and six-wheel expedition body",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "20ba68c7-e0fe-4ce3-a2b5-943409429e32",
+        "c4e1003b-472e-44fd-aa73-97ca9e1d04af"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PRIORA2170_RESTYLED_SEDAN",
+      "articles": [
+        "221706",
+        "221707",
+        "221708"
+      ],
+      "physical_configuration": "Lada Priora 2170 restyled ordinary sedan; no TMS bodykit or WTCC wing",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "f2e186a6-554a-4674-ab1b-5d87f5093fca",
+        "86d26f1d-4990-4c0b-baa8-033531d3e6d2",
+        "abe2e3a9-6a8e-413b-acba-ef69bec222c7"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PRIORA2171_ESTATE",
+      "articles": [
+        "221711",
+        "221712",
+        "221713"
+      ],
+      "physical_configuration": "Lada Priora 2171 restyled estate; roof rails and extended rear load body",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "75b295f0-0822-4dcd-ae22-ae5937f781a7",
+        "4ed379cc-ef93-4ccc-9981-e39ed35bd5ab",
+        "b5346dcf-78fa-47b6-99d0-5d45cff397b0"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PRIORA2172_HATCHBACK",
+      "articles": [
+        "221721",
+        "221722",
+        "221723"
+      ],
+      "physical_configuration": "Lada Priora 2172 restyled five-door hatchback; short sloping rear body",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "cd745dbf-c588-4215-b36f-d0fed19cc5e8",
+        "263cb256-e6ff-42e1-b472-94e374e5da3e",
+        "d90ce9c9-c960-4052-bfb1-6e03d040064c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PRIORA_TMS",
+      "articles": [
+        "221701",
+        "221702"
+      ],
+      "physical_configuration": "Lada Priora TMS sedan; tuning bodykit and large rear spoiler",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "cad9b801-9141-4580-b75f-8c9fa65d579c",
+        "387d2c43-2d35-47e6-a103-d280d6b5da72"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "PRIORA_WTCC",
+      "articles": [
+        "221703",
+        "221704",
+        "221705"
+      ],
+      "physical_configuration": "Lada Priora WTCC; visible racing bodykit/rear wing; race numbers and printed sponsors omitted",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "23e17a21-22d5-4699-aa02-fd1c769ccdbb",
+        "a9f4ea80-8a2d-40b2-8c1c-1f6f486818e8",
+        "037725ec-abf6-4379-b398-b0de978c8b0e"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "UAZ450D_EMPTY_FLATBED",
+      "articles": [
+        "145001",
+        "145002",
+        "145007"
+      ],
+      "physical_configuration": "UAZ-450D; ordinary empty wooden flatbed; no added side rails or loose service equipment",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 3,
+      "actual_item_uuids": [
+        "3f47f167-3bcf-4fc3-beb6-f9cad8e6ba7b",
+        "47b14bf9-569b-4529-a413-736e5d6baefd",
+        "7fbc8059-4c19-44ee-a916-54bc6516fb3c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "ZIL130_EARLY_UPPER_HEADLAMPS",
+      "articles": [
+        "113001",
+        "113015"
+      ],
+      "physical_configuration": "ZiL-130; upper large headlamps/lower small lamps; ordinary short bed; no three roof cones",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "0d9142e0-57c8-44f1-9f3b-049db602b2de",
+        "82bb0e3a-9847-40d8-a793-5145c0ebec7c"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "ZIL130_LOWER_HEADLAMPS_3ROOFLAMPS",
+      "articles": [
+        "113002",
+        "113028"
+      ],
+      "physical_configuration": "ZiL-130; lower large headlamps/upper round markers; three orange roof cones; ordinary short bed",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "1d813f9f-6343-4c4d-a15c-6a2be8082e16",
+        "e37b0c1a-25fc-4b1c-8ce6-5e0052a91045"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "ZIL555_EARLY_NO_OVERCAB_SHIELD",
+      "articles": [
+        "155501",
+        "155502"
+      ],
+      "physical_configuration": "ZiL-MMZ-555; upper large lamps; lifting lugs; no overcab shield or three roof cones",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "a41cb843-2263-4aa0-8f34-ade6b4896c18",
+        "0553bea3-6cf6-4916-a8c6-3fe5d10d2682"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "ZIS110A_MEDICAL_CREAM_GREY",
+      "articles": [
+        "111035",
+        "111036"
+      ],
+      "physical_configuration": "ZiS-110A medical limousine; same visible roof medical lamp and side glazing",
+      "policy_basis": "paint",
+      "job_kind": "NEW",
+      "card_count": 2,
+      "actual_item_uuids": [
+        "8309c0ee-5f2b-4af7-8cac-77c260cfcaba",
+        "a57655ce-f0d6-4228-b7d5-c44ed4e30705"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    },
+    {
+      "group_id": "ZIS_ZIL127_INTERCITY",
+      "articles": [
+        "112701",
+        "112702",
+        "112704",
+        "112705",
+        "112706",
+        "112707",
+        "112708"
+      ],
+      "physical_configuration": "ZiS/ZiL-127 intercity coach; ribbed body; same visible roof scoops/rail and front equipment",
+      "policy_basis": "root_graphics",
+      "job_kind": "NEW",
+      "card_count": 7,
+      "actual_item_uuids": [
+        "f96ef3f7-d945-47bd-bd5a-b89913310a69",
+        "013f5d5d-b9e6-4b9e-9aa2-441731e58838",
+        "17682cf2-d7c5-4cb4-9ea3-8aa5a317c75e",
+        "6a43eeb2-fb9b-422c-b5aa-377a173a981f",
+        "df08749a-7d2b-420b-aa01-b7bb74ca5ece",
+        "8a57aade-3bff-473d-86b0-dccfa5d50cda",
+        "816cf0b1-7a32-4c40-8395-7e39ea95754a"
+      ],
+      "generation_authorized_now": false,
+      "confidence_limit": "Conservative planning group, not proof of an absolute minimum or a count of generator calls. Before any future master, verify exact photographed body/equipment and currently unseen side/rear details. Paint/printed text may differ; physical equipment cannot be silently omitted."
+    }
+  ],
+  "review_articles": [
+    "105101",
+    "105103",
+    "141202",
+    "141203",
+    "196506",
+    "221911",
+    "221912",
+    "221913"
+  ],
+  "new_generation_allowed_now": false,
+  "excluded_from_scope": [
+    "DIP-101222",
+    "DIP-101223",
+    "DIP-101234"
+  ],
+  "historical_archive_candidates_are_not_generation_queue": true,
+  "evidence_files": [
+    {
+      "file": "future-image-group-audit/gaz51-special-body-groups-independent.json",
+      "sha256": "ee9332451259a76f571253fea97d21658f9806be42b91d63772b31d213f16d28"
+    },
+    {
+      "file": "future-image-group-audit/zis-zil127-independent-grouping.json",
+      "sha256": "12af40879a6c6b766874c0f8f9ea73d69d7456bfcc253da25fb0611bac1cfb82"
+    },
+    {
+      "file": "future-image-policy-adoption.json",
+      "sha256": "2658a021362778417b744ddd8a0988b3b7a3529d8416b7c2a3d7c1303dc07870"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "DIP_FUTURE_IMAGE_QUEUE_VALIDATION_V1",
+  "at_utc": "2026-11-27T07:49:04.274353+00:00",
+  "status": "PASS_SCOPE_PARTITION_UUIDS_GROUPS_AND_COUNTS",
+  "counts": {
+    "published_scope_cards": 225,
+    "approved_reuse_cards": 17,
+    "approved_native_originals": 7,
+    "missing_image_cards": 208,
+    "definite_new_image_cards": 200,
+    "close_donor_review_cards": 8,
+    "definite_future_master_jobs_conservative": 160,
+    "close_donor_review_slots": 4,
+    "total_conservative_planning_slots": 164,
+    "cards_saved_by_shared_future_configuration": 44
+  },
+  "checks": {
+    "raw_scope228_minus3_equals225": true,
+    "exact225_actual_UUID_set": true,
+    "all225_actual_UUIDs_unique": true,
+    "all225_published": true,
+    "reuse17_disjoint_gap208": true,
+    "union_exact225": true,
+    "queue208_unique": true,
+    "all_gapUUIDs_unique": true,
+    "every_gap_in_exactly_one_future_group": true,
+    "review8_cards4_slots": true,
+    "all_generation_flags_false": true
+  },
+  "outputs": [
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "0ca499c8f0eab51613b7673ca2817d4498319f592f492051ee6580405f7e194c",
+      "byte_size": 110586
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "568403c518d5f57d791bfea9cbc5cce1b88170b3a1e5a3efdaa8bd2688df718f",
+      "byte_size": 132573
+    }
+  ],
+  "meaning": "Planning does not launch generation, and does not assert all308historical ordinary sourcekeys are eligible. Existing source/project records were not changed."
+}

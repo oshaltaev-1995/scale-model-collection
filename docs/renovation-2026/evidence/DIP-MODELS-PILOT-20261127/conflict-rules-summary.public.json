@@ -1,0 +1,250 @@
+{
+  "schema": "DIP_ALL21_CONFLICT_RULE_DISPOSITIONS_V1",
+  "at_utc": "2026-11-27T06:51:33.100806+00:00",
+  "status": "COMPLETE_DISPOSITIONS_WITH_TWO_PRECISE_EVIDENCE_HOLDS",
+  "rule_count": 21,
+  "rules": [
+    {
+      "rule_number": 1,
+      "raw_code_group": "105337 / 105337-1 / 105337-2",
+      "archive_issue": "Variants may reflect distributor-applied decal; not distinct factory tooling or original livery",
+      "archive_rule_url": "https://forum.dipmodels.com/pdf/nastpozh.pdf",
+      "decision": "EXCLUDE_DISTRIBUTOR_APPLIED_VARIANTS_FROM_CURRENT_ORDINARY_COHORT",
+      "reason": "Actual readyAdler-M105337-1/-2 finishes exist and are pictured. Rootkeeps original41nonordinary exclusions; do not create them in this ordinary308cohort. Base105337is independently confirmed."
+    },
+    {
+      "rule_number": 2,
+      "raw_code_group": "105301 / 105301-1",
+      "archive_issue": "Original with registration versus without, may be distinct but need factory marking",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_TWO_CONFIRMED_FINISHES",
+      "reason": "105301marked and105301-1blank actual finishedminiatures; primarypublication corroborates suffix."
+    },
+    {
+      "rule_number": 3,
+      "raw_code_group": "105302 / 105302-1",
+      "archive_issue": "Original with registration versus without, may be distinct but need factory marking",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_TWO_CONFIRMED_FINISHES",
+      "reason": "105302marked and105302-1blank actual finishedminiatures, directpage/photo andprimarypublication checked."
+    },
+    {
+      "rule_number": 4,
+      "raw_code_group": "105318 / 105305",
+      "archive_issue": "Both АНМ-53А; variants may differ in livery or tooling",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_TWO_FACTORY_BOUND_PHYSICAL_RELEASES",
+      "reason": "105305green/lightblue and105318lightblue; originalplinth/certificate codes and actualmodelphotos checked."
+    },
+    {
+      "rule_number": 5,
+      "raw_code_group": "105323 / 105324",
+      "archive_issue": "Both АЦ-4,2 Огнеопасно with differing runs",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_TWO_FACTORY_BOUND_PHYSICAL_RELEASES",
+      "reason": "105323blue/orange and105324lightblue/blue; actualundersidearticlelabels inprimaryPDF."
+    },
+    {
+      "rule_number": 6,
+      "raw_code_group": "105330 / 105331",
+      "archive_issue": "Both АЦУ-10(53А) 1980; inspect livery/registration",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_TWO_PRIMARY_BOUND_PHYSICAL_RELEASES",
+      "reason": "105330 and105331 are distinct finished firetankers, differing documented markings/registration andwheelrimfinish."
+    },
+    {
+      "rule_number": 7,
+      "raw_code_group": "105334–105337",
+      "archive_issue": "Four identically titled АЦ-30-106Г; verify physical differences",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models3.php",
+      "decision": "CREATE_FOUR_FACTORY_BOUND_PHYSICAL_RELEASES",
+      "reason": "105334–337 actualboxedminiatures and originalcodedplinthlabels; actualbeacon/fog/cover/livery configurations differ."
+    },
+    {
+      "rule_number": 8,
+      "raw_code_group": "111903 / 111904",
+      "archive_issue": "Both ЗИЛ-118КА with interior, need photo comparison",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models4.php",
+      "decision": "CREATE_TWO_CONFIRMED_EQUIPMENT_VARIANTS",
+      "reason": "111904 has extra central roofunit+smallredlamp and03marking versus111903; no unqualified single ordinaryroofreuse."
+    },
+    {
+      "rule_number": 9,
+      "raw_code_group": "145033 / 145034 / 145035",
+      "archive_issue": "Same UAZ-450 1959 title; avoid renaming/merging without comparison",
+      "archive_rule_url": "https://www.adler-m.ru/catalog/dip-models/",
+      "decision": "CREATE_THREE_CONFIRMED_PHYSICAL_FINISHES",
+      "reason": "145033aviation turquoise/yellow/brownroof;145034yellowТКАНИ;145035turquoiseКНИГИwithgrillecover."
+    },
+    {
+      "rule_number": 10,
+      "raw_code_group": "165224 / 165225",
+      "archive_issue": "Both PAZ-652B Fire Service; check actual markings",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models7.php",
+      "decision": "HOLD_TWO_PENDING_ACTUAL_COMPARATIVE_MINIATURE_IMAGES",
+      "reason": "165224 and165225 both havepublicprimaryannouncements and retailerlistings; exactimages inaccessible403/privateattachments. No invented physicaldistinction and no nevermadeclaim."
+    },
+    {
+      "rule_number": 11,
+      "raw_code_group": "111003+101203",
+      "archive_issue": "Two-pack of individually recorded releases; not third model",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models4.php",
+      "decision": "EXCLUDE_EXTRA_BUNDLE_RECORD",
+      "reason": "111003+101203 is not a third physicalvehicle; do not duplicate existingindividualmembers."
+    },
+    {
+      "rule_number": 12,
+      "raw_code_group": "115103+C60111",
+      "archive_issue": "Two-part rocket set; separate add-on code cannot be treated as separate standalone vehicle release",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models5.php",
+      "decision": "EXCLUDE_NONORDINARY_SET_OR_ADDON_SCOPE",
+      "reason": "115103+C60111 rocketset/add-on remains outside ordinary308currentcohort; no invented standalonevehicle forrocketcode."
+    },
+    {
+      "rule_number": 13,
+      "raw_code_group": "100311BOOK / 100311_12BOOK",
+      "archive_issue": "Models bundled with books; avoid conflating new retail package with new physical finish",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models.php",
+      "decision": "EXCLUDE_PACKAGING_ONLY_DUPLICATE",
+      "reason": "100311BOOK/100311_12BOOK do not bythemselves prove different physicalvehiclefinish."
+    },
+    {
+      "rule_number": 14,
+      "raw_code_group": "110101-BOX / 110102-BOX / 101221-BOX",
+      "archive_issue": "Empty box entries, not physical vehicles",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models4.php",
+      "decision": "EXCLUDE_EMPTY_PACKAGING",
+      "reason": "110101-BOX/110102-BOX/101221-BOX are emptyboxes, notvehicles."
+    },
+    {
+      "rule_number": 15,
+      "raw_code_group": "500002A",
+      "archive_issue": "Adler Trumpf Junior unexpectedly in 500xxx parts sequence; validate official packaging model code",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models9.php",
+      "decision": "CREATE_CONFIRMED_READY_MADE_CAR_RETAIL_CODE_UNVERIFIED",
+      "reason": "500002AorangeAdler car actuallyphotographed, notwheelset. Originalfactorypackagecode unproven; recommendarticleNULL."
+    },
+    {
+      "rule_number": 16,
+      "raw_code_group": "115002-DIS",
+      "archive_issue": "Chassis display from model, not independently marketed ready-made full vehicle",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models6.php",
+      "decision": "HOLD_NONCOMPLETE_CHASSIS_DISPLAY",
+      "reason": "115002-DIS not independentlyverifiedcomplete ready-madevehicle; keepnonordinaryexcluded."
+    },
+    {
+      "rule_number": 17,
+      "raw_code_group": "141215",
+      "archive_issue": "Some old listings refer to Жданов, others Донецк; user-facing name from primary proof only",
+      "archive_rule_url": "https://www.adler-m.ru/catalog/dip-models/",
+      "decision": "CREATE_PRIMARY_CITY_ZHDANOV",
+      "reason": "141215current primaryAdler saysЖданов,УССР; actualPMG343beacon/searchlightminiature viewed. NoDonetskrenaming."
+    },
+    {
+      "rule_number": 18,
+      "raw_code_group": "412317",
+      "archive_issue": "Two-car cabriolet set; do not manufacture standalone card under set code",
+      "archive_rule_url": "https://www.modelcarsheritage.ru/model/dip-models9.php",
+      "decision": "EXCLUDE_SET_AS_SINGLE_VEHICLE",
+      "reason": "412317 is two-cabriolet set; no invented onevehicleunderthe setcode."
+    },
+    {
+      "rule_number": 19,
+      "raw_code_group": "preorder vs shipped",
+      "archive_issue": "Adler-M lists «предзаказ завершён» and «отсутствует в продаже», not consistently factual sold date",
+      "archive_rule_url": "https://www.adler-m.ru/catalog/dip-models/",
+      "decision": "APPLY_RELEASE_EVIDENCE_WITHOUT_INVENTED_DATES",
+      "reason": "Preorderended/stockunavailable statuses alone cannotestablish sale dates; actualfinishedminiaturephotos used forphysicalexistence."
+    },
+    {
+      "rule_number": 20,
+      "raw_code_group": "UMI and ICV and DEMPRICE",
+      "archive_issue": "Separate co-branded or other entities, not automatic DiP standalone releases",
+      "archive_rule_url": "https://forum.dipmodels.com/viewtopic.php",
+      "decision": "REQUIRE_RELEASE_PRODUCER_IDENTITY",
+      "reason": "UMI/ICV/DEMPRICE/RVS not automatically standaloneDiP. Rootordinarycohort excludesoriginal41nonordinaryitems."
+    },
+    {
+      "rule_number": 21,
+      "raw_code_group": "2021–2026 completeness",
+      "archive_issue": "Prior 2020 count cannot support today total; several archive index pages and restricted catalogue",
+      "archive_rule_url": "https://forum.dipmodels.com/viewtopic.php",
+      "decision": "NO_EXHAUSTIVE_HISTORICAL_CATALOGUE_CLAIM",
+      "reason": "Partialarchive andrestrictedpages preventcompletenessassertion; currentevidenceHOLD isnotnevermade."
+    }
+  ],
+  "confirmed_ordinary_candidate_count": 21,
+  "held_ordinary_candidate_count": 2,
+  "held_ordinary_candidate_rows": [
+    {
+      "candidate_id": "DIP-165224",
+      "comparison_code_key": "165224",
+      "decision": "HOLD_ACTUAL_COMPARATIVE_IMAGE_NOT_OBTAINED",
+      "source_urls": [
+        "https://forum.dipmodels.com/viewtopic.php",
+        "https://radiator.ks.ua/ua/catalog/goods/20091"
+      ],
+      "actual_photo_sha256": null,
+      "public_photo_url_observed_but_body_HTTP403": "https://radiator.ks.ua/images/_catalog/02/20091_1.jpg",
+      "inaccessible_forum_attachments_not_bypassed": true,
+      "not_a_never_released_claim": true
+    },
+    {
+      "candidate_id": "DIP-165225",
+      "comparison_code_key": "165225",
+      "decision": "HOLD_ACTUAL_COMPARATIVE_IMAGE_NOT_OBTAINED",
+      "source_urls": [
+        "https://forum.dipmodels.com/viewtopic.php",
+        "https://radiator.ks.ua/ua/catalog/goods/20090"
+      ],
+      "actual_photo_sha256": null,
+      "public_photo_url_observed_but_body_HTTP403": "https://radiator.ks.ua/images/_catalog/02/20090_1.jpg",
+      "inaccessible_forum_attachments_not_bypassed": true,
+      "not_a_never_released_claim": true
+    }
+  ],
+  "confirmed_but_current_scope_excluded_rows": [
+    {
+      "candidate_id": "DIP-105337-1",
+      "comparison_code_key": "105337-1",
+      "decision": "EXCLUDE_CURRENT_ORDINARY_COHORT_CONFIRMED_DISTRIBUTOR_FINISH",
+      "prototype_configuration": "AC30(GAZ53-12)106G",
+      "actual_colour_en": "Red / White",
+      "distinct_physical_finish_or_equipment_facts": "Urshyel36 readyAdler-Mfinisheddecalexclusive usingbase105337.",
+      "factory_article_proof": "DISTRIBUTOR_FINISH_FACTORY_ARTICLE_NULL",
+      "article_number": null,
+      "source_url": "https://forum.dipmodels.com/pdf/nastpozh.pdf",
+      "source_pdf_sha256": "d58e458b88a7678d724a2470d96bec8f7d04451454d4ba91d09f7dfbd7a5c929",
+      "actual_miniature_pages": [
+        5,
+        6
+      ],
+      "factory_tooling_distinctness_claimed": false,
+      "released_on_date_claimed": false,
+      "foreign_photo_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION",
+      "root_scope_reason": "Rootexplicitlypreserves41nonordinaryexclusions; no expansionbeyond308ordinarycandidates. Actualreadyfinishedexistenceisnotdenied."
+    },
+    {
+      "candidate_id": "DIP-105337-2",
+      "comparison_code_key": "105337-2",
+      "decision": "EXCLUDE_CURRENT_ORDINARY_COHORT_CONFIRMED_DISTRIBUTOR_FINISH",
+      "prototype_configuration": "AC30(GAZ53-12)106G",
+      "actual_colour_en": "Red / White",
+      "distinct_physical_finish_or_equipment_facts": "Vyazniki18 readyAdler-Mfinisheddecalexclusive usingbase105337.",
+      "factory_article_proof": "DISTRIBUTOR_FINISH_FACTORY_ARTICLE_NULL",
+      "article_number": null,
+      "source_url": "https://forum.dipmodels.com/pdf/nastpozh.pdf",
+      "source_pdf_sha256": "d58e458b88a7678d724a2470d96bec8f7d04451454d4ba91d09f7dfbd7a5c929",
+      "actual_miniature_pages": [
+        5,
+        6
+      ],
+      "factory_tooling_distinctness_claimed": false,
+      "released_on_date_claimed": false,
+      "foreign_photo_role": "FACTS_ONLY_NO_UPLOAD_NO_GENERATION",
+      "root_scope_reason": "Rootexplicitlypreserves41nonordinaryexclusions; no expansionbeyond308ordinarycandidates. Actualreadyfinishedexistenceisnotdenied."
+    }
+  ],
+  "owner_paint_waiver": "Only image reuse mayignorepaint; itnevermergesdistinctphysicalreleasecards. Physicalbody/equipmentstillmustmatch.",
+  "date_policy": "No release date orprototypeproductionspan inferred fromprototypeyear/title/stockstatus."
+}

@@ -1,0 +1,256 @@
+{
+  "schema": "LOMO_AVM_SOURCE_RELATIONAL_XLSX_AUDIT_V1",
+  "at_utc": "2026-11-27T12:50:21.936683+00:00",
+  "status": "PASS_SOURCE_BYTES_AND_CSV_WORKBOOK_RELATIONS",
+  "source_archive": {
+    "name": "LOMO_AVM_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+    "bytes": 62802,
+    "sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d"
+  },
+  "checksums": [
+    {
+      "name": "LOMO_AVM_HISTORICAL_VARIANTS.csv",
+      "expected_sha256": "3dfe155ed5e88f6d6591943d621af1e603003eb7211f909b1de4b63cb8070683",
+      "actual_sha256": "3dfe155ed5e88f6d6591943d621af1e603003eb7211f909b1de4b63cb8070683",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_HOLD_ALIASES_AND_SCOPE.csv",
+      "expected_sha256": "bc8cab1f16c3e9e16ea1680abb566a6763ad90c754b73035138bee0e47cd0d70",
+      "actual_sha256": "bc8cab1f16c3e9e16ea1680abb566a6763ad90c754b73035138bee0e47cd0d70",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_MASTER_REGISTER_111.csv",
+      "expected_sha256": "4f751a20e47b274b91188b546436630f579c0040f6df452d033c6cebf72e7f3d",
+      "actual_sha256": "4f751a20e47b274b91188b546436630f579c0040f6df452d033c6cebf72e7f3d",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_OMA_VERSTAS_RESEARCH_2026-11-19.xlsx",
+      "expected_sha256": "9924a3d4d912bee1938895fd20a4aa6e16ef12b08faa3685f85623a4338d94db",
+      "actual_sha256": "9924a3d4d912bee1938895fd20a4aa6e16ef12b08faa3685f85623a4338d94db",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_PROTOTYPE_FAMILIES_FOR_FUTURE_RESEARCH.csv",
+      "expected_sha256": "f51caff10c16e0d2c090fd820354328c7af168a3d881ab3433b80beac9dedca4",
+      "actual_sha256": "f51caff10c16e0d2c090fd820354328c7af168a3d881ab3433b80beac9dedca4",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_ROAD_QUEUE.csv",
+      "expected_sha256": "ec6a810941ea461223be9a809e9b11732c92e0a4fd7dcf988fc1ebd313aa6005",
+      "actual_sha256": "ec6a810941ea461223be9a809e9b11732c92e0a4fd7dcf988fc1ebd313aa6005",
+      "passed": true
+    },
+    {
+      "name": "LOMO_AVM_SOURCE_INDEX_30.csv",
+      "expected_sha256": "85f6c5b201abf09acd9c0fd84680b22f3f9cb2c39c651548d03d399af8154f3e",
+      "actual_sha256": "85f6c5b201abf09acd9c0fd84680b22f3f9cb2c39c651548d03d399af8154f3e",
+      "passed": true
+    },
+    {
+      "name": "OMA_STRATEGY_NOTE.md",
+      "expected_sha256": "14e364aa7b9ecf9088f9368e5b64920292a71bcb5aa18a03cf9fc926bb5c1fbc",
+      "actual_sha256": "14e364aa7b9ecf9088f9368e5b64920292a71bcb5aa18a03cf9fc926bb5c1fbc",
+      "passed": true
+    },
+    {
+      "name": "PACKAGE_README.md",
+      "expected_sha256": "d2403fdf501d0b20d7cadb1390202768098c6bd1a54b34c57a6ce0aab2e0186c",
+      "actual_sha256": "d2403fdf501d0b20d7cadb1390202768098c6bd1a54b34c57a6ce0aab2e0186c",
+      "passed": true
+    },
+    {
+      "name": "README_FOR_CODEX.md",
+      "expected_sha256": "a5949d56cf2f6144abb882e55deff24a409bd47580f17e8adfd24f3e307f2de3",
+      "actual_sha256": "a5949d56cf2f6144abb882e55deff24a409bd47580f17e8adfd24f3e307f2de3",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_REPORT.md",
+      "expected_sha256": "4b18ec19966da86957687de19204ebb4f5ac5d84ee217e1ebeaf8b27d85d499d",
+      "actual_sha256": "4b18ec19966da86957687de19204ebb4f5ac5d84ee217e1ebeaf8b27d85d499d",
+      "passed": true
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "LOMO_AVM_HISTORICAL_VARIANTS.csv",
+      "bytes": 1954,
+      "sha256": "3dfe155ed5e88f6d6591943d621af1e603003eb7211f909b1de4b63cb8070683",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_HOLD_ALIASES_AND_SCOPE.csv",
+      "bytes": 11852,
+      "sha256": "bc8cab1f16c3e9e16ea1680abb566a6763ad90c754b73035138bee0e47cd0d70",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_MASTER_REGISTER_111.csv",
+      "bytes": 46562,
+      "sha256": "4f751a20e47b274b91188b546436630f579c0040f6df452d033c6cebf72e7f3d",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_OMA_VERSTAS_RESEARCH_2026-11-19.xlsx",
+      "bytes": 41350,
+      "sha256": "9924a3d4d912bee1938895fd20a4aa6e16ef12b08faa3685f85623a4338d94db",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_PROTOTYPE_FAMILIES_FOR_FUTURE_RESEARCH.csv",
+      "bytes": 5218,
+      "sha256": "f51caff10c16e0d2c090fd820354328c7af168a3d881ab3433b80beac9dedca4",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_ROAD_QUEUE.csv",
+      "bytes": 34928,
+      "sha256": "ec6a810941ea461223be9a809e9b11732c92e0a4fd7dcf988fc1ebd313aa6005",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "LOMO_AVM_SOURCE_INDEX_30.csv",
+      "bytes": 5859,
+      "sha256": "85f6c5b201abf09acd9c0fd84680b22f3f9cb2c39c651548d03d399af8154f3e",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "MANIFEST.sha256",
+      "bytes": 1055,
+      "sha256": "e3f2bab14d8d6a8975363769895cd3a1bd71a95841a1150923ee25c9846f3815",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "OMA_STRATEGY_NOTE.md",
+      "bytes": 5121,
+      "sha256": "14e364aa7b9ecf9088f9368e5b64920292a71bcb5aa18a03cf9fc926bb5c1fbc",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "PACKAGE_README.md",
+      "bytes": 3739,
+      "sha256": "d2403fdf501d0b20d7cadb1390202768098c6bd1a54b34c57a6ce0aab2e0186c",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "README_FOR_CODEX.md",
+      "bytes": 4367,
+      "sha256": "a5949d56cf2f6144abb882e55deff24a409bd47580f17e8adfd24f3e307f2de3",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "SOURCE_REPORT.md",
+      "bytes": 7166,
+      "sha256": "4b18ec19966da86957687de19204ebb4f5ac5d84ee217e1ebeaf8b27d85d499d",
+      "extracted_bytes_equal": true
+    }
+  ],
+  "workbook": {
+    "sheet_count": 7,
+    "formula_cells": [],
+    "projections": {
+      "Полный реестр": true,
+      "Очередь 1-43": true,
+      "HOLD и алиасы": true,
+      "Семейства": true,
+      "Источники": true,
+      "Изменения годов": true
+    },
+    "projection_exception": "Only family do_not_generate_sku Boolean spelling True/TRUE normalized for comparison; original inputs are unchanged.",
+    "sheets": {
+      "Обзор": {
+        "rows_excluding_first_row": 9,
+        "columns": 2
+      },
+      "Полный реестр": {
+        "rows_excluding_first_row": 111,
+        "columns": 15
+      },
+      "Очередь 1-43": {
+        "rows_excluding_first_row": 85,
+        "columns": 15
+      },
+      "HOLD и алиасы": {
+        "rows_excluding_first_row": 26,
+        "columns": 15
+      },
+      "Семейства": {
+        "rows_excluding_first_row": 39,
+        "columns": 4
+      },
+      "Источники": {
+        "rows_excluding_first_row": 30,
+        "columns": 5
+      },
+      "Изменения годов": {
+        "rows_excluding_first_row": 7,
+        "columns": 5
+      }
+    }
+  },
+  "relations": {
+    "unique_master_ids111": true,
+    "road85_plus_hold26_exact_disjoint_master_partition": true,
+    "partition_rows_all_fields_equal_master": true,
+    "all_master_source_urls_present_in_source_index": true
+  },
+  "counts": {
+    "master111": 111,
+    "road_candidates85": 85,
+    "hold_alias_scope26": 26,
+    "uncoded_families39_not_SKUs": 39,
+    "historical_context_rows7": 7,
+    "source_index30": 30
+  },
+  "master_counters": {
+    "category": {
+      "Пожарная техника": 44,
+      "Специальная техника": 4,
+      "Автобусы и санитарные": 12,
+      "Грузовики и лесовозы": 23,
+      "Военная колесная техника": 14,
+      "Конфликты и алиасы": 5,
+      "Прицепы и отдельные экспонаты": 7,
+      "Неавтомобильные изделия": 2
+    },
+    "catalog_action": {
+      "REVIEW_FOR_NEW_CARD": 85,
+      "SCOPE_REVIEW_NONSTANDARD_CHASSIS": 2,
+      "HOLD_CODE_SCHEME": 1,
+      "HOLD_PROTOTYPE_IDENTITY": 1,
+      "DO_NOT_IMPORT_ALIAS_OR_CONFLICT": 5,
+      "HOLD_MULTI_BRAND_BASE_REVIEW": 4,
+      "SCOPE_REVIEW_SEPARATE_TYPE": 7,
+      "EXCLUDE_FROM_AUTO_CATALOG": 2,
+      "HOLD_SELLER_SKU_CROSSWALK": 4
+    },
+    "factory_code_confirmed": {
+      "NOT_ESTABLISHED": 103,
+      "NO": 8
+    },
+    "evidence_status": {
+      "RETAIL_OR_COLLECTOR_CATALOGUE": 103,
+      "PRODUCT_PAGE_WITH_REVIEWS": 4,
+      "PRODUCT_PAGE": 4
+    },
+    "production_permission": {
+      "NO_AUTOMATIC_IMPORT": 111
+    }
+  },
+  "domain_rules": [
+    "CatalogueItem identity is distinct from source record identity and physical specimen.",
+    "Dedicated documented own factory model number remains a base Item; article alone never establishes identity.",
+    "Image paint waiver does not merge independently documented factory releases or waive body/equipment identity.",
+    "Store LOMO codes are source namespace until independent binding; no invented factory code or leading-zero normalization.",
+    "Historical family-only rows never auto-create cards; no release date/year from broad manufacturer history.",
+    "Final producer LOMO/AVM remains distinct from AIST/Elecon/component donors.",
+    "Current user production authorization does not waive source/identity/actual-photo checks."
+  ],
+  "archive_scripts_executed": false,
+  "production_mutations": false,
+  "generation_calls": 0
+}

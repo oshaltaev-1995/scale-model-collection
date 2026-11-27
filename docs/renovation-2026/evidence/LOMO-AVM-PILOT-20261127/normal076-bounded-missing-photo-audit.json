@@ -1,0 +1,26 @@
+{
+  "schema": "LOMO_00402_BOUNDED_MISSING_PHOTO_AUDIT_V1",
+  "at_utc": "2026-11-27T13:15:02.764678+00:00",
+  "archive_record_id": "LOMO-076",
+  "raw_code": "LM-004-02",
+  "documentary_model_claim": true,
+  "documentary_source_url": "https://rcforum.ru/showthread.php?page=16&t=1372",
+  "documentary_source_limitation": "2010 collector-transcribed catalogue, original manufacturer-issued document not obtained; direct HTTP468; web search captured.",
+  "normal_observed_index_scope": "28providedsourcepages;220observedindividualproductURLs; code matched83of85normal archive records; one additional real observed-category fallback rescued079.",
+  "exact_queries": [
+    "\"ЛОМО\" \"LM-004-02\"",
+    "\"Ломо\" \"004-02\" \"ЗИС\"",
+    "\"004-02\" \"ЗИС-5\" модель",
+    "\"Ломо\" \"Дорога жизни\" \"вариант 2\" хаки"
+  ],
+  "provided_capture_literal_checks": [
+    "MC2",
+    "MC5",
+    "MC12"
+  ],
+  "actual_individual_product_or_miniature_photo_found": false,
+  "decision": "HOLD_PHYSICAL_EVIDENCE_MISSING",
+  "not_never_made": true,
+  "no_new_release_scope_expansion": true,
+  "production_mutations": false
+}

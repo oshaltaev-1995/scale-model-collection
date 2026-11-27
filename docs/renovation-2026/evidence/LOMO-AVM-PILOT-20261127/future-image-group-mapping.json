@@ -1,0 +1,1127 @@
+{
+  "schema": "LOMO_AVM_FUTURE_IMAGE_GROUP_MAPPING_V1",
+  "at_utc": "2026-11-27T13:55:28.007549+00:00",
+  "publication_plan_sha256": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+  "approved_existing_media_proposal_sha256": "e4c09de1c86d14ec0110c2baad543681d05bde5ca9964bb26d619568b3f2ca7c",
+  "future_policy_sha256": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+  "published_card_count": 96,
+  "selected_existing_media_targets": 8,
+  "gap_cards": 88,
+  "conservative_future_slots": 84,
+  "planning_only_slots": 82,
+  "review_slots": 2,
+  "shared_groups": 4,
+  "singleton_groups": 80,
+  "groups": [
+    {
+      "future_group_id": "LOMO-FUTURE-001",
+      "group_name_ru": "ЗИС-5, штабной автобус с тремя боковыми окнами",
+      "candidate_ids": [
+        "LOMO-048",
+        "LOMO-059"
+      ],
+      "target_actual_uuids": [
+        "0e6d17d1-d46c-4dae-a2c6-f245125e9411",
+        "67196a50-4d07-47cc-b8ba-aa269fc19dc4"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Independent FULL multi-view pair review and explicit root editorial paint-only adoption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-002",
+      "group_name_ru": "ЗИС-6 РУС-2, высокая радиолокационная кабина с опорами",
+      "candidate_ids": [
+        "LOMO-063",
+        "LOMO-064"
+      ],
+      "target_actual_uuids": [
+        "02e66a54-395d-4c68-b754-f91dee2f57bc",
+        "c427f0b3-36a2-4b3f-9c9d-78b11dae9d43"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Independent FULL multi-view pair review and explicit root editorial paint-only adoption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-003",
+      "group_name_ru": "ЗИС-6 АЭС-4, закрытый модуль без переднего свеса над кабиной",
+      "candidate_ids": [
+        "LOMO-065",
+        "LOMO-091"
+      ],
+      "target_actual_uuids": [
+        "e151b519-26a5-4a5f-af17-e52e3a43eaf5",
+        "5189d9da-ebbc-4f3c-a1c5-53504c78ee0c"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Independent FULL multi-view pair review and explicit root editorial paint-only adoption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-004",
+      "group_name_ru": "ЗИС-6, автоцистерновый автопоезд со схемой осей 3+1",
+      "candidate_ids": [
+        "LOMO-089",
+        "LOMO-090"
+      ],
+      "target_actual_uuids": [
+        "f4482f0b-9fdb-42e2-a830-8e5a7ee940a0",
+        "aaa79846-1459-4d9d-8563-fd4cf7b6e4a0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Independent FULL multi-view pair review and explicit root editorial paint-only adoption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-005",
+      "group_name_ru": "ЗИС-5 МКПО, углекислотный пожарный автомобиль",
+      "candidate_ids": [
+        "LIVE-MKPO-ZIS5"
+      ],
+      "target_actual_uuids": [
+        "5467df82-74d6-4e4f-82b3-8605584c01b2"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-006",
+      "group_name_ru": "ПМЗ-1 на шасси ЗИС-11 с дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-001"
+      ],
+      "target_actual_uuids": [
+        "41f34ba8-f5d6-4263-b5b4-166d2ca9ccdd"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-007",
+      "group_name_ru": "ПМЗ-6 с передним насосом и дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-002"
+      ],
+      "target_actual_uuids": [
+        "8569839c-227d-499e-84ee-550b79e0d20b"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-008",
+      "group_name_ru": "ПМЗ-1, пожарный автомобиль с цистерной 2 м³",
+      "candidate_ids": [
+        "LOMO-003"
+      ],
+      "target_actual_uuids": [
+        "e7080545-5e9c-4182-ac00-94730b52a927"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-009",
+      "group_name_ru": "ПМЗ-2, пожарная автоцистерна",
+      "candidate_ids": [
+        "LOMO-004"
+      ],
+      "target_actual_uuids": [
+        "61dbd7d2-2acb-448b-81d2-6f45e586c68c"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-010",
+      "group_name_ru": "ПМЗ-2 с дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-005"
+      ],
+      "target_actual_uuids": [
+        "dad1d5b7-5bd5-40f1-8d15-7ac62ffaadbc"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-011",
+      "group_name_ru": "ЗИС-6, пожарный автопоезд с цистерной 6 м³",
+      "candidate_ids": [
+        "LOMO-006"
+      ],
+      "target_actual_uuids": [
+        "0e532f62-3d80-4eea-a0e7-66efb23f12b3"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-012",
+      "group_name_ru": "МКПО на шасси ЗИС-11, автомобиль газодымозащитной службы открытого типа",
+      "candidate_ids": [
+        "LOMO-007"
+      ],
+      "target_actual_uuids": [
+        "e00a4057-8434-46c1-910c-899a99308b3b"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-013",
+      "group_name_ru": "ЗИС-5 АР, пожарный рукавный автомобиль",
+      "candidate_ids": [
+        "LOMO-008"
+      ],
+      "target_actual_uuids": [
+        "bf71030b-14cc-477f-991a-d8baa73297e4"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-014",
+      "group_name_ru": "ЗИС-5 АР, пожарный рукавный автомобиль открытого типа",
+      "candidate_ids": [
+        "LOMO-009"
+      ],
+      "target_actual_uuids": [
+        "c220b933-e401-43a0-84b3-5e4bcc244ec7"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-015",
+      "group_name_ru": "Пожарный автомобиль ПМЗ на шасси ЗИС-5 с открытой кабиной",
+      "candidate_ids": [
+        "LOMO-012"
+      ],
+      "target_actual_uuids": [
+        "58c292e1-11a7-4b8b-928e-5779d1830b02"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-016",
+      "group_name_ru": "ПМЗ на шасси ЗИС-22, полугусеничная пожарная автоцистерна",
+      "candidate_ids": [
+        "LOMO-013"
+      ],
+      "target_actual_uuids": [
+        "3374bd5f-55d9-40ca-ab07-9bfd1ba01cbd"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-017",
+      "group_name_ru": "ПМЗ-5, пожарный автомобиль",
+      "candidate_ids": [
+        "LOMO-014"
+      ],
+      "target_actual_uuids": [
+        "14d9d200-63cb-4d22-8b54-c69b04afe44e"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-018",
+      "group_name_ru": "ГАЗ-АА, пожарная автоцистерна 1,5 м³",
+      "candidate_ids": [
+        "LOMO-015"
+      ],
+      "target_actual_uuids": [
+        "89a5fd57-8d17-4c83-87cc-169fdea8a632"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-019",
+      "group_name_ru": "ПЭЛ-30, пожарная электромеханическая лестница",
+      "candidate_ids": [
+        "LOMO-016"
+      ],
+      "target_actual_uuids": [
+        "4b603fcc-5893-4308-b651-9401cf2dd07b"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-020",
+      "group_name_ru": "ЗИС-11, пожарный автомобиль закрытого типа с дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-017"
+      ],
+      "target_actual_uuids": [
+        "c304d005-f707-42cb-b38a-08c99da48c75"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-021",
+      "group_name_ru": "ЛГПО на шасси ЗИС-11, съёмная пожарная механическая лестница с открытой кабиной",
+      "candidate_ids": [
+        "LOMO-018"
+      ],
+      "target_actual_uuids": [
+        "3003cdd9-8f12-42c3-86e3-358e5882b05b"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-022",
+      "group_name_ru": "ЗИС-11, пожарный автомобиль закрытого типа",
+      "candidate_ids": [
+        "LOMO-019"
+      ],
+      "target_actual_uuids": [
+        "b6089510-1940-46a3-9fff-6caf1be69b6e"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-023",
+      "group_name_ru": "ЗИС-6 ПМЗ, трёхосный пожарный автомобиль",
+      "candidate_ids": [
+        "LOMO-020"
+      ],
+      "target_actual_uuids": [
+        "04e77e8e-628c-4be0-bbbe-8e95e7cdda53"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-024",
+      "group_name_ru": "ПМЗ-8, пожарная автоцистерна с передним насосом и дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-021"
+      ],
+      "target_actual_uuids": [
+        "90158af8-88b9-40eb-8616-9947240931b6"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-025",
+      "group_name_ru": "ПМЗ-8, пожарная автоцистерна с двойной кабиной и дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-022"
+      ],
+      "target_actual_uuids": [
+        "3020f5fc-7918-4163-ac03-0be1fa98ee36"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-026",
+      "group_name_ru": "ПМЗ-11, пожарная автоцистерна полузакрытого типа",
+      "candidate_ids": [
+        "LOMO-023"
+      ],
+      "target_actual_uuids": [
+        "7ec5cf39-8a9f-46a6-8db2-08c63dff588c"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-027",
+      "group_name_ru": "ПМЗ-11, пожарная автоцистерна с двойной кабиной",
+      "candidate_ids": [
+        "LOMO-024"
+      ],
+      "target_actual_uuids": [
+        "5a13aafc-dd93-4806-b514-8e7e01a1e0be"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-028",
+      "group_name_ru": "ПМЗ-11, пожарная автоцистерна с двойной кабиной и дополнительным пожарным оборудованием",
+      "candidate_ids": [
+        "LOMO-025"
+      ],
+      "target_actual_uuids": [
+        "2315c000-621e-418e-9e04-0911ff9d06fe"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-029",
+      "group_name_ru": "КамАЗ-43114 ПНС-110, пожарная насосная станция",
+      "candidate_ids": [
+        "LOMO-026"
+      ],
+      "target_actual_uuids": [
+        "39ac8cdb-7d7e-4dca-9774-09c31d1a3d3a"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-030",
+      "group_name_ru": "МЕТЦ на шасси ЗИС-5, съёмная пожарная механическая лестница",
+      "candidate_ids": [
+        "LOMO-027"
+      ],
+      "target_actual_uuids": [
+        "4ddb3700-b5b8-471f-9265-fd3ab0be5c38"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-031",
+      "group_name_ru": "МЕТЦ на шасси ЗИС-5, съёмная пожарная механическая лестница с открытой кабиной",
+      "candidate_ids": [
+        "LOMO-028"
+      ],
+      "target_actual_uuids": [
+        "6e5a7c37-3fc8-48fd-88c2-27214d6f39ef"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-032",
+      "group_name_ru": "МЕТЦ на шасси ЗИС-11, съёмная пожарная механическая лестница",
+      "candidate_ids": [
+        "LOMO-029"
+      ],
+      "target_actual_uuids": [
+        "d14faf10-0ea7-4e38-9d83-5ba6bbc36de0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-033",
+      "group_name_ru": "МЕТЦ на шасси ЗИС-11, съёмная пожарная механическая лестница с открытой кабиной",
+      "candidate_ids": [
+        "LOMO-030"
+      ],
+      "target_actual_uuids": [
+        "c21c5a13-c692-402f-991d-77fef99e17ce"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-034",
+      "group_name_ru": "ЗИЛ-131 ПНС-110, пожарная насосная станция",
+      "candidate_ids": [
+        "LOMO-031"
+      ],
+      "target_actual_uuids": [
+        "fdf11694-166a-47d3-b3ea-e1f33bc460a0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-035",
+      "group_name_ru": "ЗИС-6, аэродромный бензозаправщик с фильтром АК, камуфляж",
+      "candidate_ids": [
+        "LOMO-032"
+      ],
+      "target_actual_uuids": [
+        "72b1f010-c631-4ed1-a1f9-b3c9dbcec7da"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-036",
+      "group_name_ru": "ЗИС-11 ЛПО, пожарная автомеханическая лестница с закрытой кабиной",
+      "candidate_ids": [
+        "LOMO-033"
+      ],
+      "target_actual_uuids": [
+        "dd839384-795b-4425-a8de-0659fadb76d6"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-037",
+      "group_name_ru": "ЛГПО на шасси ЗИС-5, съёмная пожарная механическая лестница",
+      "candidate_ids": [
+        "LOMO-034"
+      ],
+      "target_actual_uuids": [
+        "f5dcc5a0-e028-4506-b4b4-c6700dc1b1b9"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-038",
+      "group_name_ru": "ЛГПО на шасси ЗИС-11, съёмная пожарная механическая лестница",
+      "candidate_ids": [
+        "LOMO-035"
+      ],
+      "target_actual_uuids": [
+        "5db2320e-7f0b-4eea-918b-ccaf9ad762ca"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-039",
+      "group_name_ru": "ЗИС-6, пожарная автомеханическая лестница",
+      "candidate_ids": [
+        "LOMO-036"
+      ],
+      "target_actual_uuids": [
+        "07cb380d-e5fa-4a12-9629-8c784c4f6aec"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-040",
+      "group_name_ru": "ЛГПО на шасси ЗИС-5, съёмная пожарная механическая лестница с открытой кабиной",
+      "candidate_ids": [
+        "LOMO-037"
+      ],
+      "target_actual_uuids": [
+        "4f6f71db-c478-4919-8ae0-f3421920469a"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-041",
+      "group_name_ru": "МЕТЦ на шасси ЗИС-6, пожарная автомеханическая лестница",
+      "candidate_ids": [
+        "LOMO-038"
+      ],
+      "target_actual_uuids": [
+        "d16b3279-4a89-4868-a895-22734dd6a34e"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-042",
+      "group_name_ru": "ЗИС-16С, санитарный автобус",
+      "candidate_ids": [
+        "LOMO-040"
+      ],
+      "target_actual_uuids": [
+        "696f1620-348c-4511-bdcb-35e82504ed26"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-043",
+      "group_name_ru": "ЗИС-8С, санитарный автобус",
+      "candidate_ids": [
+        "LOMO-041"
+      ],
+      "target_actual_uuids": [
+        "45003cdd-c28a-48fe-b2dd-05d98b58f8a2"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-044",
+      "group_name_ru": "ЗИС-8, городской автобус, бело-зелёный",
+      "candidate_ids": [
+        "LOMO-042"
+      ],
+      "target_actual_uuids": [
+        "33397539-d39b-4d39-8054-d8b906592ea2"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-045",
+      "group_name_ru": "ГАЗ-АА, санитарный автомобиль «Тула»",
+      "candidate_ids": [
+        "LOMO-044"
+      ],
+      "target_actual_uuids": [
+        "035a6c79-20e8-4b7d-8935-d556b453ec5d"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-046",
+      "group_name_ru": "ЗИС-5, курортный автобус «Сочи»",
+      "candidate_ids": [
+        "LOMO-047"
+      ],
+      "target_actual_uuids": [
+        "a0b3ed63-45ef-40e7-a615-92c9f4464939"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-047",
+      "group_name_ru": "ЗИС-11, курортный автобус, тёмно-синий",
+      "candidate_ids": [
+        "LOMO-049"
+      ],
+      "target_actual_uuids": [
+        "22907863-61a5-42e4-b532-c44d1b45112f"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-048",
+      "group_name_ru": "ЗИС-5, лесовоз с роспуском и лесом",
+      "candidate_ids": [
+        "LOMO-050"
+      ],
+      "target_actual_uuids": [
+        "b747afa8-93b2-4928-bc31-446c8d370532"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-049",
+      "group_name_ru": "ЗИС-12, грузовик для перевозки леса",
+      "candidate_ids": [
+        "LOMO-051"
+      ],
+      "target_actual_uuids": [
+        "d67d2554-ccd9-427f-9669-b06df42d0129"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-050",
+      "group_name_ru": "ЗИС-5, лесовоз с роспуском и берёзовым лесом",
+      "candidate_ids": [
+        "LOMO-052"
+      ],
+      "target_actual_uuids": [
+        "3153048b-98f5-4474-99e8-9d5bfbef2779"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-051",
+      "group_name_ru": "ЗИС-5, лесовоз с двухосным роспуском и лесом",
+      "candidate_ids": [
+        "LOMO-053"
+      ],
+      "target_actual_uuids": [
+        "4d9ae53b-44ae-4dc3-a24e-663725a2c880"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-052",
+      "group_name_ru": "ГАЗ-АА, грузовик с открытым кузовом и лесом, серый",
+      "candidate_ids": [
+        "LOMO-054"
+      ],
+      "target_actual_uuids": [
+        "a3995cbc-f22d-44e0-b878-90572b79647b"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-053",
+      "group_name_ru": "УралЗИС-352Л, газогенераторный лесовоз с роспуском и берёзовым лесом, коричневый",
+      "candidate_ids": [
+        "LOMO-055"
+      ],
+      "target_actual_uuids": [
+        "810baa47-e0c6-4a7b-bf0e-d0c6dfa34009"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-054",
+      "group_name_ru": "ЗИС-41, газогенераторный грузовик для перевозки леса, коричневый",
+      "candidate_ids": [
+        "LOMO-056"
+      ],
+      "target_actual_uuids": [
+        "41c32832-383a-405b-b161-1377d4d61c9a"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-055",
+      "group_name_ru": "ЗИС-5В, лесовоз с двухосным роспуском и лесом",
+      "candidate_ids": [
+        "LOMO-057"
+      ],
+      "target_actual_uuids": [
+        "4779a4a8-497b-4f08-9bd5-2dee28490ed7"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-056",
+      "group_name_ru": "ЗИС-5, военный грузовик с зенитной установкой МК-4",
+      "candidate_ids": [
+        "LOMO-058"
+      ],
+      "target_actual_uuids": [
+        "8b1380cc-ae7d-4178-8df6-60865d0c3e60"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-057",
+      "group_name_ru": "ЗИС-5В, военный грузовик с тентом, камуфляж",
+      "candidate_ids": [
+        "LOMO-061"
+      ],
+      "target_actual_uuids": [
+        "b610a779-2c3f-4ca9-b4bd-c6b85772195c"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-058",
+      "group_name_ru": "ЗИС-12, фургон для перевозки мясных туш",
+      "candidate_ids": [
+        "LOMO-067"
+      ],
+      "target_actual_uuids": [
+        "fbb432a0-c990-4c12-a15c-91904d2e90c2"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-059",
+      "group_name_ru": "АМО-4, авторефрижератор ВНИХИ",
+      "candidate_ids": [
+        "LOMO-068"
+      ],
+      "target_actual_uuids": [
+        "4a346034-cad1-46dd-b2ed-a33045a582c0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-060",
+      "group_name_ru": "ЗИС-11, высокобортный грузовик «Чуйский тракт»",
+      "candidate_ids": [
+        "LOMO-069"
+      ],
+      "target_actual_uuids": [
+        "bfad9f11-215e-44cc-bb6b-2bc9a6156d2a"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-061",
+      "group_name_ru": "ЗИС-12, грузовик с удлинённым кузовом",
+      "candidate_ids": [
+        "LOMO-070"
+      ],
+      "target_actual_uuids": [
+        "f4847ad9-7be5-49d0-a4d5-81618ce07fdb"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-062",
+      "group_name_ru": "ЗИС-12, фургон",
+      "candidate_ids": [
+        "LOMO-071"
+      ],
+      "target_actual_uuids": [
+        "0559d6a4-572a-4527-a2a1-a2711b49a1e0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-063",
+      "group_name_ru": "ЗИС-6 ПМ5-6, передвижная мастерская типа Б",
+      "candidate_ids": [
+        "LOMO-073"
+      ],
+      "target_actual_uuids": [
+        "3412aa9b-993f-45ae-8f74-ae27bf14750f"
+      ],
+      "status": "REVIEW",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-064",
+      "group_name_ru": "ЗИС-41, газогенераторный грузовик",
+      "candidate_ids": [
+        "LOMO-077"
+      ],
+      "target_actual_uuids": [
+        "71ffdd0b-0670-4de0-b31f-bb844414e791"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-065",
+      "group_name_ru": "УралЗИС-21А, газогенераторный грузовик, хаки",
+      "candidate_ids": [
+        "LOMO-078"
+      ],
+      "target_actual_uuids": [
+        "4c9fb4fd-5f23-43c8-b9ae-d6f9a816e0af"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-066",
+      "group_name_ru": "ЗИЛ-131 АР-2(131)133, пожарный рукавный автомобиль, ПЧ-25 Санкт-Петербург",
+      "candidate_ids": [
+        "LOMO-079"
+      ],
+      "target_actual_uuids": [
+        "621df61e-3192-400b-b0e0-3607a2cd2cfc"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-067",
+      "group_name_ru": "ЗИЛ-131, АР-2(131)133А, ПЧ-2 Псков (основа АИСТ)",
+      "candidate_ids": [
+        "LOMO-081"
+      ],
+      "target_actual_uuids": [
+        "30495811-285d-4595-8961-f2d7c7df159e"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-068",
+      "group_name_ru": "ЗИЛ-131, АР-2(131)133А, ПЧ-2 Псков (основа Элекон)",
+      "candidate_ids": [
+        "LOMO-082"
+      ],
+      "target_actual_uuids": [
+        "a95f5d0c-5fcc-4f24-bb43-1ac24627281e"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-069",
+      "group_name_ru": "ЗИЛ-131, АР-2(131)133, ПЧ-31 Москва (основа АИСТ)",
+      "candidate_ids": [
+        "LOMO-083"
+      ],
+      "target_actual_uuids": [
+        "70275a56-8832-49f5-bccb-66ee7bf9c2e8"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-070",
+      "group_name_ru": "ЗИЛ-131, АР-2(131)133, ПЧ-31 Москва (основа Элекон)",
+      "candidate_ids": [
+        "LOMO-084"
+      ],
+      "target_actual_uuids": [
+        "a2d59de0-30e9-4206-b20e-6270be43a5be"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-071",
+      "group_name_ru": "КамАЗ-4208 АСО-20, автомобиль связи и освещения, Москва",
+      "candidate_ids": [
+        "LOMO-085"
+      ],
+      "target_actual_uuids": [
+        "ed330eea-aabe-4f31-9ba6-78114a01185c"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-072",
+      "group_name_ru": "КамАЗ-4326 АЦ-3-40, пожарная автоцистерна, Курчатов",
+      "candidate_ids": [
+        "LOMO-086"
+      ],
+      "target_actual_uuids": [
+        "07a0849e-9044-4ab9-9961-317903d9923a"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-073",
+      "group_name_ru": "ЗИС-6 с прицепной подвижной электростанцией АЭС-4",
+      "candidate_ids": [
+        "LOMO-087"
+      ],
+      "target_actual_uuids": [
+        "b1c5284b-fe3c-43c5-b2e2-681027139f19"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-074",
+      "group_name_ru": "ЗИС-6, автомобиль со звукоулавливателем",
+      "candidate_ids": [
+        "LOMO-088"
+      ],
+      "target_actual_uuids": [
+        "0c764afb-e79e-4952-81c8-c16feef2e523"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-075",
+      "group_name_ru": "ЗИС-6 ПМ5-6, передвижная мастерская типа Б, камуфляж",
+      "candidate_ids": [
+        "LOMO-092"
+      ],
+      "target_actual_uuids": [
+        "5d0d3346-9f07-4c4a-89cd-8c0824975b5f"
+      ],
+      "status": "REVIEW",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-076",
+      "group_name_ru": "ЗИС-6 с двухосным прицепом и звукоулавливателем",
+      "candidate_ids": [
+        "LOMO-093"
+      ],
+      "target_actual_uuids": [
+        "cf344c94-e0fe-4687-b4e3-15dadc5d8f41"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-077",
+      "group_name_ru": "ЗИС-6 БЗ-35, бензозаправщик",
+      "candidate_ids": [
+        "LOMO-094"
+      ],
+      "target_actual_uuids": [
+        "ff234bfc-de11-404c-a6c5-1f6cae0f8da0"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-078",
+      "group_name_ru": "Полуприцеп 9370-1 с грузом, жёлтый",
+      "candidate_ids": [
+        "LOMO-095"
+      ],
+      "target_actual_uuids": [
+        "8c9fe455-053d-4e83-8aba-01a65aacb1f5"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-079",
+      "group_name_ru": "Полуприцеп 9370-1 с кабельными барабанами, жёлтый",
+      "candidate_ids": [
+        "LOMO-096"
+      ],
+      "target_actual_uuids": [
+        "3337cd12-248f-49cf-9760-9fce73f19dbb"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-080",
+      "group_name_ru": "Полуприцеп 9370-1 с берёзовыми брёвнами",
+      "candidate_ids": [
+        "LOMO-097"
+      ],
+      "target_actual_uuids": [
+        "5c6f02aa-e0af-49b3-a609-d326fad0a552"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-081",
+      "group_name_ru": "Специальный прицеп с серым полуглиссером ПГ-117",
+      "candidate_ids": [
+        "LOMO-099"
+      ],
+      "target_actual_uuids": [
+        "34aba5f1-287e-41d5-b4f4-98b2ad667811"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-082",
+      "group_name_ru": "ЗИС-22, малый фургон «Арктика» на лыжах, оранжевый",
+      "candidate_ids": [
+        "LOMO-104"
+      ],
+      "target_actual_uuids": [
+        "a3f21e4a-b218-4fad-9b14-a0c9c884a64d"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-083",
+      "group_name_ru": "УралЗИС-355, грузовой автомобиль, коричневый",
+      "candidate_ids": [
+        "LOMO-105"
+      ],
+      "target_actual_uuids": [
+        "29fb135e-df7e-4396-bc71-28d171b9a51d"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "LOMO-FUTURE-084",
+      "group_name_ru": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый",
+      "candidate_ids": [
+        "LOMO-106"
+      ],
+      "target_actual_uuids": [
+        "d56781fc-8bee-4922-acb5-ab65d64f3b10"
+      ],
+      "status": "PLANNING_ONLY",
+      "physical_basis": "Conservative singleton: not merged with other physical configurations.",
+      "new_generation_allowed": false
+    }
+  ],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "limits": [
+    "Counts describe current conservative planning, not a proven minimum or number of calls.",
+    "Eight selected images are approved scope only; queue does not independently assert eight actual uploads.",
+    "073/092 remain separate REVIEW slots; no claim that an opaque hatch is an openable window cover."
+  ],
+  "approved_existing_media_plan_sha256": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315",
+  "authoritative_root_media_adoption_sha256": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+  "initial_mapping_v1_sealed_sha256": "cdf500c8cd978fb23233d45b85101dd67285f8488753583361b156f5487661e8"
+}

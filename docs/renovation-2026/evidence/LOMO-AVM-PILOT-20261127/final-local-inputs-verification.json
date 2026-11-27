@@ -1,0 +1,140 @@
+{
+  "schema": "LOMO_FINAL_LOCAL_INPUTS_VERIFICATION_V1",
+  "status": "PASS_ACTUAL_FROZEN_INPUTS_NO_NETWORK",
+  "final_actual_inputs_bound": true,
+  "script_sha256": "82b746e380677b2d1a96d1b57d8dd74c389a7b8c27b638d7b32f0646f73ff9b7",
+  "test_helper_sha256": "83700282717660f308c893c6af7f9789510785758e24ad08e47eab8e418bbc6c",
+  "guard_receipt_sha256": "c14ea44c3500075bcb31890d50163c9eba74b3f891af4304cde23a603cc6d1fc",
+  "network_calls": 0,
+  "production_mutations": false,
+  "actual_new_target_UUIDs": 96,
+  "actual_published_media_bindings": 8,
+  "distinct_native_originals": 5,
+  "actual_owner_19_field_readback": {
+    "status": "PASS_BOUND_ACTUAL_OWNER_19_FIELD_READBACK",
+    "unique_target_ids": 96,
+    "receipt": "owner-final96-readback.json",
+    "receipt_sha256": "987da87fa81e7becc821f88cd380ac484490a8a4978542c56696c009f15f8472",
+    "checked_fields": [
+      "manufacturer_id",
+      "name",
+      "display_name_ru",
+      "display_name_en",
+      "description_ru",
+      "description_en",
+      "brand_id",
+      "scale_id",
+      "series_id",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "colour_name",
+      "prototype_production_years",
+      "prototype_production_years_source",
+      "release_date",
+      "aliases",
+      "display_order",
+      "editorial_state"
+    ],
+    "owner_projection_sha256_independently_recomputed": "ec39d68c7f94a52f46428a5b31b86865bb31912c6dc03f2f63eb0897b739deba",
+    "independently_exposed_anonymously": false
+  },
+  "source_preservation": {
+    "status": "PASS",
+    "source_archive_sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d",
+    "source_members_recomputed": 12,
+    "source_declared_checksums_recomputed": 11,
+    "names_archive_sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+    "names_declared_checksums_recomputed": 4,
+    "untrusted_archive_scripts_executed": false
+  },
+  "logo_independent_expected_body": {
+    "status": "PASS_BOUND_NATIVE_AND_INDEPENDENT_PROCESSOR_REPRODUCTION",
+    "native_sha256": "208128333276b963c19be0e8ad1c44dec8f1b062d47892decc343656f72b80f9",
+    "expected_body_sha256": "ebe69a7377bee47edfcd08c0e734e9f2ef5c66e3740c5acbec6a821405e5a923",
+    "expected_dimensions": [
+      936,
+      613
+    ],
+    "expected_bytes": 60740,
+    "expected_proof_sha256": "c79efb8d2add0934932ef41a0455114f6711373eadb7381fefb8c3251cd05358",
+    "previous_actual_body_receipt_sha256": "8d4d67e5ed4f43e6dce1849caefcd99d34e158280bb9ddf4e336b98a7227cbc5",
+    "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44"
+  },
+  "native_master_checks": [
+    {
+      "source_original_sha256": "45b07da53e2c48e55c186c0eba1a014055f29638aefdcd25c8144f9722e03adb",
+      "bytes": 1698495,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    },
+    {
+      "source_original_sha256": "51dcffafa842735e47661ac5a298095f249ebeab789c6bdf58ddc6eeeaf0e15c",
+      "bytes": 1010157,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    },
+    {
+      "source_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "bytes": 1516779,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    },
+    {
+      "source_original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "bytes": 1472016,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    },
+    {
+      "source_original_sha256": "25a89e02d90d498b370318f80ea5341975a99b266e07eda2d9c4f7fbd305e9f8",
+      "bytes": 1444939,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "current_transformations": []
+    }
+  ],
+  "input_sha256": {
+    "production-mutation-ledger.json": "84a8d59a14c0fe62f2a701a6824bd9054b46e45c6530dc6b748ba99cba6653a3",
+    "production-mutation-ledger-at-final-verification.json": "84a8d59a14c0fe62f2a701a6824bd9054b46e45c6530dc6b748ba99cba6653a3",
+    "preflight-public-catalogue.json": "6da16e14d7a0ba192318aeee1ce667d2c9f9a29e75ca70b95052e18c685e0f81",
+    "root-final96-scope-adoption.json": "a5fcaaf9f72021172e4f2552a271e55a76c138ffd2652aaa14e3d812ca9a6bbd",
+    "publication-plan.json": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+    "owner-first12-readback.json": "33a83cd3ed15758e1c1d44d13742d73f7c6cb4e9c909a1563656ebd3de4b48aa",
+    "three-tank-combinations-physical-amendment-draft.json": "99bd304b3ed93d20d6622d90e9017efbdb12295fb6408ad2acebe4f42ddba7c0",
+    "root-final-media-visual-adoption.json": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+    "logo-independent-expected-body.json": "c79efb8d2add0934932ef41a0455114f6711373eadb7381fefb8c3251cd05358",
+    "logo-actual-public-ru-en.json": "8d4d67e5ed4f43e6dce1849caefcd99d34e158280bb9ddf4e336b98a7227cbc5",
+    "owner-final96-readback.json": "987da87fa81e7becc821f88cd380ac484490a8a4978542c56696c009f15f8472",
+    "publication-plan-batch-01.json": "c356f5cecad6b73f7fcdcd99e1617d4b4927d7f1d134447b5d394071112e17ea",
+    "publication-plan-batch-02.json": "26d65fe8fef48218199115040bfa33230eb9710b567dc505627d54f850d6e509",
+    "publication-plan-batch-03.json": "330ba77b4cda04dcb6560850628fb1d8c5109dc16bb9297069741a65a7a3a5b1",
+    "media-upload-plan.json": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315",
+    "media-proposals-final-eight.json": "e4c09de1c86d14ec0110c2baad543681d05bde5ca9964bb26d619568b3f2ca7c",
+    "root-initial-media-visual-adoption.json": "2195996bf1516b4a3203ae585780175827aa4175a0299c699c7a72e2a6d3294e"
+  }
+}

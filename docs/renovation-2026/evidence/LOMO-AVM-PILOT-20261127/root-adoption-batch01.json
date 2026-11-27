@@ -1,0 +1,35 @@
+{
+  "schema": "LOMO_AVM_ROOT_FIRST12_ADOPTION_V1",
+  "at_utc": "2026-11-27T13:07:27.345609+00:00",
+  "status": "ROOT_ADOPTED_EXACT_TWELVE_WITH_TWO_PRINTED_FACTORY_MODEL_NUMBERS",
+  "draft_filename": "priority12-field-review-draft.json",
+  "draft_sha256": "cc6e214e433055952a91a51cf33f48871edbd224ec045dccc5ca1e627f995605",
+  "approved_count": 12,
+  "root_contact_review_count": 28,
+  "article_changes": [
+    {
+      "candidate_id": "LOMO-001",
+      "before": null,
+      "after": "401",
+      "actual_printed_proof_path": "hold-research/photos/LOMO-109-primary.native",
+      "proof_sha256": "5f7ff6544ecc602ec9ed41bb816e9300cb4401ce3c57a347dccc15b8bac78d7b",
+      "root_full_photo_viewed": true,
+      "LM_or_LOMO_prefix_not_invented": true
+    },
+    {
+      "candidate_id": "LOMO-010",
+      "before": null,
+      "after": "451",
+      "actual_printed_proof_path": "hold-research/photos/LOMO-110-primary.native",
+      "proof_sha256": "065de536aeb73d8bd0281d56b9d94888e07aeec7baab23f8183f47e7d9289f7e",
+      "root_full_photo_viewed": true,
+      "LM_or_LOMO_prefix_not_invented": true
+    }
+  ],
+  "all_other_catalogue_fields_exactly_unchanged": true,
+  "no_image_approval_from_this_record": true,
+  "baseline_sha256": "6da16e14d7a0ba192318aeee1ce667d2c9f9a29e75ca70b95052e18c685e0f81",
+  "first_cohort_source_static111_checked": true,
+  "normal_owner_publication_authorised": true,
+  "generation_calls": 0
+}

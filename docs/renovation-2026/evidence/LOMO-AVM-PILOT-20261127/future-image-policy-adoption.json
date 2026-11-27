@@ -1,0 +1,41 @@
+{
+  "schema": "LOMO_AVM_FUTURE_IMAGE_EDITORIAL_POLICY_V1",
+  "at_utc": "2026-11-27T13:55:28.007549+00:00",
+  "status": "ROOT_ADOPTED_CONSERVATIVE_FUTURE_PLANNING_ONLY",
+  "policy_source": "Explicit parent/root task message approving ONLY the four independently reviewed paint-only pairs.",
+  "owner_rule": "Paint/printed graphics may differ for base_vehicle illustrations; card metadata and distinct releases stay unchanged.",
+  "root_editorial_interpretation": "Four same-visible-body/equipment paint pairs may share future planning slots; this is editorial planning, not owner authorization to generate or publish new images.",
+  "confirmed_shared_pairs": [
+    [
+      "LOMO-048",
+      "LOMO-059"
+    ],
+    [
+      "LOMO-063",
+      "LOMO-064"
+    ],
+    [
+      "LOMO-065",
+      "LOMO-091"
+    ],
+    [
+      "LOMO-089",
+      "LOMO-090"
+    ]
+  ],
+  "independent_physical_review_sha256": "a69cb834bde496977e8dee171f891f153c27ec90e23588b152d0e0bcfc2dda97",
+  "review_pairs_not_merged": [
+    [
+      "LOMO-073",
+      "LOMO-092"
+    ]
+  ],
+  "equipment_exceptions": [
+    "LOMO-073/092: actual auxiliary extinguisher differs; rejected native opaque hatches cannot be assumed identical to windows.",
+    "Different cab/body/axles/roof and fire/radar/tanker equipment remain separate."
+  ],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false,
+  "count_limit": "Conservative planning slots, not a proven minimum number of masters or generator calls."
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "LOMO_INDEPENDENT_FINAL_RECEIPT_REVIEW_V1",
+  "status": "PASS",
+  "reviewed_at_utc": "2026-11-27T14:19:25.530324+00:00",
+  "final_public_receipt_sha256": "1dbf2f26f3f4aefcf9b4f61ebcb808f8827d0afc5648b3922b206ea36a63bd09",
+  "frozen_input_ledger_sha256": "84a8d59a14c0fe62f2a701a6824bd9054b46e45c6530dc6b748ba99cba6653a3",
+  "complete_closeout_ledger_sha256": "29fccb6054b9c10ab534803a7f7f1f293aa19494d8cdc47d400a765ca0754780",
+  "final_verifier_sha256": "82b746e380677b2d1a96d1b57d8dd74c389a7b8c27b638d7b32f0646f73ff9b7",
+  "verified_new_cards": 96,
+  "actual_media_bindings": 8,
+  "distinct_native_originals": 5,
+  "new_unillustrated": 88,
+  "old_public_exact_preservation": {
+    "en": {
+      "unchanged_old_count": 2275,
+      "compared_public_fields": 19,
+      "global_total": 2371,
+      "primary_media_reference_count": 1340,
+      "old_missing_primary_ids_unchanged": 943
+    },
+    "ru": {
+      "unchanged_old_count": 2275,
+      "compared_public_fields": 19,
+      "global_total": 2371,
+      "primary_media_reference_count": 1340,
+      "old_missing_primary_ids_unchanged": 943
+    }
+  },
+  "known_makers_old16_RU_EN_exact": true,
+  "known_makers_after": 17,
+  "actual_owner19_hash_independently_recomputed": "ec39d68c7f94a52f46428a5b31b86865bb31912c6dc03f2f63eb0897b739deba",
+  "api_JSON_request_receipts_checked": 298,
+  "gallery_detail_decoded_body_checks": 16,
+  "own_logo_decoded_body_checks": 2,
+  "public_body_proofs": [
+    {
+      "candidate_id": "LOMO-010",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "cc8127a6b19ad35ff871c80c7c5a018eb5f922be2a43f2f4da2825570410dd0c",
+      "bytes": 47082
+    },
+    {
+      "candidate_id": "LOMO-010",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "dac3c9d1f9920a48c25bece36ca761a8b041ab8c07edf54c741ed18c40bb49db",
+      "bytes": 103658
+    },
+    {
+      "candidate_id": "LOMO-011",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "cc8127a6b19ad35ff871c80c7c5a018eb5f922be2a43f2f4da2825570410dd0c",
+      "bytes": 47082
+    },
+    {
+      "candidate_id": "LOMO-011",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "dac3c9d1f9920a48c25bece36ca761a8b041ab8c07edf54c741ed18c40bb49db",
+      "bytes": 103658
+    },
+    {
+      "candidate_id": "LOMO-043",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "268bf14db3578a1cb9175925e5a05601b3940c4ee1414e8cac65c87b77c093db",
+      "bytes": 24496
+    },
+    {
+      "candidate_id": "LOMO-043",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "085a7c45bf3d22c2861cbc8f5be101a1998d9123206fadf2abb0a912f9b0d6f8",
+      "bytes": 48468
+    },
+    {
+      "candidate_id": "LOMO-060",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "4562c762843fa0476169a880bec35d3149674d4dafd53a028537badcfbe36c89",
+      "bytes": 27320
+    },
+    {
+      "candidate_id": "LOMO-060",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "596e0021283cf347261afa7e3a0d9c4809c57453786c6869cdd4d1bf07ea7611",
+      "bytes": 60086
+    },
+    {
+      "candidate_id": "LOMO-066",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "4562c762843fa0476169a880bec35d3149674d4dafd53a028537badcfbe36c89",
+      "bytes": 27320
+    },
+    {
+      "candidate_id": "LOMO-066",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "596e0021283cf347261afa7e3a0d9c4809c57453786c6869cdd4d1bf07ea7611",
+      "bytes": 60086
+    },
+    {
+      "candidate_id": "LOMO-072",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "cc0bad70e3b86f9fdf929ecabde8888c1d155f26edb4039d9162561ca1713795",
+      "bytes": 21706
+    },
+    {
+      "candidate_id": "LOMO-072",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "4ab0663186d1d7401e579cee191cd53109e184912cfcea8fcab04c33ead6e778",
+      "bytes": 47764
+    },
+    {
+      "candidate_id": "LOMO-074",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "f9a21cb7f26b2977d87a8ea5e0a38f21ee0d4bda05026f695c5721a554cf9bbf",
+      "bytes": 23372
+    },
+    {
+      "candidate_id": "LOMO-074",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "734af275004107f1fe1b6cf10c3a599fd68493ea6bcb8d66d34ccf9f96052604",
+      "bytes": 50802
+    },
+    {
+      "candidate_id": "LOMO-075",
+      "variant": "gallery",
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "f9a21cb7f26b2977d87a8ea5e0a38f21ee0d4bda05026f695c5721a554cf9bbf",
+      "bytes": 23372
+    },
+    {
+      "candidate_id": "LOMO-075",
+      "variant": "detail",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "734af275004107f1fe1b6cf10c3a599fd68493ea6bcb8d66d34ccf9f96052604",
+      "bytes": 50802
+    }
+  ],
+  "no_new_generation": true,
+  "network_calls_by_this_review": 0,
+  "production_mutations": false,
+  "coverage_limits": [
+    "Review recomputes saved receipt and frozen source projections; no second HTTP run.",
+    "Owner19/source original SHA evidence remains authenticated Owner witness, not an anonymous API field.",
+    "Known maker set and public grouped listing do not prove enumeration of unknown empty private makers.",
+    "No authenticated thumbnail body check is claimed.",
+    "Paginated public snapshot is not an atomic database snapshot; no full historical catalogue completeness claim.",
+    "298 API JSON receipts and18 decoded image-body receipts are recorded separately."
+  ]
+}

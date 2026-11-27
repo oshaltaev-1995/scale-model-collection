@@ -1,0 +1,133 @@
+{
+  "schema": "LOMO_AVM_ROOT_FINAL_MEDIA_VISUAL_ADOPTION_V1",
+  "status": "SEALED_ROOT_FULL_REVIEW_ADOPTED_EXACT_EIGHT_EXISTING_ORIGINALS",
+  "at_utc": "2026-11-27T13:54:57.911984+00:00",
+  "proposal": {
+    "path": "media-proposals-final-eight.json",
+    "sha256": "e4c09de1c86d14ec0110c2baad543681d05bde5ca9964bb26d619568b3f2ca7c"
+  },
+  "initial_two_root_adoption": {
+    "path": "root-initial-media-visual-adoption.json",
+    "sha256": "2195996bf1516b4a3203ae585780175827aa4175a0299c699c7a72e2a6d3294e"
+  },
+  "publication_plan_sha256": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+  "target_candidates": 8,
+  "unique_originals": 5,
+  "rows": [
+    {
+      "candidate_id": "LOMO-010",
+      "target_actual_uuid": "93d5f762-07fd-4071-979f-71be31be03df",
+      "source_item_id": "648d6359-19bf-4977-b02f-96dbabf1db6c",
+      "source_media_id": "e4b6aec3-8c20-53f1-94d0-434667d20cc9",
+      "source_original_sha256": "45b07da53e2c48e55c186c0eba1a014055f29638aefdcd25c8144f9722e03adb",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": [
+        "Двухосный капотный пожарный автомобиль с закрытой кабиной, округлыми передними крыльями и боковой запаской.",
+        "Одинаковый крупный тип компоновки: передняя боковая скамья, цистерна с округлым верхом и выступающими боковыми ящиками, верхний стеллаж с длинными шлангами/лестницей, большая задняя рукавная катушка.",
+        "Полные передний и задний ракурсы Lm-451 и Lm-452 показывают одинаковую основную кабину, цистерну, скамью, заднюю катушку и расположение крупных ящиков."
+      ],
+      "scope_limits": [
+        "Ранее зарегистрированное имя источника — ЗиС-5 ПМЗ-2; оно сохранено и не исправляется на старой карточке. Новая подпись ПМЗ-3 не выводится из этого имени автоматически.",
+        "Roof-front circular spotlight is present on the actual miniature but not depicted in native; exact auxiliary lighting fit is not promised by this proposed base illustration.",
+        "На Lm-452 имеются дополнительный белый верхний элемент лестницы и вертикальное боковое приспособление ДПО; полного точного комплекта ДПО native не обещает.",
+        "Деревянное исполнение верхней лестницы native и исполнение верхнего набора инструментов миниатюры различаются; base_vehicle не заявляет точного материала/полного инструментального комплекта.",
+        "Скрытый задний насос, точная ёмкость, двигатель, год и полная модификационная идентичность не доказаны одним изображением; новых фактов карточкам не добавляется."
+      ]
+    },
+    {
+      "candidate_id": "LOMO-011",
+      "target_actual_uuid": "20c2e13a-7412-4606-aac1-8f45921354cd",
+      "source_item_id": "648d6359-19bf-4977-b02f-96dbabf1db6c",
+      "source_media_id": "e4b6aec3-8c20-53f1-94d0-434667d20cc9",
+      "source_original_sha256": "45b07da53e2c48e55c186c0eba1a014055f29638aefdcd25c8144f9722e03adb",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": [
+        "Двухосный капотный пожарный автомобиль с закрытой кабиной, округлыми передними крыльями и боковой запаской.",
+        "Одинаковый крупный тип компоновки: передняя боковая скамья, цистерна с округлым верхом и выступающими боковыми ящиками, верхний стеллаж с длинными шлангами/лестницей, большая задняя рукавная катушка.",
+        "Полные передний и задний ракурсы Lm-451 и Lm-452 показывают одинаковую основную кабину, цистерну, скамью, заднюю катушку и расположение крупных ящиков."
+      ],
+      "scope_limits": [
+        "Ранее зарегистрированное имя источника — ЗиС-5 ПМЗ-2; оно сохранено и не исправляется на старой карточке. Новая подпись ПМЗ-3 не выводится из этого имени автоматически.",
+        "Roof-front circular spotlight is present on the actual miniature but not depicted in native; exact auxiliary lighting fit is not promised by this proposed base illustration.",
+        "На Lm-452 имеются дополнительный белый верхний элемент лестницы и вертикальное боковое приспособление ДПО; полного точного комплекта ДПО native не обещает.",
+        "Деревянное исполнение верхней лестницы native и исполнение верхнего набора инструментов миниатюры различаются; base_vehicle не заявляет точного материала/полного инструментального комплекта.",
+        "Скрытый задний насос, точная ёмкость, двигатель, год и полная модификационная идентичность не доказаны одним изображением; новых фактов карточкам не добавляется."
+      ]
+    },
+    {
+      "candidate_id": "LOMO-043",
+      "target_actual_uuid": "68c39510-6e45-43fe-9616-1edc4b1c2d11",
+      "source_item_id": "0091015b-1a86-41a5-a13a-9921ec128465",
+      "source_media_id": "a265e859-d053-50f6-a6bd-8297dfd6c1c0",
+      "source_original_sha256": "51dcffafa842735e47661ac5a298095f249ebeab789c6bdf58ddc6eeeaf0e15c",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": [
+        "Двухосный капотный автобус, округлые передние крылья и отдельные круглые фары.",
+        "Передняя пассажирская дверь и четыре следующих боковых окна, высокий цельный автобусный кузов."
+      ],
+      "scope_limits": [
+        "Разделение переднего стекла и материал остекления миниатюры не заявляются как точное изображение исполнения.",
+        "Окраска, маршрутная табличка и полиграфия не обещаются.",
+        "Файл является ранее зарегистрированным нормализованным PNG; в этой задаче не изменялся и не создавался из WebP."
+      ]
+    },
+    {
+      "candidate_id": "LOMO-060",
+      "target_actual_uuid": "ddd35f35-d992-432b-b923-ebb66a8c51da",
+      "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+      "source_media_id": "041d5c86-1062-5b22-99e0-656103660ae1",
+      "source_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": "Обычный ЗИС-5В с плоскими угловатыми крыльями, двумя фарами, закрытой военной кабиной, двумя осями и открытым деревянным бортом. Основная видимая конфигурация native соответствует фактической миниатюре.",
+      "scope_limits": "Нет утверждения точного исполнения досок/петель/пластикового остекления миниатюры."
+    },
+    {
+      "candidate_id": "LOMO-066",
+      "target_actual_uuid": "9f629d88-2f48-495c-ba57-cc283372c36a",
+      "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+      "source_media_id": "041d5c86-1062-5b22-99e0-656103660ae1",
+      "source_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": "Та же базовая конфигурация ЗИС-5В с плоскими крыльями и открытым бортом; на фактическом изделии есть груз и фигура, а native показывает пустой грузовик.",
+      "scope_limits": "Предлагается только generic base_vehicle; груз, фигура, оформление подставки и сюжет «Дороги жизни» не изображаются. Нужно явное редакторское принятие root такого ограничения."
+    },
+    {
+      "candidate_id": "LOMO-072",
+      "target_actual_uuid": "0a6c9b6f-8c65-4d28-8432-9cebc8ce8e57",
+      "source_item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+      "source_media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+      "source_original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": "Двухосный ЗИС-5 с округлыми крыльями, обычной кабиной и деревянной платформой под высоким тентом. Native показывает такую же крупную конфигурацию реального мягкого тента.",
+      "scope_limits": "Старый source зарегистрирован как ЗиС-5А, target как ЗИС-5. Явной маркировки5А в PNG нет; скрытые особенности рамы/индекса не доказаны. Иллюстрация не копирует условный жёсткий пластиковый тент миниатюры. Только root может принять base_vehicle сопоставление."
+    },
+    {
+      "candidate_id": "LOMO-074",
+      "target_actual_uuid": "8607248e-0dff-4120-9905-2ea376c98d5c",
+      "source_item_id": "9821d437-d583-4970-975b-cc8ea5617f56",
+      "source_media_id": "d19f3b21-e1a7-5b5e-ae4f-9c700bbf1606",
+      "source_original_sha256": "25a89e02d90d498b370318f80ea5341975a99b266e07eda2d9c4f7fbd305e9f8",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": "Двухосный обычный ЗИС-5 с округлыми крыльями, закрытой кабиной и открытым деревянным кузовом. Native имеет ту же базовую архитектуру.",
+      "scope_limits": "Фактические бочки/зимняя подставка и надпись «Отстоим город Ленина» не изображаются; требуется root принятие generic base_vehicle без полного коллекционного сюжета."
+    },
+    {
+      "candidate_id": "LOMO-075",
+      "target_actual_uuid": "4fd9f10d-42f3-4128-81bb-1f8150d31ca7",
+      "source_item_id": "9821d437-d583-4970-975b-cc8ea5617f56",
+      "source_media_id": "d19f3b21-e1a7-5b5e-ae4f-9c700bbf1606",
+      "source_original_sha256": "25a89e02d90d498b370318f80ea5341975a99b266e07eda2d9c4f7fbd305e9f8",
+      "root_FULL_native_and_actual_source_photos_reviewed": true,
+      "physical_QA": "Обычный ЗИС-5 с округлыми крыльями, двумя осями и деревянным открытым бортом; та же основная конфигурация native.",
+      "scope_limits": "Груз, подставка и точное цветовое исполнение не изображаются; factual metadata карточки сохраняются."
+    }
+  ],
+  "rejected_current_media": {
+    "LOMO-073": "Native H903 opaque hatches differ from actual glazed windows; cover identity unproved.",
+    "LOMO-092": "Same unresolved hatch/window difference and additional tall cab-side extinguisher.",
+    "LOMO-105": "H230 lacks actual ribbed cab panels and fender marker lamps; unknown short black bed-front object not identified as gas generator."
+  },
+  "finite_search_limits": "78 relevant source rows /75 retained exact native source rows /70 unique PNG hashes; no exhaustive pairwise 96x1332 claim.",
+  "generation_calls": 0,
+  "new_transformations": false
+}

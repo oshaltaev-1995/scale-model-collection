@@ -1,0 +1,65 @@
+{
+  "schema": "LOMO_AVM_ROOT_FINAL96_SCOPE_ADOPTION_V1",
+  "at_utc": "2026-11-27T13:32:34.838788+00:00",
+  "status": "ROOT_EXACT_ALL_FIELDS_ADOPTED_AFTER_INDEPENDENT_RECONSTRUCTION",
+  "approved_count": 96,
+  "already_published": 12,
+  "additional_CREATE": 84,
+  "combined_proposal_sha256": "2ce67f79ec9cc15b0c3f88fd46a2b2a996f4ab00bf5bcebd9cf845814e572962",
+  "normal85_draft_sha256": "18a488881dc5170f14c98317867dc7591d181b714b73a21a492b1836f841afba",
+  "rescued15_draft_sha256": "6f2c1abdbf5fa52b935706d107d9a7215c79e98b5702ea4f3d0175c7b99feb49",
+  "additional_live_MKPO_draft_sha256": "23d78c6a0d57ac81634ab036e8a1231bb6ab0addcb08f150226e8a46e8bbe9b6",
+  "tank_amendment_sha256": "99bd304b3ed93d20d6622d90e9017efbdb12295fb6408ad2acebe4f42ddba7c0",
+  "immutable_first12_plan_sha256": "c356f5cecad6b73f7fcdcd99e1617d4b4927d7f1d134447b5d394071112e17ea",
+  "first12_actual_owner_readback_sha256": "33a83cd3ed15758e1c1d44d13742d73f7c6cb4e9c909a1563656ebd3de4b48aa",
+  "first12_fields_and_UUIDs_unchanged": true,
+  "colour_source_observation_merges": {
+    "LOMO-045": "LOMO-047",
+    "LOMO-046": "LOMO-047",
+    "LOMO-098": "LOMO-097"
+  },
+  "neutral_colour_anchors": [
+    "LOMO-047",
+    "LOMO-097"
+  ],
+  "three_tank_public_titles_narrowed": [
+    "LOMO-006",
+    "LOMO-089",
+    "LOMO-090"
+  ],
+  "additional_discovered_concrete_release": "LIVE-MKPO-ZIS5",
+  "original039_staffbus_second_identity": "HOLD_WITH_POSSIBLE_LOMO048_MATCH_NO_NEW_STAFF_ITEM",
+  "original_four_HOLD_source_ids": [
+    "LOMO-039",
+    "LOMO-062",
+    "LOMO-076",
+    "LOMO-107"
+  ],
+  "outside_road_scope_ids": [
+    "LOMO-100",
+    "LOMO-101",
+    "LOMO-102",
+    "LOMO-103"
+  ],
+  "no_second_alias_source_ids": [
+    "LOMO-080",
+    "LOMO-108",
+    "LOMO-109",
+    "LOMO-110",
+    "LOMO-111"
+  ],
+  "actual_printed_factory_article_values": [
+    "401",
+    "451",
+    "097",
+    "080"
+  ],
+  "other_article_fields_null": 92,
+  "independent_root_reconstruction": "Rebuilt fields from normal85 minus four entries +rescued15 minus098 +oneLIVE. Exact three tanker title changes +two neutral colour anchors +consistent canonical/descriptions independently compared across all96 fields. All other source facts unchanged.",
+  "root_visual_review": "All3priority+5remaining contacts andbothHOLDcontactgrids personally viewed, selectedFULLsource/nativephotos includingactualMKPO/printed401451097080. Detailed full inspections additionally delegated to source/media/independent agents.",
+  "colour_identity_policy": "Dedicated documentary model-number releases retained; no forced colour-only merge where independent base identity is supported. Same660/2852 hardware with unestablished separate factory base identity consolidated while retaining every observation.",
+  "documentary_catalogue_limit": "Collector transcription labelled official2010catalogue; direct page468, search-capture evidence only. Not an obtained primary factory PDF or full historical completeness proof.",
+  "new_generation_allowed": false,
+  "code_deployment": false,
+  "direct_database_mutation": false
+}

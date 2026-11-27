@@ -1,0 +1,51 @@
+{
+  "schema": "LOMO_AVM_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-27T13:55:28.007549+00:00",
+  "checks": {
+    "sealed_plan_96": true,
+    "actual_published_item_UUIDs_96": true,
+    "selected_targets_8_unique_native_5": true,
+    "gap_cards_88_unique_UUIDs": true,
+    "exact_partition_8_plus_88_equals_96": true,
+    "future_slots_84_equals_82_planning_plus_2_review": true,
+    "four_shared_pairs_only": true,
+    "all_88_factual_photo_hashes_verified": true,
+    "selected_5_native_sha256_verified": true,
+    "no_new_generation_permission": true,
+    "authoritative_root_scope_matches_all8_targets_sources_SHA_and_paths": true
+  },
+  "counts": {
+    "published_cards": 96,
+    "selected_existing_media_targets": 8,
+    "selected_unique_native_originals": 5,
+    "gap_cards": 88,
+    "conservative_future_slots": 84,
+    "planning_slots": 82,
+    "review_slots": 2,
+    "shared_groups": 4,
+    "singleton_groups": 80
+  },
+  "pins": {
+    "publication-plan.json": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+    "media-proposals-final-eight.json": "e4c09de1c86d14ec0110c2baad543681d05bde5ca9964bb26d619568b3f2ca7c",
+    "image-needed-queue.csv": "1815fd94499209f78d0247070426870c83f0eacdaa1c2509f9b8b71d57bb754f",
+    "future-image-group-mapping.json": "9aa2434ce6fd0eff7d7f014af52ecf15a3cfbf1e96db972e795d2d2c99ca5963",
+    "future-image-policy-adoption.json": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+    "future-image-groups-independent-review.json": "a69cb834bde496977e8dee171f891f153c27ec90e23588b152d0e0bcfc2dda97",
+    "media-upload-plan.json": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315",
+    "root-final-media-visual-adoption.json": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+    "existing-media-audit-final.json": "0bf891f2412bd5e44d0b42250d6cfd5a927cfd288f58e6f75e470f70ccffb2db"
+  },
+  "UUID_source_ledger_sha256_at_queue_creation": "b5475b72f01192bb1c0211338eb8d3283a48a3b23f200ce4f2bcb413d0edd079",
+  "chronology_note": "Ledger was read for actual created/published UUIDs. Media upload completion is separately verified by root later; no snapshot is claimed frozen here.",
+  "generation_calls": 0,
+  "production_mutations": false,
+  "prior_scope_only_versions_preserved": {
+    "image-needed-queue-v1-sealed.csv": "1815fd94499209f78d0247070426870c83f0eacdaa1c2509f9b8b71d57bb754f",
+    "future-image-group-mapping-v1-sealed.json": "cdf500c8cd978fb23233d45b85101dd67285f8488753583361b156f5487661e8",
+    "image-needed-queue-validation-v1-sealed.json": "9b884cd6c0907d94c7ab4b09dec7bbbfd02b4b9b8af321e34561c95a8f75b58c",
+    "future-image-policy-adoption-v1-sealed.json": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+    "existing-media-audit-final-v1-sealed.json": "877e616e710f3dd06a9bd0478e0f57271bbc85933758e6d71778419781faf55e"
+  }
+}

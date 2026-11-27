@@ -1,0 +1,71 @@
+{
+  "schema": "LOMO_AVM_ACTUAL_PUBLIC_SHARED_RU_LOGO_RU_EN_V1",
+  "at_utc": "2026-11-27T12:58:08.476265+00:00",
+  "status": "PASS_ACTUAL_BOTH_LOCALES_EXACT_INDEPENDENT_EXPECTED_BODY",
+  "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+  "independent_expected_receipt_sha256": "c79efb8d2add0934932ef41a0455114f6711373eadb7381fefb8c3251cd05358",
+  "source_original_sha256": "208128333276b963c19be0e8ad1c44dec8f1b062d47892decc343656f72b80f9",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "rows": [
+    {
+      "locale": "ru",
+      "captured_at_utc": "2026-11-27T12:58:04.545126+00:00",
+      "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "manufacturer_name": "ЛОМО / ЛОМО-АВМ",
+      "display_name": "ЛОМО / ЛОМО-АВМ",
+      "item_count_at_capture": 0,
+      "metadata_sha256": "0f735f01f94d96a007a278ff23aa778e3d730450b254f1bf552f30860e5a0130",
+      "body_http_status": 200,
+      "format": "WEBP",
+      "dimensions": [
+        936,
+        613
+      ],
+      "byte_size": 60740,
+      "sha256": "ebe69a7377bee47edfcd08c0e734e9f2ef5c66e3740c5acbec6a821405e5a923",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "equals_independent_expected_body": true,
+      "signed_url_persisted": false
+    },
+    {
+      "locale": "en",
+      "captured_at_utc": "2026-11-27T12:58:07.297692+00:00",
+      "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "manufacturer_name": "LOMO / LOMO-AVM",
+      "display_name": "LOMO / LOMO-AVM",
+      "item_count_at_capture": 0,
+      "metadata_sha256": "622d8584a6c2a75b841c578ab017d7c3adf13141e70e808ac72fd3f2a5e738a0",
+      "body_http_status": 200,
+      "format": "WEBP",
+      "dimensions": [
+        936,
+        613
+      ],
+      "byte_size": 60740,
+      "sha256": "ebe69a7377bee47edfcd08c0e734e9f2ef5c66e3740c5acbec6a821405e5a923",
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "equals_independent_expected_body": true,
+      "signed_url_persisted": false
+    }
+  ],
+  "shared_RU_source_both_locales": true,
+  "EN_native_preserved_not_uploaded": true,
+  "source_own_provenance": "Owner supplied existing generated RU/EN logos; no new generation in this task.",
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "public_image_files_saved": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

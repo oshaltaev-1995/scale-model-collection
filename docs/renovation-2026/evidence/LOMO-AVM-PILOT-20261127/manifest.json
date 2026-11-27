@@ -1,0 +1,273 @@
+{
+  "schema": "LOMO_BOUNDED_TEXT_PACKET_MANIFEST_V1",
+  "at_utc": "2026-11-27T14:20:07.936699+00:00",
+  "files": [
+    {
+      "path": "LOMO_AVM_HOLD_AND_NO_SECOND_CARD_DECISIONS.csv",
+      "sha256": "6bf27615c841f7a5d86e53229b62c81ab309b8c9fb22dac426fbb9ad1fbed4bc",
+      "bytes": 6977
+    },
+    {
+      "path": "LOMO_AVM_IMAGE_DONOR_MATRIX.csv",
+      "sha256": "4b8e8d64854f1fb1eec40fb02a1cc661844cc2d96fdb69cc6ec8a89226e622f6",
+      "bytes": 23495
+    },
+    {
+      "path": "LOMO_AVM_IMPORT_GAP_REPORT.md",
+      "sha256": "16fd17654776d968c24398ea6e6d8e63e6dabd151fef3469da927d7e7c7799b2",
+      "bytes": 5800
+    },
+    {
+      "path": "LOMO_AVM_MATCH_MATRIX.csv",
+      "sha256": "7b39d749ea979c8e70d05adfbdb41991153eb972fd968371e3957dcc0212f64f",
+      "bytes": 56052
+    },
+    {
+      "path": "README.md",
+      "sha256": "9990ba98b783dfdde2c7f177851e64ae8f692ac5ff975004519d0af33f10a2d9",
+      "bytes": 3463
+    },
+    {
+      "path": "effective96-catalogue-and-actual-UUIDs.json",
+      "sha256": "b18f671c8dea551e18defe29f5d9374e666be2bc630f654272b52b2c0adb06ef",
+      "bytes": 242473
+    },
+    {
+      "path": "existing-media-audit-final.json",
+      "sha256": "0bf891f2412bd5e44d0b42250d6cfd5a927cfd288f58e6f75e470f70ccffb2db",
+      "bytes": 76377
+    },
+    {
+      "path": "final-browser-ru-en-render-check.json",
+      "sha256": "0bb7ceff2dc827933d51c0ab2e6d80690305ae354346031ff0d3364e25ea7687",
+      "bytes": 1129
+    },
+    {
+      "path": "final-local-inputs-verification.json",
+      "sha256": "8406f0d9b9e73244bfebbf02633844d92d33c40aa247f9ed59c185597ede1415",
+      "bytes": 5900
+    },
+    {
+      "path": "future-image-group-mapping.json",
+      "sha256": "9aa2434ce6fd0eff7d7f014af52ecf15a3cfbf1e96db972e795d2d2c99ca5963",
+      "bytes": 42226
+    },
+    {
+      "path": "future-image-groups-independent-review.json",
+      "sha256": "a69cb834bde496977e8dee171f891f153c27ec90e23588b152d0e0bcfc2dda97",
+      "bytes": 17613
+    },
+    {
+      "path": "future-image-policy-adoption.json",
+      "sha256": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+      "bytes": 1498
+    },
+    {
+      "path": "image-needed-queue-validation.json",
+      "sha256": "ef405f60555dcf17cfae4bcb54d48ff3a95d830c4e1c8e5aa695d0f17bf74c64",
+      "bytes": 2903
+    },
+    {
+      "path": "image-needed-queue.csv",
+      "sha256": "de0f708f40304fc7b24b9e244f91269f464741a31fbe9288959b715ed367a122",
+      "bytes": 64164
+    },
+    {
+      "path": "independent-final-receipt-review.json",
+      "sha256": "7c3e3bb2eb7ff942975b81495c8f424a65f01e3969375c934f1833394e540c82",
+      "bytes": 5942
+    },
+    {
+      "path": "logo-actual-public-ru-en.json",
+      "sha256": "8d4d67e5ed4f43e6dce1849caefcd99d34e158280bb9ddf4e336b98a7227cbc5",
+      "bytes": 2548
+    },
+    {
+      "path": "logo-independent-expected-body.json",
+      "sha256": "c79efb8d2add0934932ef41a0455114f6711373eadb7381fefb8c3251cd05358",
+      "bytes": 1627
+    },
+    {
+      "path": "normal076-bounded-missing-photo-audit.json",
+      "sha256": "bfdc8f5efe3245df734a049e1580270bc744b286a3c246c047b6ef687ddc0a4b",
+      "bytes": 1155
+    },
+    {
+      "path": "normal85-independent-semantic-review.json",
+      "sha256": "2c2ad02cf8a7a99c6a830d7a921d72618a255efd3cbfde92069a1f387b82001d",
+      "bytes": 3362
+    },
+    {
+      "path": "normal85-local-field-preflight.json",
+      "sha256": "46752273918aac63f2c29a5cb7d11901b5269a6e8c26c13429c6e27cc2e50544",
+      "bytes": 1087
+    },
+    {
+      "path": "original-local-proof-pins.json",
+      "sha256": "8b97c5a17fe39c15dd3746452399b52ee9df6d0f050e37280baff787f2182f56",
+      "bytes": 3926
+    },
+    {
+      "path": "owner-final96-readback.json",
+      "sha256": "987da87fa81e7becc821f88cd380ac484490a8a4978542c56696c009f15f8472",
+      "bytes": 5996
+    },
+    {
+      "path": "production-media-receipts-delegated.json",
+      "sha256": "6f7a27749f07c1f1ad053af755305db1b16236e2496f17fee114dd283269c955",
+      "bytes": 4476
+    },
+    {
+      "path": "production-media-receipts-root.json",
+      "sha256": "326e90d554f32486870de9ef813effe9feb3e33729ef77f798481b7b3b13c35f",
+      "bytes": 5456
+    },
+    {
+      "path": "production-public-scope-summary.json",
+      "sha256": "7797ad4d3d81fa53561cf4c818b09eb3c35ce9c7d21336d424013ac914a40020",
+      "bytes": 15880
+    },
+    {
+      "path": "queue-independent-review.json",
+      "sha256": "ce712a2b34026b682bf8bc5d2389a07ecf3de20971097926dd94a59afdb18722",
+      "bytes": 5057
+    },
+    {
+      "path": "reviewed-script-copies/build-source-reconciliation.py",
+      "sha256": "d0410ffc5d2f97515f6d238dca376ae7ed10917ce8370883f66fa821fd91902d",
+      "bytes": 16043
+    },
+    {
+      "path": "reviewed-script-copies/test_verify_public_result_offline.py",
+      "sha256": "83700282717660f308c893c6af7f9789510785758e24ad08e47eab8e418bbc6c",
+      "bytes": 11099
+    },
+    {
+      "path": "reviewed-script-copies/verify_public_result.py",
+      "sha256": "82b746e380677b2d1a96d1b57d8dd74c389a7b8c27b638d7b32f0646f73ff9b7",
+      "bytes": 54282
+    },
+    {
+      "path": "root-adoption-batch01.json",
+      "sha256": "4255a4f8dff8a066b32c61a8410ea107e554e6b5696101e0b2f5b4e613ce6a8e",
+      "bytes": 1416
+    },
+    {
+      "path": "root-final-image-queue-adoption.json",
+      "sha256": "4044e35f9432df02ae291bd89b7a796bdf0a085dbbc5953e63d02b74e895b81b",
+      "bytes": 2334
+    },
+    {
+      "path": "root-final-media-visual-adoption.json",
+      "sha256": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+      "bytes": 13268
+    },
+    {
+      "path": "root-final96-scope-adoption.json",
+      "sha256": "a5fcaaf9f72021172e4f2552a271e55a76c138ffd2652aaa14e3d812ca9a6bbd",
+      "bytes": 3051
+    },
+    {
+      "path": "root-initial-media-visual-adoption.json",
+      "sha256": "046362990b8591b6564edbb27b98024125e7e40bdbbbc2b32f5d75931d30564c",
+      "bytes": 9707
+    },
+    {
+      "path": "root-scope96-adoption-receipt.json",
+      "sha256": "eee97b25296773ad24318813278bb032718e5ed8b68c9e35c2f1e26452ca0acd",
+      "bytes": 2588
+    },
+    {
+      "path": "root-work-contract.json",
+      "sha256": "425d0d32b71a5a6d79520b25c0d42c2d8bebf505d973ad6de40a3cebb96514cb",
+      "bytes": 2613
+    },
+    {
+      "path": "source-output-validation.json",
+      "sha256": "ac1d1cfc0a3269f1fff1a7260adacbe0ec603d6183be3f6ba11fe1d2f6fb245b",
+      "bytes": 6493
+    },
+    {
+      "path": "source-relational-xlsx-validation.json",
+      "sha256": "0124c6c3e590c67adc2230d35bfab11d0b3cff1e896e1dacda6896596bf0e6a7",
+      "bytes": 9369
+    },
+    {
+      "path": "source111-disposition-crosswalk.json",
+      "sha256": "e90c7897715072abb23ad1f354c86b3663b8d14f794a9de8792f7ed1ff1ac834",
+      "bytes": 159638
+    },
+    {
+      "path": "three-tank-combinations-physical-amendment-draft.json",
+      "sha256": "99bd304b3ed93d20d6622d90e9017efbdb12295fb6408ad2acebe4f42ddba7c0",
+      "bytes": 14026
+    },
+    {
+      "path": "verifier-final-independent-review.json",
+      "sha256": "5c8066a9c5ee9eabad64198998fe8ca2094d64f127437b2b6a28d600faea18e9",
+      "bytes": 1773
+    },
+    {
+      "path": "verifier-offline-guards.json",
+      "sha256": "c14ea44c3500075bcb31890d50163c9eba74b3f891af4304cde23a603cc6d1fc",
+      "bytes": 6123
+    }
+  ],
+  "report": {
+    "path": "docs/renovation-2026/reports/2026-11-27-LOMO-AVM-PRODUCTION-IMPORT.md",
+    "sha256": "3de3e13db5560583b0ab0ca0eb35dcf883ff93019f1e36918d4631882c14909a",
+    "bytes": 5830
+  },
+  "original_final_public_receipt_sha256": "1dbf2f26f3f4aefcf9b4f61ebcb808f8827d0afc5648b3922b206ea36a63bd09",
+  "original_complete_ledger_sha256": "29fccb6054b9c10ab534803a7f7f1f293aa19494d8cdc47d400a765ca0754780",
+  "original_frozen_ledger_sha256": "84a8d59a14c0fe62f2a701a6824bd9054b46e45c6530dc6b748ba99cba6653a3",
+  "builder_sha256": "3efddd4576e189700155e5fb5c5482b1366f503790688f62bc86ca10c8449f9e",
+  "binary_files_included": false,
+  "full_global_census_included": false,
+  "signed_URLs_included": false,
+  "scope_cards96": 96,
+  "media_count": 8,
+  "unique_originals": 5,
+  "gap_cards": 88,
+  "future_tasks": 84,
+  "root_review_clarification": {
+    "scope": "Report future-queue wording only; source and production facts unchanged.",
+    "reason": "Two REVIEW groups do not promise that an existing donor can be reused.",
+    "original_builder_report_sha256": "57b6724a058cc0f5b8311adaa0deb3fc3bc080b8ad9c9b4dbf8d730da1478812",
+    "original_builder_manifest_sha256": "be3d6a11084b76acbfcaabd5de4197ee0bd04619e4dbf799335fb787ec117e2e",
+    "line_ending_normalization": {
+      "reason": "Git normalizes these text CSV files from CRLF to LF; manifest must describe committed bytes. Parsed CSV values and original ignored source outputs remain unchanged.",
+      "files": [
+        {
+          "path": "LOMO_AVM_HOLD_AND_NO_SECOND_CARD_DECISIONS.csv",
+          "original_curated_sha256": "4a43cd3a862e799e3117b4704901549f79f8ca05903026575e3f8efea13edc63",
+          "original_bytes": 6994,
+          "LF_git_bytes_sha256": "6bf27615c841f7a5d86e53229b62c81ab309b8c9fb22dac426fbb9ad1fbed4bc",
+          "LF_git_bytes": 6977
+        },
+        {
+          "path": "LOMO_AVM_IMAGE_DONOR_MATRIX.csv",
+          "original_curated_sha256": "c9947016897ce0c15a2ddddffa4990c9a2802da926b2130c76e589f2a4dc81ea",
+          "original_bytes": 23592,
+          "LF_git_bytes_sha256": "4b8e8d64854f1fb1eec40fb02a1cc661844cc2d96fdb69cc6ec8a89226e622f6",
+          "LF_git_bytes": 23495
+        },
+        {
+          "path": "LOMO_AVM_MATCH_MATRIX.csv",
+          "original_curated_sha256": "bc8c519eacef9804635b84170f4c1ae8f4030da67d74d906d183e5197bc7476b",
+          "original_bytes": 56211,
+          "LF_git_bytes_sha256": "7b39d749ea979c8e70d05adfbdb41991153eb972fd968371e3957dcc0212f64f",
+          "LF_git_bytes": 56052
+        },
+        {
+          "path": "image-needed-queue.csv",
+          "original_curated_sha256": "1815fd94499209f78d0247070426870c83f0eacdaa1c2509f9b8b71d57bb754f",
+          "original_bytes": 64253,
+          "LF_git_bytes_sha256": "de0f708f40304fc7b24b9e244f91269f464741a31fbe9288959b715ed367a122",
+          "LF_git_bytes": 64164
+        }
+      ],
+      "previous_manifest_sha256": "25407e195ed395e048a852b64efcf53ef86b6ad1d633357b60005c402ed3cfb4"
+    }
+  }
+}

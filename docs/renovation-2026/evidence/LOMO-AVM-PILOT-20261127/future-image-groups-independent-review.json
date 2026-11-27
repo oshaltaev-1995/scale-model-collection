@@ -1,0 +1,325 @@
+{
+  "schema": "LOMO_FIVE_PAINT_CAMOUFLAGE_PAIRS_INDEPENDENT_FULL_PHOTO_REVIEW_V1",
+  "status": "PASS_BOUNDED_VISUAL_REVIEW_4_PAIRS_ACCEPT_1_EQUIPMENT_REVIEW",
+  "at_utc": "2026-11-27T13:35:43.704110+00:00",
+  "scope": "Only these5pairs; existing saved exact native photos, no newnetwork, no publication/plan/queue/ledger mutation.",
+  "source_selection_sha256": "ae534cb6f0d5b8f43e7f851ae0e0048a2819a1abe28baa1ed04c7b5778212cc0",
+  "FULL_personally_viewed_photos21": 21,
+  "rows": [
+    {
+      "candidate_ids": [
+        "LOMO-048",
+        "LOMO-059"
+      ],
+      "decision": "ACCEPT_SAME_VISIBLE_BODY_EQUIPMENT_FOR_FUTURE_BASE_VEHICLE_ILLUSTRATION",
+      "physical_basis": "Same two-axle staffbus; same flat roof, split front windshield, three side-window positions, rear two-window panel, door outlines, rear underbody spare and wheels. No extra beacon or outside equipment visible. Paint/camouflage differs.",
+      "sources": [
+        {
+          "candidate_id": "LOMO-048",
+          "source_code_raw": "LM-676",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-5-avtobus-shtabnoy-voennyy-10239",
+          "actual_html_sha256": "e7d077905584b4455e23cc71486b1f9c15fc8ce6f268d5f897acfc67fe878b0f",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-b1dc7ff4cba0eaaa-photo-1.native",
+              "sha256": "4c506995d142175b61d0c6865052eb50172ab064e85cb0601b9faf00e0ec93b0",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-5-avtobus-shtabnoy-voennyy-10239.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-b1dc7ff4cba0eaaa-photo-2.native",
+              "sha256": "8dce90d17f0f291ef772dbb630d9d9f5a7327bf54ec81dea9926c61b595aea57",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-5-avtobus-shtabnoy-voennyy-10239-2.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        },
+        {
+          "candidate_id": "LOMO-059",
+          "source_code_raw": "LM-676-01",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-5-avtobus-shtabnoy-voennyy-kamuflirovannyy-9996",
+          "actual_html_sha256": "805ab3e305940457b607ecf36499da05aca9a7068b761a986bdc7ef9cfc1c855",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-33f62410bfff2d28-photo-1.native",
+              "sha256": "fedc2bfaf4b4519defb4a139a9200346f129beb26c3f9d4ba44996548f1fc534",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-5-avtobus-shtabnoy-voennyy-kamuflirovannyy-9996.jpg?1792aa7fc5f77f5777b1a66e0da3b67a",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-33f62410bfff2d28-photo-2.native",
+              "sha256": "cdee7514fb2c737eb12185981fed62f45ca846a230ad5e75f05fce645362d801",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-5-avtobus-shtabnoy-voennyy-kamuflirovannyy-9996-2.jpg?1792aa7fc5f77f5777b1a66e0da3b67a",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        }
+      ],
+      "independent_factory_cards_NOT_merged": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "LOMO-063",
+        "LOMO-064"
+      ],
+      "decision": "ACCEPT_SAME_VISIBLE_BODY_EQUIPMENT_FOR_FUTURE_BASE_VEHICLE_ILLUSTRATION",
+      "physical_basis": "Same three-axle RUS2 vehicle; identical rounded tall cabin, circular side fitting, roof fittings, rear vertical ladder/doors, four screw stabilisers, cab and underbody arrangement. Ladder/fittings paint differs, not their configuration.",
+      "sources": [
+        {
+          "candidate_id": "LOMO-063",
+          "source_code_raw": "LM-317",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-rls-radiolokacionnaya-sianciya-rus-2-10729",
+          "actual_html_sha256": "185a469a108744355813a2fca9b71ea3854a1b9a5a682d6de875f7eda8dd8e55",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-2c43d46d9a056900-photo-1.native",
+              "sha256": "4b180f4b0c915849d07d148849ae697b53a6aac78fb27d52da8ecbda38028241",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-rls-radiolokacionnaya-sianciya-rus-2-10729.jpg?b73ad7288a77d0e4436880fdf0158726",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-2c43d46d9a056900-photo-2.native",
+              "sha256": "e22395dd093ba650484857c1120701a2c3e413ea1ff8ddcae4c0a795139bdb32",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-rls-radiolokacionnaya-sianciya-rus-2-10729-2.jpg?b73ad7288a77d0e4436880fdf0158726",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        },
+        {
+          "candidate_id": "LOMO-064",
+          "source_code_raw": "LM-317-01",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-rls-radiolokacionnaya-stanciya-rus-2-kamuflirovannaya-10730",
+          "actual_html_sha256": "f931922ccab5ad908ef2af90a24fc9f016d9a58cbe22e1b1f5fe8bf55a097cc4",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-4c1613438c275cdc-photo-1.native",
+              "sha256": "681d09e0f774a8610d1415fea50d704f85507bab3839b040158da01e63246a69",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-rls-radiolokacionnaya-stanciya-rus-2-kamuflirovannaya-10730.jpg?b73ad7288a77d0e4436880fdf0158726",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-4c1613438c275cdc-photo-2.native",
+              "sha256": "c23e79d3d130f2bea6d536c26d43cae8b2722acd897e58ec525ae7d5efe3f3f3",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-rls-radiolokacionnaya-stanciya-rus-2-kamuflirovannaya-10730-2.jpg?b73ad7288a77d0e4436880fdf0158726",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        }
+      ],
+      "independent_factory_cards_NOT_merged": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "LOMO-065",
+        "LOMO-091"
+      ],
+      "decision": "ACCEPT_SAME_VISIBLE_BODY_EQUIPMENT_FOR_FUTURE_BASE_VEHICLE_ILLUSTRATION",
+      "physical_basis": "Same three-axle AES4 equipment truck; tall curved-roof body, two small forward-facing windows, side windows and vent panels, rear double doors, side door/step, rear extension and left cab-side spare all match in front/rear photographs. Paint differs.",
+      "sources": [
+        {
+          "candidate_id": "LOMO-065",
+          "source_code_raw": "LM-307-01",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-kamuf-11071",
+          "actual_html_sha256": "3409d407fe4bf35cfa0fa6cafe641fb69ef36f7b1e8f39aaf18e503a03df3490",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-c16b218d4fc7fe7e-photo-1.native",
+              "sha256": "f4ae3539a6c73d6f9940b3072ec2603dc674a374681cf3918cc403255c3bbf74",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-kamuf-11071.jpg?c5c10f5c421e7e0f63948eff7ccb82c9",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-c16b218d4fc7fe7e-photo-2.native",
+              "sha256": "3ba6d13ff94e52ab50be26be2cf2a402c98d1aa0c7a4373fad87f3503b8690f9",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-kamuf-11071-2.jpg?c5c10f5c421e7e0f63948eff7ccb82c9",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        },
+        {
+          "candidate_id": "LOMO-091",
+          "source_code_raw": "LM-307",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-10237",
+          "actual_html_sha256": "37443bbc2ff1648854865b7186c32ad850abd2e630c69d9599df11c2257a0752",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-fd1cc98a15ba1476-photo-1.native",
+              "sha256": "da92dd29561db73cc77cfe367b3e8e0ca5a571491afa2964cd1f44c1f983463c",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-10237.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-fd1cc98a15ba1476-photo-2.native",
+              "sha256": "e6f35cbf514aa9e49c56eb4b55e9148d8de250b6f070b09fb6fa7305e1bb28d5",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-agregatnyy-avtomobil-podvizhnoy-elektrostancii-aes-4-10237-2.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        }
+      ],
+      "independent_factory_cards_NOT_merged": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "LOMO-073",
+        "LOMO-092"
+      ],
+      "decision": "REVIEW_KEEP_TWO_FUTURE_SLOTS_UNLESS_ROOT_EXPLICIT_EQUIPMENT_ADOPTION",
+      "physical_basis": "Main over-cab PM56 workshop body, side-window count, rear door/ladder, shovel and spare match. However ALL THREE actual ordinary ModelCar photos show no tall extinguisher cylinder next to driver cab, while camouflaged Rit photo clearly has one. Ordinary wheels are solid-disc-like, camouflaged wheels visibly perforated. Cannot declare paint-only full-equipment equivalence from these exact specimens.",
+      "sources": [
+        {
+          "candidate_id": "LOMO-073",
+          "source_code_raw": "LM-302",
+          "actual_product_url": "https://model-car.ru/catalog/builders/lomo_abm/moskovskiy_gruzovik_6_letuchka_tipa_b_peredvizhnaya_masterskaya_pm5_6/",
+          "actual_html_sha256": "5d789a4277d00c83d93a7f4e878071a9a6f63220a19fc26dad13bb6edd9a4196",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/model_car-92a74299efd5ae99-photo-1.native",
+              "sha256": "d4f31b45878f3689a58da666339f9a23114e273bbb6d367f6dadea2401d6fe1d",
+              "width": 800,
+              "height": 533,
+              "observed_url": "https://model-car.ru/upload/resize_cache/iblock/faa/800_533_10f21af4af7a050b36c8dbcbe5151bda2/faadd5717fcc2b1d197e3cb65d373f9b.jpg",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/model_car-92a74299efd5ae99-photo-2.native",
+              "sha256": "0c20078ecc5b2cb26d57b18d966011ad96f27171e1c3a43e8c1bdfbb8da3a301",
+              "width": 800,
+              "height": 533,
+              "observed_url": "https://model-car.ru/upload/resize_cache/iblock/e59/800_533_10f21af4af7a050b36c8dbcbe5151bda2/e59a73d6805940931bee2eb91b5a21b5.jpg",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/model_car-92a74299efd5ae99-photo-3.native",
+              "sha256": "94f16959bb4aa24958e7ee38ccc1adbd25cf67fa0bdc358e3c896a404e3e7095",
+              "width": 800,
+              "height": 533,
+              "observed_url": "https://model-car.ru/upload/resize_cache/iblock/610/800_533_10f21af4af7a050b36c8dbcbe5151bda2/610810ca4a46d20b7ee5f9e459326f65.jpg",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        },
+        {
+          "candidate_id": "LOMO-092",
+          "source_code_raw": "LM-302-01",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-letuchka-tipa-b-peredvizhnaya-masterskaya-pm5-6-kamufl-10012",
+          "actual_html_sha256": "4f37d505733b24b8ec0494d6c9a6465c0fc2b43788bda0c62f809d421f6a42e8",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-cb27b6813d741332-photo-1.native",
+              "sha256": "4a8ffe148a979511db3f8e414cd07c15b351fe4d32ca2ef40a5168ad7bf974f1",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-letuchka-tipa-b-peredvizhnaya-masterskaya-pm5-6-kamufl-10012.jpg?30e62c64cea92dae63f82b69e816fccc",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-cb27b6813d741332-photo-2.native",
+              "sha256": "0495ea32ebf099e816af5c9a5098c14601a39ae72c9ea442fb0346d014ee75c9",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-letuchka-tipa-b-peredvizhnaya-masterskaya-pm5-6-kamufl-10012-2.jpg?30e62c64cea92dae63f82b69e816fccc",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        }
+      ],
+      "independent_factory_cards_NOT_merged": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "LOMO-089",
+        "LOMO-090"
+      ],
+      "decision": "ACCEPT_SAME_VISIBLE_BODY_EQUIPMENT_FOR_FUTURE_BASE_VEHICLE_ILLUSTRATION",
+      "physical_basis": "Same three-axle truck plus one-axle tank rear running gear (3+1 axes), long rounded tank, left tank access ladder, top hatch and safety rail, left cab-side extinguisher, right cab-side spare, curved rear mudguards and rear hose. Paint/camouflage and text orientation differ only; not a rigid three-axle tanker.",
+      "sources": [
+        {
+          "candidate_id": "LOMO-089",
+          "source_code_raw": "LM-116",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-avtocisterna-ogneopasno-6-kubm-10010",
+          "actual_html_sha256": "0b6bbda672b6e28510304894f8e04438713773ee8f097fea93913ab5bcd006ac",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-0bbbf9a45eaa8fcb-photo-1.native",
+              "sha256": "959622b7bbd11793c5aa9bccfd4448dd9f504b7b2e9543456c38814c51cbc234",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-avtocisterna-ogneopasno-6-kubm-10010.jpg?1792aa7fc5f77f5777b1a66e0da3b67a",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-0bbbf9a45eaa8fcb-photo-2.native",
+              "sha256": "2b722e74d490871b9d80c34c08eade758380f9a7b3bc90b7d9224b1a6bfabfba",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-avtocisterna-ogneopasno-6-kubm-10010-2.jpg?1792aa7fc5f77f5777b1a66e0da3b67a",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        },
+        {
+          "candidate_id": "LOMO-090",
+          "source_code_raw": "LM-116-01",
+          "actual_product_url": "https://ritmonexx.ru/product/zis-6-avtocisterna-ogneopasno-6-m-kub-kamuflyazh-10236",
+          "actual_html_sha256": "7592b6c60245894a309ce8c27c5a0c5e8ecd97847611d31ea92d574840fd1257",
+          "FULL_personally_viewed_photos": [
+            {
+              "path": "product-evidence/ritmonexx-ab82a48eeb5d28b7-photo-1.native",
+              "sha256": "0429fe75d466d0103ccb4817b052048a057c22f041656ff3d706cb361bfefa03",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-6-avtocisterna-ogneopasno-6-m-kub-kamuflyazh-10236.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            },
+            {
+              "path": "product-evidence/ritmonexx-ab82a48eeb5d28b7-photo-2.native",
+              "sha256": "f2f62351653d7189e96b4951fadb9f2ba9dc2c578d5ad6fa6c1fb77c984bf6d6",
+              "width": 800,
+              "height": 600,
+              "observed_url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-6-avtocisterna-ogneopasno-6-m-kub-kamuflyazh-10236-2.jpg?aeda9a88c39e7c351ff3d848ae8828af",
+              "role": "FACTS_ONLY"
+            }
+          ]
+        }
+      ],
+      "independent_factory_cards_NOT_merged": true,
+      "new_generation_allowed": false
+    }
+  ],
+  "limits": [
+    "Visible external body/equipment only; no underside/internal identity measurement.",
+    "Shared future basevehicle illustration does not merge dedicated release cards or waive factual equipment differences.",
+    "No master created or uploaded. Final root policy adoption remains separate."
+  ],
+  "network_calls": 0,
+  "production_mutations": false
+}

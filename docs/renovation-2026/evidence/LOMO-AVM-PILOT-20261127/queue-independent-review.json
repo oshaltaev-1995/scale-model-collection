@@ -1,0 +1,112 @@
+{
+  "schema": "LOMO_INDEPENDENT_FINAL_QUEUE_AND_SHARED_GROUP_REVIEW_V1",
+  "status": "PASS_QUEUE_PLANNING_SCOPE",
+  "at_utc": "2026-11-27T14:01:47.984700+00:00",
+  "input_sha256": {
+    "image-needed-queue.csv": "1815fd94499209f78d0247070426870c83f0eacdaa1c2509f9b8b71d57bb754f",
+    "future-image-group-mapping.json": "9aa2434ce6fd0eff7d7f014af52ecf15a3cfbf1e96db972e795d2d2c99ca5963",
+    "future-image-policy-adoption.json": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+    "image-needed-queue-validation.json": "ef405f60555dcf17cfae4bcb54d48ff3a95d830c4e1c8e5aa695d0f17bf74c64",
+    "publication-plan.json": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+    "media-upload-plan.json": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315",
+    "root-final-media-visual-adoption.json": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+    "owner-final96-readback.json": "987da87fa81e7becc821f88cd380ac484490a8a4978542c56696c009f15f8472"
+  },
+  "actual_published_card_UUIDs": 96,
+  "approved_existing_media_targets": 8,
+  "gap_card_actual_UUIDs": 88,
+  "groups": 84,
+  "planning_slots": 82,
+  "REVIEW_slots": 2,
+  "source_photo_hashes_recomputed": 88,
+  "shared_pairs_actual_FULL_native_views": 8,
+  "shared_pair_assessments": [
+    {
+      "pair": [
+        "LOMO-048",
+        "LOMO-059"
+      ],
+      "assessment": "PASS_PAINT_ONLY_SHARED_PLANNING",
+      "actual_visible_facts": "Same closed staff-bus cabin/body, window and door placement, roof and running gear; camouflage changes finish only.",
+      "actual_FULL_primary_photos": {
+        "LOMO-048": {
+          "path": "product-evidence/ritmonexx-b1dc7ff4cba0eaaa-photo-1.native",
+          "sha256": "4c506995d142175b61d0c6865052eb50172ab064e85cb0601b9faf00e0ec93b0"
+        },
+        "LOMO-059": {
+          "path": "product-evidence/ritmonexx-33f62410bfff2d28-photo-1.native",
+          "sha256": "fedc2bfaf4b4519defb4a139a9200346f129beb26c3f9d4ba44996548f1fc534"
+        }
+      }
+    },
+    {
+      "pair": [
+        "LOMO-063",
+        "LOMO-064"
+      ],
+      "assessment": "PASS_PAINT_ONLY_SHARED_PLANNING",
+      "actual_visible_facts": "Same three-axle RUS2 platform, large curved radar body, roof fittings and visible stabilizer-jack arrangement; camouflage changes finish.",
+      "actual_FULL_primary_photos": {
+        "LOMO-063": {
+          "path": "product-evidence/ritmonexx-2c43d46d9a056900-photo-1.native",
+          "sha256": "4b180f4b0c915849d07d148849ae697b53a6aac78fb27d52da8ecbda38028241"
+        },
+        "LOMO-064": {
+          "path": "product-evidence/ritmonexx-4c1613438c275cdc-photo-1.native",
+          "sha256": "681d09e0f774a8610d1415fea50d704f85507bab3839b040158da01e63246a69"
+        }
+      }
+    },
+    {
+      "pair": [
+        "LOMO-065",
+        "LOMO-091"
+      ],
+      "assessment": "PASS_PAINT_ONLY_SHARED_PLANNING",
+      "actual_visible_facts": "Same three-axle truck with high rounded-roof AES4 aggregate body, small window and side-panel arrangement and side spare wheel.",
+      "actual_FULL_primary_photos": {
+        "LOMO-065": {
+          "path": "product-evidence/ritmonexx-c16b218d4fc7fe7e-photo-1.native",
+          "sha256": "f4ae3539a6c73d6f9940b3072ec2603dc674a374681cf3918cc403255c3bbf74"
+        },
+        "LOMO-091": {
+          "path": "product-evidence/ritmonexx-fd1cc98a15ba1476-photo-1.native",
+          "sha256": "da92dd29561db73cc77cfe367b3e8e0ca5a571491afa2964cd1f44c1f983463c"
+        }
+      }
+    },
+    {
+      "pair": [
+        "LOMO-089",
+        "LOMO-090"
+      ],
+      "assessment": "PASS_PAINT_ONLY_SHARED_PLANNING",
+      "actual_visible_facts": "Same articulated tank combination with three-axle tractor, rear tank-semitrailer axle, filler/ladder and cab-side extinguisher; paint/printed wording may differ.",
+      "actual_FULL_primary_photos": {
+        "LOMO-089": {
+          "path": "product-evidence/ritmonexx-0bbbf9a45eaa8fcb-photo-1.native",
+          "sha256": "959622b7bbd11793c5aa9bccfd4448dd9f504b7b2e9543456c38814c51cbc234"
+        },
+        "LOMO-090": {
+          "path": "product-evidence/ritmonexx-ab82a48eeb5d28b7-photo-1.native",
+          "sha256": "0429fe75d466d0103ccb4817b052048a057c22f041656ff3d706cb361bfefa03"
+        }
+      }
+    }
+  ],
+  "review_singletons": [
+    "LOMO-073",
+    "LOMO-092"
+  ],
+  "illustrated_targets_in_gap_queue": 0,
+  "all_card_fields_and_factory_leading_zero_articles_preserved": true,
+  "all88_UUIDs_covered_exactly_once": true,
+  "all_photo_paths_relative_and_facts_only": true,
+  "source_photos_or_binary_assets_uploaded": false,
+  "new_generation_authorized": false,
+  "not_a_proven_minimum_generator_call_count": true,
+  "media_registration_scope_note": "Queue is exact complement of final approved8media plan; this review does not claim all8 have completed upload yet. Actual production registration proof belongs to frozen ledger and final anonymous readback.",
+  "network_calls_by_this_reviewer": 0,
+  "production_mutations": false,
+  "queue_files_modified": false
+}

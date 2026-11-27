@@ -1,0 +1,26 @@
+{
+  "schema": "LOMO_NORMAL85_LOCAL_FIELD_PREFLIGHT_V1",
+  "status": "PASS_DRAFT_FIELD_INTEGRITY_NOT_PUBLICATION_APPROVAL",
+  "at_utc": "2026-11-27T13:14:15.871885+00:00",
+  "input_sha256": "18a488881dc5170f14c98317867dc7591d181b714b73a21a492b1836f841afba",
+  "checks": {
+    "85_unique_archive_candidates": true,
+    "85_unique_canonical_names": true,
+    "existing_brand_and_scale_ids_only": true,
+    "all_exact_actual_manufacturer": true,
+    "null_dates_years_series_issues_aliases_empty": true,
+    "article_only_two_root_printed_values": true,
+    "first12_catalogue_fields_immutable": true,
+    "84_actual_html_and_native_hashes": true,
+    "generation_zero_no_production": true
+  },
+  "checks_count": 9,
+  "checks_passed": 9,
+  "pending_scope_decisions": {
+    "660_three_colour_observations": "root_adoption_pending_one_base_proposed",
+    "039_staffbus576_collision": "root_adoption_pending_alias676_proposed",
+    "076_documented00402": "no_actual_miniature_photo_hold",
+    "additional_MKPO": "separate_live_draft_pending_rootadoption"
+  },
+  "production_mutations": false
+}

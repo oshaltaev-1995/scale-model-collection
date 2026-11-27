@@ -1,0 +1,1024 @@
+{
+  "schema": "LOMO_AVM_FINAL_BOUNDED_EXISTING_MEDIA_AUDIT_V1",
+  "status": "FINITE_SCOPE_COMPLETE",
+  "at_utc": "2026-11-27T13:55:28.007549+00:00",
+  "publication_plan_sha256": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+  "scope": {
+    "global_preflight_cards": 2275,
+    "global_preflight_primary_images": 1332,
+    "manufacturers": 16,
+    "published_target_cards": 96,
+    "potential_same_family_source_rows": 78,
+    "exact_retained_native_source_rows": 75,
+    "unique_exact_original_sha256_in_pool": 70,
+    "root_adopted_target_scope": 8,
+    "selected_native_originals": 5,
+    "gap_cards": 88
+  },
+  "coverage": {
+    "all_96_selected_primary_photos_hash_checked": true,
+    "all_96_primary_photos_visually_triaged_in_8_analysis_contacts": true,
+    "initial_71_native_sources_visually_triaged_in_9_contacts": true,
+    "three_medical_native_sources_full_viewed": true,
+    "three_late_halftrack_native_sources_full_viewed": true,
+    "bus_exact_registered_PNG_full_viewed_after_one_parent_Owner_SHA_witness": true,
+    "high_probability_matching_and_rejected_pairs_full_viewed": true,
+    "all_75_sources_full_resolution_individually_viewed": false,
+    "exhaustive_all_1332_pairwise_audit": false
+  },
+  "rows": [
+    {
+      "candidate_id": "LIVE-MKPO-ZIS5",
+      "target_actual_uuid": "5467df82-74d6-4e4f-82b3-8605584c01b2",
+      "display_name_ru": "ЗИС-5 МКПО, углекислотный пожарный автомобиль",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "11b9eddd84d96d012f0c3c091988df0184d2df5697dbf592feb323941e1c043f",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-001",
+      "target_actual_uuid": "41f34ba8-f5d6-4263-b5b4-166d2ca9ccdd",
+      "display_name_ru": "ПМЗ-1 на шасси ЗИС-11 с дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "dc3efdbf19bab2cf48134120c7037c5dd9d4e71f12b9bea331bfb7105c7396a9",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-002",
+      "target_actual_uuid": "8569839c-227d-499e-84ee-550b79e0d20b",
+      "display_name_ru": "ПМЗ-6 с передним насосом и дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "c544ce11c0ffb301ec426211813dddf16a13fe174e78dec9ffc115d5555b2b0c",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-003",
+      "target_actual_uuid": "e7080545-5e9c-4182-ac00-94730b52a927",
+      "display_name_ru": "ПМЗ-1, пожарный автомобиль с цистерной 2 м³",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "d01df40e2770aca40a29d02214ec4774fd04ddd848dd12b9d9827b888561cb7f",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-004",
+      "target_actual_uuid": "61dbd7d2-2acb-448b-81d2-6f45e586c68c",
+      "display_name_ru": "ПМЗ-2, пожарная автоцистерна",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "daf900dc78a4e6b9ce8292abfb5c25c342ebac1a3abf1de8e29b5c8762ed617b",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известный пожарный оригинал имеет большой задний рукавный барабан/лестничную оснастку, отсутствующие у данного исполнения; утверждения повторного использования нет."
+    },
+    {
+      "candidate_id": "LOMO-005",
+      "target_actual_uuid": "dad1d5b7-5bd5-40f1-8d15-7ac62ffaadbc",
+      "display_name_ru": "ПМЗ-2 с дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3ef6fadaa0ca3441c03b47493a7a4299ad1db3ad971b1d34e84d68dcda036f9b",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известный пожарный оригинал имеет большой задний рукавный барабан/лестничную оснастку, отсутствующие у данного исполнения; утверждения повторного использования нет."
+    },
+    {
+      "candidate_id": "LOMO-006",
+      "target_actual_uuid": "0e532f62-3d80-4eea-a0e7-66efb23f12b3",
+      "display_name_ru": "ЗИС-6, пожарный автопоезд с цистерной 6 м³",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "62a513e7b25c4d79f4e36dc384f9ff7be811e0ee369e09d95938111a9e6e1321",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Автопоезд 3+1 оси; известный жёсткий трёхосный бензозаправщик не заменяет цистерновый полуприцеп."
+    },
+    {
+      "candidate_id": "LOMO-007",
+      "target_actual_uuid": "e00a4057-8434-46c1-910c-899a99308b3b",
+      "display_name_ru": "МКПО на шасси ЗИС-11, автомобиль газодымозащитной службы открытого типа",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "fb33eff396a0b3b58d994e28155942698e847421f725c58d9de4dfe8d4b7702c",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-008",
+      "target_actual_uuid": "bf71030b-14cc-477f-991a-d8baa73297e4",
+      "display_name_ru": "ЗИС-5 АР, пожарный рукавный автомобиль",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "4478e2e0bb0ff94bcaa18b74340b43cc2196f5d978d6cda1f2a01015275cb022",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-009",
+      "target_actual_uuid": "c220b933-e401-43a0-84b3-5e4bcc244ec7",
+      "display_name_ru": "ЗИС-5 АР, пожарный рукавный автомобиль открытого типа",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "7eda3d63af920ec1693a009797ce708ec68364ef648420827f064dec8d9efa2b",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-010",
+      "target_actual_uuid": "93d5f762-07fd-4071-979f-71be31be03df",
+      "display_name_ru": "ПМЗ-3, пожарная автоцистерна",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "3c10029a95980215609996b3cc460283e13d473c45a134430faed5b0e86e8123",
+      "source_item_id": "648d6359-19bf-4977-b02f-96dbabf1db6c",
+      "source_original_sha256": "45b07da53e2c48e55c186c0eba1a014055f29638aefdcd25c8144f9722e03adb",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-011",
+      "target_actual_uuid": "20c2e13a-7412-4606-aac1-8f45921354cd",
+      "display_name_ru": "ПМЗ-3 на шасси ЗИС-5 с дополнительным пожарным оборудованием",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "7f6269932c7329b7423fc994a62ad54632a0ea88db017383acfddf902f6b0432",
+      "source_item_id": "648d6359-19bf-4977-b02f-96dbabf1db6c",
+      "source_original_sha256": "45b07da53e2c48e55c186c0eba1a014055f29638aefdcd25c8144f9722e03adb",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-012",
+      "target_actual_uuid": "58c292e1-11a7-4b8b-928e-5779d1830b02",
+      "display_name_ru": "Пожарный автомобиль ПМЗ на шасси ЗИС-5 с открытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "a26713441d6722dadaf3dde680899a9daf32bd524c97b1d93e4be62c182d6312",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-013",
+      "target_actual_uuid": "3374bd5f-55d9-40ca-ab07-9bfd1ba01cbd",
+      "display_name_ru": "ПМЗ на шасси ЗИС-22, полугусеничная пожарная автоцистерна",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3167e7f79ebb498a616196ae46dd5c754f0e5c3130c3de844903dc20f549e735",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известные ЗИС-22 cargo/PARM не соответствуют целевой пожарной либо арктической конфигурации со лыжами."
+    },
+    {
+      "candidate_id": "LOMO-014",
+      "target_actual_uuid": "14d9d200-63cb-4d22-8b54-c69b04afe44e",
+      "display_name_ru": "ПМЗ-5, пожарный автомобиль",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "4ecac76d3252e8bdede72791173247d513aeadd8172953d14686b6fb367b5685",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-015",
+      "target_actual_uuid": "89a5fd57-8d17-4c83-87cc-169fdea8a632",
+      "display_name_ru": "ГАЗ-АА, пожарная автоцистерна 1,5 м³",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "c0956fd226a74a717b043b56940d7414fa865b72d64fb6d8814ccc315c454b43",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известный пожарный оригинал имеет большой задний рукавный барабан/лестничную оснастку, отсутствующие у данного исполнения; утверждения повторного использования нет."
+    },
+    {
+      "candidate_id": "LOMO-016",
+      "target_actual_uuid": "4b603fcc-5893-4308-b651-9401cf2dd07b",
+      "display_name_ru": "ПЭЛ-30, пожарная электромеханическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "575ee0c4be04b83139cc47317f9b1ae652557f356d743faf446f52946351d432",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-017",
+      "target_actual_uuid": "c304d005-f707-42cb-b38a-08c99da48c75",
+      "display_name_ru": "ЗИС-11, пожарный автомобиль закрытого типа с дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "bf53113ec7e546b9afc8214d3bad057a01dadd8fb35ccfcfb635b55654ac72eb",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-018",
+      "target_actual_uuid": "3003cdd9-8f12-42c3-86e3-358e5882b05b",
+      "display_name_ru": "ЛГПО на шасси ЗИС-11, съёмная пожарная механическая лестница с открытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "23cde91a4fd0dd56331a84f6e924c9d2dc6172c7a51b0d7b89d36661b42ff364",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-019",
+      "target_actual_uuid": "b6089510-1940-46a3-9fff-6caf1be69b6e",
+      "display_name_ru": "ЗИС-11, пожарный автомобиль закрытого типа",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "e7b917369c9889e7adacd73ef66ce9d6b1af20c507d68a6584cc166a5d4c4ecc",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-020",
+      "target_actual_uuid": "04e77e8e-628c-4be0-bbbe-8e95e7cdda53",
+      "display_name_ru": "ЗИС-6 ПМЗ, трёхосный пожарный автомобиль",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "14b44b5dc94d2f3685aa0ed948116d93881ba0b528a24aa6ac9d145f9153b732",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-021",
+      "target_actual_uuid": "90158af8-88b9-40eb-8616-9947240931b6",
+      "display_name_ru": "ПМЗ-8, пожарная автоцистерна с передним насосом и дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "1df6d3e07ce6382daddca4f285abc607273ae450258e42c8100402e4061730e3",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-022",
+      "target_actual_uuid": "3020f5fc-7918-4163-ac03-0be1fa98ee36",
+      "display_name_ru": "ПМЗ-8, пожарная автоцистерна с двойной кабиной и дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "5d532fa18f0555dd8df86719e725ac444b78fe3e392b623bad651b255fe86372",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-023",
+      "target_actual_uuid": "7ec5cf39-8a9f-46a6-8db2-08c63dff588c",
+      "display_name_ru": "ПМЗ-11, пожарная автоцистерна полузакрытого типа",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "da0f67f78f4c001760ff4c4e6077a6a672874f0e00a35a589f46d52ea813063a",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-024",
+      "target_actual_uuid": "5a13aafc-dd93-4806-b514-8e7e01a1e0be",
+      "display_name_ru": "ПМЗ-11, пожарная автоцистерна с двойной кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3af4bdd871d02a92302c0b085aef2cabddc90013c30a751f3e5c0a4bafc17881",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-025",
+      "target_actual_uuid": "2315c000-621e-418e-9e04-0911ff9d06fe",
+      "display_name_ru": "ПМЗ-11, пожарная автоцистерна с двойной кабиной и дополнительным пожарным оборудованием",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "ec7967d696321b06b87410b89db9c103e5299fc4fcdd377f8bbfc51b23d2bd30",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-026",
+      "target_actual_uuid": "39ac8cdb-7d7e-4dca-9774-09c31d1a3d3a",
+      "display_name_ru": "КамАЗ-43114 ПНС-110, пожарная насосная станция",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3b97fac275f3ea5d5e8c8b8fdb17d2c3563f8e0fe90f0edaba87218277aed7f3",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-027",
+      "target_actual_uuid": "4ddb3700-b5b8-471f-9265-fd3ab0be5c38",
+      "display_name_ru": "МЕТЦ на шасси ЗИС-5, съёмная пожарная механическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "5fc457c24ede0ec4cf46a1eb9a30e2b2b6dbffa08f248611922a14ce3267f417",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-028",
+      "target_actual_uuid": "6e5a7c37-3fc8-48fd-88c2-27214d6f39ef",
+      "display_name_ru": "МЕТЦ на шасси ЗИС-5, съёмная пожарная механическая лестница с открытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "c8bfe75ea255f9dc53615104bc1efecbb70adf3b269346f4cbca48eca92a5677",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-029",
+      "target_actual_uuid": "d14faf10-0ea7-4e38-9d83-5ba6bbc36de0",
+      "display_name_ru": "МЕТЦ на шасси ЗИС-11, съёмная пожарная механическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "2803c44c321449a24ac45c0a134e914d2ef95ddf1adc487bc1669ddff8852b03",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-030",
+      "target_actual_uuid": "c21c5a13-c692-402f-991d-77fef99e17ce",
+      "display_name_ru": "МЕТЦ на шасси ЗИС-11, съёмная пожарная механическая лестница с открытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "802f9556d9d4afbc4983d9013c7ea22576436710171a61828f763dd608aa5698",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-031",
+      "target_actual_uuid": "fdf11694-166a-47d3-b3ea-e1f33bc460a0",
+      "display_name_ru": "ЗИЛ-131 ПНС-110, пожарная насосная станция",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "a09b435e8e14dadfb62cf9d0e56b9f93c25982cb2e7a23229f7fe44a996f6a74",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "PNS-110 native имеет иную надстройку; у цели четыре роллетных отсека, два крупных верхних короба, запаска и световая панель."
+    },
+    {
+      "candidate_id": "LOMO-032",
+      "target_actual_uuid": "72b1f010-c631-4ed1-a1f9-b3c9dbcec7da",
+      "display_name_ru": "ЗИС-6, аэродромный бензозаправщик с фильтром АК, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "85d39a97c8c0cfd017c05fe04cee201b89d83f66ed45896140abf87e3caf41b6",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-033",
+      "target_actual_uuid": "dd839384-795b-4425-a8de-0659fadb76d6",
+      "display_name_ru": "ЗИС-11 ЛПО, пожарная автомеханическая лестница с закрытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "65b922b7e5fc13d7dbdd7a2f2bab06a9967b10bda01a167a3d0cf104c470ea58",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-034",
+      "target_actual_uuid": "f5dcc5a0-e028-4506-b4b4-c6700dc1b1b9",
+      "display_name_ru": "ЛГПО на шасси ЗИС-5, съёмная пожарная механическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "a176a677ef1b781d16dd4deefbbf37dcc570039834ea6b3f787d9d1af13aeaf3",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-035",
+      "target_actual_uuid": "5db2320e-7f0b-4eea-918b-ccaf9ad762ca",
+      "display_name_ru": "ЛГПО на шасси ЗИС-11, съёмная пожарная механическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "f1db3520e1c74a280146006001e675db89a3757f11df8961cdefa9c775741b05",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-036",
+      "target_actual_uuid": "07cb380d-e5fa-4a12-9629-8c784c4f6aec",
+      "display_name_ru": "ЗИС-6, пожарная автомеханическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "d304bd54d7e9c62a829d42801eba3335263c603496447bd8a7373e1bb0aafb9e",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-037",
+      "target_actual_uuid": "4f6f71db-c478-4919-8ae0-f3421920469a",
+      "display_name_ru": "ЛГПО на шасси ЗИС-5, съёмная пожарная механическая лестница с открытой кабиной",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "c88aaafb59f683605af904f0a3c73c105e36f401a13a771d25a9f624c23d52ac",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-038",
+      "target_actual_uuid": "d16b3279-4a89-4868-a895-22734dd6a34e",
+      "display_name_ru": "МЕТЦ на шасси ЗИС-6, пожарная автомеханическая лестница",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "97bfffad4fedaf7efc60395981c2ac658c6d5d1e500188cc26b1ef963b3cff1d",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-040",
+      "target_actual_uuid": "696f1620-348c-4511-bdcb-35e82504ed26",
+      "display_name_ru": "ЗИС-16С, санитарный автобус",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "cc9549795bf40b811c10af69556c4cd29e40f9572683e0ff29aff5ee11e66486",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-041",
+      "target_actual_uuid": "45003cdd-c28a-48fe-b2dd-05d98b58f8a2",
+      "display_name_ru": "ЗИС-8С, санитарный автобус",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "1968dde36ef1079184f4f7e394290fc09999bb14616f83b924e83477de204c84",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-042",
+      "target_actual_uuid": "33397539-d39b-4d39-8054-d8b906592ea2",
+      "display_name_ru": "ЗИС-8, городской автобус, бело-зелёный",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "d7b3fa8e37f9489464460a45bb82636b51d23f709d7cc75ad67a8cc96104f426",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-043",
+      "target_actual_uuid": "68c39510-6e45-43fe-9616-1edc4b1c2d11",
+      "display_name_ru": "ГАЗ-03-30, городской автобус",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "5b47d91526048cee188e7a338b9f5edb40b9b9290b99c3ed5742ef9cfb7b968a",
+      "source_item_id": "0091015b-1a86-41a5-a13a-9921ec128465",
+      "source_original_sha256": "51dcffafa842735e47661ac5a298095f249ebeab789c6bdf58ddc6eeeaf0e15c",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-044",
+      "target_actual_uuid": "035a6c79-20e8-4b7d-8935-d556b453ec5d",
+      "display_name_ru": "ГАЗ-АА, санитарный автомобиль «Тула»",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "54bb2007c4edbe02d97d156f9da40e21e22502898171e633539acdf6c55a0012",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Родственный ГАЗ-55 не утверждён: различие передней/верхней формы медицинского кузова требует отдельной проверки реального прототипа; по имени ГАЗ-АА не подменять."
+    },
+    {
+      "candidate_id": "LOMO-047",
+      "target_actual_uuid": "a0b3ed63-45ef-40e7-a615-92c9f4464939",
+      "display_name_ru": "ЗИС-5, курортный автобус «Сочи»",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "9596f18deec4c2643a8bece4e2d096dde1c27b23bd38ab17d20263589b655896",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-048",
+      "target_actual_uuid": "0e6d17d1-d46c-4dae-a2c6-f245125e9411",
+      "display_name_ru": "ЗИС-5, военный штабной автобус",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "4c506995d142175b61d0c6865052eb50172ab064e85cb0601b9faf00e0ec93b0",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-049",
+      "target_actual_uuid": "22907863-61a5-42e4-b532-c44d1b45112f",
+      "display_name_ru": "ЗИС-11, курортный автобус, тёмно-синий",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "6b7e2590909486c709978bd5ebdf458e9907c36a3832be542dc85fae8d759125",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-050",
+      "target_actual_uuid": "b747afa8-93b2-4928-bc31-446c8d370532",
+      "display_name_ru": "ЗИС-5, лесовоз с роспуском и лесом",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "dd2a97173bd9e7cba865f3bfaae4830ec8c4b03ffd9d5fc3e95220b447230012",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-051",
+      "target_actual_uuid": "d67d2554-ccd9-427f-9669-b06df42d0129",
+      "display_name_ru": "ЗИС-12, грузовик для перевозки леса",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "2b8132095885cdadd7197d6bb7ab8b435c481e0c08151fa783e5e44065659403",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-052",
+      "target_actual_uuid": "3153048b-98f5-4474-99e8-9d5bfbef2779",
+      "display_name_ru": "ЗИС-5, лесовоз с роспуском и берёзовым лесом",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "47f175afd861e9812d0801a1da9d7f385ebdc09eb0aad6996d7e0e6b7f15bebf",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-053",
+      "target_actual_uuid": "4d9ae53b-44ae-4dc3-a24e-663725a2c880",
+      "display_name_ru": "ЗИС-5, лесовоз с двухосным роспуском и лесом",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "0728a3e56ee70b1809c1650a822310994cbaf6c2dd34ece29cae423fa827321b",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-054",
+      "target_actual_uuid": "a3995cbc-f22d-44e0-b878-90572b79647b",
+      "display_name_ru": "ГАЗ-АА, грузовик с открытым кузовом и лесом, серый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "01ab23bacae39ead01cb4156750298dc60c29b0e896d402391e5498555d3550b",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Лесовозная платформа со стационарными стойками отличается от обычного бортового кузова; обычный ГАЗ-АА не утверждён."
+    },
+    {
+      "candidate_id": "LOMO-055",
+      "target_actual_uuid": "810baa47-e0c6-4a7b-bf0e-d0c6dfa34009",
+      "display_name_ru": "УралЗИС-352Л, газогенераторный лесовоз с роспуском и берёзовым лесом, коричневый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "9a46007efb40561f548034cc9ed116716c1eb1f362371cb6b14edfbc66a6aec3",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-056",
+      "target_actual_uuid": "41c32832-383a-405b-b161-1377d4d61c9a",
+      "display_name_ru": "ЗИС-41, газогенераторный грузовик для перевозки леса, коричневый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "27807e45b958f3f20fc154cd10c0ad8f890eb2753386881858c3b891a982b25e",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-057",
+      "target_actual_uuid": "4779a4a8-497b-4f08-9bd5-2dee28490ed7",
+      "display_name_ru": "ЗИС-5В, лесовоз с двухосным роспуском и лесом",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "eb9730b16906536b82d86582e756bc33455d68ed6233ba667b5d7ac51175b79e",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-058",
+      "target_actual_uuid": "8b1380cc-ae7d-4178-8df6-60865d0c3e60",
+      "display_name_ru": "ЗИС-5, военный грузовик с зенитной установкой МК-4",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "efba67563d6522f9444893b28c4d6d28e438ea8ef82ed74b1d3fd3b0f9e5f93a",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-059",
+      "target_actual_uuid": "67196a50-4d07-47cc-b8ba-aa269fc19dc4",
+      "display_name_ru": "ЗИС-5, военный штабной автобус, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "fedc2bfaf4b4519defb4a139a9200346f129beb26c3f9d4ba44996548f1fc534",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-060",
+      "target_actual_uuid": "ddd35f35-d992-432b-b923-ebb66a8c51da",
+      "display_name_ru": "ЗИС-5В, военный бортовой грузовик",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "1142dd8ededbc3ed26efa0d3048b553ebdd66c18bd8cab7628e3e9f61962e506",
+      "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+      "source_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-061",
+      "target_actual_uuid": "b610a779-2c3f-4ca9-b4bd-c6b85772195c",
+      "display_name_ru": "ЗИС-5В, военный грузовик с тентом, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "609b310d629efdd9266dc0a7de8c24311f2ceeae7ee0f512561a4b5b07670eff",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-063",
+      "target_actual_uuid": "02e66a54-395d-4c68-b754-f91dee2f57bc",
+      "display_name_ru": "ЗИС-6 РУС-2, радиолокационная станция",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "4b180f4b0c915849d07d148849ae697b53a6aac78fb27d52da8ecbda38028241",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-064",
+      "target_actual_uuid": "c427f0b3-36a2-4b3f-9c9d-78b11dae9d43",
+      "display_name_ru": "ЗИС-6 РУС-2, радиолокационная станция, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "681d09e0f774a8610d1415fea50d704f85507bab3839b040158da01e63246a69",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-065",
+      "target_actual_uuid": "e151b519-26a5-4a5f-af17-e52e3a43eaf5",
+      "display_name_ru": "ЗИС-6, агрегатный автомобиль подвижной электростанции АЭС-4, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "f4ae3539a6c73d6f9940b3072ec2603dc674a374681cf3918cc403255c3bbf74",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-066",
+      "target_actual_uuid": "9f629d88-2f48-495c-ba57-cc283372c36a",
+      "display_name_ru": "ЗИС-5В «Дорога жизни», хаки",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "875e6169fe2ffd9391e67ba3f38183e541cda9ae2c8a97c8efbe1da492d06f33",
+      "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+      "source_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-067",
+      "target_actual_uuid": "fbb432a0-c990-4c12-a15c-91904d2e90c2",
+      "display_name_ru": "ЗИС-12, фургон для перевозки мясных туш",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "56d9be8d8d17eb7cf9864d443071e216764823dfc5d3ebc75ff1b80a7595c001",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-068",
+      "target_actual_uuid": "4a346034-cad1-46dd-b2ed-a33045a582c0",
+      "display_name_ru": "АМО-4, авторефрижератор ВНИХИ",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "b173be192563a2e01046f30eb586c00a691cb89f5bbd070085859217a8eb5f80",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-069",
+      "target_actual_uuid": "bfad9f11-215e-44cc-bb6b-2bc9a6156d2a",
+      "display_name_ru": "ЗИС-11, высокобортный грузовик «Чуйский тракт»",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "58d2edb9cd28081c1a5ce38aa74eff8a10260af7d02f5e7555087f9b913c5306",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-070",
+      "target_actual_uuid": "f4847ad9-7be5-49d0-a4d5-81618ce07fdb",
+      "display_name_ru": "ЗИС-12, грузовик с удлинённым кузовом",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "336dd254eda88dedd63eb3041df8ec78e75088c0e65b4a444a21cb0ef968f381",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-071",
+      "target_actual_uuid": "0559d6a4-572a-4527-a2a1-a2711b49a1e0",
+      "display_name_ru": "ЗИС-12, фургон",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "86b452878666adc9992bcd7e8bd1c1a144d554c757d4969b2e45346cc5e26747",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-072",
+      "target_actual_uuid": "0a6c9b6f-8c65-4d28-8432-9cebc8ce8e57",
+      "display_name_ru": "ЗИС-5, грузовик с тентом, белый",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "a3ce4ed2283d3f87dc207dc04816bee5603961f3f9c305f11c480e7f0dea2e80",
+      "source_item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+      "source_original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-073",
+      "target_actual_uuid": "3412aa9b-993f-45ae-8f74-ae27bf14750f",
+      "display_name_ru": "ЗИС-6 ПМ5-6, передвижная мастерская типа Б",
+      "status": "REVIEW_UNRESOLVED_NATIVE_HATCH_WINDOW_AND_EQUIPMENT",
+      "factual_photo_sha256": "d4f31b45878f3689a58da666339f9a23114e273bbb6d367f6dadea2401d6fe1d",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известный H903 отклонён: непрозрачные боковые люки вместо видимых окон. У 092 также есть высокий огнетушитель, отсутствующий на трёх фото 073; отдельные REVIEW-слоты."
+    },
+    {
+      "candidate_id": "LOMO-074",
+      "target_actual_uuid": "8607248e-0dff-4120-9905-2ea376c98d5c",
+      "display_name_ru": "ЗИС-5 «Дорога жизни», «Отстоим город Ленина», белый, вариант 1",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "40e5cf4718ac2397d8af730abe91c64782de81c2774d17cb0aed2fa0166308d4",
+      "source_item_id": "9821d437-d583-4970-975b-cc8ea5617f56",
+      "source_original_sha256": "25a89e02d90d498b370318f80ea5341975a99b266e07eda2d9c4f7fbd305e9f8",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-075",
+      "target_actual_uuid": "4fd9f10d-42f3-4128-81bb-1f8150d31ca7",
+      "display_name_ru": "ЗИС-5 «Дорога жизни», хаки, вариант 1",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE_SCOPE",
+      "factual_photo_sha256": "aa70a0c3c4694636ef8cae4fcdb2e151afe5e3b76cf85872ccda1c6570421cb0",
+      "source_item_id": "9821d437-d583-4970-975b-cc8ea5617f56",
+      "source_original_sha256": "25a89e02d90d498b370318f80ea5341975a99b266e07eda2d9c4f7fbd305e9f8",
+      "queue_reason_ru": null
+    },
+    {
+      "candidate_id": "LOMO-077",
+      "target_actual_uuid": "71ffdd0b-0670-4de0-b31f-bb844414e791",
+      "display_name_ru": "ЗИС-41, газогенераторный грузовик",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "241b72d02662b069abdea3306dfc6e7c500dfd4358553ba6676859a76b5e3482",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-078",
+      "target_actual_uuid": "4c9fb4fd-5f23-43c8-b9ae-d6f9a816e0af",
+      "display_name_ru": "УралЗИС-21А, газогенераторный грузовик, хаки",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "134f699afd5e6d9486965a618fc406a155e19d0f6dbe6fb15ea715eb1d04e959",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-079",
+      "target_actual_uuid": "621df61e-3192-400b-b0e0-3607a2cd2cfc",
+      "display_name_ru": "ЗИЛ-131 АР-2(131)133, пожарный рукавный автомобиль, ПЧ-25 Санкт-Петербург",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "f7e46f27f721fa4d2eddd7ca12bb424171f424384659d03a245405a4a7e05989",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-081",
+      "target_actual_uuid": "30495811-285d-4595-8961-f2d7c7df159e",
+      "display_name_ru": "ЗИЛ-131, АР-2(131)133А, ПЧ-2 Псков (основа АИСТ)",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "cffe83a9cfd10b8396201da4383a0dfe7625d1d3112d8e1e103eeb747b4f06b6",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-082",
+      "target_actual_uuid": "a95f5d0c-5fcc-4f24-bb43-1ac24627281e",
+      "display_name_ru": "ЗИЛ-131, АР-2(131)133А, ПЧ-2 Псков (основа Элекон)",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "47096d2408f671db7ed66a58e5ec7151745b2b2463242aeaf694b291d2e8dfef",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-083",
+      "target_actual_uuid": "70275a56-8832-49f5-bccb-66ee7bf9c2e8",
+      "display_name_ru": "ЗИЛ-131, АР-2(131)133, ПЧ-31 Москва (основа АИСТ)",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "7bd6b778f85a9f55c38345151466986db33e7336ab05c91f8befdeecba090517",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-084",
+      "target_actual_uuid": "a2d59de0-30e9-4206-b20e-6270be43a5be",
+      "display_name_ru": "ЗИЛ-131, АР-2(131)133, ПЧ-31 Москва (основа Элекон)",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "16ad3299ff29b46d756e20fd4b082ec7c9349721ef099a0d8f11831cfd1bbfec",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-085",
+      "target_actual_uuid": "ed330eea-aabe-4f31-9ba6-78114a01185c",
+      "display_name_ru": "КамАЗ-4208 АСО-20, автомобиль связи и освещения, Москва",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "0ac7f77b539de4e796e0c4c40aef6cfb5fc354cb62aeda8a5e0746b6f659d2f4",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-086",
+      "target_actual_uuid": "07a0849e-9044-4ab9-9961-317903d9923a",
+      "display_name_ru": "КамАЗ-4326 АЦ-3-40, пожарная автоцистерна, Курчатов",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "ff0cc58b7325dcdfd562300c33413af83a2349f52fbc13b5b4c39f05f52ac3aa",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-087",
+      "target_actual_uuid": "b1c5284b-fe3c-43c5-b2e2-681027139f19",
+      "display_name_ru": "ЗИС-6 с прицепной подвижной электростанцией АЭС-4",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3cb0ee3719d87608d4c89625267fa4805181f9a0bcee59e74cd25c5fd6238d46",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-088",
+      "target_actual_uuid": "0c764afb-e79e-4952-81c8-c16feef2e523",
+      "display_name_ru": "ЗИС-6, автомобиль со звукоулавливателем",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3808376ebde768b79329562e27395160722597a9909d2c89c77f9017a3482706",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-089",
+      "target_actual_uuid": "f4482f0b-9fdb-42e2-a830-8e5a7ee940a0",
+      "display_name_ru": "ЗИС-6, автопоезд с цистерной «Огнеопасно» 6 м³",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "959622b7bbd11793c5aa9bccfd4448dd9f504b7b2e9543456c38814c51cbc234",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Автопоезд 3+1 оси; известный жёсткий трёхосный бензозаправщик не заменяет цистерновый полуприцеп."
+    },
+    {
+      "candidate_id": "LOMO-090",
+      "target_actual_uuid": "aaa79846-1459-4d9d-8563-fd4cf7b6e4a0",
+      "display_name_ru": "ЗИС-6, автопоезд с цистерной «Огнеопасно» 6 м³, камуфляж",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "0429fe75d466d0103ccb4817b052048a057c22f041656ff3d706cb361bfefa03",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Автопоезд 3+1 оси; известный жёсткий трёхосный бензозаправщик не заменяет цистерновый полуприцеп."
+    },
+    {
+      "candidate_id": "LOMO-091",
+      "target_actual_uuid": "5189d9da-ebbc-4f3c-a1c5-53504c78ee0c",
+      "display_name_ru": "ЗИС-6, агрегатный автомобиль подвижной электростанции АЭС-4",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "da92dd29561db73cc77cfe367b3e8e0ca5a571491afa2964cd1f44c1f983463c",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-092",
+      "target_actual_uuid": "5d0d3346-9f07-4c4a-89cd-8c0824975b5f",
+      "display_name_ru": "ЗИС-6 ПМ5-6, передвижная мастерская типа Б, камуфляж",
+      "status": "REVIEW_UNRESOLVED_NATIVE_HATCH_WINDOW_AND_EQUIPMENT",
+      "factual_photo_sha256": "4a8ffe148a979511db3f8e414cd07c15b351fe4d32ca2ef40a5168ad7bf974f1",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известный H903 отклонён: непрозрачные боковые люки вместо видимых окон. У 092 также есть высокий огнетушитель, отсутствующий на трёх фото 073; отдельные REVIEW-слоты."
+    },
+    {
+      "candidate_id": "LOMO-093",
+      "target_actual_uuid": "cf344c94-e0fe-4687-b4e3-15dadc5d8f41",
+      "display_name_ru": "ЗИС-6 с двухосным прицепом и звукоулавливателем",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "e0bfe46bf246a618554c35f3875c6a082828995215e6cbb31daee62e04a3dced",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-094",
+      "target_actual_uuid": "ff234bfc-de11-404c-a6c5-1f6cae0f8da0",
+      "display_name_ru": "ЗИС-6 БЗ-35, бензозаправщик",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "f5c04188aabc6cf1194587fcbd8e6479c0292c11c21d4108d443b3372defe064",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-095",
+      "target_actual_uuid": "8c9fe455-053d-4e83-8aba-01a65aacb1f5",
+      "display_name_ru": "Полуприцеп 9370-1 с грузом, жёлтый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "3d0d117ad6281ba9b2058f3ccaeed82d997fd5d9a5311c521d55392d121361bc",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-096",
+      "target_actual_uuid": "3337cd12-248f-49cf-9760-9fce73f19dbb",
+      "display_name_ru": "Полуприцеп 9370-1 с кабельными барабанами, жёлтый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "44b2f4bc86b18571a3e9c00e9f7d967a6d5256525a028543759a2c4f3d62dd1d",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-097",
+      "target_actual_uuid": "5c6f02aa-e0af-49b3-a609-d326fad0a552",
+      "display_name_ru": "Полуприцеп 9370-1 с берёзовыми брёвнами",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "61d5084ac93d6acc0a6274de05bdf12bcab4a8eb2fca1091822b1d2f3d9e46ef",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-099",
+      "target_actual_uuid": "34aba5f1-287e-41d5-b4f4-98b2ad667811",
+      "display_name_ru": "Специальный прицеп с серым полуглиссером ПГ-117",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "db302d12a9e8fd8e96251edb514ea069271fe11cf58c91f6fd12ad25bcc91c22",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    },
+    {
+      "candidate_id": "LOMO-104",
+      "target_actual_uuid": "a3f21e4a-b218-4fad-9b14-a0c9c884a64d",
+      "display_name_ru": "ЗИС-22, малый фургон «Арктика» на лыжах, оранжевый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "46b588d8249a60307ff6b5f5f469c75c3203b018fdd25f87bc562d27dd23a8e8",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Известные ЗИС-22 cargo/PARM не соответствуют целевой пожарной либо арктической конфигурации со лыжами."
+    },
+    {
+      "candidate_id": "LOMO-105",
+      "target_actual_uuid": "29fb135e-df7e-4396-bc71-28d171b9a51d",
+      "display_name_ru": "УралЗИС-355, грузовой автомобиль, коричневый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "207a8a5dfd3f182925de079b80e0ef26d368b77f118900c0586d060c530c3a4d",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "Текущий H230 отклонён после полного просмотра: не подтверждены рёбра кабины/крыльевые маркеры и предмет в кузове; не определять предмет как газогенератор."
+    },
+    {
+      "candidate_id": "LOMO-106",
+      "target_actual_uuid": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "display_name_ru": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый",
+      "status": "NO_APPROVED_COMPATIBLE_EXISTING_NATIVE_WITHIN_BOUNDED_POOL",
+      "factual_photo_sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+      "source_item_id": null,
+      "source_original_sha256": null,
+      "queue_reason_ru": "В ограниченном проверенном наборе нет утверждённого совместимого оригинала. Слот оставлен для будущего планирования без разрешения генерации."
+    }
+  ],
+  "specific_decisions": {
+    "LOMO-010/011": "Root adopts native601 generic fire base; exact lamp/ladder/DPO inventory not promised.",
+    "LOMO-060/066": "Root adopts H2660 generic ordinary open truck; load/figures/story omitted explicitly.",
+    "LOMO-074/075": "Root adopts TAIL504; cargo and scene omitted explicitly.",
+    "LOMO-072": "Root adopts H220 generic round-fender canvas truck; old title5A not asserted as hidden target identity.",
+    "LOMO-043": "Root adopts registered normalized273 bus; exact front glass/route/material not promised.",
+    "LOMO-073/092": "Root rejected H903 because opaque hatches vs glass windows unresolved; extra092 extinguisher not automatically ignored.",
+    "LOMO-105": "Root rejected current H230, cab/rib/marker differences plus unidentified bed object; not diagnosed as gasgenerator.",
+    "LOMO-044": "Related GAZ55 not approved; no title-only substitution of medical body.",
+    "LOMO-006/089/090": "3+1-axle tanker combinations, not rigid3-axle tanker.",
+    "LOMO-013/104": "Cargo/PARM halftracks lack the target fire or ski/Arctic module configuration.",
+    "LOMO-031": "Current old PNS native lacks target rollup/roofbox/spare/bar arrangement.",
+    "LOMO-054": "Fixed logging posts/platform, not ordinary closed sideboard bed.",
+    "LOMO-070": "ZIS12 extended platform, not automatically same as ordinary short ZIS5 flatbed.",
+    "LOMO-067/068/071": "Special meat/refrigerator/extended van bodies are not substituted by ordinary cargo or overcab PARM body."
+  },
+  "evidence_pins": {
+    "existing-native-source-trace-final-v2.json": "6a2cacaa9af651b3810f97cbcc5d6472df1ce41aa237f06539a6e73ed672e7bc",
+    "media-proposals-final-eight.json": "e4c09de1c86d14ec0110c2baad543681d05bde5ca9964bb26d619568b3f2ca7c",
+    "media-body-fire-pairs-part01.json": "3992d3134e3c563beb69b609eb01c04d0f84fa0a6eb715f12f429d7a54025c70",
+    "media-body-proposals-zis-flatbed-canvas-v1.json": "3a86af9796fc736706b6d12a2e598ca92e9f3f78135eecb10c9e5808fd4792b7",
+    "media-body-proposal-pm56-073-092.json": "041b98d5f441ffd0636111ec5a0ef0b4c1ac25630e8cd4bb5d67a317f06df147",
+    "media-body-proposal-gaz0330-final.json": "f0a2ed1f783ce104b1dc94aa4f7a063b6c7e22a039a8f042e49fa61c5fb3acd1",
+    "future-image-groups-independent-review.json": "a69cb834bde496977e8dee171f891f153c27ec90e23588b152d0e0bcfc2dda97",
+    "media-upload-plan.json": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315",
+    "root-final-media-visual-adoption.json": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f"
+  },
+  "rights_note": "Retained own-generated registered originals only. Retail/period/model photos and downloaded public derivative are factual QA only, never upload assets or generator inputs.",
+  "production_mutations": false,
+  "generation_calls": 0,
+  "transformations_of_selected_originals": 0,
+  "scope_limit": "A finite body/configuration audit against a known same-family native pool. No all-image exhaustive claim, no repair of old catalogue records, no authorization for new image generation.",
+  "authority_note": "Final eight scope checked rowwise against authoritative root receipt; this audit does not independently assert upload completion."
+}

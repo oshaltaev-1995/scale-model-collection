@@ -1,0 +1,33 @@
+{
+  "schema": "LOMO_AVM_FINAL_VERIFIER_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_FINAL_DELTA_AND_ACTUAL_FROZEN_INPUTS",
+  "at_utc": "2026-11-27T14:16:31.404641+00:00",
+  "script_sha256": "82b746e380677b2d1a96d1b57d8dd74c389a7b8c27b638d7b32f0646f73ff9b7",
+  "prior_fully_read_framework_sha256": "13c8f97017b017f1a3df65f433b4ccaf2ecbf2e0ea559e31465414123b751412",
+  "exact_delta_proof": "Restoring only original module docstring, FINAL_INPUTS_BOUND=False and LEDGER_SHA256=None reproduces prior framework SHA exactly.",
+  "guard_receipt_sha256": "c14ea44c3500075bcb31890d50163c9eba74b3f891af4304cde23a603cc6d1fc",
+  "local_inputs_receipt_sha256": "8406f0d9b9e73244bfebbf02633844d92d33c40aa247f9ed59c185597ede1415",
+  "test_helper_sha256": "83700282717660f308c893c6af7f9789510785758e24ad08e47eab8e418bbc6c",
+  "checks": {
+    "guard_tests43_all_PASS_no_HTTP": true,
+    "actual_frozen_ledger_and_snapshot_exact84a8": true,
+    "published96_unique_UUIDs": true,
+    "actual8media_target_source_original_SHA_match_root_scope_and_plan": true,
+    "native5_SHA_PNG1536x1024_opaque_independently_recomputed": true,
+    "new_media_UUIDs_do_not_overlap_old_baseline": true,
+    "Owner96_19field_projection_independently_recomputed_ec39d68": true,
+    "all_local_proof_input_sha256_recomputed": true,
+    "rejected073092105_not_in_media_scope": true,
+    "queue_88_scope_stays_frozen": true
+  },
+  "counts": {
+    "published_cards": 96,
+    "actual_published_media": 8,
+    "native_originals": 5,
+    "gaps": 88
+  },
+  "network_calls_by_reviewer": 0,
+  "production_mutations": false,
+  "frozen_input_changes": false,
+  "limits": "This is independent local acceptance of verifier and actual recorded inputs, not a public NET PASS. Root runs final anonymous verification separately."
+}

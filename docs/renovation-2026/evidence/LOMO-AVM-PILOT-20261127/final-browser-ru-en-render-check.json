@@ -1,0 +1,30 @@
+{
+  "schema": "LOMO_AVM_FINAL_RENDERED_BROWSER_READBACK_V1",
+  "status": "PASS_RENDERED_MAKER_COUNT_AND_LOCALIZED_CONTENT",
+  "at_utc": "2026-11-27T14:13:04.248058+00:00",
+  "normal_authenticated_browser_UI": true,
+  "locales": {
+    "ru": {
+      "heading": "ЛОМО / ЛОМО-АВМ",
+      "visible_count": "В каталоге: 96 моделей",
+      "sample_cards": [
+        "ПМЗ-3, пожарная автоцистерна",
+        "ГАЗ-03-30, городской автобус",
+        "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый"
+      ]
+    },
+    "en": {
+      "heading": "LOMO / LOMO-AVM",
+      "visible_count": "In the Catalogue: 96 models",
+      "sample_cards": [
+        "PMZ-3 fire tanker",
+        "GAZ-03-30 city bus",
+        "UralZIS-352 gas-generator truck with angular front fender, brown"
+      ]
+    }
+  },
+  "temporary_english_tab_closed": true,
+  "root_RU_manufacturer_tab_marked_deliverable": true,
+  "production_mutations": false,
+  "all96_individual_rendered_cards_claimed": false
+}

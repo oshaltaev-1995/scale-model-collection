@@ -1,0 +1,76 @@
+{
+  "schema": "LOMO_NORMAL85_INDEPENDENT_BOUNDED_SEMANTIC_REVIEW_V1",
+  "status": "PASS_WITH_EXISTING_SPECIFIC_HOLDS_AND_ROOT_COLOUR_SCOPE_DECISION_REQUIRED",
+  "at_utc": "2026-11-27T13:16:11.861291+00:00",
+  "source_draft_sha256": "18a488881dc5170f14c98317867dc7591d181b714b73a21a492b1836f841afba",
+  "source_observations_exact85": 85,
+  "all85_typed_names_and_prototypes_read": true,
+  "source_actions": {
+    "KEEP_SEALED_FIRST_BATCH": 12,
+    "REVIEW_FOR_CREATE": 68,
+    "HOLD_SECOND_IDENTITY_CODE_COLLISION": 1,
+    "ROOT_REVIEW_ONE_660_BASE_VS_THREE_COLOUR_OBSERVATIONS": 3,
+    "HOLD_PHYSICAL_EVIDENCE_MISSING": 1
+  },
+  "first12_fields_exact_immutable_sealed_batch01": true,
+  "sealed_batch01_sha256": "c356f5cecad6b73f7fcdcd99e1617d4b4927d7f1d134447b5d394071112e17ea",
+  "numeric_factory_articles_only": [
+    {
+      "candidate_id": "LOMO-001",
+      "article_number": "401"
+    },
+    {
+      "candidate_id": "LOMO-010",
+      "article_number": "451"
+    }
+  ],
+  "maker_scale_alias_dates_years_series_issue_controls": "PASS",
+  "actual_first_source_photo_hashes_recomputed": 84,
+  "distinct_first_source_photo_SHA256": 84,
+  "exact_shared_photo_identity_conflicts": [],
+  "critical_actual_full_native_views": [
+    "LOMO-045",
+    "LOMO-046",
+    "LOMO-047",
+    "LOMO-039",
+    "LOMO-048"
+  ],
+  "critical_decisions": [
+    {
+      "records": [
+        "LOMO-045",
+        "LOMO-046",
+        "LOMO-047"
+      ],
+      "decision": "RECOMMEND_ONE_660_BASE_WITH_NULL_COLOUR_UNLESS_SEPARATE_MANUFACTURER_RELEASE_IDENTITY_PROVED",
+      "facts": "Three actual full views show same open tour-bus body, seats and folded rear canvas. Body paint and minor tooling/finish differences do not demonstrate a new real base. Keep all source codes/colours as observations; root exact scope ruling required."
+    },
+    {
+      "records": [
+        "LOMO-039",
+        "LOMO-048"
+      ],
+      "decision": "KEEP_SOURCE_HOLD_SECOND_576_IDENTITY",
+      "facts": "Actual staffbus039and676048 share general staff-bus configuration with tooling/finish differences;576also collides with an unrelated MKPO retailer identity. No second staffbus release established here; do not replace its evidence with MKPO."
+    },
+    {
+      "records": [
+        "LOMO-076"
+      ],
+      "decision": "KEEP_PHYSICAL_EVIDENCE_HOLD",
+      "facts": "Documentary00402exists but actual finished-miniature photo missing in bounded source search; no never-made claim."
+    },
+    {
+      "records": [
+        "LOMO-079"
+      ],
+      "decision": "NO_ADDITIONAL_BLOCKER_IN_FIELDS",
+      "facts": "Sourceagent rescued actual observed product page and physical photo for135001. Typed prototype-year and release-date fields remain null."
+    }
+  ],
+  "cross_partition_consistency_warning": "HOLDdraft2852B/Yactualblue/yellowlogsemitrailers also share one hardware configuration and have only retailer-specific colour-code evidence. Draft15 is preserved unchanged; root must choose consistent one-base or deliberately adopted separate finished colour-release scope before sealing.",
+  "coverage_limit": "This is exact85 field/schema/provenance-hash review plus five critical actual full image views. It does not claim independent full visual review of every normal85 miniature.",
+  "HTTP_calls_by_this_review": 0,
+  "production_mutations": false,
+  "source_plans_or_drafts_mutated": false
+}

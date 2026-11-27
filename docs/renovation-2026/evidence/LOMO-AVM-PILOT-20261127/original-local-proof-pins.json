@@ -1,0 +1,99 @@
+{
+  "schema": "LOMO_ORIGINAL_IGNORED_WORK_INPUT_PROOF_PINS_V1",
+  "scope": "SHA values refer to original ignored localWbytes. Sanitized packet derivatives have separate manifestSHA; these pins do not falsely label transformed bytes as originals.",
+  "files": {
+    "publication-plan.json": {
+      "sha256": "c318316e4ba54e4edda2c1167aece331a292c26b40d425564250ca1db787ceb4",
+      "bytes": 893537
+    },
+    "publication-plan-batch-01.json": {
+      "sha256": "c356f5cecad6b73f7fcdcd99e1617d4b4927d7f1d134447b5d394071112e17ea",
+      "bytes": 97202
+    },
+    "publication-plan-batch-02.json": {
+      "sha256": "26d65fe8fef48218199115040bfa33230eb9710b567dc505627d54f850d6e509",
+      "bytes": 414954
+    },
+    "publication-plan-batch-03.json": {
+      "sha256": "330ba77b4cda04dcb6560850628fb1d8c5109dc16bb9297069741a65a7a3a5b1",
+      "bytes": 221130
+    },
+    "root-final96-scope-adoption.json": {
+      "sha256": "a5fcaaf9f72021172e4f2552a271e55a76c138ffd2652aaa14e3d812ca9a6bbd",
+      "bytes": 3051
+    },
+    "root-final-media-visual-adoption.json": {
+      "sha256": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+      "bytes": 13268
+    },
+    "root-final-image-queue-adoption.json": {
+      "sha256": "4044e35f9432df02ae291bd89b7a796bdf0a085dbbc5953e63d02b74e895b81b",
+      "bytes": 2334
+    },
+    "production-media-receipts-root.json": {
+      "sha256": "326e90d554f32486870de9ef813effe9feb3e33729ef77f798481b7b3b13c35f",
+      "bytes": 5456
+    },
+    "production-media-receipts-delegated.json": {
+      "sha256": "6f7a27749f07c1f1ad053af755305db1b16236e2496f17fee114dd283269c955",
+      "bytes": 4476
+    },
+    "test_verify_public_result_offline.py": {
+      "sha256": "83700282717660f308c893c6af7f9789510785758e24ad08e47eab8e418bbc6c",
+      "bytes": 11099
+    },
+    "combined96-exact-field-review-proposal.json": {
+      "sha256": "2ce67f79ec9cc15b0c3f88fd46a2b2a996f4ab00bf5bcebd9cf845814e572962",
+      "bytes": 890622
+    },
+    "preflight-public-catalogue.json": {
+      "sha256": "6da16e14d7a0ba192318aeee1ce667d2c9f9a29e75ca70b95052e18c685e0f81",
+      "bytes": 5665916
+    },
+    "final-public-verification-actual.json": {
+      "sha256": "1dbf2f26f3f4aefcf9b4f61ebcb808f8827d0afc5648b3922b206ea36a63bd09",
+      "bytes": 6268112
+    },
+    "production-mutation-ledger-at-final-verification.json": {
+      "sha256": "84a8d59a14c0fe62f2a701a6824bd9054b46e45c6530dc6b748ba99cba6653a3",
+      "bytes": 51466
+    },
+    "production-mutation-ledger.json": {
+      "sha256": "29fccb6054b9c10ab534803a7f7f1f293aa19494d8cdc47d400a765ca0754780",
+      "bytes": 52217
+    },
+    "normal-product-evidence-all.json": {
+      "sha256": "11963ce7960cd5f26a98ed218e4e68c4ab00d81a43c669c92300924857c7c66c",
+      "bytes": 813497
+    },
+    "normal84-verified-selected-photos.json": {
+      "sha256": "ae534cb6f0d5b8f43e7f851ae0e0048a2819a1abe28baa1ed04c7b5778212cc0",
+      "bytes": 458857
+    },
+    "hold-research/all26-individual-decisions-and-fields.json": {
+      "sha256": "abca54c6f66c9a985c04c131fd572f4ca9d0f829c8177990009e63bf979b47bd",
+      "bytes": 95461
+    },
+    "rcforum-catalogue-search-capture.json": {
+      "sha256": "24ccb93f68327aafa69f72b13c5efe437cb9f416f524decad6c235936206f1fe",
+      "bytes": 32137
+    },
+    "rcforum-catalogue-middle-search-capture.json": {
+      "sha256": "e910abf23bf41cc6584350fd9aa8652720a5e4797e6700d09d4dd4ca473dd45a",
+      "bytes": 32280
+    },
+    "verify_public_result.py": {
+      "sha256": "82b746e380677b2d1a96d1b57d8dd74c389a7b8c27b638d7b32f0646f73ff9b7",
+      "bytes": 54282
+    },
+    "build-source-reconciliation.py": {
+      "sha256": "d0410ffc5d2f97515f6d238dca376ae7ed10917ce8370883f66fa821fd91902d",
+      "bytes": 16043
+    }
+  },
+  "source_archive": {
+    "name": "LOMO_AVM_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+    "bytes": 62802,
+    "sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d"
+  }
+}

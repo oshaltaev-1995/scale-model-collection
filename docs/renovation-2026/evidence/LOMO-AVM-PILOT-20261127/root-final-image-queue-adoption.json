@@ -1,0 +1,53 @@
+{
+  "schema": "LOMO_AVM_ROOT_FINAL_FUTURE_QUEUE_ADOPTION_V1",
+  "status": "ADOPTED_BOUNDED_EDITORIAL_PLANNING_ONLY",
+  "at_utc": "2026-11-27T13:58:49.807193+00:00",
+  "pins": {
+    "image-needed-queue.csv": "1815fd94499209f78d0247070426870c83f0eacdaa1c2509f9b8b71d57bb754f",
+    "future-image-group-mapping.json": "9aa2434ce6fd0eff7d7f014af52ecf15a3cfbf1e96db972e795d2d2c99ca5963",
+    "image-needed-queue-validation.json": "ef405f60555dcf17cfae4bcb54d48ff3a95d830c4e1c8e5aa695d0f17bf74c64",
+    "future-image-policy-adoption.json": "4c2dc8e492b90928ed4c883b7c0a077fcd8ecd9d7c915fca70848e91648e411f",
+    "future-image-groups-independent-review.json": "a69cb834bde496977e8dee171f891f153c27ec90e23588b152d0e0bcfc2dda97",
+    "existing-media-audit-final.json": "0bf891f2412bd5e44d0b42250d6cfd5a927cfd288f58e6f75e470f70ccffb2db",
+    "root-final-media-visual-adoption.json": "d4a4fd2f82e062a1a21aa018e4fa16a8de47f29800c2083109938cb15c06737f",
+    "media-upload-plan.json": "5adbb4d2ce89044ba5b2059d8eb61edb613a9071072d24f661604a1006201315"
+  },
+  "root_independently_checked": {
+    "all88_complement_to_selected8_with96actualUUIDs": true,
+    "all88_exact_names_articles_prototypes": true,
+    "all88_factual_source_photo_hashes": true,
+    "all84_groups_disjoint_cover_exact88_actualUUIDs": true,
+    "shared_pairs_exactly_four": true,
+    "all_no_new_generation_permission": true
+  },
+  "shared_pairs_accepted_for_planning_only": [
+    [
+      "LOMO-048",
+      "LOMO-059"
+    ],
+    [
+      "LOMO-063",
+      "LOMO-064"
+    ],
+    [
+      "LOMO-065",
+      "LOMO-091"
+    ],
+    [
+      "LOMO-089",
+      "LOMO-090"
+    ]
+  ],
+  "physical_review_reliance": "Independent source agent personally FULL-viewed21 actual multi-angle source photos across five pairs; root read the findings and adopts only four confirmed same-visible-body/equipment groups. Root does not claim personally re-viewing all21 FULL photos.",
+  "review_singletons_kept_separate": [
+    "LOMO-073",
+    "LOMO-092"
+  ],
+  "gap_cards": 88,
+  "future_planning_slots": 84,
+  "planning_only_slots": 82,
+  "review_slots": 2,
+  "limits": "Not a proven minimum number of images or generator calls. No current image or new generation is authorized by this queue. Existing dedicated release cards are not merged.",
+  "generation_calls": 0,
+  "production_mutations": false
+}

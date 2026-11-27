@@ -1,0 +1,77 @@
+{
+  "schema": "LOMO_ROOT_SCOPE96_ADOPTION_RECEIPT_V1",
+  "at_utc": "2026-11-27T13:25:06.520745+00:00",
+  "authority": "Root agent exact adoption under current explicit user production scope; no claim these exact implementation choices were separately dictated by user.",
+  "source_pins": {
+    "normal85-field-review-draft-v1.json": "18a488881dc5170f14c98317867dc7591d181b714b73a21a492b1836f841afba",
+    "hold-research/rescued15-field-review-draft.json": "6f2c1abdbf5fa52b935706d107d9a7215c79e98b5702ea4f3d0175c7b99feb49",
+    "live-mkpo-zis5-field-review-draft.json": "23d78c6a0d57ac81634ab036e8a1231bb6ab0addcb08f150226e8a46e8bbe9b6",
+    "three-tank-combinations-physical-amendment-draft.json": "99bd304b3ed93d20d6622d90e9017efbdb12295fb6408ad2acebe4f42ddba7c0",
+    "publication-plan-batch-01.json": "c356f5cecad6b73f7fcdcd99e1617d4b4927d7f1d134447b5d394071112e17ea"
+  },
+  "decisions": [
+    {
+      "action": "KEEP_FIRST12_IMMUTABLE_WITH_ACTUAL_UUIDS",
+      "count": 12
+    },
+    {
+      "action": "ADOPT_ORDINARY_NORMAL_CREATE",
+      "count": 68
+    },
+    {
+      "action": "CONSOLIDATE_COLOUR_OBSERVATIONS",
+      "sources": [
+        "LOMO-045",
+        "LOMO-046",
+        "LOMO-047"
+      ],
+      "anchor": "LOMO-047",
+      "ru": "ЗИС-5, курортный автобус «Сочи»",
+      "en": "ZIS-5 Sochi resort bus",
+      "colour_name": null
+    },
+    {
+      "action": "CONSOLIDATE_COLOUR_OBSERVATIONS",
+      "sources": [
+        "LOMO-097",
+        "LOMO-098"
+      ],
+      "anchor": "LOMO-097",
+      "ru": "Полуприцеп 9370-1 с берёзовыми брёвнами",
+      "en": "9370-1 semitrailer with birch logs",
+      "colour_name": null
+    },
+    {
+      "action": "HOLD_SECOND_STAFF_IDENTITY_CODE_COLLISION",
+      "source": "LOMO-039",
+      "possible_match": "LOMO-048",
+      "factory_alias_asserted": false
+    },
+    {
+      "action": "HOLD_NO_ACTUAL_MINIATURE_PHOTO",
+      "source": "LOMO-076"
+    },
+    {
+      "action": "ADOPT_RESCUES_AFTER_ONE_COLOUR_CONSOLIDATION",
+      "count": 14
+    },
+    {
+      "action": "ADOPT_ADDITIONAL_CONCRETE_LIVE_RELEASE",
+      "candidate_id": "LIVE-MKPO-ZIS5",
+      "article_number": null
+    },
+    {
+      "action": "ADOPT_EXACT_TANKER_COMBINATION_FIELD_DRAFT",
+      "source_sha256": "99bd304b3ed93d20d6622d90e9017efbdb12295fb6408ad2acebe4f42ddba7c0",
+      "candidate_ids": [
+        "LOMO-006",
+        "LOMO-089",
+        "LOMO-090"
+      ],
+      "prototype_model": "ZIS-6"
+    }
+  ],
+  "original_inputs_immutable": true,
+  "expected_count": 96,
+  "generation_allowed": false
+}

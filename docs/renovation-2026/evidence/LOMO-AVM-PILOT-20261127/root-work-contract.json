@@ -1,0 +1,32 @@
+{
+  "schema": "LOMO_AVM_ROOT_WORK_CONTRACT_V1",
+  "at_utc": "2026-11-27T12:48:49.470267+00:00",
+  "repository": "scale-model-collection",
+  "task_scope": "Normal production Owner authoring: confirmed manufacturer/items and compatible existing own images; no new image generation.",
+  "source_archive_sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d",
+  "manufacturer": {
+    "canonical_name": "ЛОМО / ЛОМО-АВМ",
+    "display_name_ru": "ЛОМО / ЛОМО-АВМ",
+    "display_name_en": "LOMO / LOMO-AVM",
+    "description_ru": "Коллекционные модели автомобилей и специальной техники ЛОМО / ЛОМО-АВМ в масштабе 1:43. Конкретные выпуски и комплектации проверяются по доступным каталогам, маркировкам и фотографиям миниатюр.",
+    "description_en": "LOMO / LOMO-AVM 1:43 collectible models of road vehicles and specialist equipment. Individual releases and configurations are checked against available catalogues, markings and photographs of finished miniatures.",
+    "official_website_url": null,
+    "is_catalogue_placeholder": false,
+    "display_order": 0
+  },
+  "identity_policy": [
+    "Source observations and retailer IDs are not CatalogueItem identity.",
+    "A documented dedicated model number remains a base Item; no colour-only merging of independently established factory products.",
+    "Colour differences may be ignored for compatible real-prototype illustrations; cab/body/axles/equipment remain material.",
+    "Historical generations and special executions require separate evidence; unknown dates/years/articles remain null.",
+    "Existing same-prototype Items of another model manufacturer are media donors, not duplicates of LOMO products."
+  ],
+  "normal_rollback_plan": "Record actual new UUIDs before publish and exact media/logo operations; any later correction uses ordinary Owner unpublish/edit actions for these exact new targets only. No rollback currently requested.",
+  "baseline_is_private_database_backup": false,
+  "private_database_access": false,
+  "code_deployment": false,
+  "generation_calls": 0,
+  "factory_code_from_source_prefix_alone": false,
+  "archive_import_flags": "Per-row review required; current owner authorises publication of reviewed confirmed cards, not automatic CSV insertion.",
+  "elecon_followup": "Keep published62 accepted base configurations; historical completeness/generations/special factory provenance remain a separate deferred research task."
+}

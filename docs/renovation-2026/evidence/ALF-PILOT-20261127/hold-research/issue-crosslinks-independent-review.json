@@ -1,0 +1,320 @@
+{
+  "schema": "ALF_ALL30_CROSSLINK_POLICY_REVIEW_V1",
+  "status": "ROOT_REVIEW_REQUIRED_NO_PRODUCTION_CHANGES",
+  "source_issue_file_sha256": "5cc36423ab68fa175ba470abb912dea5110807a301b89599d63e0fc5a047993a",
+  "held27_receipt_sha256": "ffa07479a9944c619775f7bd61994cf8ed736e6e7773ab1a61cfb6199115c578",
+  "rows": [
+    {
+      "issue_id": "ALF-I001",
+      "issue_type": "MERCHANT_CODE_COLLISION_ALF001",
+      "source_candidate_ids": [
+        "ALF-C0024",
+        "ALF-C0030",
+        "ALF-C0036",
+        "ALF-C0080",
+        "ALF-C0083"
+      ],
+      "independent_reconciliation_note": "Merchant ALF001 occurs across a semitrailer, bread van and single-tyre ZIS-151. It is neither a global identity key nor an authenticated factory article.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I002",
+      "issue_type": "MERCHANT_CODE_COLLISION_ALF002",
+      "source_candidate_ids": [
+        "ALF-C0053",
+        "ALF-C0026",
+        "ALF-C0081"
+      ],
+      "independent_reconciliation_note": "Merchant ALF002 occurs for BTR-152 and ZIS-150 APA. Do not merge different prototypes by that number.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I003",
+      "issue_type": "INTERNAL_PRODUCT_IDS_IN_STRUCTURED_DATA",
+      "source_candidate_ids": [
+        "ALF-C0098",
+        "ALF-C0100",
+        "ALF-C0032"
+      ],
+      "independent_reconciliation_note": "Modellux numeric JSON-LD page IDs are internal store IDs. Factory article remains NULL without new proof.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I004",
+      "issue_type": "UNAUTHENTICATED_CATALOGUE_AND_SELLER_CODES",
+      "source_candidate_ids": [
+        "ALF-C0097",
+        "ALF-C0112",
+        "ALF-C0013",
+        "ALF-C0051"
+      ],
+      "independent_reconciliation_note": "Retail, seller and publication codes, including 04022, remain strings with their original namespaces.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I005",
+      "issue_type": "TAVRIA_BLUE_DECORATIONS",
+      "source_candidate_ids": [
+        "ALF-C0044",
+        "ALF-C0045"
+      ],
+      "independent_reconciliation_note": "Different door graphics alone do not prove a second body. Root may group after actual-photo comparison under the paint waiver.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I006",
+      "issue_type": "YAG6_CAMOUFLAGE_DECORATIONS",
+      "source_candidate_ids": [
+        "ALF-C0022",
+        "ALF-C0023"
+      ],
+      "independent_reconciliation_note": "Camouflage patches and painted numbers alone do not establish another base configuration.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I007",
+      "issue_type": "YAG6_MULTIPLE_MERCHANT_CODES",
+      "source_candidate_ids": [
+        "ALF-C0020",
+        "ALF-C0021"
+      ],
+      "independent_reconciliation_note": "Multiple merchant codes for one YaG-6 do not prove multiple workshop releases.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I008",
+      "issue_type": "MAZ500_TANKER_INDEX_CROSSLINK",
+      "source_candidate_ids": [
+        "ALF-C0004",
+        "ALF-C0040",
+        "ALF-C0027",
+        "ALF-C0057",
+        "ALF-C0033",
+        "ALF-C0037",
+        "ALF-C0014",
+        "ALF-C0099"
+      ],
+      "independent_reconciliation_note": "Actual green AC-8 C0057 matches blue C0040 body; red fire TZ-7.5 C0099 matches yellow C0037 visible body. Recommend those two merges. C0014 has a photographed tanker body with rear equipment, but compare normal C0033 before claiming another configuration. C0004 has no inspected photo and remains unresolved.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I009",
+      "issue_type": "MAZ500_CRANE_CROSSLINK",
+      "source_candidate_ids": [
+        "ALF-C0017",
+        "ALF-C0077"
+      ],
+      "independent_reconciliation_note": "Normal C0077 is an actual MKA-10M crane. No actual photo for generic C0017 was recovered, so a second crane identity remains on HOLD.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I010",
+      "issue_type": "ZIS150_ZIS585_DUMP_CROSSLINK",
+      "source_candidate_ids": [
+        "ALF-C0058",
+        "ALF-C0072",
+        "ALF-C0074"
+      ],
+      "independent_reconciliation_note": "C0058 is a photographed ZIS-585 dump truck. Generic ZIS-150 dump claims C0072/C0074 lack inspected photos; chassis wording and paint alone do not prove more releases.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I011",
+      "issue_type": "BAZ_ABG_ABR4_DM_CROSSLINK",
+      "source_candidate_ids": [
+        "ALF-C0086",
+        "ALF-C0100",
+        "ALF-C0096"
+      ],
+      "independent_reconciliation_note": "Actual C0086 has legible АБР-4 rather than archived АБГ. C0100 is the same fire van and should map to C0086. C0096 is an actual police van; compare police C0041/C0042 before an extra card.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I012",
+      "issue_type": "LUAZ967_VARIANT_INDICES",
+      "source_candidate_ids": [
+        "ALF-C0060",
+        "ALF-C0059",
+        "ALF-C0093",
+        "ALF-C0097"
+      ],
+      "independent_reconciliation_note": "C0059 has stretchers; the inspected C0060 TPK does not. Keep that equipment distinction. The separate S/M suffix claims C0093/C0097 lack distinguishing physical evidence.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I013",
+      "issue_type": "LUAZ_PICKUP_SUFFIXES",
+      "source_candidate_ids": [
+        "ALF-C0071",
+        "ALF-C0105",
+        "ALF-C0063",
+        "ALF-C0108"
+      ],
+      "independent_reconciliation_note": "C0063 has an extended crew canopy, unlike the inspected C0071 single-row cab pickup. C0105 may overlap C0071 despite the -02 wording. C0108 has a named post but a failed image fetch and no exact scale.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I014",
+      "issue_type": "URALSIS_TANKER_AND_YEAR",
+      "source_candidate_ids": [
+        "ALF-C0019",
+        "ALF-C0092",
+        "ALF-C0011"
+      ],
+      "independent_reconciliation_note": "Actual specimens for C0019 and C0092 were not recovered. The AC-2.6/ACU-62 relation and raw year conflicts remain unresolved.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I015",
+      "issue_type": "ACU10_AC30_DIFFERENCE",
+      "source_candidate_ids": [
+        "ALF-C0110",
+        "ALF-C0051"
+      ],
+      "independent_reconciliation_note": "C0051 is an actual crew fire appliance with closed equipment body. C0110 has separate PDF evidence reviewed by the source agent; sharing a 53 chassis does not establish identity.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I016",
+      "issue_type": "PDF_TIMELINE_YEAR_2003",
+      "source_candidate_ids": [
+        "ALF-C0110"
+      ],
+      "independent_reconciliation_note": "The author chronology 2003 is not an authenticated workshop release date. Keep release_date NULL.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I017",
+      "issue_type": "MODEL_CONDITION_NOT_RELEASE",
+      "source_candidate_ids": [
+        "ALF-C0013",
+        "ALF-C0014",
+        "ALF-C0040",
+        "ALF-C0079",
+        "ALF-C0084",
+        "ALF-C0070"
+      ],
+      "independent_reconciliation_note": "Used, discounted or damaged condition and merchant -X1 suffixes describe specimens. They do not create extra releases; C0079/C0084 are supported by their actual bodies.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I018",
+      "issue_type": "MODELLUX_DUPLICATE_LISTINGS",
+      "source_candidate_ids": [
+        "ALF-C0098",
+        "ALF-C0089"
+      ],
+      "independent_reconciliation_note": "Repeated Modellux product/listing evidence is not an additional release. The normal-row agent handles C0089/C0098 reconciliation.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I019",
+      "issue_type": "ER_MODELS_MANUFACTURING_CREDIT",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "The 34 outside observations are not automatically added. ER-models commercial brand and ALF manufacturing credit remain different roles; any expansion requires root scope adoption.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I020",
+      "issue_type": "WRONG_BRAND_MERCEDES_LG3000",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "An explicitly Gubskih Mercedes LG3000 is not ALF, despite a contaminated listing heading.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I021",
+      "issue_type": "POSTAL_GAZ_ATTRIBUTION",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "Postal GAZ attribution conflicts remain unresolved rather than silently assigned to ALF.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I022",
+      "issue_type": "SELLER_TRANSKIT_SCOPE",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "A seller transkit is not automatically a confirmed assembled model.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I023",
+      "issue_type": "ANNOUNCEMENTS_VS_FINISHED_MODELS",
+      "source_candidate_ids": [
+        "ALF-C0111"
+      ],
+      "independent_reconciliation_note": "C0111 has no inspected finished specimen or exact scale in this finite pass. HOLD is not a claim that it never existed.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I024",
+      "issue_type": "GUINARD_ACCESSORY",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "The standalone Guinard pump is outside the current 112 candidates. Root must adopt actual assembly and scope facts before expansion.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I025",
+      "issue_type": "SCOPE_MILITARY_FOREIGN_PROTOTYPES",
+      "source_candidate_ids": [
+        "ALF-C0025",
+        "ALF-C0026",
+        "ALF-C0053",
+        "ALF-C0054",
+        "ALF-C0060",
+        "ALF-C0076",
+        "ALF-C0079",
+        "ALF-C0097",
+        "ALF-C0109"
+      ],
+      "independent_reconciliation_note": "Foreign geography or wheeled military classification alone is not an exclusion under current project precedent. Exact ALF attribution, finished body and scale are still required. C0079 has physical evidence; C0097 identity is unresolved.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I026",
+      "issue_type": "SHARED_IMAGES_AND_SOURCE_INDEPENDENCE",
+      "source_candidate_ids": [
+        "ALF-C0044",
+        "ALF-C0045",
+        "ALF-C0022",
+        "ALF-C0023"
+      ],
+      "independent_reconciliation_note": "The same Mini-Koleso-watermarked photo across stores is not independent visual corroboration.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I027",
+      "issue_type": "MATERIAL_AND_OUTPUT_CONFLICTS",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "Conflicting retail headers do not establish one universal material or production rate. Preserve source claims.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I028",
+      "issue_type": "INCOMPLETE_SOURCE_COVERAGE",
+      "source_candidate_ids": [],
+      "independent_reconciliation_note": "Capture is finite and non-exhaustive. A 200 response that resolves a generic catalogue does not prove the requested product.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I029",
+      "issue_type": "UAZ456_TRAILER_COMPLETENESS",
+      "source_candidate_ids": [
+        "ALF-C0107"
+      ],
+      "independent_reconciliation_note": "C0107 publisher photo shows coupled UAZ-456 and a two-axle UAZ-749 semitrailer. Its caption attributes ALF and 1:43. This supports one combination, with no original single-box packaging claim.",
+      "root_final_adoption_pending": true
+    },
+    {
+      "issue_id": "ALF-I030",
+      "issue_type": "TRANSCRIPT_AND_INDEX_LIMITATIONS",
+      "source_candidate_ids": [
+        "ALF-C0112",
+        "ALF-C0111",
+        "ALF-C0092",
+        "ALF-C0093"
+      ],
+      "independent_reconciliation_note": "MPDiecast access failures, indexed text and magazine transcripts keep their stated limits. Do not inherit article, release year, material or exact body from family context.",
+      "root_final_adoption_pending": true
+    }
+  ],
+  "note": "Policy review and bounded physical findings only. All 30 original issues remain unchanged. This is not a claim that all 112 bodies were visually verified."
+}

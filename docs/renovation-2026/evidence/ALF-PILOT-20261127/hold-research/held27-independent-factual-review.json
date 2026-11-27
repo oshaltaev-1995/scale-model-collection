@@ -1,0 +1,2605 @@
+{
+  "schema": "ALF_HELD27_INDEPENDENT_FACTUAL_REVIEW_V1",
+  "status": "FINITE_RESEARCH_COMPLETE_ROOT_COHORT_ADOPTION_PENDING",
+  "at_utc": "2026-11-27T19:30:54.705598+00:00",
+  "source_input_sha256": {
+    "alf_hold_candidates.csv": "7410ffa69ebf5fc094c175377bd66ebe3a6ed9e26cc1b58b407c5772d1a9936a",
+    "alf_issue_crosslinks.csv": "5cc36423ab68fa175ba470abb912dea5110807a301b89599d63e0fc5a047993a",
+    "alf_candidates.csv": "888b7e38ad68b0a7354b02ca19b462946740051bde71b8b5e3d4d0c56bd8f832"
+  },
+  "counts": {
+    "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF": 13,
+    "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION": 11,
+    "RECOMMEND_NO_EXTRA_SAME_BODY_ROOT_ADOPTION_REQUIRED": 3
+  },
+  "rows": [
+    {
+      "candidate_id": "ALF-C0004",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0004",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "maz500_tanker_bluegray",
+        "model_display_name": "МАЗ-500, цистерна",
+        "variant_description": "",
+        "colour_as_claimed": "голубой/серый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut1489",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0108",
+        "source_urls": "https://www.mini-koleso.ru/alf/",
+        "evidence_observation_ids": "ALF-O0004",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1965",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "equipment_index_unknown",
+        "notes": "Mini-Koleso называет Минский-500 цистерна. Не отождествлять с АЦ-8 или ТЗ-7,5 без проверки надстройки.",
+        "representative_source_url": "https://www.mini-koleso.ru/alf/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0004"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Generic blue/grey tanker source listing is inaccessible directly and web index gives no inspected product photograph; may overlap existing actual normalC0040. No new second body proved.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0108",
+          "source_url": "https://www.mini-koleso.ru/alf/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0014",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0014",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "maz500a_tza75_green",
+        "model_display_name": "МАЗ-500А ТЗА-7,5-500А",
+        "variant_description": "Топливозаправщик ТЗА-7,5-500А",
+        "colour_as_claimed": "зеленый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "UnoMag: ALF34-X1",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "1",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0105",
+        "source_urls": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+        "evidence_observation_ids": "ALF-O0016",
+        "family_context_observation_ids": "ALF-O0175",
+        "material_claims": "смола",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "equipment_index_crosslink_unresolved | used_item_evidence",
+        "notes": "Не слито с ТЗ-7,5 на МАЗ-500: индекс ТЗА и суффикс шасси А требуют сверки.",
+        "representative_source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0016"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "МАЗ-500А, топливозаправщик ТЗА-7,5-500А",
+        "display_name_en": "MAZ-500A TZA-7.5-500A fuel tanker",
+        "prototype_model": "MAZ-500A TZA-7.5-500A",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Three-quarter and side/rear views show actual finished cabover tanker with rear equipment compartments, tank fittings and side ladder. Discount/used condition is specimen metadata. Compare root normalC0033 before claiming an additional same-body card.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0105",
+          "ordinal": 1,
+          "url": "https://unomag.ru/image/cache/data/products/wm/e51/88b/145/e5188b145de9048a75d8e992ad08e431-1020x679.jpg",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "title": "(Б/У) МАЗ-500А топливозаправщик ТЗА-7,5-500А, зеленый",
+          "status": 200,
+          "path": "hold-research/ALF-S0105-01.native",
+          "sha256": "3dd55eb7cb06bc96aad59480cc734957464488493878803ed83b60b0af72e49b",
+          "bytes": 576093,
+          "dimensions": [
+            1020,
+            679
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0105",
+          "ordinal": 2,
+          "url": "https://unomag.ru/image/cache/data/products/wm/502/179/88c/50217988cd404d8ef016ada12dd26002-1020x679.jpg",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "title": "(Б/У) МАЗ-500А топливозаправщик ТЗА-7,5-500А, зеленый",
+          "status": 200,
+          "path": "hold-research/ALF-S0105-02.native",
+          "sha256": "156a3d39ed820430e6fb6fc4dcfe4e24dc36f4dbaaf8ba837a187f7dc996f4a7",
+          "bytes": 562486,
+          "dimensions": [
+            1020,
+            679
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0105",
+          "ordinal": 3,
+          "url": "https://unomag.ru/image/cache/data/products/wm/71e/be1/70a/71ebe170a00ba5b9cc1c52baa4394067-1020x679.jpg",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "title": "(Б/У) МАЗ-500А топливозаправщик ТЗА-7,5-500А, зеленый",
+          "status": 200,
+          "path": "hold-research/ALF-S0105-03.native",
+          "sha256": "6418e03529d91821a0780b30c67cfaa893e57305d78e72a21d0eb190fc04205f",
+          "bytes": 535086,
+          "dimensions": [
+            1020,
+            679
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [
+        "ALF-C0033"
+      ],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0105",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "status": 200,
+          "path": "hold-research/ALF-S0105.html",
+          "sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "title": "(Б/У) МАЗ-500А топливозаправщик ТЗА-7,5-500А, зеленый",
+          "h1": [
+            "(Б/У) МАЗ-500А топливозаправщик ТЗА-7,5-500А, зеленый"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0017",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0017",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "maz500_crane_blueyellow",
+        "model_display_name": "МАЗ-500, автокран",
+        "variant_description": "",
+        "colour_as_claimed": "голубой/желтый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut0170",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0115",
+        "source_urls": "https://www.mini-koleso.ru/catalog/21/131/",
+        "evidence_observation_ids": "ALF-O0019",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1965",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "crane_index_unknown",
+        "notes": "Индекс крановой установки не назван; не слито с МКА-10М по одному шасси.",
+        "representative_source_url": "https://www.mini-koleso.ru/catalog/21/131/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0019"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Generic crane source inaccessible; normalC0077 actual MKA10M crane was viewed and supports that existing proposal. No actual image for this separately titled generic observation, so no second crane card proved.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0115",
+          "source_url": "https://www.mini-koleso.ru/catalog/21/131/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0019",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0019",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "ural355_ac26_khaki",
+        "model_display_name": "355 АЦ-2,6",
+        "variant_description": "Цистерна АЦ-2,6, буквенный индекс шасси в заголовке отсутствует",
+        "colour_as_claimed": "хаки",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut0120",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0134",
+        "source_urls": "https://www.mini-koleso.ru/catalog/27/98/",
+        "evidence_observation_ids": "ALF-O0021",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1934",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "prototype_index_incomplete | source_year_conflict | acu62_crosslink_unresolved",
+        "notes": "Не сливать с АЦУ-62-355М. В источнике год1934; не принимать его за год выпуска миниатюры.",
+        "representative_source_url": "https://www.mini-koleso.ru/catalog/27/98/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0021"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Incomplete355/AC2.6 title, prototype/year conflict and no actual specimen photo recovered in finite pass. Do not guess UralZIS/ACU62 identity.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0134",
+          "source_url": "https://www.mini-koleso.ru/catalog/27/98/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0050",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0050",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zil133_bluegray",
+        "model_display_name": "(133), бортовой",
+        "variant_description": "",
+        "colour_as_claimed": "голубой/серый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut0117",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0134",
+        "source_urls": "https://www.mini-koleso.ru/catalog/27/98/",
+        "evidence_observation_ids": "ALF-O0058",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1975",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "prototype_index_incomplete",
+        "notes": "В заголовке нет буквенной марки или суффикса: не достраивать ЗИЛ-133Г1/ГЯ по догадке.",
+        "representative_source_url": "https://www.mini-koleso.ru/catalog/27/98/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0058"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Only indexed incomplete (133) flatbed title remains; no inspected exact finishedALF specimen or resolved chassis suffix. Do not invent a full ZIL133 modification.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0134",
+          "source_url": "https://www.mini-koleso.ru/catalog/27/98/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0051",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0051",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "ac30_53",
+        "model_display_name": "АЦ-30 (53)",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0051 | ALF-S0052",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1 | https://ritmonexx.ru/product/ac-30-53-2743",
+        "evidence_observation_ids": "ALF-O0059 | ALF-O0084",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "equipment_crosslink_unresolved",
+        "notes": "Не отождествлять с АЦУ-10(53А) по одному семейству шасси.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0059",
+        "ALF-O0084"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "АЦ-30 на шасси ГАЗ-53",
+        "display_name_en": "ATs-30 fire engine on GAZ-53 chassis",
+        "prototype_model": "ATs-30 (GAZ-53)",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Two actual views show a crew-cab fire appliance with closed equipment body, roof ladder and hose gear; rear print АЦ30. Do not merge with ACU10 solely because both use53-family chassis.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0052",
+          "ordinal": 1,
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/ac-30-53-2743.jpg?5fb7d4f0d072181369f73467235466f8",
+          "source_url": "https://ritmonexx.ru/product/ac-30-53-2743",
+          "source_html_sha256": "8daf1d29b0b39e3bfde0ba45ea4ac202e52d9c324997c195459f4dfbafc61918",
+          "title": "АЦ-30 (53) в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0052-01.native",
+          "sha256": "dbf434beaf918dc27a109d3fab4f5a0dbfd42b520bbc0a217ffdd849e0ed1023",
+          "bytes": 42148,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0052",
+          "ordinal": 2,
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/ac-30-53-2743-2.jpg?5fb7d4f0d072181369f73467235466f8",
+          "source_url": "https://ritmonexx.ru/product/ac-30-53-2743",
+          "source_html_sha256": "8daf1d29b0b39e3bfde0ba45ea4ac202e52d9c324997c195459f4dfbafc61918",
+          "title": "АЦ-30 (53) в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0052-02.native",
+          "sha256": "3d6848a783412949cb8ec080abd60ed283730957b9b37c160ce62e8e31e16e75",
+          "bytes": 37456,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        },
+        {
+          "source_id": "ALF-S0052",
+          "source_url": "https://ritmonexx.ru/product/ac-30-53-2743",
+          "status": 200,
+          "path": "hold-research/ALF-S0052.html",
+          "sha256": "8daf1d29b0b39e3bfde0ba45ea4ac202e52d9c324997c195459f4dfbafc61918",
+          "title": "АЦ-30 (53) в интернет-магазине Ritmonexx",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0052",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0052",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "al18",
+        "model_display_name": "АЛ-18",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0051",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "evidence_observation_ids": "ALF-O0060",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "chassis_not_stated",
+        "notes": "Шасси и окраска не указаны; индекс АЛ-18 сохранен без достроения.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0060"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "AL18 source confirms archived name/ALF/43 through indexed listing, but current listing routes lose the filter and no exact product image/chassis was recovered. No guessed52/53 suffix.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0057",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0057",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "ac8_500a_unspecified",
+        "model_display_name": "АЦ-8-500А, бензовоз",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "5-01",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "3",
+        "family_context_observation_count": "1",
+        "source_organization_count": "2",
+        "source_ids": "ALF-S0051 | ALF-S0053 | ALF-S0049",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1 | https://ritmonexx.ru/product/ac-8-500a-benzovoz-519 | https://mpdiecast.net/models/alf.html",
+        "evidence_observation_ids": "ALF-O0066 | ALF-O0085 | ALF-O0177",
+        "family_context_observation_ids": "ALF-O0175",
+        "material_claims": "Metal",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "500_500a_chassis_suffix_unresolved",
+        "notes": "Отдельная гипотеза написанного в источнике индекса500А; не дополнительная окраска. Не сливать с МАЗ-500 АЦ-8 без проверки шасси.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0066",
+        "ALF-O0085",
+        "ALF-O0177"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_NO_EXTRA_SAME_BODY_ROOT_ADOPTION_REQUIRED",
+      "proposed_anchor_candidate_id": "ALF-C0040",
+      "reason": "Green AC8-500A retailer actual photographs match visible tank/body/ladder/cab layout of personally viewed blue/grey normalC0040 S0077. Colour alone does not establish another body release. Protocol suffix500A remains raw source evidence; root must choose narrow combined public title.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0053",
+          "ordinal": 1,
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/ac-8-500a-benzovoz-519.jpg?79c054f0867acde071bac0f75713174e",
+          "source_url": "https://ritmonexx.ru/product/ac-8-500a-benzovoz-519",
+          "source_html_sha256": "5c61cdf26869b2456b9b0219c272a1b7a00025ecb1b77badd5a2786f6c33df21",
+          "title": "АЦ-8-500А бензовоз в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0053-01.native",
+          "sha256": "39e7ec5529888f9b4ae7a7eadb020ff5ab3ac69e298de8b3d7c3c356306ed9eb",
+          "bytes": 31519,
+          "dimensions": [
+            658,
+            442
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0053",
+          "ordinal": 2,
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/ac-8-500a-benzovoz-519-2.jpg?79c054f0867acde071bac0f75713174e",
+          "source_url": "https://ritmonexx.ru/product/ac-8-500a-benzovoz-519",
+          "source_html_sha256": "5c61cdf26869b2456b9b0219c272a1b7a00025ecb1b77badd5a2786f6c33df21",
+          "title": "АЦ-8-500А бензовоз в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0053-02.native",
+          "sha256": "f2bb31f64f148ef4343a96cce7053108913981605503b13614e0d6fe29831d87",
+          "bytes": 31696,
+          "dimensions": [
+            658,
+            442
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0049",
+          "source_url": "https://mpdiecast.net/models/alf.html",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        },
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        },
+        {
+          "source_id": "ALF-S0053",
+          "source_url": "https://ritmonexx.ru/product/ac-8-500a-benzovoz-519",
+          "status": 200,
+          "path": "hold-research/ALF-S0053.html",
+          "sha256": "5c61cdf26869b2456b9b0219c272a1b7a00025ecb1b77badd5a2786f6c33df21",
+          "title": "АЦ-8-500А бензовоз в интернет-магазине Ritmonexx",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0058",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0058",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zis585_dump",
+        "model_display_name": "ЗИС-585, самосвал",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "8-02",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "3",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0051 | ALF-S0064",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1 | https://ritmonexx.ru/product/zis-585-samosval-520",
+        "evidence_observation_ids": "ALF-O0067 | ALF-O0073 | ALF-O0089",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "zis150_dump_crosslink_unresolved",
+        "notes": "Индекс585 явно указан. Тождество с двумя окрасками, названными ЗИС-150 самосвал, еще не доказано.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0067",
+        "ALF-O0073",
+        "ALF-O0089"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "ЗИС-585, самосвал",
+        "display_name_en": "ZIS-585 dump truck",
+        "prototype_model": "ZIS-585",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Two actual photographs show a finished ZIS-fronted dump truck and raised tipping body; ALF maker appears on cab graphic and retailer metadata. Generic ZIS150-dump claims do not establish another distinct release.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0064",
+          "ordinal": 1,
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/zis-585-samosval-520.jpg?79c054f0867acde071bac0f75713174e",
+          "source_url": "https://ritmonexx.ru/product/zis-585-samosval-520",
+          "source_html_sha256": "63c08beb34a85156520a1f9676e01e21d699ed6d125cd829333a429b696fcfde",
+          "title": "ЗИС-585 самосвал в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0064-01.native",
+          "sha256": "46ba0db28a62b74c7edc81a0123563bc9b7f0928b00253deac1dbdd74056b4ef",
+          "bytes": 51383,
+          "dimensions": [
+            718,
+            482
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0064",
+          "ordinal": 2,
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zis-585-samosval-520-2.jpg?908e640751273a503ea40bf3902db488",
+          "source_url": "https://ritmonexx.ru/product/zis-585-samosval-520",
+          "source_html_sha256": "63c08beb34a85156520a1f9676e01e21d699ed6d125cd829333a429b696fcfde",
+          "title": "ЗИС-585 самосвал в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0064-02.native",
+          "sha256": "13ffba8643dda7acddfdc9fcd9900a1b4b44c5dda6c2247a7d422e330314159b",
+          "bytes": 49235,
+          "dimensions": [
+            718,
+            482
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        },
+        {
+          "source_id": "ALF-S0064",
+          "source_url": "https://ritmonexx.ru/product/zis-585-samosval-520",
+          "status": 200,
+          "path": "hold-research/ALF-S0064.html",
+          "sha256": "63c08beb34a85156520a1f9676e01e21d699ed6d125cd829333a429b696fcfde",
+          "title": "ЗИС-585 самосвал в интернет-магазине Ritmonexx",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0059",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0059",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "luaz967_ambulance_unsuffixed",
+        "model_display_name": "ЛуАЗ-967, санитарный",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "1-11",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0051 | ALF-S0060",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1 | https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+        "evidence_observation_ids": "ALF-O0068 | ALF-O0087",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "967_967s_index_unresolved",
+        "notes": "Не объединять автоматически с обозначенным ЛуАЗ-967С коллекционера; букваС отсутствует.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0068",
+        "ALF-O0087"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "ЛуАЗ-967, санитарный автомобиль",
+        "display_name_en": "LuAZ-967 ambulance",
+        "prototype_model": "LuAZ-967",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Two actual photographs show the low open amphibious body with two lengthwise stretchers. NormalC0060 actual photo is bare cargo/TPK without stretchers; equipment differs. S/M suffix remains unproved here.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0060",
+          "ordinal": 1,
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/luaz-967-sanitarnyy-547.jpg?e7c23e8bf608931b5ef29cd5fd4cc84a",
+          "source_url": "https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+          "source_html_sha256": "5cc6143bc1de39c34835220f21cc6d5720d4f76e7bacf24e08c25c97dd909083",
+          "title": "ЛУАЗ-967 санитарный в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0060-01.native",
+          "sha256": "d289ac0c0ebd66704a91074d8847f82c2134125880f140670f0a0410fb2a7e16",
+          "bytes": 30653,
+          "dimensions": [
+            658,
+            442
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0060",
+          "ordinal": 2,
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/luaz-967-sanitarnyy-547-2.jpg?233dc6e2f08fe62a58d4452c3b8dc367",
+          "source_url": "https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+          "source_html_sha256": "5cc6143bc1de39c34835220f21cc6d5720d4f76e7bacf24e08c25c97dd909083",
+          "title": "ЛУАЗ-967 санитарный в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0060-02.native",
+          "sha256": "5a2c90b76651dec34f856cacf3e192dcdb8c2e36cd698f9dcc4ca6017a477d22",
+          "bytes": 37942,
+          "dimensions": [
+            598,
+            402
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        },
+        {
+          "source_id": "ALF-S0060",
+          "source_url": "https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+          "status": 200,
+          "path": "hold-research/ALF-S0060.html",
+          "sha256": "5cc6143bc1de39c34835220f21cc6d5720d4f76e7bacf24e08c25c97dd909083",
+          "title": "ЛУАЗ-967 санитарный в интернет-магазине Ritmonexx",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0063",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0063",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "luaz1302_04_farmer",
+        "model_display_name": "ЛуАЗ-1302-04 «Фермер»",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "1-06",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0051 | ALF-S0058",
+        "source_urls": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1 | https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+        "evidence_observation_ids": "ALF-O0072 | ALF-O0088",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "prototype_index_requires_review",
+        "notes": "Индекс1302-04 сохранен как написан; не исправлен в13021 и не объединен с13021-02.",
+        "representative_source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0072",
+        "ALF-O0088"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "ЛуАЗ-1302-04 «Фермер», пикап",
+        "display_name_en": "LuAZ-1302-04 Farmer pickup",
+        "prototype_model": "LuAZ-1302-04",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Actual two views show an extended/crew canopy and short cargo bed; differs from normalC0071 single-row cab/canvas-back pickup personally viewed. Retailer gives1302-04; no workshop SKU asserted.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0058",
+          "ordinal": 1,
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/luaz-1302-04-fermer--875.jpg?8cd251ea1180fd38c9072ff58e3ec5c9",
+          "source_url": "https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+          "source_html_sha256": "97c928d45c07c4f3f80f8c416401ddb6eb818e23cb328a7262c34532aa4868da",
+          "title": "ЛУАЗ-1302-04 \"Фермер\" в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0058-01.native",
+          "sha256": "7286535a8ef3d96cc22b0b441a095fc041ea1c7944f98bf2c19d11ceece7013e",
+          "bytes": 35251,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0058",
+          "ordinal": 2,
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/luaz-1302-04-fermer--875-2.jpg?542d7b6c5eeea6535a91976141508e81",
+          "source_url": "https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+          "source_html_sha256": "97c928d45c07c4f3f80f8c416401ddb6eb818e23cb328a7262c34532aa4868da",
+          "title": "ЛУАЗ-1302-04 \"Фермер\" в интернет-магазине Ritmonexx",
+          "status": 200,
+          "path": "hold-research/ALF-S0058-02.native",
+          "sha256": "b177f1e229332cfffce1dd474ec645af40d8b32b35e35034b51c429362612d43",
+          "bytes": 36132,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0051",
+          "source_url": "https://ritmonexx.ru/catalog/archive-items?availability=all&manufacturer_id=28&page=1",
+          "status": 200,
+          "path": "hold-research/ALF-S0051.html",
+          "sha256": "a60e0ab0c91e0be23179fc0ffa4ea7b0c0c21c21c004227503009ab50e8d6a63",
+          "title": "Ritmonexx | Интернет-магазин масштабных моделей",
+          "h1": [
+            "Архив"
+          ]
+        },
+        {
+          "source_id": "ALF-S0058",
+          "source_url": "https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+          "status": 200,
+          "path": "hold-research/ALF-S0058.html",
+          "sha256": "97c928d45c07c4f3f80f8c416401ddb6eb818e23cb328a7262c34532aa4868da",
+          "title": "ЛУАЗ-1302-04 \"Фермер\" в интернет-магазине Ritmonexx",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0072",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0072",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zis150_dump_bluegray",
+        "model_display_name": "ЗИС-150, самосвал",
+        "variant_description": "",
+        "colour_as_claimed": "голубой/серый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut0431",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0119 | ALF-S0127",
+        "source_urls": "https://www.mini-koleso.ru/catalog/250/20/ | https://www.mini-koleso.ru/catalog/27/110/",
+        "evidence_observation_ids": "ALF-O0100 | ALF-O0101",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1947",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "zis585_crosslink_unresolved",
+        "notes": "Название магазина сохранено; не назначать автоматически индекс585.",
+        "representative_source_url": "https://www.mini-koleso.ru/catalog/250/20/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0100",
+        "ALF-O0101"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Generic blue/grey ZIS150 dump evidence lacks actual inspected image; may overlap provedC0058 ZIS585 dump. Do not create a second card from chassis-versus-appliance wording.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0119",
+          "source_url": "https://www.mini-koleso.ru/catalog/250/20/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        },
+        {
+          "source_id": "ALF-S0127",
+          "source_url": "https://www.mini-koleso.ru/catalog/27/110/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0074",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0074",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zis150_dump_sandgray",
+        "model_display_name": "ЗИС-150, самосвал",
+        "variant_description": "",
+        "colour_as_claimed": "песочный/серый",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Mini-Koleso: mkaut0442",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0113",
+        "source_urls": "https://www.mini-koleso.ru/catalog/21/124/",
+        "evidence_observation_ids": "ALF-O0103",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "1947",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "zis585_crosslink_unresolved",
+        "notes": "Название магазина сохранено; не назначать автоматически индекс585.",
+        "representative_source_url": "https://www.mini-koleso.ru/catalog/21/124/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0103"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Generic sand/grey ZIS150 dump evidence lacks actual inspected image; may overlapC0058. Paint and generic chassis title do not prove another physical release.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0113",
+          "source_url": "https://www.mini-koleso.ru/catalog/21/124/",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0078",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0078",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "maz500a_orangeblue",
+        "model_display_name": "МАЗ-500А",
+        "variant_description": "",
+        "colour_as_claimed": "оранжевый/голубой",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "1",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0020 | ALF-S0027",
+        "source_urls": "https://model-car.ru/catalog/builders/alf/ | https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+        "evidence_observation_ids": "ALF-O0111 | ALF-O0124",
+        "family_context_observation_ids": "ALF-O0175",
+        "material_claims": "металл / пластик",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "body_type_unknown",
+        "notes": "Тип кузова в заголовке не назван. Нельзя приписать бортовой кузов, цистерну или кран только по окраске.",
+        "representative_source_url": "https://model-car.ru/catalog/builders/alf/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0111",
+        "ALF-O0124"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "МАЗ-500А, бортовой автомобиль",
+        "display_name_en": "MAZ-500A flatbed truck",
+        "prototype_model": "MAZ-500A",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Three views including underside show a real two-axle cabover truck with open dropside platform. Previously unknown body is resolved as flatbed.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0027",
+          "ordinal": 1,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/43c/800_533_10f21af4af7a050b36c8dbcbe5151bda2/43c470282ae5d1c7532b9195dc76b1a2.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "title": "МаЗ 500А (оранжевый/голубой)",
+          "status": 200,
+          "path": "hold-research/ALF-S0027-01.native",
+          "sha256": "ae15d5f9c853967ebcabb541dbf37da0d316c047879ca3cd15d38d46b13f0492",
+          "bytes": 40088,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0027",
+          "ordinal": 2,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/5e4/800_533_10f21af4af7a050b36c8dbcbe5151bda2/5e481d27c309224eabd78d01f5639c6d.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "title": "МаЗ 500А (оранжевый/голубой)",
+          "status": 200,
+          "path": "hold-research/ALF-S0027-02.native",
+          "sha256": "b7ed03c28b1eed64951f00de1d66954dfae3e34997446aca0322048b11300de4",
+          "bytes": 39747,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0027",
+          "ordinal": 3,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/be7/800_533_10f21af4af7a050b36c8dbcbe5151bda2/be74b1cc76daa5685a45f5ca1b579823.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "title": "МаЗ 500А (оранжевый/голубой)",
+          "status": 200,
+          "path": "hold-research/ALF-S0027-03.native",
+          "sha256": "549da3f25dc0196bfd65b247c3026d8a223b47a0e8bbdaa5ec56ac5a844c5661",
+          "bytes": 52505,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0020",
+          "source_url": "https://model-car.ru/catalog/builders/alf/",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0020.html",
+          "sha256": "c5e19a7a8eb243ff41171a9d23723ad5fca0b43846924241fa288f105efd8781",
+          "title": "Купить масштабные модели ALF в Спб - model-car.ru",
+          "h1": [
+            "ALF"
+          ]
+        },
+        {
+          "source_id": "ALF-S0027",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0027.html",
+          "sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "title": "МаЗ 500А (оранжевый/голубой)",
+          "h1": [
+            "МаЗ 500А (оранжевый/голубой)"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0079",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0079",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "mercedes_l4500a",
+        "model_display_name": "Mercedes-Benz L4500A",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "иностранный прототип",
+        "scope_status": "SCOPE_REVIEW",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0020 | ALF-S0029",
+        "source_urls": "https://model-car.ru/catalog/builders/alf/ | https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+        "evidence_observation_ids": "ALF-O0112 | ALF-O0125",
+        "family_context_observation_ids": "",
+        "material_claims": "металл / пластик",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "discounted_item_evidence | body_type_unknown",
+        "notes": "Уценка относится к продаваемому экземпляру; это не отдельный заводской выпуск. Не сливать с L4500S KS-25.",
+        "representative_source_url": "https://model-car.ru/catalog/builders/alf/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0112",
+        "ALF-O0125"
+      ],
+      "scope_review_alone_not_exclusion": true,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "Mercedes-Benz L4500A, бортовой автомобиль",
+        "display_name_en": "Mercedes-Benz L4500A flatbed truck",
+        "prototype_model": "Mercedes-Benz L4500A",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Three views show a finished two-axle bonneted truck with open dropside platform. Current retailer makerALF/scale1:43; discounted condition is not a separate release. Foreign geography alone is not an exclusion under current project precedent.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0029",
+          "ordinal": 1,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/888/800_533_10f21af4af7a050b36c8dbcbe5151bda2/888cdcb7cd9fd5fe9aa67b6d2be1dddb.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "title": "Уценка! Mercedes-Benz L4500A",
+          "status": 200,
+          "path": "hold-research/ALF-S0029-01.native",
+          "sha256": "a350cbf962840335d569fc549180c39a025e3cd918eff669c3b9b025d6618d78",
+          "bytes": 44775,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0029",
+          "ordinal": 2,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/41c/800_533_10f21af4af7a050b36c8dbcbe5151bda2/41c07f5bbcc678b5b36c552cc3d96b2d.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "title": "Уценка! Mercedes-Benz L4500A",
+          "status": 200,
+          "path": "hold-research/ALF-S0029-02.native",
+          "sha256": "f2a9fb27b1e31c7b84673354520de9db13966093fa2741d72b5d5be58c47b151",
+          "bytes": 38923,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0029",
+          "ordinal": 3,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/4d7/800_533_10f21af4af7a050b36c8dbcbe5151bda2/4d781fc58439e51d978792d7fab12d89.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "title": "Уценка! Mercedes-Benz L4500A",
+          "status": 200,
+          "path": "hold-research/ALF-S0029-03.native",
+          "sha256": "485ca8071bae2636e8a91a69d76eea382bfa478e37da7e0bc8df0ea3da46def3",
+          "bytes": 34078,
+          "dimensions": [
+            800,
+            533
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0020",
+          "source_url": "https://model-car.ru/catalog/builders/alf/",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0020.html",
+          "sha256": "c5e19a7a8eb243ff41171a9d23723ad5fca0b43846924241fa288f105efd8781",
+          "title": "Купить масштабные модели ALF в Спб - model-car.ru",
+          "h1": [
+            "ALF"
+          ]
+        },
+        {
+          "source_id": "ALF-S0029",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0029.html",
+          "sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "title": "Уценка! Mercedes-Benz L4500A",
+          "h1": [
+            "Уценка! Mercedes-Benz L4500A"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0084",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0084",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "ural355m_pm8",
+        "model_display_name": "УралЗИС-355М ПМ-8",
+        "variant_description": "ПМ-8",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "Model-Car: uzALF001 1",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0021 | ALF-S0031",
+        "source_urls": "https://model-car.ru/catalog/builders/alf/?PAGEN_1=2 | https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+        "evidence_observation_ids": "ALF-O0117 | ALF-O0130",
+        "family_context_observation_ids": "",
+        "material_claims": "смола",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "discounted_item_evidence",
+        "notes": "Позиция уцененная; дефект экземпляра не самостоятельный выпуск. Точное исполнение и окраска не проверены.",
+        "representative_source_url": "https://model-car.ru/catalog/builders/alf/?PAGEN_1=2",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0117",
+        "ALF-O0130"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "УралЗИС-355М ПМ-8",
+        "display_name_en": "UralZIS-355M PM-8 tanker",
+        "prototype_model": "UralZIS-355M PM-8",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Three actual views show a finished UralZIS355M-fronted special vehicle with enclosed broad tank body and Aeroflot graphic. Do not infer tank contents or precise service from that graphic; retain source PM8 title without invented year/SKU.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0031",
+          "ordinal": 1,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/a1d/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/2t392yxawm1wjdlxcrlfmlz489c3lu6c.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "title": "Уценка! Уральский грузовик ЗиС 355М ПМ-8",
+          "status": 200,
+          "path": "hold-research/ALF-S0031-01.native",
+          "sha256": "b314e17f4b3334ee350dcec3791042f101edbc4c693c61d4b34f889c3b88df5c",
+          "bytes": 48379,
+          "dimensions": [
+            1024,
+            682
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0031",
+          "ordinal": 2,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/04b/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/04b5374b6f54a41610012d79dd92479b.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "title": "Уценка! Уральский грузовик ЗиС 355М ПМ-8",
+          "status": 200,
+          "path": "hold-research/ALF-S0031-02.native",
+          "sha256": "f02feef76ddbb6675e2d6c32bb755109796807193356244df4e9119815b4699b",
+          "bytes": 36778,
+          "dimensions": [
+            1020,
+            680
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0031",
+          "ordinal": 3,
+          "url": "https://model-car.ru/upload/resize_cache/iblock/7c2/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/7c210a6171f847801c382c5c67df6da9.jpg",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "title": "Уценка! Уральский грузовик ЗиС 355М ПМ-8",
+          "status": 200,
+          "path": "hold-research/ALF-S0031-03.native",
+          "sha256": "baa363628e8d51f2a631cc13a5f9019d6cbce1356746fe61718f4e6eb50b7ea0",
+          "bytes": 51284,
+          "dimensions": [
+            1020,
+            680
+          ],
+          "format": "JPEG",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0021",
+          "source_url": "https://model-car.ru/catalog/builders/alf/?PAGEN_1=2",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0021.html",
+          "sha256": "d56b6dbf8f8cee707edeb80d579e53e0536c11a125b362591df4cc25bd823a5e",
+          "title": "Купить масштабные модели ALF в Спб - model-car.ru",
+          "h1": [
+            "ALF"
+          ]
+        },
+        {
+          "source_id": "ALF-S0031",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0031.html",
+          "sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "title": "Уценка! Уральский грузовик ЗиС 355М ПМ-8",
+          "h1": [
+            "Уценка! Уральский грузовик ЗиС 355М ПМ-8"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0092",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0092",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "acu62_355m",
+        "model_display_name": "АЦУ-62-355М",
+        "variant_description": "Шасси УралЗИС-355М; исходное ACU-62-355M",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0049",
+        "source_urls": "https://mpdiecast.net/models/alf.html",
+        "evidence_observation_ids": "ALF-O0165",
+        "family_context_observation_ids": "",
+        "material_claims": "Metal",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "ac26_crosslink_unresolved",
+        "notes": "Не объединено с названием355 АЦ-2,6: индекс оборудования отличается.",
+        "representative_source_url": "https://mpdiecast.net/models/alf.html",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0165"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "MPDiecast source unavailable directly and web fallback did not recover an actual ALF ACU62-355M photo. AC2.6/ACU62 relation stays unresolved; not a claim of nonproduction.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0049",
+          "source_url": "https://mpdiecast.net/models/alf.html",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0093",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0093",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "luaz967s_ambulance",
+        "model_display_name": "ЛуАЗ-967С, санитарный",
+        "variant_description": "В источнике LuAZ-967S Volyn ambulance",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "2",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0049 | ALF-S0050",
+        "source_urls": "https://mpdiecast.net/models/alf.html | https://mpdiecast.net/models/luaz.html",
+        "evidence_observation_ids": "ALF-O0170 | ALF-O0181",
+        "family_context_observation_ids": "",
+        "material_claims": "Metal | Metal/resin",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "967_967s_index_unresolved",
+        "notes": "Отдельный обозначенный суффиксS/С; не приравнен к967 санитарному и967М ТПК.",
+        "representative_source_url": "https://mpdiecast.net/models/alf.html",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0170",
+        "ALF-O0181"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "MPDiecast967S textual attribution remains but source photographs unavailable. Existing actual sanitaryC0059 resolves one body; no independently distinguished S variant proved.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0049",
+          "source_url": "https://mpdiecast.net/models/alf.html",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        },
+        {
+          "source_id": "ALF-S0050",
+          "source_url": "https://mpdiecast.net/models/luaz.html",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0095",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0095",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zaz969",
+        "model_display_name": "ЗАЗ-969",
+        "variant_description": "Исходное написание ZAZ-969",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0049",
+        "source_urls": "https://mpdiecast.net/models/alf.html",
+        "evidence_observation_ids": "ALF-O0179",
+        "family_context_observation_ids": "",
+        "material_claims": "Metal",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "prototype_brand_index_requires_review",
+        "notes": "Не исправлено в ЛуАЗ-969 по догадке; требуется проверка подписи и изображений.",
+        "representative_source_url": "https://mpdiecast.net/models/alf.html",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0179"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Collector ZAZ969 label alone does not resolve an actual ALF casting versus normal LuAZ969. No exact inspected photograph recovered; neither rename nor new card inferred.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0049",
+          "source_url": "https://mpdiecast.net/models/alf.html",
+          "status": "UNAVAILABLE",
+          "error_type": "URLError"
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0096",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0096",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "baz3783dm",
+        "model_display_name": "БАЗ-3783ДМ",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0035",
+        "source_urls": "https://modelcarfoto.ru/show.php?cid=4",
+        "evidence_observation_ids": "ALF-O0186",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "body_configuration_unknown",
+        "notes": "Особый суффиксДМ сохранен; не слито с базовыми БАЗ-3783 служебных окрасок.",
+        "representative_source_url": "https://modelcarfoto.ru/show.php?cid=4",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0186"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "БАЗ-3783ДМ, милицейский фургон",
+        "display_name_en": "BAZ-3783DM police van",
+        "prototype_model": "BAZ-3783DM",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Original collector entry followed through observed model/list/vehicle/photo links to actual1300x975 owner photo. Closed van with blue roof lightbar, yellow/blue police livery. Compare normalC0042/C0041 before an extra card; indexDM is collector attribution, no factorySKU.",
+      "actual_photos": [
+        {
+          "candidate_id": "ALF-C0096",
+          "source_url": "https://modelcarfoto.ru/vehicle/3066/",
+          "observed_photo_page": "https://modelcarfoto.ru/photo/4451/?vid=3066",
+          "observed_image_url": "https://modelcarfoto.ru/photo/00/04/45/4451.jpg",
+          "path": "hold-research/ALF-C0096-MCF-4451.native",
+          "sha256": "3bed119fd881b4477f8d66aa46441bcc783568155ffacbb81dc14b485de1077c",
+          "dimensions": [
+            1300,
+            975
+          ],
+          "role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [
+        "ALF-C0042",
+        "ALF-C0041"
+      ],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0035",
+          "source_url": "https://modelcarfoto.ru/show.php?cid=4",
+          "status": 200,
+          "path": "hold-research/ALF-S0035.html",
+          "sha256": "437343fcdb52e91787fef31737dbb9d859def5f1262dc818aa6cc7a4c94a6285",
+          "title": "Рязань — Статистика подвижного состава — Масштабные модели автомобилей",
+          "h1": [
+            "Статистика подвижного состава"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0097",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0097",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "luaz967m_tpk",
+        "model_display_name": "ЛуАЗ-967М, транспортер переднего края",
+        "variant_description": "Окраска в источниках не раскрыта; наблюдение модели, не установленный отдельный заводской выпуск.",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "колесная военная",
+        "scope_status": "SCOPE_REVIEW",
+        "research_status": "HOLD",
+        "article_raw_research": "1-10",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0067",
+        "source_urls": "https://scalebay.ru/listing/8217079",
+        "evidence_observation_ids": "ALF-O0187",
+        "family_context_observation_ids": "",
+        "material_claims": "Смола",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "marketplace_attribution | 967_967m_crosslink_unresolved",
+        "notes": "Scalebay явно пишет967М и артикул1-10 продавца. Не объединять с967 или санитарным967С.",
+        "representative_source_url": "https://scalebay.ru/listing/8217079",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0187"
+      ],
+      "scope_review_alone_not_exclusion": true,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "ScaleBay supplied URL now resolves generic auction page, not this item. No exact retained specimen image recovered; M suffix/body identity versus normalTPK remains unproved. Wheeled military scope itself is eligible.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0067",
+          "source_url": "https://scalebay.ru/listing/8217079",
+          "status": 200,
+          "path": "hold-research/ALF-S0067.html",
+          "sha256": "353731fad199c343d3583f2d2a16188e9a3141becb3e7108f3f6eff45813afe5",
+          "title": "Аукцион масштабных и сборных моделей",
+          "h1": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0099",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0099",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "maz500_tz75_fire",
+        "model_display_name": "МАЗ-500 ТЗ-7,5-500, пожарный",
+        "variant_description": "Источник прямо указывает пожарное назначение",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0043",
+        "source_urls": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+        "evidence_observation_ids": "ALF-O0189",
+        "family_context_observation_ids": "",
+        "material_claims": "металл",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "fire_tanker_equipment_crosslink_unresolved",
+        "notes": "Не приравнен к желтому/белому либо хаки ТЗ-7,5 без проверки пожарного исполнения.",
+        "representative_source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0189"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_NO_EXTRA_SAME_BODY_ROOT_ADOPTION_REQUIRED",
+      "proposed_anchor_candidate_id": "ALF-C0037",
+      "reason": "Three red fire-livery tanker views show same visible round tank/top fitting/side pipe/ladder layout as yellow normalC0037 TZ7.5 actual photo. No extra emergency equipment seen; propose one neutral body under paint waiver, with fire/Aeroflot claims preserved as source executions.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0043",
+          "ordinal": 1,
+          "url": "https://modellux.kiev.ua/files/products/dsc01760_8.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "title": "ТЗ-7,5-500 Маз-500 пожарный, ALF 1:43 купить масштабные модели в магазине Моделлюкс!",
+          "status": 200,
+          "path": "hold-research/ALF-S0043-01.native",
+          "sha256": "0c0c85b5da9aeacd30cb38a5f557bd47ef7ea3b1e599c04c8ee44b5d760b30c2",
+          "bytes": 59350,
+          "dimensions": [
+            1024,
+            682
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0043",
+          "ordinal": 2,
+          "url": "https://modellux.kiev.ua/files/products/dsc01761_4.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "title": "ТЗ-7,5-500 Маз-500 пожарный, ALF 1:43 купить масштабные модели в магазине Моделлюкс!",
+          "status": 200,
+          "path": "hold-research/ALF-S0043-02.native",
+          "sha256": "1f66f0a2b06d5d101647bd0a7f3f967dd99e3eb70e45206b62363c050cf08e21",
+          "bytes": 43044,
+          "dimensions": [
+            1024,
+            682
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0043",
+          "ordinal": 3,
+          "url": "https://modellux.kiev.ua/files/products/dsc01762_4.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "title": "ТЗ-7,5-500 Маз-500 пожарный, ALF 1:43 купить масштабные модели в магазине Моделлюкс!",
+          "status": 200,
+          "path": "hold-research/ALF-S0043-03.native",
+          "sha256": "bf49d753b203812d942e79672f8bd3f575f885e0be9d265c7abeed9fb0250d87",
+          "bytes": 57366,
+          "dimensions": [
+            1024,
+            682
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0043",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0043.html",
+          "sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "title": "ТЗ-7,5-500 Маз-500 пожарный, ALF 1:43 купить масштабные модели в магазине Моделлюкс!",
+          "h1": [
+            "ТЗ-7,5-500 Маз-500 пожарный, ALF 1:43"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0100",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0100",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "baz3783_abr4",
+        "model_display_name": "БАЗ-3783 АБР-4",
+        "variant_description": "АБР-4",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0039",
+        "source_urls": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+        "evidence_observation_ids": "ALF-O0192",
+        "family_context_observation_ids": "",
+        "material_claims": "металл",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "abg_abr4_index_unresolved",
+        "notes": "Буквы и номерАБР-4 не равныАБГ; не объединено с красной АБГ.",
+        "representative_source_url": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0192"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_NO_EXTRA_SAME_BODY_ROOT_ADOPTION_REQUIRED",
+      "proposed_anchor_candidate_id": "ALF-C0086",
+      "reason": "Both three-angle Modellux product and actual normalC0086 SModels photograph display АБР-4 on the same fire van/roof ladder/light layout. Archive ABG title conflicts with legible sideprint. Correct anchor title/narrow to fire van and preserve rawABG, do not create a second body.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0039",
+          "ordinal": 1,
+          "url": "https://modellux.kiev.ua/files/products/dsc00171_10.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+          "source_html_sha256": "a841a99526451d7e88f514fa813b671f9e3e578132a6628594e2074f3f219dd8",
+          "title": "БАЗ 3783 АБР-4 ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0039-01.native",
+          "sha256": "8f8dec96bd7eb05b11ef88a3551b92e6d17bab12a40cdc722404e301870d4a5f",
+          "bytes": 23434,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0039",
+          "ordinal": 2,
+          "url": "https://modellux.kiev.ua/files/products/dsc00172_9.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+          "source_html_sha256": "a841a99526451d7e88f514fa813b671f9e3e578132a6628594e2074f3f219dd8",
+          "title": "БАЗ 3783 АБР-4 ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0039-02.native",
+          "sha256": "bdfc95576207f78d827f90bebdbd5fddca1b62fcf44c71e3db4025aabc046d60",
+          "bytes": 32470,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0039",
+          "ordinal": 3,
+          "url": "https://modellux.kiev.ua/files/products/dsc00173_10.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+          "source_html_sha256": "a841a99526451d7e88f514fa813b671f9e3e578132a6628594e2074f3f219dd8",
+          "title": "БАЗ 3783 АБР-4 ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0039-03.native",
+          "sha256": "0ac8df7a8d8d2bef4333fa6d69e0cd935d2173d55a2e636aa9a20278c96ba66f",
+          "bytes": 25096,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0039",
+          "source_url": "https://modellux.kiev.ua/products/baz-3783-abr-4-alf-143",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0039.html",
+          "sha256": "a841a99526451d7e88f514fa813b671f9e3e578132a6628594e2074f3f219dd8",
+          "title": "БАЗ 3783 АБР-4 ALF 1:43",
+          "h1": [
+            "БАЗ 3783 АБР-4 ALF 1:43"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0102",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0102",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "zis150_fire_halftent",
+        "model_display_name": "ЗИС-150, пожарный полутент",
+        "variant_description": "Пожарный, полутент",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0048",
+        "source_urls": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+        "evidence_observation_ids": "ALF-O0196",
+        "family_context_observation_ids": "",
+        "material_claims": "металл",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "equipment_index_unknown",
+        "notes": "Не слито с ПАХТ-1,6 или ПМЗ-9М: в заголовке индекс не указан.",
+        "representative_source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0196"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "ЗИС-150, пожарный автомобиль с частичным тентом",
+        "display_name_en": "ZIS-150 fire brigade truck with partial canvas cover",
+        "prototype_model": "ZIS-150",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Three actual views show open rear dropside body and forward partial canvas-covered crew compartment; red fireservice markings, different equipment from closed tankers. No unproved technical appliance index.",
+      "actual_photos": [
+        {
+          "source_id": "ALF-S0048",
+          "ordinal": 1,
+          "url": "https://modellux.kiev.ua/files/products/dsc00128_8.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "title": "ЗИС 150 пожарный полутент ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0048-01.native",
+          "sha256": "61b9cfd4a0b4a3f07cee45185de65ddc6950f0a29ac6ee8658d5d4342d8a2d14",
+          "bytes": 25760,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0048",
+          "ordinal": 2,
+          "url": "https://modellux.kiev.ua/files/products/dsc00130_12.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "title": "ЗИС 150 пожарный полутент ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0048-02.native",
+          "sha256": "991ecddde950e20ebcbc0d89121c3b4771d59890527ca4d174d1029ae00ea9a7",
+          "bytes": 34140,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        },
+        {
+          "source_id": "ALF-S0048",
+          "ordinal": 3,
+          "url": "https://modellux.kiev.ua/files/products/dsc00131_9.jpg.1024x768w.webp",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "title": "ЗИС 150 пожарный полутент ALF 1:43",
+          "status": 200,
+          "path": "hold-research/ALF-S0048-03.native",
+          "sha256": "92e6f2d3a54dee6bec38e5c9cc1d1feef2ae59d6a990c73c582a8237d3b9dd96",
+          "bytes": 22718,
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "WEBP",
+          "role": "FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0048",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "status": 200,
+          "path": "shared-source-live/ALF-S0048.html",
+          "sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "title": "ЗИС 150 пожарный полутент ALF 1:43",
+          "h1": [
+            "ЗИС 150 пожарный полутент ALF 1:43"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0107",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0107",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "uaz456_749",
+        "model_display_name": "УАЗ-456 с полуприцепом УАЗ-749",
+        "variant_description": "Опытный автопоезд; комплектность требует фото-проверки",
+        "colour_as_claimed": "",
+        "scale": "1:43",
+        "scale_evidence": "1:43",
+        "category_research": "сцепка",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0007",
+        "source_urls": "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+        "evidence_observation_ids": "ALF-O0202",
+        "family_context_observation_ids": "",
+        "material_claims": "гальваника",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "set_completeness_unverified",
+        "notes": "Подпись называетУАЗ-456, текст описывает автопоезд с749.1960 относится к прототипу.",
+        "representative_source_url": "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0202"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "RECOMMEND_CONFIRMED_BODY_FOR_ROOT_COHORT_RECONCILIATION",
+      "proposed_fields": {
+        "display_name_ru": "УАЗ-456 с полуприцепом УАЗ-749",
+        "display_name_en": "UAZ-456 tractor with UAZ-749 semitrailer",
+        "prototype_model": "UAZ-456 with UAZ-749",
+        "colour_name": null,
+        "release_date": null,
+        "prototype_production_years": null,
+        "series_id": null,
+        "issue_number": null,
+        "article_number": null
+      },
+      "reason": "Personally viewed actual small200x68 publisher photograph shows coupled tractor plus two-axle semitrailer, and surrounding article explicitly attributes ALF and1:43 to this combined prototype. Supports one complete combination; no original single-box packaging claim.",
+      "actual_photos": [
+        {
+          "path": "source-publication-facts-only/ALF-C0107-ALF-S0007.native",
+          "sha256": "a2e90b3bb2f055f3a378afb7d69c28fbcfa14f97351d838838b3e79cdd691a3a",
+          "dimensions": [
+            200,
+            68
+          ],
+          "source_url": "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+          "role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "root_global_identity_checks_before_second_card": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0007",
+          "source_url": "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+          "status": 200,
+          "path": "hold-research/ALF-S0007.html",
+          "sha256": "9689b5d360255a5c8c71f4d95b9738e0488d631f0e2894596d6c659e0fbd6410",
+          "title": "Грузовичок.Серийные самоделки.",
+          "h1": [
+            "Грузовичок.Серийные самоделки."
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0108",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0108",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "luaz1302_08_khaki",
+        "model_display_name": "ЛуАЗ-1302-08",
+        "variant_description": "",
+        "colour_as_claimed": "хаки",
+        "scale": "",
+        "scale_evidence": "",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0009",
+        "source_urls": "https://lmccforum.lviv.ua/viewtopic.php?p=81833",
+        "evidence_observation_ids": "ALF-O0204",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "prototype_index_requires_review | scale_not_stated",
+        "notes": "Написание форума1302-08 сохранено; не исправлено в13021-08, масштаб в наблюдении не указан.",
+        "representative_source_url": "https://lmccforum.lviv.ua/viewtopic.php?p=81833",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0204"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Current LMCC owner post explicitly names1302-08 and contains an observed image link, but one bounded public image GET failed; source scale is absent. Do not borrow43 or crew/body detail from neighbouring13021/1302-04.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0009",
+          "source_url": "https://lmccforum.lviv.ua/viewtopic.php?p=81833",
+          "status": 200,
+          "path": "hold-research/ALF-S0009.html",
+          "sha256": "04d618da6386f2ade9b35848864942ce8e470988adc93d7f69f7e4f6e5d53b7d",
+          "title": "Студія АLF (м. Миколаїв, Україна) - Сторінка 2 - Форум Львівського клЮбу колекціонерів автомоделей",
+          "h1": [
+            "Форум Львівського клЮбу колекціонерів автомоделей",
+            "Форум Львівського клЮбу колекціонерів автомоделей"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "ALF-C0111",
+      "raw_source_candidate": {
+        "candidate_id": "ALF-C0111",
+        "manufacturer_attributed": "ALF / Альф",
+        "group_key": "pns100_157_66",
+        "model_display_name": "ПНС-100 (157)-66",
+        "variant_description": "Пожарная насосная станция",
+        "colour_as_claimed": "",
+        "scale": "",
+        "scale_evidence": "",
+        "category_research": "готовая дорожная",
+        "scope_status": "IN_SCOPE",
+        "research_status": "HOLD",
+        "article_raw_research": "",
+        "manufacturer_article": "",
+        "factory_article_authentication": "NOT_AUTHENTICATED",
+        "merchant_or_publication_identifiers": "",
+        "exact_observation_count": "1",
+        "family_context_observation_count": "0",
+        "source_organization_count": "1",
+        "source_ids": "ALF-S0065",
+        "source_urls": "https://ru.scribd.com/document/1050126611/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%D0%B7%D0%BC-2001-2",
+        "evidence_observation_ids": "ALF-O0240",
+        "family_context_observation_ids": "",
+        "material_claims": "",
+        "prototype_year_claims": "",
+        "source_year_claims": "",
+        "source_year_roles": "",
+        "manufacturer_release_year": "",
+        "release_year_authentication": "NOT_AUTHENTICATED",
+        "risk_flags": "scale_not_stated | 157_157k_index_difference",
+        "notes": "Подпись2001 содержит157, анонс2000 —157К. Масштаб в подписи не указан; анонс отдельным выпуском не посчитан.",
+        "representative_source_url": "https://ru.scribd.com/document/1050126611/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%D0%B7%D0%BC-2001-2",
+        "oma_db_status": "NOT_CHECKED",
+        "oma_media_status": "NOT_CHECKED",
+        "image_rights": "NOT_VERIFIED",
+        "codex_action": "RESOLVE_IDENTITY",
+        "research_date": "2026-11-23"
+      },
+      "factory_article_recommendation": null,
+      "release_date_recommendation": null,
+      "prototype_years_recommendation": null,
+      "source_observation_ids": [
+        "ALF-O0240"
+      ],
+      "scope_review_alone_not_exclusion": false,
+      "new_generation_allowed": false,
+      "source_code_executed": false,
+      "recommendation": "HOLD_EXACT_SECOND_IDENTITY_OR_PHYSICAL_PROOF",
+      "reason": "Current public transcript of2001 publication supports a named historical lead, but no inspected finishedALF specimen photograph or exact scale was established. Do not infer release from a magazine announcement/caption alone.",
+      "actual_photos": [],
+      "fresh_page_evidence": [
+        {
+          "source_id": "ALF-S0065",
+          "source_url": "https://ru.scribd.com/document/1050126611/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%D0%B7%D0%BC-2001-2",
+          "status": 200,
+          "path": "hold-research/ALF-S0065.html",
+          "sha256": "b5069ffe3870c874d04807a9f4a23f87245d56e21251eb97e8abc9ddac8f99f0",
+          "title": "Автомобильный Моделизм 2001-2 | PDF",
+          "h1": [
+            "Автомобильный Моделизм 2001-2",
+            "Автомобильный Моделизм 2001-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope_limits": [
+    "11 physically supported bodies are recommendations, not11 guaranteed new cards; root global reconciliation must avoid same-body normal counterparts.",
+    "3 explicit merge proposals require root adoption; original112 research keys never altered.",
+    "13 unresolved second identities/physical facts remain HOLD, not assertions that releases never existed.",
+    "ALL uploaded/newly generated images forbidden here; retailer/collector pixels facts-only.",
+    "No exact factory article authenticated, no release dates manufactured.",
+    "Pictures personally viewed: shared18 + direct13 successful images via six analysis contacts; plus normal086/037/040/060/071/077 FULL natives, MCF4451FULL and GP107FULL. LMCC failed image not counted as viewed."
+  ]
+}

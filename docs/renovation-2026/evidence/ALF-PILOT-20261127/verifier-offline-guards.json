@@ -1,0 +1,160 @@
+{
+  "status": "PASS_OFFLINE_ACTUAL_SOURCE_FIELDS_ONLY",
+  "tests_passed": 30,
+  "tests": [
+    {
+      "name": "actual sealed69 +actual112 source relation",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "source100 explicitly supports086 rather than another card",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "69proposal exact plus NULLyears-source and six adopted C98 text fields",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial source set rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "held source creates card rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "explained alias removed rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved factory article rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved release date rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved series rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved brand UUID rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic complete Owner69 exact19 accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "missing Owner rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "altered Owner hash rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "partial actual IDs rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate actual UUID rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "generation rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "explicit zero media accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "synthetic nonzero media relational guard accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial media rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "wrong originalSHA rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved body adoption rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "exact retained nativeSHA/technical/pointer guard accepted withoutbodyapproval",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "changed native expectedSHA rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "generic12 separate from21knownmaker census",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "old public field change rejected",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "UNBOUNDframework cannot make HTTP request",
+      "status": "PASS_REJECTED",
+      "type": "VerificationFailure"
+    },
+    {
+      "name": "real nonzero cardcapture positive with synthetic GET/bodies",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "real capture rejects different refreshed mediaUUID",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "real capture rejects wrong refreshed gallerydimensions",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "real capture rejects changed imagecontent label",
+      "status": "PASS_ACCEPTED"
+    }
+  ],
+  "framework_sha256": "07ef4fd4b83b6f011a715336e08104605b09324361218eccbcb61a1e3013ade2",
+  "capture_adapter_sha256": "bcae39e6b2e4f4dcffa75f6e46a30303f6766d3b7960cc7e47ed69124a233ba2",
+  "test_helper_sha256": "b9499f081263a6f1785453512547f6e875dffaf15fe203d99ebf1773dfc43b93",
+  "actual_sealed_fields_sha256": "f43ab8a3271f316d524623c2565a69b794e299d2c8e6bce5b68d3bcd3e42c2cd",
+  "source_disposition_sha256": "5c359f96bb57a87b08246be496ae9895018f4a3d9c1718224480b604e21d1469",
+  "actual_source_scope": {
+    "source_groups": 112,
+    "approved_plan_cards": 69,
+    "HOLD_sources": 42,
+    "alias_sources": 1,
+    "brand_NULL": 26
+  },
+  "fixture_limits": "Actual source/field/native bytes; SYNTHETIC UUIDs, Owner hash, media and visual adoption. No final actual Owner/publication/media proof is claimed.",
+  "final_actual_inputs_bound": false,
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

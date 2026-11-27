@@ -1,0 +1,167 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-27T19:14:16.691420+00:00",
+  "source_archive": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+  "archive_bytes": 274262,
+  "archive_sha256": "198c91a2b0225077c5411ff6e6e384fefa83d422124f26f84d432d7e34889885",
+  "members": [
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/ALF_OMA_VERSTAS_RESEARCH_2026-11-23.xlsx",
+      "bytes": 105026,
+      "sha256": "ed60c416e43976abb4dfe3a95ce5711d3b44b36571d3856fca5cd483edce2ba2"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/CODEX_TASK.md",
+      "bytes": 10636,
+      "sha256": "30dd82e020c6432f8e0de5661c711ac25148d2ddfecb795d8b576ebbc667239c"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/DATA_DICTIONARY.md",
+      "bytes": 11275,
+      "sha256": "56512aa0a10e70c98a46c73a26c8b5acaabf6f41ea541d397d12012e70b60e12"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/README.md",
+      "bytes": 15033,
+      "sha256": "a11344258cedc4da5c20758f86dbdca22df69887c48adfecbcb56a4863cabfd4"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/SHA256SUMS",
+      "bytes": 2659,
+      "sha256": "808b8237559af14097f63ef8fb03d6f798c6e3268cbaca834a1b0e4717d37a5d"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 9666,
+      "sha256": "24e1bd062dbe62d43111fffe6d5ac954cbf2589f77dc0fca2737476f26ca6076"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/VALIDATION_REPORT.md",
+      "bytes": 6807,
+      "sha256": "36ca1331c5a8bca39dd4dfc7a8b83348f9a7b235fa841b4ce41ff0589333f6ff"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_brand_provenance.csv",
+      "bytes": 2323,
+      "sha256": "7e8e07a6f7ba0464e0d1e1c79a822c1adaa0c3205755f8afd5679b34b93b5e27"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_candidates.csv",
+      "bytes": 68069,
+      "sha256": "888b7e38ad68b0a7354b02ca19b462946740051bde71b8b5e3d4d0c56bd8f832"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_candidates.jsonl",
+      "bytes": 167517,
+      "sha256": "fe12f6fb218d34fdc8bb04836a2092ac678011e21fdc3bb632f7a15d4fa8a181"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_condition_observations.csv",
+      "bytes": 3568,
+      "sha256": "02abec17a3f990d35fcf4fd42c49a09663c0925a85a6da18b28fac248a93ce71"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_coverage.csv",
+      "bytes": 5574,
+      "sha256": "d9a515ff262a0bf3504890bc0f7825f328172c49cbc5f6d14c321ee337a5f123"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_excluded_misattributions.csv",
+      "bytes": 3578,
+      "sha256": "c631a1b9857489329284a31794e90a30c5a37b6d81d4fa1f8fca130d303006f3"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_hold_candidates.csv",
+      "bytes": 19765,
+      "sha256": "7410ffa69ebf5fc094c175377bd66ebe3a6ed9e26cc1b58b407c5772d1a9936a"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_identifiers.csv",
+      "bytes": 36614,
+      "sha256": "7522a8d7efe177b96828abc1325cfa804122a3632cb4232c906e15a5d724d421"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_issue_crosslinks.csv",
+      "bytes": 21128,
+      "sha256": "5cc36423ab68fa175ba470abb912dea5110807a301b89599d63e0fc5a047993a"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_manufacturer_profile.json",
+      "bytes": 1124,
+      "sha256": "d57873ce42ad0ab0803b58256f46d4168ff77ae4c0f414229b60d322a6939992"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_media_references.csv",
+      "bytes": 69380,
+      "sha256": "42cef3641d666c7b218c946b83546f41c2876cf71333b270248ec827aa8fc428"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_observation_links.csv",
+      "bytes": 17770,
+      "sha256": "99d8dd2384c1db2a726617332d27ffacb48cfb066bf619ab4d4485cabd346913"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_observation_raw.jsonl",
+      "bytes": 240077,
+      "sha256": "3347f21076100d331d87da5da7c457b63f176e562a31c07f836b3018a6c21197"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_observations.csv",
+      "bytes": 111212,
+      "sha256": "bf8713651b50601d33f8b4ee7c6c9bc886921141d10c53eee5f905420861b8b7"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_observations.jsonl",
+      "bytes": 239674,
+      "sha256": "aa10c96303474945b815e7a6e0ae513d18440cb01495ca1a29760bf4078db596"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_outside_core.csv",
+      "bytes": 19220,
+      "sha256": "051063890afb344f629180941a6a542d7407130fea12fc3ecb7f08228a737d70"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_review_candidates.csv",
+      "bytes": 48994,
+      "sha256": "78055014d7896891b2b842665e8bbf32ce17700139223cbfd039c9269a58e360"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_scope_review.csv",
+      "bytes": 1825,
+      "sha256": "b4a4d42e82217beac980d38d9daf06b523a6d00b355c895e9b519cd4652f261a"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_sources.csv",
+      "bytes": 48217,
+      "sha256": "2fe894613c9eda6ab927a8eccba98af0e8a2df4ccbdd2c83b99cd862dee4cb13"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/alf_visual_review.csv",
+      "bytes": 2959,
+      "sha256": "ed83bd2cd67595453a6818cb9e6e726b68f734f84caf96178459d4896af96ac0"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/dataset_schema.json",
+      "bytes": 11397,
+      "sha256": "d87d80b68f31d530346e22d251018bd7d30b17292b202119a1d12a4c7e591394"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/summary.json",
+      "bytes": 1173,
+      "sha256": "41da8c5d87ae617290b31c6cad1b9ec8d05dd3f8247bae33c95a50e9be20e923"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/validate_dataset.py",
+      "bytes": 37740,
+      "sha256": "a9e3a43237fdb2a0499252d187e80065c00f0820537ea4efb46a282e53be8550"
+    },
+    {
+      "path": "ALF_OMA_VERSTAS_RESEARCH_2026-11-23/validation_results.json",
+      "bytes": 14534,
+      "sha256": "675dc1ddeb9568c884766a061a3d8751b9665a2101b3ad074ca780b5cd376599"
+    }
+  ],
+  "archive_code_executed": false,
+  "production_mutations": false,
+  "publication_sequence": "After completed Russkaya Miniatyura; this is read-only advance preparation."
+}

@@ -1,0 +1,4186 @@
+{
+  "schema": "ALF_FINAL69_FINITE_EXISTING_MEDIA_AUDIT_V1",
+  "status": "COMPLETE_FINITE_AUDIT_69CARDS_1ACTUAL_IMAGE_68GAPS",
+  "at_utc": "2026-11-27T20:02:51.593961+00:00",
+  "counts": {
+    "source_hypotheses": 112,
+    "actual_published_cards": 69,
+    "actual_reused_media_bindings": 1,
+    "distinct_reused_native_originals": 1,
+    "gap_cards": 68,
+    "future_conservative_slots": 64,
+    "future_planning_slots": 59,
+    "future_body_review_slots": 5,
+    "metadata_donor_records": 111,
+    "exact_native_lineage_records": 106,
+    "unique_native_SHA": 91,
+    "unresolved_native_records": 5,
+    "historical_actual_HOLD": 42,
+    "supporting_alias_source_observations": 1
+  },
+  "pins": [
+    {
+      "file": "preflight-public-catalogue.json",
+      "sha256": "f103b73b423af8070008c8689f51ed138c1bcd0dcc7ec2e48dec1dc95a2ed9c7"
+    },
+    {
+      "file": "sealed-final-fields.json",
+      "sha256": "f43ab8a3271f316d524623c2565a69b794e299d2c8e6bce5b68d3bcd3e42c2cd"
+    },
+    {
+      "file": "root-final-source-disposition.json",
+      "sha256": "5c359f96bb57a87b08246be496ae9895018f4a3d9c1718224480b604e21d1469"
+    },
+    {
+      "file": "production-mutation-ledger.json",
+      "sha256": "b57bc6d261d97cf440393a0af76276d700e9bc817f2e3afd6625c52c20998a36"
+    },
+    {
+      "file": "media-body-independent-part01.json",
+      "sha256": "cbaadca8254ddfc9dcb294a6eb3e5e220cdc51c1c02c8ae02af86a7cd2e438d5"
+    },
+    {
+      "file": "media-body-independent-pickup-addendum.json",
+      "sha256": "92932b4144bec3252d05db5cbdc51f20ac08fb27e7cb3d4ab0f11fcdc565528d"
+    },
+    {
+      "file": "existing-media-finite-qa-second63-v2.json",
+      "sha256": "5e57563e8ea168694c36460d6811b4bce1bd22301170ab1da39e9312e3e8e7a5"
+    },
+    {
+      "file": "existing-native-source-trace-current-v2.json",
+      "sha256": "bd5e5a5ba26e51f83750881acbcd303a5b90d68e3aefeda3eb9a87fc2c36bc72"
+    },
+    {
+      "file": "existing-native-pool-fresh-baseline-binding.json",
+      "sha256": "68a24df1ec6fafcd3e2469e1cdbeec6ea3cf1a73cfa6e849239a3b2178b453f9"
+    },
+    {
+      "file": "root-media-visual-adoptions.json",
+      "sha256": "f35c246a47503ab56a500f017430241d1b7a64d65deae8a2504ff486e191db54"
+    },
+    {
+      "file": "actual-owner-one-media-success.json",
+      "sha256": "b9936c0355cb4fc71a3de73e370a425c9ce67a6f42656d03954293f3725ab584"
+    }
+  ],
+  "coverage_ru": "Конечная сверка raw112 гипотез с текущими2854карточками/1356основными изображениями дала111 близких записей; у106записей доказаны точные PNG(91уникальныйSHA). Это происхождение/предварительный отбор, не106визуальныхPASS. Релевантные ближайшие пары кузова/кабины/оборудования проверены двумя агентами; полного попарного1356×112визуального аудита не проводилось.",
+  "rows": [
+    {
+      "candidate_id": "ALF-C0013",
+      "target_actual_uuid": "bae9b4b4-e102-4336-b28f-a33aca6cd409",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — KAZ-MMZ-4502 dump truck, blue/grey",
+        "display_name_ru": "КАЗ-ММЗ-4502, самосвал, синий/серый",
+        "display_name_en": "KAZ-MMZ-4502 dump truck, blue/grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. КАЗ-ММЗ-4502, самосвал, синий/серый.",
+        "description_en": "ALF collectible model in 1:43 scale. KAZ-MMZ-4502 dump truck, blue/grey.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAZ-MMZ-4502",
+        "colour_name": "синий/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0013-ALF-S0107-angle01.native",
+          "sha256": "8a71d47a5604d296dbbeb1c3f1fda7d21ffefba268c35bd828ea5cc7a188ed68",
+          "source_id": "ALF-S0107",
+          "source_url": "https://unomag.ru/alf40-x1-kaz-mmz-4502-samosval-siniy-seryy",
+          "dimensions": [
+            680,
+            503
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0013-ALF-S0107-angle03.native",
+          "sha256": "833e358dfd6ddfad585d797f82f97eee82abd888b1813f133965a2e2f2b30d33",
+          "source_id": "ALF-S0107",
+          "source_url": "https://unomag.ru/alf40-x1-kaz-mmz-4502-samosval-siniy-seryy",
+          "dimensions": [
+            350,
+            225
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0014",
+      "target_actual_uuid": "9460be7d-c74a-4214-b3a1-051fe115e268",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500A TZA-7.5-500A fuel tanker, green",
+        "display_name_ru": "МАЗ-500А, топливозаправщик ТЗА-7,5-500А, зеленый",
+        "display_name_en": "MAZ-500A TZA-7.5-500A fuel tanker, green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500А, топливозаправщик ТЗА-7,5-500А, зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500A TZA-7.5-500A fuel tanker, green.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500A TZA-7.5-500A",
+        "colour_name": "зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason_ru": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0105-01.native",
+          "sha256": "3dd55eb7cb06bc96aad59480cc734957464488493878803ed83b60b0af72e49b",
+          "source_id": "ALF-S0105",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "dimensions": [
+            1020,
+            679
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0105-02.native",
+          "sha256": "156a3d39ed820430e6fb6fc4dcfe4e24dc36f4dbaaf8ba837a187f7dc996f4a7",
+          "source_id": "ALF-S0105",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "dimensions": [
+            1020,
+            679
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0105-03.native",
+          "sha256": "6418e03529d91821a0780b30c67cfaa893e57305d78e72a21d0eb190fc04205f",
+          "source_id": "ALF-S0105",
+          "source_url": "https://unomag.ru/alf34-x1-minskiy-500a-toplivozapravschik-tza-7-5-500a-zelenyy",
+          "source_html_sha256": "67b867dd2a6efeeaf58442df337635d2282a796b68b3537703a26c36f18e43d8",
+          "dimensions": [
+            1020,
+            679
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0016",
+      "target_actual_uuid": "a7ee53be-3981-4641-a668-c25cab842082",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-130G flatbed truck, red",
+        "display_name_ru": "ЗИЛ-130Г, бортовой грузовик, красный",
+        "display_name_en": "ZIL-130G flatbed truck, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-130Г, бортовой грузовик, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-130G flatbed truck, red.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130G",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_FRONT",
+      "reason_ru": "FULLactualверхниеосновныефары/нижниеповоротники; native52 обратное расположение. Не принимать просто поЗИЛ130Г.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0016-ALF-S0102-angle01.native",
+          "sha256": "45fc722f414ea83279c0bd2107d457f51f150e74929de996f67df024ba830b65",
+          "source_id": "ALF-S0102",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=566",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0016-ALF-S0102-angle11.native",
+          "sha256": "7d1c5cb1f6234b5d9049e1b796923a9cf070c1fbc19e823831fa3df7e6e01f1e",
+          "source_id": "ALF-S0102",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=566",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0018",
+      "target_actual_uuid": "11f993ca-d6b1-4632-81b8-4b7b4d9a86da",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500A emergency gas service van, dark green",
+        "display_name_ru": "МАЗ-500А, аварийная газовая служба, темно-зеленый",
+        "display_name_en": "MAZ-500A emergency gas service van, dark green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500А, аварийная газовая служба, темно-зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500A emergency gas service van, dark green.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500A",
+        "colour_name": "темно-зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_KUNG_BODY_IN_FINITE_MAZ_POOL",
+      "reason_ru": "Actual target is a windowed KUNG gas-emergency van. The finite MAZ family pool comprises flatbeds/tractors/dumps and tankers, not this windowed box; no body-compatible source is approved.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0018-ALF-S0104-angle01.native",
+          "sha256": "1233f07467ae3e2a72b71d76040b4f434c9fe39d1d28b09a8549a2e8619d3eb8",
+          "source_id": "ALF-S0104",
+          "source_url": "https://unomag.ru/alf04-minskiy-500a-kung-avariynaya-gazovaya-sluzhba-temno-zelenyy",
+          "dimensions": [
+            680,
+            503
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0018-ALF-S0104-angle03.native",
+          "sha256": "f1f1db32acf59a61bf15e74aae83425faba4a4fc798dd6eb46bdcf1930cd7b0c",
+          "source_id": "ALF-S0104",
+          "source_url": "https://unomag.ru/alf04-minskiy-500a-kung-avariynaya-gazovaya-sluzhba-temno-zelenyy",
+          "dimensions": [
+            350,
+            225
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0020",
+      "target_actual_uuid": "c47bf9d2-13fd-45ab-b52c-a80fe7f76d30",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — YAG-6 flatbed truck, khaki",
+        "display_name_ru": "ЯГ-6, бортовой грузовик, хаки",
+        "display_name_en": "YAG-6 flatbed truck, khaki",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЯГ-6, бортовой грузовик, хаки.",
+        "description_en": "ALF collectible model in 1:43 scale. YAG-6 flatbed truck, khaki.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YAG-6",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0020-ALF-S0083-angle01.native",
+          "sha256": "aa732262f80ca1ef471c3dc8f8853e0ae9c24dce6598ad850f02c197b3d1345a",
+          "source_id": "ALF-S0083",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=542",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0020-ALF-S0083-angle11.native",
+          "sha256": "6dd0a1c22cc94a888766d93b89f4b0b4c34b2b9671c7eafcce43ffb14350293c",
+          "source_id": "ALF-S0083",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=542",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0021",
+      "target_actual_uuid": "dfc76214-6ef3-4fdd-a2de-7705c5046fd0",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — YAG-6 flatbed truck, beige/black",
+        "display_name_ru": "ЯГ-6, бортовой грузовик, бежевый/черный",
+        "display_name_en": "YAG-6 flatbed truck, beige/black",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЯГ-6, бортовой грузовик, бежевый/черный.",
+        "description_en": "ALF collectible model in 1:43 scale. YAG-6 flatbed truck, beige/black.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YAG-6",
+        "colour_name": "бежевый/черный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0021-ALF-S0084-angle01.native",
+          "sha256": "ef3a4dbea26b804c2c8f44a3eddca3beb4e324edaa746d25a596c6608d6bf5d3",
+          "source_id": "ALF-S0084",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=543",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0021-ALF-S0084-angle09.native",
+          "sha256": "39b5ffee6ab7ea725c0bdc1c53f516d33a826301c93f90b362b0314df3a08294",
+          "source_id": "ALF-S0084",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=543",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0022",
+      "target_actual_uuid": "8c1effe9-f240-42cf-b10d-7a63baf0e1d1",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — YAG-6 flatbed truck in green camouflage with dark patches",
+        "display_name_ru": "ЯГ-6, бортовой грузовик, зелёный камуфляж с тёмными пятнами",
+        "display_name_en": "YAG-6 flatbed truck in green camouflage with dark patches",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЯГ-6, бортовой грузовик, зелёный камуфляж с тёмными пятнами.",
+        "description_en": "ALF collectible model in 1:43 scale. YAG-6 flatbed truck in green camouflage with dark patches.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YAG-6",
+        "colour_name": "зеленый камуфляж",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0022-ALF-S0081-angle01.native",
+          "sha256": "c1f7a1e1566d9a3c6d66a89da6fd81dc4da73f5ebc7042969a69b5e69cfd8310",
+          "source_id": "ALF-S0081",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=540",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0022-ALF-S0081-angle10.native",
+          "sha256": "7a51f649e812962465451e0d247809aabd76aff0c9e78c8ba804df800fec5ecf",
+          "source_id": "ALF-S0081",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=540",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0023",
+      "target_actual_uuid": "73ead59a-2c15-48b0-a15e-e1da97367195",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — YAG-6 flatbed truck in green and brown camouflage",
+        "display_name_ru": "ЯГ-6, бортовой грузовик, зелёно-коричневый камуфляж",
+        "display_name_en": "YAG-6 flatbed truck in green and brown camouflage",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЯГ-6, бортовой грузовик, зелёно-коричневый камуфляж.",
+        "description_en": "ALF collectible model in 1:43 scale. YAG-6 flatbed truck in green and brown camouflage.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YAG-6",
+        "colour_name": "зеленый камуфляж",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0023-ALF-S0097-angle01.native",
+          "sha256": "1e4fe76d910cd658d605000eb2838c028ec28712b0c944ef6b4b8408481dfe97",
+          "source_id": "ALF-S0097",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=560",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0023-ALF-S0097-angle12.native",
+          "sha256": "d4b8716ec0e35d9e1a4a2bb3f5c86e449fc7ab960d78acce6b41c8e45e0a754f",
+          "source_id": "ALF-S0097",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=560",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0025",
+      "target_actual_uuid": "290f3027-0e7d-4266-8e2a-53267a8ddea5",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BTR-152 command and staff vehicle, khaki",
+        "display_name_ru": "БТР-152 КШМ, командно-штабная машина, хаки",
+        "display_name_en": "BTR-152 command and staff vehicle, khaki",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БТР-152 КШМ, командно-штабная машина, хаки.",
+        "description_en": "ALF collectible model in 1:43 scale. BTR-152 command and staff vehicle, khaki.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BTR-152 KShM",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0025-ALF-S0082-angle01.native",
+          "sha256": "ea933387897622b5432d74d3017885d85aac65023f25fd545cf62dd81496a99a",
+          "source_id": "ALF-S0082",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=541",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0025-ALF-S0082-angle13.native",
+          "sha256": "fb5c185705495e43ca1fcad752ad1c144e603cb0ea3911064fc84107f0d0b28d",
+          "source_id": "ALF-S0082",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=541",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0026",
+      "target_actual_uuid": "31c88765-18a4-43fb-9d89-913b765c7b2e",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BTR-152 armoured personnel carrier, sand",
+        "display_name_ru": "БТР-152, бронетранспортёр, песочный",
+        "display_name_en": "BTR-152 armoured personnel carrier, sand",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БТР-152, бронетранспортёр, песочный.",
+        "description_en": "ALF collectible model in 1:43 scale. BTR-152 armoured personnel carrier, sand.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BTR-152",
+        "colour_name": "песочный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0026-ALF-S0085-angle01.native",
+          "sha256": "0b8424d5e28a98836de533c277b37db6587976229b36315cdd0ba80e202557f0",
+          "source_id": "ALF-S0085",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=545",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0026-ALF-S0085-angle10.native",
+          "sha256": "696fa22fab3e431421d46e0181c44d68e483fbe10b1d90b37f25a41304b3131f",
+          "source_id": "ALF-S0085",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=545",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0029",
+      "target_actual_uuid": "9b10d15b-a79f-4936-9101-41d3b899f8d9",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — SARZ-2925 fire vehicle, red",
+        "display_name_ru": "САРЗ-2925, пожарный автомобиль, красный",
+        "display_name_en": "SARZ-2925 fire vehicle, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. САРЗ-2925, пожарный автомобиль, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. SARZ-2925 fire vehicle, red.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "SARZ-2925",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0029-ALF-S0086-angle01.native",
+          "sha256": "aff4d2254a3f0c6ca19598b5b53c0205c1ae2cb9f1843da71c464b7b9e93ba81",
+          "source_id": "ALF-S0086",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=546",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0029-ALF-S0086-angle10.native",
+          "sha256": "9eff2c36424e4b4905e65780d0c819281601888570d02f8445d1b21e6e34cf29",
+          "source_id": "ALF-S0086",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=546",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0030",
+      "target_actual_uuid": "1b5cec08-8520-4dd5-9098-abe456959c6c",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-9571 tipper semitrailer, grey",
+        "display_name_ru": "МАЗ-9571, самосвальный полуприцеп, серый",
+        "display_name_en": "MAZ-9571 tipper semitrailer, grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-9571, самосвальный полуприцеп, серый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-9571 tipper semitrailer, grey.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-9571",
+        "colour_name": "серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0030-ALF-S0087-angle01.native",
+          "sha256": "75047c2a48bbe827ee65d1b87fceedcef69846f4beb917e7a1347526251ad11b",
+          "source_id": "ALF-S0087",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=547",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0030-ALF-S0087-angle09.native",
+          "sha256": "67786d93d674a59af2f7efa78a08a75992d044d4ea76f4d429d01cabae5f0a4e",
+          "source_id": "ALF-S0087",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=547",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0031",
+      "target_actual_uuid": "c14f86d4-65c7-4a36-9485-22aafc8151a0",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-62 canvas-top truck, khaki",
+        "display_name_ru": "ГАЗ-62, грузовой автомобиль с тентом, хаки",
+        "display_name_en": "GAZ-62 canvas-top truck, khaki",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-62, грузовой автомобиль с тентом, хаки.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-62 canvas-top truck, khaki.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-62",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_CAB",
+      "reason_ru": "FULLactualбескапотнаякабина с верхнейрешёткой; native109нижняяпередняя решётка, native229капотнаякабина. Оба не соответствуют фактическому ALFГАЗ62.",
+      "QA_reference": "media-body-independent-part01.json + first-part explicit skip review",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0031-ALF-S0088-angle01.native",
+          "sha256": "114263a2afc94536c951b7fded569f9ed44a34b62a269aaa7bc14d174fb43119",
+          "source_id": "ALF-S0088",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=548",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0031-ALF-S0088-angle10.native",
+          "sha256": "25e910a12f93d8bca04483d6096265352cd09349d8f9fbf758f628dac2fe8d4f",
+          "source_id": "ALF-S0088",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=548",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0032",
+      "target_actual_uuid": "4003a005-d2c1-4f8c-bc21-34cab1ef4aef",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — SARZ-2925 ambulance, white/red",
+        "display_name_ru": "САРЗ-2925, скорая медицинская помощь, белый/красный",
+        "display_name_en": "SARZ-2925 ambulance, white/red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. САРЗ-2925, скорая медицинская помощь, белый/красный.",
+        "description_en": "ALF collectible model in 1:43 scale. SARZ-2925 ambulance, white/red.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "SARZ-2925",
+        "colour_name": "белый/красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0032-ALF-S0095-angle01.native",
+          "sha256": "a09fec37e16ff9470fd58d2cd33524e07efba23f3b0bce8b8a80fd38cafb85b4",
+          "source_id": "ALF-S0095",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=555",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0032-ALF-S0095-angle09.native",
+          "sha256": "7a8f506a41eaeaea5c17635f6f68c5bfebf82adb974418d863cfb1804e6c3b43",
+          "source_id": "ALF-S0095",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=555",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0034",
+      "target_actual_uuid": "4f280c47-a248-427b-86a0-4cb6b0b75970",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — SARZ police van, white/blue",
+        "display_name_ru": "САРЗ, милицейский фургон, белый/синий",
+        "display_name_en": "SARZ police van, white/blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. САРЗ, милицейский фургон, белый/синий.",
+        "description_en": "ALF collectible model in 1:43 scale. SARZ police van, white/blue.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "SARZ",
+        "colour_name": "белый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0034-ALF-S0076-angle01.native",
+          "sha256": "e728df87c24bba916d7c7908401fa00ec80284089e1072b081d70e0744096136",
+          "source_id": "ALF-S0076",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1432",
+          "dimensions": [
+            600,
+            338
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0034-ALF-S0076-angle09.native",
+          "sha256": "14c0ed41b05a7f95ad42e1f7d0796bf5e569eaf1134439dc733b390cab5b0b24",
+          "source_id": "ALF-S0076",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1432",
+          "dimensions": [
+            600,
+            338
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0035",
+      "target_actual_uuid": "65119d6d-7214-42fa-be9a-88f3b1f8fb48",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZAZ-11055 Tavria pickup, grey",
+        "display_name_ru": "ЗАЗ-11055 «Таврия», пикап, серый",
+        "display_name_en": "ZAZ-11055 Tavria pickup, grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗАЗ-11055 «Таврия», пикап, серый.",
+        "description_en": "ALF collectible model in 1:43 scale. ZAZ-11055 Tavria pickup, grey.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-11055",
+        "colour_name": "серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_BODY",
+      "reason_ru": "ExactcurrentOwnerSHA2e6a native фактически высокий закрытый фургон; actualALFоткрытыйпикап. Точное происхождение файла не доказывает совпадения кузова.",
+      "QA_reference": "media-body-independent-pickup-addendum.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0035-ALF-S0074-angle01.native",
+          "sha256": "12dcb7100f49e3086f598ba68d3fe2bac6394c5f49cf67e7034a9478c31dc7b0",
+          "source_id": "ALF-S0074",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1206",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0035-ALF-S0074-angle09.native",
+          "sha256": "6c2f5a20022b232116e9396d897da9b11721b77a3a40279168393e7087da9f60",
+          "source_id": "ALF-S0074",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1206",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0036",
+      "target_actual_uuid": "29ce6c30-bb8c-4b44-9a80-1555639cfb66",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-9571 tipper semitrailer, green",
+        "display_name_ru": "МАЗ-9571, самосвальный полуприцеп, зеленый",
+        "display_name_en": "MAZ-9571 tipper semitrailer, green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-9571, самосвальный полуприцеп, зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-9571 tipper semitrailer, green.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-9571",
+        "colour_name": "зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0036-ALF-S0070-angle01.native",
+          "sha256": "999fab851c9c2e3797cf9b9864808f105469457665ebf355babb4ce627624211",
+          "source_id": "ALF-S0070",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1146",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0036-ALF-S0070-angle09.native",
+          "sha256": "e3c5a99e726954018006d1e778c2720cd2b3bb395bf39f6513560f11f2708586",
+          "source_id": "ALF-S0070",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1146",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0037",
+      "target_actual_uuid": "e41d209d-bdc2-4127-9d00-59f1f6fcecbe",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500 TZ-7.5 fuel tanker, yellow/white",
+        "display_name_ru": "МАЗ-500, топливозаправщик ТЗ-7,5, желтый/белый",
+        "display_name_en": "MAZ-500 TZ-7.5 fuel tanker, yellow/white",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500, топливозаправщик ТЗ-7,5, желтый/белый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500 TZ-7.5 fuel tanker, yellow/white.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500 TZ-7.5",
+        "colour_name": "желтый/белый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason_ru": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0037-ALF-S0071-angle01.native",
+          "sha256": "aa50f5db3e3b8d2a70671ade5c348a96591bc2aad33df30e48613b5ed7d6855a",
+          "source_id": "ALF-S0071",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1147",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0037-ALF-S0071-angle09.native",
+          "sha256": "dc9f77cae8764e910199eb323b5d864c136acc35e2089f5bbc5b10597075d0de",
+          "source_id": "ALF-S0071",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1147",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0038",
+      "target_actual_uuid": "8e3bc38b-312f-4d47-bed2-519ae7a0a495",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — SARZ-2925 emergency service van, yellow/red",
+        "display_name_ru": "САРЗ-2925, аварийная служба, желтый/красный",
+        "display_name_en": "SARZ-2925 emergency service van, yellow/red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. САРЗ-2925, аварийная служба, желтый/красный.",
+        "description_en": "ALF collectible model in 1:43 scale. SARZ-2925 emergency service van, yellow/red.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "SARZ-2925",
+        "colour_name": "желтый/красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0038-ALF-S0072-angle01.native",
+          "sha256": "326ec5b749de7cacbf611ccb6602532c72d1f45351600ea25fc47c8f30542b80",
+          "source_id": "ALF-S0072",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1148",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0038-ALF-S0072-angle09.native",
+          "sha256": "9c7b97ed86650caa64531ad34655339d8c9a040db8cf9cf0e31582d22a2f0dad",
+          "source_id": "ALF-S0072",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1148",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0039",
+      "target_actual_uuid": "816ffe90-3d11-4018-a28e-875cb41b7154",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-130 AP-2 fire vehicle, red",
+        "display_name_ru": "ЗИЛ-130 АП-2, пожарный автомобиль, красный",
+        "display_name_en": "ZIL-130 AP-2 fire vehicle, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-130 АП-2, пожарный автомобиль, красный. Пожарная надстройка с лафетным стволом над кабиной.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-130 AP-2 fire vehicle, red. Firefighting body with a monitor above the cab.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130 AP-2",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason_ru": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0039-ALF-S0075-angle01.native",
+          "sha256": "cbc0320b4bb5e06eefc9059875c22609a612be4ec2fc77ff11d646a1cfdeb6bd",
+          "source_id": "ALF-S0075",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1334",
+          "dimensions": [
+            600,
+            338
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0039-ALF-S0075-angle09.native",
+          "sha256": "2e91e1ae8bc3e4f1a05de73b54dc2493a4494ea590c775cb68e88482e9882b84",
+          "source_id": "ALF-S0075",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1334",
+          "dimensions": [
+            600,
+            338
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0040",
+      "target_actual_uuid": "ad7beb93-c45e-42cd-b119-0a111d0a2ee3",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500 ATs-8 fuel tanker, blue/grey",
+        "display_name_ru": "МАЗ-500, топливозаправщик АЦ-8, синий/серый",
+        "display_name_en": "MAZ-500 ATs-8 fuel tanker, blue/grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500, топливозаправщик АЦ-8, синий/серый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500 ATs-8 fuel tanker, blue/grey.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500 ATs-8",
+        "colour_name": "синий/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason_ru": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0040-ALF-S0106-angle01.native",
+          "sha256": "996680fc981d2751b93fb9f045b83b2f609b56c567c75df880d5734bc3b6ece0",
+          "source_id": "ALF-S0106",
+          "source_url": "https://unomag.ru/alf38-x1-minskiy-500-ac-8-toplivozapravschik-siniy-seryy",
+          "dimensions": [
+            680,
+            503
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0040-ALF-S0106-angle06.native",
+          "sha256": "5e2db3fa41e7db09e87189ce3672c6a5ce76fd3643a76db8a3f2a17fa05c5d07",
+          "source_id": "ALF-S0106",
+          "source_url": "https://unomag.ru/alf38-x1-minskiy-500-ac-8-toplivozapravschik-siniy-seryy",
+          "dimensions": [
+            350,
+            225
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0041",
+      "target_actual_uuid": "cfcf463b-f5f6-4101-bb81-081a652a2cc8",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 police van, white/blue",
+        "display_name_ru": "БАЗ-3783, милицейский фургон, белый/синий",
+        "display_name_en": "BAZ-3783 police van, white/blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783, милицейский фургон, белый/синий.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 police van, white/blue.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783",
+        "colour_name": "белый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-focused-addendum/ALF-C0041-ALF-S0078-01.native",
+          "sha256": "7607fb52654eb5acad2fe2bec9636ed29e589a408f0670b2ab9fe68ab3a2d53d",
+          "source_id": "ALF-S0078",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-focused-addendum/ALF-C0041-ALF-S0078-02.native",
+          "sha256": "7a19c0690858dcd1b87e373fb22396384759823aa2e035dcf47ad598af9bd02c",
+          "source_id": "ALF-S0078",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0042",
+      "target_actual_uuid": "1b97a587-7620-4794-864f-5c66435406a6",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 traffic inspection van, yellow",
+        "display_name_ru": "БАЗ-3783, дорожная автоинспекция, желтый",
+        "display_name_en": "BAZ-3783 traffic inspection van, yellow",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783, дорожная автоинспекция, желтый.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 traffic inspection van, yellow.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783",
+        "colour_name": "желтый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason_ru": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0042-ALF-S0079-angle01.native",
+          "sha256": "f0923da9a299438361c270a805a8cada15064301a4e5413fbb222316792bbe54",
+          "source_id": "ALF-S0079",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=538",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0042-ALF-S0079-angle09.native",
+          "sha256": "acd28ac2abd042065578e381139d6dd92b1370a629631700ab1ebb94e3a0602f",
+          "source_id": "ALF-S0079",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=538",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0044",
+      "target_actual_uuid": "29c4c968-a382-401d-a012-795feb91dd7d",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZAZ-11024 Tavria, blue",
+        "display_name_ru": "ЗАЗ-11024 «Таврия», синий",
+        "display_name_en": "ZAZ-11024 Tavria, blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗАЗ-11024 «Таврия», синий.",
+        "description_en": "ALF collectible model in 1:43 scale. ZAZ-11024 Tavria, blue.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-11024",
+        "colour_name": "синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason_ru": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0044-ALF-S0080-angle01.native",
+          "sha256": "9bfbf0fa8c0394d87b4e30651a5717ae6b82e4bc07093c1dac3670fef5e2ba00",
+          "source_id": "ALF-S0080",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=539",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0044-ALF-S0080-angle09.native",
+          "sha256": "5b7887f94470536b5d035178576f34399e06aa9b8cc3f1178dbeca19b609ad1f",
+          "source_id": "ALF-S0080",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=539",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0045",
+      "target_actual_uuid": "98bef5c5-017a-4b03-9df6-d62c4c109871",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZAZ-11024 Tavria freight service car, blue",
+        "display_name_ru": "ЗАЗ-11024 «Таврия», грузовые перевозки, синий",
+        "display_name_en": "ZAZ-11024 Tavria freight service car, blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗАЗ-11024 «Таврия», грузовые перевозки, синий.",
+        "description_en": "ALF collectible model in 1:43 scale. ZAZ-11024 Tavria freight service car, blue.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-11024",
+        "colour_name": "синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason_ru": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0045-ALF-S0101-angle01.native",
+          "sha256": "d904a08148880d0e3127525a5dcddc4eb1bb123efbd61ed94cb1745b02aff172",
+          "source_id": "ALF-S0101",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=565",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0045-ALF-S0101-angle09.native",
+          "sha256": "718aca0341be8eb498fdc6cb600996f8fdd8ba60444581494bd9b4b8316a44fe",
+          "source_id": "ALF-S0101",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=565",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0047",
+      "target_actual_uuid": "f01013a4-3c6d-4384-b1c7-3539507a48ca",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZAZ-11024 Tavria medical assistance car, beige",
+        "display_name_ru": "ЗАЗ-11024 «Таврия», медицинская помощь, бежевый",
+        "display_name_en": "ZAZ-11024 Tavria medical assistance car, beige",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗАЗ-11024 «Таврия», медицинская помощь, бежевый.",
+        "description_en": "ALF collectible model in 1:43 scale. ZAZ-11024 Tavria medical assistance car, beige.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-11024",
+        "colour_name": "бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason_ru": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "QA_reference": "media-body-independent-part01.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0047-ALF-S0103-angle01.native",
+          "sha256": "c363546cff5ee75fbd38f1b142e3e47a45935ec2379e9141dc61f4cc6ac626b7",
+          "source_id": "ALF-S0103",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=567",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0047-ALF-S0103-angle06.native",
+          "sha256": "f9075e249382adfa5a6e257f3be6233ea0a7220898ae2f4b3393d447c9554b38",
+          "source_id": "ALF-S0103",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=567",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0051",
+      "target_actual_uuid": "46d46c97-29a6-4d8f-932d-6fa24eb5901c",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-53 ATs-30 fire engine",
+        "display_name_ru": "ГАЗ-53, пожарный автомобиль АЦ-30",
+        "display_name_en": "GAZ-53 ATs-30 fire engine",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-53, пожарный автомобиль АЦ-30.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-53 ATs-30 fire engine.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53 ATs-30",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REVIEW_EQUIPMENT",
+      "reason_ru": "FULL actualS0052 и ownissue08: уactual прожектор на левом переднем кронштейне и иной верхний набор; уnative два крышевых маяка и иная укладка лестницы/рукавов. Не подтверждено только цветовое различие.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0052-01.native",
+          "sha256": "dbf434beaf918dc27a109d3fab4f5a0dbfd42b520bbc0a217ffdd849e0ed1023",
+          "source_id": "ALF-S0052",
+          "source_url": "https://ritmonexx.ru/product/ac-30-53-2743",
+          "source_html_sha256": "8daf1d29b0b39e3bfde0ba45ea4ac202e52d9c324997c195459f4dfbafc61918",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0052-02.native",
+          "sha256": "3d6848a783412949cb8ec080abd60ed283730957b9b37c160ce62e8e31e16e75",
+          "source_id": "ALF-S0052",
+          "source_url": "https://ritmonexx.ru/product/ac-30-53-2743",
+          "source_html_sha256": "8daf1d29b0b39e3bfde0ba45ea4ac202e52d9c324997c195459f4dfbafc61918",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0053",
+      "target_actual_uuid": "3642f38f-2ae1-4a2f-9438-8ec5597f973e",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BTR-152 armoured personnel carrier, khaki",
+        "display_name_ru": "БТР-152, бронетранспортёр, хаки",
+        "display_name_en": "BTR-152 armoured personnel carrier, khaki",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БТР-152, бронетранспортёр, хаки.",
+        "description_en": "ALF collectible model in 1:43 scale. BTR-152 armoured personnel carrier, khaki.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BTR-152",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БТР152. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0053-ALF-S0099-angle01.native",
+          "sha256": "c772a2ab74795a3399461181094200a981d882fca043adcc07333b08886c04ab",
+          "source_id": "ALF-S0099",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=563",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0053-ALF-S0099-angle06.native",
+          "sha256": "fd73c9817d14d0282f77a7ee90584e7338d01b9e714239dfea06c87504c8da57",
+          "source_id": "ALF-S0099",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=563",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0054",
+      "target_actual_uuid": "c1928329-1efa-4596-91d0-61d83023c803",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — Austin Champ canvas-top utility vehicle",
+        "display_name_ru": "Austin Champ, внедорожник с тентом",
+        "display_name_en": "Austin Champ canvas-top utility vehicle",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. Austin Champ, внедорожник с тентом.",
+        "description_en": "ALF collectible model in 1:43 scale. Austin Champ canvas-top utility vehicle.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Austin Champ",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией AustinChamp. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0054-ALF-S0054-angle01.native",
+          "sha256": "2eefd4c8bc5ae7feebc3e01c95aead917b3d7722e1eabd0374a0abf3cf3af4bd",
+          "source_id": "ALF-S0054",
+          "source_url": "https://ritmonexx.ru/product/austin-champ-2913",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0054-ALF-S0054-angle02.native",
+          "sha256": "8e2e88fa58f2ea52b2ef454f7f4fb5b7262e2215c610a0c8c3c42b85ab156c50",
+          "source_id": "ALF-S0054",
+          "source_url": "https://ritmonexx.ru/product/austin-champ-2913",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0055",
+      "target_actual_uuid": "6b18d9f4-710f-46ae-a09d-4134484b333f",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — KAZ-608V tractor unit",
+        "display_name_ru": "КАЗ-608В, седельный тягач",
+        "display_name_en": "KAZ-608V tractor unit",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. КАЗ-608В, седельный тягач.",
+        "description_en": "ALF collectible model in 1:43 scale. KAZ-608V tractor unit.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAZ-608V",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией КАЗ608В. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0055-ALF-S0057-angle01.native",
+          "sha256": "d21f0c68335e444ea26bddd415b6d8bf89cf40a0cf4d8b29756388a05c8aa88e",
+          "source_id": "ALF-S0057",
+          "source_url": "https://ritmonexx.ru/product/kaz-608v-sedelnyy-tyagach-517",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0055-ALF-S0057-angle02.native",
+          "sha256": "d04b6467e558b00054eb17ce29d2816606f8a59d9fa43690d20f6aafa0671b2d",
+          "source_id": "ALF-S0057",
+          "source_url": "https://ritmonexx.ru/product/kaz-608v-sedelnyy-tyagach-517",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0056",
+      "target_actual_uuid": "6d6efd0d-0d12-4a03-bc01-80cc482a959a",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — KAZ-606A tractor unit",
+        "display_name_ru": "КАЗ-606А, седельный тягач",
+        "display_name_en": "KAZ-606A tractor unit",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. КАЗ-606А, седельный тягач.",
+        "description_en": "ALF collectible model in 1:43 scale. KAZ-606A tractor unit.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KAZ-606A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией КАЗ606А. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0056-ALF-S0056-angle01.native",
+          "sha256": "4d4ce9aef53017c9bbe4617768c576ae7e45e825e068dbfec3e756cb25df7c82",
+          "source_id": "ALF-S0056",
+          "source_url": "https://ritmonexx.ru/product/kaz-606a-sedelnyy-tyagach-518",
+          "dimensions": [
+            658,
+            442
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0056-ALF-S0056-angle02.native",
+          "sha256": "72707a13a9ed1ad11c8a0ee1d1ca504cc3ddd177d178d207ebef2e555057bd30",
+          "source_id": "ALF-S0056",
+          "source_url": "https://ritmonexx.ru/product/kaz-606a-sedelnyy-tyagach-518",
+          "dimensions": [
+            718,
+            482
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0057",
+      "target_actual_uuid": "1304e80d-7fb2-4927-bcbf-2645a26dfb87",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ ATs-8 fuel tanker, green",
+        "display_name_ru": "МАЗ, топливозаправщик АЦ-8, зеленый",
+        "display_name_en": "MAZ ATs-8 fuel tanker, green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ, топливозаправщик АЦ-8, зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ ATs-8 fuel tanker, green.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ ATs-8",
+        "colour_name": "зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_FRONT",
+      "reason_ru": "FULL actualS0053: одна прямоугольная вертикально-реечная решётка; nativeH961/H964/H967 имеют другую восьмисекционную переднюю решётку и различия верхней/боковой аппаратуры. Не принимать лишь поцистерновому семейству.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0053-01.native",
+          "sha256": "39e7ec5529888f9b4ae7a7eadb020ff5ab3ac69e298de8b3d7c3c356306ed9eb",
+          "source_id": "ALF-S0053",
+          "source_url": "https://ritmonexx.ru/product/ac-8-500a-benzovoz-519",
+          "source_html_sha256": "5c61cdf26869b2456b9b0219c272a1b7a00025ecb1b77badd5a2786f6c33df21",
+          "dimensions": [
+            658,
+            442
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0053-02.native",
+          "sha256": "f2bb31f64f148ef4343a96cce7053108913981605503b13614e0d6fe29831d87",
+          "source_id": "ALF-S0053",
+          "source_url": "https://ritmonexx.ru/product/ac-8-500a-benzovoz-519",
+          "source_html_sha256": "5c61cdf26869b2456b9b0219c272a1b7a00025ecb1b77badd5a2786f6c33df21",
+          "dimensions": [
+            658,
+            442
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0058",
+      "target_actual_uuid": "c8ddfa56-a397-4249-9868-f1673bfe35cc",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-585 dump truck",
+        "display_name_ru": "ЗИС-585, самосвал",
+        "display_name_en": "ZIS-585 dump truck",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-585, самосвал.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-585 dump truck.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-585",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ЗИС585самосвал. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0064-01.native",
+          "sha256": "46ba0db28a62b74c7edc81a0123563bc9b7f0928b00253deac1dbdd74056b4ef",
+          "source_id": "ALF-S0064",
+          "source_url": "https://ritmonexx.ru/product/zis-585-samosval-520",
+          "source_html_sha256": "63c08beb34a85156520a1f9676e01e21d699ed6d125cd829333a429b696fcfde",
+          "dimensions": [
+            718,
+            482
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0064-02.native",
+          "sha256": "13ffba8643dda7acddfdc9fcd9900a1b4b44c5dda6c2247a7d422e330314159b",
+          "source_id": "ALF-S0064",
+          "source_url": "https://ritmonexx.ru/product/zis-585-samosval-520",
+          "source_html_sha256": "63c08beb34a85156520a1f9676e01e21d699ed6d125cd829333a429b696fcfde",
+          "dimensions": [
+            718,
+            482
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0059",
+      "target_actual_uuid": "c8d3610f-4031-4b04-a064-f5a8b4f2cd3a",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-967 medical transporter",
+        "display_name_ru": "ЛуАЗ-967, санитарный транспортёр",
+        "display_name_en": "LuAZ-967 medical transporter",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-967, санитарный транспортёр.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-967 medical transporter.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-967",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_MODIFICATION",
+      "reason_ru": "Дополнительно FULLactualS0060: ранняя передняя панель с центральной решёткой/инаковыми фонарями, борта с видимыми отдельными секциями. OwnAL066изображает другую переднюю панель/целыйборт967M, не подтверждён санитарный набор.",
+      "QA_reference": "final audit additive FULL local S0060review",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0060-01.native",
+          "sha256": "d289ac0c0ebd66704a91074d8847f82c2134125880f140670f0a0410fb2a7e16",
+          "source_id": "ALF-S0060",
+          "source_url": "https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+          "source_html_sha256": "5cc6143bc1de39c34835220f21cc6d5720d4f76e7bacf24e08c25c97dd909083",
+          "dimensions": [
+            658,
+            442
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0060-02.native",
+          "sha256": "5a2c90b76651dec34f856cacf3e192dcdb8c2e36cd698f9dcc4ca6017a477d22",
+          "source_id": "ALF-S0060",
+          "source_url": "https://ritmonexx.ru/product/luaz-967-sanitarnyy-547",
+          "source_html_sha256": "5cc6143bc1de39c34835220f21cc6d5720d4f76e7bacf24e08c25c97dd909083",
+          "dimensions": [
+            598,
+            402
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0060",
+      "target_actual_uuid": "d2a1dd9c-3e63-46d9-aa93-2feaff186fce",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-967 front-line transporter, khaki",
+        "display_name_ru": "ЛуАЗ-967, транспортёр переднего края, хаки",
+        "display_name_en": "LuAZ-967 front-line transporter, khaki",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-967, транспортёр переднего края, хаки.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-967 front-line transporter, khaki.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-967",
+        "colour_name": "хаки",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REVIEW_BODY",
+      "reason_ru": "FULL actualC0060 и nativeAL066: различаются передняя панель/решётка, бортовая конструкция и схема видимого внешнего оборудования. Исходный967 не объявлен тем же967M по названию.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0060-ALF-S0090-angle01.native",
+          "sha256": "28efcb3b51dd2dd61f38802b244e30745132bb1272ba810caf21805ab4d00e77",
+          "source_id": "ALF-S0090",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=550",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0060-ALF-S0090-angle06.native",
+          "sha256": "9920d6529dc36fc546d8bc86ccc23cdc2292e5e15cbae9b17f1342423362f468",
+          "source_id": "ALF-S0090",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=550",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0061",
+      "target_actual_uuid": "beaf1bbb-8e7a-4ca3-8e8f-5ab60138cb07",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-969M",
+        "display_name_ru": "ЛуАЗ-969М",
+        "display_name_en": "LuAZ-969M",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-969М.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-969M.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-969M",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "ACCEPTED_ACTUAL_PUBLISHED_BASE_VEHICLE",
+      "reason_ru": "RootFULLпринялсовместимуюсхемукороткогоЛуАЗ969M/мягкоговерха/окна/переднейкомпоновки. Native06db точносохранён и реальноопубликованOwnerсoriginalSHAwitness. Цветнеобещается; этоиллюстрацияреальногобазовогопрототипа.",
+      "QA_reference": "root-media-visual-adoptions.json + actual-owner-one-media-success.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0061-ALF-S0062-angle01.native",
+          "sha256": "47c1e247776e296dccbdb38b738493fde54778cf9be9c241c4f10007efbcb12f",
+          "source_id": "ALF-S0062",
+          "source_url": "https://ritmonexx.ru/product/luaz-969m-550",
+          "dimensions": [
+            598,
+            402
+          ]
+        }
+      ],
+      "actual_published_media": {
+        "candidate_id": "ALF-C0061",
+        "target_item_id": "beaf1bbb-8e7a-4ca3-8e8f-5ab60138cb07",
+        "media_id": "90953116-42f1-5576-86a5-e952d5bacd17",
+        "original_sha256": "06dbfc028ad6748654d69166b06250a576bd253d38da082035d2423351ed94b4",
+        "source_item_id": "174b22c9-7fd9-4d4f-82d0-04bd44540c2b",
+        "source_media_id": "d93b69d5-97b1-5e44-8bf8-48969592e9cd",
+        "actual_owner_original_sha_witness": true,
+        "published_status_observed": true,
+        "filechooser_setFiles_calls": 1,
+        "save_publish_clicks": 1,
+        "upload_retries": 0,
+        "upload_started_at": "2026-11-27T19:58:37.039Z",
+        "selection_fingerprint": "ecb24c282818b7a9ef3bb601627ceb247a38d143914146f0255f09bdcb0c742f",
+        "publication_fingerprint": "cf99aa113f93a83acae2b27e64d79dedfa4ddbd4117e84ece94bbe6ae7cf69d4",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "rights_basis": "generated"
+      },
+      "root_visual_adopted": true,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0063",
+      "target_actual_uuid": "9c6b112d-0f1c-4a3b-b77b-293453bee8f2",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-1302-04 Farmer pickup",
+        "display_name_ru": "ЛуАЗ-1302-04 «Фермер», пикап",
+        "display_name_en": "LuAZ-1302-04 Farmer pickup",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-1302-04 «Фермер», пикап.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-1302-04 Farmer pickup.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-1302-04",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_NATIVE",
+      "reason_ru": "Пикап/Фермер требует своего заднего кузова. Тентованный пассажирский969 не заменяет его.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0058-01.native",
+          "sha256": "7286535a8ef3d96cc22b0b441a095fc041ea1c7944f98bf2c19d11ceece7013e",
+          "source_id": "ALF-S0058",
+          "source_url": "https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+          "source_html_sha256": "97c928d45c07c4f3f80f8c416401ddb6eb818e23cb328a7262c34532aa4868da",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0058-02.native",
+          "sha256": "b177f1e229332cfffce1dd474ec645af40d8b32b35e35034b51c429362612d43",
+          "source_id": "ALF-S0058",
+          "source_url": "https://ritmonexx.ru/product/luaz-1302-04-fermer--875",
+          "source_html_sha256": "97c928d45c07c4f3f80f8c416401ddb6eb818e23cb328a7262c34532aa4868da",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0066",
+      "target_actual_uuid": "9a79ca72-45a2-444a-8056-371fcc2d7009",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-164 flatbed truck",
+        "display_name_ru": "ЗИЛ-164, бортовой грузовик",
+        "display_name_en": "ZIL-164 flatbed truck",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-164, бортовой грузовик.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-164 flatbed truck.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-164",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REVIEW_EXECUTION",
+      "reason_ru": "FULL actualC0066 и native49: семейство бортового164 близкое, но уnative высокие передние фонари на стойках, уactual низкие малые маркеры; геометрия платформы/дисков также не доказана одинаковой. Не объявлять автоматически только литьём.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0066-ALF-S0063-angle01.native",
+          "sha256": "7054ae9200e9f8baa960beb7645ffd41c3658c309eb4d53745ee1aa800f9089c",
+          "source_id": "ALF-S0063",
+          "source_url": "https://ritmonexx.ru/product/zil-164-bortovoy-885",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0067",
+      "target_actual_uuid": "7041fce7-e9cc-4e9f-b23b-006e5bef874e",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-969A",
+        "display_name_ru": "ЛуАЗ-969А",
+        "display_name_en": "LuAZ-969A",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-969А.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-969A.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-969A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_FRONT",
+      "reason_ru": "FULL actualC0067 и native969A: actual прямоугольная тёмная решётка/верхние дворники, native трапециевидная решётка и нижние дворники. Это не доказано только окраской.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0067-ALF-S0061-angle01.native",
+          "sha256": "0682b067acf366f41aed66299825ddc46572b566949cba71c116836b356ae840",
+          "source_id": "ALF-S0061",
+          "source_url": "https://ritmonexx.ru/product/luaz-969a-886",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0070",
+      "target_actual_uuid": "fc169b9d-2a94-481c-b442-c433432491c4",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-157 AR-2 hose vehicle, red",
+        "display_name_ru": "ЗИЛ-157 АР-2, рукавный автомобиль, красный",
+        "display_name_en": "ZIL-157 AR-2 hose vehicle, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-157 АР-2, рукавный автомобиль, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-157 AR-2 hose vehicle, red.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 AR-2",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_BODY",
+      "reason_ru": "FULL actualC0070front/side и native33: actual имеет переднюю боковую лестницу и иное положение/пропорции окон надстройки; native другую боковину и выступающий передний громкоговоритель. Общая надписьАР2 не доказывает одну конфигурацию.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-focused-addendum/ALF-C0070-ALF-S0046-01.native",
+          "sha256": "206daaa5b6d68d76da1245832bc451c3463be765d5ebe4e3e90942e69e6d2991",
+          "source_id": "ALF-S0046",
+          "dimensions": [
+            1024,
+            576
+          ]
+        },
+        {
+          "path": "normal-focused-addendum/ALF-C0070-ALF-S0046-02.native",
+          "sha256": "61091b82a3538944bf03bc648d2eb2c17f6ad3a705f2225c023e6ebf0c305752",
+          "source_id": "ALF-S0046",
+          "dimensions": [
+            1024,
+            576
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0071",
+      "target_actual_uuid": "8f4950ec-4142-4259-8d22-24680abd95c6",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-13021 flatbed pickup",
+        "display_name_ru": "ЛуАЗ-13021, бортовой пикап",
+        "display_name_en": "LuAZ-13021 flatbed pickup",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-13021, бортовой пикап.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-13021 flatbed pickup.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-13021",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ЛуАЗ13021пикап. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0071-ALF-S0059-angle01.native",
+          "sha256": "694dca64cd424ffdb7cb50600be882db15fd7613d3bfdba1af4a5e0b098b9877",
+          "source_id": "ALF-S0059",
+          "source_url": "https://ritmonexx.ru/product/luaz-13021-bortovoy-1779",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0075",
+      "target_actual_uuid": "05e9342e-c57c-47d5-9e26-9818e4b4fc91",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-53 KS-1562 mobile crane",
+        "display_name_ru": "ГАЗ-53, автокран КС-1562",
+        "display_name_en": "GAZ-53 KS-1562 mobile crane",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-53, автокран КС-1562.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-53 KS-1562 mobile crane.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53 KS-1562",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией КС1562автокран. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0075-ALF-S0026-angle01.native",
+          "sha256": "4df18c46731c671e5432f1eb615a26f1a195681738317dcd9b41507180607d41",
+          "source_id": "ALF-S0026",
+          "source_url": "https://model-car.ru/catalog/builders/alf/gaz_53_mobile_crane_ks_1562/",
+          "dimensions": [
+            700,
+            467
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0075-ALF-S0026-angle03.native",
+          "sha256": "a0940a8e829a10f65c42290171a2cd1f51206a03b66315848b101c30d530f07a",
+          "source_id": "ALF-S0026",
+          "source_url": "https://model-car.ru/catalog/builders/alf/gaz_53_mobile_crane_ks_1562/",
+          "dimensions": [
+            700,
+            467
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0076",
+      "target_actual_uuid": "21b204b0-6486-42ea-b713-5a7822a8aa90",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BTR-152 fire vehicle, red",
+        "display_name_ru": "БТР-152, пожарный автомобиль, красный",
+        "display_name_en": "BTR-152 fire vehicle, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БТР-152, пожарный автомобиль, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. BTR-152 fire vehicle, red.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BTR-152",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БТР152пожарный. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0076-ALF-S0094-angle01.native",
+          "sha256": "0a689522c16d42a5bc82849a7fda9a40441f09b08d2793e7bbe8ec24505e6689",
+          "source_id": "ALF-S0094",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=554",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0076-ALF-S0094-angle07.native",
+          "sha256": "e446fb86ab16e15beb5b4c81acc8e337b7e2e9ecc5a956e30e797ff95c2e5268",
+          "source_id": "ALF-S0094",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=554",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0077",
+      "target_actual_uuid": "2e4765c5-138f-4a59-a02d-0e9fabf78ce8",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500 MKA-10M mobile crane",
+        "display_name_ru": "МАЗ-500, автокран МКА-10М",
+        "display_name_en": "MAZ-500 MKA-10M mobile crane",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500, автокран МКА-10М.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500 MKA-10M mobile crane.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500 MKA-10M",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией МКА10Мавтокран. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0077-ALF-S0025-angle01.native",
+          "sha256": "be9582d7104301d766f6e336914ceedaca5099a6c232ad66769d41c007f01fc5",
+          "source_id": "ALF-S0025",
+          "source_url": "https://model-car.ru/catalog/builders/alf/crane_mca_10m_on_chassis_maz_500/",
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0077-ALF-S0025-angle04.native",
+          "sha256": "cf60d45650570d9c49faf1fa91f235703367dc3d08675d13006131f4572d25ae",
+          "source_id": "ALF-S0025",
+          "source_url": "https://model-car.ru/catalog/builders/alf/crane_mca_10m_on_chassis_maz_500/",
+          "dimensions": [
+            800,
+            533
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0078",
+      "target_actual_uuid": "f729a0ea-5ba2-4c03-9bc5-72da6b4ba956",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500A flatbed truck, orange/light blue",
+        "display_name_ru": "МАЗ-500А, бортовой грузовик, оранжевый/голубой",
+        "display_name_en": "MAZ-500A flatbed truck, orange/light blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500А, бортовой грузовик, оранжевый/голубой.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500A flatbed truck, orange/light blue.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500A",
+        "colour_name": "оранжевый/голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REVIEW_FRONT",
+      "reason_ru": "FULL actualS0027 и nativeMAZ500Ablue/early500green: actual одна вертикальная решётка и нижние указатели; native500A восьмисекционная решётка, native500 ранняя иная компоновка фонарей. Нет безусловной привязки500Aпоимени.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0027-01.native",
+          "sha256": "ae15d5f9c853967ebcabb541dbf37da0d316c047879ca3cd15d38d46b13f0492",
+          "source_id": "ALF-S0027",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0027-02.native",
+          "sha256": "b7ed03c28b1eed64951f00de1d66954dfae3e34997446aca0322048b11300de4",
+          "source_id": "ALF-S0027",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0027-03.native",
+          "sha256": "549da3f25dc0196bfd65b247c3026d8a223b47a0e8bbdaa5ec56ac5a844c5661",
+          "source_id": "ALF-S0027",
+          "source_url": "https://model-car.ru/catalog/builders/alf/maz_500a_orange_blue/",
+          "source_html_sha256": "a47dd088803d1f7a88ccc22195c99cb570883da194825dafb296ef01111125bb",
+          "dimensions": [
+            800,
+            533
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0079",
+      "target_actual_uuid": "e4019cf7-f057-4a15-92ac-f55480353699",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — Mercedes-Benz L4500A flatbed truck",
+        "display_name_ru": "Mercedes-Benz L4500A, бортовой грузовик",
+        "display_name_en": "Mercedes-Benz L4500A flatbed truck",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. Mercedes-Benz L4500A, бортовой грузовик.",
+        "description_en": "ALF collectible model in 1:43 scale. Mercedes-Benz L4500A flatbed truck.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Mercedes-Benz L4500A",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией MercedesL4500A. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0029-01.native",
+          "sha256": "a350cbf962840335d569fc549180c39a025e3cd918eff669c3b9b025d6618d78",
+          "source_id": "ALF-S0029",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0029-02.native",
+          "sha256": "f2a9fb27b1e31c7b84673354520de9db13966093fa2741d72b5d5be58c47b151",
+          "source_id": "ALF-S0029",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0029-03.native",
+          "sha256": "485ca8071bae2636e8a91a69d76eea382bfa478e37da7e0bc8df0ea3da46def3",
+          "source_id": "ALF-S0029",
+          "source_url": "https://model-car.ru/catalog/builders/alf/the_markdowns_mercedes_benz_l4500a/",
+          "source_html_sha256": "da99c079666e94c32ec806c43f9c41bc84b9cdb2249996667f00a381f07022d5",
+          "dimensions": [
+            800,
+            533
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0080",
+      "target_actual_uuid": "a608f404-eb43-4f24-87b1-c75a8ca88449",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — UralZIS-355M bread van, brown/grey",
+        "display_name_ru": "УралЗИС-355М, фургон «Хлеб», коричневый/серый",
+        "display_name_en": "UralZIS-355M bread van, brown/grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. УралЗИС-355М, фургон «Хлеб», коричневый/серый.",
+        "description_en": "ALF collectible model in 1:43 scale. UralZIS-355M bread van, brown/grey.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UralZIS-355M",
+        "colour_name": "коричневый/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией фургонХлеб355M. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0080-ALF-S0032-angle01.native",
+          "sha256": "1bbecf148b6a6abc1b981f388c526f0ce0c2ac1e91f856da12fbac88fb7ab652",
+          "source_id": "ALF-S0032",
+          "source_url": "https://model-car.ru/catalog/builders/alf/uralzis_355m_furgon_khleb_1954g_korichnevyy_seryy/",
+          "dimensions": [
+            1020,
+            726
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0080-ALF-S0032-angle04.native",
+          "sha256": "66d3a1dcfd6f0caca90f78a36c8489ce2deff30254f4159592c56f3537622f1d",
+          "source_id": "ALF-S0032",
+          "source_url": "https://model-car.ru/catalog/builders/alf/uralzis_355m_furgon_khleb_1954g_korichnevyy_seryy/",
+          "dimensions": [
+            1020,
+            726
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0081",
+      "target_actual_uuid": "ce0a7785-f197-4bcc-910f-11848848ddeb",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-150 APA, green",
+        "display_name_ru": "ЗИС-150 АПА, зеленый",
+        "display_name_en": "ZIS-150 APA, green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-150 АПА, зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-150 APA, green.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150 APA",
+        "colour_name": "зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "АПА представляет самостоятельное оснащение платформы/аэродромной машины. Nativeобычного бортовогоЗИС150 не подтверждает его аппаратуру.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0081-ALF-S0096-angle01.native",
+          "sha256": "2f13d754960046537cc0bb331ad34b4fc628b8dd9ed4dd5304e5fe5250fda701",
+          "source_id": "ALF-S0096",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=557",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0081-ALF-S0096-angle14.native",
+          "sha256": "636d9c8c8f719d7c570c04bc5d01fc1dfb5b8b0b07d827f0a8342d15eefa0efe",
+          "source_id": "ALF-S0096",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=557",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0082",
+      "target_actual_uuid": "d0be8e54-0e0e-463f-b7b2-2d1ef39ce14b",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — UralZIS-355M bread van, light blue/grey",
+        "display_name_ru": "УралЗИС-355М, фургон «Хлеб», голубой/серый",
+        "display_name_en": "UralZIS-355M bread van, light blue/grey",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. УралЗИС-355М, фургон «Хлеб», голубой/серый.",
+        "description_en": "ALF collectible model in 1:43 scale. UralZIS-355M bread van, light blue/grey.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UralZIS-355M",
+        "colour_name": "голубой/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией фургонХлеб355M. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0082-ALF-S0030-angle01.native",
+          "sha256": "8886eac1aa6d827efe2082910318fe414979b26ae833da71b5ef932c565847fd",
+          "source_id": "ALF-S0030",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_vms_355m_bread/",
+          "dimensions": [
+            700,
+            525
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0082-ALF-S0030-angle02.native",
+          "sha256": "91b7923a6f04fda74ce28fa77d0e7f6efd793e2e64d7ce506c3213c1fdc9bcbc",
+          "source_id": "ALF-S0030",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_vms_355m_bread/",
+          "dimensions": [
+            700,
+            525
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0083",
+      "target_actual_uuid": "2f068745-58ad-45e6-bf33-877669edba0e",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-151 truck with single rear wheels",
+        "display_name_ru": "ЗИС-151, односкатные задние колёса",
+        "display_name_en": "ZIS-151 truck with single rear wheels",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-151, односкатные задние колёса.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-151 truck with single rear wheels.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_BODY",
+      "reason_ru": "FULL actualC0083 имеет тентованный кузов и горизонтальную переднюю решётку; native38 открыт и имеет вертикальную решётку/другую схему фонарей. Single-wheelметка не отменяет кузов/кабину.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0083-ALF-S0034-angle01.native",
+          "sha256": "072f451090c3673c31248b283fefacd75e17d72151316e3f4ac4f669da9c68a9",
+          "source_id": "ALF-S0034",
+          "source_url": "https://model-car.ru/catalog/builders/alf/zis_151_shed/",
+          "dimensions": [
+            1020,
+            680
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0083-ALF-S0034-angle04.native",
+          "sha256": "ce37b103128e74590018603166ac62714cf3541b452fbf03b57bb21985e698ec",
+          "source_id": "ALF-S0034",
+          "source_url": "https://model-car.ru/catalog/builders/alf/zis_151_shed/",
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0084",
+      "target_actual_uuid": "9cb20be3-fadd-4925-a4fa-40c798ef77cf",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — UralZIS-355M PM-8 tanker",
+        "display_name_ru": "УралЗИС-355М ПМ-8, цистерна",
+        "display_name_en": "UralZIS-355M PM-8 tanker",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. УралЗИС-355М ПМ-8, цистерна.",
+        "description_en": "ALF collectible model in 1:43 scale. UralZIS-355M PM-8 tanker.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UralZIS-355M PM-8",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ПМ8на355M. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0031-01.native",
+          "sha256": "b314e17f4b3334ee350dcec3791042f101edbc4c693c61d4b34f889c3b88df5c",
+          "source_id": "ALF-S0031",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "dimensions": [
+            1024,
+            682
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0031-02.native",
+          "sha256": "f02feef76ddbb6675e2d6c32bb755109796807193356244df4e9119815b4699b",
+          "source_id": "ALF-S0031",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "dimensions": [
+            1020,
+            680
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0031-03.native",
+          "sha256": "baa363628e8d51f2a631cc13a5f9019d6cbce1356746fe61718f4e6eb50b7ea0",
+          "source_id": "ALF-S0031",
+          "source_url": "https://model-car.ru/catalog/builders/alf/ural_zis_355m_pm_8/",
+          "source_html_sha256": "3b499998ce714cd81537900cebaf573bbaea51aff7ca4739ae1af398a3b56874",
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0085",
+      "target_actual_uuid": "5c48dfae-b4c7-4f8f-880a-58b582c3d91b",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 household service van, light blue",
+        "display_name_ru": "БАЗ-3783 «Служба быта», голубой",
+        "display_name_en": "BAZ-3783 household service van, light blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783 «Служба быта», голубой.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 household service van, light blue.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783",
+        "colour_name": "голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БАЗ3783службабыта. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0085-ALF-S0089-angle01.native",
+          "sha256": "029cc323607c002de60431352e237fc31bacb3c4ab6775b88ab200b5a7b98ef2",
+          "source_id": "ALF-S0089",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=549",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0085-ALF-S0089-angle09.native",
+          "sha256": "aed944774f626d5e563ad9638f18e912ae038fb55530aff451aa1531372f423d",
+          "source_id": "ALF-S0089",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=549",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0086",
+      "target_actual_uuid": "91134b2e-3865-4f1b-8912-071bd68b14d3",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 ABR-4 fire van, red",
+        "display_name_ru": "БАЗ-3783 АБР-4, пожарный фургон, красный",
+        "display_name_en": "BAZ-3783 ABR-4 fire van, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783 АБР-4, пожарный фургон, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 ABR-4 fire van, red.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783 ABR-4",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БАЗ3783АБГ. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0086-ALF-S0091-angle01.native",
+          "sha256": "8697f33ff1612318b929490852ed528efb9d2f2dbff2d9369490c0720b2b00ce",
+          "source_id": "ALF-S0091",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=551",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0086-ALF-S0091-angle09.native",
+          "sha256": "f6609699e1cf9459f59112ad3c612980d07ba3d23829d06269605c712c232e5f",
+          "source_id": "ALF-S0091",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=551",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0087",
+      "target_actual_uuid": "bc786da0-fe09-48f4-9420-a0ada08f6c24",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-AA logging truck with log dolly, green/black",
+        "display_name_ru": "ГАЗ-АА, лесовоз с роспуском, зеленый/черный",
+        "display_name_en": "GAZ-AA logging truck with log dolly, green/black",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-АА, лесовоз с роспуском, зеленый/черный.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-AA logging truck with log dolly, green/black.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-AA logging combination",
+        "colour_name": "зеленый/черный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ГАЗААлесовозсроспуском. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0087-ALF-S0092-angle01.native",
+          "sha256": "1d5310e89421d4900966aeb8cea628d3dd3984545526d5d9f499e987e7665d39",
+          "source_id": "ALF-S0092",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=552",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0087-ALF-S0092-angle07.native",
+          "sha256": "9cb04a9186472c51a08356a27973ae27a9aa551fa4c0ab7426b623e6cfdbee0f",
+          "source_id": "ALF-S0092",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=552",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0088",
+      "target_actual_uuid": "f2d96623-a39e-4647-89d3-0c0ee2b7d1d2",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZAZ-11055 Tavria pickup, red",
+        "display_name_ru": "ЗАЗ-11055 «Таврия», пикап, красный",
+        "display_name_en": "ZAZ-11055 Tavria pickup, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗАЗ-11055 «Таврия», пикап, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. ZAZ-11055 Tavria pickup, red.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-11055",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_BODY_INDEPENDENT_PEER",
+      "reason_ru": "По independentpeerFULL: exactOwnerSHA2e6a pickupnamed source на самом деле изображает высокий закрытый фургон, а actualC0088/openpickup иной кузов. Lineage доказан, suitability не следует из названия.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0088-ALF-S0093-angle01.native",
+          "sha256": "33a882f1c00896684a1343e94203514ea0d701a47757fad0923a3f71abc4d214",
+          "source_id": "ALF-S0093",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=553",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0088-ALF-S0093-angle06.native",
+          "sha256": "a85cf463ff2573f6f06753733c0b3fecf653ef0b229acdbded743264af39ee61",
+          "source_id": "ALF-S0093",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=553",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0089",
+      "target_actual_uuid": "366c4e25-5404-4604-82f3-331c2c7fde4a",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-130 ANR-40 fire vehicle, red",
+        "display_name_ru": "ЗИЛ-130 АНР-40, пожарный автомобиль, красный",
+        "display_name_en": "ZIL-130 ANR-40 fire vehicle, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-130 АНР-40, пожарный автомобиль, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-130 ANR-40 fire vehicle, red.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130 ANR-40",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ЗИЛ130АНР40. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-focused-addendum/ALF-C0089-ALF-S0098-01.native",
+          "sha256": "e5711a595ccf93259a98376d0bbefa7df909f5febe79b1d0b8a29e2b1d5f9871",
+          "source_id": "ALF-S0098",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-focused-addendum/ALF-C0089-ALF-S0098-02.native",
+          "sha256": "d18f164a1e3e632ed6aa1816a0acae80767fc4ffce24bb6bc30e84be6c79f5d7",
+          "source_id": "ALF-S0098",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0090",
+      "target_actual_uuid": "6d712491-e3fb-4745-b10b-b90ebcae45fa",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 ambulance, white",
+        "display_name_ru": "БАЗ-3783, скорая медицинская помощь, белый",
+        "display_name_en": "BAZ-3783 ambulance, white",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783, скорая медицинская помощь, белый.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 ambulance, white.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783",
+        "colour_name": "белый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БАЗ3783скорая. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0090-ALF-S0100-angle01.native",
+          "sha256": "69da835e268de45a4b5da9ddd8a4e8d8370346a6f4ad23f3dfe82d148a66c4a9",
+          "source_id": "ALF-S0100",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=564",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0090-ALF-S0100-angle09.native",
+          "sha256": "5b4c9748e82736f9ba64256a8c22e7828e6a3a7056fd9316749159169e71dd27",
+          "source_id": "ALF-S0100",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=564",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0091",
+      "target_actual_uuid": "7cf2e999-2a66-4ec2-ab58-045b800e8755",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-4 AK-5 radio vehicle, green",
+        "display_name_ru": "ГАЗ-4 АК-5, радиостанция, зеленый",
+        "display_name_en": "GAZ-4 AK-5 radio vehicle, green",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-4 АК-5, радиостанция, зеленый.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-4 AK-5 radio vehicle, green.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-4 AK-5",
+        "colour_name": "зеленый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ГАЗ4радиостанция. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0091-ALF-S0073-angle01.native",
+          "sha256": "d8bf3c228a6ff194b1ae7df6055d1f7b99e4bc4ccc552841dc03824c99453637",
+          "source_id": "ALF-S0073",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1149",
+          "dimensions": [
+            600,
+            337
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0091-ALF-S0073-angle10.native",
+          "sha256": "bf336fd34177ed1632d27b51cd750fafac7d35cc5623cb70cbf3e597a1a10ded",
+          "source_id": "ALF-S0073",
+          "source_url": "https://smodels.kz/catalog/see_model.php?id=1149",
+          "dimensions": [
+            600,
+            337
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0096",
+      "target_actual_uuid": "b016c17b-a25d-4f49-bc92-d3b0b2218344",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — BAZ-3783 police van, yellow/blue",
+        "display_name_ru": "БАЗ-3783, милицейский фургон, жёлтый/синий",
+        "display_name_en": "BAZ-3783 police van, yellow/blue",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. БАЗ-3783, милицейский фургон, жёлтый/синий. Милицейская окраска с широкой синей полосой и синяя сигнальная панель на крыше.",
+        "description_en": "ALF collectible model in 1:43 scale. BAZ-3783 police van, yellow/blue. Police livery with a broad blue side band and a blue roof lightbar.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "BAZ-3783",
+        "colour_name": "жёлтый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией БАЗ3783ДМ. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-C0096-MCF-4451.native",
+          "sha256": "3bed119fd881b4477f8d66aa46441bcc783568155ffacbb81dc14b485de1077c",
+          "source_url": "https://modelcarfoto.ru/vehicle/3066/",
+          "dimensions": [
+            1300,
+            975
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0098",
+      "target_actual_uuid": "12c56320-57d6-4128-ad98-74b6be3c6f29",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-151 fire hose vehicle",
+        "display_name_ru": "ЗИС-151, рукавный пожарный автомобиль",
+        "display_name_en": "ZIS-151 fire hose vehicle",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-151, рукавный пожарный автомобиль.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-151 fire hose vehicle.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_BODY",
+      "reason_ru": "ActualпожарныйрукавныйфургонЗИС151: малые отдельные окна и внешние лестницы; nativeVAREM74 имеет длинное панорамное остекление/инойкузов. Rootисправилpublicназвание ДОSave, rawPRM43сохранёнтолькокакисторическоенаблюдение.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0098-ALF-S0042-angle01.native",
+          "sha256": "6f596fa34227d8717c22dd9ac1febb40e534248b6eba8e9fefb66f17003ae724",
+          "source_id": "ALF-S0042",
+          "source_url": "https://modellux.kiev.ua/products/prm-43151-zis-151-alf-143",
+          "dimensions": [
+            1024,
+            682
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0098-ALF-S0042-angle08.native",
+          "sha256": "1984427b0e0a3d8c71d20782eaa98090d1f334e1990bb1123f742b6d91533eae",
+          "source_id": "ALF-S0042",
+          "source_url": "https://modellux.kiev.ua/products/prm-43151-zis-151-alf-143",
+          "dimensions": [
+            1024,
+            682
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0099",
+      "target_actual_uuid": "e1c2d96a-9072-4de3-8694-e4b7ecd76997",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — MAZ-500 TZ-7.5 fire tanker, red",
+        "display_name_ru": "МАЗ-500, пожарная автоцистерна ТЗ-7,5, красный",
+        "display_name_en": "MAZ-500 TZ-7.5 fire tanker, red",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. МАЗ-500, пожарная автоцистерна ТЗ-7,5, красный.",
+        "description_en": "ALF collectible model in 1:43 scale. MAZ-500 TZ-7.5 fire tanker, red.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-500 TZ-7.5",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REJECTED_FRONT",
+      "reason_ru": "FULL actualS0043: единая вертикальная прямоугольная решётка/расположение верхней аппаратуры; ownH967/H964/H961 иной восьмисекционный передок и оборудование. Не решается цветом.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0043-01.native",
+          "sha256": "0c0c85b5da9aeacd30cb38a5f557bd47ef7ea3b1e599c04c8ee44b5d760b30c2",
+          "source_id": "ALF-S0043",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "dimensions": [
+            1024,
+            682
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0043-02.native",
+          "sha256": "1f66f0a2b06d5d101647bd0a7f3f967dd99e3eb70e45206b62363c050cf08e21",
+          "source_id": "ALF-S0043",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "dimensions": [
+            1024,
+            682
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0043-03.native",
+          "sha256": "bf49d753b203812d942e79672f8bd3f575f885e0be9d265c7abeed9fb0250d87",
+          "source_id": "ALF-S0043",
+          "source_url": "https://modellux.kiev.ua/products/tz-75-500-maz-500-pozharnyj-alf-143",
+          "source_html_sha256": "cccb7fbd7163d1d682d6bc2c4df2292b3738056b9c58ae68b1ab51ff00805c13",
+          "dimensions": [
+            1024,
+            682
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0101",
+      "target_actual_uuid": "a118938d-d7cb-40d9-92f2-3d1b22532e9f",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-AA PMG-8 fire engine",
+        "display_name_ru": "ГАЗ-АА ПМГ-8, пожарный автомобиль",
+        "display_name_en": "GAZ-AA PMG-8 fire engine",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-АА ПМГ-8, пожарный автомобиль.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-AA PMG-8 fire engine.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-AA PMG-8",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ПМГ8наГАЗАА. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0101-ALF-S0040-angle01.native",
+          "sha256": "e66d7ba83c812fcd4898db17c5ee7f849102d629cfe499361f65ad6de73bff69",
+          "source_id": "ALF-S0040",
+          "source_url": "https://modellux.kiev.ua/products/gaz-aa-pmg-8-alf-143",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0101-ALF-S0040-angle05.native",
+          "sha256": "96406319718381a171c6deca8f90fd24ec8b0e9fb80fb384ad7fd9887e6e719e",
+          "source_id": "ALF-S0040",
+          "source_url": "https://modellux.kiev.ua/products/gaz-aa-pmg-8-alf-143",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0102",
+      "target_actual_uuid": "b5ad1bc9-4cb1-417f-8fd2-2c5c5f736902",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-150 fire brigade truck with partial canvas cover",
+        "display_name_ru": "ЗИС-150, пожарный автомобиль с частичным тентом",
+        "display_name_en": "ZIS-150 fire brigade truck with partial canvas cover",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-150, пожарный автомобиль с частичным тентом.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-150 fire brigade truck with partial canvas cover.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией пожарныйЗИС150полутент. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "hold-research/ALF-S0048-01.native",
+          "sha256": "61b9cfd4a0b4a3f07cee45185de65ddc6950f0a29ac6ee8658d5d4342d8a2d14",
+          "source_id": "ALF-S0048",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0048-02.native",
+          "sha256": "991ecddde950e20ebcbc0d89121c3b4771d59890527ca4d174d1029ae00ea9a7",
+          "source_id": "ALF-S0048",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "hold-research/ALF-S0048-03.native",
+          "sha256": "92e6f2d3a54dee6bec38e5c9cc1d1feef2ae59d6a990c73c582a8237d3b9dd96",
+          "source_id": "ALF-S0048",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-pozharnyj-polutent-alf-143",
+          "source_html_sha256": "06427b463a7778e104275f5eb6f828792d9b6a3c138451300c839a0224f5773e",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0103",
+      "target_actual_uuid": "7772fdb9-360a-4838-ba3a-e4703083f53d",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIS-150 PMZ-9M fire tanker",
+        "display_name_ru": "ЗИС-150 ПМЗ-9М, пожарная автоцистерна",
+        "display_name_en": "ZIS-150 PMZ-9M fire tanker",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИС-150 ПМЗ-9М, пожарная автоцистерна.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIS-150 PMZ-9M fire tanker.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150 PMZ-9M",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ПМЗ9МнаЗИС150. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0103-ALF-S0047-angle01.native",
+          "sha256": "cdc0bd2599a5a0a8318cc01d7fac654fad9e0f7f14bfa0ebbfa99789ed6497d4",
+          "source_id": "ALF-S0047",
+          "source_url": "https://modellux.kiev.ua/products/zis-150-avtotsisterna-pmz-9m-alf-143",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0104",
+      "target_actual_uuid": "b2481de4-4842-4e77-b47a-99cb370864f9",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — ZIL-130 AGDZS-90 smoke protection service vehicle",
+        "display_name_ru": "ЗИЛ-130 АГДЗС-90, автомобиль газодымозащитной службы",
+        "display_name_en": "ZIL-130 AGDZS-90 smoke protection service vehicle",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЗИЛ-130 АГДЗС-90, автомобиль газодымозащитной службы.",
+        "description_en": "ALF collectible model in 1:43 scale. ZIL-130 AGDZS-90 smoke protection service vehicle.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130 AGDZS-90",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией АГДЗС90наЗИЛ130. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0104-ALF-S0044-angle01.native",
+          "sha256": "ae8d6552bda18dae63f307f6f9cd10ef2003b8402d2bf4c12a29d1e685d2bceb",
+          "source_id": "ALF-S0044",
+          "source_url": "https://modellux.kiev.ua/products/zil-130-agdzs-90-alf-143",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0104-ALF-S0044-angle05.native",
+          "sha256": "2c6dc07d3f3d9722983fda106e7442f90cb48a1b7e735a59dd0de8b4d05f0e93",
+          "source_id": "ALF-S0044",
+          "source_url": "https://modellux.kiev.ua/products/zil-130-agdzs-90-alf-143",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0105",
+      "target_actual_uuid": "00e2ea91-17f4-4401-a14f-99532ebe71ee",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-13021-02 flatbed pickup",
+        "display_name_ru": "ЛуАЗ-13021-02, бортовой пикап",
+        "display_name_en": "LuAZ-13021-02 flatbed pickup",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-13021-02, бортовой пикап.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-13021-02 flatbed pickup.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-13021-02",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией ЛуАЗ13021-02пикап. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "source-publication-facts-only/ALF-C0105-ALF-S0007.native",
+          "sha256": "76a7a7ff812b0c2c55b08f927afe4678dde970da2947ae9b85a41beb35e9fb82",
+          "source_id": "ALF-S0007"
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0106",
+      "target_actual_uuid": "3a1a46ed-aa8c-4ed5-80ca-45776ca6bb6a",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — LuAZ-969",
+        "display_name_ru": "ЛуАЗ-969",
+        "display_name_en": "LuAZ-969",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. ЛуАЗ-969.",
+        "description_en": "ALF collectible model in 1:43 scale. LuAZ-969.",
+        "brand_id": "6460539d-9dfd-459f-adaa-92c0386f0fc9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuAZ-969",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "KNOWN_DONOR_REVIEW_MODIFICATION",
+      "reason_ru": "FULL фактическое GPфото generic969 имеет прямоугольную чёрную решётку и иной ранний передок; native969Aтрапециевидный,969Mдвухсекционный. Пока индекс/исполнение не доказаны одинаковыми.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "source-publication-facts-only/ALF-C0106-ALF-S0007.native",
+          "sha256": "a971361da0711a3cc335432d8c3c8d146925ca50bb00faface725c5979efefa0",
+          "source_id": "ALF-S0007"
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0107",
+      "target_actual_uuid": "29bc15db-e068-4a40-80cd-88b39e21b045",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — UAZ-456 tractor with UAZ-749 semitrailer",
+        "display_name_ru": "УАЗ-456 с полуприцепом УАЗ-749",
+        "display_name_en": "UAZ-456 tractor with UAZ-749 semitrailer",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. УАЗ-456 с полуприцепом УАЗ-749.",
+        "description_en": "ALF collectible model in 1:43 scale. UAZ-456 tractor with UAZ-749 semitrailer.",
+        "brand_id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-456 with UAZ-749",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "Не найден собственный native с соответствующей конфигурацией УАЗ456с749. Обычная бортовая платформа/другой кузов на родственном шасси не заменяет указанную надстройку, оси или оборудование.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "source-publication-facts-only/ALF-C0107-ALF-S0007.native",
+          "sha256": "a2e90b3bb2f055f3a378afb7d69c28fbcfa14f97351d838838b3e79cdd691a3a",
+          "source_url": "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+          "dimensions": [
+            200,
+            68
+          ]
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0110",
+      "target_actual_uuid": "f50e65d1-0983-47c9-82b9-cea0a49c77d5",
+      "fields": {
+        "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF — GAZ-53A ATsU-10 tanker, 6 OMSK, red with a white stripe",
+        "display_name_ru": "АЦУ-10 на шасси ГАЗ-53А, «6 ОМСК», красный; белая полоса",
+        "display_name_en": "GAZ-53A ATsU-10 tanker, 6 OMSK, red with a white stripe",
+        "description_ru": "Коллекционная модель ALF в масштабе 1:43. АЦУ-10 на шасси ГАЗ-53А, «6 ОМСК», красный; белая полоса.",
+        "description_en": "ALF collectible model in 1:43 scale. GAZ-53A ATsU-10 tanker, 6 OMSK, red with a white stripe.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53A ATsU-10",
+        "colour_name": "красный; белая полоса",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "media_QA_disposition": "NO_QUALIFIED_BODY_EQUIPMENT",
+      "reason_ru": "АЦУ10(53A)не объединять с АЦ30: отдельная надстройка/экипажная кабина/пожарное оборудование. Единственный ownAC30не даёт exactbodycorrespondence.",
+      "QA_reference": "existing-media-finite-qa-second63-v2.json",
+      "actual_factual_photo_metadata": [
+        {
+          "path": "source-publication-facts-only/ALF-S0006-page5-ANALYSIS-ONLY.png",
+          "sha256": "b89037b36448ccbdeda91f446e4dc129754405209c6c3e1fbd59d6c79035a3bc"
+        }
+      ],
+      "actual_published_media": null,
+      "root_visual_adopted": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "raw112_source_disposition": {
+    "schema": "ALF_ROOT_FINAL_SOURCE_DISPOSITION_V1",
+    "status": "ROOT_ADOPTED_FINAL69_CARDS_42_HOLD_1_ALIAS",
+    "source_rows": 112,
+    "approved_candidate_ids": [
+      "ALF-C0013",
+      "ALF-C0014",
+      "ALF-C0016",
+      "ALF-C0018",
+      "ALF-C0020",
+      "ALF-C0021",
+      "ALF-C0022",
+      "ALF-C0023",
+      "ALF-C0025",
+      "ALF-C0026",
+      "ALF-C0029",
+      "ALF-C0030",
+      "ALF-C0031",
+      "ALF-C0032",
+      "ALF-C0034",
+      "ALF-C0035",
+      "ALF-C0036",
+      "ALF-C0037",
+      "ALF-C0038",
+      "ALF-C0039",
+      "ALF-C0040",
+      "ALF-C0041",
+      "ALF-C0042",
+      "ALF-C0044",
+      "ALF-C0045",
+      "ALF-C0047",
+      "ALF-C0051",
+      "ALF-C0053",
+      "ALF-C0054",
+      "ALF-C0055",
+      "ALF-C0056",
+      "ALF-C0057",
+      "ALF-C0058",
+      "ALF-C0059",
+      "ALF-C0060",
+      "ALF-C0061",
+      "ALF-C0063",
+      "ALF-C0066",
+      "ALF-C0067",
+      "ALF-C0070",
+      "ALF-C0071",
+      "ALF-C0075",
+      "ALF-C0076",
+      "ALF-C0077",
+      "ALF-C0078",
+      "ALF-C0079",
+      "ALF-C0080",
+      "ALF-C0081",
+      "ALF-C0082",
+      "ALF-C0083",
+      "ALF-C0084",
+      "ALF-C0085",
+      "ALF-C0086",
+      "ALF-C0087",
+      "ALF-C0088",
+      "ALF-C0089",
+      "ALF-C0090",
+      "ALF-C0091",
+      "ALF-C0096",
+      "ALF-C0098",
+      "ALF-C0099",
+      "ALF-C0101",
+      "ALF-C0102",
+      "ALF-C0103",
+      "ALF-C0104",
+      "ALF-C0105",
+      "ALF-C0106",
+      "ALF-C0107",
+      "ALF-C0110"
+    ],
+    "source_to_cards": {
+      "ALF-C0001": [],
+      "ALF-C0002": [],
+      "ALF-C0003": [],
+      "ALF-C0004": [],
+      "ALF-C0005": [],
+      "ALF-C0006": [],
+      "ALF-C0007": [],
+      "ALF-C0008": [],
+      "ALF-C0009": [],
+      "ALF-C0010": [],
+      "ALF-C0011": [],
+      "ALF-C0012": [],
+      "ALF-C0013": [
+        "ALF-C0013"
+      ],
+      "ALF-C0014": [
+        "ALF-C0014"
+      ],
+      "ALF-C0015": [],
+      "ALF-C0016": [
+        "ALF-C0016"
+      ],
+      "ALF-C0017": [],
+      "ALF-C0018": [
+        "ALF-C0018"
+      ],
+      "ALF-C0019": [],
+      "ALF-C0020": [
+        "ALF-C0020"
+      ],
+      "ALF-C0021": [
+        "ALF-C0021"
+      ],
+      "ALF-C0022": [
+        "ALF-C0022"
+      ],
+      "ALF-C0023": [
+        "ALF-C0023"
+      ],
+      "ALF-C0024": [],
+      "ALF-C0025": [
+        "ALF-C0025"
+      ],
+      "ALF-C0026": [
+        "ALF-C0026"
+      ],
+      "ALF-C0027": [],
+      "ALF-C0028": [],
+      "ALF-C0029": [
+        "ALF-C0029"
+      ],
+      "ALF-C0030": [
+        "ALF-C0030"
+      ],
+      "ALF-C0031": [
+        "ALF-C0031"
+      ],
+      "ALF-C0032": [
+        "ALF-C0032"
+      ],
+      "ALF-C0033": [],
+      "ALF-C0034": [
+        "ALF-C0034"
+      ],
+      "ALF-C0035": [
+        "ALF-C0035"
+      ],
+      "ALF-C0036": [
+        "ALF-C0036"
+      ],
+      "ALF-C0037": [
+        "ALF-C0037"
+      ],
+      "ALF-C0038": [
+        "ALF-C0038"
+      ],
+      "ALF-C0039": [
+        "ALF-C0039"
+      ],
+      "ALF-C0040": [
+        "ALF-C0040"
+      ],
+      "ALF-C0041": [
+        "ALF-C0041"
+      ],
+      "ALF-C0042": [
+        "ALF-C0042"
+      ],
+      "ALF-C0043": [],
+      "ALF-C0044": [
+        "ALF-C0044"
+      ],
+      "ALF-C0045": [
+        "ALF-C0045"
+      ],
+      "ALF-C0046": [],
+      "ALF-C0047": [
+        "ALF-C0047"
+      ],
+      "ALF-C0048": [],
+      "ALF-C0049": [],
+      "ALF-C0050": [],
+      "ALF-C0051": [
+        "ALF-C0051"
+      ],
+      "ALF-C0052": [],
+      "ALF-C0053": [
+        "ALF-C0053"
+      ],
+      "ALF-C0054": [
+        "ALF-C0054"
+      ],
+      "ALF-C0055": [
+        "ALF-C0055"
+      ],
+      "ALF-C0056": [
+        "ALF-C0056"
+      ],
+      "ALF-C0057": [
+        "ALF-C0057"
+      ],
+      "ALF-C0058": [
+        "ALF-C0058"
+      ],
+      "ALF-C0059": [
+        "ALF-C0059"
+      ],
+      "ALF-C0060": [
+        "ALF-C0060"
+      ],
+      "ALF-C0061": [
+        "ALF-C0061"
+      ],
+      "ALF-C0062": [],
+      "ALF-C0063": [
+        "ALF-C0063"
+      ],
+      "ALF-C0064": [],
+      "ALF-C0065": [],
+      "ALF-C0066": [
+        "ALF-C0066"
+      ],
+      "ALF-C0067": [
+        "ALF-C0067"
+      ],
+      "ALF-C0068": [],
+      "ALF-C0069": [],
+      "ALF-C0070": [
+        "ALF-C0070"
+      ],
+      "ALF-C0071": [
+        "ALF-C0071"
+      ],
+      "ALF-C0072": [],
+      "ALF-C0073": [],
+      "ALF-C0074": [],
+      "ALF-C0075": [
+        "ALF-C0075"
+      ],
+      "ALF-C0076": [
+        "ALF-C0076"
+      ],
+      "ALF-C0077": [
+        "ALF-C0077"
+      ],
+      "ALF-C0078": [
+        "ALF-C0078"
+      ],
+      "ALF-C0079": [
+        "ALF-C0079"
+      ],
+      "ALF-C0080": [
+        "ALF-C0080"
+      ],
+      "ALF-C0081": [
+        "ALF-C0081"
+      ],
+      "ALF-C0082": [
+        "ALF-C0082"
+      ],
+      "ALF-C0083": [
+        "ALF-C0083"
+      ],
+      "ALF-C0084": [
+        "ALF-C0084"
+      ],
+      "ALF-C0085": [
+        "ALF-C0085"
+      ],
+      "ALF-C0086": [
+        "ALF-C0086"
+      ],
+      "ALF-C0087": [
+        "ALF-C0087"
+      ],
+      "ALF-C0088": [
+        "ALF-C0088"
+      ],
+      "ALF-C0089": [
+        "ALF-C0089"
+      ],
+      "ALF-C0090": [
+        "ALF-C0090"
+      ],
+      "ALF-C0091": [
+        "ALF-C0091"
+      ],
+      "ALF-C0092": [],
+      "ALF-C0093": [],
+      "ALF-C0094": [],
+      "ALF-C0095": [],
+      "ALF-C0096": [
+        "ALF-C0096"
+      ],
+      "ALF-C0097": [],
+      "ALF-C0098": [
+        "ALF-C0098"
+      ],
+      "ALF-C0099": [
+        "ALF-C0099"
+      ],
+      "ALF-C0100": [
+        "ALF-C0086"
+      ],
+      "ALF-C0101": [
+        "ALF-C0101"
+      ],
+      "ALF-C0102": [
+        "ALF-C0102"
+      ],
+      "ALF-C0103": [
+        "ALF-C0103"
+      ],
+      "ALF-C0104": [
+        "ALF-C0104"
+      ],
+      "ALF-C0105": [
+        "ALF-C0105"
+      ],
+      "ALF-C0106": [
+        "ALF-C0106"
+      ],
+      "ALF-C0107": [
+        "ALF-C0107"
+      ],
+      "ALF-C0108": [],
+      "ALF-C0109": [],
+      "ALF-C0110": [
+        "ALF-C0110"
+      ],
+      "ALF-C0111": [],
+      "ALF-C0112": []
+    },
+    "no_new_card_source_ids": [
+      "ALF-C0001",
+      "ALF-C0002",
+      "ALF-C0003",
+      "ALF-C0004",
+      "ALF-C0005",
+      "ALF-C0006",
+      "ALF-C0007",
+      "ALF-C0008",
+      "ALF-C0009",
+      "ALF-C0010",
+      "ALF-C0011",
+      "ALF-C0012",
+      "ALF-C0015",
+      "ALF-C0017",
+      "ALF-C0019",
+      "ALF-C0024",
+      "ALF-C0027",
+      "ALF-C0028",
+      "ALF-C0033",
+      "ALF-C0043",
+      "ALF-C0046",
+      "ALF-C0048",
+      "ALF-C0049",
+      "ALF-C0050",
+      "ALF-C0052",
+      "ALF-C0062",
+      "ALF-C0064",
+      "ALF-C0065",
+      "ALF-C0068",
+      "ALF-C0069",
+      "ALF-C0072",
+      "ALF-C0073",
+      "ALF-C0074",
+      "ALF-C0092",
+      "ALF-C0093",
+      "ALF-C0094",
+      "ALF-C0095",
+      "ALF-C0097",
+      "ALF-C0108",
+      "ALF-C0109",
+      "ALF-C0111",
+      "ALF-C0112"
+    ],
+    "no_new_card_source_ids_semantics": "Exactly the 42 source groups contributing no public card because factual identity/scale gates remain unresolved; excludes C0100 which supports anchor C0086.",
+    "alias_source_ids": {
+      "ALF-C0100": "ALF-C0086"
+    },
+    "included_source_ids": [
+      "ALF-C0013",
+      "ALF-C0014",
+      "ALF-C0016",
+      "ALF-C0018",
+      "ALF-C0020",
+      "ALF-C0021",
+      "ALF-C0022",
+      "ALF-C0023",
+      "ALF-C0025",
+      "ALF-C0026",
+      "ALF-C0029",
+      "ALF-C0030",
+      "ALF-C0031",
+      "ALF-C0032",
+      "ALF-C0034",
+      "ALF-C0035",
+      "ALF-C0036",
+      "ALF-C0037",
+      "ALF-C0038",
+      "ALF-C0039",
+      "ALF-C0040",
+      "ALF-C0041",
+      "ALF-C0042",
+      "ALF-C0044",
+      "ALF-C0045",
+      "ALF-C0047",
+      "ALF-C0051",
+      "ALF-C0053",
+      "ALF-C0054",
+      "ALF-C0055",
+      "ALF-C0056",
+      "ALF-C0057",
+      "ALF-C0058",
+      "ALF-C0059",
+      "ALF-C0060",
+      "ALF-C0061",
+      "ALF-C0063",
+      "ALF-C0066",
+      "ALF-C0067",
+      "ALF-C0070",
+      "ALF-C0071",
+      "ALF-C0075",
+      "ALF-C0076",
+      "ALF-C0077",
+      "ALF-C0078",
+      "ALF-C0079",
+      "ALF-C0080",
+      "ALF-C0081",
+      "ALF-C0082",
+      "ALF-C0083",
+      "ALF-C0084",
+      "ALF-C0085",
+      "ALF-C0086",
+      "ALF-C0087",
+      "ALF-C0088",
+      "ALF-C0089",
+      "ALF-C0090",
+      "ALF-C0091",
+      "ALF-C0096",
+      "ALF-C0098",
+      "ALF-C0099",
+      "ALF-C0100",
+      "ALF-C0101",
+      "ALF-C0102",
+      "ALF-C0103",
+      "ALF-C0104",
+      "ALF-C0105",
+      "ALF-C0106",
+      "ALF-C0107",
+      "ALF-C0110"
+    ],
+    "published_source_anchor_count": 69,
+    "supporting_source_count": 70,
+    "actual_HOLD_count": 42,
+    "source_factual_review_sha256": "671fe49ad74067dfb7fbc16d193cf51519a734c0c333a9d359fdd6bb1f7fa3d3",
+    "root_decisions": {
+      "ALF-C0086": "Correct raw ABG title to ABR-4 supported by legible model-side label and three Modellux views.",
+      "ALF-C0096": "Distinct police execution with broad blue side band and02 marking versus C0042 yellow DAI3. Use narrow BAZ3783 base index; preserve unverifiedDM collector suffix only in raw source.",
+      "ALF-C0057": "Green physically observed AC8 specimen can be a colour variant separate from blue/grey C0040. Media colour waiver does not merge catalogue identities.",
+      "ALF-C0099": "Red physically observed fire execution retained separate from yellow/white C0037.",
+      "scope": "Wheeled military and foreign subjects are eligible under current production catalogue precedent; fact and scale gates still apply.",
+      "no_articles_or_dates": "No authenticated factorySKU or miniature releaseyear established. No inferred series,issue numbers,prototype years ormissing scale."
+    },
+    "new_generation_allowed": false,
+    "root_overrides": {
+      "ALF-C0098": "Actual photographed vehicle displays РУКАВНЫЙ; retailer PRM43 conflicts with visible service. Narrowed body title before any model was saved; raw retailer title retained in source audit."
+    }
+  },
+  "foreign_gallery_exclusions": [],
+  "source112_all_accounted": true,
+  "scope_limits": [
+    "Only69actuallypublishedcards belongtoimagegapqueue;42sourceHOLD+1supportingaliasare not imagejobs.",
+    "ExactexistingnativeSHAdoesnotprovephysicalcompatibility: pickup2e6a tallclosedvanwasrejectedforopenpickup.",
+    "NoWebPupconversion, noimagetransformation/generation, noforeignassetupload.",
+    "ExistingoneimageactualOwnerpublicationproven; finalanonymouspublicverification is separate andnotclaimedhere.",
+    "Future64slotsareaconservativeplanningpartition, notabsolute minimumimages/generationcalls andnotnewgenerationpermission."
+  ],
+  "new_generation_allowed": false,
+  "audit_production_mutations": false
+}

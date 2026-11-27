@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0.0",
+  "research_date": "2026-11-23",
+  "csv_encoding": "utf-8-sig",
+  "csv_delimiter": ",",
+  "jsonl_encoding": "utf-8",
+  "csv_scalar_types": "All CSV values are strings; parse counts only where declared. Codes always remain strings.",
+  "missing_value": "empty string; JSON profile unknowns may be null",
+  "multi_value_separator": " | ",
+  "identifier_scope": "Local to this dated research snapshot; not factory identifiers or OMA database UUIDs.",
+  "candidate_statuses": [
+    "REVIEW",
+    "HOLD"
+  ],
+  "scope_statuses": [
+    "IN_SCOPE",
+    "SCOPE_REVIEW"
+  ],
+  "link_relations": [
+    "EXACT_RESEARCH_MATCH",
+    "FAMILY_CONTEXT",
+    "POSSIBLE_MATCH"
+  ],
+  "counting_note": "EXACT_RESEARCH_MATCH is research-level matching, not authenticated factory release identity.",
+  "tables": {
+    "alf_candidates.csv": {
+      "rows": 112,
+      "primary_key": [
+        "candidate_id"
+      ],
+      "columns": [
+        "candidate_id",
+        "manufacturer_attributed",
+        "group_key",
+        "model_display_name",
+        "variant_description",
+        "colour_as_claimed",
+        "scale",
+        "scale_evidence",
+        "category_research",
+        "scope_status",
+        "research_status",
+        "article_raw_research",
+        "manufacturer_article",
+        "factory_article_authentication",
+        "merchant_or_publication_identifiers",
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count",
+        "source_ids",
+        "source_urls",
+        "evidence_observation_ids",
+        "family_context_observation_ids",
+        "material_claims",
+        "prototype_year_claims",
+        "source_year_claims",
+        "source_year_roles",
+        "manufacturer_release_year",
+        "release_year_authentication",
+        "risk_flags",
+        "notes",
+        "representative_source_url",
+        "oma_db_status",
+        "oma_media_status",
+        "image_rights",
+        "codex_action",
+        "research_date"
+      ],
+      "integer_fields": [
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count"
+      ],
+      "boolean_fields": []
+    },
+    "alf_review_candidates.csv": {
+      "rows": 85,
+      "primary_key": [
+        "candidate_id"
+      ],
+      "columns": [
+        "candidate_id",
+        "manufacturer_attributed",
+        "group_key",
+        "model_display_name",
+        "variant_description",
+        "colour_as_claimed",
+        "scale",
+        "scale_evidence",
+        "category_research",
+        "scope_status",
+        "research_status",
+        "article_raw_research",
+        "manufacturer_article",
+        "factory_article_authentication",
+        "merchant_or_publication_identifiers",
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count",
+        "source_ids",
+        "source_urls",
+        "evidence_observation_ids",
+        "family_context_observation_ids",
+        "material_claims",
+        "prototype_year_claims",
+        "source_year_claims",
+        "source_year_roles",
+        "manufacturer_release_year",
+        "release_year_authentication",
+        "risk_flags",
+        "notes",
+        "representative_source_url",
+        "oma_db_status",
+        "oma_media_status",
+        "image_rights",
+        "codex_action",
+        "research_date"
+      ],
+      "integer_fields": [
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count"
+      ],
+      "boolean_fields": []
+    },
+    "alf_hold_candidates.csv": {
+      "rows": 27,
+      "primary_key": [
+        "candidate_id"
+      ],
+      "columns": [
+        "candidate_id",
+        "manufacturer_attributed",
+        "group_key",
+        "model_display_name",
+        "variant_description",
+        "colour_as_claimed",
+        "scale",
+        "scale_evidence",
+        "category_research",
+        "scope_status",
+        "research_status",
+        "article_raw_research",
+        "manufacturer_article",
+        "factory_article_authentication",
+        "merchant_or_publication_identifiers",
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count",
+        "source_ids",
+        "source_urls",
+        "evidence_observation_ids",
+        "family_context_observation_ids",
+        "material_claims",
+        "prototype_year_claims",
+        "source_year_claims",
+        "source_year_roles",
+        "manufacturer_release_year",
+        "release_year_authentication",
+        "risk_flags",
+        "notes",
+        "representative_source_url",
+        "oma_db_status",
+        "oma_media_status",
+        "image_rights",
+        "codex_action",
+        "research_date"
+      ],
+      "integer_fields": [
+        "exact_observation_count",
+        "family_context_observation_count",
+        "source_organization_count"
+      ],
+      "boolean_fields": []
+    },
+    "alf_observations.csv": {
+      "rows": 245,
+      "primary_key": [
+        "observation_id"
+      ],
+      "columns": [
+        "observation_id",
+        "source_id",
+        "source_organization",
+        "source_url",
+        "product_url",
+        "source_record_id",
+        "title_raw",
+        "code_raw",
+        "code_label_raw",
+        "brand_raw",
+        "scale_raw",
+        "colour_raw",
+        "material_raw",
+        "prototype_year_raw",
+        "source_year_raw",
+        "source_year_role",
+        "observation_type",
+        "capture_method",
+        "source_locator",
+        "source_evidence_note",
+        "transcription_note",
+        "image_inspected",
+        "disposition",
+        "candidate_ids",
+        "link_relations",
+        "research_date"
+      ],
+      "integer_fields": [],
+      "boolean_fields": [
+        "image_inspected"
+      ]
+    },
+    "alf_observation_links.csv": {
+      "rows": 226,
+      "primary_key": [
+        "observation_id",
+        "candidate_id",
+        "relation"
+      ],
+      "columns": [
+        "observation_id",
+        "candidate_id",
+        "relation",
+        "note"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_sources.csv": {
+      "rows": 136,
+      "primary_key": [
+        "source_id"
+      ],
+      "columns": [
+        "source_id",
+        "organization",
+        "source_type",
+        "source_url",
+        "domain",
+        "capture_method",
+        "observation_count",
+        "source_note",
+        "independence_note",
+        "retrieved_date",
+        "source_capture_sha256",
+        "source_capture_reference"
+      ],
+      "integer_fields": [
+        "observation_count"
+      ],
+      "boolean_fields": []
+    },
+    "alf_identifiers.csv": {
+      "rows": 128,
+      "primary_key": [
+        "identifier_id"
+      ],
+      "columns": [
+        "identifier_id",
+        "observation_id",
+        "candidate_ids",
+        "source_id",
+        "source_organization",
+        "identifier_raw",
+        "identifier_kind",
+        "title_raw",
+        "factory_authenticated",
+        "source_url",
+        "note"
+      ],
+      "integer_fields": [],
+      "boolean_fields": [
+        "factory_authenticated"
+      ]
+    },
+    "alf_issue_crosslinks.csv": {
+      "rows": 30,
+      "primary_key": [
+        "issue_id"
+      ],
+      "columns": [
+        "issue_type",
+        "priority",
+        "finding",
+        "required_action",
+        "resolution_status",
+        "evidence_url",
+        "issue_id",
+        "candidate_ids",
+        "observation_ids",
+        "source_ids"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_scope_review.csv": {
+      "rows": 9,
+      "primary_key": [
+        "candidate_id"
+      ],
+      "columns": [
+        "candidate_id",
+        "model_display_name",
+        "category_research",
+        "scope_status",
+        "research_status",
+        "reason",
+        "source_ids"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_outside_core.csv": {
+      "rows": 34,
+      "primary_key": [
+        "queue_id"
+      ],
+      "columns": [
+        "queue_id",
+        "observation_id",
+        "queue_type",
+        "title_raw",
+        "brand_raw",
+        "scale_raw",
+        "article_raw",
+        "source_id",
+        "source_url",
+        "reason",
+        "next_action"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_condition_observations.csv": {
+      "rows": 8,
+      "primary_key": [
+        "observation_id"
+      ],
+      "columns": [
+        "observation_id",
+        "candidate_ids",
+        "source_id",
+        "title_raw",
+        "code_raw",
+        "condition_note",
+        "condition_evidence_note",
+        "product_url",
+        "source_url"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_excluded_misattributions.csv": {
+      "rows": 12,
+      "primary_key": [
+        "exclusion_id"
+      ],
+      "columns": [
+        "exclusion_id",
+        "observation_id",
+        "title_raw",
+        "brand_as_source",
+        "source_id",
+        "source_url",
+        "product_url",
+        "reason"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_visual_review.csv": {
+      "rows": 5,
+      "primary_key": [
+        "visual_review_id"
+      ],
+      "columns": [
+        "visual_review_id",
+        "observation_id",
+        "source_url",
+        "image_url",
+        "visible_features",
+        "watermark_seen",
+        "not_confirmed",
+        "image_sha256",
+        "research_date"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_media_references.csv": {
+      "rows": 330,
+      "primary_key": [
+        "media_reference_id"
+      ],
+      "columns": [
+        "media_reference_id",
+        "observation_id",
+        "candidate_ids",
+        "source_url",
+        "image_url",
+        "visual_inspection",
+        "rights_status",
+        "reuse_action"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_brand_provenance.csv": {
+      "rows": 6,
+      "primary_key": [
+        "fact_id"
+      ],
+      "columns": [
+        "fact_id",
+        "claim",
+        "evidence_level",
+        "caveat",
+        "source_ids",
+        "source_urls"
+      ],
+      "integer_fields": [],
+      "boolean_fields": []
+    },
+    "alf_coverage.csv": {
+      "rows": 15,
+      "primary_key": [
+        "source_group"
+      ],
+      "columns": [
+        "source_group",
+        "scope",
+        "declared_total",
+        "observed_listing_rows",
+        "unique_identifier_count",
+        "detail_pages_read",
+        "coverage_status",
+        "note"
+      ],
+      "integer_fields": [
+        "declared_total",
+        "observed_listing_rows",
+        "unique_identifier_count",
+        "detail_pages_read"
+      ],
+      "boolean_fields": []
+    }
+  },
+  "jsonl": {
+    "alf_candidates.jsonl": {
+      "csv_equivalent": "alf_candidates.csv",
+      "rows": 112
+    },
+    "alf_observations.jsonl": {
+      "csv_equivalent": "alf_observations.csv",
+      "rows": 245
+    },
+    "alf_observation_raw.jsonl": {
+      "rows": 245,
+      "key": "observation_id",
+      "payload_note": "Extracted source facts, not a full HTML/PDF copy; branch and original local keys retained."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "ALF_ORDINARY_OWNER_UI_ALL_STATES_PREFLIGHT",
+  "checks": [
+    {
+      "kind": "manufacturers",
+      "query": "ALF",
+      "result_count": 0
+    },
+    {
+      "kind": "manufacturers",
+      "query": "Альф",
+      "result_count": 0
+    },
+    {
+      "kind": "series",
+      "query": "ALF",
+      "result_count": 0
+    }
+  ],
+  "ordinary_owner_ui": true,
+  "writes": false,
+  "browser_tab": "575505255"
+}

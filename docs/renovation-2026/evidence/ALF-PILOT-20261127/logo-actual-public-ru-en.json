@@ -1,0 +1,124 @@
+{
+  "schema": "ALF_ACTUAL_LOGO_PUBLIC_RU_EN_V1",
+  "status": "PASS_BOTH_LOCALES_EXACT_EXPECTED_LOGO_BODY",
+  "at_utc": "2026-11-27T19:43:50.950325+00:00",
+  "source_sha256": "cc2eacf6c6db586fb41be5f4afbd51407919d31f2f777cd0890f14c12cda0be6",
+  "expected_body_sha256": "dc55dac36070c47269d7427070d2c1d34e87b2588ff263d4b2a1ce357d3bf028",
+  "source_preflight_sha256": "3814270bafbedc80781ee618f42dc0f7c625b3e9abe993015cfc33c594962448",
+  "rows": [
+    {
+      "locale": "ru",
+      "target_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "current_item_count_observed": 0,
+      "current_series_count_observed": 0,
+      "public_projection": {
+        "id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF",
+        "created_at": "2026-11-27T19:39:05.403965Z",
+        "updated_at": "2026-11-27T19:39:11.978364Z",
+        "description": "Мастерская коллекционных моделей автомобилей ALF («Альф»). В этом разделе представлены подтверждённые модели легковых и грузовых автомобилей, специальной техники и автопоездов.",
+        "display_name": "ALF",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "public_names_descriptions_placeholder_match_root_plan": true,
+      "actual_and_expected_body_sha256": "dc55dac36070c47269d7427070d2c1d34e87b2588ff263d4b2a1ce357d3bf028",
+      "body_bytes": 34166,
+      "dimensions": [
+        960,
+        568
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T19:43:49.371877+00:00",
+        "http_status": 200,
+        "bytes": 1085,
+        "content_type": "application/json",
+        "sha256": "325c28a797b6eab8e9e2ecf77aec20df33874c0613a8518b2ecc390252d3e40a",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/19043478-ff2a-4595-9348-971be67aab60",
+        "locale": "ru"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T19:43:49.912745+00:00",
+        "http_status": 200,
+        "bytes": 34166,
+        "content_type": "image/webp",
+        "sha256": "dc55dac36070c47269d7427070d2c1d34e87b2588ff263d4b2a1ce357d3bf028",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "locale": "en",
+      "target_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "current_item_count_observed": 0,
+      "current_series_count_observed": 0,
+      "public_projection": {
+        "id": "19043478-ff2a-4595-9348-971be67aab60",
+        "name": "ALF",
+        "created_at": "2026-11-27T19:39:05.403965Z",
+        "updated_at": "2026-11-27T19:39:11.978364Z",
+        "description": "ALF workshop producing collectible vehicle models. This section contains verified models of cars, trucks, special-purpose vehicles and vehicle combinations.",
+        "display_name": "ALF",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "public_names_descriptions_placeholder_match_root_plan": true,
+      "actual_and_expected_body_sha256": "dc55dac36070c47269d7427070d2c1d34e87b2588ff263d4b2a1ce357d3bf028",
+      "body_bytes": 34166,
+      "dimensions": [
+        960,
+        568
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "metadata_GET_receipt": {
+        "at_utc": "2026-11-27T19:43:50.275317+00:00",
+        "http_status": 200,
+        "bytes": 916,
+        "content_type": "application/json",
+        "sha256": "95598a13c6aa409eb4d4d0b13009ea5389dc94f97d630f7d21e7e2be2030837e",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/19043478-ff2a-4595-9348-971be67aab60",
+        "locale": "en"
+      },
+      "body_receipt": {
+        "at_utc": "2026-11-27T19:43:50.938525+00:00",
+        "http_status": 200,
+        "bytes": 34166,
+        "content_type": "image/webp",
+        "sha256": "dc55dac36070c47269d7427070d2c1d34e87b2588ff263d4b2a1ce357d3bf028",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    }
+  ],
+  "scope_limit": "Root may resume authorized card publication after logo UI release; current item counts are observations, not final cohort verification. No independent before-upload anonymous metadata snapshot was captured by child.",
+  "authorization_or_cookies_used": false,
+  "signed_URLs_persisted": false,
+  "body_files_saved": false,
+  "additional_production_mutations": false,
+  "generation_calls": 0
+}

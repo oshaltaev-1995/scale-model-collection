@@ -1,0 +1,1071 @@
+{
+  "schema": "ALF_FINITE_NATIVE_BODY_QA_PART01_V1",
+  "status": "PARTIAL_BOUNDARY_COMPLETE_NO_ADOPTION_PICKUP_PENDING",
+  "scope": "Original candidateC0001–C0049; C0016 andC0031 skipped because cache agent already completed their independent FULL rejections. Not a final published cohort or exhaustive donor cross-product.",
+  "input_pins": {
+    "potential-existing-donor-index.json": "ca1b21b8260e6f9caaffd83b8aa505c3a002ddec38f3c19c812fce47b64d8ef9",
+    "existing-native-source-trace-final.json": "36e36114839847c01e3b4784b81d755535c6741e12226907cf7eabd8e05b4e3e"
+  },
+  "rows": [
+    {
+      "candidate_id": "ALF-C0001",
+      "raw_model_title": "ЗИЛ-157 бортовой с тентом",
+      "status": "NATIVE_WITHOUT_TARGET_CANVAS",
+      "reason": "FULL native ZIL157 flatbed has an uncovered raised dropside cargo body. Target claim explicitly includes canvas; no qualified matching canvas original is established in this finite pool.",
+      "name_prefilter_donor_records": 4,
+      "exact_native_records_available": 4,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0002",
+      "raw_model_title": "ЗАЗ-11024 «Таврия», служба быта",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0003",
+      "raw_model_title": "ЗАЗ-11024 «Таврия»",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0004",
+      "raw_model_title": "МАЗ-500, цистерна",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0005",
+      "raw_model_title": "ЗИС-151, пеленгатор",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0006",
+      "raw_model_title": "ЗАЗ-11055 «Таврия», пикап",
+      "status": "PICKUP_NATIVE_LINEAGE_PENDING",
+      "reason": "Actual pickup has a separate open bed. Inspected Dana wagon and tall coffee van do not match. Cache agent is locating a separately witnessed exact pickup original; no conversion or surrogate accepted.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0007",
+      "raw_model_title": "ЗИС-150 ПАХТ-1,6",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 4,
+      "exact_native_records_available": 4,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0008",
+      "raw_model_title": "ЗАЗ-11024 «Таврия», учебная",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0009",
+      "raw_model_title": "КАЗ-605 (608), бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0010",
+      "raw_model_title": "МАЗ-503, самосвал",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0011",
+      "raw_model_title": "УралЗИС-355М, почта",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0012",
+      "raw_model_title": "ПСГ-160 (130)",
+      "status": "EXACT_TITLE_NATIVE_BUT_TARGET_PHOTO_PENDING",
+      "reason": "NativePSG160 was FULL viewed and has equipment/canvas/winch configuration. No exact ALF target specimen photograph was present in the reviewed capture receipts, so title equality is insufficient for approval.",
+      "name_prefilter_donor_records": 9,
+      "exact_native_records_available": 9,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0013",
+      "raw_model_title": "КАЗ-ММЗ-4502, самосвал",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 2,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0013-ALF-S0107-angle01.native",
+          "sha256": "8a71d47a5604d296dbbeb1c3f1fda7d21ffefba268c35bd828ea5cc7a188ed68"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0013-ALF-S0107-angle03.native",
+          "sha256": "833e358dfd6ddfad585d797f82f97eee82abd888b1813f133965a2e2f2b30d33"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0014",
+      "raw_model_title": "МАЗ-500А ТЗА-7,5-500А",
+      "status": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0015",
+      "raw_model_title": "ЗИС-150, агитмашина",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 4,
+      "exact_native_records_available": 4,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0016",
+      "raw_model_title": "ЗИЛ-130Г, бортовой",
+      "status": "PREVIOUS_INDEPENDENT_REJECTION_NOT_REPEATED",
+      "reason": "Parent assigned completed FULL comparison to cache agent; skipped here as requested. No approval.",
+      "name_prefilter_donor_records": 9,
+      "exact_native_records_available": 9,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0016-ALF-S0102-angle01.native",
+          "sha256": "45fc722f414ea83279c0bd2107d457f51f150e74929de996f67df024ba830b65"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0016-ALF-S0102-angle11.native",
+          "sha256": "7d1c5cb1f6234b5d9049e1b796923a9cf070c1fbc19e823831fa3df7e6e01f1e"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0016-ALF-S0102-angle01.native",
+          "sha256": "45fc722f414ea83279c0bd2107d457f51f150e74929de996f67df024ba830b65"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0016-ALF-S0102-angle11.native",
+          "sha256": "7d1c5cb1f6234b5d9049e1b796923a9cf070c1fbc19e823831fa3df7e6e01f1e"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0017",
+      "raw_model_title": "МАЗ-500, автокран",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0018",
+      "raw_model_title": "МАЗ-500А КУНГ, аварийная газовая служба",
+      "status": "NO_KUNG_BODY_IN_FINITE_MAZ_POOL",
+      "reason": "Actual target is a windowed KUNG gas-emergency van. The finite MAZ family pool comprises flatbeds/tractors/dumps and tankers, not this windowed box; no body-compatible source is approved.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 2,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-v3/ALF-C0018-ALF-S0104-angle01.native",
+          "sha256": "1233f07467ae3e2a72b71d76040b4f434c9fe39d1d28b09a8549a2e8619d3eb8"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0018-ALF-S0104-angle03.native",
+          "sha256": "f1f1db32acf59a61bf15e74aae83425faba4a4fc798dd6eb46bdcf1930cd7b0c"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0019",
+      "raw_model_title": "355 АЦ-2,6",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0020",
+      "raw_model_title": "ЯГ-6, бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0020-ALF-S0083-angle01.native",
+          "sha256": "aa732262f80ca1ef471c3dc8f8853e0ae9c24dce6598ad850f02c197b3d1345a"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0020-ALF-S0083-angle11.native",
+          "sha256": "6dd0a1c22cc94a888766d93b89f4b0b4c34b2b9671c7eafcce43ffb14350293c"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0020-ALF-S0083-angle01.native",
+          "sha256": "aa732262f80ca1ef471c3dc8f8853e0ae9c24dce6598ad850f02c197b3d1345a"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0020-ALF-S0083-angle11.native",
+          "sha256": "6dd0a1c22cc94a888766d93b89f4b0b4c34b2b9671c7eafcce43ffb14350293c"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0021",
+      "raw_model_title": "ЯГ-6, бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0021-ALF-S0084-angle01.native",
+          "sha256": "ef3a4dbea26b804c2c8f44a3eddca3beb4e324edaa746d25a596c6608d6bf5d3"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0021-ALF-S0084-angle09.native",
+          "sha256": "39b5ffee6ab7ea725c0bdc1c53f516d33a826301c93f90b362b0314df3a08294"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0021-ALF-S0084-angle01.native",
+          "sha256": "ef3a4dbea26b804c2c8f44a3eddca3beb4e324edaa746d25a596c6608d6bf5d3"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0021-ALF-S0084-angle09.native",
+          "sha256": "39b5ffee6ab7ea725c0bdc1c53f516d33a826301c93f90b362b0314df3a08294"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0022",
+      "raw_model_title": "ЯГ-6, бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0022-ALF-S0081-angle01.native",
+          "sha256": "c1f7a1e1566d9a3c6d66a89da6fd81dc4da73f5ebc7042969a69b5e69cfd8310"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0022-ALF-S0081-angle10.native",
+          "sha256": "7a51f649e812962465451e0d247809aabd76aff0c9e78c8ba804df800fec5ecf"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0022-ALF-S0081-angle01.native",
+          "sha256": "c1f7a1e1566d9a3c6d66a89da6fd81dc4da73f5ebc7042969a69b5e69cfd8310"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0022-ALF-S0081-angle10.native",
+          "sha256": "7a51f649e812962465451e0d247809aabd76aff0c9e78c8ba804df800fec5ecf"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0023",
+      "raw_model_title": "ЯГ-6, бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0023-ALF-S0097-angle01.native",
+          "sha256": "1e4fe76d910cd658d605000eb2838c028ec28712b0c944ef6b4b8408481dfe97"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0023-ALF-S0097-angle12.native",
+          "sha256": "d4b8716ec0e35d9e1a4a2bb3f5c86e449fc7ab960d78acce6b41c8e45e0a754f"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0023-ALF-S0097-angle01.native",
+          "sha256": "1e4fe76d910cd658d605000eb2838c028ec28712b0c944ef6b4b8408481dfe97"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0023-ALF-S0097-angle12.native",
+          "sha256": "d4b8716ec0e35d9e1a4a2bb3f5c86e449fc7ab960d78acce6b41c8e45e0a754f"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0024",
+      "raw_model_title": "Полуприцеп МАЗ-9571",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0025",
+      "raw_model_title": "БТР-152 КШМ",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0025-ALF-S0082-angle01.native",
+          "sha256": "ea933387897622b5432d74d3017885d85aac65023f25fd545cf62dd81496a99a"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0025-ALF-S0082-angle13.native",
+          "sha256": "fb5c185705495e43ca1fcad752ad1c144e603cb0ea3911064fc84107f0d0b28d"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0025-ALF-S0082-angle01.native",
+          "sha256": "ea933387897622b5432d74d3017885d85aac65023f25fd545cf62dd81496a99a"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0025-ALF-S0082-angle13.native",
+          "sha256": "fb5c185705495e43ca1fcad752ad1c144e603cb0ea3911064fc84107f0d0b28d"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0026",
+      "raw_model_title": "БТР-152",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0026-ALF-S0085-angle01.native",
+          "sha256": "0b8424d5e28a98836de533c277b37db6587976229b36315cdd0ba80e202557f0"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0026-ALF-S0085-angle10.native",
+          "sha256": "696fa22fab3e431421d46e0181c44d68e483fbe10b1d90b37f25a41304b3131f"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0026-ALF-S0085-angle01.native",
+          "sha256": "0b8424d5e28a98836de533c277b37db6587976229b36315cdd0ba80e202557f0"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0026-ALF-S0085-angle10.native",
+          "sha256": "696fa22fab3e431421d46e0181c44d68e483fbe10b1d90b37f25a41304b3131f"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0027",
+      "raw_model_title": "МАЗ-500 АЦ-8",
+      "status": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0028",
+      "raw_model_title": "ЗИС-150 РС-3Л",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 4,
+      "exact_native_records_available": 4,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0029",
+      "raw_model_title": "САРЗ-2925, пожарный",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0029-ALF-S0086-angle01.native",
+          "sha256": "aff4d2254a3f0c6ca19598b5b53c0205c1ae2cb9f1843da71c464b7b9e93ba81"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0029-ALF-S0086-angle10.native",
+          "sha256": "9eff2c36424e4b4905e65780d0c819281601888570d02f8445d1b21e6e34cf29"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0029-ALF-S0086-angle01.native",
+          "sha256": "aff4d2254a3f0c6ca19598b5b53c0205c1ae2cb9f1843da71c464b7b9e93ba81"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0029-ALF-S0086-angle10.native",
+          "sha256": "9eff2c36424e4b4905e65780d0c819281601888570d02f8445d1b21e6e34cf29"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0030",
+      "raw_model_title": "Полуприцеп МАЗ-9571",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0030-ALF-S0087-angle01.native",
+          "sha256": "75047c2a48bbe827ee65d1b87fceedcef69846f4beb917e7a1347526251ad11b"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0030-ALF-S0087-angle09.native",
+          "sha256": "67786d93d674a59af2f7efa78a08a75992d044d4ea76f4d429d01cabae5f0a4e"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0030-ALF-S0087-angle01.native",
+          "sha256": "75047c2a48bbe827ee65d1b87fceedcef69846f4beb917e7a1347526251ad11b"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0030-ALF-S0087-angle09.native",
+          "sha256": "67786d93d674a59af2f7efa78a08a75992d044d4ea76f4d429d01cabae5f0a4e"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0031",
+      "raw_model_title": "ГАЗ-62",
+      "status": "PREVIOUS_INDEPENDENT_REJECTION_NOT_REPEATED",
+      "reason": "Parent assigned completed FULL comparison to cache agent; skipped here as requested. No approval.",
+      "name_prefilter_donor_records": 2,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0031-ALF-S0088-angle01.native",
+          "sha256": "114263a2afc94536c951b7fded569f9ed44a34b62a269aaa7bc14d174fb43119"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0031-ALF-S0088-angle10.native",
+          "sha256": "25e910a12f93d8bca04483d6096265352cd09349d8f9fbf758f628dac2fe8d4f"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0031-ALF-S0088-angle01.native",
+          "sha256": "114263a2afc94536c951b7fded569f9ed44a34b62a269aaa7bc14d174fb43119"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0031-ALF-S0088-angle10.native",
+          "sha256": "25e910a12f93d8bca04483d6096265352cd09349d8f9fbf758f628dac2fe8d4f"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0032",
+      "raw_model_title": "САРЗ-2925, медицинская помощь",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0032-ALF-S0095-angle01.native",
+          "sha256": "a09fec37e16ff9470fd58d2cd33524e07efba23f3b0bce8b8a80fd38cafb85b4"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0032-ALF-S0095-angle09.native",
+          "sha256": "7a8f506a41eaeaea5c17635f6f68c5bfebf82adb974418d863cfb1804e6c3b43"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0032-ALF-S0095-angle01.native",
+          "sha256": "a09fec37e16ff9470fd58d2cd33524e07efba23f3b0bce8b8a80fd38cafb85b4"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0032-ALF-S0095-angle09.native",
+          "sha256": "7a8f506a41eaeaea5c17635f6f68c5bfebf82adb974418d863cfb1804e6c3b43"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0033",
+      "raw_model_title": "МАЗ-500 ТЗ-7,5",
+      "status": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0034",
+      "raw_model_title": "САРЗ, милиция",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0034-ALF-S0076-angle01.native",
+          "sha256": "e728df87c24bba916d7c7908401fa00ec80284089e1072b081d70e0744096136"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0034-ALF-S0076-angle09.native",
+          "sha256": "14c0ed41b05a7f95ad42e1f7d0796bf5e569eaf1134439dc733b390cab5b0b24"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0034-ALF-S0076-angle01.native",
+          "sha256": "e728df87c24bba916d7c7908401fa00ec80284089e1072b081d70e0744096136"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0034-ALF-S0076-angle09.native",
+          "sha256": "14c0ed41b05a7f95ad42e1f7d0796bf5e569eaf1134439dc733b390cab5b0b24"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0035",
+      "raw_model_title": "ЗАЗ-11055 «Таврия», пикап",
+      "status": "PICKUP_NATIVE_LINEAGE_PENDING",
+      "reason": "Actual pickup has a separate open bed. Inspected Dana wagon and tall coffee van do not match. Cache agent is locating a separately witnessed exact pickup original; no conversion or surrogate accepted.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0035-ALF-S0074-angle01.native",
+          "sha256": "12dcb7100f49e3086f598ba68d3fe2bac6394c5f49cf67e7034a9478c31dc7b0"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0035-ALF-S0074-angle09.native",
+          "sha256": "6c2f5a20022b232116e9396d897da9b11721b77a3a40279168393e7087da9f60"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0035-ALF-S0074-angle01.native",
+          "sha256": "12dcb7100f49e3086f598ba68d3fe2bac6394c5f49cf67e7034a9478c31dc7b0"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0035-ALF-S0074-angle09.native",
+          "sha256": "6c2f5a20022b232116e9396d897da9b11721b77a3a40279168393e7087da9f60"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0036",
+      "raw_model_title": "Полуприцеп МАЗ-9571",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0036-ALF-S0070-angle01.native",
+          "sha256": "999fab851c9c2e3797cf9b9864808f105469457665ebf355babb4ce627624211"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0036-ALF-S0070-angle09.native",
+          "sha256": "e3c5a99e726954018006d1e778c2720cd2b3bb395bf39f6513560f11f2708586"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0036-ALF-S0070-angle01.native",
+          "sha256": "999fab851c9c2e3797cf9b9864808f105469457665ebf355babb4ce627624211"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0036-ALF-S0070-angle09.native",
+          "sha256": "e3c5a99e726954018006d1e778c2720cd2b3bb395bf39f6513560f11f2708586"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0037",
+      "raw_model_title": "МАЗ-500 ТЗ-7,5",
+      "status": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0037-ALF-S0071-angle01.native",
+          "sha256": "aa50f5db3e3b8d2a70671ade5c348a96591bc2aad33df30e48613b5ed7d6855a"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0037-ALF-S0071-angle09.native",
+          "sha256": "dc9f77cae8764e910199eb323b5d864c136acc35e2089f5bbc5b10597075d0de"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0037-ALF-S0071-angle01.native",
+          "sha256": "aa50f5db3e3b8d2a70671ade5c348a96591bc2aad33df30e48613b5ed7d6855a"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0037-ALF-S0071-angle09.native",
+          "sha256": "dc9f77cae8764e910199eb323b5d864c136acc35e2089f5bbc5b10597075d0de"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0038",
+      "raw_model_title": "САРЗ-2925, аварийная помощь",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0038-ALF-S0072-angle01.native",
+          "sha256": "326ec5b749de7cacbf611ccb6602532c72d1f45351600ea25fc47c8f30542b80"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0038-ALF-S0072-angle09.native",
+          "sha256": "9c7b97ed86650caa64531ad34655339d8c9a040db8cf9cf0e31582d22a2f0dad"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0038-ALF-S0072-angle01.native",
+          "sha256": "326ec5b749de7cacbf611ccb6602532c72d1f45351600ea25fc47c8f30542b80"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0038-ALF-S0072-angle09.native",
+          "sha256": "9c7b97ed86650caa64531ad34655339d8c9a040db8cf9cf0e31582d22a2f0dad"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0039",
+      "raw_model_title": "ЗИЛ-130 АП-2",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 9,
+      "exact_native_records_available": 9,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0039-ALF-S0075-angle01.native",
+          "sha256": "cbc0320b4bb5e06eefc9059875c22609a612be4ec2fc77ff11d646a1cfdeb6bd"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0039-ALF-S0075-angle09.native",
+          "sha256": "2e91e1ae8bc3e4f1a05de73b54dc2493a4494ea590c775cb68e88482e9882b84"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0039-ALF-S0075-angle01.native",
+          "sha256": "cbc0320b4bb5e06eefc9059875c22609a612be4ec2fc77ff11d646a1cfdeb6bd"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0039-ALF-S0075-angle09.native",
+          "sha256": "2e91e1ae8bc3e4f1a05de73b54dc2493a4494ea590c775cb68e88482e9882b84"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0040",
+      "raw_model_title": "МАЗ-500 АЦ-8",
+      "status": "CLOSE_TANKER_NATIVE_NOT_ACCEPTED",
+      "reason": "Four exact NAP native tankers were FULL viewed. ExistingH967/H961/H964 have a different front grille/cab execution and/or tank-top fitting positions and tall rear equipment cabinets. H963 has a closer early cab but a different tall rear cabinet/tank termination from actualC0037 low rear compartment. This pass does not resolve prototype equivalence sufficiently for binding; colour differences were ignored.",
+      "name_prefilter_donor_records": 34,
+      "exact_native_records_available": 34,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0040-ALF-S0077-angle01.native",
+          "sha256": "c6343863fab34167dbd586bddec431851f3066abb6a825954bb882059d36de4a"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0040-ALF-S0077-angle09.native",
+          "sha256": "f27e2ae4953eaee401247e50fb54668eb2f7e6c7d57e5996e6ba618fb08981d9"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0040-ALF-S0106-angle01.native",
+          "sha256": "996680fc981d2751b93fb9f045b83b2f609b56c567c75df880d5734bc3b6ece0"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0040-ALF-S0106-angle06.native",
+          "sha256": "5e2db3fa41e7db09e87189ce3672c6a5ce76fd3643a76db8a3f2a17fa05c5d07"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0041",
+      "raw_model_title": "БАЗ-3783, милиция",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0042",
+      "raw_model_title": "БАЗ-3783, дорожная автоинспекция",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0042-ALF-S0079-angle01.native",
+          "sha256": "f0923da9a299438361c270a805a8cada15064301a4e5413fbb222316792bbe54"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0042-ALF-S0079-angle09.native",
+          "sha256": "acd28ac2abd042065578e381139d6dd92b1370a629631700ab1ebb94e3a0602f"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0042-ALF-S0079-angle01.native",
+          "sha256": "f0923da9a299438361c270a805a8cada15064301a4e5413fbb222316792bbe54"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0042-ALF-S0079-angle09.native",
+          "sha256": "acd28ac2abd042065578e381139d6dd92b1370a629631700ab1ebb94e3a0602f"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0043",
+      "raw_model_title": "ЗИС-150 ТЗ",
+      "status": "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION",
+      "reason": "Name-family hits alone do not establish body/equipment compatibility. No binding is approved by this review.",
+      "name_prefilter_donor_records": 4,
+      "exact_native_records_available": 4,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0044",
+      "raw_model_title": "ЗАЗ-11024 «Таврия»",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0044-ALF-S0080-angle01.native",
+          "sha256": "9bfbf0fa8c0394d87b4e30651a5717ae6b82e4bc07093c1dac3670fef5e2ba00"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0044-ALF-S0080-angle09.native",
+          "sha256": "5b7887f94470536b5d035178576f34399e06aa9b8cc3f1178dbeca19b609ad1f"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0044-ALF-S0080-angle01.native",
+          "sha256": "9bfbf0fa8c0394d87b4e30651a5717ae6b82e4bc07093c1dac3670fef5e2ba00"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0044-ALF-S0080-angle09.native",
+          "sha256": "5b7887f94470536b5d035178576f34399e06aa9b8cc3f1178dbeca19b609ad1f"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0045",
+      "raw_model_title": "ЗАЗ-11024 «Таврия», грузовые перевозки",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0045-ALF-S0101-angle01.native",
+          "sha256": "d904a08148880d0e3127525a5dcddc4eb1bb123efbd61ed94cb1745b02aff172"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0045-ALF-S0101-angle09.native",
+          "sha256": "718aca0341be8eb498fdc6cb600996f8fdd8ba60444581494bd9b4b8316a44fe"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0045-ALF-S0101-angle01.native",
+          "sha256": "d904a08148880d0e3127525a5dcddc4eb1bb123efbd61ed94cb1745b02aff172"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0045-ALF-S0101-angle09.native",
+          "sha256": "718aca0341be8eb498fdc6cb600996f8fdd8ba60444581494bd9b4b8316a44fe"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0046",
+      "raw_model_title": "ЗАЗ-11024 «Таврия»",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0047",
+      "raw_model_title": "ЗАЗ-11024 «Таврия», медпомощь",
+      "status": "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR",
+      "reason": "The two inspected exact native ZAZ illustrations show a five-door Dana wagon and a tall coffee box. Actual11024 panel/hatch target has a three-door low shell with covered rear side windows. Paint waiver does not change the body/door/roof configuration. The family-only entries are not upload candidates.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 4,
+      "target_photo_evidence": [
+        {
+          "path": "normal-photo-facts-only/ALF-C0047-ALF-S0103-angle01.native",
+          "sha256": "c363546cff5ee75fbd38f1b142e3e47a45935ec2379e9141dc61f4cc6ac626b7"
+        },
+        {
+          "path": "normal-photo-facts-only/ALF-C0047-ALF-S0103-angle06.native",
+          "sha256": "f9075e249382adfa5a6e257f3be6233ea0a7220898ae2f4b3393d447c9554b38"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0047-ALF-S0103-angle01.native",
+          "sha256": "c363546cff5ee75fbd38f1b142e3e47a45935ec2379e9141dc61f4cc6ac626b7"
+        },
+        {
+          "path": "normal-photo-facts-v3/ALF-C0047-ALF-S0103-angle06.native",
+          "sha256": "f9075e249382adfa5a6e257f3be6233ea0a7220898ae2f4b3393d447c9554b38"
+        }
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0048",
+      "raw_model_title": "ЗАЗ-1105 «Дана»",
+      "status": "DANA_NATIVE_TARGET_PROOF_PENDING",
+      "reason": "Exact nativeDana five-door wagon was FULL viewed. An exact ALF Dana specimen photo was not present in the reviewed receipts; cannot approve on the matching name alone.",
+      "name_prefilter_donor_records": 3,
+      "exact_native_records_available": 2,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ALF-C0049",
+      "raw_model_title": "ЯГ-6, бортовой",
+      "status": "NO_MATCH_IN_FINITE_NAME_POOL",
+      "reason": "The finite existing-image name-family pool has no source record for this candidate. This is not proof that no suitable image exists anywhere.",
+      "name_prefilter_donor_records": 0,
+      "exact_native_records_available": 0,
+      "actual_target_photo_records_available": 0,
+      "target_photo_evidence": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "FULL_native_files_personally_viewed": [
+    {
+      "source_item_id": "4a71b0e0-684d-48ee-b6cf-c1fb80881ff4",
+      "source_media_id": "8284416b-cbb1-52b0-8b38-85f08afe48cf",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H967-readiness-v4.png",
+      "native_sha256": "6de83091ef491b09d83f4f8e6faeeb0b8e29139a8c0e12300c6774e4e9014448",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "67a1e11f-6f45-4f5a-a836-a0d875a3d0c6",
+      "source_media_id": "3d8efc27-ab23-592e-80b8-0b491ded7db4",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H961-readiness-v4.png",
+      "native_sha256": "2fa1e60d2ca61c4f5fb47f3a1fcb4bad44340ec0a913d39a5dcfe7b8a1ece4be",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "3e240fe4-1a59-464e-9eee-a14993f941cc",
+      "source_media_id": "defdff5a-5e65-519c-a8b2-0b3bd2b740d8",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H964-readiness-v4.png",
+      "native_sha256": "8ee34bdc59b8ef35c7b6181489c75876b4b0c20ef06f169b8d5340af1e3dfebe",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "954a5c40-114a-4f39-8a8d-3ea5472db402",
+      "source_media_id": "0763e99e-15ef-5b94-b7c4-3acfca2c8829",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/masters/NAP-H963-readiness-v3.png",
+      "native_sha256": "f3be29bebbf3f84a0a74c07b920f3daf23838c5038424098586237080f4a7e85",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "443c3e3b-2021-42db-9a73-c85830373ac1",
+      "source_media_id": "4dc30632-84e1-5142-a402-573df42f99e9",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/masters/normalized-243-e8c589c5c083-soc230v1.png",
+      "native_sha256": "b37cf55dc666e143edc8b2f0f6448046dacfc2c0aac9e0c6567e298df891f82c",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "df303068-35a3-4446-8d61-49b8258b49da",
+      "source_media_id": "74ae99aa-e212-5396-9f3e-ef9023bde02a",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/41-80/57-68/masters/66-master-v1.png",
+      "native_sha256": "d78bc52abbc8ffb0cc7333ad3a7212dc232ed24e211b68e522c4153109af4cb0",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "53e9b772-5b33-4d39-a6c9-e2592ce14f35",
+      "source_media_id": "77b4d0c3-755c-5bee-9890-5ac7c4e1695c",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-06-v3-076725cb8eaa.png",
+      "native_sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+      "FULL_personally_viewed": true
+    },
+    {
+      "source_item_id": "e8decfed-0183-4495-afd0-53b8113873a7",
+      "source_media_id": "71aeff64-1392-5fb6-9f28-07d75e1d4809",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/47-master-v2.png",
+      "native_sha256": "e65f8e6ac663824140a17af234d9827e73588267e6cccbb32770f276c3d9b1a9",
+      "FULL_personally_viewed": true
+    }
+  ],
+  "proposed_bindings": [],
+  "counts": {
+    "NATIVE_WITHOUT_TARGET_CANVAS": 1,
+    "NO_MATCHING_PANEL_BODY_IN_REVIEWED_NATIVE_PAIR": 7,
+    "TARGET_OR_BODY_QA_UNRESOLVED_NO_ADOPTION": 11,
+    "PICKUP_NATIVE_LINEAGE_PENDING": 2,
+    "NO_MATCH_IN_FINITE_NAME_POOL": 18,
+    "EXACT_TITLE_NATIVE_BUT_TARGET_PHOTO_PENDING": 1,
+    "CLOSE_TANKER_NATIVE_NOT_ACCEPTED": 5,
+    "PREVIOUS_INDEPENDENT_REJECTION_NOT_REPEATED": 2,
+    "NO_KUNG_BODY_IN_FINITE_MAZ_POOL": 1,
+    "DANA_NATIVE_TARGET_PROOF_PENDING": 1
+  },
+  "inspection_limits": [
+    "Only the explicitly listed8 native files were visually inspected here. Other pool entries were filtered by established body family metadata; no all104-native physicalQA claim.",
+    "Actual target comparisons used available source photos, with no new remote images or generated pixels.",
+    "No approval for a candidate that lacks exact target photographs; eventual source publication/HOLD decisions remain with root.",
+    "Pickup exact-original search is owned by cache agent and can produce a separate addendum."
+  ],
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "new_generation_allowed": false
+}

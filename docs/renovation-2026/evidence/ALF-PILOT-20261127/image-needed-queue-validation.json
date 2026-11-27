@@ -1,0 +1,43 @@
+{
+  "schema": "ALF_FINAL_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS_EXACT_69_MINUS_1_EQUALS_68_ACTUAL_UUIDS",
+  "at_utc": "2026-11-27T20:02:51.593961+00:00",
+  "counts": {
+    "source_hypotheses": 112,
+    "actual_published_cards": 69,
+    "actual_reused_media_bindings": 1,
+    "distinct_reused_native_originals": 1,
+    "gap_cards": 68,
+    "future_conservative_slots": 64,
+    "future_planning_slots": 59,
+    "future_body_review_slots": 5,
+    "metadata_donor_records": 111,
+    "exact_native_lineage_records": 106,
+    "unique_native_SHA": 91,
+    "unresolved_native_records": 5,
+    "historical_actual_HOLD": 42,
+    "supporting_alias_source_observations": 1
+  },
+  "pins": [
+    {
+      "file": "existing-media-audit-final.json",
+      "sha256": "a09f1f4b474d68632532130cf18908b2f186c1be5f43dbcd18a551c8c068ce26"
+    },
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "c52b0b22b37749ecaac11d81a2356b2cc27360ab7c1e00eabad0a41b71124478"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "a7ad0765e2d8f640475b517aaa027fa3bf863f10a9dc558c35b86850204e187e"
+    }
+  ],
+  "all_target_UUIDs_equal_actual_ledger": true,
+  "all69_fields_equal_sealed_plan": true,
+  "actual_one_media_excluded_from_queue": true,
+  "group_candidates_partition_exact68": true,
+  "all_included_factual_photo_SHA_rehashed": true,
+  "CSV_UTF8_no_BOM_LF_only": true,
+  "actual_public_scope_verification_claimed": false,
+  "new_generation_allowed": false
+}

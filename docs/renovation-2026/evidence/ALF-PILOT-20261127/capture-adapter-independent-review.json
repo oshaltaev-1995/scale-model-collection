@@ -1,0 +1,44 @@
+{
+  "status": "PASS_UNBOUND_FRAMEWORK_AND_CURRENT_ADAPTER_REVIEW",
+  "framework_sha256": "07ef4fd4b83b6f011a715336e08104605b09324361218eccbcb61a1e3013ade2",
+  "capture_adapter_sha256": "bcae39e6b2e4f4dcffa75f6e46a30303f6766d3b7960cc7e47ed69124a233ba2",
+  "actual_sealed69_sha256": "f43ab8a3271f316d524623c2565a69b794e299d2c8e6bce5b68d3bcd3e42c2cd",
+  "source112_disposition_sha256": "5c359f96bb57a87b08246be496ae9895018f4a3d9c1718224480b604e21d1469",
+  "offline_guards_sha256": "718bbd54da7797c3273065cc144fbe31b42a15be69d99183b4b45e83ea95121d",
+  "test_helper_sha256": "b9499f081263a6f1785453512547f6e875dffaf15fe203d99ebf1773dfc43b93",
+  "offline_tests_passed": 30,
+  "reviewed": {
+    "exact2854_olditems_RUEN_preservation": true,
+    "known21_makers_vs_generic12_separate": true,
+    "all14_series_and50brands_one_scale_preserved": true,
+    "112source_partition69anchors_42HOLD_1supporting_alias100to086": true,
+    "26_NULLbrands_retained_without_invented_lookup": true,
+    "all69_factoryarticle_release_dates_years_series_issues_NULL": true,
+    "Owner19_expected_fields_and_hash_recomputed": true,
+    "explicit_zero_or_nonzero_media_original_owner_witness_and_current_donor_binding": true,
+    "nativePNG1536opaque_SHA_and_historical_pointer_guard": true,
+    "fresh_gallery_UUID_dimensions_content_granularity_checked_before_body": true,
+    "terminal_native_and_history_rehashed_beforePASS": true,
+    "actual_logo_Owner_schema_and_expected_RUshared_source_compatible": true,
+    "selfcode_ledger_all_input_pins_stable_at_terminal": true,
+    "no_auth_POST_or_source_archive_code_execution": true,
+    "actual69_fields_match_proposal_plus_NULL_years_source_and_root_C0098_six_text_field_narrowing": true
+  },
+  "pending_actual_final_inputs": [
+    "Completed actual publication ledger and exactOwner69 witness",
+    "Explicit final0-or-N media scope and actual originalSHA/mediaUUID witnesses",
+    "Pinned final root adoption, native trace, final Owner/logo/current ledger snapshot; latest source proof hashes",
+    "Root reviewed final configuration and one authorised anonymous network run"
+  ],
+  "limits": "This is static/offline readiness, not final actual-public PASS. Synthetic UUID/Owner/media/body fixtures are explicitly labelled; real new cards and media were not created by this reviewer.",
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "files_edited_by_reviewer": [
+    "test_final_guards_offline.py",
+    "verifier-offline-guards.json",
+    "capture-adapter-independent-review.json",
+    "final-input-recipe.json"
+  ],
+  "root_prepublication_C0098_scope": "Six text fields only: canonical/RU/EN names, RU/EN descriptions and prototype_model. Visible РУКАВНЫЙ supports narrowed fire-hose vehicle; PRM43 retained as raw retailer conflict, not public technical index.",
+  "previous_review_preserved_in": "guard-history/capture-adapter-independent-review-6b97122563ca3f0a.json"
+}

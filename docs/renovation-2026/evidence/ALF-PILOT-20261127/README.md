@@ -1,0 +1,11 @@
+# Evidence scope
+
+Historical production publication record for ALF. The active user instruction authorised confirmed cards, the provided own generated logo and reuse of qualified existing own native illustrations irrespective of colour. No new image generation was authorised. Source archive recommendations to stop after a read-only first pass are preserved research inputs, superseded for publication by that instruction; factual identity and scale gates were retained.
+
+Text research inputs, bounded source/photo inspection receipts, final fields, actual public UUIDs, Owner field hashes, anonymous preservation projections, original-file lineage and exact verifier sources are retained. Public baselines intentionally include the old catalogue census. Supplied PNG logos, native masters, ZIP/XLSX, downloaded HTML/PDF/photos and raw private Owner DTOs are excluded from Git. Local source asset paths in provenance are references, not copied media or credentials.
+
+The exact verifier sources used ignored work/ directory layout and reviewed transport helpers; these are execution evidence, not a production mutation tool. COMPLETE production-mutation-ledger.json must not replace its original frozen verification input, preserved separately as production-mutation-ledger-at-verification.json. The final anonymous capture records its actual completed read interval, runtime and input hashes. An atomic database snapshot and a complete visual scan of all existing illustrations are not claimed.
+
+112 research groups produced 69 public cards, 42 held research groups and one source alias (C0100 supports corrected C0086 ABR-4). 70 source groups support the 69 card anchors. One existing native illustration was reused; 68 published cards remain without an image. Their 64 conservative future planning/review slots are not generation permission or a minimum call estimate; special body, equipment and marking checks remain required.
+
+Local .gitattributes disables line-ending normalization so historical input bytes, including any CSV BOM/CRLF and intentional Markdown hard breaks, remain exact. Source-package Python was never executed; structure and XLSX cells were checked with an independent reader.

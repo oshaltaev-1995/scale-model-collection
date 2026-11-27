@@ -1,0 +1,16 @@
+{
+  "schema": "ALF_ROOT_MANUFACTURER_PLAN_V1",
+  "name": "ALF",
+  "display_name_ru": "ALF",
+  "display_name_en": "ALF",
+  "description_ru": "Мастерская коллекционных моделей автомобилей ALF («Альф»). В этом разделе представлены подтверждённые модели легковых и грузовых автомобилей, специальной техники и автопоездов.",
+  "description_en": "ALF workshop producing collectible vehicle models. This section contains verified models of cars, trucks, special-purpose vehicles and vehicle combinations.",
+  "official_website_url": null,
+  "is_catalogue_placeholder": false,
+  "display_order": 140,
+  "editorial_state": "published",
+  "series_created": 0,
+  "rights_basis": "user_owned_generated_logo",
+  "legal_entity_and_current_location_not_asserted": true,
+  "field_scope": "Existing catalogue content publication only; no app feature, schema or deployment changes."
+}

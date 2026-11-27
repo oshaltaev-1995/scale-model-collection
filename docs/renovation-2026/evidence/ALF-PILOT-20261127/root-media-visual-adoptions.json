@@ -1,0 +1,14 @@
+{
+  "schema": "ALF_ROOT_FINAL_MEDIA_VISUAL_ADOPTIONS_V1",
+  "adoptions": {
+    "ALF-C0061": {
+      "accepted": true,
+      "source_item_id": "174b22c9-7fd9-4d4f-82d0-04bd44540c2b",
+      "source_media_id": "d93b69d5-97b1-5e44-8bf8-48969592e9cd",
+      "source_original_sha256": "06dbfc028ad6748654d69166b06250a576bd253d38da082035d2423351ed94b4",
+      "root_viewed_FULL_actual_target_photo_and_native": true,
+      "reason": "Short LuAZ-969M body, canvas top, side aperture and front configuration compatible for base-vehicle illustration. Colour waived; no claim to reproduce miniature details."
+    }
+  },
+  "final_media_scope_sealed": true
+}

@@ -1,0 +1,303 @@
+{
+  "research_date": "2026-11-23",
+  "status": "PASS",
+  "package_structural_gate": "PASS checks=44024 candidates=112 observations=245 links=226 exact=181 family=30 outside=34 identifiers=128 media_refs=330 xlsx=PASS manifest=ABSENT",
+  "semantic_review": {
+    "status": "PASS_AFTER_ONE_FIX",
+    "raw_observations_checked": 245,
+    "correction": "SModels 537 / heritage AH-0001 changed from EXACT_RESEARCH_MATCH to FAMILY_CONTEXT; no assumed blue colour.",
+    "priority_families": [
+      "MAZ tankers/cranes",
+      "BAZ ABG/ABR4/DM",
+      "ZIS585/ZIS150 dump trucks",
+      "LuAZ suffixes",
+      "ACU10 PDF and periodical announcements"
+    ],
+    "review_and_scope_are_not_release_authentication": true
+  },
+  "document_consistency_review": "PASS",
+  "workbook": {
+    "sheet_count": 11,
+    "data_sheet_count": 10,
+    "summary_formulas": [
+      {
+        "cell": "B6",
+        "expected": 112,
+        "actual": 112
+      },
+      {
+        "cell": "B7",
+        "expected": 85,
+        "actual": 85
+      },
+      {
+        "cell": "B8",
+        "expected": 27,
+        "actual": 27
+      },
+      {
+        "cell": "B9",
+        "expected": 9,
+        "actual": 9
+      },
+      {
+        "cell": "B10",
+        "expected": 245,
+        "actual": 245
+      },
+      {
+        "cell": "B11",
+        "expected": 181,
+        "actual": 181
+      },
+      {
+        "cell": "B12",
+        "expected": 30,
+        "actual": 30
+      },
+      {
+        "cell": "B13",
+        "expected": 34,
+        "actual": 34
+      },
+      {
+        "cell": "B14",
+        "expected": 226,
+        "actual": 226
+      },
+      {
+        "cell": "B15",
+        "expected": 136,
+        "actual": 136
+      },
+      {
+        "cell": "B16",
+        "expected": 128,
+        "actual": 128
+      },
+      {
+        "cell": "B17",
+        "expected": 30,
+        "actual": 30
+      },
+      {
+        "cell": "B18",
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "cell": "B19",
+        "expected": 15,
+        "actual": 15
+      }
+    ],
+    "recalculation_probe": {
+      "performed": true,
+      "sourceCell": "Кандидаты!B9",
+      "expected": 26,
+      "actual": 26,
+      "restored": true
+    },
+    "visual_review": {
+      "status": "PASS",
+      "reviewed_at_utc": "2026-11-23T10:50:03.392288+00:00",
+      "sheet_count": 11,
+      "panels_reviewed": 20,
+      "scope": "Все 11 листов; 20 панелей покрывают все столбцы, верхние строки таблиц и полностью короткие листы. Это визуальная проверка макета, а не поклеточный просмотр всех строк.",
+      "panels": [
+        {
+          "sheet": "Сводка",
+          "range": "A1:D27",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Сводка.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Кандидаты",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Кандидаты_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Кандидаты",
+          "range": "G1:L12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Кандидаты_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Кандидаты",
+          "range": "M1:N12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Кандидаты_13.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Связи",
+          "range": "A1:D12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Связи_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Наблюдения",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Наблюдения_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Наблюдения",
+          "range": "G1:L12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Наблюдения_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Идентификаторы",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Идентификаторы_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Идентификаторы",
+          "range": "G1:I12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Идентификаторы_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Спорные связи",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Спорные_связи_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Спорные связи",
+          "range": "G1:I12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Спорные_связи_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Вне ядра",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Вне_ядра_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Вне ядра",
+          "range": "G1:H12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Вне_ядра_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Источники",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Источники_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Источники",
+          "range": "G1:H12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Источники_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Покрытие",
+          "range": "A1:F12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Покрытие_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Покрытие",
+          "range": "G1:G12",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Покрытие_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Визуальная сверка",
+          "range": "A1:F10",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Визуальная_сверка_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "Визуальная сверка",
+          "range": "G1:G10",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/Визуальная_сверка_7.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        },
+        {
+          "sheet": "История",
+          "range": "A1:F11",
+          "path": "/workspace/scratch/ab26d3f0bb94/research/alf/workbook_qa/История_1.png",
+          "visual_status": "PASS",
+          "review_note": "Заголовки, переносы, идентификаторы и видимые ячейки читаемы; перекрытия и визуальная обрезка в указанной панели не обнаружены."
+        }
+      ],
+      "layout_fixes": "Многозначные идентификаторы перенесены по строкам с сохранением текстового формата @; строки автоматически подогнаны по высоте.",
+      "remaining_issues": []
+    },
+    "preview_panels": 20,
+    "csv_value_parity": "PASS",
+    "identifier_text_04022": "PASS",
+    "formula_errors": 0
+  },
+  "not_verified": [
+    "Complete historical factory range",
+    "Factory SKU authentication",
+    "Factory first-release years",
+    "Current OMA database matches",
+    "Image reuse rights"
+  ],
+  "summary": {
+    "dataset": "ALF / Альф — OMA VERSTAS Research",
+    "research_date": "2026-11-23",
+    "schema_version": "1.0.0",
+    "candidate_groups": 112,
+    "review_candidates": 85,
+    "hold_candidates": 27,
+    "observations": 245,
+    "core_exact_observations": 181,
+    "family_context_observations": 30,
+    "outside_core_observations": 34,
+    "observation_links": 226,
+    "source_urls": 136,
+    "source_domains": 17,
+    "source_organizations": 17,
+    "identifier_observations": 128,
+    "factory_authenticated_identifiers": 0,
+    "issue_rows": 30,
+    "scope_candidates": 9,
+    "condition_observations": 8,
+    "condition_product_pages": 6,
+    "excluded_other_brand_records": 12,
+    "visual_review_records": 5,
+    "media_url_references": 330,
+    "media_files_included": 0,
+    "oma_database_checked": false,
+    "coverage_claim": "NON_EXHAUSTIVE_RESEARCH_SNAPSHOT",
+    "outside_by_type": {
+      "historical_model_lead": 1,
+      "attribution_conflict": 2,
+      "unresolved_family_lead": 3,
+      "kit_exclude_from_finished": 1,
+      "subcontract_scope_review": 19,
+      "subcontract_family_context": 2,
+      "other_manufacturer_excluded": 1,
+      "planned_announcement_only": 4,
+      "accessory_scope_review": 1
+    }
+  }
+}

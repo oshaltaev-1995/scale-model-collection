@@ -1,0 +1,14 @@
+{
+  "schema": "ALF_FINITE_NATIVE_POOL_FRESH_BASELINE_BINDING_V1",
+  "status": "PASS_ALL111_CURRENT_ITEM_MEDIA_BINDINGS_FRESH_BASELINE",
+  "at_utc": "2026-11-27T19:56:05.349655+00:00",
+  "fresh_baseline_sha256": "f103b73b423af8070008c8689f51ed138c1bcd0dcc7ec2e48dec1dc95a2ed9c7",
+  "current_native_trace_v2_sha256": "bd5e5a5ba26e51f83750881acbcd303a5b90d68e3aefeda3eb9a87fc2c36bc72",
+  "exact_source_bindings_checked": 111,
+  "baseline_items": 2854,
+  "primary_image_refs": 1356,
+  "new_generation_allowed": false,
+  "production_mutations": false,
+  "HTTP_requests": 0,
+  "scope_limit": "Confirms same current source item/media identities only. Does not approve physical compatibility with ALF candidates."
+}

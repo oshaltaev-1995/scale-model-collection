@@ -1,0 +1,33 @@
+{
+  "schema": "ALF_NATIVE_BODY_QA_PICKUP_ADDENDUM_V1",
+  "status": "REJECT_FOR_OPEN_PICKUP_BODY",
+  "candidate_ids": [
+    "ALF-C0006",
+    "ALF-C0035"
+  ],
+  "original_part01_sha256": "cbaadca8254ddfc9dcb294a6eb3e5e220cdc51c1c02c8ae02af86a7cd2e438d5",
+  "exact_source_original": {
+    "path": "artifacts/renovation-2026/AUTOLEGENDS-SOC-101-133-20261116/sources/illustrations-184-199/masters/issue-199-v1.png",
+    "sha256": "2e6a5ca7105aeda05d31cbfd5bda37973429eb5844364a6c0f1bf44fe8726e34",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "FULL_personally_viewed": true
+  },
+  "current_owner_witness": {
+    "file": "pickup-source-actual-owner-original-witness.json",
+    "sha256": "e21344402cfbc25b3bf534679a2c7c3bd4ef0642ffc5853697a6294a0ead650a"
+  },
+  "actual_target_photo": {
+    "path": "normal-photo-facts-v3/ALF-C0035-ALF-S0074-angle01.native",
+    "sha256": "12dcb7100f49e3086f598ba68d3fe2bac6394c5f49cf67e7034a9478c31dc7b0",
+    "FULL_personally_viewed": true
+  },
+  "reason": "The exact retained original depicts a tall CLOSED van with raised roof extending over the cab. Actual ALF C0035 photograph depicts a low single-row cab and OPEN separate cargo platform. This is a body/roof configuration difference, not colour or a factory identifier dispute. Exact historical/current original SHA lineage does not establish target-body suitability.",
+  "proposed_bindings": [],
+  "scope_limit": "This rejects this source for the open ALF pickup; it does not repair, regenerate or change its existing catalogue use.",
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "new_generation_allowed": false
+}

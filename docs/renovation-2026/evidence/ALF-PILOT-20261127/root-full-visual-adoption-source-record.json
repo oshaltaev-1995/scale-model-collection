@@ -1,0 +1,97 @@
+{
+  "schema": "ALF_ROOT_FULL_SOURCE_PHOTO_OBSERVATIONS_V1",
+  "rows": [
+    {
+      "candidate_id": "ALF-C0086",
+      "path": "normal-photo-facts-only/ALF-C0086-ALF-S0091-angle01.native",
+      "sha256": "8697f33ff1612318b929490852ed528efb9d2f2dbff2d9369490c0720b2b00ce",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0100",
+      "path": "hold-research/ALF-S0039-01.native",
+      "sha256": "8f8dec96bd7eb05b11ef88a3551b92e6d17bab12a40cdc722404e301870d4a5f",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0096",
+      "path": "hold-research/ALF-C0096-MCF-4451.native",
+      "sha256": "3bed119fd881b4477f8d66aa46441bcc783568155ffacbb81dc14b485de1077c",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0107",
+      "path": "source-publication-facts-only/ALF-C0107-ALF-S0007.native",
+      "sha256": "a2e90b3bb2f055f3a378afb7d69c28fbcfa14f97351d838838b3e79cdd691a3a",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0051",
+      "path": "hold-research/ALF-S0052-01.native",
+      "sha256": "dbf434beaf918dc27a109d3fab4f5a0dbfd42b520bbc0a217ffdd849e0ed1023",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0058",
+      "path": "hold-research/ALF-S0064-01.native",
+      "sha256": "46ba0db28a62b74c7edc81a0123563bc9b7f0928b00253deac1dbdd74056b4ef",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0059",
+      "path": "hold-research/ALF-S0060-02.native",
+      "sha256": "5a2c90b76651dec34f856cacf3e192dcdb8c2e36cd698f9dcc4ca6017a477d22",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0063",
+      "path": "hold-research/ALF-S0058-01.native",
+      "sha256": "7286535a8ef3d96cc22b0b441a095fc041ea1c7944f98bf2c19d11ceece7013e",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0078",
+      "path": "hold-research/ALF-S0027-01.native",
+      "sha256": "ae15d5f9c853967ebcabb541dbf37da0d316c047879ca3cd15d38d46b13f0492",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0079",
+      "path": "hold-research/ALF-S0029-01.native",
+      "sha256": "a350cbf962840335d569fc549180c39a025e3cd918eff669c3b9b025d6618d78",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0084",
+      "path": "hold-research/ALF-S0031-01.native",
+      "sha256": "b314e17f4b3334ee350dcec3791042f101edbc4c693c61d4b34f889c3b88df5c",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    },
+    {
+      "candidate_id": "ALF-C0102",
+      "path": "hold-research/ALF-S0048-01.native",
+      "sha256": "61b9cfd4a0b4a3f07cee45185de65ddc6950f0a29ac6ee8658d5d4342d8a2d14",
+      "viewed_FULL": true,
+      "role": "FACTUAL_RESEARCH_ONLY_NEVER_UPLOAD_OR_GENERATOR_INPUT"
+    }
+  ],
+  "adopted_findings": {
+    "ALF-C0100": "Same red fire van as C0086; actual C0086 sideprint ABR-4 corrects archive ABG; one anchor C0086, no second card.",
+    "ALF-C0107": "Small publisher photo actually shows coupled tractor and semitrailer; do not claim original packaging.",
+    "ALF-C0059": "Second rear view shows two longitudinal stretchers; sanitary equipment is visible.",
+    "ALF-C0063": "Extended canopy with rear side window and short cargo platform is visible.",
+    "ALF-C0084": "Closed broad tank body and Aeroflot graphic visible; no contents/service invented."
+  },
+  "global_final_publication_scope_not_sealed": true
+}

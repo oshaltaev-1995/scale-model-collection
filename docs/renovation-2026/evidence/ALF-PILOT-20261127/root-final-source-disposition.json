@@ -1,0 +1,466 @@
+{
+  "schema": "ALF_ROOT_FINAL_SOURCE_DISPOSITION_V1",
+  "status": "ROOT_ADOPTED_FINAL69_CARDS_42_HOLD_1_ALIAS",
+  "source_rows": 112,
+  "approved_candidate_ids": [
+    "ALF-C0013",
+    "ALF-C0014",
+    "ALF-C0016",
+    "ALF-C0018",
+    "ALF-C0020",
+    "ALF-C0021",
+    "ALF-C0022",
+    "ALF-C0023",
+    "ALF-C0025",
+    "ALF-C0026",
+    "ALF-C0029",
+    "ALF-C0030",
+    "ALF-C0031",
+    "ALF-C0032",
+    "ALF-C0034",
+    "ALF-C0035",
+    "ALF-C0036",
+    "ALF-C0037",
+    "ALF-C0038",
+    "ALF-C0039",
+    "ALF-C0040",
+    "ALF-C0041",
+    "ALF-C0042",
+    "ALF-C0044",
+    "ALF-C0045",
+    "ALF-C0047",
+    "ALF-C0051",
+    "ALF-C0053",
+    "ALF-C0054",
+    "ALF-C0055",
+    "ALF-C0056",
+    "ALF-C0057",
+    "ALF-C0058",
+    "ALF-C0059",
+    "ALF-C0060",
+    "ALF-C0061",
+    "ALF-C0063",
+    "ALF-C0066",
+    "ALF-C0067",
+    "ALF-C0070",
+    "ALF-C0071",
+    "ALF-C0075",
+    "ALF-C0076",
+    "ALF-C0077",
+    "ALF-C0078",
+    "ALF-C0079",
+    "ALF-C0080",
+    "ALF-C0081",
+    "ALF-C0082",
+    "ALF-C0083",
+    "ALF-C0084",
+    "ALF-C0085",
+    "ALF-C0086",
+    "ALF-C0087",
+    "ALF-C0088",
+    "ALF-C0089",
+    "ALF-C0090",
+    "ALF-C0091",
+    "ALF-C0096",
+    "ALF-C0098",
+    "ALF-C0099",
+    "ALF-C0101",
+    "ALF-C0102",
+    "ALF-C0103",
+    "ALF-C0104",
+    "ALF-C0105",
+    "ALF-C0106",
+    "ALF-C0107",
+    "ALF-C0110"
+  ],
+  "source_to_cards": {
+    "ALF-C0001": [],
+    "ALF-C0002": [],
+    "ALF-C0003": [],
+    "ALF-C0004": [],
+    "ALF-C0005": [],
+    "ALF-C0006": [],
+    "ALF-C0007": [],
+    "ALF-C0008": [],
+    "ALF-C0009": [],
+    "ALF-C0010": [],
+    "ALF-C0011": [],
+    "ALF-C0012": [],
+    "ALF-C0013": [
+      "ALF-C0013"
+    ],
+    "ALF-C0014": [
+      "ALF-C0014"
+    ],
+    "ALF-C0015": [],
+    "ALF-C0016": [
+      "ALF-C0016"
+    ],
+    "ALF-C0017": [],
+    "ALF-C0018": [
+      "ALF-C0018"
+    ],
+    "ALF-C0019": [],
+    "ALF-C0020": [
+      "ALF-C0020"
+    ],
+    "ALF-C0021": [
+      "ALF-C0021"
+    ],
+    "ALF-C0022": [
+      "ALF-C0022"
+    ],
+    "ALF-C0023": [
+      "ALF-C0023"
+    ],
+    "ALF-C0024": [],
+    "ALF-C0025": [
+      "ALF-C0025"
+    ],
+    "ALF-C0026": [
+      "ALF-C0026"
+    ],
+    "ALF-C0027": [],
+    "ALF-C0028": [],
+    "ALF-C0029": [
+      "ALF-C0029"
+    ],
+    "ALF-C0030": [
+      "ALF-C0030"
+    ],
+    "ALF-C0031": [
+      "ALF-C0031"
+    ],
+    "ALF-C0032": [
+      "ALF-C0032"
+    ],
+    "ALF-C0033": [],
+    "ALF-C0034": [
+      "ALF-C0034"
+    ],
+    "ALF-C0035": [
+      "ALF-C0035"
+    ],
+    "ALF-C0036": [
+      "ALF-C0036"
+    ],
+    "ALF-C0037": [
+      "ALF-C0037"
+    ],
+    "ALF-C0038": [
+      "ALF-C0038"
+    ],
+    "ALF-C0039": [
+      "ALF-C0039"
+    ],
+    "ALF-C0040": [
+      "ALF-C0040"
+    ],
+    "ALF-C0041": [
+      "ALF-C0041"
+    ],
+    "ALF-C0042": [
+      "ALF-C0042"
+    ],
+    "ALF-C0043": [],
+    "ALF-C0044": [
+      "ALF-C0044"
+    ],
+    "ALF-C0045": [
+      "ALF-C0045"
+    ],
+    "ALF-C0046": [],
+    "ALF-C0047": [
+      "ALF-C0047"
+    ],
+    "ALF-C0048": [],
+    "ALF-C0049": [],
+    "ALF-C0050": [],
+    "ALF-C0051": [
+      "ALF-C0051"
+    ],
+    "ALF-C0052": [],
+    "ALF-C0053": [
+      "ALF-C0053"
+    ],
+    "ALF-C0054": [
+      "ALF-C0054"
+    ],
+    "ALF-C0055": [
+      "ALF-C0055"
+    ],
+    "ALF-C0056": [
+      "ALF-C0056"
+    ],
+    "ALF-C0057": [
+      "ALF-C0057"
+    ],
+    "ALF-C0058": [
+      "ALF-C0058"
+    ],
+    "ALF-C0059": [
+      "ALF-C0059"
+    ],
+    "ALF-C0060": [
+      "ALF-C0060"
+    ],
+    "ALF-C0061": [
+      "ALF-C0061"
+    ],
+    "ALF-C0062": [],
+    "ALF-C0063": [
+      "ALF-C0063"
+    ],
+    "ALF-C0064": [],
+    "ALF-C0065": [],
+    "ALF-C0066": [
+      "ALF-C0066"
+    ],
+    "ALF-C0067": [
+      "ALF-C0067"
+    ],
+    "ALF-C0068": [],
+    "ALF-C0069": [],
+    "ALF-C0070": [
+      "ALF-C0070"
+    ],
+    "ALF-C0071": [
+      "ALF-C0071"
+    ],
+    "ALF-C0072": [],
+    "ALF-C0073": [],
+    "ALF-C0074": [],
+    "ALF-C0075": [
+      "ALF-C0075"
+    ],
+    "ALF-C0076": [
+      "ALF-C0076"
+    ],
+    "ALF-C0077": [
+      "ALF-C0077"
+    ],
+    "ALF-C0078": [
+      "ALF-C0078"
+    ],
+    "ALF-C0079": [
+      "ALF-C0079"
+    ],
+    "ALF-C0080": [
+      "ALF-C0080"
+    ],
+    "ALF-C0081": [
+      "ALF-C0081"
+    ],
+    "ALF-C0082": [
+      "ALF-C0082"
+    ],
+    "ALF-C0083": [
+      "ALF-C0083"
+    ],
+    "ALF-C0084": [
+      "ALF-C0084"
+    ],
+    "ALF-C0085": [
+      "ALF-C0085"
+    ],
+    "ALF-C0086": [
+      "ALF-C0086"
+    ],
+    "ALF-C0087": [
+      "ALF-C0087"
+    ],
+    "ALF-C0088": [
+      "ALF-C0088"
+    ],
+    "ALF-C0089": [
+      "ALF-C0089"
+    ],
+    "ALF-C0090": [
+      "ALF-C0090"
+    ],
+    "ALF-C0091": [
+      "ALF-C0091"
+    ],
+    "ALF-C0092": [],
+    "ALF-C0093": [],
+    "ALF-C0094": [],
+    "ALF-C0095": [],
+    "ALF-C0096": [
+      "ALF-C0096"
+    ],
+    "ALF-C0097": [],
+    "ALF-C0098": [
+      "ALF-C0098"
+    ],
+    "ALF-C0099": [
+      "ALF-C0099"
+    ],
+    "ALF-C0100": [
+      "ALF-C0086"
+    ],
+    "ALF-C0101": [
+      "ALF-C0101"
+    ],
+    "ALF-C0102": [
+      "ALF-C0102"
+    ],
+    "ALF-C0103": [
+      "ALF-C0103"
+    ],
+    "ALF-C0104": [
+      "ALF-C0104"
+    ],
+    "ALF-C0105": [
+      "ALF-C0105"
+    ],
+    "ALF-C0106": [
+      "ALF-C0106"
+    ],
+    "ALF-C0107": [
+      "ALF-C0107"
+    ],
+    "ALF-C0108": [],
+    "ALF-C0109": [],
+    "ALF-C0110": [
+      "ALF-C0110"
+    ],
+    "ALF-C0111": [],
+    "ALF-C0112": []
+  },
+  "no_new_card_source_ids": [
+    "ALF-C0001",
+    "ALF-C0002",
+    "ALF-C0003",
+    "ALF-C0004",
+    "ALF-C0005",
+    "ALF-C0006",
+    "ALF-C0007",
+    "ALF-C0008",
+    "ALF-C0009",
+    "ALF-C0010",
+    "ALF-C0011",
+    "ALF-C0012",
+    "ALF-C0015",
+    "ALF-C0017",
+    "ALF-C0019",
+    "ALF-C0024",
+    "ALF-C0027",
+    "ALF-C0028",
+    "ALF-C0033",
+    "ALF-C0043",
+    "ALF-C0046",
+    "ALF-C0048",
+    "ALF-C0049",
+    "ALF-C0050",
+    "ALF-C0052",
+    "ALF-C0062",
+    "ALF-C0064",
+    "ALF-C0065",
+    "ALF-C0068",
+    "ALF-C0069",
+    "ALF-C0072",
+    "ALF-C0073",
+    "ALF-C0074",
+    "ALF-C0092",
+    "ALF-C0093",
+    "ALF-C0094",
+    "ALF-C0095",
+    "ALF-C0097",
+    "ALF-C0108",
+    "ALF-C0109",
+    "ALF-C0111",
+    "ALF-C0112"
+  ],
+  "no_new_card_source_ids_semantics": "Exactly the 42 source groups contributing no public card because factual identity/scale gates remain unresolved; excludes C0100 which supports anchor C0086.",
+  "alias_source_ids": {
+    "ALF-C0100": "ALF-C0086"
+  },
+  "included_source_ids": [
+    "ALF-C0013",
+    "ALF-C0014",
+    "ALF-C0016",
+    "ALF-C0018",
+    "ALF-C0020",
+    "ALF-C0021",
+    "ALF-C0022",
+    "ALF-C0023",
+    "ALF-C0025",
+    "ALF-C0026",
+    "ALF-C0029",
+    "ALF-C0030",
+    "ALF-C0031",
+    "ALF-C0032",
+    "ALF-C0034",
+    "ALF-C0035",
+    "ALF-C0036",
+    "ALF-C0037",
+    "ALF-C0038",
+    "ALF-C0039",
+    "ALF-C0040",
+    "ALF-C0041",
+    "ALF-C0042",
+    "ALF-C0044",
+    "ALF-C0045",
+    "ALF-C0047",
+    "ALF-C0051",
+    "ALF-C0053",
+    "ALF-C0054",
+    "ALF-C0055",
+    "ALF-C0056",
+    "ALF-C0057",
+    "ALF-C0058",
+    "ALF-C0059",
+    "ALF-C0060",
+    "ALF-C0061",
+    "ALF-C0063",
+    "ALF-C0066",
+    "ALF-C0067",
+    "ALF-C0070",
+    "ALF-C0071",
+    "ALF-C0075",
+    "ALF-C0076",
+    "ALF-C0077",
+    "ALF-C0078",
+    "ALF-C0079",
+    "ALF-C0080",
+    "ALF-C0081",
+    "ALF-C0082",
+    "ALF-C0083",
+    "ALF-C0084",
+    "ALF-C0085",
+    "ALF-C0086",
+    "ALF-C0087",
+    "ALF-C0088",
+    "ALF-C0089",
+    "ALF-C0090",
+    "ALF-C0091",
+    "ALF-C0096",
+    "ALF-C0098",
+    "ALF-C0099",
+    "ALF-C0100",
+    "ALF-C0101",
+    "ALF-C0102",
+    "ALF-C0103",
+    "ALF-C0104",
+    "ALF-C0105",
+    "ALF-C0106",
+    "ALF-C0107",
+    "ALF-C0110"
+  ],
+  "published_source_anchor_count": 69,
+  "supporting_source_count": 70,
+  "actual_HOLD_count": 42,
+  "source_factual_review_sha256": "671fe49ad74067dfb7fbc16d193cf51519a734c0c333a9d359fdd6bb1f7fa3d3",
+  "root_decisions": {
+    "ALF-C0086": "Correct raw ABG title to ABR-4 supported by legible model-side label and three Modellux views.",
+    "ALF-C0096": "Distinct police execution with broad blue side band and02 marking versus C0042 yellow DAI3. Use narrow BAZ3783 base index; preserve unverifiedDM collector suffix only in raw source.",
+    "ALF-C0057": "Green physically observed AC8 specimen can be a colour variant separate from blue/grey C0040. Media colour waiver does not merge catalogue identities.",
+    "ALF-C0099": "Red physically observed fire execution retained separate from yellow/white C0037.",
+    "scope": "Wheeled military and foreign subjects are eligible under current production catalogue precedent; fact and scale gates still apply.",
+    "no_articles_or_dates": "No authenticated factorySKU or miniature releaseyear established. No inferred series,issue numbers,prototype years ormissing scale."
+  },
+  "new_generation_allowed": false,
+  "root_overrides": {
+    "ALF-C0098": "Actual photographed vehicle displays РУКАВНЫЙ; retailer PRM43 conflicts with visible service. Narrowed body title before any model was saved; raw retailer title retained in source audit."
+  }
+}

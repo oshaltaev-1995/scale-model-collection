@@ -1,0 +1,20 @@
+{
+  "schema": "ALF_ACTUAL_OWNER_ONE_MEDIA_SUCCESS_V1",
+  "candidate_id": "ALF-C0061",
+  "target_item_id": "beaf1bbb-8e7a-4ca3-8e8f-5ab60138cb07",
+  "media_id": "90953116-42f1-5576-86a5-e952d5bacd17",
+  "original_sha256": "06dbfc028ad6748654d69166b06250a576bd253d38da082035d2423351ed94b4",
+  "source_item_id": "174b22c9-7fd9-4d4f-82d0-04bd44540c2b",
+  "source_media_id": "d93b69d5-97b1-5e44-8bf8-48969592e9cd",
+  "actual_owner_original_sha_witness": true,
+  "published_status_observed": true,
+  "filechooser_setFiles_calls": 1,
+  "save_publish_clicks": 1,
+  "upload_retries": 0,
+  "upload_started_at": "2026-11-27T19:58:37.039Z",
+  "selection_fingerprint": "ecb24c282818b7a9ef3bb601627ceb247a38d143914146f0255f09bdcb0c742f",
+  "publication_fingerprint": "cf99aa113f93a83acae2b27e64d79dedfa4ddbd4117e84ece94bbe6ae7cf69d4",
+  "content_kind": "prototype_illustration",
+  "prototype_granularity": "base_vehicle",
+  "rights_basis": "generated"
+}

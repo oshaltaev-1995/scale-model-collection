@@ -1,0 +1,10 @@
+﻿candidate_id,model_display_name,category_research,scope_status,research_status,reason,source_ids
+ALF-C0025,БТР-152 КШМ,колесная военная,SCOPE_REVIEW,REVIEW,,ALF-S0108 | ALF-S0082
+ALF-C0026,БТР-152,колесная военная,SCOPE_REVIEW,REVIEW,,ALF-S0108 | ALF-S0085
+ALF-C0053,БТР-152,колесная военная,SCOPE_REVIEW,REVIEW,,ALF-S0099
+ALF-C0054,Austin Champ,иностранный прототип,SCOPE_REVIEW,REVIEW,,ALF-S0051 | ALF-S0054 | ALF-S0065
+ALF-C0060,"ЛуАЗ-967, транспортер переднего края",колесная военная,SCOPE_REVIEW,REVIEW,Отдельно от ЛуАЗ-967М; суффиксМ в источниках этой группы не подтвержден.,ALF-S0090
+ALF-C0076,"БТР-152, пожарный",колесная военная,SCOPE_REVIEW,REVIEW,Пожарная модификация на военном колесном шасси; категория каталога требует решения.,ALF-S0094
+ALF-C0079,Mercedes-Benz L4500A,иностранный прототип,SCOPE_REVIEW,HOLD,Уценка относится к продаваемому экземпляру; это не отдельный заводской выпуск. Не сливать с L4500S KS-25.,ALF-S0020 | ALF-S0029
+ALF-C0097,"ЛуАЗ-967М, транспортер переднего края",колесная военная,SCOPE_REVIEW,HOLD,Scalebay явно пишет967М и артикул1-10 продавца. Не объединять с967 или санитарным967С.,ALF-S0067
+ALF-C0109,Mercedes-Benz L4500S KS-25,иностранный прототип,SCOPE_REVIEW,REVIEW,Явная атрибуцияALF; отличается от L4500A без надстройки Model-Car.,ALF-S0013

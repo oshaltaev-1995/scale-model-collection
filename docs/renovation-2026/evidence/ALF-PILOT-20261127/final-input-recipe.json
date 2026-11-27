@@ -1,0 +1,21 @@
+{
+  "status": "FINAL_ACTUAL_INPUTS_NOT_BOUND",
+  "mandatory_roles": "Use exact MANDATORY filenames in capture_and_verify_public.py, with every extracted input-intake member pinned. No final-PASS receipt exists at this review.",
+  "source_scope": {
+    "original_groups": 112,
+    "final_sealed_cards": 69,
+    "actual_HOLD_groups": 42,
+    "supporting_alias": {
+      "ALF-C0100": "ALF-C0086"
+    },
+    "final_fields_sha256": "f43ab8a3271f316d524623c2565a69b794e299d2c8e6bce5b68d3bcd3e42c2cd",
+    "source_contract": "sealed.items[{candidate_id,fields19}]; source.no_new_card_source_ids contains42actualHOLD only; source100->086 remains nonempty supporting map.",
+    "root_C0098_narrowing": "Root accepted actual hose-vehicle marking; exact six-field narrowing and raw PRM43 retention are included in the sealed plan."
+  },
+  "owner_contract": "checked_fields exact19; actual_browser_authenticated_GET=true; exact_fields_checked69; UUIDs actualset69; mismatches[]; actual_owner_projection_sha256 and expected_exact_sealed_plan_projection_sha256 equal independently recomputed exactsealed fields+actualUUID vectors. Synthetic offline values must never replace it.",
+  "ledger_contract": "status ALL_APPROVED_ITEMS_PUBLISHED_PENDING_FINAL_VERIFICATION, publication_scope_sealed true, manufacturer.id actual, items[{candidate_id,id,published_status_observed:true}], media map, series_created0/generation_calls0, final_verification_inputs pins. Preserve bytecopy before laterCOMPLETE.",
+  "media_contract": "Explicit rows[] or rowsN, exact candidate set equal actualledger.media and rootadoptions; target_actual_uuid/current source_item_id/source_media_id/source_original_sha256/upload_path/contentkindprototype/base_vehicle/own-generated rights/noGen; actualOwneroriginalSHA+publishedUUID witness. Original lineage shape must match canonical_native/historical_metadata_evidence in exactcurrent trace, with explicit adapter for any exceptional proof before approval.",
+  "public_expected_counts": "Derived from baseline2854/1356/direct21/generic12/series14 and exactfinal69/N media; globalnewtotal2923 only after actual69 confirmed. Source235/LOMO/RM counts are not substituted.",
+  "logos": "Current actual ALF Owner original cc2eacf6…; independent normalized and RUEN body dc55dac3…960x56834166B. Pin actual receipts; do not assume3:2.",
+  "final_execution_owner": "root only after finalactualbinding/review; this framework review made0HTTP and0production writes."
+}

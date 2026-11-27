@@ -1,0 +1,39 @@
+{
+  "research_date": "2026-11-23",
+  "schema_version": "1.0.0",
+  "proposed_display_name": "ALF / Альф",
+  "observed_name_forms": [
+    "ALF",
+    "Alf",
+    "Альф"
+  ],
+  "historical_location": {
+    "city": "Николаев / Mykolaiv",
+    "country": "Украина",
+    "evidence_type": "historical_attribution_not_current_registration",
+    "source_ids": [
+      "ALF-S0007",
+      "ALF-S0010"
+    ]
+  },
+  "current_legal_entity": null,
+  "current_operating_status": null,
+  "established_year_verified": null,
+  "first_model_year_verified": null,
+  "factory_article_scheme_verified": null,
+  "do_not_automatically_merge_with": [
+    "ER-models",
+    "G&M",
+    "EMC",
+    "Vector Models",
+    "Kherson-Model",
+    "Gubskih"
+  ],
+  "role_note": "ALF / G&M–ALF for ER-models is a manufacturing credit; keep commercial brand and commissioning brand distinct.",
+  "database_reconciliation_status": "NOT_CHECKED",
+  "source_urls": [
+    "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/",
+    "https://lmccforum.lviv.ua/viewtopic.php?t=450",
+    "https://er-models.com/posts/2719782"
+  ]
+}

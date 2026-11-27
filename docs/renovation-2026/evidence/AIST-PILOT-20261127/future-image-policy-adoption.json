@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-11-27T15:45:22.978910+00:00",
+  "sealed_publication_plan_sha256": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+  "root_ledger_snapshot_sha256_at_build": "01723e5d70d5ec5b9947ca12a2b86ef8b797b724cf37f3207381a3c74ab35ea8",
+  "input_pins": {
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "media-plan-batch-01.json": "25c646fa4ca73cdfe9c2fdb3bb2aef819cec62f1ed5029173be332881aea44c5",
+    "media-plan-batch-02-normal7.json": "d63c6b0f09e4e704c839738c64cafcd86df93ed1eae2830b42baede972c3a736",
+    "media-plan-batch-03-root2.json": "6e965634006fd3011e2fec90931aebd38e6178b3af1f29a9cdb9fba1f6ee4d25",
+    "media-plan-batch-04-root3308.json": "2744442cd7f497feb2e13d37a0bf52fb4b771ab79f12cb940701ca069672a4df",
+    "root-media-rejections-and-reviews.json": "61a6f0fbc617866c733bb31fa386d57ee9f47ceeccc2e67b8080685071eb6e2e",
+    "existing-native-source-trace.json": "fc096f5f84947d6031cfac62acd81683e51547c2fda1dd1802326ac476d71c29",
+    "gaz3308-native-trace-addendum.json": "4a3eb0275ad2edd0e827d7847a0bb60496547ffdb0c85b6c047cd711a2bc2aec",
+    "source-observation-candidate-crosswalk.json": "5702a8380694372d0fae7fe422be59bfca5ab0c7024061bb4989d5916268af19"
+  },
+  "no_new_generation_permission": true,
+  "no_production_mutations_by_builder": true,
+  "actual_final_media_completion_not_claimed": true,
+  "not_an_absolute_minimum_or_generation_call_count": true,
+  "schema": "AIST_FUTURE_PLANNING_POLICY_V1",
+  "policy": {
+    "owner_colour_waiver": true,
+    "base_vehicle_illustration_not_exact_miniature": true,
+    "physical_cab_body_axles_equipment_preserved": true,
+    "casting_assembly_wear_not_automatically_prototype_difference": true,
+    "no_foreign_photo_asset_or_generator_input": true,
+    "no_webp_upconversion": true,
+    "root_actual_11_media_plans_authoritative": [
+      "media-plan-batch-01.json",
+      "media-plan-batch-02-normal7.json",
+      "media-plan-batch-03-root2.json",
+      "media-plan-batch-04-root3308.json"
+    ],
+    "root_rejected_donors_not_reintroduced": true,
+    "additional_unreviewed_merge_groups": 0,
+    "new_images_generated": 0,
+    "new_images_published_by_builder": 0,
+    "future_planning_is_not_generation_authorization": true,
+    "177_slots_is_conservative_not_proven_minimum": true
+  }
+}

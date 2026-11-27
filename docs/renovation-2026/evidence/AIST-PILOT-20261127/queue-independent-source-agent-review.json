@@ -1,0 +1,39 @@
+{
+  "schema": "AIST_FINAL_IMAGE_QUEUE_INDEPENDENT_BOUNDED_REVIEW_V1",
+  "status": "PASS_NO_BLOCKERS",
+  "at_utc": "2026-11-27T15:48:07.216024+00:00",
+  "input_sha256": {
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "media-plan-final11.json": "7ac475e65c94eba8ab4ce1ec706298531893fd564b5bea36de94c858c331860b",
+    "image-needed-queue.csv": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+    "future-image-group-mapping.json": "f71a90505a4df87337cb5f0529aa547643f31e2c03a3dcbca80d2767399bb625",
+    "image-needed-queue-validation.json": "92ff13a856ae82f1b3708c962f8055ba0985524601570a510d94b2aac2dfc110",
+    "future-image-policy-adoption.json": "7454f946c20e15749fccc3757e54f09a1ee6d28c83f3a4ddc5f8f40a978683d6",
+    "existing-media-audit-final.json": "64ed667f70da823bbe5426ec688f3eea260a429cbc22c1521f773571d8baa638"
+  },
+  "counts": {
+    "actual_target_cards": 188,
+    "root_adopted_bindings": 11,
+    "distinct_adopted_originals": 11,
+    "logical_image_gaps": 177,
+    "planning_slots": 177,
+    "future_illustration_planning": 168,
+    "donor_review_only": 9,
+    "factual_photo_references_rehashed": 336
+  },
+  "checks": [
+    "PASS188actualUUIDs,11adoptedtargets,and177exactcomplementqueueIDs",
+    "PASSall177actualUUIDs,RUnames,prototype,factoryarticleNULL/colourfields exactsealedfields",
+    "PASS177singletonplanninggroups=168planning+9donorREVIEW,noautomaticsharedfamilymerges",
+    "PASSallqueuefactualphotoSHAsbelongtotheirfinalsealedcardevidenceandrehashedoriginalfiles",
+    "PASSbounded188rowdonormatrixcoversfinalsealedcohortexactly",
+    "PASSfinalqueuevalidationcountsand0pendingUUIDs",
+    "PASS11adoptedexistingoriginalSHAkeys,noadditionalgenerationscope"
+  ],
+  "actual_all11_media_published_not_claimed_here": true,
+  "scope_limit": "Bounded source/cohort/UUID/field/photoSHA/queue-complement review. Donor eligibility coverage is the finite recordedpass, not an exhaustive pairwise search of all1340publicprimaryimages. REVIEWdoesnotpromise reuse. No newgenerationpermission.",
+  "network_calls": 0,
+  "production_mutations": false,
+  "shared_file_mutations": false,
+  "generation_calls": 0
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "AIST_FINAL_SOURCE_OUTPUT_VALIDATION_V1",
+  "status": "PASS_ACTUAL188_UUIDS_MEDIA11_SOURCE240_OBSERVATIONS245",
+  "at_utc": "2026-11-27T16:02:43.192877+00:00",
+  "input_sha256": {
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "source240-identity-crosswalk.json": "d1cc9470646c5cb2c64da0623b190af0f3f45be18d3cdc5a6f4019d462792760",
+    "source245-observation-coverage.json": "613a29e43581d60983a1fbdbdbd1c23942d4b1568c45c1b631777449fc0fcb75",
+    "source-identity-crosswalk-validation.json": "6e8f230de38da9bdf44bd08b676b2ed211eace54de21b194bbe1c4bb58fa1a0e",
+    "source-relational-xlsx-validation.json": "d75602a92c62cf33376c186909617f8d30af5d2a979965121b305e93c692c50b",
+    "production-mutation-ledger.json": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+    "ledger-for-final-verification.json": "f0471cddfeef2eb787436b378f5441dad197e9f9563c28703cd9666f1ce831cc",
+    "verify_public_result.py": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+    "owner-final188-readback.json": "3ee4dc80f1b3b600f4d825e93fabc37ba95745979bec97fddd3631cb34e9bad0",
+    "final-public-verification-actual.json": "38c7db22818c575311f83222deb755d47a75be63f8343467b415e75517dc2b1f",
+    "media-plan-final11.json": "7ac475e65c94eba8ab4ce1ec706298531893fd564b5bea36de94c858c331860b",
+    "root-whole10-eligibility-clarification.json": "5d8fcd4e8afc36b20c2f58c6ca342975e77769f27a20c65baab3094b43f07019",
+    "image-needed-queue.csv": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+    "image-needed-queue-validation.json": "92ff13a856ae82f1b3708c962f8055ba0985524601570a510d94b2aac2dfc110"
+  },
+  "counts": {
+    "original_observations": 245,
+    "original_candidates": 240,
+    "source_representative_cards": 185,
+    "additional_standalone_products": 3,
+    "published_cards": 188,
+    "source_candidates_mapped_without_additional_card": 35,
+    "held_source_candidates": 20,
+    "published_illustration_bindings": 11,
+    "unchanged_original_PNGs": 11,
+    "image_gaps": 177,
+    "future_illustration_planning": 168,
+    "donor_review_groups": 9
+  },
+  "original_archive_checksums_passed": 11,
+  "original_archive_members": 12,
+  "all240_original_candidate_ids_exact": true,
+  "all245_original_observation_ids_exact_and_once": true,
+  "actual_target_UUIDs188_exact": true,
+  "all11_media_original_SHA_owner_witness": true,
+  "owner19_projection_sha256": "91a53fbd13465f9049acf40c245dc1086543a3b7ecfc1dbc25348c03c3a54565",
+  "held_reasons": {
+    "HOLD_MERCHANT_BUNDLE_NO_PROVEN_FACTORY_SET": 7,
+    "HOLD_PHYSICAL_EVIDENCE_NOT_YET_CAPTURED": 1,
+    "HOLD_MANUFACTURER_ATTRIBUTION_CONFLICT_BELAZ_DEALER": 7,
+    "HOLD_UNRESOLVED_MANUFACTURER_AND_FINISHED_MODEL_EVIDENCE": 5
+  },
+  "output_sha256": {
+    "AIST_IMPORT_GAP_REPORT.md": "5f944e035170fd931a753d4383997cf89715e9e6ad70a625d9bc9d8ac63eb43e",
+    "AIST_MATCH_MATRIX.csv": "638ae55d41a0739034ff5e2253f64749d7f4bfb7124368e69ffbac17793fe387",
+    "AIST_HOLD_DECISIONS.csv": "83d4b9502332b5884f388cebe8974513b1e8433c2fe933657aafcb8ded28ec89",
+    "AIST_UNIFIED_DATASET_SNAPSHOT.json": "8bb58201a284d22ab7c2d770b779f85766912ab0af3fd563a189ee7e98701ee3"
+  },
+  "output_sizes": {
+    "AIST_IMPORT_GAP_REPORT.md": 6329,
+    "AIST_MATCH_MATRIX.csv": 110123,
+    "AIST_HOLD_DECISIONS.csv": 13697,
+    "AIST_UNIFIED_DATASET_SNAPSHOT.json": 1298347
+  },
+  "UTF8_LF": true,
+  "CSV_UTF8_BOM": true,
+  "no_absolute_home_paths": true,
+  "no_signed_URLs": true,
+  "no_foreign_photo_pixels": true,
+  "no_global_census": true,
+  "production_mutations": false,
+  "generation_calls": 0
+}

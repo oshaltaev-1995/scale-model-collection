@@ -1,0 +1,18 @@
+{
+  "status": "EXISTING_SOURCE_READ_ONLY_OWNER_ORIGINAL_SHA_VERIFIED",
+  "observed_at": "2026-11-27T15:26:03.275Z",
+  "source_item_id": "3945536a-9b89-4b39-85e3-a2ca48e2f370",
+  "source_media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+  "source_title": "ГАЗ-3308 Садко",
+  "original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+  "selection_fingerprint": "33b2f0385c0829f07a6f3a852d3e15fb6b91c686bc8c71ad528df853e74bd5ee",
+  "publication_fingerprint": "3f8611cf0c53c9ca4f84f561b452b6c1411a260166c805eb992e15ce763c4960",
+  "ordinary_owner_ui_read": true,
+  "generated_rights_visible": true,
+  "gallery_count": 2,
+  "current_selected_candidate_approved": true,
+  "old_source_mutated": false,
+  "no_upload_or_confirmation_clicked": true,
+  "own_read_only_tab_closed": true,
+  "native_location_not_yet_proven": true
+}

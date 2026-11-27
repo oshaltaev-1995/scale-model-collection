@@ -1,0 +1,38 @@
+{
+  "at_utc": "2026-11-27T15:38:04.441780+00:00",
+  "status": "PASS_ALL240_CANDIDATES_AND245_OBSERVATIONS",
+  "input_sha256": {
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "normal124-root-consolidation-field-review-v2.json": "6b0f0dbbcd1a4443010b95a39b977b60e573e290de1cd3b66f4fc5ef95466d47",
+    "ready-own91-field-proposal-v3.json": "1d49961dbcb9e92a4ad8258e58a2f2c75183332edf5e01f49a384c0aca016409",
+    "root-hard13-adopted-fields.json": "3150aab7838513d419c6daae810f5c49ff40b6798bc44eb462c7bf80475e8f25",
+    "source-relational-xlsx-validation.json": "d75602a92c62cf33376c186909617f8d30af5d2a979965121b305e93c692c50b"
+  },
+  "source_archive_sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900",
+  "production_mutations": false,
+  "generation_calls": 0,
+  "schema": "AIST_SOURCE240_245_IDENTITY_CROSSWALK_VALIDATION_V1",
+  "counts": {
+    "original_candidates": 240,
+    "source_representative_cards": 185,
+    "source_observations_mapped_without_additional_card": 35,
+    "held_source_candidates": 20,
+    "effective_cards": 188,
+    "additional_separately_verified_standalone_products": 3
+  },
+  "observation_count": 245,
+  "source_partitions": {
+    "normal": 124,
+    "other": 103,
+    "root_hard": 13
+  },
+  "all240_original_candidate_ids_exact": true,
+  "all245_original_observation_ids_exact_and_once": true,
+  "all_nonnull_target_candidate_ids_in_final188": true,
+  "all188_have_either_source_anchor_or_bounded_standalone_proof": true,
+  "first12_immutable_plan_sha256": "824abcecaddac48e980465eb55c5159bd861593d73e28237e934fdacbaaeccdb",
+  "output_sha256": {
+    "source240-identity-crosswalk.json": "d1cc9470646c5cb2c64da0623b190af0f3f45be18d3cdc5a6f4019d462792760",
+    "source245-observation-coverage.json": "613a29e43581d60983a1fbdbdbd1c23942d4b1568c45c1b631777449fc0fcb75"
+  }
+}

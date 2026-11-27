@@ -1,0 +1,215 @@
+[
+  {
+    "candidate_id": "LIVE-COMPONENT-MAZ93971",
+    "actual_uuid": "ac4e086b-a20d-49cf-86a5-e6a46b10ea2d",
+    "source_bundle_candidate_ids": [
+      "AIST-C-002FB0EAA74E"
+    ],
+    "source_observation_ids": [
+      "AIST-OBS-0042"
+    ],
+    "standalone_retailer_code_raw": "101548",
+    "physical_facts_ru": "Двухосный полуприцеп с бортовой платформой и съёмным тентом. Отдельная коробка Автоистории имеет читаемую надпись МАЗ-93971.",
+    "release_evidence": [
+      {
+        "individual_product_url": "https://ritmonexx.ru/product/polupricep-maz-93971-siniyseryy-33281",
+        "html_sha256": "e40bbd7b0dac39133e2f294557ca5f5d56e913fc652113a79ade6b8efa7eda03",
+        "html_path": "hold-research/product-details/LIVE-COMPONENT-MAZ93971.html",
+        "retailer_product_metadata": {
+          "sku": "101548",
+          "brand": "Автоистория (АИСТ)",
+          "availability": "https://schema.org/OutOfStock"
+        },
+        "claimed_scale": "1:43",
+        "scale_measured": false,
+        "all_three_selected_photos_personally_FULL_viewed": true,
+        "photos": [
+          {
+            "http_status": 200,
+            "bytes": 28839,
+            "sha256": "b7e9a5351ad5a0f03c8a2658fc83e946c406f136b4d9e15170119682409ba902",
+            "format": "JPEG",
+            "dimensions": [
+              800,
+              600
+            ],
+            "mode": "RGB",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-MAZ93971.jpg"
+          },
+          {
+            "candidate_id": "LIVE-COMPONENT-MAZ93971",
+            "http_status": 200,
+            "sha256": "ce0c50a567c036bc8a5de1d8103f14912100e65a9078889fa010d8f354ca5db8",
+            "bytes": 25605,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-MAZ93971-last-observed.jpg",
+            "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+          },
+          {
+            "candidate_id": "AIST-C-002FB0EAA74E",
+            "article_raw": "100411,101548",
+            "product_url": "https://ritmonexx.ru/product/nabor-maz-5432-rannyaya-kabina-krasnyy-polupricep-maz-93971-33282",
+            "http_status": 200,
+            "sha256": "120b3221267315b62bebb2edefe366eaf5cb2ea62087f850c8fab9abfe4d34b1",
+            "bytes": 30718,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/AIST-C-002FB0EAA74E-last-observed.jpg",
+            "role": "FACTS_ONLY_LAST_OBSERVED_PRODUCT_ANGLE_NO_UPLOAD"
+          }
+        ],
+        "primary_maker_label_visible": "Автоистория",
+        "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+      }
+    ]
+  },
+  {
+    "candidate_id": "LIVE-COMPONENT-NEFAZ96742",
+    "actual_uuid": "b2c7f72e-4085-49e1-8cf2-cdc7d69ede45",
+    "source_bundle_candidate_ids": [
+      "AIST-C-D23DF931F500"
+    ],
+    "source_observation_ids": [
+      "AIST-OBS-0047"
+    ],
+    "standalone_retailer_code_raw": "102033",
+    "physical_facts_ru": "Двухосный полуприцеп-цистерна с верхними люками и надписью «Огнеопасно». Читаемая отдельная коробка Автоистории подписана НЕФАЗ-96742.",
+    "release_evidence": [
+      {
+        "individual_product_url": "https://ritmonexx.ru/product/polupricep-cisterna-nefaz-96742-40011",
+        "html_sha256": "90ccee057ff05befc71be44f9b75dd073e9948281e96bed6b5a3d6a10da0bc75",
+        "html_path": "hold-research/product-details/LIVE-COMPONENT-NEFAZ96742.html",
+        "retailer_product_metadata": {
+          "sku": "102033",
+          "brand": "Автоистория (АИСТ)",
+          "availability": "https://schema.org/OutOfStock"
+        },
+        "claimed_scale": "1:43",
+        "scale_measured": false,
+        "all_three_selected_photos_personally_FULL_viewed": true,
+        "photos": [
+          {
+            "http_status": 200,
+            "bytes": 34233,
+            "sha256": "f9e86c4dd38101b060eb16a24ca3f54a49cba0b6bfb9be86b7295b83db77d2e9",
+            "format": "JPEG",
+            "dimensions": [
+              800,
+              600
+            ],
+            "mode": "RGB",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-NEFAZ96742.jpg"
+          },
+          {
+            "candidate_id": "LIVE-COMPONENT-NEFAZ96742",
+            "http_status": 200,
+            "sha256": "4b7d31fb6998ec1d603a28e629fff670dfe4c909108477a8b5c20cf50c9579f9",
+            "bytes": 26459,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-NEFAZ96742-last-observed.jpg",
+            "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+          },
+          {
+            "candidate_id": "AIST-C-D23DF931F500",
+            "article_raw": "100435,102033",
+            "product_url": "https://ritmonexx.ru/product/maz-5432-bezhevyy-s-polupricepom-nefaz-96742-40012",
+            "http_status": 200,
+            "sha256": "7f7869d9058d83fcdd7669311aa472b0dc74ee3d702e357413bed1b23319915b",
+            "bytes": 34395,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/AIST-C-D23DF931F500-last-observed.jpg",
+            "role": "FACTS_ONLY_LAST_OBSERVED_PRODUCT_ANGLE_NO_UPLOAD"
+          }
+        ],
+        "primary_maker_label_visible": "Автоистория",
+        "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+      }
+    ]
+  },
+  {
+    "candidate_id": "LIVE-COMPONENT-URALZIS355M",
+    "actual_uuid": "0bce422e-6c90-4c9d-8ea9-2bebd2ccc827",
+    "source_bundle_candidate_ids": [
+      "AIST-C-A1352B8CA27D"
+    ],
+    "source_observation_ids": [
+      "AIST-OBS-0243"
+    ],
+    "standalone_retailer_code_raw": "44100169blue",
+    "physical_facts_ru": "Двухосный капотный бортовой грузовик. На самостоятельной коробке Автоистории читается УралЗИС-355М; исходное «ЗИС-355М» не перенесено как подтверждённый прототип.",
+    "release_evidence": [
+      {
+        "individual_product_url": "https://ritmonexx.ru/product/uralzis-355m-siniy-13599",
+        "html_sha256": "58368d2c083fad4a6db5d5f9cebc76b74937b7c785f54dd2a06426d1d177eb55",
+        "html_path": "hold-research/product-details/LIVE-COMPONENT-URALZIS355M.html",
+        "retailer_product_metadata": {
+          "sku": "44100169blue",
+          "brand": "Автоистория (АИСТ)",
+          "availability": "https://schema.org/InStock"
+        },
+        "claimed_scale": "1:43",
+        "scale_measured": false,
+        "all_three_selected_photos_personally_FULL_viewed": true,
+        "photos": [
+          {
+            "http_status": 200,
+            "bytes": 33021,
+            "sha256": "05e80b1f10eb2e109323d288d5b627f55d44fc4aec769db7537efb8096dc6103",
+            "format": "JPEG",
+            "dimensions": [
+              800,
+              600
+            ],
+            "mode": "RGB",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-URALZIS355M.jpg"
+          },
+          {
+            "candidate_id": "LIVE-COMPONENT-URALZIS355M",
+            "http_status": 200,
+            "sha256": "1b5f62f06fc804e6b24d9c0dc627ec132ef78d6dc7f233aec45d41c8385f1db1",
+            "bytes": 40296,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/LIVE-COMPONENT-URALZIS355M-last-observed.jpg",
+            "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+          },
+          {
+            "candidate_id": "AIST-C-A1352B8CA27D",
+            "article_raw": "100169,100039,100015",
+            "product_url": "https://ritmonexx.ru/product/nabor-zis-355m-zil-164-zil-157k-15207",
+            "http_status": 200,
+            "sha256": "c4e368e7c327f7feac3b030887468f157e1a6ce222d991cab01da00696cd6e71",
+            "bytes": 47164,
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "path": "hold-research/source-photos-facts-only/AIST-C-A1352B8CA27D-last-observed.jpg",
+            "role": "FACTS_ONLY_LAST_OBSERVED_PRODUCT_ANGLE_NO_UPLOAD"
+          }
+        ],
+        "primary_maker_label_visible": "Автоистория",
+        "role": "FACTS_ONLY_NO_PUBLIC_OR_GENERATOR_UPLOAD"
+      }
+    ]
+  }
+]

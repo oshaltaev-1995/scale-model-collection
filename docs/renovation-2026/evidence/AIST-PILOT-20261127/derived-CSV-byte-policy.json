@@ -1,0 +1,8 @@
+{
+  "policy": "Curated CSV is UTF-8 with LF. Original ignored inputs remain unchanged.",
+  "file": "image-needed-queue.csv",
+  "original_work_bytes_sha256": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+  "curated_LF_bytes_sha256": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+  "original_CRLF_count": 0,
+  "counts_do_not_assert_original_CSV_byte_equality_after_normalisation": true
+}

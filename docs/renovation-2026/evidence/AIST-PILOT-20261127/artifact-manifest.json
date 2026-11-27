@@ -1,0 +1,232 @@
+{
+  "schema": "AIST_CURATED_RAW_COMMITTED_BYTE_MANIFEST_V1",
+  "at_utc": "2026-11-27T16:06:35.233788+00:00",
+  "counts": {
+    "published_cards": 188,
+    "existing_illustration_bindings": 11,
+    "unique_originals": 11,
+    "image_gaps": 177,
+    "generation_calls": 0,
+    "original_candidates": 240,
+    "original_observations": 245,
+    "source_representative_cards": 185,
+    "additional_components": 3,
+    "no_second_card_candidates": 35,
+    "held_candidates": 20
+  },
+  "actual_production_acceptance": {
+    "frozen_ledger_sha256": "f0471cddfeef2eb787436b378f5441dad197e9f9563c28703cd9666f1ce831cc",
+    "complete_ledger_sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+    "actual_NET_receipt_sha256": "38c7db22818c575311f83222deb755d47a75be63f8343467b415e75517dc2b1f",
+    "actual_runtime_verifier_sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+    "actual_owner188_witness_sha256": "3ee4dc80f1b3b600f4d825e93fabc37ba95745979bec97fddd3631cb34e9bad0"
+  },
+  "encoding": "UTF-8 with LF. Archive-prescribed CSV reports retain UTF-8 BOM; flags below describe each actual byte stream.",
+  "manifest_excludes_itself": true,
+  "report_file": "docs/renovation-2026/reports/2026-11-27-AIST-PRODUCTION-IMPORT.md",
+  "files": {
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/AIST_HOLD_DECISIONS.csv": {
+      "sha256": "83d4b9502332b5884f388cebe8974513b1e8433c2fe933657aafcb8ded28ec89",
+      "bytes": 13697,
+      "utf8_BOM": true
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/AIST_IMPORT_GAP_REPORT.md": {
+      "sha256": "5f944e035170fd931a753d4383997cf89715e9e6ad70a625d9bc9d8ac63eb43e",
+      "bytes": 6329,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/AIST_MATCH_MATRIX.csv": {
+      "sha256": "638ae55d41a0739034ff5e2253f64749d7f4bfb7124368e69ffbac17793fe387",
+      "bytes": 110123,
+      "utf8_BOM": true
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/AIST_UNIFIED_DATASET_SNAPSHOT.json": {
+      "sha256": "8bb58201a284d22ab7c2d770b779f85766912ab0af3fd563a189ee7e98701ee3",
+      "bytes": 1298347,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/README.md": {
+      "sha256": "82bb1515d50b6a3df5f839807cd74cb153b9ebe042b7495f1d883e6a7ee77889",
+      "bytes": 971,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/actual11-media-bindings-and-original-lineage.json": {
+      "sha256": "d43ae4ec1e113e34f20fdd340d1ec08f835bb20a10d104dac2871c97b4f25b5c",
+      "bytes": 27016,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/derived-CSV-byte-policy.json": {
+      "sha256": "3179c183f46b7a5e418f3791cb8b857c7a368581d5de15a9d1d7db2a4c9cd00c",
+      "bytes": 430,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/effective188-catalogue-and-actual-UUIDs.json": {
+      "sha256": "83ada85c035104b564a6619d31a647c7fc945197af5417e76de014050bed5402",
+      "bytes": 294239,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/existing-media-audit-final.json": {
+      "sha256": "64ed667f70da823bbe5426ec688f3eea260a429cbc22c1521f773571d8baa638",
+      "bytes": 340880,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/final-local-inputs-verification.json": {
+      "sha256": "fd4c307e8c5f2d483db811337db688b23c586b8e1b26e8bd19caaa4075927a64",
+      "bytes": 13857,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/final-public-verification-summary.json": {
+      "sha256": "772020408005409665d3700bc9bff4d0635f08ac32e9ebd7aff2bc14731133ef",
+      "bytes": 2624,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/finite-media-audit-closeout.json": {
+      "sha256": "767a76428ce3fc0be91e2d341ceb4f1ebee864c8269c77e4576edc8f4a248838",
+      "bytes": 2573,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/future-image-group-mapping.json": {
+      "sha256": "f71a90505a4df87337cb5f0529aa547643f31e2c03a3dcbca80d2767399bb625",
+      "bytes": 390016,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/future-image-policy-adoption.json": {
+      "sha256": "7454f946c20e15749fccc3757e54f09a1ee6d28c83f3a4ddc5f8f40a978683d6",
+      "bytes": 2346,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/gaz3308-existing-original-owner-witness.json": {
+      "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7",
+      "bytes": 856,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/image-needed-queue-validation.json": {
+      "sha256": "92ff13a856ae82f1b3708c962f8055ba0985524601570a510d94b2aac2dfc110",
+      "bytes": 3446,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/image-needed-queue.csv": {
+      "sha256": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+      "bytes": 123276,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/logo-actual-owner-activation.json": {
+      "sha256": "9440b6df13f918df2b122126b65655df5b08db95ccbd6cb42388be61deee10d1",
+      "bytes": 1666,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/logo-actual-public-ru-en.json": {
+      "sha256": "0d2a3841f1f6658d2fbd86729f2eb74bf31ce095a3ddf74d192a091cadee0d18",
+      "bytes": 2394,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/logo-independent-expected-body.json": {
+      "sha256": "0fbfca6a5a3423fb2a7e100f85dba10dae72e970591b2ed8ea743ccccc6cd393",
+      "bytes": 1629,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/manufacturer-plan.json": {
+      "sha256": "b4e1d588222be1fec7e36a09ce3a0d4b3629606e6cf0ef564001c0a01890a89b",
+      "bytes": 2021,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/media-owner-witnesses-final11.json": {
+      "sha256": "77d05a8b3d600f43de45e2ba5ba9ab821ac4a526b0bcde0261681590926d4559",
+      "bytes": 16150,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/owner-final188-readback.json": {
+      "sha256": "3ee4dc80f1b3b600f4d825e93fabc37ba95745979bec97fddd3631cb34e9bad0",
+      "bytes": 10651,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/queue-independent-source-agent-review.json": {
+      "sha256": "9241702096422e70bfa5c95198d2c1e4dddb38274a9e61c8472e17011b7ece14",
+      "bytes": 2208,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/root-final188-scope-adoption.json": {
+      "sha256": "bfcc8cf6ac3e570b3f0d40d38ac01faf5008a9268d4cc4028788a268fab78d4f",
+      "bytes": 877,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/root-independent240-245-crosswalk-check.json": {
+      "sha256": "f2a8c4da6a09165d8aca89b27528caf849497456bf8e61ed74a4e5908a9625df",
+      "bytes": 976,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/root-media-rejections-and-reviews.json": {
+      "sha256": "61a6f0fbc617866c733bb31fa386d57ee9f47ceeccc2e67b8080685071eb6e2e",
+      "bytes": 6978,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/root-whole10-eligibility-clarification.json": {
+      "sha256": "5d8fcd4e8afc36b20c2f58c6ca342975e77769f27a20c65baab3094b43f07019",
+      "bytes": 1372,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source-identity-crosswalk-validation.json": {
+      "sha256": "6e8f230de38da9bdf44bd08b676b2ed211eace54de21b194bbe1c4bb58fa1a0e",
+      "bytes": 1886,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source-output-validation.json": {
+      "sha256": "0c8dda8f1225baa3408273d82f90702ead645299478e649882bf65356991e708",
+      "bytes": 3646,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source-relational-xlsx-validation.json": {
+      "sha256": "d75602a92c62cf33376c186909617f8d30af5d2a979965121b305e93c692c50b",
+      "bytes": 7228,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source240-identity-crosswalk.json": {
+      "sha256": "d1cc9470646c5cb2c64da0623b190af0f3f45be18d3cdc5a6f4019d462792760",
+      "bytes": 341718,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source240-to-actual-UUIDs.csv": {
+      "sha256": "715a7bcf9f0f73afb47cc8c73437f1ab275841dff8643e94bb836759bb875748",
+      "bytes": 57791,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/source245-observation-coverage.json": {
+      "sha256": "613a29e43581d60983a1fbdbdbd1c23942d4b1568c45c1b631777449fc0fcb75",
+      "bytes": 246400,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/test_verify_public_result_offline.py": {
+      "sha256": "47fe57c4bbad078e121449a656a0da16fc222f3473463a6102cac8e8375423f7",
+      "bytes": 13310,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/three-independently-confirmed-components.json": {
+      "sha256": "fdd7cb716cd2e6955b8382898ba41d26c36d14a20831b918e67058a29c78e3d5",
+      "bytes": 8887,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/verifier-offline-guards.json": {
+      "sha256": "472483c0014f0a70685a5d8ca6bb5b5352089af4859cf95ab46b4a8ecf4eb791",
+      "bytes": 3357,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/evidence/AIST-PILOT-20261127/verify_public_result.py": {
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "bytes": 52663,
+      "utf8_BOM": false
+    },
+    "docs/renovation-2026/reports/2026-11-27-AIST-PRODUCTION-IMPORT.md": {
+      "sha256": "4dcdb6c3a25c9b4c3c70d87fa0d515a5240a90012cfaa2482e3180eab2eddb82",
+      "bytes": 6263,
+      "utf8_BOM": false
+    }
+  },
+  "excluded": {
+    "image_pixels": true,
+    "foreign_photo_pixels": true,
+    "source_ZIP_XLSX_binaries": true,
+    "full_global_census": true,
+    "signed_grants": true,
+    "home_paths_and_account_identifiers": true
+  }
+}

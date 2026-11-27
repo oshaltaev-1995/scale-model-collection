@@ -1,0 +1,152 @@
+{
+  "schema": "AIST_VERIFIER_OFFLINE_GUARDS_V1",
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "unbound_refuses_before_HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "actual188_11_native11_immutable_inputs_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "partial187_actual_cards_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate_actual_UUID_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "draft_instead_published_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_actual_candidate_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "generation_calls_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_final_scope_ref_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unsealed_scope_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_sha_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_old03_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_field_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_action_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "source_duplicate_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "full188_field_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "held_original_candidate_never_created",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner_hash_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner_coverage_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner_field_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_partial_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_extra_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_original_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_target_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_witness_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_classification_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_generation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "media_native_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "nested_maker_DTO_count_zero_allowed",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_top_level_maker_count_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "old2371_stable_projection_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "old_timestamp_change_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_old_UUID_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "plaintext_transport_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "positive_full_verify_reaches_end_source_and_code_preservation",
+      "status": "PASS"
+    }
+  ],
+  "tests_passed": 34,
+  "test_count": 34,
+  "verifier_sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+  "test_helper_sha256": "47fe57c4bbad078e121449a656a0da16fc222f3473463a6102cac8e8375423f7",
+  "final_actual_inputs_bound": true,
+  "actual_complete_inputs_checked": true,
+  "actual188_11_11": true,
+  "network_requests": 0,
+  "production_mutations": false,
+  "local_inputs_receipt_sha256": "fd4c307e8c5f2d483db811337db688b23c586b8e1b26e8bd19caaa4075927a64"
+}

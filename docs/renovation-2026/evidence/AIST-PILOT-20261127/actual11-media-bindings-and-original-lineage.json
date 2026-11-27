@@ -1,0 +1,584 @@
+[
+  {
+    "candidate_id": "AIST-C-14C6FA1CB6C6",
+    "target_item_id": "cc04e934-bc7e-4c61-bc7d-f7d3a763ba14",
+    "media_id": "d3778814-9e35-5cf2-a590-e40978f23708",
+    "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+    "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+    "native_original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+    "native_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/34-master-v1.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/34-master-v1.png",
+      "sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+      "byte_size": 983336,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "pointer": "/rows/33/publication",
+        "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "fields": {
+          "item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:30:57.653444+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "34",
+          "quick_status": "published",
+          "master_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+          "id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+          "sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e"
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "f8786213080c68fa4faca6d7222b94cd237c531f80597159524f8fccdb327534",
+    "publication_fingerprint": "74df755e6a778dac881fe2febfcb31295fa69d1c0525e646f68bef5e1444a5be",
+    "receipt_file": "production-media-receipt-maz205-delegated.json",
+    "receipt_sha256": "b16c5fda4839ac89857bcb3fb7cac16fcb61bb8b7aee4d631b27fccbc09ec4a2"
+  },
+  {
+    "candidate_id": "AIST-C-E37BC9F9EE3B",
+    "target_item_id": "5380baa7-02ad-4e4e-ae77-7272d539e23d",
+    "media_id": "1640b7ba-04dc-5a70-9878-29888dce43ad",
+    "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+    "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+    "native_original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+    "native_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-15-v2-55bf37ad0b82.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-15-v2-55bf37ad0b82.png",
+      "sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "byte_size": 885606,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/current-qa/guest-final-54.json",
+        "pointer": "/rows/14/publication",
+        "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "fields": {
+          "item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:25:24.9766+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "15",
+          "quick_status": "published",
+          "master_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+          "id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+          "sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4"
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "27f2931e575a34c6d20c17003837688774d6113c8044e9d927e5984229c62c1f",
+    "publication_fingerprint": "c4c7862a9d422610049a1cd13617ef3751a06c1d1c0d6407cad2222282dfe9c0",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-6A4C2FC9C24D",
+    "target_item_id": "437eb2cf-dfde-4afe-ad96-ef877ce5b2b5",
+    "media_id": "768de4fb-1dc0-5ae1-a84e-3ab756718ae5",
+    "source_item_id": "1531fd3e-632b-4695-aa1f-97ee99bc8ec9",
+    "source_media_id": "5247aca4-ca8b-585c-b9c3-fc403b672626",
+    "native_original_sha256": "ffbed6ac727c3bd77099ec2d8e39b0cbc460606a1046bb296856aa83c810962c",
+    "native_file": "artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/corrections-package/masters/NAP-MAZ500A-blue-grey-v1.png",
+    "native": {
+      "path": "artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/corrections-package/masters/NAP-MAZ500A-blue-grey-v1.png",
+      "sha256": "ffbed6ac727c3bd77099ec2d8e39b0cbc460606a1046bb296856aa83c810962c",
+      "byte_size": 1364107,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/live-inventory-after-create.json",
+        "pointer": "/rows/0/media/0",
+        "file_sha256": "af4d603874f4620e631a1556883cbab3310fe59b0904b48823eb4178ac597d32",
+        "fields": {
+          "id": "5247aca4-ca8b-585c-b9c3-fc403b672626",
+          "original_target": "1531fd3e-632b-4695-aa1f-97ee99bc8ec9",
+          "sha256": "ffbed6ac727c3bd77099ec2d8e39b0cbc460606a1046bb296856aa83c810962c",
+          "width": 1536,
+          "height": 1024,
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "content_kind": "prototype_illustration",
+          "processing_status": "approved",
+          "original_registered": true,
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "dfca0eaca9069f33bfcf3f8f561ee44ad097c580e2be7b1d8932d744e815832e",
+    "publication_fingerprint": "533d248f3fbfceda8d16c5991b822959665639936f4c0632a8694086f082e682",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-E15540524729",
+    "target_item_id": "6de3741a-9a4a-4461-aa08-7ef30f1c89d6",
+    "media_id": "f3278a0b-8042-5d50-aa94-7d361bd75a3d",
+    "source_item_id": "22e110ae-1d7d-424f-8404-7e3d1d96af9b",
+    "source_media_id": "f4990bce-9907-5d30-854d-4b186f0eb71e",
+    "native_original_sha256": "4b8077b5f6a34dc9f2f560befdba453db458e075a122f192fa66b0736f21fcfe",
+    "native_file": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2070-v2.png",
+    "native": {
+      "path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2070-v2.png",
+      "sha256": "4b8077b5f6a34dc9f2f560befdba453db458e075a122f192fa66b0736f21fcfe",
+      "byte_size": 1441572,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "pointer": "/rows/67/media/1",
+        "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "fields": {
+          "id": "f4990bce-9907-5d30-854d-4b186f0eb71e",
+          "original_target": "22e110ae-1d7d-424f-8404-7e3d1d96af9b",
+          "sha256": "4b8077b5f6a34dc9f2f560befdba453db458e075a122f192fa66b0736f21fcfe",
+          "width": 1536,
+          "height": 1024,
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "content_kind": "prototype_illustration",
+          "processing_status": "approved",
+          "original_registered": true,
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "0cfea482c988a87f6460ca52ab08ad5ec90b66cd42fdf98b6bb953f3d11d3d11",
+    "publication_fingerprint": "e901db8dfb227e07d31bcff2aa3174d9353701e2f7f5ea117cadcc3b197c9c4f",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-C7CB41445DC4",
+    "target_item_id": "60b29971-e7e0-42b9-a3a2-2cb8b1e57f43",
+    "media_id": "f56876f2-fa14-58a6-b89d-e70d72c74dc2",
+    "source_item_id": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+    "source_media_id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+    "native_original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+    "native_file": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2080-v2.png",
+    "native": {
+      "path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave1/masters/NAP-H2080-v2.png",
+      "sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "byte_size": 1476399,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "pointer": "/rows/68/media/0",
+        "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "fields": {
+          "id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+          "original_target": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+          "sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+          "width": 1536,
+          "height": 1024,
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "content_kind": "prototype_illustration",
+          "processing_status": "approved",
+          "original_registered": true,
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "47c12cc72a1dc9b128712a7ae1d05b13f9b7e444edb9ab6b8c02acc58df3a30d",
+    "publication_fingerprint": "a6aafe72d4eeb3d40dae910a13852b8eacb116294f68eb6eef47564bfe0c3500",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-A956D709F3D3",
+    "target_item_id": "0040a47c-aa2e-48a1-b189-da6c181ab3ea",
+    "media_id": "3cadf30a-c6de-52db-8382-c9d28de146c8",
+    "source_item_id": "2307b7c7-c51a-4e60-a346-d8f8172bf2f7",
+    "source_media_id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+    "native_original_sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+    "native_file": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7030-v3.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7030-v3.png",
+      "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+      "byte_size": 1776083,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "pointer": "/rows/299/media/1",
+        "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "fields": {
+          "id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+          "original_target": "2307b7c7-c51a-4e60-a346-d8f8172bf2f7",
+          "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+          "width": 1536,
+          "height": 1024,
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "content_kind": "prototype_illustration",
+          "processing_status": "approved",
+          "original_registered": true,
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "803225d5b3cf788f6a8b28dc95b40ba48de7b8ea880c0041f8ffd01b8fe75d92",
+    "publication_fingerprint": "c39200ef1b66ec79fdfed6f6f8d72c903bb676e76a4de68f898a5d0a690fabeb",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-376E68EA6604",
+    "target_item_id": "e6873326-963b-458f-a6e7-fb7edf2fd70c",
+    "media_id": "0d56be64-6ec1-55c6-b232-eb7665f01911",
+    "source_item_id": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+    "source_media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+    "native_original_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+    "native_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+    "native": {
+      "path": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/visual8/masters/NAP-H7040-v5.png",
+      "sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+      "byte_size": 1466920,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "pointer": "/rows/300/media/1",
+        "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "fields": {
+          "id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+          "original_target": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+          "sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+          "width": 1536,
+          "height": 1024,
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "content_kind": "prototype_illustration",
+          "processing_status": "approved",
+          "original_registered": true,
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "54e328777d2f6c0be0bb0a46c611741760c99c5b8cf246997af6c113988b2bac",
+    "publication_fingerprint": "1fd2dc899342e7e62389af93f45d029129d41292a636b42c1f0788362f3a616c",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-50F12C8FFCC9",
+    "target_item_id": "53e9b772-5b33-4d39-a6c9-e2592ce14f35",
+    "media_id": "77b4d0c3-755c-5bee-9890-5ac7c4e1695c",
+    "source_item_id": "55c6f867-d1ae-4e5f-ae1d-f377766a1521",
+    "source_media_id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+    "native_original_sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+    "native_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-06-v3-076725cb8eaa.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-06-v3-076725cb8eaa.png",
+      "sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+      "byte_size": 893905,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "pointer": "/rows/5/publication",
+        "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "fields": {
+          "item_id": "55c6f867-d1ae-4e5f-ae1d-f377766a1521",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:25:22.440514+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "6",
+          "quick_status": "published",
+          "master_sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+          "id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+          "sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303"
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "99485f7f5d4c859a2a6f583c0b030424e9b7ff17c93ed15f2c6253c5090509fd",
+    "publication_fingerprint": "8af6ded840ab928802ba67cd24a09f56a743748a729c93c7d74fcc3e2f8e935e",
+    "receipt_file": "production-media-receipts-normal7.json",
+    "receipt_sha256": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6"
+  },
+  {
+    "candidate_id": "AIST-C-5DD91A56370C",
+    "target_item_id": "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+    "media_id": "eb478174-b5d2-55cf-9564-9aabce97cc00",
+    "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+    "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+    "native_original_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+    "native_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-05-v1-1c93e8bda01e.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-05-v1-1c93e8bda01e.png",
+      "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "byte_size": 922304,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "pointer": "/rows/4/publication",
+        "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "fields": {
+          "item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:16:00.644551+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "5",
+          "quick_status": "published",
+          "master_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+          "id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+          "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c"
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "179eb80c70cf7997fdaba8a77d762cd6d88d20b0bd95459c71baa9a3106da6cb",
+    "publication_fingerprint": "8b0f60df5d899af3bc412492863ac508177ff482f4e7c8cb1b728929e4175e6c",
+    "receipt_file": "root-media-batch03-live-receipts.json",
+    "receipt_sha256": "93f1c194efe1a8f4491aea1f87fff1702acfe146cde5b58818cef46d0fde6336"
+  },
+  {
+    "candidate_id": "AIST-C-56618A97C3DD",
+    "target_item_id": "2af46421-c301-4955-90ec-6b8459dc0d52",
+    "media_id": "bf5cde15-b366-5bea-8678-ecf45f5a2704",
+    "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+    "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+    "native_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+    "native_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-16-v2-96f05a629a42.png",
+    "native": {
+      "path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-16-v2-96f05a629a42.png",
+      "sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "byte_size": 849188,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "pointer": "/rows/15/publication",
+        "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "fields": {
+          "item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:19:02.810607+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "16",
+          "quick_status": "published",
+          "master_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+          "id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+          "sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3"
+        }
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "1dc1739f41edf6d7d023ad3f16f37d77dc3d4b8e3aa363ddeb29cf364f0e170c",
+    "publication_fingerprint": "dac9d7fdbf6586a6b2cb91661ab5d484961e0c0fdd3a0690e926e6d743b10130",
+    "receipt_file": "root-media-batch03-live-receipts.json",
+    "receipt_sha256": "93f1c194efe1a8f4491aea1f87fff1702acfe146cde5b58818cef46d0fde6336"
+  },
+  {
+    "candidate_id": "AIST-C-5E93B5AB06EB",
+    "target_item_id": "75177b2e-ba46-4ed7-9faa-895bb5fe6ab0",
+    "media_id": "6ec4f1a2-85af-5129-916e-a3bb3e0d52d3",
+    "source_item_id": "3945536a-9b89-4b39-85e3-a2ca48e2f370",
+    "source_media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+    "native_original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+    "native_file": "backend/work/p0-legacy-repair/wave-04/final/resolved-gaz-3308-sadko-2bfd2216f4.png",
+    "native": {
+      "path": "backend/work/p0-legacy-repair/wave-04/final/resolved-gaz-3308-sadko-2bfd2216f4.png",
+      "sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+      "byte_size": 1654088,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "opaque": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "native_lineage": [
+      {
+        "file": "work/aist-pilot-20261127/gaz3308-existing-original-owner-witness.json",
+        "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7",
+        "proof_kind": "CURRENT_OWNER_UI_ITEM_MEDIA_AND_ORIGINAL_SHA_WITNESS",
+        "file_sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7"
+      },
+      {
+        "file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/current-qa/sha-matched-local-candidates-1-56.json",
+        "sha256": "cfb8fdf36193f67672948c9c84b0e50456295511a56287c03757038859023648",
+        "proof_kind": "HISTORICAL_EXACT_APPROVED_MEDIA_SHA_TO_LOCAL_PATH",
+        "file_sha256": "cfb8fdf36193f67672948c9c84b0e50456295511a56287c03757038859023648"
+      }
+    ],
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "rights_basis": "generated",
+    "actual_owner_original_sha_witness": true,
+    "selection_fingerprint": "cf860007b90c0911f04ceb3266ac9b32b5c5d5f841f12029bf2711755b00c1b1",
+    "publication_fingerprint": "768cb1937c1560d423697ec6891d0a7be32b3bbcf7895a0ba209aab2fe16222c",
+    "receipt_file": "root-media-batch04-live-receipt.json",
+    "receipt_sha256": "c821b9c6d37b659cc7b11f98f12c7f82a853458623feb610347d8ab168767953"
+  }
+]

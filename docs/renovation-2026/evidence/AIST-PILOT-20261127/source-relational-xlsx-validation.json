@@ -1,0 +1,194 @@
+{
+  "schema": "AIST_SOURCE_RELATIONAL_XLSX_AUDIT_V1",
+  "status": "PASS_SOURCE_BYTES_CSV_JSONL_AND_WORKBOOK_RELATIONS",
+  "at_utc": "2026-11-27T14:45:36.427956+00:00",
+  "source_archive": {
+    "name": "AIST_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+    "bytes": 117241,
+    "sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900"
+  },
+  "checksums": [
+    {
+      "name": "AIST_OMA_VERSTAS_RESEARCH_2026-11-20.xlsx",
+      "expected_sha256": "931807e78db2dbabf1da139525961d3a1c6752fcd53495fab63c0181e1e637b2",
+      "actual_sha256": "931807e78db2dbabf1da139525961d3a1c6752fcd53495fab63c0181e1e637b2",
+      "passed": true
+    },
+    {
+      "name": "CODEX_TASK.md",
+      "expected_sha256": "aa511bc38d34ce5d0c65dcb1e686f08cbe57e81abe5d22fe0a586a4bc8717918",
+      "actual_sha256": "aa511bc38d34ce5d0c65dcb1e686f08cbe57e81abe5d22fe0a586a4bc8717918",
+      "passed": true
+    },
+    {
+      "name": "README.md",
+      "expected_sha256": "6020426533b625fd3a1d4a4edf1d3e945be3bc4315950c89076d405c8399d444",
+      "actual_sha256": "6020426533b625fd3a1d4a4edf1d3e945be3bc4315950c89076d405c8399d444",
+      "passed": true
+    },
+    {
+      "name": "aist_article_observations.csv",
+      "expected_sha256": "185b31dda43aee922cad86fac1dc5e7e594db865b41a3d7521bb82e0bff4110b",
+      "actual_sha256": "185b31dda43aee922cad86fac1dc5e7e594db865b41a3d7521bb82e0bff4110b",
+      "passed": true
+    },
+    {
+      "name": "aist_candidates.csv",
+      "expected_sha256": "dbd6057aaf9b0c62957ac3f1b1819e305ef91eb27f9aab0d9f9afbce9a47babf",
+      "actual_sha256": "dbd6057aaf9b0c62957ac3f1b1819e305ef91eb27f9aab0d9f9afbce9a47babf",
+      "passed": true
+    },
+    {
+      "name": "aist_candidates.jsonl",
+      "expected_sha256": "761c7d78c545a706c058e0c610bb3650c8277a3f1cea0cd9d318d9471d1253ec",
+      "actual_sha256": "761c7d78c545a706c058e0c610bb3650c8277a3f1cea0cd9d318d9471d1253ec",
+      "passed": true
+    },
+    {
+      "name": "aist_hold_queue.csv",
+      "expected_sha256": "9b6619226a13f69976c411633aed4cd480cf56343cceb54d80ab2301c6a75970",
+      "actual_sha256": "9b6619226a13f69976c411633aed4cd480cf56343cceb54d80ab2301c6a75970",
+      "passed": true
+    },
+    {
+      "name": "aist_review_candidates.csv",
+      "expected_sha256": "7d431d715e8242444151d43185788e63aff60f960e2c4e2f07838b0829504613",
+      "actual_sha256": "7d431d715e8242444151d43185788e63aff60f960e2c4e2f07838b0829504613",
+      "passed": true
+    },
+    {
+      "name": "schema_notes.json",
+      "expected_sha256": "553f48ff7e854488198d852b30ee8b9005c6e6967ce827b2917551eb80de3a93",
+      "actual_sha256": "553f48ff7e854488198d852b30ee8b9005c6e6967ce827b2917551eb80de3a93",
+      "passed": true
+    },
+    {
+      "name": "sources.csv",
+      "expected_sha256": "e407029cb9cec816c80e2a8cbde6e5d50eb814c88f97a390854505ff023d2428",
+      "actual_sha256": "e407029cb9cec816c80e2a8cbde6e5d50eb814c88f97a390854505ff023d2428",
+      "passed": true
+    },
+    {
+      "name": "summary.json",
+      "expected_sha256": "dfce093686f35c48ea7379a47b032413edab6a95b29142f6321002bfe67f13f5",
+      "actual_sha256": "dfce093686f35c48ea7379a47b032413edab6a95b29142f6321002bfe67f13f5",
+      "passed": true
+    }
+  ],
+  "archive_member_count": 12,
+  "workbook": {
+    "sheet_count": 5,
+    "formula_cells": [],
+    "macros_or_external_workbook_links": [],
+    "exact_csv_projections": {
+      "Кандидаты": true,
+      "HOLD": true,
+      "Наблюдения": true,
+      "Источники": true
+    },
+    "review124_is_csv_subset_no_dedicated_workbook_sheet": true,
+    "sheets": {
+      "Сводка": {
+        "rows_excluding_header": 10,
+        "columns": 2
+      },
+      "Кандидаты": {
+        "rows_excluding_header": 240,
+        "columns": 18
+      },
+      "HOLD": {
+        "rows_excluding_header": 116,
+        "columns": 18
+      },
+      "Наблюдения": {
+        "rows_excluding_header": 245,
+        "columns": 14
+      },
+      "Источники": {
+        "rows_excluding_header": 11,
+        "columns": 7
+      }
+    },
+    "cell_type_counts": {
+      "str": 9623,
+      "n": 371
+    }
+  },
+  "relations": {
+    "observation245_unique": true,
+    "candidate240_unique": true,
+    "review124_hold116_exact_disjoint_partition": true,
+    "partition_rows_all_fields_equal_master": true,
+    "jsonl240_exact_csv_values_after_only_source_count_int_cast": true,
+    "all245_observations_referenced_exactly_once": true,
+    "source_count_matches_linked_observation_and_source_keys": true,
+    "source11_observation_counts_exact": true,
+    "article_matching_uses_only_casefold_no_padding_or_punctuation_repair": true
+  },
+  "counts": {
+    "observations245": 245,
+    "candidates240": 240,
+    "review124": 124,
+    "hold116": 116,
+    "source_pages11": 11
+  },
+  "kind_counts": {
+    "ASSEMBLED_VEHICLE": 168,
+    "VEHICLE_MILITARY_OR_SERVICE": 22,
+    "TRAILER_OR_SEMITRAILER": 27,
+    "TRUCK_TRACTOR_COMBINATION": 8,
+    "SET_OR_COMBINATION": 8,
+    "NON_VEHICLE_EQUIPMENT_REVIEW": 1,
+    "TRACKED_OR_TRACTOR": 6
+  },
+  "hold_reason_flag_counts": {
+    "ONE_RETAILER_SOURCE_ONLY": 235,
+    "COLOR_OR_LIVERY_NOT_IN_TITLE": 119,
+    "MAKE_OR_CHASSIS_NEEDS_HUMAN_VERIFICATION": 82,
+    "OMA_ONTOLOGY_SCOPE_REVIEW": 34,
+    "MULTI_ARTICLE_BUNDLE_NOT_FACTORY_SKU": 7,
+    "SAME_TITLE_DIFFERENT_ARTICLES_VERIFY_VARIANTS": 2,
+    "FOREIGN_PROTOTYPE_SCOPE_REVIEW": 15,
+    "SHORT_OR_UNUSUAL_ARTICLE": 8,
+    "RETAILER_LEGACY_CODE_VERIFY": 10,
+    "ARCHIVE_ONLY_ON_CURRENT_EVIDENCE": 11,
+    "SAME_ARTICLE_DIFFERENT_TITLE_OR_LIVERY": 3
+  },
+  "duplicate_raw_article_groups": [
+    {
+      "retailer_article_casefold": "4610044100190",
+      "rows": [
+        {
+          "candidate_id": "AIST-C-56618A97C3DD",
+          "title_ru_retailer": "ЗИС-150 бортовой - Аэрофлот",
+          "review_queue": "HOLD"
+        },
+        {
+          "candidate_id": "AIST-C-44B2A6EA3788",
+          "title_ru_retailer": "ЗИС-150 бортовой - красный/зелёный",
+          "review_queue": "HOLD"
+        },
+        {
+          "candidate_id": "AIST-C-7635EC18D4F7",
+          "title_ru_retailer": "ЗИС-150 бортовой - серый/синий",
+          "review_queue": "HOLD"
+        }
+      ]
+    }
+  ],
+  "all_factory_article_verified_NO": true,
+  "all_scale43_are_retailer_claims_not_measurements": true,
+  "archive_is_complete_manufacturer_catalogue": false,
+  "field_identity_rules": [
+    "CurrentuserproductionauthorizationoverrideshistoricaloperationalNO_PUBLISH;factualgatesremain.",
+    "ModelmakerAISTisnotvehiclemarqueandnotSSM/NAP/Modimio;crossbrandbodyreuseisnotproductidentitymerge.",
+    "Retainrawdots,Cyrillic/Latinletters,suffixes,caseandcomma-joinedmerchantidentifiers;noinventedpadding.",
+    "FactoryarticleNULLunlessactualprintedmanufacturerlabelorprimarymanufacturerbindingisverified.",
+    "Missingcolouraloneisnotexclusion;colourNULLuntilsourceproven.",
+    "Trailers/wholetrains/historicalroadhalftracks/foreignprototypesrequireper-productactualproofandrootadoption,notblanketHOLDexclusion.",
+    "Partialretailerindexcountsarenotfactoryreleasecounts."
+  ],
+  "archive_scripts_executed": false,
+  "production_mutations": false,
+  "generation_calls": 0
+}

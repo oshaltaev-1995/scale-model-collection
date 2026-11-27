@@ -1,0 +1,17 @@
+{
+  "schema": "AIST_ROOT_INDEPENDENT_SOURCE240_245_READBACK_V1",
+  "at_utc": "2026-11-27T15:41:08.206344+00:00",
+  "status": "PASS",
+  "raw240_candidate_field_dictionaries_exact": true,
+  "raw245_observation_field_dictionaries_exact": true,
+  "all245_referenced_once": true,
+  "all188_targets_accounted": true,
+  "source_classification_counts": {
+    "CREATE_REPRESENTATIVE_SOURCE": 185,
+    "SOURCE_OBSERVATION_NO_ADDITIONAL_CARD": 35,
+    "HOLD_NO_NEW_CARD": 20
+  },
+  "raw_archive_bytes_identity": "Original files unchanged; this semantic dictionary check does not claim CSV row-byte equality after JSON encoding.",
+  "additional3_ID_namespace_note": "Source fields original_source_bundle_observation_ids/source_observation_ids on live-component drafts contain AIST-C bundle candidate IDs. Curated evidence must label these source_bundle_candidate_ids and derive AIST-OBS links via the original crosswalk. No base/source identity alias implied.",
+  "generation_calls": 0
+}

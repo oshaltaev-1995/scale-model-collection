@@ -1,0 +1,16 @@
+{
+  "schema": "AIST_ROOT_WHOLE10_ELIGIBILITY_CLARIFICATION_V1",
+  "at_utc": "2026-11-27T15:46:40.368890+00:00",
+  "status": "KEEP_ADOPTED188_NO_CARD_CHANGES",
+  "count": 10,
+  "source_observations": 11,
+  "source_factual_review_sha256": "0b97924c552a1e4067915588a757bcff6850208411e427915207c01d606e0fc7",
+  "root_personally_FULL_viewed_all11_selected_second_source_photos": true,
+  "single_factory_package_directly_visible_base_count": 3,
+  "other7_single_factory_package_not_established": true,
+  "basis": "Concrete individually catalogued finished coupled miniatures with one observed product code and manufacturer/scale product metadata identify10 complete configurations. Seven views without packaging are not described as proven factory-boxed sets or official factory article numbers. No contrary separate-component boxes are visible in those retained7 views.",
+  "contrast_with_explicit_merchant_sets": "Seven separate comma-code merchant observations show separate component factory boxes and no independently established single combined release identity; they remain HOLD. This is an evidence distinction, not a code-only import rule.",
+  "factory_article_policy": "All article_number NULL; original retailer strings preserved independently; no official historical completeness claim.",
+  "normal_and_peer_source_fields_unchanged": true,
+  "generation_calls": 0
+}

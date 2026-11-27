@@ -1,0 +1,342 @@
+{
+  "schema": "AIST_FINAL_LOCAL_INPUTS_OFFLINE_VERIFICATION_V1",
+  "status": "PASS_ACTUAL188_11_11_OFFLINE_INPUTS",
+  "network_requests": 0,
+  "temporary_gate_override_only_inside_offline_test": false,
+  "final_actual_inputs_bound": true,
+  "verifier_sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+  "frozen_ledger_sha256": "f0471cddfeef2eb787436b378f5441dad197e9f9563c28703cd9666f1ce831cc",
+  "approved_items": 188,
+  "actual_published_media_bindings": 11,
+  "distinct_native_originals": 11,
+  "expected_new_gaps": 177,
+  "actual_owner_19_field_hash": "91a53fbd13465f9049acf40c245dc1086543a3b7ecfc1dbc25348c03c3a54565",
+  "source_preservation": {
+    "status": "PASS",
+    "source_archive_sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900",
+    "source_members_recomputed": 12,
+    "source_declared_checksums_recomputed": 11,
+    "names_archive_sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+    "names_declared_checksums_recomputed": 4,
+    "untrusted_archive_scripts_executed": false,
+    "source_crosswalk": {
+      "status": "PASS_ORIGINAL240_CANDIDATES_245_OBSERVATIONS_EXACT",
+      "source_representatives": 185,
+      "no_second_card_sources": 35,
+      "held_candidates": 20,
+      "additional_individual_components": 3,
+      "component_provenance": {
+        "LIVE-COMPONENT-MAZ93971": {
+          "source_bundle_candidate_ids": [
+            "AIST-C-002FB0EAA74E"
+          ],
+          "original_observation_ids": [
+            "AIST-OBS-0042"
+          ]
+        },
+        "LIVE-COMPONENT-NEFAZ96742": {
+          "source_bundle_candidate_ids": [
+            "AIST-C-D23DF931F500"
+          ],
+          "original_observation_ids": [
+            "AIST-OBS-0047"
+          ]
+        },
+        "LIVE-COMPONENT-URALZIS355M": {
+          "source_bundle_candidate_ids": [
+            "AIST-C-A1352B8CA27D"
+          ],
+          "original_observation_ids": [
+            "AIST-OBS-0243"
+          ]
+        }
+      },
+      "factory_articles_inferred_from_retail_codes": false
+    }
+  },
+  "native_master_checks": [
+    {
+      "candidate_id": "AIST-C-14C6FA1CB6C6",
+      "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+      "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+      "source_original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+      "bytes": 983336,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-E37BC9F9EE3B",
+      "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "source_original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "bytes": 885606,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-6A4C2FC9C24D",
+      "source_item_id": "1531fd3e-632b-4695-aa1f-97ee99bc8ec9",
+      "source_media_id": "5247aca4-ca8b-585c-b9c3-fc403b672626",
+      "source_original_sha256": "ffbed6ac727c3bd77099ec2d8e39b0cbc460606a1046bb296856aa83c810962c",
+      "bytes": 1364107,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "af4d603874f4620e631a1556883cbab3310fe59b0904b48823eb4178ac597d32",
+          "proof_kind": "HISTORICAL_OWNER_REGISTERED_ORIGINAL"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-E15540524729",
+      "source_item_id": "22e110ae-1d7d-424f-8404-7e3d1d96af9b",
+      "source_media_id": "f4990bce-9907-5d30-854d-4b186f0eb71e",
+      "source_original_sha256": "4b8077b5f6a34dc9f2f560befdba453db458e075a122f192fa66b0736f21fcfe",
+      "bytes": 1441572,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": "HISTORICAL_OWNER_REGISTERED_ORIGINAL"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-C7CB41445DC4",
+      "source_item_id": "8208e27e-2e7f-4543-b87b-e385ad97ff50",
+      "source_media_id": "a65d719c-9633-5ff6-aaa6-4a934c2b16ce",
+      "source_original_sha256": "02bfa03403e022b9305a2e215a1b0c7176f30672c176397a8dc6d23891b92ae0",
+      "bytes": 1476399,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": "HISTORICAL_OWNER_REGISTERED_ORIGINAL"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-A956D709F3D3",
+      "source_item_id": "2307b7c7-c51a-4e60-a346-d8f8172bf2f7",
+      "source_media_id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+      "source_original_sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+      "bytes": 1776083,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": "HISTORICAL_OWNER_REGISTERED_ORIGINAL"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-376E68EA6604",
+      "source_item_id": "30ac75ba-2095-4310-98b2-0d72b0c0326d",
+      "source_media_id": "88fc6c69-9dc8-5a4b-8ea1-aa6fc6f9dd40",
+      "source_original_sha256": "fa0f8afaf9adbaa62589713612ee2d488f522a164f658baa8bd2c99f1e4bca7c",
+      "bytes": 1466920,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": "HISTORICAL_OWNER_REGISTERED_ORIGINAL"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-50F12C8FFCC9",
+      "source_item_id": "55c6f867-d1ae-4e5f-ae1d-f377766a1521",
+      "source_media_id": "5d5bfb9e-d069-5fcc-b9b2-33181f940711",
+      "source_original_sha256": "4c5941913732ab78b668e6c7330e52545b27d60d185ddecfe6026c04d9747303",
+      "bytes": 893905,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-5DD91A56370C",
+      "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+      "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+      "source_original_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "bytes": 922304,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-56618A97C3DD",
+      "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+      "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+      "source_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+      "bytes": 849188,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID"
+        }
+      ],
+      "current_transformations": []
+    },
+    {
+      "candidate_id": "AIST-C-5E93B5AB06EB",
+      "source_item_id": "3945536a-9b89-4b39-85e3-a2ca48e2f370",
+      "source_media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+      "source_original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+      "bytes": 1654088,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "lineage": [
+        {
+          "file_sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7",
+          "proof_kind": "CURRENT_OWNER_UI_ITEM_MEDIA_AND_ORIGINAL_SHA_WITNESS"
+        },
+        {
+          "file_sha256": "cfb8fdf36193f67672948c9c84b0e50456295511a56287c03757038859023648",
+          "proof_kind": "HISTORICAL_EXACT_APPROVED_MEDIA_SHA_TO_LOCAL_PATH"
+        }
+      ],
+      "current_transformations": []
+    }
+  ],
+  "input_sha256": {
+    "safe-intake.json": "4f3a577e95511b468f2566a0e82ca66377d6c675d02bd368fbc358e7dfa0d881",
+    "source-relational-xlsx-validation.json": "d75602a92c62cf33376c186909617f8d30af5d2a979965121b305e93c692c50b",
+    "manufacturer-plan.json": "75ec36ded8b1046f8797c23b6b115c54b0f30ce70cf6b9f6c016b0e26a72992c",
+    "own-logos-and-names-preflight.json": "b3bf77651b5ed2e51c307b0918e008a80b0ebcc7b2df3cdbb50739498e2ff297",
+    "owner-first12-readback.json": "d3e62fbc580bf505ae70166e07cc81c1979056d98b0d699f581a9326e9420aa0",
+    "owner-batch04-readback.json": "d6f4c7b69d2dc526ffe7f70d4c729468cbef684dbdbe83ac16c6f267e5b4f575",
+    "source240-identity-crosswalk.json": "d1cc9470646c5cb2c64da0623b190af0f3f45be18d3cdc5a6f4019d462792760",
+    "source245-observation-coverage.json": "613a29e43581d60983a1fbdbdbd1c23942d4b1568c45c1b631777449fc0fcb75",
+    "root-independent240-245-crosswalk-check.json": "f2a8c4da6a09165d8aca89b27528caf849497456bf8e61ed74a4e5908a9625df",
+    "media-owner-witnesses-final11.json": "f1759c4954460e01650cfc3c804f235b25de64c56e5d28da0830a64e0d13d75e",
+    "root-media-batch03-live-receipts.json": "93f1c194efe1a8f4491aea1f87fff1702acfe146cde5b58818cef46d0fde6336",
+    "production-media-receipt-maz205-delegated.json": "b16c5fda4839ac89857bcb3fb7cac16fcb61bb8b7aee4d631b27fccbc09ec4a2",
+    "root-media-batch04-live-receipt.json": "c821b9c6d37b659cc7b11f98f12c7f82a853458623feb610347d8ab168767953",
+    "production-media-receipts-normal7.json": "87c5ab60be04f9a21959e42899c2b8329afbe556674eaa1a5d4c6c60eb1a33e6",
+    "production-mutation-ledger.json": "f0471cddfeef2eb787436b378f5441dad197e9f9563c28703cd9666f1ce831cc",
+    "ledger-for-final-verification.json": "f0471cddfeef2eb787436b378f5441dad197e9f9563c28703cd9666f1ce831cc",
+    "preflight-public-catalogue.json": "ca4a29f47c407b3f1dca9fb00ca98465937c8a15ee80368fb310945c96a8e742",
+    "root-final188-scope-adoption.json": "bfcc8cf6ac3e570b3f0d40d38ac01faf5008a9268d4cc4028788a268fab78d4f",
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "owner-final188-readback.json": "3ee4dc80f1b3b600f4d825e93fabc37ba95745979bec97fddd3631cb34e9bad0",
+    "media-plan-final11.json": "7ac475e65c94eba8ab4ce1ec706298531893fd564b5bea36de94c858c331860b",
+    "logo-independent-expected-body.json": "0fbfca6a5a3423fb2a7e100f85dba10dae72e970591b2ed8ea743ccccc6cd393",
+    "logo-actual-public-ru-en.json": "0d2a3841f1f6658d2fbd86729f2eb74bf31ce095a3ddf74d192a091cadee0d18",
+    "publication-plan-batch-01.json": "824abcecaddac48e980465eb55c5159bd861593d73e28237e934fdacbaaeccdb",
+    "publication-plan-batch-02.json": "589f009e91dca55a7b6d5f424bc852f9d519913281c8f443d2c5f53b5b5f3775",
+    "publication-plan-batch-03-v2.json": "de1895520d0917444ad3f87e851b2107a4f674671383ef7424eb1396b8848462",
+    "publication-plan-batch-04.json": "60a9872411f0351206fc351cdef354d98f1d49a37f945ad0f2f98c835566fdce",
+    "media-plan-batch-01.json": "25c646fa4ca73cdfe9c2fdb3bb2aef819cec62f1ed5029173be332881aea44c5",
+    "media-plan-batch-02-normal7.json": "d63c6b0f09e4e704c839738c64cafcd86df93ed1eae2830b42baede972c3a736",
+    "media-plan-batch-03-root2.json": "6e965634006fd3011e2fec90931aebd38e6178b3af1f29a9cdb9fba1f6ee4d25",
+    "media-plan-batch-04-root3308.json": "2744442cd7f497feb2e13d37a0bf52fb4b771ab79f12cb940701ca069672a4df",
+    "root-media-rejections-and-reviews.json": "61a6f0fbc617866c733bb31fa386d57ee9f47ceeccc2e67b8080685071eb6e2e",
+    "root-whole10-eligibility-clarification.json": "5d8fcd4e8afc36b20c2f58c6ca342975e77769f27a20c65baab3094b43f07019"
+  },
+  "production_mutations": false,
+  "generation_calls": 0
+}

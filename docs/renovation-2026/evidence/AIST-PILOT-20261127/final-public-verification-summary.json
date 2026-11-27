@@ -1,0 +1,63 @@
+{
+  "schema": "AIST_ANONYMOUS_FINAL_PUBLIC_VERIFICATION_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-27T15:59:32.322593+00:00",
+  "completed_at_utc": "2026-11-27T16:00:33.155704+00:00",
+  "verified_published_items": 188,
+  "new_illustrated_items": 11,
+  "new_unillustrated_items": 177,
+  "generation_calls": 0,
+  "full_ignored_receipt_file": "final-public-verification-actual.json",
+  "full_ignored_receipt_sha256": "38c7db22818c575311f83222deb755d47a75be63f8343467b415e75517dc2b1f",
+  "verification_code_sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+  "public_scope_limits": [
+    "Paginated HTTPS capture is not an atomic private database snapshot; first pages are checked again.",
+    "Item descriptions/canonical authoring names and original media SHA are not exposed anonymously; actual Owner19-field and original-SHA witnesses remain required.",
+    "Original donor SHA lineage uses retained historical Owner records or guarded successful publication events; current anonymous donor UUID binding does not expose original SHA.",
+    "Old preservation compares exact frozen RU/EN public fields, timestamps and primary media references.",
+    "All17 known existing maker fields/logo presence are compared; the new AIST logo has an independent source/code-derived expected body hash.",
+    "Generic listing plus published item maker IDs and frozen known IDs do not enumerate unknown empty grouped/private makers.",
+    "Gallery/detail WebP hashes are not compared with original PNG hashes. Authenticated thumbnail bodies are outside this anonymous scope."
+  ],
+  "original_archive_sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900",
+  "old_public_preservation": {
+    "status": "PASS",
+    "total": 2559,
+    "old_ids_preserved": 2371,
+    "old_item_projection_changed_fields": [],
+    "primary_media_reference_count": 1351,
+    "both_locales_compared": [
+      "ru",
+      "en"
+    ],
+    "compared_old_fields": [
+      "id",
+      "name",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "prototype_production_years",
+      "colour_name",
+      "release_date",
+      "created_at",
+      "updated_at",
+      "merged_into_id",
+      "merged_at",
+      "manufacturer_id",
+      "manufacturer_name",
+      "aliases",
+      "brand",
+      "scale",
+      "series",
+      "primary_image"
+    ]
+  },
+  "known_manufacturers": {
+    "count": 18,
+    "added_public_ids": [
+      "836e1ee5-7942-44e9-b348-dfece17459c9"
+    ],
+    "private_all_state_inventory_audited": false
+  },
+  "brand_and_scale_lookups_unchanged": true
+}

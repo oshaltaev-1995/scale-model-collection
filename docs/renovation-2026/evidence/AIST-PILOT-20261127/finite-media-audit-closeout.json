@@ -1,0 +1,45 @@
+{
+  "schema": "AIST_FINITE_MEDIA_AUDIT_CLOSEOUT_V1",
+  "status": "PASS_FROZEN_188_MATRIX_AND_11_ADOPTED_BINDINGS",
+  "at_utc": "2026-11-27T15:50:33.305778+00:00",
+  "counts": {
+    "sealed_physical_base_cards": 188,
+    "root_adopted_bindings": 11,
+    "distinct_exact_native_originals": 11,
+    "logical_gaps_after_adopted_uploads": 177,
+    "conservative_singleton_planning_slots": 177,
+    "future_illustration_planning": 168,
+    "known_donor_review": 9,
+    "finite_potential_source_rows": 203,
+    "exact_retained_native_rows_after_3308_rescue": 201,
+    "distinct_native_originals_in_pool": 189
+  },
+  "pins": {
+    "publication-plan-final188.json": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+    "media-plan-final11.json": "7ac475e65c94eba8ab4ce1ec706298531893fd564b5bea36de94c858c331860b",
+    "existing-media-audit-final.json": "64ed667f70da823bbe5426ec688f3eea260a429cbc22c1521f773571d8baa638",
+    "existing-native-source-trace-final.json": "320221f4c9e770c132db9606bc240ef531edd347f0db46c458ebee5c446c3e68",
+    "image-needed-queue.csv": "5c4438d857e3bda93fefd2c4fbc6bb27c740f64762b970641e50d8af0a46b2d5",
+    "future-image-group-mapping.json": "f71a90505a4df87337cb5f0529aa547643f31e2c03a3dcbca80d2767399bb625",
+    "image-needed-queue-validation.json": "92ff13a856ae82f1b3708c962f8055ba0985524601570a510d94b2aac2dfc110",
+    "future-image-policy-adoption.json": "7454f946c20e15749fccc3757e54f09a1ee6d28c83f3a4ddc5f8f40a978683d6",
+    "queue-actual-uuid-refresh-proof.json": "2d387a77b2bfde8ec27fba9303025f08ebf5c36df15727ee5a1181e4ee2d1340",
+    "queue-independent-source-agent-review.json": "9241702096422e70bfa5c95198d2c1e4dddb38274a9e61c8472e17011b7ece14"
+  },
+  "checks": {
+    "root_final11_matches_matrix_rowwise": true,
+    "all188_actual_uuid_bound": true,
+    "all177_gap_uuid_bound": true,
+    "independent_source_agent_queue_review_pass": true,
+    "earlier_partial_uuid_versions_preserved": true
+  },
+  "limits": {
+    "not_exhaustive_pairwise_physical_audit_of_1340_images": true,
+    "not_absolute_minimum_or_generation_call_count": true,
+    "no_new_generation_permission": true,
+    "no_foreign_pixels_as_assets_or_generator_inputs": true,
+    "no_image_transformation_or_upconversion": true,
+    "actual_all11_upload_completion_requires_root_ledger_owner_and_final_public_verifier": true,
+    "this_agent_only_production_mutation": "One expressly delegated MAZ205 upload; exact receipt production-media-receipt-maz205-delegated.json. Other media uploads owned by root/other explicitly delegated source agent."
+  }
+}

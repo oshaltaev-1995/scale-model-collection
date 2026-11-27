@@ -1,0 +1,116 @@
+{
+  "schema": "AIST_ROOT_MEDIA_REJECTIONS_AND_REVIEWS_V1",
+  "at_utc": "2026-11-27T15:34:14.026213+00:00",
+  "rows": [
+    {
+      "candidate_id": "AIST-C-1A8FF97FA8A8",
+      "status": "REJECT_THIS_DONOR_FRONT_LIGHT_ARRANGEMENT",
+      "reason": "Native issue05-v1 depicts later ZIL13076 upper amber indicators over lower headlamps; actual early BO001/RO001 miniatures have opposite arrangement. Same native adopted only for later GN001.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "native_path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-05-v1-1c93e8bda01e.png",
+      "native_sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+      "actual_photos": [
+        {
+          "path": "root-special-product-evidence/rit-afb4d61edfb100aa-photo-1.native",
+          "sha256": "40fd2a80ab5f2c172cf1dbaeab291b903892b4cf1694cc20449f70459e2fa18b"
+        },
+        {
+          "path": "root-special-product-evidence/rit-e2c7c15d12769102-photo-1.native",
+          "sha256": "4c0665dff6a5c91df26c4f1f89dd0bb8ba8d3c485982605e2ace64b3c08e3e43"
+        }
+      ]
+    },
+    {
+      "candidate_id": "AIST-C-747039D8C2C0",
+      "status": "REVIEW_FRONT_BUMPER_AND_WHEEL_EXECUTION",
+      "reason": "Native has two large vertical chrome front bumper overriders and different wheel execution absent from actual BLACK miniature; not treated as colour-only.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "native_path": "artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/masters/normalized-223-feae34892b92-root22.png",
+      "native_sha256": "42fda3ee2501b662ecfbeac92f73cf63af5ad55837db7488497b38b42c8e033b",
+      "actual_photos": [
+        {
+          "path": "normal-product-evidence/41d9cf9ea14f3b0d-selected-1.native",
+          "sha256": "728af285e4757341f8fa5ffbe9ec0f1a03a05edfa81c3ecc8e2cc4f8eea29ceb"
+        }
+      ]
+    },
+    {
+      "candidate_id": "AIST-C-2E7E48A243F9",
+      "status": "REVIEW_REAR_PAIRED_WHEELS_AND_TYRE_CONFIGURATION",
+      "reason": "Native depicts wide off-road tyre/chassis appearance; compatible rear dual-wheel configuration is not established against actual ZIS151 miniature. No incorrect-chassis conclusion from hidden side alone, and no binding without compatibility proof.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "native_path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/38-master-v3.png",
+      "native_sha256": "b375a8695af58c8a373421c9a7ef74a11a09e10cda5b19fdf178377328cbb2c9",
+      "actual_photos": [
+        {
+          "path": "hold-research/source-photos-facts-only/AIST-C-2E7E48A243F9.jpg",
+          "sha256": "08c3913f2da03e71f97b20eace7bcdc8772346c2c2ecc2f6926d5e6db2694a9f"
+        }
+      ]
+    },
+    {
+      "candidate_id": "AIST-C-02BD1810C975",
+      "status": "REJECT_THIS_DONOR_ROOF_AND_SPECIAL_EQUIPMENT",
+      "reason": "Native has two large blue roof beacons, different upper stack and superstructure; actual white/Metro miniatures instead show searchlight/extinguisher and different upper body. Not colour-only.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "native_path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-11-v2-b25a4663fab3.png",
+      "native_sha256": "b80ceee1f3770a33c47240eee62cee6cb11a1ddc66ddb85333e43c018c2d918c",
+      "actual_photos": [
+        {
+          "path": "hold-research/source-photos-facts-only/AIST-C-02BD1810C975.jpg",
+          "sha256": "37570c10cf21e5046766865fa873cc2aa60c78990f899d9bd7dfa9e72b1eb573"
+        }
+      ]
+    },
+    {
+      "candidate_id": "AIST-C-D4CFDCFDD85D",
+      "status": "REJECT_CAB_AND_FRONT_FENDERS",
+      "reason": "Road tyres alone do not resolve rounded donor cab/fenders against angular actual configuration.",
+      "root_review_basis": "Detailed peer FULL-photo QA read, not a claim root FULL viewed this pair.",
+      "peer_proposal_file": "media-body-proposals-02-ordinary-trucks-and-reviews.json",
+      "peer_proposal_sha256": "6ca8aecede178fb2cebb936c832fcdf33b353ef19b6aab2f45164468461ee6c8"
+    },
+    {
+      "candidate_id": "AIST-C-383879D3CF68",
+      "status": "REJECT_HOOD_LOUVRES_AND_REAR_EQUIPMENT",
+      "reason": "Native vertical bonnet louvres and visible rear fenders differ from actual horizontal louvres/rear configuration.",
+      "root_review_basis": "Detailed peer FULL-photo QA read, not a claim root FULL viewed this pair.",
+      "peer_proposal_file": "media-body-proposals-02-ordinary-trucks-and-reviews.json",
+      "peer_proposal_sha256": "6ca8aecede178fb2cebb936c832fcdf33b353ef19b6aab2f45164468461ee6c8"
+    },
+    {
+      "candidate_id": "AIST-C-F8C7B3AA317A",
+      "status": "REVIEW_WHEEL_CONFIGURATION",
+      "reason": "Visible wheel openings/configuration not established as colour-only.",
+      "root_review_basis": "Detailed peer FULL-photo QA read, not a claim root FULL viewed this pair.",
+      "peer_proposal_file": "media-body-proposals-02-ordinary-trucks-and-reviews.json",
+      "peer_proposal_sha256": "6ca8aecede178fb2cebb936c832fcdf33b353ef19b6aab2f45164468461ee6c8"
+    },
+    {
+      "candidate_id": "AIST-C-DA7366D3CD19",
+      "status": "REJECT_DIFFERENT_DUMP_PLATFORM_CONFIGURATION",
+      "reason": "Different reinforcement and upper hinge arrangement on tipping platform is not accepted as mere paint difference.",
+      "root_review_basis": "Detailed peer FULL-photo QA read, not a claim root FULL viewed this pair.",
+      "peer_proposal_file": "media-body-proposals-04-maz-dump-configurations.json",
+      "peer_proposal_sha256": "a4487d236e81e4cfebc0c33cb8f067a56c13c5a2d59ef628f15996bdacf1550d"
+    },
+    {
+      "candidate_id": "AIST-C-77AC5593E539",
+      "status": "REJECT_CURRENT_DONOR_CARGO_BODY_HEIGHT",
+      "reason": "Root FULL viewed native29-master and actualc557…; native ordinary lower sides versus actual tall raised side platform near upper side-window line. Not accepted as only paint or exact board count.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "peer_proposal_sha256": "97399c1982d6b03081fb6969529655f37b4e7be53598b6dd0837252ea387cb9d"
+    },
+    {
+      "candidate_id": "AIST-C-91C5BCFCFB33",
+      "status": "REVIEW_EARLY_CAB_FENDER_AND_WHEEL_EXECUTION",
+      "reason": "Root FULL viewed issue19 native and actual894076…; actual more upright early cab/door/fender appearance and closed-looking wheel centre differ from rounded native cab/fenders/perforated wheel. Colour-only compatibility not established, no binding.",
+      "root_NATIVE_and_selected_actual_FULL_viewed": true,
+      "peer_proposal_file": "media-body-proposals-06-finite-closeout.json",
+      "peer_proposal_sha256": "5ce2756209f335a7f278319d296b384223d6dd2595260ca093700aa930cd0103"
+    }
+  ],
+  "status": "NO_BINDING_FROM_REJECTED_OR_UNRESOLVED_DONORS",
+  "generation_calls": 0,
+  "future_queue_not_minimum_generation_call_count": true
+}

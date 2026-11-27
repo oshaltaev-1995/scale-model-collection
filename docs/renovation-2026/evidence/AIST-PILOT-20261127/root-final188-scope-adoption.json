@@ -1,0 +1,14 @@
+{
+  "schema": "AIST_ROOT_FINAL188_SCOPE_ADOPTION_V1",
+  "at_utc": "2026-11-27T15:20:19.309725+00:00",
+  "status": "ADOPTED_BEFORE_REMAINING_PEER_UI_WRITES",
+  "count": 188,
+  "all_original240_candidates_to_be_crosswalked": true,
+  "first12_immutable": true,
+  "root_actual5_immutable": true,
+  "root_review": "All full-field tables and five extra neutral deltas read; five multi-source comparison contacts personally viewed, individual FULL source-photo work is witnessed by named peer receipt without claiming rootFULL all19photos. Original colours/rawcodes preserved. No guaranteed historical producer completeness.",
+  "plan_file": "publication-plan-final188.json",
+  "plan_sha256": "53543febdd6c088b449cc6eb9cff4673bcb47636c63543f47e8f947d68ff86ce",
+  "batch03_version2_sha256": "de1895520d0917444ad3f87e851b2107a4f674671383ef7424eb1396b8848462",
+  "generation_calls": 0
+}

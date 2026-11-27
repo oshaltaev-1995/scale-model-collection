@@ -1,0 +1,76 @@
+{
+  "schema": "AIST_ACTUAL_ANONYMOUS_RU_EN_LOGO_BODY_V1",
+  "at_utc": "2026-11-27T14:51:09.694882+00:00",
+  "status": "PASS_EXACT_INDEPENDENT_EXPECTED_PUBLIC_RU_EN_BYTES",
+  "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+  "expected_proof_sha256": "0fbfca6a5a3423fb2a7e100f85dba10dae72e970591b2ed8ea743ccccc6cd393",
+  "expected_logo_sha256": "10b5da31f3ba6e82a094a4b0172eed775648d07387c1e423786b568e339fa039",
+  "rows": [
+    {
+      "locale": "ru",
+      "http_status": 200,
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name": "Автоистория (АИСТ)",
+      "display_name": "Автоистория (АИСТ)",
+      "authoritative_item_count": 0,
+      "public_logo_present": true,
+      "metadata_sha256": "31c2261b98cea55b6569801c74e574698ac95d59a3baf2e674aae48860abdab6",
+      "body": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "sha256": "10b5da31f3ba6e82a094a4b0172eed775648d07387c1e423786b568e339fa039",
+        "bytes": 49950,
+        "format": "WEBP",
+        "dimensions": [
+          960,
+          627
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false,
+        "image_body_saved": false
+      }
+    },
+    {
+      "locale": "en",
+      "http_status": 200,
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name": "Avtoistoria (AIST)",
+      "display_name": "Avtoistoria (AIST)",
+      "authoritative_item_count": 0,
+      "public_logo_present": true,
+      "metadata_sha256": "d6611d090e5cb08598f7053be676958f4ca4617e5e8325b1c057a70a47b9732b",
+      "body": {
+        "http_status": 200,
+        "content_type": "image/webp",
+        "sha256": "10b5da31f3ba6e82a094a4b0172eed775648d07387c1e423786b568e339fa039",
+        "bytes": 49950,
+        "format": "WEBP",
+        "dimensions": [
+          960,
+          627
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "signed_url_persisted": false,
+        "image_body_saved": false
+      }
+    }
+  ],
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "image_bodies_saved": false,
+  "retries": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

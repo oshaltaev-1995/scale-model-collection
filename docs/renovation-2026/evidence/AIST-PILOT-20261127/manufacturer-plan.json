@@ -1,0 +1,30 @@
+{
+  "schema": "AIST_REVIEWED_MANUFACTURER_AND_LOGO_PLAN_V1",
+  "at_utc": "2026-11-27T14:42:51.761744+00:00",
+  "canonical_name": "Автоистория (АИСТ)",
+  "display_name_ru": "Автоистория (АИСТ)",
+  "display_name_en": "Avtoistoria (AIST)",
+  "description_ru": "Коллекционные модели автомобилей и специальной техники «Автоистория» (АИСТ) в масштабе 1:43. Конкретные выпуски и комплектации проверяются по каталогам, маркировкам и фотографиям готовых миниатюр.",
+  "description_en": "Avtoistoria (AIST) 1:43 collectible models of road vehicles and specialist equipment. Individual releases and configurations are checked against catalogues, markings and photographs of finished miniatures.",
+  "official_website_url": null,
+  "is_catalogue_placeholder": false,
+  "display_order": 0,
+  "dictionary_sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+  "baseline_sha256": "ca4a29f47c407b3f1dca9fb00ca98465937c8a15ee80368fb310945c96a8e742",
+  "root_owner_no_AIST_preflight_sha256": "af38a8615c767f9cd0cdea01b447582c15d2d7ca41fe2412e5e7013a5a4719c3",
+  "own_logo": {
+    "source_path": "[local source path omitted; exact bytes pinned by SHA-256]",
+    "source_sha256": "f67c1408643be83e7db1fc92d84100032f7276df136d933dfb23a6a53d86e935",
+    "owner_generated_rights_assertion": true,
+    "root_full_RU_and_EN_logos_visually_reviewed": true,
+    "policy": "Use exact RU original in existing shared RU/EN manufacturer logo slot; preserve EN original; no generation or app code change.",
+    "expected_display_proof_sha256": "0fbfca6a5a3423fb2a7e100f85dba10dae72e970591b2ed8ea743ccccc6cd393",
+    "expected_WebP_sha256": "10b5da31f3ba6e82a094a4b0172eed775648d07387c1e423786b568e339fa039",
+    "expected_dimensions": [
+      960,
+      627
+    ],
+    "expected_bytes": 49950
+  },
+  "new_generation_allowed": false
+}

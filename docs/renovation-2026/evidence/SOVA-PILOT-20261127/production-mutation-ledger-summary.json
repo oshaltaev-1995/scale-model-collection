@@ -1,0 +1,711 @@
+{
+  "schema": "SOVA_PRODUCTION_MUTATION_LEDGER_V1",
+  "status": "COMPLETE_VERIFIED",
+  "at_utc": "2026-11-27T21:16:08.279519+00:00",
+  "production_origin": "https://omaverstas.com",
+  "method": "ordinary authenticated Owner UI only",
+  "manufacturer": {
+    "id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+    "save_clicks": 1,
+    "publish_clicks": 1,
+    "published_status_observed": true,
+    "plan_sha256": "a32c616f6ff87ee8775ad1aea70830f20093025487c10b293e57bcf1f674051d"
+  },
+  "logo": {
+    "operation_id": "b9ae3b9e-f1cd-412c-ad2d-45f57bfe5e2e",
+    "state": "succeeded",
+    "filechooser_setFiles_calls": 1,
+    "save_activate_clicks": 1,
+    "upload_retries": 0,
+    "source_sha256": "f849d40213b16d6c172049eda343980da13a24e54814e536e707622bd4aacf34",
+    "logo_id": "86a8670e-fba9-4355-9af0-04ad5608c151",
+    "status": "ACTIVATED_AND_EXACT_RU_EN_BODY_VERIFIED",
+    "actual_owner_original_sha256": "f849d40213b16d6c172049eda343980da13a24e54814e536e707622bd4aacf34",
+    "history_version_count": 1,
+    "owner_receipt_sha256": "6dcd024fb2f5d2bb41b5f53119aefed0901e15d8f95389a74e179e67a70d3273",
+    "public_receipt_sha256": "63828f61875ed8f01471581334cbacaa90d87d1cf2dacf0f156002bf034c9cbd"
+  },
+  "items": [
+    {
+      "candidate_id": "SOVA-C-7477075979E7",
+      "id": "b3adbc24-0266-4856-919e-b2109f43260f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-3D6E6EFC4F25",
+      "id": "6eea8713-52dd-42ad-a9ac-6524541fee32",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-B2E3A8596455",
+      "id": "9fdcb462-7e61-4dfa-a15f-0037bd374ea8",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-0561D99EA241",
+      "id": "efeb0ac0-bcf6-42fc-ba8a-ec3e2b191130",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-31422B1DFB6E",
+      "id": "85855e22-6510-472b-9fe2-0d97e203e367",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-35E51BC35B60",
+      "id": "860e6b5e-f8ad-4d46-a569-37fd8c5b5c64",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-BF1D2992423E",
+      "id": "2ddc8c47-638f-4d79-bd0c-f4762f02e9d7",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-2C16CFB96AB0",
+      "id": "26842801-aa08-4538-aa9f-3d34b232c29d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-8CEE25E277BB",
+      "id": "791a11c0-4adc-4a28-bb13-401a5c278742",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-D2107773DB25",
+      "id": "2a41b548-356e-4e28-a801-206805fe9f15",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-2457E2ADC385",
+      "id": "e2d26466-e769-402b-a0cc-20004c9a49b4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-2F872736FECD",
+      "id": "77477ea8-5f58-40e6-963b-dfd8924cca1e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7AEF9047B667",
+      "id": "b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-1590587D7B82",
+      "id": "79924262-3762-4f23-8bf3-edeaa99202a9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-F8CC626E1102",
+      "id": "a6283a09-4887-4cfc-b358-021038eb13d8",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-97377618B527",
+      "id": "21098b79-684c-482c-a42a-40e422c59e5e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-F86E5681CD8D",
+      "id": "2686f0bf-66d1-464c-a84d-b27fe7ce4f1d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7D66547A8965",
+      "id": "28c4bb42-ab36-4e63-9fb6-01b12356766e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-0774C785D49A",
+      "id": "932865f7-30e7-4638-9425-11e85d5d329a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-57C42C5DC23E",
+      "id": "15d8b70b-2311-463c-bf0a-28cf9c54fb97",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-77C4F892B886",
+      "id": "26a02fb4-8ea5-4b43-8991-b9c38dc491d0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7276A67BE8A0",
+      "id": "c4675d86-2a2b-413b-8afa-3f8fb5c8668e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-342B67C4DCA9",
+      "id": "65be1eaa-ab53-45d5-bdce-8a2627a3e774",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-94770943346E",
+      "id": "037ddc2b-b5cb-41f1-bf42-a0e32b04a6bc",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-857BAC355F55",
+      "id": "2e4027e0-7a54-4f05-8d39-32e1cccc93f4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-4DE49B5A93EA",
+      "id": "1bba939f-eba4-41ca-97fd-4cde6258628f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7C199DEED390",
+      "id": "c8e7cf6e-e988-4861-aba1-d3354d5d8570",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-E049620B1721",
+      "id": "31dcc176-917b-49ec-a37d-0fd3b38ae5e2",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-FBBD8F1A77F5",
+      "id": "81694abf-32cd-40b7-8a66-92fe30bed030",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-4D258EB99A2D",
+      "id": "3bf5a56c-6fc1-4b34-b184-3c339f03122b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-5031243E0227",
+      "id": "8ba474c0-5fcd-4a97-b26b-96d731dc1a69",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-F117F3F51AE3",
+      "id": "98b985c4-04c9-4c3d-a40c-0ed9194fbef4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-F80D356574EA",
+      "id": "2564c335-419a-4285-b9c8-a6763695dbc0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-731ED0183A9C",
+      "id": "43388e4c-56f3-4753-8d7e-08e4745ec00a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-709546F8B04E",
+      "id": "6881b50b-6a07-4cb9-97ec-f6c796682d70",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-5760985B42D1",
+      "id": "a5929ebb-b1a9-4897-b7dd-ca4b595b6069",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-D6A4C586AA70",
+      "id": "de0a5c82-3261-48db-848d-a5c4217821e2",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-02C7503B28D1",
+      "id": "d8fd9807-2295-4889-a937-b619f1a9fedc",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-B5C92857CEF7",
+      "id": "f2e7dd56-7926-47f1-968a-d83867497c5c",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-0E87D6F37A4A",
+      "id": "971148bd-ee74-40f1-8a17-2cdbe755b8c9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-C467A8300C47",
+      "id": "5d837f5c-913f-4ac6-b7e8-d8a9465efb16",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-EA0F9E7FA3F5",
+      "id": "ceb6ef74-84f4-4b16-8e95-17cbb80203c0",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-1366DFEFE687",
+      "id": "5dba7f31-aa3f-4507-93ed-079c4acadc31",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-3D190F694EDE",
+      "id": "8e3f85c8-43b1-42d1-99de-d9aaa2b6f10a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-8A50CD3A3FC8",
+      "id": "eec3691b-f14c-4d42-80c5-e4461d0215f1",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-876877D2F313",
+      "id": "5725ba35-0a47-4382-82d5-ec37fbd60ec2",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-4B058327CE54",
+      "id": "ccf93b08-d8e3-4bdf-b420-8e13e9cd1f83",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-DA46848A0C6B",
+      "id": "13708db5-bcd5-4eac-8681-726f72f38b4a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-DBE125715B6E",
+      "id": "f22e4be3-c563-46f1-b257-e8aee5245ff5",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-81ACC16776C9",
+      "id": "97e64327-c6fd-438e-ae3f-c34eb530fd88",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-DCC65384B3E1",
+      "id": "9950d225-06ca-4d40-b5b4-61212f40d55f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-D5541DF394FC",
+      "id": "efa64ba9-02f7-4ad3-856c-0fdc04df437d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-2FFFF8C77C7F",
+      "id": "ed46ca38-a02a-41f5-8bf2-b96ca88e03f9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7F55EBD4C569",
+      "id": "bf6f1d5b-3cd8-469b-9251-04961b145bde",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-E28C19242FEF",
+      "id": "47333005-2fe2-4e17-bf35-3df7b866a14a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-A755AF953593",
+      "id": "5dd82e38-d94c-4f74-a2cb-b5356b28bd0a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-88684F818C19",
+      "id": "8c39e988-f88c-4dd1-a8b2-bfcb93576307",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-93FD048EDFCA",
+      "id": "c80255c3-40a7-4cf6-a179-ba175efac24e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-0D2F0A565BE0",
+      "id": "342fbc11-afc2-4892-aa31-70e5956857c9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-22634957F681",
+      "id": "e435232b-1914-422c-a8bb-cb4850055fab",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-FD58B84ABCF5",
+      "id": "eb467af1-a573-4a02-afeb-0ccda216c170",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-DB08982CA20B",
+      "id": "1346297f-fe74-4c3a-ace5-09c1413d23b4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-B3E9BAE0949A",
+      "id": "4b3632ed-f36c-4916-bdc0-ea649559c93a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-41E1E2264026",
+      "id": "a47118e9-5f7f-417c-b4da-cfdff524ea0b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-30D9E08C8D05",
+      "id": "dbcec64b-8a4b-456b-8d50-4edeae0e322b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-49B2CDB387A2",
+      "id": "1cf8edc8-d233-4d44-9a56-8352b74de573",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-768782FCB400",
+      "id": "1f12df0e-83cf-4ea4-be77-2216f390ce3d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-E0ACF29C45D7",
+      "id": "b95a3122-29af-42e4-a61d-0e6da2790ede",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-87A24265DB0C",
+      "id": "04175db3-ddca-4ab8-9173-d08a4cff019c",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-7C78D8E89BBF",
+      "id": "35ae0004-8f5a-40ea-abad-32e6bee6ac0b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-61AA9D74A4F2",
+      "id": "88f5a321-140b-45b4-870d-ff0783bb4bac",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-439CB541FBEF",
+      "id": "33bdb310-fcfd-420b-a772-7d2588d527a8",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-8897F7649077",
+      "id": "55d47609-bb96-4ee2-b823-fb7c07ee9501",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "SOVA-C-85863167BB35",
+      "id": "c82a0c17-8cf2-4656-a01d-d7941964eb5d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    }
+  ],
+  "media": {},
+  "series_created": 0,
+  "generation_calls": 0,
+  "publication_scope_sealed": true,
+  "approved_item_count": 74,
+  "owner19_projection_sha256": "8bf441c1b8f30427cd0aeec109629bc7ed2f71f9f854364cfedbfdb68b6f24db",
+  "sealed_field_plan_sha256": "950fa8e721ed5e5be3a0d6891c5cd99b3ccf428bc544baf33be9611ed98bf5e8",
+  "source_disposition_sha256": "06f54e159a3b7b7982095dfc59d42abe7e1fa6cee8c6410eaa7f5c4a8d175c4c",
+  "authoring_create_retries": 0,
+  "publication_retries": 0,
+  "frozen_at_utc": "2026-11-27T21:54:33.136418+00:00",
+  "completed_at_utc": "2026-11-27T21:55:37.635828+00:00",
+  "final_public_verification_sha256": "722b4e5053848fb0458c504de742fde0d4ac81bb504fdc78e9ff60e5ec231903",
+  "frozen_ledger_sha256": "2bd847829f19c34dae33e71038847dd125e22187a14c31114ffd5933dd20f91e",
+  "published_count": 74,
+  "image_bindings": 0,
+  "remaining_image_gaps": 74,
+  "original_complete_ledger_sha256": "b184ac4b1f37a6ed8749846771053735540cbedd391bdf46f757f983fc5e586d",
+  "frozen_input_sha256": {
+    "approved-existing-image-plan.json": "22793e11663c2f59dd66deb88bd28fe237ea1d5be8644932e20e20ca9aa995d2",
+    "capture_and_verify_public.py": "f7a09f28bc89b80397cd6d440872c6ac0401b24aa09099d7912febd77cf49dd0",
+    "existing-media-audit-final.json": "bf36db2ad06bd1e87fce7ec8a9ad25f032179e274be76e53c171077d373e46bb",
+    "existing-native-source-trace-final.json": "b3402095237c2a546a9c3efb32ad3072accca921befc8b5a43a218f7640a00c7",
+    "future-image-policy-adoption.json": "834bf167c178e48b4c79cd1904183bb015f95aee485e60874b95a0e8153b0583",
+    "image-needed-queue-validation.json": "b9ad1e1f46f6d71066c0f5bf9cb767f11624e26424e2ff28ae656c80c45e6531",
+    "image-needed-queue.csv": "e38a5727443a01089440a1629ef5615b7f54ade3ee5b2c5e84e27ec1a3dac2ce",
+    "input-integrity.json": "6f8e307e585c4c5b40f138e42e8b5485df2ce64b1664d6a7a8bcf38ba94ea546",
+    "logo-actual-owner-activation.json": "6dcd024fb2f5d2bb41b5f53119aefed0901e15d8f95389a74e179e67a70d3273",
+    "logo-actual-public-ru-en.json": "63828f61875ed8f01471581334cbacaa90d87d1cf2dacf0f156002bf034c9cbd",
+    "manufacturer-plan.json": "a32c616f6ff87ee8775ad1aea70830f20093025487c10b293e57bcf1f674051d",
+    "media-actual-owner-receipts.json": "069be8c0b621767acad620665f279d9cf0018fe598b57e6ecfb8ff326d7b0a4b",
+    "own-logos-and-names-preflight.json": "ada9864cd2ef30d9fae83dec978d1596d82d120831e4b53871b5190c2a91dd9e",
+    "owner-final-readback.json": "2e8e43608e20acea016ba1d6ff5f4d49acf5527f53c29d3d3401ea56168e374c",
+    "preflight-public-catalogue.json": "82ecec36208f5afefcff17795ef2d75ac61a4c8d66ca50fb06a9798386d2dcf5",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/CODEX_TASK.md": "fcfec58387da1cab5b3565d2071d2f717cc0bd7de49a5a28d40509f3be11f89e",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/README.md": "ba0fa5a971eeab0bdda19b2c52d656c1e44b3b6ba6e16dd147edcae81d76b0bd",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SHA256SUMS.txt": "1308f631cc657f7e5db4605d33502d850b2833078984a91bf634d84045e60f8b",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SOURCE_CAPTURE_METHOD.md": "143cf6f898e77bb070a4771fd4c2f1f4b8d56861db90806cd8fc99e0703c7921",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20.xlsx": "ce6f3f171c68ba0c2766e46f2a0bce5073b6191d74fc731e0e755cfbe6130179",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATE_DATASET.py": "93c643c0614a4b55da3810519e0b7539f740c56dd331a976804ca02ec827bc6c",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATION_REPORT.md": "482b9561f517862b6014564d99a52bc46328505b42c071b2b1bd549ebf5b58be",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/AVTOMIX.tsv": "4f51d6c24cf27f881fb5bd8e871ecaa1f4477e43e90a38ba3a48dc7701c0f1f7",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/BECHET1.tsv": "f3fd1ea29fef7c3a46e77f124a390221279f252381b72a9783bc73db0768f9da",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/BECHET2.tsv": "fba1a3a256aa174affca616dd000f759f048209b6128610106edc835bd4eab1e",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/FORUM2020.tsv": "9e19592b2e722b7b8b8c448b93adc47434347b22541bf31e4e3e3e8202475df6",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/HOBBYLAND_900078300009.tsv": "0d1b96e16b90e332512696576826399ed8531cea8f557bc05e72c6f1f196788b",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_MAIN.tsv": "c41afb86980d59e0818061ad09a0bdb4a4c2094d54dd5487c144b05f87c0205d",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_NAME.tsv": "f4817f0b196412eb742ae7a22181519aa9cc00551b9a67bb045d7eb096125004",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_PRICE.tsv": "102c90552acf2e7089a3f9a2e201a7ed7ab4140946e9861c0a82a7b2beab39ab",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MODELCAR.tsv": "5894a1883a2a36a585b75e45324148abe7c1ed660a3622b2db8d7ced42064cf0",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MODELLISIMO.tsv": "4ab692b37577d3e57bcadeb182646c8ff16464f96c2e52805ae360945eab95cb",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900078230009.tsv": "40008848c39f86f2bf43e24b32be549ddae19ffe8e3e968e75528dec4be09b48",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900452.tsv": "64d27f1c0107246cb78778175c78ec07a950ff3ef950b6f3f687b3de11bd263b",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900513.tsv": "bc7d5ed4febf7085832b0e6f5654716f514d58695b9105aa895ec7b519eb4af0",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900544.tsv": "101f6c1500d663faca9307a5a7a658bde9da0e21e7f691c9a48523e1a3c8acdb",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900551.tsv": "4c33df832d133d58a22a548bae6f69bd910fcde108273ab129844bb5ac28c432",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_AD_2019.tsv": "2e8c235d107f621d063f3072cbe0c40333df4398f486d96f026e78d275eab256",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_ARCHIVE.tsv": "d8ba24f11e84ab371e6e8120b45e6f669a393dc1deb3ab13259084667cf8b63d",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_CURRENT.tsv": "b76ae524c1acaa35aa58bdf33d274cd0ea89b08184cc14eecbbd61cf0432b0a3",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/SCALCAR_900186.tsv": "c6a5f5044040cc8bc2b242a193b5c6045c0c6507581b95aa5731cba78210d7e0",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900078120003.tsv": "6af27f17c430955e5fbddbf2e2e79600805fdcc536b5d89e221cd123d7a7e9c5",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900186.tsv": "24972b4e31d96ff5d22d86a4a356363e7a1e61c5f6f99408bc0ce97ad9617de6",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900452.tsv": "6b2648a6007c94c724557569c5008555e66690d6f4507be9b5ffe2395e6dbf9e",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900490.tsv": "144e19504b26d3fa95a3010bb19ed96652c1dc2920f8a64d90f6a2f9cd554be1",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900537.tsv": "219debc9d98f195697977a32e31e97ea80a14d0910a0c759d945652296edbee0",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900551.tsv": "b8de2574e3f21ea232a5f87b564d6af9cb498dc892e565f9a5aec1512fbcff52",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/schema_notes.json": "280e2c79cf7699298fc8447c9eb34f6f8c3e85cb633dde80456fdf96f209e0b1",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sources.csv": "ca0a7393280d678808232eb03c593e663f54ecc18e7c52fc464104739f1c1c49",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_article_observations.csv": "8d7d45f86d7a803dda5d20767344370ad6435ba9707311d68b50e5a775e006d7",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_article_observations.jsonl": "12e2026a630ae6571563679d2ae1f60b0ca718561ac6bf5dd6270fb14d1d121e",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_candidates.csv": "59fbddf517e07b251a2a3f8fcda15b0c0c2b9cdf77c4abb06efa9940dcab4126",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_candidates.jsonl": "fff4bf4a80660455b08cdd4e1562a63d3d78d8ab31a13c92ccc0b326af09fc15",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_hold_queue.csv": "64d1de6222747431f4d08cab24a2d3f934a1c96fea62c5a157ada4054712339b",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_identifier_crosslinks_to_check.csv": "7f1b8958a3997994dd7dd14b4171d773f8b80a6cfd4030068344fe23e8e88457",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_no_code_observations.csv": "91b237198f78146275a61dfe8514563447102d40147c3955fc53797b717533b0",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_retailer_only_codes.csv": "1ab042bda65c0c9922c90da0b17ca8a1792504e871513525918ed353ba5c4931",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_review_candidates.csv": "5ef8989182f448f3677681bd86b1bc9ddc211ff20c441f039959f4d3163db0d7",
+    "research-input/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/summary.json": "f01e42678f8f33fd2ea0135e05ad1831b040fa081fffadf98b621a7ad2efa3f3",
+    "root-final-source-disposition.json": "06f54e159a3b7b7982095dfc59d42abe7e1fa6cee8c6410eaa7f5c4a8d175c4c",
+    "root-full-printed-code-review.json": "312696d73edfc000cbbc03b98813cf98de8c8f4798c46d6309766b2f93002a02",
+    "root-full-source-variant-review.json": "9444aa9a4e5a8412861a48e0ce308dd28f02e41098fa64f31e22d2bcaf7f2c6e",
+    "root-media-visual-adoptions.json": "f27afd6819f347b6b7ce11471fee1cb90f4ec21f110e38bfdd7440fab66458d5",
+    "sealed-final-fields.json": "950fa8e721ed5e5be3a0d6891c5cd99b3ccf428bc544baf33be9611ed98bf5e8",
+    "source82-final-factual-review.json": "04bbf6bf28af38fd0e38ee60226c472a8ece33948f8737c445a029bb76ca1d32",
+    "structural-validation.json": "226eb4ffafc6987041eeffb2f038625552ec2bf4a30998f14eb9315a4cefbf19",
+    "test_final_guards_offline.py": "e1b2de61c6e63c5f68ecdcb3d90dfe1a510bd6f122badf752f42f3d597189408",
+    "verifier-offline-guards.json": "0f9b7192835ea31aa1cf7b20f555a472640b57f2abe6653f12acb316de9b36cb",
+    "verify_public_result.py": "dd7dc86f77d19e9b3b64c0e5207554155f4c6345dec7f4711a0eb2a801588fb3"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-27T20:48:14.834357+00:00",
+  "source_archive": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+  "archive_bytes": 115458,
+  "archive_sha256": "803c524cf52465138e580db51f9e54e7bbc5f20062542d22d0826cd409fa5789",
+  "members": [
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/CODEX_TASK.md",
+      "bytes": 5556,
+      "sha256": "fcfec58387da1cab5b3565d2071d2f717cc0bd7de49a5a28d40509f3be11f89e"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/README.md",
+      "bytes": 8293,
+      "sha256": "ba0fa5a971eeab0bdda19b2c52d656c1e44b3b6ba6e16dd147edcae81d76b0bd"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SHA256SUMS.txt",
+      "bytes": 3893,
+      "sha256": "1308f631cc657f7e5db4605d33502d850b2833078984a91bf634d84045e60f8b"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 9827,
+      "sha256": "143cf6f898e77bb070a4771fd4c2f1f4b8d56861db90806cd8fc99e0703c7921"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20.xlsx",
+      "bytes": 38028,
+      "sha256": "ce6f3f171c68ba0c2766e46f2a0bce5073b6191d74fc731e0e755cfbe6130179"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATE_DATASET.py",
+      "bytes": 2254,
+      "sha256": "93c643c0614a4b55da3810519e0b7539f740c56dd331a976804ca02ec827bc6c"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/VALIDATION_REPORT.md",
+      "bytes": 981,
+      "sha256": "482b9561f517862b6014564d99a52bc46328505b42c071b2b1bd549ebf5b58be"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/AVTOMIX.tsv",
+      "bytes": 428,
+      "sha256": "4f51d6c24cf27f881fb5bd8e871ecaa1f4477e43e90a38ba3a48dc7701c0f1f7"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/BECHET1.tsv",
+      "bytes": 779,
+      "sha256": "f3fd1ea29fef7c3a46e77f124a390221279f252381b72a9783bc73db0768f9da"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/BECHET2.tsv",
+      "bytes": 799,
+      "sha256": "fba1a3a256aa174affca616dd000f759f048209b6128610106edc835bd4eab1e"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/FORUM2020.tsv",
+      "bytes": 2919,
+      "sha256": "9e19592b2e722b7b8b8c448b93adc47434347b22541bf31e4e3e3e8202475df6"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/HOBBYLAND_900078300009.tsv",
+      "bytes": 199,
+      "sha256": "0d1b96e16b90e332512696576826399ed8531cea8f557bc05e72c6f1f196788b"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_MAIN.tsv",
+      "bytes": 1904,
+      "sha256": "c41afb86980d59e0818061ad09a0bdb4a4c2094d54dd5487c144b05f87c0205d"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_NAME.tsv",
+      "bytes": 924,
+      "sha256": "f4817f0b196412eb742ae7a22181519aa9cc00551b9a67bb045d7eb096125004"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MINI_PRICE.tsv",
+      "bytes": 1048,
+      "sha256": "102c90552acf2e7089a3f9a2e201a7ed7ab4140946e9861c0a82a7b2beab39ab"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MODELCAR.tsv",
+      "bytes": 1148,
+      "sha256": "5894a1883a2a36a585b75e45324148abe7c1ed660a3622b2db8d7ced42064cf0"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/MODELLISIMO.tsv",
+      "bytes": 1577,
+      "sha256": "4ab692b37577d3e57bcadeb182646c8ff16464f96c2e52805ae360945eab95cb"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900078230009.tsv",
+      "bytes": 114,
+      "sha256": "40008848c39f86f2bf43e24b32be549ddae19ffe8e3e968e75528dec4be09b48"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900452.tsv",
+      "bytes": 139,
+      "sha256": "64d27f1c0107246cb78778175c78ec07a950ff3ef950b6f3f687b3de11bd263b"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900513.tsv",
+      "bytes": 74,
+      "sha256": "bc7d5ed4febf7085832b0e6f5654716f514d58695b9105aa895ec7b519eb4af0"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900544.tsv",
+      "bytes": 74,
+      "sha256": "101f6c1500d663faca9307a5a7a658bde9da0e21e7f691c9a48523e1a3c8acdb"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_900551.tsv",
+      "bytes": 74,
+      "sha256": "4c33df832d133d58a22a548bae6f69bd910fcde108273ab129844bb5ac28c432"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_AD_2019.tsv",
+      "bytes": 1574,
+      "sha256": "2e8c235d107f621d063f3072cbe0c40333df4398f486d96f026e78d275eab256"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_ARCHIVE.tsv",
+      "bytes": 659,
+      "sha256": "d8ba24f11e84ab371e6e8120b45e6f669a393dc1deb3ab13259084667cf8b63d"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/RIT_CURRENT.tsv",
+      "bytes": 776,
+      "sha256": "b76ae524c1acaa35aa58bdf33d274cd0ea89b08184cc14eecbbd61cf0432b0a3"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/SCALCAR_900186.tsv",
+      "bytes": 130,
+      "sha256": "c6a5f5044040cc8bc2b242a193b5c6045c0c6507581b95aa5731cba78210d7e0"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900078120003.tsv",
+      "bytes": 125,
+      "sha256": "6af27f17c430955e5fbddbf2e2e79600805fdcc536b5d89e221cd123d7a7e9c5"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900186.tsv",
+      "bytes": 116,
+      "sha256": "24972b4e31d96ff5d22d86a4a356363e7a1e61c5f6f99408bc0ce97ad9617de6"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900452.tsv",
+      "bytes": 192,
+      "sha256": "6b2648a6007c94c724557569c5008555e66690d6f4507be9b5ffe2395e6dbf9e"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900490.tsv",
+      "bytes": 143,
+      "sha256": "144e19504b26d3fa95a3010bb19ed96652c1dc2920f8a64d90f6a2f9cd554be1"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900537.tsv",
+      "bytes": 153,
+      "sha256": "219debc9d98f195697977a32e31e97ea80a14d0910a0c759d945652296edbee0"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/_working/URALI_900551.tsv",
+      "bytes": 130,
+      "sha256": "b8de2574e3f21ea232a5f87b564d6af9cb498dc892e565f9a5aec1512fbcff52"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/schema_notes.json",
+      "bytes": 1188,
+      "sha256": "280e2c79cf7699298fc8447c9eb34f6f8c3e85cb633dde80456fdf96f209e0b1"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sources.csv",
+      "bytes": 6330,
+      "sha256": "ca0a7393280d678808232eb03c593e663f54ecc18e7c52fc464104739f1c1c49"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_article_observations.csv",
+      "bytes": 99690,
+      "sha256": "8d7d45f86d7a803dda5d20767344370ad6435ba9707311d68b50e5a775e006d7"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_article_observations.jsonl",
+      "bytes": 217295,
+      "sha256": "12e2026a630ae6571563679d2ae1f60b0ca718561ac6bf5dd6270fb14d1d121e"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_candidates.csv",
+      "bytes": 60452,
+      "sha256": "59fbddf517e07b251a2a3f8fcda15b0c0c2b9cdf77c4abb06efa9940dcab4126"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_candidates.jsonl",
+      "bytes": 117531,
+      "sha256": "fff4bf4a80660455b08cdd4e1562a63d3d78d8ab31a13c92ccc0b326af09fc15"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_hold_queue.csv",
+      "bytes": 6684,
+      "sha256": "64d1de6222747431f4d08cab24a2d3f934a1c96fea62c5a157ada4054712339b"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_identifier_crosslinks_to_check.csv",
+      "bytes": 5452,
+      "sha256": "7f1b8958a3997994dd7dd14b4171d773f8b80a6cfd4030068344fe23e8e88457"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_no_code_observations.csv",
+      "bytes": 382,
+      "sha256": "91b237198f78146275a61dfe8514563447102d40147c3955fc53797b717533b0"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_retailer_only_codes.csv",
+      "bytes": 6087,
+      "sha256": "1ab042bda65c0c9922c90da0b17ca8a1792504e871513525918ed353ba5c4931"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/sova_review_candidates.csv",
+      "bytes": 54313,
+      "sha256": "5ef8989182f448f3677681bd86b1bc9ddc211ff20c441f039959f4d3163db0d7"
+    },
+    {
+      "path": "SOVA_OMA_VERSTAS_RESEARCH_2026-11-20/summary.json",
+      "bytes": 1028,
+      "sha256": "f01e42678f8f33fd2ea0135e05ad1831b040fa081fffadf98b621a7ad2efa3f3"
+    }
+  ],
+  "source_code_executed": false,
+  "production_mutations": false,
+  "stage": "ORDERED_FUTURE_DATASET_INTAKE_ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "SOVA_SEALED_EXISTING_NATIVE_UPLOAD_PLAN_V1",
+  "status": "SEALED_ROOT_APPROVED_ZERO_EXISTING_BINDINGS",
+  "native_trace_sha256": "b3402095237c2a546a9c3efb32ad3072accca921befc8b5a43a218f7640a00c7",
+  "root_visual_adoption_sha256": "f27afd6819f347b6b7ce11471fee1cb90f4ec21f110e38bfdd7440fab66458d5",
+  "rows": [],
+  "generation_calls": 0,
+  "format_exception_requested": false,
+  "source_library_modified": false
+}

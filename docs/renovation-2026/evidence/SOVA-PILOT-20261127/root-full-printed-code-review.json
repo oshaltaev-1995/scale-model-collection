@@ -1,0 +1,18 @@
+{
+  "schema": "SOVA_ROOT_FULL_PRINTED_CODE_REVIEW_V1",
+  "at_utc": "2026-11-27T21:10:40.018777+00:00",
+  "root_personally_viewed_full_rendered_page": true,
+  "PDF_page_number_1_based": 11,
+  "rendered_path": "shared-source-live/ANALYSIS-ONLY-RIT-AD-PAGE11.png",
+  "rendered_sha256": "a32ed5912498440d33d5af2618b472d052f27f2ea869d25d769c6079b96856fc",
+  "source_peer_receipt_sha256": "e1c1ecb018bea684ccbf82ed6605129746ad8db84469e47b5d748d50f5cc759f",
+  "literal_visible_printed_codes": [
+    "360003.бк",
+    "350004.чк",
+    "900078120003",
+    "900078230009"
+  ],
+  "decision": "Printed punctuation is a full stop, not a comma. Twelve-digit strings remain exactly twelve digits. This may resolve a transcription crosslink after matching the existing source group; it is not factory SKU authentication or automatic cross-brand merge.",
+  "foreign_pixels_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT",
+  "production_mutations": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "SOVA_ROOT_FULL_LIAZ_WHITE_BLUE_VARIANT_REVIEW_V1",
+  "at_utc": "2026-11-27T21:32:51.001494+00:00",
+  "root_personally_viewed_FULL": true,
+  "photos": [
+    {
+      "path": "hold-research/SOVA-C-4DE49B5A93EA-6aa6adc-PHOTO01.native",
+      "sha256": "30f59a56f46ff441f566586eb5d391dc44771ecdfcfab3bf7cac0b62b75b92e6"
+    },
+    {
+      "path": "normal-source-facts-only/900377-def14-photo01.native",
+      "sha256": "c4f1581b53fd95e9ab0a3fe83dcb8e1ff610f6fd5878adf287a5107cadd4b3d2"
+    }
+  ],
+  "decision": "KEEP_BOTH_DISTINCT_PAINT_VARIANTS",
+  "facts": {
+    "6900078900063": "Blue roof, white upper side, blue lower body, no continuous blue waistline stripe.",
+    "900377": "White roof, continuous blue waistline stripe and blue lower body."
+  },
+  "public_title_adoption": "Add blue-roof / white-roof wording to distinguish the two public cards; no exact fleet number transferred.",
+  "limits": [
+    "Both represent actual photographed miniatures in specific source contexts, not authentication of factory SKUs.",
+    "The discounted specimen supplies facts about the existing900377 observation only; DEF-900377-14 is not a new card."
+  ],
+  "foreign_pixels_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT",
+  "production_mutations": false
+}

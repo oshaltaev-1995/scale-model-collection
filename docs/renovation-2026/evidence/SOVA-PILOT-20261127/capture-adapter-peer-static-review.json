@@ -1,0 +1,39 @@
+{
+  "schema": "SOVA_BOUNDED_INDEPENDENT_STATIC_ADAPTER_REVIEW_V1",
+  "status": "PASS_STATIC_AND_PURE_ACTUAL74_OWNER_SCOPE_NOT_NETWORK",
+  "at_utc": "2026-11-27T21:54:29.239321+00:00",
+  "framework_sha256": "dd7dc86f77d19e9b3b64c0e5207554155f4c6345dec7f4711a0eb2a801588fb3",
+  "adapter_sha256": "f7a09f28bc89b80397cd6d440872c6ac0401b24aa09099d7912febd77cf49dd0",
+  "baseline_sha256": "82ecec36208f5afefcff17795ef2d75ac61a4c8d66ca50fb06a9798386d2dcf5",
+  "sealed_fields_sha256": "950fa8e721ed5e5be3a0d6891c5cd99b3ccf428bc544baf33be9611ed98bf5e8",
+  "owner_readback_sha256": "2e8e43608e20acea016ba1d6ff5f4d49acf5527f53c29d3d3401ea56168e374c",
+  "source_disposition_sha256": "06f54e159a3b7b7982095dfc59d42abe7e1fa6cee8c6410eaa7f5c4a8d175c4c",
+  "source_original_pins_rehashed": 44,
+  "actual_scope": {
+    "source_ids": 82,
+    "approved_cards": 74,
+    "actual_owner19_vectors": 74,
+    "owner19_projection_sha256": "8bf441c1b8f30427cd0aeec109629bc7ed2f71f9f854364cfedbfdb68b6f24db",
+    "actual_adopted_media": 0,
+    "image_gaps": 74,
+    "actual_HOLD_empty_mappings": 6,
+    "source_spelling_notes_supporting_existing_cards": 2
+  },
+  "reviewed": [
+    "Complete pure framework and root adapter current f7a09; intake path suffix -11-20 matches actual44 nested source members.",
+    "Actual74 sealed fields/source namespace mapping/Owner19 SHA recomputed with pure functions, source originals rehashed.",
+    "Old3008 exactRUEN stableprojection/media/timestamps, old24knownmakers versus15genericlisting separately, old14series andlookups preserved by fixed checks.",
+    "Root-approved explicitzero media maps and zero native bindings imply74gaps, no image adoption waiver.",
+    "Ownlogo actualOwner sourceSHA/operation/logo/history proof and JITfreshRUEN decoded bodyhash/dimensions checked.",
+    "New74 list/detailexactUUID/brand/scale/NULLarticle/years/date/series fields and total counts derived; receipt written only after final input/code/ledger stability.",
+    "AnonymousGET-only helper, transport-only boundedretry, signed URLs omitted; no cookies or auth CLI."
+  ],
+  "blockers": [],
+  "source_files_changed": false,
+  "network_requests_by_this_review": 0,
+  "production_mutations": 0,
+  "scope_limits": [
+    "Parent owns meaningfuloffline/adversarial pipeline guards and finalfreeze/NET run. This review is not a public network PASS.",
+    "Framework final flags remainUNBOUND as intended; actual HTTP adapter gates on rootfrozenledger, allmandatory inputs and exactreviewedframework hash."
+  ]
+}

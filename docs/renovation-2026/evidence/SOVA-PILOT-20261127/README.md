@@ -1,0 +1,3 @@
+# SOVA bounded production evidence
+
+Actual74 cards,0 image bindings,74 gaps;38 conservative planning slots, not a proven minimum or generator-call count.82 source hypotheses=74 cards+6 HOLD+2 printed-transcription support notes, not extra cards or authenticated factory aliases.42 source text members of44 are copied; only query-session values s/sid may be redacted, with raw SHA preserved. No workbook, supplied validator, raw HTML, foreign photos or full global census is included. The real old registered PAZ original is lossless WebP and was rejected physically, never converted. Runtime/test/helper code is exact reviewed text but needs the ignored originals and original directory layout; not a standalone replay kit.

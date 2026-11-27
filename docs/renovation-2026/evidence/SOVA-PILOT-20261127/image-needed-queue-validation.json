@@ -1,0 +1,48 @@
+{
+  "schema": "SOVA_FINAL_IMAGE_QUEUE_VALIDATION_V1",
+  "status": "PASS_EXACT_74_MINUS_ZERO_EQUALS_74_ACTUAL_UUIDS_38_GROUPS",
+  "at_utc": "2026-11-27T21:53:26.665666+00:00",
+  "counts": {
+    "source_hypotheses": 82,
+    "actual_published_cards": 74,
+    "actual_reused_media_bindings": 0,
+    "distinct_reused_native_originals": 0,
+    "gap_cards": 74,
+    "future_conservative_slots": 38,
+    "future_planning_slots": 34,
+    "future_special_service_CFG_REVIEW_slots": 4,
+    "ordinary_shared_groups": 13,
+    "cards_in_shared_groups": 49,
+    "singleton_cards": 25,
+    "shared_master_reduction_vs_one_per_card": 36,
+    "current_illustrated_exact_family_sources": 1,
+    "retained_registered_WEBP_originals": 1,
+    "retained_PNG_candidates_in_exact_families": 0,
+    "actual_HOLD_source_rows": 6,
+    "supporting_print_transcription_notes": 2,
+    "firm_factory_aliases": 0
+  },
+  "pins": [
+    {
+      "file": "existing-media-audit-final.json",
+      "sha256": "bf36db2ad06bd1e87fce7ec8a9ad25f032179e274be76e53c171077d373e46bb"
+    },
+    {
+      "file": "image-needed-queue.csv",
+      "sha256": "e38a5727443a01089440a1629ef5615b7f54ade3ee5b2c5e84e27ec1a3dac2ce"
+    },
+    {
+      "file": "future-image-group-mapping.json",
+      "sha256": "14bfdbfa6d0c6b937a1182dca425355b6dc483b1affde4dc8720f8c6556908d0"
+    }
+  ],
+  "all_target_UUIDs_equal_actual_owner_and_ledger": true,
+  "all74_fields_equal_sealed_plan": true,
+  "actual_zero_media_explicit": true,
+  "group_candidates_partition_exact74": true,
+  "included_143_factual_photo_SHA_rehashed": true,
+  "shared_49_FULL_model_photo_SHA_rehashed": true,
+  "actual_public_scope_verification_claimed": false,
+  "CSV_UTF8_no_BOM_LF_only": true,
+  "new_generation_allowed": false
+}

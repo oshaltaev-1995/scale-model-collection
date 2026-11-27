@@ -1,0 +1,32 @@
+{
+  "input_files": [
+    "sova_candidates.csv",
+    "sova_article_observations.csv",
+    "sova_retailer_only_codes.csv",
+    "sova_hold_queue.csv",
+    "sova_identifier_crosslinks_to_check.csv",
+    "sources.csv"
+  ],
+  "unit": "one candidate is one literal non-retailer-modifier code as seen on public sellers (not a verified release)",
+  "identity": [
+    "miniature_brand",
+    "production_issue_article",
+    "historic_bus_prototype",
+    "doors",
+    "livery",
+    "route",
+    "package",
+    "casting_origin"
+  ],
+  "model_family_hint_unverified": "research heuristic, not an authoritative bus/prototype classification",
+  "EAN13_CHECKSUM_VALID": "check digit valid only. Treat as possible barcode, not proof of manufacturer SKU or uniqueness.",
+  "research_queue": [
+    "RESEARCH_REVIEW",
+    "SCOPE_REVIEW",
+    "HOLD"
+  ],
+  "review_scope": "Ikarus manufacture in Hungary, but Soviet/post-Soviet usage; user policy needed",
+  "pdf_source": "Ritmonexx ad via PDF text layer; screenshot attempt failed because file > tool content-size; packaging unchecked",
+  "publication_gate": "DO_NOT_IMPORT_OR_PUBLISH",
+  "format": "CSV UTF-8 BOM, comma delimiter, codes text; JSONL UTF-8"
+}

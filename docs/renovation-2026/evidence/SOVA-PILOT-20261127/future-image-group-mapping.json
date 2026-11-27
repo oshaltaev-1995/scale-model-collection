@@ -1,0 +1,1311 @@
+{
+  "schema": "SOVA_FUTURE_IMAGE_GROUP_MAPPING_V1",
+  "status": "CONSERVATIVE_PLANNING_ONLY_NO_GENERATION_AUTHORIZED",
+  "at_utc": "2026-11-27T21:53:26.665666+00:00",
+  "counts": {
+    "source_hypotheses": 82,
+    "actual_published_cards": 74,
+    "actual_reused_media_bindings": 0,
+    "distinct_reused_native_originals": 0,
+    "gap_cards": 74,
+    "future_conservative_slots": 38,
+    "future_planning_slots": 34,
+    "future_special_service_CFG_REVIEW_slots": 4,
+    "ordinary_shared_groups": 13,
+    "cards_in_shared_groups": 49,
+    "singleton_cards": 25,
+    "shared_master_reduction_vs_one_per_card": 36,
+    "current_illustrated_exact_family_sources": 1,
+    "retained_registered_WEBP_originals": 1,
+    "retained_PNG_candidates_in_exact_families": 0,
+    "actual_HOLD_source_rows": 6,
+    "supporting_print_transcription_notes": 2,
+    "firm_factory_aliases": 0
+  },
+  "policy": "ROOT обычная окраска/туристическая ливрея может отличаться в базовой иллюстрации; корпус, окна/двери, оси, сочленение и существенное оборудование сохраняются. Четыре специальных службы отдельно.",
+  "groups": [
+    {
+      "group_id": "SOVA-IMG-LAZ695N",
+      "candidate_ids": [
+        "SOVA-C-3D6E6EFC4F25",
+        "SOVA-C-B2E3A8596455"
+      ],
+      "target_actual_uuids": [
+        "6eea8713-52dd-42ad-a9ac-6524541fee32",
+        "9fdcb462-7e61-4dfa-a15f-0037bd374ea8"
+      ],
+      "physical_configuration": "ЛАЗ-695Н: две складные пассажирские двери, крупные окна и обычная крыша",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL обе реальные миниатюры: совпадают кузов/окна, узкие складные секции дверей, фронтальная компоновка и крыша. Орлёнок/Артек — полиграфия, без добавленного наружного оборудования.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-3D6E6EFC4F25",
+          "path": "normal-source-facts-only/SOVA-C-3D6E6EFC4F25-photo01.native",
+          "sha256": "5556cd68e1d439945b9a5b31a49398d82f2ce10bcdc2d50c11424ec7fa6bb9c0",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/laz-695n-orlyonok-16822",
+          "source_html_sha256": "b08047f9e17511fd4e6683926422f88819d37d693bc66e4ea5a7586357dd79e7",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-B2E3A8596455",
+          "path": "normal-source-facts-only/SOVA-C-B2E3A8596455-photo01.native",
+          "sha256": "04614c623df33acc2ad608a3399aa94ca21dfded4c59c22e4b3559e7b8bd75ec",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/laz-695n-artek-16821",
+          "source_html_sha256": "6259841e720227fae390013ab320a5f8973cbce17ffc18a484a0210b6dbf7888",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-LAZ695R",
+      "candidate_ids": [
+        "SOVA-C-0561D99EA241",
+        "SOVA-C-31422B1DFB6E"
+      ],
+      "target_actual_uuids": [
+        "efeb0ac0-bcf6-42fc-ba8a-ec3e2b191130",
+        "85855e22-6510-472b-9fe2-0d97e203e367"
+      ],
+      "physical_configuration": "ЛАЗ-695Р: широкие дверные створки, отдельная передняя решётка/нижние фонари",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL обе миниатюры: одинаковый видимый кузов, широкие дверные створки, передняя решётка и нижние фонари. Не объединяется с 695Н; Спорткомитет — печать, без наружного спецоборудования.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-0561D99EA241",
+          "path": "normal-source-facts-only/SOVA-C-0561D99EA241-photo01.native",
+          "sha256": "c750740a9716f50989ba804a562291de502db2b2792c734f265649ec98fb0f08",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/laz-695r-sportkomitet-sssr-16820",
+          "source_html_sha256": "c06c13966711ab287481202b57470d2fdf5ea49c15678fb8282fa73b64c2ad91",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-31422B1DFB6E",
+          "path": "normal-source-facts-only/SOVA-C-31422B1DFB6E-photo01.native",
+          "sha256": "2495e17522a827941a54e99f6f5697d50409f79af4a62e96bea511a2ff043ec3",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/laz-695r-belo-zelenyy-16823",
+          "source_html_sha256": "496a2b5482ca439e2e7f8e32650de784a9d0211c4f46349b316aa5d41d9c2853",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-PAZ672M-PLAIN",
+      "candidate_ids": [
+        "SOVA-C-D2107773DB25",
+        "SOVA-C-2457E2ADC385",
+        "SOVA-C-0774C785D49A"
+      ],
+      "target_actual_uuids": [
+        "2a41b548-356e-4e28-a801-206805fe9f15",
+        "e2d26466-e769-402b-a0cc-20004c9a49b4",
+        "932865f7-30e7-4638-9425-11e85d5d329a"
+      ],
+      "physical_configuration": "ПАЗ-672М: обычный пассажирский, две складные двери и панорамное верхнее остекление",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL красный, бело-зелёный и бело-оранжевый: совпадает наружный кузов, окна/двери, четыре круглых передних фонаря и панорамная крыша. Специальные службы сюда не включены.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-D2107773DB25",
+          "path": "normal-source-facts-only/SOVA-C-D2107773DB25-photo01.native",
+          "sha256": "1d0b1f24ea9d456e9f18e1cd213c61feb942ab23f3aa530ef5baab3f6b8ee9b5",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/paz-672m-krasnyy-12888",
+          "source_html_sha256": "07410ba323fe4084653f0fd64c9ab61cc92af44abbc1f6fa01699ff952f323d4",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-2457E2ADC385",
+          "path": "normal-source-facts-only/SOVA-C-2457E2ADC385-photo01.native",
+          "sha256": "158fe98ea9ea20327dcc8384423546ad9dc3360e880e91a6e538b678e8c42a1b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/paz-672m-belo-zelyonyy-14996",
+          "source_html_sha256": "b8a4390dfafd3993518ed1afe63d0a7ba74833eb143f6cd4060373b01982c7e6",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-0774C785D49A",
+          "path": "normal-source-facts-only/SOVA-C-0774C785D49A-photo01.native",
+          "sha256": "c6dc871066b9360a5b31846a73faffcbd6e1862f8f51a16874d0794f7f0fac7b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/paz-672m-belo-oranzhevyy-12499",
+          "source_html_sha256": "121580a06958fd6c96632f00e3e613dd11a2ecbac2887a43c294a5091d228add",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-LIAZ677M-PLAIN",
+      "candidate_ids": [
+        "SOVA-C-97377618B527",
+        "SOVA-C-77C4F892B886",
+        "SOVA-C-7C199DEED390",
+        "SOVA-C-E28C19242FEF",
+        "SOVA-C-A755AF953593",
+        "SOVA-C-88684F818C19",
+        "SOVA-C-857BAC355F55",
+        "SOVA-C-4DE49B5A93EA",
+        "SOVA-C-F80D356574EA"
+      ],
+      "target_actual_uuids": [
+        "21098b79-684c-482c-a42a-40e422c59e5e",
+        "26a02fb4-8ea5-4b43-8991-b9c38dc491d0",
+        "c8e7cf6e-e988-4861-aba1-d3354d5d8570",
+        "47333005-2fe2-4e17-bf35-3df7b866a14a",
+        "5dd82e38-d94c-4f74-a2cb-b5356b28bd0a",
+        "8c39e988-f88c-4dd1-a8b2-bfcb93576307",
+        "2e4027e0-7a54-4f05-8d39-32e1cccc93f4",
+        "1bba939f-eba4-41ca-97fd-4cde6258628f",
+        "2564c335-419a-4285-b9c8-a6763695dbc0"
+      ],
+      "physical_configuration": "ЛиАЗ-677М: обычный городской кузов с двумя складными дверными проёмами",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 9 конкретных первичных фото, включая восстановленные900353/377 и3held: совпадают видимые кабина/окна, два складных проёма, обычные крышевые люки, передняя светотехника/бампер. Окраска крыши/пояса/дверей и номера не делят группу. Невидимая задняя часть не объявляется независимо одинаковой.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-97377618B527",
+          "path": "normal-source-facts-only/SOVA-C-97377618B527-photo01.native",
+          "sha256": "2def06e8683b329b02004a8a4c13e15257b89f0e664ac59ac504bb379f0c97ca",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-krasno-belyy-12633",
+          "source_html_sha256": "c4ece47e447b5a162327b19ddf93cc89421e2726e40daf239342d0a371409983",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-77C4F892B886",
+          "path": "normal-source-facts-only/SOVA-C-77C4F892B886-photo01.native",
+          "sha256": "81a73c6e16c3eb2fcb04c7763b9dbc52cbf42d277182d934e64bc260ec5d4e40",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-12259",
+          "source_html_sha256": "a24eac47b03805e5f5aa3d77e2742b3b3a285411787d3423b1780546e9d60572",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-7C199DEED390",
+          "path": "normal-source-facts-only/SOVA-C-7C199DEED390-photo01.native",
+          "sha256": "6e65945d4df1db8245e26c7c4316db95ac8723e4eb509d1e2ddedccc6c09cbc6",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-gorodskoy-38884",
+          "source_html_sha256": "be9ffcaf9c8fabeef2e60be39d9270dd175246da5e6aed0850f2a42dda46c007",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-E28C19242FEF",
+          "path": "normal-source-facts-only/FOCUSED-900353-photo01.native",
+          "sha256": "79c6627e73ca9a42e23428223bd7fd3f00a60ee6fcf5872c182d2e6ecd6c8ddb",
+          "dimensions": [
+            900,
+            600
+          ],
+          "source_product_url": "https://avtomix143.ru/shop/product/likinskij-677m-krasno-belyj",
+          "source_html_sha256": "3cda3adc94730b26bd4dc484b41e1d2ec50b32e6831a3a18c8bdd9fec9cae11f",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-A755AF953593",
+          "path": "normal-source-facts-only/SOVA-C-A755AF953593-photo01.native",
+          "sha256": "42b6850067663459966b791aea9905bc89aa2664a06a19cfe5bb4498998f87f9",
+          "dimensions": [
+            900,
+            600
+          ],
+          "source_product_url": "https://avtomix143.ru/shop/product/likinskij-677m-belo-krasnyj",
+          "source_html_sha256": "9113f7adf74d559a107c5ccab641ca957aac050d0d3c86f2dfac99469db9b6da",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-88684F818C19",
+          "path": "normal-source-facts-only/900377-def14-photo01.native",
+          "sha256": "c4f1581b53fd95e9ab0a3fe83dcb8e1ff610f6fd5878adf287a5107cadd4b3d2",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": null,
+          "source_html_sha256": "12ccdb9e2aab51a84e61c6023caf15e3c64756867bdb95a0066d2674c105e817",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-857BAC355F55",
+          "path": "hold-research/SOVA-C-857BAC355F55-2184c6b-PHOTO01.native",
+          "sha256": "44e558fe5eb87a49581956ebe76b9f9c3d3c83e9517501a9e60b674d0bede436",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-gorodskoy-zhyoltyy-39489",
+          "source_html_sha256": "06b57a44f6a46642db845234543274feadad533573b9a08207f92c8d154bc802",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-4DE49B5A93EA",
+          "path": "hold-research/SOVA-C-4DE49B5A93EA-6aa6adc-PHOTO01.native",
+          "sha256": "30f59a56f46ff441f566586eb5d391dc44771ecdfcfab3bf7cac0b62b75b92e6",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-gorodskoy-belo-goluboy-39488",
+          "source_html_sha256": "77511fc5f4e081b63d479b8e59ab341f54314ddfd8a54d5bb8816f063fe57dc2",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-F80D356574EA",
+          "path": "hold-research/SOVA-C-F80D356574EA-0e01500-PHOTO01.native",
+          "sha256": "5cb37cbe73244880f0e0c36637a40d351a06a1d75048add80b49cfcf5f47514c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-gorodskoy-1990-g-13393",
+          "source_html_sha256": "a251643046744be643961fa6e1f25f5a035d07fe2a37782c29a702af8e7ece69",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-MTB82D",
+      "candidate_ids": [
+        "SOVA-C-DB08982CA20B",
+        "SOVA-C-B3E9BAE0949A"
+      ],
+      "target_actual_uuids": [
+        "1346297f-fe74-4c3a-ace5-09c1413d23b4",
+        "4b3632ed-f36c-4916-bdc0-ea649559c93a"
+      ],
+      "physical_configuration": "МТБ-82Д: двухосный троллейбус с двумя штангами и штатным крышевым оборудованием",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL зелёный и оранжево-бежевый: совпадают видимые оконные секции, дверные проёмы, передок, крышевая компоновка и две штанги. Бортовые номера/полосы не обещаются точно.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-DB08982CA20B",
+          "path": "hold-research/SOVA-C-DB08982CA20B-08bab3a-PHOTO01.native",
+          "sha256": "f6c0598c3fd2d01fa329b0e68c29039b3d0df175431ea7011030e6619c188f39",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/sovetskiy_avtobus/trolleybus_mtb_82d_bezhevyy_zelenyy/",
+          "source_html_sha256": "36263bf47533f4d1a3eb74921c57d46a705d629996b83d23fff89ca496a828b4",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-B3E9BAE0949A",
+          "path": "normal-source-facts-only/SOVA-C-B3E9BAE0949A-photo01.native",
+          "sha256": "441125750cb5ee57918ee5a87578cc9a7fc2388b864a3b049782204087c3c961",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/trolleybus-mtb-82d-104721",
+          "source_html_sha256": "36d545edf9d0ace38ad9412390899f442de66b38895dd349fcbc4e42208b3336",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK260-FOLD",
+      "candidate_ids": [
+        "SOVA-C-731ED0183A9C",
+        "SOVA-C-709546F8B04E",
+        "SOVA-C-5760985B42D1",
+        "SOVA-C-0E87D6F37A4A",
+        "SOVA-C-C467A8300C47",
+        "SOVA-C-EA0F9E7FA3F5",
+        "SOVA-C-768782FCB400",
+        "SOVA-C-7276A67BE8A0"
+      ],
+      "target_actual_uuids": [
+        "43388e4c-56f3-4753-8d7e-08e4745ec00a",
+        "6881b50b-6a07-4cb9-97ec-f6c796682d70",
+        "a5929ebb-b1a9-4897-b7dd-ca4b595b6069",
+        "971148bd-ee74-40f1-8a17-2cdbe755b8c9",
+        "5d837f5c-913f-4ac6-b7e8-d8a9465efb16",
+        "ceb6ef74-84f4-4b16-8e95-17cbb80203c0",
+        "1f12df0e-83cf-4ea4-be77-2216f390ce3d",
+        "c4675d86-2a2b-413b-8afa-3f8fb5c8668e"
+      ],
+      "physical_configuration": "Икарус-260 стандартный несочленённый: три дверных проёма с узкими складными створками",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 8 первичных фото: одинаковая стандартная схема несочленённого кузова/окон и трёх складных проёмов. Небольшая решётка/фактура отливки и отделка колёс не обещаются как точная миниатюра. Планетарные двери и260.06 исключены.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-731ED0183A9C",
+          "path": "normal-source-facts-only/SOVA-C-731ED0183A9C-photo01.native",
+          "sha256": "b14dcb32049a33460bc6ca1417c90c37943718f72622538a74743e0d7f7c181d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+          "source_html_sha256": "16e118a9308cff88f7e4b44916a95d78280aa4e088a32ab9781bbab741051705",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-709546F8B04E",
+          "path": "normal-source-facts-only/SOVA-C-709546F8B04E-photo01.native",
+          "sha256": "f88c35d5770de152e8a11149ad551b5ce1907073c06eab515566146519a45461",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-belo-siniy-72973",
+          "source_html_sha256": "be589e89b0b115b4df39983d28c75ba29b2da0350210229fe0fa7a208f8ddb24",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-5760985B42D1",
+          "path": "normal-source-facts-only/SOVA-C-5760985B42D1-photo01.native",
+          "sha256": "fc9608f4330c9654c5d6233831b9db0cdd21e5e2bacc4515674edc3ea9d4c08d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-belo-krasnyy-72974",
+          "source_html_sha256": "104e5fa89d31b8db9033c52690bcdc05b4794d92fb952ad793fbad382539f804",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-0E87D6F37A4A",
+          "path": "normal-source-facts-only/SOVA-C-0E87D6F37A4A-photo01.native",
+          "sha256": "75dc7cf0e4c55a75380f84730aea97c11c9800bcf60c20ce491b501dbb84f172",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-zhyolto-krasnyy-82975",
+          "source_html_sha256": "8f9c9bb4e1800d6503190d1fd5ac157c91d38a4ed687809de42aaf8b5cfa5653",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-C467A8300C47",
+          "path": "normal-source-facts-only/SOVA-C-C467A8300C47-photo01.native",
+          "sha256": "05e3348e1351f081244ffa34af35ee36ff62b117f333b39188f88300d4687ddc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-zhyoltyy-82686",
+          "source_html_sha256": "e24864fb0bdf2ece0ddac9ec339b43c5cbeaa25badbfc8ee916cc92b3ce6d6cc",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-EA0F9E7FA3F5",
+          "path": "normal-source-facts-only/SOVA-C-EA0F9E7FA3F5-photo01.native",
+          "sha256": "c5a2af62e2e7d3e1c7dac5ff34e86baa19c278d0d77bad48d36c7d2340583eeb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-zhyolto-belyy-82689",
+          "source_html_sha256": "040de53c34aa2564863b45ced661b8d04c822eb73815c89da70833ec2048b59a",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-768782FCB400",
+          "path": "normal-source-facts-only/SOVA-C-768782FCB400-photo01.native",
+          "sha256": "db7a261bb5601588b0dfee11d1f82f78e4bc59408a461cb6cb743f898219854c",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-113837",
+          "source_html_sha256": "e3934d863dfb8553135f0f101940f1162fa37416fdf6b1c7187fa3f4e6d7149a",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-7276A67BE8A0",
+          "path": "normal-source-facts-only/SOVA-C-7276A67BE8A0-photo01.native",
+          "sha256": "51062a21a22a61ffa4475a54f611b03453a391ea816475760834e1a98abe2cf7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-gorodskoy-36024",
+          "source_html_sha256": "df8275828164de0b986f2b12c92766620e28492423f3657ce4de6b53a60b4f5c",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK260-PLANET",
+      "candidate_ids": [
+        "SOVA-C-D6A4C586AA70",
+        "SOVA-C-02C7503B28D1",
+        "SOVA-C-1366DFEFE687"
+      ],
+      "target_actual_uuids": [
+        "de0a5c82-3261-48db-848d-a5c4217821e2",
+        "d8fd9807-2295-4889-a937-b619f1a9fedc",
+        "5dba7f31-aa3f-4507-93ed-079c4acadc31"
+      ],
+      "physical_configuration": "Икарус-260 стандартный: три дверных проёма с широкими планетарными створками",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 3 первичных фото: совпадают стандартный несочленённый кузов/окна, три широких двухстворчатых проёма, внешняя компоновка. Не объединяется с узкими складными дверями или260.06.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-D6A4C586AA70",
+          "path": "normal-source-facts-only/SOVA-C-D6A4C586AA70-photo01.native",
+          "sha256": "943edf235c6aa5d339fc83ac57139dbe695fb8e43845ddb17b8575028590bd0a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-planetarnye-dveri-zhyoltyy-72443",
+          "source_html_sha256": "36fa53dce5dfe98cf8dc47c84f4aca4094797f604d8e1e016f62481cb4172ab5",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-02C7503B28D1",
+          "path": "normal-source-facts-only/SOVA-C-02C7503B28D1-photo01.native",
+          "sha256": "421fa2a0e0419f511fadab54323d1744657a07ccb13b0688ff9cdbef74f498c5",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-planetarnye-dveri-sero-siniy-73138",
+          "source_html_sha256": "44fb77174dec62ff09d47bed2f17716d21f62d9ece6d7d0f9818c78ce694a33c",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-1366DFEFE687",
+          "path": "normal-source-facts-only/SOVA-C-1366DFEFE687-photo01.native",
+          "sha256": "40291557b0c0fa82361441ca2c635955046389bdba2bf5b83b1c20ae2e6b5df1",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-260-planetarnye-dveri-zhyoltyy-82688",
+          "source_html_sha256": "eeac9dc73e4e721ace6be4c69209d37ce7224e7eeef7e8e5d6c824637918eda1",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK280-FOLD-GENERIC",
+      "candidate_ids": [
+        "SOVA-C-3D190F694EDE",
+        "SOVA-C-8A50CD3A3FC8",
+        "SOVA-C-876877D2F313"
+      ],
+      "target_actual_uuids": [
+        "8e3f85c8-43b1-42d1-99de-d9aaa2b6f10a",
+        "eec3691b-f14c-4d42-80c5-e4461d0215f1",
+        "5725ba35-0a47-4382-82d5-ec37fbd60ec2"
+      ],
+      "physical_configuration": "Икарус-280 общий: одна секция сочленения, три оси, четыре узких складных проёма",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 3 первичных фото: совпадают окна двух кузовных секций, одно сочленение, оси и четыре складных дверных проёма. Группа оставлена отдельно от документированного индекса280.33 консервативно.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-3D190F694EDE",
+          "path": "normal-source-facts-only/SOVA-C-3D190F694EDE-photo01.native",
+          "sha256": "08118c5dc84bfa2bac66bbbc3f32b4fdd145c9c0bbd17075603039fb3cac4fff",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-zhyoltyy-80640",
+          "source_html_sha256": "abe7fd73fc5002c702cfc6e812cbe7f6491dfc5791b14494cb8f674896cd5f6e",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-8A50CD3A3FC8",
+          "path": "normal-source-facts-only/SOVA-C-8A50CD3A3FC8-photo01.native",
+          "sha256": "bff0b806450064925b6dea1be1321e6c43e32f121c26d98fdf45c291fbd9d0e8",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-krasno-zhyoltyy-81107",
+          "source_html_sha256": "a69b5e023248ec2b9c889f2e1555f86f211e0793ed954e9e89b99812d0020f80",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-876877D2F313",
+          "path": "normal-source-facts-only/SOVA-C-876877D2F313-photo01.native",
+          "sha256": "42520e7a9e4d5428ca3ba3979e67df6081c5c4007ff3f57085c72ffd4f245fe5",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-belo-siniy-81772",
+          "source_html_sha256": "117456333b9b43f61327bfec75fd4cbf3ae60d7046903de5ff573c2f3f4db776",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK28033-FOLD",
+      "candidate_ids": [
+        "SOVA-C-B5C92857CEF7",
+        "SOVA-C-94770943346E",
+        "SOVA-C-87A24265DB0C",
+        "SOVA-C-7C78D8E89BBF",
+        "SOVA-C-61AA9D74A4F2"
+      ],
+      "target_actual_uuids": [
+        "f2e7dd56-7926-47f1-968a-d83867497c5c",
+        "037ddc2b-b5cb-41f1-bf42-a0e32b04a6bc",
+        "04175db3-ddca-4ab8-9173-d08a4cff019c",
+        "35ae0004-8f5a-40ea-abad-32e6bee6ac0b",
+        "88f5a321-140b-45b4-870d-ff0783bb4bac"
+      ],
+      "physical_configuration": "Икарус-280.33: одна секция сочленения, три оси, четыре узких складных проёма",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 5 первичных фото: совпадают основная наружная схема двух секций/окон, одно сочленение и четыре узких складных проёма. Разная видимость рёбер крыши/решёток не объявлена дополнительным узлом; скрытые механические особенности не утверждаются. Планетарные280.64 отдельны.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-B5C92857CEF7",
+          "path": "normal-source-facts-only/SOVA-C-B5C92857CEF7-photo01.native",
+          "sha256": "f5c9ea90e8a44ef8986844b1fb56987ed9d880e4ba06cb444887627e998a1906",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-28033-krasno-belyy-71145",
+          "source_html_sha256": "005b441673b556ad7ef0a085284811bdf0779168fd0c30f6a7b4462fc283af39",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-94770943346E",
+          "path": "normal-source-facts-only/SOVA-C-94770943346E-photo01.native",
+          "sha256": "15111544891166be87cb2c58b6003da8ca214be68fa8149511c6714f27aa753b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-28033-belo-zelenyy-36521",
+          "source_html_sha256": "24d375bc8d17707fd77ec75c825bdb065ad78b5108b68c169383a3ae5f50fe1e",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-87A24265DB0C",
+          "path": "normal-source-facts-only/SOVA-C-87A24265DB0C-photo01.native",
+          "sha256": "6ee2fb7f6dccd8f4f78301e106bf05753fd1ef982cf708c2ef8ab67bab185059",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-33-115247",
+          "source_html_sha256": "8f4b88583e6295e18cdcd5ad5ef46aa9c87b51e9e1c974e35a087641e9d228e8",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-7C78D8E89BBF",
+          "path": "normal-source-facts-only/SOVA-C-7C78D8E89BBF-photo01.native",
+          "sha256": "90f6d84af37d1860010cc98858fd9828fb3099f09ef8f5e5df773f21fe746859",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-33-115245",
+          "source_html_sha256": "6e1e51890212e26b74199e0b9ad23ef0609acd76bc9a2536cf169d7ad443d454",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-61AA9D74A4F2",
+          "path": "normal-source-facts-only/SOVA-C-61AA9D74A4F2-photo01.native",
+          "sha256": "c61561025ac44652f5201565b156ffbe79a91f05a2c69f6fc93c76e8c0fcef8a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-33-115246",
+          "source_html_sha256": "5d833d10e1774d5308edc635666a5aa1c68d024697f6dcbb6c7f3d8ac8f29de3",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK28064-PLANET",
+      "candidate_ids": [
+        "SOVA-C-1590587D7B82",
+        "SOVA-C-4B058327CE54",
+        "SOVA-C-439CB541FBEF",
+        "SOVA-C-8897F7649077",
+        "SOVA-C-85863167BB35"
+      ],
+      "target_actual_uuids": [
+        "79924262-3762-4f23-8bf3-edeaa99202a9",
+        "ccf93b08-d8e3-4bdf-b420-8e13e9cd1f83",
+        "33bdb310-fcfd-420b-a772-7d2588d527a8",
+        "55d47609-bb96-4ee2-b823-fb7c07ee9501",
+        "c82a0c17-8cf2-4656-a01d-d7941964eb5d"
+      ],
+      "physical_configuration": "Икарус-280.64: одна секция сочленения, три оси, четыре широких планетарных проёма",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 5 первичных фото: совпадают двухсекционная схема/окна, одно сочленение, оси и широкие планетарные дверные проёмы. Отделка, окраска и фактура крыши не обещаются точно; добавленного наружного оборудования не выявлено.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-1590587D7B82",
+          "path": "normal-source-facts-only/SOVA-C-1590587D7B82-photo01.native",
+          "sha256": "a4bf3fcd934baf074c84a81b80ab39b41001c204d05e62e6fd78fa11afabc6cc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-28064-planetarnye-dveri-moskva-13078",
+          "source_html_sha256": "23e1f1c7503f015d95896acd333dc9521f70c7a02405aaae6e01569a8442461c",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-4B058327CE54",
+          "path": "normal-source-facts-only/SOVA-C-4B058327CE54-photo01.native",
+          "sha256": "23a464e9513ca94a157add7cb6e91227e81f9f6c03d8a093e9a7d569b4598fb1",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-28064-planetarnye-dveri-zhyoltyy-81773",
+          "source_html_sha256": "f342a69ee792304fbf808e260a1696e2076de8f80beb9ea00ad6e4ad3b4fdb29",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-439CB541FBEF",
+          "path": "normal-source-facts-only/SOVA-C-439CB541FBEF-photo01.native",
+          "sha256": "9b3ea2943621978907ac6de25deebabb1282fc3d6761d12cdd3c38916ee92c53",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-64-115242",
+          "source_html_sha256": "2a3d4c6e46e234b37fa00a1603161cff83a177d5070cb482bf2922445c6d03bf",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-8897F7649077",
+          "path": "normal-source-facts-only/SOVA-C-8897F7649077-photo01.native",
+          "sha256": "dfa6b776336b76089222a5d70a79f06f10dee42a045416998aec785d4b987251",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-64-115244",
+          "source_html_sha256": "cf07c288826174e9fb436db250106fdf5f95e9b92a996aa5e43ff31bc5dfd2cf",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-85863167BB35",
+          "path": "normal-source-facts-only/SOVA-C-85863167BB35-photo01.native",
+          "sha256": "c3a2cae4ff3bff07490c4b40db7602f6e4aa4093a3e3f1464984c222035990b7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-280-64-115243",
+          "source_html_sha256": "9fe1d467143bd5a43e80154d78f7978ae90b0f382083168503d69ca68e8f7dde",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK25059-COACH",
+      "candidate_ids": [
+        "SOVA-C-81ACC16776C9",
+        "SOVA-C-DCC65384B3E1",
+        "SOVA-C-D5541DF394FC"
+      ],
+      "target_actual_uuids": [
+        "97e64327-c6fd-438e-ae3f-c34eb530fd88",
+        "9950d225-06ca-4d40-b5b4-61212f40d55f",
+        "efa64ba9-02f7-4ad3-856c-0fdc04df437d"
+      ],
+      "physical_configuration": "Икарус-250.59: туристический высокий кузов, передняя и задняя узкие двери, штатные крышевые корпуса",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL все 3 первичных фото: совпадают высокий туристический кузов/окна, передняя и задняя двери, багажные панели, четыре круглых передних фонаря и крышевая компоновка. Совтрансавто/Интурист — обычные операторские ливреи; печать не обещается.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-81ACC16776C9",
+          "path": "normal-source-facts-only/SOVA-C-81ACC16776C9-photo01.native",
+          "sha256": "70c264c8642fb46a10dd2a9513fa1ff76f09f0896f24bade48375fdd5a2756cd",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-25059-sovtransavto-90056",
+          "source_html_sha256": "1989e128b0d8d642efd9328e4f1f4818fbdc744874288e9e8a1a7cd4ad925f90",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-DCC65384B3E1",
+          "path": "normal-source-facts-only/SOVA-C-DCC65384B3E1-photo01.native",
+          "sha256": "53d9a81861f05d2eb2c4bc9e8c3ce7a8db0965cfffb313d3fba1c311c77a786d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-25059-intourist-89916",
+          "source_html_sha256": "6c07e3c6229e9e4c21be99429d65e11d44ca711c1d14ffc68e9eba6c4cb2a24b",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-D5541DF394FC",
+          "path": "normal-source-facts-only/SOVA-C-D5541DF394FC-photo01.native",
+          "sha256": "1eb9ae49d796c44d22bb1c83ffabb358cb7eafcf9f549b2f45b3c0b2ce900d12",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-25059-siniybelyy-90055",
+          "source_html_sha256": "fcf59ffca30b24b08946857fd974d083a5c30c354926ee71394157ccb6c2ae1a",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK180",
+      "candidate_ids": [
+        "SOVA-C-35E51BC35B60",
+        "SOVA-C-BF1D2992423E"
+      ],
+      "target_actual_uuids": [
+        "860e6b5e-f8ad-4d46-a569-37fd8c5b5c64",
+        "2ddc8c47-638f-4d79-bd0c-f4762f02e9d7"
+      ],
+      "physical_configuration": "Икарус-180: трёхосный сочленённый автобус с наружными опорами над сочленением",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL обе первичные фотографии готовых моделей: совпадают кузовные секции/окна/двери и наружные треугольные опоры над одним сочленением. Полноразмерные фото02 исключены. Цвет/пояс/колёсная отделка не обещаются точно.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-35E51BC35B60",
+          "path": "normal-source-facts-only/SOVA-C-35E51BC35B60-photo01.native",
+          "sha256": "3c25ab990302e4284688633c008b71f42687db37444f9855c3dd09459d7ad5ec",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-180-belo-krasnyy-13074",
+          "source_html_sha256": "883beb141a58d1bae3a95019758c48dc1403a7d79f00ed57d77382af49227a36",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-BF1D2992423E",
+          "path": "normal-source-facts-only/SOVA-C-BF1D2992423E-photo01.native",
+          "sha256": "2a705bfe0d45e9fe19e27b956896c1838b233c4534b22cec00a025a2cf6f4a2e",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-180-krasno-chernyy-bolgariya-18093",
+          "source_html_sha256": "6b8d76a2bac9aa978d8e3934dcbc82eb3bb3281ae08032120f77135db4f6aa9e",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-IK556",
+      "candidate_ids": [
+        "SOVA-C-2C16CFB96AB0",
+        "SOVA-C-8CEE25E277BB"
+      ],
+      "target_actual_uuids": [
+        "26842801-aa08-4538-aa9f-3d34b232c29d",
+        "791a11c0-4adc-4a28-bb13-401a5c278742"
+      ],
+      "physical_configuration": "Икарус-556: двухосный несочленённый автобус с тремя дверными проёмами",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "FULL обе первичные фотографии: совпадают несочленённый кузов/окна/три проёма, передняя компоновка и штатная крыша. Полноразмерные фото02 исключены; никакого объединения с сочленённым 180.",
+      "FULL_photo_evidence": [
+        {
+          "candidate_id": "SOVA-C-2C16CFB96AB0",
+          "path": "normal-source-facts-only/SOVA-C-2C16CFB96AB0-photo01.native",
+          "sha256": "28373a7ac230e8c04a265a40ae438de9cd477744928c995b910ecf43ececc18a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-556-belo-krasnyy-13073",
+          "source_html_sha256": "67fab78adad7e0fe9c4b02eb389ec8b39e3635b7669c2fc7ece9ef9eaa5e373f",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "candidate_id": "SOVA-C-8CEE25E277BB",
+          "path": "normal-source-facts-only/SOVA-C-8CEE25E277BB-photo01.native",
+          "sha256": "e325d9539dd364aaedfbd3ec9df1bfda43e3755390a24d95a80e5c572a00a340",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_product_url": "https://ritmonexx.ru/product/ikarus-556-serebristo-siniy-vengriya-18092",
+          "source_html_sha256": "5cc648954a40eb7d1e7415516292cbe572f5810066b36b1b761f74b8ad173ca5",
+          "actually_FULL_viewed": true,
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "limits": [
+        "Подтверждена видимая базовая конфигурация; не обещается точная отливка, полиграфия, интерьер или невидимые ракурсы.",
+        "Разные карточки/артикулы/названия не объединяются в одну запись; планируется только общий будущий мастер."
+      ],
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-0D2F0A565BE0",
+      "candidate_ids": [
+        "SOVA-C-0D2F0A565BE0"
+      ],
+      "target_actual_uuids": [
+        "342fbc11-afc2-4892-aa31-70e5956857c9"
+      ],
+      "physical_configuration": "LAZ-699R — ЛАЗ-699Р, автобус, белый/зелёный",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-22634957F681",
+      "candidate_ids": [
+        "SOVA-C-22634957F681"
+      ],
+      "target_actual_uuids": [
+        "e435232b-1914-422c-a8bb-cb4850055fab"
+      ],
+      "physical_configuration": "PAZ-3205 — ПАЗ-3205, автобус, белый/зелёный",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-2F872736FECD",
+      "candidate_ids": [
+        "SOVA-C-2F872736FECD"
+      ],
+      "target_actual_uuids": [
+        "77477ea8-5f58-40e6-963b-dfd8924cca1e"
+      ],
+      "physical_configuration": "PAZ-672M — ПАЗ-672М, милицейский автобус",
+      "status": "CFG_REVIEW_SPECIAL_SERVICE_SEPARATE",
+      "basis": "ROOT сохраняет служебную маркировку отдельной условной группой: обычная цветовая льгота не является приёмкой любого специального служебного исполнения.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-2FFFF8C77C7F",
+      "candidate_ids": [
+        "SOVA-C-2FFFF8C77C7F"
+      ],
+      "target_actual_uuids": [
+        "ed46ca38-a02a-41f5-8bf2-b96ca88e03f9"
+      ],
+      "physical_configuration": "Ikarus-620 — Икарус-620, автобус, красный/жёлтый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-30D9E08C8D05",
+      "candidate_ids": [
+        "SOVA-C-30D9E08C8D05"
+      ],
+      "target_actual_uuids": [
+        "dbcec64b-8a4b-456b-8d50-4edeae0e322b"
+      ],
+      "physical_configuration": "Ikarus-256 — Икарус-256, экскурсионный автобус, красный/белый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-342B67C4DCA9",
+      "candidate_ids": [
+        "SOVA-C-342B67C4DCA9"
+      ],
+      "target_actual_uuids": [
+        "65be1eaa-ab53-45d5-bdce-8a2627a3e774"
+      ],
+      "physical_configuration": "Ikarus-260 — Икарус-260, автобус, белый/красный, широкая средняя полоса",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-41E1E2264026",
+      "candidate_ids": [
+        "SOVA-C-41E1E2264026"
+      ],
+      "target_actual_uuids": [
+        "a47118e9-5f7f-417c-b4da-cfdff524ea0b"
+      ],
+      "physical_configuration": "Magnoliya-5932 — Магнолия-5932, передвижная телевизионная станция",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-49B2CDB387A2",
+      "candidate_ids": [
+        "SOVA-C-49B2CDB387A2"
+      ],
+      "target_actual_uuids": [
+        "1cf8edc8-d233-4d44-9a56-8352b74de573"
+      ],
+      "physical_configuration": "Ikarus-260.06 — Икарус-260.06, укороченный автобус, синий/белый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-4D258EB99A2D",
+      "candidate_ids": [
+        "SOVA-C-4D258EB99A2D"
+      ],
+      "target_actual_uuids": [
+        "3bf5a56c-6fc1-4b34-b184-3c339f03122b"
+      ],
+      "physical_configuration": "YaTB-1 — ЯТБ-1, троллейбус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-5031243E0227",
+      "candidate_ids": [
+        "SOVA-C-5031243E0227"
+      ],
+      "target_actual_uuids": [
+        "8ba474c0-5fcd-4a97-b26b-96d731dc1a69"
+      ],
+      "physical_configuration": "PAZ-672M — ПАЗ-672М, пожарный штабной автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-57C42C5DC23E",
+      "candidate_ids": [
+        "SOVA-C-57C42C5DC23E"
+      ],
+      "target_actual_uuids": [
+        "15d8b70b-2311-463c-bf0a-28cf9c54fb97"
+      ],
+      "physical_configuration": "PAZ-3201 — ПАЗ-3201, полноприводный автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-7477075979E7",
+      "candidate_ids": [
+        "SOVA-C-7477075979E7"
+      ],
+      "target_actual_uuids": [
+        "b3adbc24-0266-4856-919e-b2109f43260f"
+      ],
+      "physical_configuration": "Ikarus-293 — Икарус-293, трёхсекционный автобус, белый/синий",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-7AEF9047B667",
+      "candidate_ids": [
+        "SOVA-C-7AEF9047B667"
+      ],
+      "target_actual_uuids": [
+        "b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd"
+      ],
+      "physical_configuration": "PAZ-672M — ПАЗ-672М, санитарный автобус",
+      "status": "CFG_REVIEW_SPECIAL_SERVICE_SEPARATE",
+      "basis": "ROOT сохраняет служебную маркировку отдельной условной группой: обычная цветовая льгота не является приёмкой любого специального служебного исполнения.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-7D66547A8965",
+      "candidate_ids": [
+        "SOVA-C-7D66547A8965"
+      ],
+      "target_actual_uuids": [
+        "28c4bb42-ab36-4e63-9fb6-01b12356766e"
+      ],
+      "physical_configuration": "LiAZ-677M — ЛиАЗ-677М, автобус технической помощи",
+      "status": "CFG_REVIEW_SPECIAL_SERVICE_SEPARATE",
+      "basis": "ROOT сохраняет служебную маркировку отдельной условной группой: обычная цветовая льгота не является приёмкой любого специального служебного исполнения.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-7F55EBD4C569",
+      "candidate_ids": [
+        "SOVA-C-7F55EBD4C569"
+      ],
+      "target_actual_uuids": [
+        "bf6f1d5b-3cd8-469b-9251-04961b145bde"
+      ],
+      "physical_configuration": "LAZ-4202 — ЛАЗ-4202, автобус, серый/голубой",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-93FD048EDFCA",
+      "candidate_ids": [
+        "SOVA-C-93FD048EDFCA"
+      ],
+      "target_actual_uuids": [
+        "c80255c3-40a7-4cf6-a179-ba175efac24e"
+      ],
+      "physical_configuration": "LiAZ-5256 — ЛиАЗ-5256, городской автобус, белый с оранжевыми полосами",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-DA46848A0C6B",
+      "candidate_ids": [
+        "SOVA-C-DA46848A0C6B"
+      ],
+      "target_actual_uuids": [
+        "13708db5-bcd5-4eac-8681-726f72f38b4a"
+      ],
+      "physical_configuration": "ZiU-10 — ЗиУ-10, сочленённый троллейбус, жёлтый/синий",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-DBE125715B6E",
+      "candidate_ids": [
+        "SOVA-C-DBE125715B6E"
+      ],
+      "target_actual_uuids": [
+        "f22e4be3-c563-46f1-b257-e8aee5245ff5"
+      ],
+      "physical_configuration": "ZiU-9 — ЗиУ-9, троллейбус, розовый",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-E049620B1721",
+      "candidate_ids": [
+        "SOVA-C-E049620B1721"
+      ],
+      "target_actual_uuids": [
+        "31dcc176-917b-49ec-a37d-0fd3b38ae5e2"
+      ],
+      "physical_configuration": "LK-2 — ЛК-2, троллейбус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-E0ACF29C45D7",
+      "candidate_ids": [
+        "SOVA-C-E0ACF29C45D7"
+      ],
+      "target_actual_uuids": [
+        "b95a3122-29af-42e4-a61d-0e6da2790ede"
+      ],
+      "physical_configuration": "KAvZ-3270 — КАвЗ-3270, автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-F117F3F51AE3",
+      "candidate_ids": [
+        "SOVA-C-F117F3F51AE3"
+      ],
+      "target_actual_uuids": [
+        "98b985c4-04c9-4c3d-a40c-0ed9194fbef4"
+      ],
+      "physical_configuration": "PAZ-3742 — ПАЗ-3742, рефрижератор «Продукты»",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-F86E5681CD8D",
+      "candidate_ids": [
+        "SOVA-C-F86E5681CD8D"
+      ],
+      "target_actual_uuids": [
+        "2686f0bf-66d1-464c-a84d-b27fe7ce4f1d"
+      ],
+      "physical_configuration": "LiAZ-677M — ЛиАЗ-677М, автобус «Безопасность движения»",
+      "status": "CFG_REVIEW_SPECIAL_SERVICE_SEPARATE",
+      "basis": "ROOT сохраняет служебную маркировку отдельной условной группой: обычная цветовая льгота не является приёмкой любого специального служебного исполнения.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-F8CC626E1102",
+      "candidate_ids": [
+        "SOVA-C-F8CC626E1102"
+      ],
+      "target_actual_uuids": [
+        "a6283a09-4887-4cfc-b358-021038eb13d8"
+      ],
+      "physical_configuration": "ZIL-158A — ЗИЛ-158А, экскурсионный автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-FBBD8F1A77F5",
+      "candidate_ids": [
+        "SOVA-C-FBBD8F1A77F5"
+      ],
+      "target_actual_uuids": [
+        "81694abf-32cd-40b7-8a66-92fe30bed030"
+      ],
+      "physical_configuration": "KTB-4 — КТБ-4, троллейбус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "SOVA-IMG-SINGLE-FD58B84ABCF5",
+      "candidate_ids": [
+        "SOVA-C-FD58B84ABCF5"
+      ],
+      "target_actual_uuids": [
+        "eb467af1-a573-4a02-afeb-0ccda216c170"
+      ],
+      "physical_configuration": "ZIS-8 — ЗИС-8, автобус",
+      "status": "NEW_IMAGE_PLANNING",
+      "basis": "Отдельная подтверждённая конфигурация; совместимость с другим будущим мастером не доказана в этом конечном проходе.",
+      "new_generation_allowed": false
+    }
+  ],
+  "generation_calls": 0,
+  "new_generation_allowed": false
+}

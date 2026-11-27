@@ -1,0 +1,69 @@
+{
+  "status": "PASS_ACTUAL_TARGET_NO_LOGO_ZERO_ITEMS_ZERO_SERIES",
+  "at_utc": "2026-11-27T21:16:09.002920+00:00",
+  "manufacturer_id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+  "rows": [
+    {
+      "locale": "ru",
+      "manufacturer": {
+        "id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+        "name": "Советский Автобус (СОВА)",
+        "created_at": "2026-11-27T21:15:31.148493Z",
+        "updated_at": "2026-11-27T21:15:31.590542Z",
+        "description": "Торговая марка коллекционных моделей автобусов и троллейбусов «Советский Автобус» (СОВА). В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "Советский Автобус (СОВА)",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T21:16:08.774688+00:00",
+        "http_status": 200,
+        "bytes": 726,
+        "content_type": "application/json",
+        "sha256": "2fc0b487567f802b1cda4ae31a8ba2eaae3bb205b109902d288a4cae1128e704",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/06e08179-3f21-4227-85b6-64bb3c590e08",
+        "locale": "ru"
+      }
+    },
+    {
+      "locale": "en",
+      "manufacturer": {
+        "id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+        "name": "SOVA (Soviet Bus)",
+        "created_at": "2026-11-27T21:15:31.148493Z",
+        "updated_at": "2026-11-27T21:15:31.590542Z",
+        "description": "SOVA (Soviet Bus) is a brand of collectible bus and trolleybus models. This section contains verified models and their variants.",
+        "display_name": "SOVA (Soviet Bus)",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "item_count": 0,
+      "series_count": 0,
+      "anonymous_GET_receipt": {
+        "at_utc": "2026-11-27T21:16:09.002730+00:00",
+        "http_status": 200,
+        "bytes": 510,
+        "content_type": "application/json",
+        "sha256": "17d09a93409eabdb33fd5ee6d7b5d6860989663a595b4eb60902359b23ec3b78",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/06e08179-3f21-4227-85b6-64bb3c590e08",
+        "locale": "en"
+      }
+    }
+  ],
+  "production_mutations": false,
+  "signed_URLs_persisted": false
+}

@@ -1,0 +1,302 @@
+{
+  "schema": "SOVA_SOURCE_AGENT_TARGETED_FUTURE_GROUP_REVIEW_V1",
+  "status": "PASS_BOUNDED_MEMBERSHIP_AND_TWO_BODY_BOUNDARIES_NO_BLOCKERS",
+  "at_utc": "2026-11-27T21:49:59.097058+00:00",
+  "reviewed_group_audit_sha256": "7f5a922e5630b00b50100a7492cb072f92b55e752cb173d8a4f8ee6c2916d347",
+  "sealed74_sha256": "950fa8e721ed5e5be3a0d6891c5cd99b3ccf428bc544baf33be9611ed98bf5e8",
+  "scope": {
+    "all13_group_membership_checked": true,
+    "49member_photo_SHA_rehashed": true,
+    "74_exact_partition_49shared_25singleton": true,
+    "future_slots": 38,
+    "planning_slots": 34,
+    "protected_service_CFG_REVIEW_slots": 4,
+    "source_agent_new_FULL_views_this_review": 4,
+    "all49_personally_FULL_viewed_by_this_independent_reviewer_claimed": false,
+    "previous_source_contact_review_reused": true
+  },
+  "two_personally_FULL_body_boundaries": [
+    {
+      "pair": "Ordinary PAZ672M versus fire command PAZ672M",
+      "finding": "Fire version has two blue beacons, raised white roof apparatus and speaker; protected separate. Plain red passenger bus has ordinary roof. Not paint-only."
+    },
+    {
+      "pair": "Ikarus260 folding versus planetary door groups",
+      "finding": "Four narrow folding leaves versus broad planetary door leaves visible. Two futuregroups correctly separate these body/door configurations."
+    }
+  ],
+  "FULL_photos": [
+    {
+      "path": "normal-source-facts-only/SOVA-C-D2107773DB25-photo01.native",
+      "sha256": "1d0b1f24ea9d456e9f18e1cd213c61feb942ab23f3aa530ef5baab3f6b8ee9b5"
+    },
+    {
+      "path": "normal-source-facts-only/SOVA-C-5031243E0227-photo01.native",
+      "sha256": "bc86e99c562d53b073f80c6963b2a5da64e2aee0d9452cf2eb9225c48612a440"
+    },
+    {
+      "path": "normal-source-facts-only/SOVA-C-768782FCB400-photo01.native",
+      "sha256": "db7a261bb5601588b0dfee11d1f82f78e4bc59408a461cb6cb743f898219854c"
+    },
+    {
+      "path": "normal-source-facts-only/SOVA-C-1366DFEFE687-photo01.native",
+      "sha256": "40291557b0c0fa82361441ca2c635955046389bdba2bf5b83b1c20ae2e6b5df1"
+    }
+  ],
+  "group_member_evidence_rehashed": [
+    {
+      "candidate_id": "SOVA-C-3D6E6EFC4F25",
+      "path": "normal-source-facts-only/SOVA-C-3D6E6EFC4F25-photo01.native",
+      "sha256": "5556cd68e1d439945b9a5b31a49398d82f2ce10bcdc2d50c11424ec7fa6bb9c0"
+    },
+    {
+      "candidate_id": "SOVA-C-B2E3A8596455",
+      "path": "normal-source-facts-only/SOVA-C-B2E3A8596455-photo01.native",
+      "sha256": "04614c623df33acc2ad608a3399aa94ca21dfded4c59c22e4b3559e7b8bd75ec"
+    },
+    {
+      "candidate_id": "SOVA-C-0561D99EA241",
+      "path": "normal-source-facts-only/SOVA-C-0561D99EA241-photo01.native",
+      "sha256": "c750740a9716f50989ba804a562291de502db2b2792c734f265649ec98fb0f08"
+    },
+    {
+      "candidate_id": "SOVA-C-31422B1DFB6E",
+      "path": "normal-source-facts-only/SOVA-C-31422B1DFB6E-photo01.native",
+      "sha256": "2495e17522a827941a54e99f6f5697d50409f79af4a62e96bea511a2ff043ec3"
+    },
+    {
+      "candidate_id": "SOVA-C-D2107773DB25",
+      "path": "normal-source-facts-only/SOVA-C-D2107773DB25-photo01.native",
+      "sha256": "1d0b1f24ea9d456e9f18e1cd213c61feb942ab23f3aa530ef5baab3f6b8ee9b5"
+    },
+    {
+      "candidate_id": "SOVA-C-2457E2ADC385",
+      "path": "normal-source-facts-only/SOVA-C-2457E2ADC385-photo01.native",
+      "sha256": "158fe98ea9ea20327dcc8384423546ad9dc3360e880e91a6e538b678e8c42a1b"
+    },
+    {
+      "candidate_id": "SOVA-C-0774C785D49A",
+      "path": "normal-source-facts-only/SOVA-C-0774C785D49A-photo01.native",
+      "sha256": "c6dc871066b9360a5b31846a73faffcbd6e1862f8f51a16874d0794f7f0fac7b"
+    },
+    {
+      "candidate_id": "SOVA-C-97377618B527",
+      "path": "normal-source-facts-only/SOVA-C-97377618B527-photo01.native",
+      "sha256": "2def06e8683b329b02004a8a4c13e15257b89f0e664ac59ac504bb379f0c97ca"
+    },
+    {
+      "candidate_id": "SOVA-C-77C4F892B886",
+      "path": "normal-source-facts-only/SOVA-C-77C4F892B886-photo01.native",
+      "sha256": "81a73c6e16c3eb2fcb04c7763b9dbc52cbf42d277182d934e64bc260ec5d4e40"
+    },
+    {
+      "candidate_id": "SOVA-C-7C199DEED390",
+      "path": "normal-source-facts-only/SOVA-C-7C199DEED390-photo01.native",
+      "sha256": "6e65945d4df1db8245e26c7c4316db95ac8723e4eb509d1e2ddedccc6c09cbc6"
+    },
+    {
+      "candidate_id": "SOVA-C-E28C19242FEF",
+      "path": "normal-source-facts-only/FOCUSED-900353-photo01.native",
+      "sha256": "79c6627e73ca9a42e23428223bd7fd3f00a60ee6fcf5872c182d2e6ecd6c8ddb"
+    },
+    {
+      "candidate_id": "SOVA-C-A755AF953593",
+      "path": "normal-source-facts-only/SOVA-C-A755AF953593-photo01.native",
+      "sha256": "42b6850067663459966b791aea9905bc89aa2664a06a19cfe5bb4498998f87f9"
+    },
+    {
+      "candidate_id": "SOVA-C-88684F818C19",
+      "path": "normal-source-facts-only/900377-def14-photo01.native",
+      "sha256": "c4f1581b53fd95e9ab0a3fe83dcb8e1ff610f6fd5878adf287a5107cadd4b3d2"
+    },
+    {
+      "candidate_id": "SOVA-C-857BAC355F55",
+      "path": "hold-research/SOVA-C-857BAC355F55-2184c6b-PHOTO01.native",
+      "sha256": "44e558fe5eb87a49581956ebe76b9f9c3d3c83e9517501a9e60b674d0bede436"
+    },
+    {
+      "candidate_id": "SOVA-C-4DE49B5A93EA",
+      "path": "hold-research/SOVA-C-4DE49B5A93EA-6aa6adc-PHOTO01.native",
+      "sha256": "30f59a56f46ff441f566586eb5d391dc44771ecdfcfab3bf7cac0b62b75b92e6"
+    },
+    {
+      "candidate_id": "SOVA-C-F80D356574EA",
+      "path": "hold-research/SOVA-C-F80D356574EA-0e01500-PHOTO01.native",
+      "sha256": "5cb37cbe73244880f0e0c36637a40d351a06a1d75048add80b49cfcf5f47514c"
+    },
+    {
+      "candidate_id": "SOVA-C-DB08982CA20B",
+      "path": "hold-research/SOVA-C-DB08982CA20B-08bab3a-PHOTO01.native",
+      "sha256": "f6c0598c3fd2d01fa329b0e68c29039b3d0df175431ea7011030e6619c188f39"
+    },
+    {
+      "candidate_id": "SOVA-C-B3E9BAE0949A",
+      "path": "normal-source-facts-only/SOVA-C-B3E9BAE0949A-photo01.native",
+      "sha256": "441125750cb5ee57918ee5a87578cc9a7fc2388b864a3b049782204087c3c961"
+    },
+    {
+      "candidate_id": "SOVA-C-731ED0183A9C",
+      "path": "normal-source-facts-only/SOVA-C-731ED0183A9C-photo01.native",
+      "sha256": "b14dcb32049a33460bc6ca1417c90c37943718f72622538a74743e0d7f7c181d"
+    },
+    {
+      "candidate_id": "SOVA-C-709546F8B04E",
+      "path": "normal-source-facts-only/SOVA-C-709546F8B04E-photo01.native",
+      "sha256": "f88c35d5770de152e8a11149ad551b5ce1907073c06eab515566146519a45461"
+    },
+    {
+      "candidate_id": "SOVA-C-5760985B42D1",
+      "path": "normal-source-facts-only/SOVA-C-5760985B42D1-photo01.native",
+      "sha256": "fc9608f4330c9654c5d6233831b9db0cdd21e5e2bacc4515674edc3ea9d4c08d"
+    },
+    {
+      "candidate_id": "SOVA-C-0E87D6F37A4A",
+      "path": "normal-source-facts-only/SOVA-C-0E87D6F37A4A-photo01.native",
+      "sha256": "75dc7cf0e4c55a75380f84730aea97c11c9800bcf60c20ce491b501dbb84f172"
+    },
+    {
+      "candidate_id": "SOVA-C-C467A8300C47",
+      "path": "normal-source-facts-only/SOVA-C-C467A8300C47-photo01.native",
+      "sha256": "05e3348e1351f081244ffa34af35ee36ff62b117f333b39188f88300d4687ddc"
+    },
+    {
+      "candidate_id": "SOVA-C-EA0F9E7FA3F5",
+      "path": "normal-source-facts-only/SOVA-C-EA0F9E7FA3F5-photo01.native",
+      "sha256": "c5a2af62e2e7d3e1c7dac5ff34e86baa19c278d0d77bad48d36c7d2340583eeb"
+    },
+    {
+      "candidate_id": "SOVA-C-768782FCB400",
+      "path": "normal-source-facts-only/SOVA-C-768782FCB400-photo01.native",
+      "sha256": "db7a261bb5601588b0dfee11d1f82f78e4bc59408a461cb6cb743f898219854c"
+    },
+    {
+      "candidate_id": "SOVA-C-7276A67BE8A0",
+      "path": "normal-source-facts-only/SOVA-C-7276A67BE8A0-photo01.native",
+      "sha256": "51062a21a22a61ffa4475a54f611b03453a391ea816475760834e1a98abe2cf7"
+    },
+    {
+      "candidate_id": "SOVA-C-D6A4C586AA70",
+      "path": "normal-source-facts-only/SOVA-C-D6A4C586AA70-photo01.native",
+      "sha256": "943edf235c6aa5d339fc83ac57139dbe695fb8e43845ddb17b8575028590bd0a"
+    },
+    {
+      "candidate_id": "SOVA-C-02C7503B28D1",
+      "path": "normal-source-facts-only/SOVA-C-02C7503B28D1-photo01.native",
+      "sha256": "421fa2a0e0419f511fadab54323d1744657a07ccb13b0688ff9cdbef74f498c5"
+    },
+    {
+      "candidate_id": "SOVA-C-1366DFEFE687",
+      "path": "normal-source-facts-only/SOVA-C-1366DFEFE687-photo01.native",
+      "sha256": "40291557b0c0fa82361441ca2c635955046389bdba2bf5b83b1c20ae2e6b5df1"
+    },
+    {
+      "candidate_id": "SOVA-C-3D190F694EDE",
+      "path": "normal-source-facts-only/SOVA-C-3D190F694EDE-photo01.native",
+      "sha256": "08118c5dc84bfa2bac66bbbc3f32b4fdd145c9c0bbd17075603039fb3cac4fff"
+    },
+    {
+      "candidate_id": "SOVA-C-8A50CD3A3FC8",
+      "path": "normal-source-facts-only/SOVA-C-8A50CD3A3FC8-photo01.native",
+      "sha256": "bff0b806450064925b6dea1be1321e6c43e32f121c26d98fdf45c291fbd9d0e8"
+    },
+    {
+      "candidate_id": "SOVA-C-876877D2F313",
+      "path": "normal-source-facts-only/SOVA-C-876877D2F313-photo01.native",
+      "sha256": "42520e7a9e4d5428ca3ba3979e67df6081c5c4007ff3f57085c72ffd4f245fe5"
+    },
+    {
+      "candidate_id": "SOVA-C-B5C92857CEF7",
+      "path": "normal-source-facts-only/SOVA-C-B5C92857CEF7-photo01.native",
+      "sha256": "f5c9ea90e8a44ef8986844b1fb56987ed9d880e4ba06cb444887627e998a1906"
+    },
+    {
+      "candidate_id": "SOVA-C-94770943346E",
+      "path": "normal-source-facts-only/SOVA-C-94770943346E-photo01.native",
+      "sha256": "15111544891166be87cb2c58b6003da8ca214be68fa8149511c6714f27aa753b"
+    },
+    {
+      "candidate_id": "SOVA-C-87A24265DB0C",
+      "path": "normal-source-facts-only/SOVA-C-87A24265DB0C-photo01.native",
+      "sha256": "6ee2fb7f6dccd8f4f78301e106bf05753fd1ef982cf708c2ef8ab67bab185059"
+    },
+    {
+      "candidate_id": "SOVA-C-7C78D8E89BBF",
+      "path": "normal-source-facts-only/SOVA-C-7C78D8E89BBF-photo01.native",
+      "sha256": "90f6d84af37d1860010cc98858fd9828fb3099f09ef8f5e5df773f21fe746859"
+    },
+    {
+      "candidate_id": "SOVA-C-61AA9D74A4F2",
+      "path": "normal-source-facts-only/SOVA-C-61AA9D74A4F2-photo01.native",
+      "sha256": "c61561025ac44652f5201565b156ffbe79a91f05a2c69f6fc93c76e8c0fcef8a"
+    },
+    {
+      "candidate_id": "SOVA-C-1590587D7B82",
+      "path": "normal-source-facts-only/SOVA-C-1590587D7B82-photo01.native",
+      "sha256": "a4bf3fcd934baf074c84a81b80ab39b41001c204d05e62e6fd78fa11afabc6cc"
+    },
+    {
+      "candidate_id": "SOVA-C-4B058327CE54",
+      "path": "normal-source-facts-only/SOVA-C-4B058327CE54-photo01.native",
+      "sha256": "23a464e9513ca94a157add7cb6e91227e81f9f6c03d8a093e9a7d569b4598fb1"
+    },
+    {
+      "candidate_id": "SOVA-C-439CB541FBEF",
+      "path": "normal-source-facts-only/SOVA-C-439CB541FBEF-photo01.native",
+      "sha256": "9b3ea2943621978907ac6de25deebabb1282fc3d6761d12cdd3c38916ee92c53"
+    },
+    {
+      "candidate_id": "SOVA-C-8897F7649077",
+      "path": "normal-source-facts-only/SOVA-C-8897F7649077-photo01.native",
+      "sha256": "dfa6b776336b76089222a5d70a79f06f10dee42a045416998aec785d4b987251"
+    },
+    {
+      "candidate_id": "SOVA-C-85863167BB35",
+      "path": "normal-source-facts-only/SOVA-C-85863167BB35-photo01.native",
+      "sha256": "c3a2cae4ff3bff07490c4b40db7602f6e4aa4093a3e3f1464984c222035990b7"
+    },
+    {
+      "candidate_id": "SOVA-C-81ACC16776C9",
+      "path": "normal-source-facts-only/SOVA-C-81ACC16776C9-photo01.native",
+      "sha256": "70c264c8642fb46a10dd2a9513fa1ff76f09f0896f24bade48375fdd5a2756cd"
+    },
+    {
+      "candidate_id": "SOVA-C-DCC65384B3E1",
+      "path": "normal-source-facts-only/SOVA-C-DCC65384B3E1-photo01.native",
+      "sha256": "53d9a81861f05d2eb2c4bc9e8c3ce7a8db0965cfffb313d3fba1c311c77a786d"
+    },
+    {
+      "candidate_id": "SOVA-C-D5541DF394FC",
+      "path": "normal-source-facts-only/SOVA-C-D5541DF394FC-photo01.native",
+      "sha256": "1eb9ae49d796c44d22bb1c83ffabb358cb7eafcf9f549b2f45b3c0b2ce900d12"
+    },
+    {
+      "candidate_id": "SOVA-C-35E51BC35B60",
+      "path": "normal-source-facts-only/SOVA-C-35E51BC35B60-photo01.native",
+      "sha256": "3c25ab990302e4284688633c008b71f42687db37444f9855c3dd09459d7ad5ec"
+    },
+    {
+      "candidate_id": "SOVA-C-BF1D2992423E",
+      "path": "normal-source-facts-only/SOVA-C-BF1D2992423E-photo01.native",
+      "sha256": "2a705bfe0d45e9fe19e27b956896c1838b233c4534b22cec00a025a2cf6f4a2e"
+    },
+    {
+      "candidate_id": "SOVA-C-2C16CFB96AB0",
+      "path": "normal-source-facts-only/SOVA-C-2C16CFB96AB0-photo01.native",
+      "sha256": "28373a7ac230e8c04a265a40ae438de9cd477744928c995b910ecf43ececc18a"
+    },
+    {
+      "candidate_id": "SOVA-C-8CEE25E277BB",
+      "path": "normal-source-facts-only/SOVA-C-8CEE25E277BB-photo01.native",
+      "sha256": "e325d9539dd364aaedfbd3ec9df1bfda43e3755390a24d95a80e5c572a00a340"
+    }
+  ],
+  "other_limits": [
+    "Conservative unmerged singletons are not a claim of minimum jobs; no new merge proposed.",
+    "Rear surfaces and hidden equipment of all49members were not independently inspected here.",
+    "No production identity merge, no current asset acceptance, no generation permission follows from future planning.",
+    "Seven full-size source references and five generic placeholders excluded by SHA."
+  ],
+  "production_mutations": 0,
+  "HTTP_requests": 0,
+  "generation_calls": 0
+}

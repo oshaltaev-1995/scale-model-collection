@@ -1,0 +1,36 @@
+{
+  "original_trace_sha256": "b3402095237c2a546a9c3efb32ad3072accca921befc8b5a43a218f7640a00c7",
+  "current_exact_family_sources": 1,
+  "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+  "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+  "registered_original": {
+    "sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+    "byte_size": 996130,
+    "format": "WEBP",
+    "mode": "RGB",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "opaque": true,
+    "lossless": true,
+    "RIFF_chunks": [
+      {
+        "fourcc": "VP8L",
+        "size": 996109
+      }
+    ],
+    "no_EXIF": true,
+    "no_XMP": true
+  },
+  "original_format": "Actual VP8L losslessWebP; never converted toPNG",
+  "root_adopted_bindings": 0,
+  "reason": "Root FULL rejected the steering/passenger-door-side geometry. No old source repair and no format exception.",
+  "historical_proof_hashes": [
+    {
+      "original_file_sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8",
+      "proof_kind": "RETAINED_LEGACY_EXACT_BYTE_SOURCE_SHA_TO_CURRENT_PUBLIC_MEDIA_BINDING",
+      "proof_fields_sha256": "4c885e76cca63f62f0ac424cb3fbdd33a6857fdeff070ee482f6eae22b28a28c"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "SOVA / Советский Автобус 1:43 research candidates",
+  "snapshot_date": "2026-11-20",
+  "research_only": true,
+  "publication_gate": "DO_NOT_IMPORT_OR_PUBLISH",
+  "source_pages": 25,
+  "distinct_source_organizations": 10,
+  "article_observations": 258,
+  "retailer_modifier_observations_excluded": 14,
+  "unique_retailer_modifier_codes": 14,
+  "code_candidates": 82,
+  "review_and_scope_candidates": 73,
+  "hold_candidates": 9,
+  "scope_review_foreign_prototype": 42,
+  "ean13_checksum_valid_candidate_codes": 23,
+  "uncoded_historical_observations": 1,
+  "identity_crosslinks_to_check": 25,
+  "source_independence_note": "Different pages of same retailer and 2019 Ritmonexx ad are not separate independent organizations",
+  "known_incomplete_sources": "Mini-Koleso reports 81 listings over 3 pages but this research covers first sorted snapshots; Ritmonexx archive not fully accessible; no factory catalogue scanned",
+  "safety": "No actual repo or DB inspection, images or imports performed."
+}

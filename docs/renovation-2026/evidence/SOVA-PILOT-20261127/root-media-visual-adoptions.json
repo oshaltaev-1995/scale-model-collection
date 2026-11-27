@@ -1,0 +1,26 @@
+{
+  "schema": "SOVA_ROOT_FINAL_EXISTING_MEDIA_VISUAL_ADOPTIONS_V1",
+  "adoptions": {},
+  "final_media_scope_not_yet_sealed": false,
+  "root_full_review": {
+    "native_original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+    "native_original_format": "lossless WebP VP8L, not converted",
+    "actual_target_photos": [
+      {
+        "path": "normal-source-facts-only/SOVA-C-D2107773DB25-photo01.native",
+        "sha256": "1d0b1f24ea9d456e9f18e1cd213c61feb942ab23f3aa530ef5baab3f6b8ee9b5"
+      },
+      {
+        "path": "normal-source-facts-only/SOVA-C-2457E2ADC385-photo01.native",
+        "sha256": "158fe98ea9ea20327dcc8384423546ad9dc3360e880e91a6e538b678e8c42a1b"
+      }
+    ],
+    "root_personally_viewed_FULL_native_and_both_actual_targets": true,
+    "decision": "REJECT_KNOWN_PAZ672M_DONOR",
+    "reason": "The native shows the steering wheel on the visible passenger-door side. The two actual SOVA miniatures have the expected opposite driver position. This is a material configuration error, not a paint difference. No binding or format exception accepted."
+  },
+  "review_not_adopted": {
+    "PAZ-672M": "Material steering/door-side inconsistency in known retained illustration. Existing published source remains unchanged; no new binding."
+  },
+  "generation_calls": 0
+}

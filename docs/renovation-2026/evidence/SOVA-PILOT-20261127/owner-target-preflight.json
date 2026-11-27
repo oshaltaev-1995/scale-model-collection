@@ -1,0 +1,23 @@
+{
+  "schema": "SOVA_ORDINARY_OWNER_ALL_STATES_PREFLIGHT_V1",
+  "at_utc": "2026-11-27T21:14:22.716437+00:00",
+  "browser": "Chrome3",
+  "actual_ui": true,
+  "manufacturer_searches": [
+    {
+      "q": "СОВА",
+      "count": 0
+    },
+    {
+      "q": "SOVA",
+      "count": 0
+    }
+  ],
+  "series_searches": [
+    {
+      "q": "СОВА",
+      "count": 0
+    }
+  ],
+  "production_mutations": false
+}

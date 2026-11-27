@@ -1,0 +1,11 @@
+{
+  "schema": "SOVA_ROOT_PREWRITE74_FIELDS19_V1",
+  "sealed_sha256": "950fa8e721ed5e5be3a0d6891c5cd99b3ccf428bc544baf33be9611ed98bf5e8",
+  "projection_prewrite_sha256": "c1308f280e681b27aff2d9c422db8fd8d4836c6e4c4ea1f32243d1be7aec2021",
+  "approved_cards": 74,
+  "HOLD": 6,
+  "transcription_support_notes": 2,
+  "brand_NULL_count": 63,
+  "all_article_dates_years_series_issue_NULL": true,
+  "generation_calls": 0
+}

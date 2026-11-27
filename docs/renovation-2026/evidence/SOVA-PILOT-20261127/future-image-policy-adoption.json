@@ -1,0 +1,41 @@
+{
+  "schema": "SOVA_PARENT_FUTURE_IMAGE_PLANNING_POLICY_CAPTURE_V1",
+  "status": "ROOT_EXPLICITLY_ADOPTED_13_ORDINARY_GROUPS_49_MEMBERS_25_SINGLETONS",
+  "at_utc": "2026-11-27T21:53:26.474306+00:00",
+  "source_of_authority": "Parent explicit task message adopting exact13/49+25 and reviewSHA7f5a922e; not an assertion of parent independentFULL inspection of all49.",
+  "adopted_review_sha256": "7f5a922e5630b00b50100a7492cb072f92b55e752cb173d8a4f8ee6c2916d347",
+  "independent_targeted_review_sha256": "f5ade0ef37ac779b175a906ec910988d3e607a7ea1e1b8ebd4aff16023283b22",
+  "counts": {
+    "ordinary_shared_groups": 13,
+    "cards_in_shared_groups": 49,
+    "singleton_cards": 25,
+    "conservative_future_slots": 38,
+    "definite_planning_slots": 34,
+    "special_service_CFG_REVIEW_slots": 4,
+    "shared_master_reduction_vs_one_per_card": 36,
+    "sealed_cohort_cards": 74
+  },
+  "adopted_shared_group_ids": [
+    "SOVA-IMG-LAZ695N",
+    "SOVA-IMG-LAZ695R",
+    "SOVA-IMG-PAZ672M-PLAIN",
+    "SOVA-IMG-LIAZ677M-PLAIN",
+    "SOVA-IMG-MTB82D",
+    "SOVA-IMG-IK260-FOLD",
+    "SOVA-IMG-IK260-PLANET",
+    "SOVA-IMG-IK280-FOLD-GENERIC",
+    "SOVA-IMG-IK28033-FOLD",
+    "SOVA-IMG-IK28064-PLANET",
+    "SOVA-IMG-IK25059-COACH",
+    "SOVA-IMG-IK180",
+    "SOVA-IMG-IK556"
+  ],
+  "policy": [
+    "Ordinary body/paint and ordinary operator/tourist liveries may share one base_vehicle future illustration when the actual visible body configuration is verified.",
+    "N andR; planetary andfolding; standard andsource-specific260.06; articulation andmajor external equipment remain separate.",
+    "Police/medical/safety/techhelp are four separateCFG_REVIEW conditional slots; the ordinarycolourwaiver is not expanded to all specialservice graphics.",
+    "No minimum masters/callcount guarantee; no generation or newimagepublication authorised."
+  ],
+  "new_generation_allowed": false,
+  "production_mutations": false
+}

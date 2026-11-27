@@ -1,0 +1,84 @@
+{
+  "schema": "ELECON_ROOT_FINAL62_SCOPE_ADOPTION_V1",
+  "at_utc": "2026-11-27T11:44:29.565595+00:00",
+  "authority": "Explicit parent/root exact adoption under current user production authorization",
+  "review_source_sha256": "cf5bca65f304b58d3959b361b6f2b9773a806088e8f295ff794ece21871a41c3",
+  "first_batch_sha256": "dff08983699b09f562d3c0cfc224450065bb271fbfeeafe3c37cf66df230afb0",
+  "approved_count": 62,
+  "already_published": 11,
+  "additional_CREATE": 51,
+  "merged_unpublished_proposals": {
+    "ELECON-BASE-KAMAZ54112-TRACTOR": "ELECON-BASE-KAMAZ5410-TRACTOR",
+    "ELECON-BASE-KAMAZ54112-ROADTRAIN-CANVAS": "ELECON-BASE-KAMAZ5410-ROADTRAIN-CANVAS"
+  },
+  "narrowed_public_fields": [
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ54112-ROADTRAIN-CONTAINER",
+      "changed_fields": {
+        "name": {
+          "before": "Elecon (AREK) — KamAZ-54112 container road train",
+          "after": "Elecon (AREK) — KamAZ tractor with container semitrailer"
+        },
+        "display_name_ru": {
+          "before": "КамАЗ-54112 с полуприцепом-контейнеровозом",
+          "after": "КамАЗ с полуприцепом-контейнеровозом"
+        },
+        "display_name_en": {
+          "before": "KamAZ-54112 container road train",
+          "after": "KamAZ tractor with container semitrailer"
+        },
+        "description_ru": {
+          "before": "Модель «Элекон (АРЕК)» в масштабе 1:43: КамАЗ-54112 с полуприцепом-контейнеровозом.",
+          "after": "Модель «Элекон (АРЕК)» в масштабе 1:43: КамАЗ с полуприцепом-контейнеровозом."
+        },
+        "description_en": {
+          "before": "Elecon (AREK) 1:43 scale model of the KamAZ-54112 container road train.",
+          "after": "Elecon (AREK) 1:43 scale model of the KamAZ tractor with container semitrailer."
+        },
+        "prototype_model": {
+          "before": "KamAZ-54112",
+          "after": "KamAZ tractor with container semitrailer"
+        }
+      }
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+      "changed_fields": {
+        "name": {
+          "before": "Elecon (AREK) — KamAZ-55111-01 dump truck with twin spare wheels",
+          "after": "Elecon (AREK) — KamAZ-55111 dump truck with two spare wheels"
+        },
+        "display_name_ru": {
+          "before": "КамАЗ-55111-01, самосвал с двумя запасными колёсами",
+          "after": "КамАЗ-55111, самосвал с двумя запасными колёсами"
+        },
+        "display_name_en": {
+          "before": "KamAZ-55111-01 dump truck with twin spare wheels",
+          "after": "KamAZ-55111 dump truck with two spare wheels"
+        },
+        "description_ru": {
+          "before": "Модель «Элекон (АРЕК)» в масштабе 1:43: КамАЗ-55111-01, самосвал с двумя запасными колёсами.",
+          "after": "Модель «Элекон (АРЕК)» в масштабе 1:43: КамАЗ-55111, самосвал с двумя запасными колёсами."
+        },
+        "description_en": {
+          "before": "Elecon (AREK) 1:43 scale model of the KamAZ-55111-01 dump truck with twin spare wheels.",
+          "after": "Elecon (AREK) 1:43 scale model of the KamAZ-55111 dump truck with two spare wheels."
+        },
+        "prototype_model": {
+          "before": "KamAZ-55111-01",
+          "after": "KamAZ-55111"
+        }
+      }
+    }
+  ],
+  "other_catalogue_fields_unchanged": true,
+  "first11_catalogue_fields_and_UUIDs_unchanged": true,
+  "source_aliases_provenance_only_public_aliases_empty": true,
+  "all_unknown_articles_colours_years_dates_issues_series_null": true,
+  "retained_source_HOLDs": [
+    "HOMERAILWAY89093merchantbundle",
+    "MODELLISIMO127041unconfirmedhighcabtankeridentity",
+    "MODELLISIMO154381unconfirmedmilkroadtrainfactoryidentity"
+  ],
+  "child_authorized_action": "Prepare sealed data only; no production mutation by this script."
+}

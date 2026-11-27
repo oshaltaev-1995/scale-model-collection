@@ -1,0 +1,265 @@
+{
+  "schema": "ELECON_RETAIL_IDENTITY_CONFLICT_REVIEW_V1",
+  "at_utc": "2026-11-27T11:10:21.936446+00:00",
+  "status": "FACTUAL_REVIEW_RECOMMENDATIONS_PENDING_ROOT_SCOPE_ADOPTION",
+  "conflicts": [
+    {
+      "key": "EL01002-10",
+      "source_ids": [
+        "RET-027",
+        "RET-028"
+      ],
+      "photographs": [
+        "homerailway-81018-1",
+        "homerailway-80673-1",
+        "homerailway-80673-2"
+      ],
+      "factual_result": "Two-axle KamAZ-4350 covered truck and three-axle KamAZ-5320 covered truck are visibly different configurations. One duplicate retailer code cannot identify both factories.",
+      "recommended_action": "Keep two supported physical base candidates; factory article null for both until actual matched marking proof. Do not guess corrected code.",
+      "photo_evidence": [
+        {
+          "key": "homerailway-81018-1",
+          "sha256": "9368472ba86af9901501b893000a21a7aef484061b2ed2b528629f00011a006b",
+          "url": "https://www.homerailway.com.ua/_sh/810/81018.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-81018-1.native"
+        },
+        {
+          "key": "homerailway-80673-1",
+          "sha256": "99b575672d3d6d1a914bd79def52578d0e407e3e638f23ba759d6b3a4d10207f",
+          "url": "https://www.homerailway.com.ua/_sh/806/80673.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-80673-1.native"
+        },
+        {
+          "key": "homerailway-80673-2",
+          "sha256": "46c3ce07e832f196b70b778a4f6e204b57768e91a29240ee9d9fbe71d01f09e7",
+          "url": "https://www.homerailway.com.ua/_sh/806/80673_1.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-80673-2.native"
+        }
+      ]
+    },
+    {
+      "key": "EL01019 / elecon_01019-02",
+      "source_ids": [
+        "RET-030",
+        "RET-079"
+      ],
+      "photographs": [
+        "homerailway-78723-1",
+        "homerailway-78723-2",
+        "mm93-elecon_01034-1",
+        "mm93-elecon_01019-02-1"
+      ],
+      "factual_result": "AP-5 on KamAZ-53213 has powder-system vessels and roof monitor. The suffixed MM93 product is an articulated KamAZ-54112 tractor/canvas semitrailer. These are physically distinct; literal suffix must be preserved.",
+      "recommended_action": "Do not alias/collapse unsuffixed fire-engine code and suffixed road-train code. Both factory article fields remain null without printed or primary evidence.",
+      "photo_evidence": [
+        {
+          "key": "homerailway-78723-1",
+          "sha256": "b7f08da50bddfabd6f250ac3ee0d5bebcaf7a3ec554ffdec8fd755c4d421a6f4",
+          "url": "https://www.homerailway.com.ua/_sh/787/78723.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-78723-1.native"
+        },
+        {
+          "key": "homerailway-78723-2",
+          "sha256": "a55d96b86aa7655ca4afc72b4622d71b7d172580557c57b72068d8eea08ab48f",
+          "url": "https://www.homerailway.com.ua/_sh/787/78723_1.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-78723-2.native"
+        },
+        {
+          "key": "mm93-elecon_01034-1",
+          "sha256": "30e8a1ffd7b09e96777b38b098ed436e9079578346a73bd1044ee819e1c55b4d",
+          "url": "https://mm93.ru/image/cache/data/products/712-600x400.jpg",
+          "path": "retail-facts-only/product-photos/mm93-elecon_01034-1.native"
+        },
+        {
+          "key": "mm93-elecon_01019-02-1",
+          "sha256": "44c1568349b0d93bd040c4e14a3ab43ccdf79adf8ca3b716a3eb5c14b12fdbd9",
+          "url": "https://mm93.ru/image/cache/data/products/14926-600x400.jpg",
+          "path": "retail-facts-only/product-photos/mm93-elecon_01019-02-1.native"
+        }
+      ]
+    },
+    {
+      "key": "EL02006",
+      "source_ids": [
+        "RET-019"
+      ],
+      "photographs": [
+        "homerailway-79012-1",
+        "homerailway-78449-1",
+        "homerailway-78449-2",
+        "mm93-elecon_02008-1"
+      ],
+      "factual_result": "Retail02006 shows canvas-covered ZiL-131. Collector post describes an ATZ-4.9-131 tanker but explicitly doubts code02006 because its box belongs to another ZiL-131 version. Other retail tanker observations use02008.",
+      "recommended_action": "Physical canvas and tanker configurations may be separate base candidates; do not assign02006 to tanker or infer factory02008 solely from seller prefixes.",
+      "photo_evidence": [
+        {
+          "key": "homerailway-79012-1",
+          "sha256": "48129cdfd215a052a7bb969bf45b16f4cf503ea36e99f1dee5fab23c5dee53d7",
+          "url": "https://www.homerailway.com.ua/_sh/790/79012.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-79012-1.native"
+        },
+        {
+          "key": "homerailway-78449-1",
+          "sha256": "6aef5a5ddd0ffc0001fcc4c293ec6121585a791be40f5ff7cfd9bdeffb611e63",
+          "url": "https://www.homerailway.com.ua/_sh/784/78449.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-78449-1.native"
+        },
+        {
+          "key": "homerailway-78449-2",
+          "sha256": "38f0f2b0e1df80df5f39fe12244798c824bddf166f8b5f9e7a7c7de5bdcce423",
+          "url": "https://www.homerailway.com.ua/_sh/784/78449_1.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-78449-2.native"
+        },
+        {
+          "key": "mm93-elecon_02008-1",
+          "sha256": "1d73ad9b52e7ef81c84471eeceff80dd923a58307e0377d53096afc5cbcf85e2",
+          "url": "https://mm93.ru/image/cache/data/products/380-600x400.jpg",
+          "path": "retail-facts-only/product-photos/mm93-elecon_02008-1.native"
+        }
+      ]
+    },
+    {
+      "key": "ELK-*",
+      "archive_source_ids": [
+        "RET-049",
+        "RET-050",
+        "RET-051",
+        "RET-052",
+        "RET-053",
+        "RET-054",
+        "RET-055",
+        "RET-056",
+        "RET-057",
+        "RET-058",
+        "RET-059",
+        "RET-060",
+        "RET-061",
+        "RET-062",
+        "RET-063",
+        "RET-064",
+        "RET-065",
+        "RET-066",
+        "RET-067",
+        "RET-068",
+        "RET-069",
+        "RET-070",
+        "RET-071",
+        "RET-072",
+        "RET-073",
+        "RET-074",
+        "RET-075",
+        "RET-076",
+        "RET-077",
+        "RET-078"
+      ],
+      "current_retail_observations": 82,
+      "factual_result": "ELK is a seller namespace in the captured merchant index and product pages. Multiple ELK records show pure colour/print differences of one physical configuration.",
+      "recommended_action": "Retain exact seller codes and colours as source/specimen observations; never convert ELK to factoryEL or create one base card per ELK.",
+      "photo_evidence": []
+    },
+    {
+      "key": "MODELLISIMO154675/ELK0875",
+      "photographs": [
+        "modellisimo-154675-1"
+      ],
+      "factual_result": "Title says Ural BM-21 5350; actual photo shows a cab-over KamAZ-family multiple rocket launcher, independently comparable with MM93 KamAZ-5350 Grad elecon_01938 photo.",
+      "recommended_action": "Do not invent Ural5350. Resolve to supported KamAZ configuration only after root identity adoption; preserve erroneous raw title.",
+      "photo_evidence": [
+        {
+          "key": "modellisimo-154675-1",
+          "sha256": "621c3a690e4b444bedf1a9bbf8bedeeb15a44d6a6d72c73c6bc9a96c52fcd332",
+          "url": "https://alfamodeli.ru/photo/ELK-0875.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-154675-1.native"
+        }
+      ]
+    },
+    {
+      "key": "MODELLISIMO151477/ELK0663",
+      "photographs": [
+        "modellisimo-151477-1",
+        "modellisimo-151497-1",
+        "modellisimo-154171-1",
+        "modellisimo-154540-1"
+      ],
+      "factual_result": "One title says4325 milk tanker; photos show the same two-axle tanker family that other current merchant rows call5325.",
+      "recommended_action": "No extra4325 factory base from the isolated title; preserve typo/conflict and require corroborated narrow model designation.",
+      "photo_evidence": [
+        {
+          "key": "modellisimo-151477-1",
+          "sha256": "763087525847ffa14b0e1ba7dab3bbc8e42241fbe7e9fafcf674053efaf4d800",
+          "url": "https://alfamodeli.ru/photo/ELK-0663.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-151477-1.native"
+        },
+        {
+          "key": "modellisimo-151497-1",
+          "sha256": "bcc1d346814d03ebb87780eb569b84f260936847ba2e11cb4fd2813937c2c8d5",
+          "url": "https://alfamodeli.ru/photo/ELK-0668.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-151497-1.native"
+        },
+        {
+          "key": "modellisimo-154171-1",
+          "sha256": "b7589bb3f596b34c3ad38566bbc84ff21939d4b9f4bd7b5e2ee4f7a8069a5b06",
+          "url": "https://alfamodeli.ru/photo/ELK-1036.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-154171-1.native"
+        },
+        {
+          "key": "modellisimo-154540-1",
+          "sha256": "d28e31033f9dbc128c413a335a9607b323c8a51ffca9a969ef64006c34a2a97e",
+          "url": "https://alfamodeli.ru/photo/ELK-0774.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-154540-1.native"
+        }
+      ]
+    },
+    {
+      "key": "MODELLISIMO127041/ELK1024",
+      "photographs": [
+        "modellisimo-127041-1"
+      ],
+      "factual_result": "Actual yellow high-cab fuel tanker miniature is visible; caption calls it5511. Exact chassis index and factory execution provenance are not established by the visible photo alone.",
+      "recommended_action": "Hold exact prototype designation/dedicated factory identity for review; do not claim it never existed or silently correct index.",
+      "photo_evidence": [
+        {
+          "key": "modellisimo-127041-1",
+          "sha256": "0a2fd36cac0e402fc5d58840586060c9dc9586be1ffd8149662ca78f0c50f728",
+          "url": "https://alfamodeli.ru/photo/ELK-1024.jpg",
+          "path": "retail-facts-only/product-photos/modellisimo-127041-1.native"
+        }
+      ]
+    },
+    {
+      "key": "HOMERAILWAY81190/01016-00",
+      "photographs": [
+        "homerailway-81190-1"
+      ],
+      "factual_result": "Actual photo is a Master rally truck marked303 while retailer code01016-00 is also used for conventional KamAZ5410 road trains.",
+      "recommended_action": "Do not apply road-train code to rally identity; retain literal seller observation and confirm narrow rally prototype from independent evidence.",
+      "photo_evidence": [
+        {
+          "key": "homerailway-81190-1",
+          "sha256": "4aba3a7c853dec91248f3a4ce47ec44a815441a9baf46df352301cfbfbdfb1c8",
+          "url": "https://www.homerailway.com.ua/_sh/811/81190.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-81190-1.native"
+        }
+      ]
+    },
+    {
+      "key": "HOMERAILWAY89093/43",
+      "photographs": [
+        "homerailway-89093-1"
+      ],
+      "factual_result": "Title offers a three-truck set but first observed photo shows a single UN truck. No dedicated factory box/model number for the combined set has been demonstrated.",
+      "recommended_action": "Treat as merchant bundle evidence; no automatic factory CatalogueItem for this offer or duplicate component cards.",
+      "photo_evidence": [
+        {
+          "key": "homerailway-89093-1",
+          "sha256": "97f03fe3ac41e46b20fd62bb1b5ba09fd62d82cbda2baa1616830c6f34d213e1",
+          "url": "https://www.homerailway.com.ua/_sh/890/89093.jpg",
+          "path": "retail-facts-only/product-photos/homerailway-89093-1.native"
+        }
+      ]
+    }
+  ],
+  "factory_article_proven_count": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

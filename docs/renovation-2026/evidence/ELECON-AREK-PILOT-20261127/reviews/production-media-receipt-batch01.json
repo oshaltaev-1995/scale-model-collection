@@ -1,0 +1,22 @@
+{
+  "schema": "ELECON_ROOT_ACTUAL_OWNER_MEDIA_BATCH01_V1",
+  "at_utc": "2026-11-27T11:43:17.571736+00:00",
+  "status": "PASS_ACTUAL_PUBLISHED_ORIGINAL_SHA_MATCH",
+  "rows": [
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-CANVAS",
+      "target_item_id": "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "source_original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "state": "published",
+      "media_id": "205c890d-714f-5808-ab24-0d957b6a2c9e",
+      "original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "selection_fingerprint": "e40639ddec4b121e76935590f37f2a2efc9b02e66fd5ad5f80e65c0ebcdc649a",
+      "publication_fingerprint": "057e454c3e63fb00d30bafd4df9a9796729c03e2ce69ec9ef6bc25f094a78bda",
+      "actual_owner_original_sha_witness": true
+    }
+  ],
+  "generation_calls": 0,
+  "transformations": []
+}

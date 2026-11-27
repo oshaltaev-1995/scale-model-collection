@@ -1,0 +1,285 @@
+{
+  "schema": "ELECON_AREK_SOURCE_RELATIONAL_XLSX_AUDIT_V1",
+  "at_utc": "2026-11-27T10:57:11.946393+00:00",
+  "source_archive": {
+    "name": "ELECON_AREK_RESEARCH_2026-11-18.zip",
+    "bytes": 39789,
+    "sha256": "ac3cbb399c6b556948b95d168cc98d175c2d4efc7bb9bba3d4cba0dc26b63df5"
+  },
+  "checksums": [
+    {
+      "name": "ELECON_AREK_FAMILIES.csv",
+      "expected_sha256": "0d4b476759851adab769d04491b5fe2a06dd92220fc990f80bc4b4c3dde8c3be",
+      "actual_sha256": "0d4b476759851adab769d04491b5fe2a06dd92220fc990f80bc4b4c3dde8c3be",
+      "passed": true
+    },
+    {
+      "name": "ELECON_AREK_GALLERY_COVERAGE.csv",
+      "expected_sha256": "923ac95f0618757eab37609f3a65eefda65434c35bce194f3fbd6dc4700637ed",
+      "actual_sha256": "923ac95f0618757eab37609f3a65eefda65434c35bce194f3fbd6dc4700637ed",
+      "passed": true
+    },
+    {
+      "name": "ELECON_AREK_RESEARCH_2026-11-18.xlsx",
+      "expected_sha256": "d54a8100819530b5ba72a7af10519a373df58a9f00bc1508a5a7983d568a53e4",
+      "actual_sha256": "d54a8100819530b5ba72a7af10519a373df58a9f00bc1508a5a7983d568a53e4",
+      "passed": true
+    },
+    {
+      "name": "ELECON_AREK_SOURCE_EVIDENCE.csv",
+      "expected_sha256": "f24e0ba1835762443dc03d1e91113ccf702e6db66a6ecc6202ae41f3f9fbd8a0",
+      "actual_sha256": "f24e0ba1835762443dc03d1e91113ccf702e6db66a6ecc6202ae41f3f9fbd8a0",
+      "passed": true
+    },
+    {
+      "name": "ELECON_AREK_SOURCE_REPORT.md",
+      "expected_sha256": "d352b460af8ec101810da2c36c56be552fb4dfd9ad4e69c14289715d6e7dd8fc",
+      "actual_sha256": "d352b460af8ec101810da2c36c56be552fb4dfd9ad4e69c14289715d6e7dd8fc",
+      "passed": true
+    },
+    {
+      "name": "README_FOR_CODEX.md",
+      "expected_sha256": "93c2cc46e9814eff7563a891dcb2678034fb434857e20421bc993ff64714ab7d",
+      "actual_sha256": "93c2cc46e9814eff7563a891dcb2678034fb434857e20421bc993ff64714ab7d",
+      "passed": true
+    },
+    {
+      "name": "harvest_modelecon_for_codex.py",
+      "expected_sha256": "4213fc79caa31b0edf10d827792d085616a7d39bd125ea49dfa75f007c3db8f7",
+      "actual_sha256": "4213fc79caa31b0edf10d827792d085616a7d39bd125ea49dfa75f007c3db8f7",
+      "passed": true
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "ELECON_AREK_FAMILIES.csv",
+      "bytes": 6299,
+      "sha256": "0d4b476759851adab769d04491b5fe2a06dd92220fc990f80bc4b4c3dde8c3be",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "ELECON_AREK_GALLERY_COVERAGE.csv",
+      "bytes": 1941,
+      "sha256": "923ac95f0618757eab37609f3a65eefda65434c35bce194f3fbd6dc4700637ed",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "ELECON_AREK_RESEARCH_2026-11-18.xlsx",
+      "bytes": 26527,
+      "sha256": "d54a8100819530b5ba72a7af10519a373df58a9f00bc1508a5a7983d568a53e4",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "ELECON_AREK_SOURCE_EVIDENCE.csv",
+      "bytes": 40589,
+      "sha256": "f24e0ba1835762443dc03d1e91113ccf702e6db66a6ecc6202ae41f3f9fbd8a0",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "ELECON_AREK_SOURCE_REPORT.md",
+      "bytes": 9047,
+      "sha256": "d352b460af8ec101810da2c36c56be552fb4dfd9ad4e69c14289715d6e7dd8fc",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "README_FOR_CODEX.md",
+      "bytes": 4646,
+      "sha256": "93c2cc46e9814eff7563a891dcb2678034fb434857e20421bc993ff64714ab7d",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 669,
+      "sha256": "66d063160dc6d0dc78ba2d23b3ef067ef6e32d08dad7caf690dbebcd4971c705",
+      "extracted_bytes_equal": true
+    },
+    {
+      "name": "harvest_modelecon_for_codex.py",
+      "bytes": 7636,
+      "sha256": "4213fc79caa31b0edf10d827792d085616a7d39bd125ea49dfa75f007c3db8f7",
+      "extracted_bytes_equal": true
+    }
+  ],
+  "workbook": {
+    "sheet_count": 6,
+    "formula_cells": [],
+    "sheets": {
+      "Обзор": {
+        "rows_excluding_header": 5,
+        "columns": 4
+      },
+      "Индекс КамАЗ": {
+        "rows_excluding_header": 13,
+        "columns": 4
+      },
+      "Списки исполнений": {
+        "rows_excluding_header": 150,
+        "columns": 10
+      },
+      "Исторические семейства": {
+        "rows_excluding_header": 35,
+        "columns": 6
+      },
+      "Конфликты": {
+        "rows_excluding_header": 7,
+        "columns": 5
+      },
+      "Источники": {
+        "rows_excluding_header": 7,
+        "columns": 4
+      }
+    },
+    "exact_csv_projections": {
+      "Списки исполнений": true,
+      "Исторические семейства": true,
+      "Обзор": true,
+      "Индекс КамАЗ": true
+    },
+    "projection_notes": [
+      "Historical XLSX omits the constant action column from CSV.",
+      "Overview is first five gallery rows; KamAZ index is the remaining thirteen. Its explanatory text is a deliberate XLSX presentation, not another count table.",
+      "Conflicts and Sources are workbook-only documentation sheets, fully statically reviewed."
+    ]
+  },
+  "claims": {
+    "source_observations": 150,
+    "unique_source_ids": 150,
+    "coded_observations": 82,
+    "uncoded_gallery_label_types": 68,
+    "historical_families": 35,
+    "gallery_count_rows": 18,
+    "five_top_level_gallery_counts_total": 627,
+    "nested_kamaz_partial_count_sum_not_additive": 412,
+    "counts": {
+      "source_type": {
+        "RETAIL_CATALOG_RECORD": 78,
+        "COLLECTOR_PHYSICAL_SPECIMEN": 4,
+        "PHOTO_GALLERY_TITLE": 68
+      },
+      "article_type": {
+        "RETAILER_REPORTED_EL_CODE": 28,
+        "MM93_STORE_PREFIX_WITH_PRINTED_NUMERIC_CODE": 20,
+        "SELLER_SKU_ELK_NOT_FACTORY": 30,
+        "COLLECTOR_PHYSICAL_SPECIMEN_CODE": 4,
+        "NONE": 68
+      },
+      "identity_status": {
+        "RETAIL_EVIDENCE_ONLY": 78,
+        "COLLECTOR_SPECIMEN_EVIDENCE": 4,
+        "GALLERY_LABEL_NOT_FACTORY_VERIFIED": 68
+      },
+      "production_action": {
+        "DO_NOT_CREATE_WITHOUT_MATCH": 82,
+        "NO_AUTO_CREATE": 68
+      },
+      "source_url": {
+        "https://www.homerailway.com.ua/shop/modeli-avto/1-43/ehlekon": 28,
+        "https://mm93.ru/elecon.html": 20,
+        "https://modellisimo.ru/brendy/elecon/": 30,
+        "https://ukrmodels.org.ua/viewtopic.php?t=370": 4,
+        "https://modelecon.ru/shop/41/?on_page=100": 15,
+        "https://modelecon.ru/shop/33/": 10,
+        "https://modelecon.ru/shop/34/55/": 8,
+        "https://modelecon.ru/shop/36/38/": 4,
+        "https://modelecon.ru/shop/36/72/73/?on_page=100": 6,
+        "https://modelecon.ru/shop/36/82/86/?on_page=100": 25
+      }
+    },
+    "not_a_publishable_sku_count": true
+  },
+  "conflict_groups": [
+    {
+      "key": "EL01002-10",
+      "source_ids": [
+        "RET-027",
+        "RET-028"
+      ],
+      "claim": "One retailer code names incompatible KamAZ-4350 and KamAZ-5320 prototypes.",
+      "action": "HOLD_FACTORY_CODE_AND_IDENTITY_PENDING_INDIVIDUAL_PHOTOS_OR_PACKAGING"
+    },
+    {
+      "key": "EL01019 / EL01019-02",
+      "source_ids": [
+        "RET-030",
+        "RET-079"
+      ],
+      "claim": "Unsuffixed collector AP-5 fire engine versus suffixed retail KamAZ-54112 road train. Suffix may distinguish codes; do not collapse or auto-correct either.",
+      "action": "KEEP_RAW_SEPARATE_EVIDENCE_VERIFY_PRINTED_ARTICLE_AND_PHYSICAL_CONFIGURATION"
+    },
+    {
+      "key": "EL02006",
+      "source_ids": [
+        "RET-019"
+      ],
+      "claim": "Retail canvas-covered ZiL-131; source report notes collector uncertainty whether its box belongs to that specimen.",
+      "action": "HOLD_FACTORY_CODE_UNTIL_MATCHED_PACKAGING_NO_NEVER_MADE_INFERENCE"
+    },
+    {
+      "key": "ELK-*",
+      "source_ids": [
+        "RET-049",
+        "RET-050",
+        "RET-051",
+        "RET-052",
+        "RET-053",
+        "RET-054",
+        "RET-055",
+        "RET-056",
+        "RET-057",
+        "RET-058",
+        "RET-059",
+        "RET-060",
+        "RET-061",
+        "RET-062",
+        "RET-063",
+        "RET-064",
+        "RET-065",
+        "RET-066",
+        "RET-067",
+        "RET-068",
+        "RET-069",
+        "RET-070",
+        "RET-071",
+        "RET-072",
+        "RET-073",
+        "RET-074",
+        "RET-075",
+        "RET-076",
+        "RET-077",
+        "RET-078"
+      ],
+      "claim": "Thirty observations use seller identifiers, not demonstrated factory model numbers.",
+      "action": "RETAIN_SELLER_CROSSWALK_ONLY_FACTORY_ARTICLE_NULL_UNTIL_DIRECT_PROOF"
+    }
+  ],
+  "archive_script": {
+    "name": "harvest_modelecon_for_codex.py",
+    "executed": false,
+    "reviewed_full": true,
+    "limitations": [
+      "MAZ root hardcoded /shop/35/; live sibling audit observed /shop/40/. Original input is preserved.",
+      "Requests on_page=100 but does not follow pagination.",
+      "Sitemap heading/descendant links are not proof of individual product identity.",
+      "Hardcoded historical total 627 alone is not current completeness or factory-SKU validation.",
+      "Two-megabyte read cap has no truncation guard.",
+      "Synthetic self-test is not a real-site harvest."
+    ]
+  },
+  "identity_rules": [
+    "Source observation IDs and gallery URLs are not CatalogueItem identities.",
+    "Dedicated documented model number remains a base Item; article alone never establishes identity.",
+    "Shade, wear, repair and restoration are specimen facts; decorative print does not automatically create a base Item.",
+    "Keep factory execution evidence distinct from factory base-model identity; do not import gallery totals as cards.",
+    "Historical family dates are claims, not verified variant release dates.",
+    "Current owner production authorization overrides historical operational no-permission wording; factual gates remain."
+  ],
+  "initial_disposition": {
+    "publishable_count": "UNDETERMINED_PENDING_LIVE_PROOFS_AND_IDENTITY_RECONCILIATION",
+    "held_explicit_conversion_source_ids": [
+      "GAL-015"
+    ],
+    "gallery_and_historical_lists": "RESEARCH_EVIDENCE_ONLY_NOT_UNRELEASED",
+    "conversion_and_author_projects": "OUTSIDE_AUTOMATIC_FACTORY_BASE_IMPORT"
+  },
+  "status": "PASS_SOURCE_BYTES_AND_DOCUMENTED_PROJECTIONS_ONLY"
+}

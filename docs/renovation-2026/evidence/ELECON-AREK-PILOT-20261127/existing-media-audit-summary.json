@@ -1,0 +1,1075 @@
+{
+  "source_work_sha256": "ab44c34153a90db42ce1155f52e2eb7a96f456f03b1c840caf33be5274238177",
+  "status": "FINITE_FULL_APPROVED_COHORT_VS_KNOWN_FAMILY_NATIVE_POOL_COMPLETE",
+  "approved_cohort_count": 62,
+  "known_primary_family_native_PNGs": 15,
+  "root_adopted_media_targets": 5,
+  "distinct_adopted_native_originals": 5,
+  "image_gap_cards": 57,
+  "known_donor_REVIEW_cards": 1,
+  "no_adequate_known_donor_cards": 56,
+  "coverage_limits": [
+    "Name-family prefilter was run against all2213items/1327primary references from all15current makers; current UUID/retained native SHA provenance checked.",
+    "All62approved base configurations considered against15known native masters in requested KamAZ/AMO-F15/ZiL131/Ural families. No exact MAZ7310 primary-image donor exists in frozen baseline.",
+    "This is a bounded family-based audit, not an exhaustive literal pairwise visual proof of every unrelated1327image against every62target.",
+    "Two additional old UralZIS native masters were provenance-indexed but are outside the modern Ural prototype configurations; not silently substituted.",
+    "Base_vehicle means real prototype body/cab/axles/equipment. Casting, assembly, wear, inaccurate miniature proportions and combined glazing alone did not cause rejection.",
+    "Future image job counts are conservative planning, not a proven minimum or generation-call budget; no new generation approved."
+  ],
+  "rows": [
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5320-FLATBED",
+      "configuration_key": "KAMAZ5320-FLATBED",
+      "prototype_model": "KamAZ-5320",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason_ru": "Root лично принял видимую конфигурацию реального прототипа/base_vehicle; точное исполнение миниатюры, цвет и полиграфия не обещаются.",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "native_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82655-1.native",
+        "sha256": "5e213af38d946f6fa46f97996426c3aaadd6efe8d3ab32a9e021424106c19209",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5320-CANVAS",
+      "configuration_key": "KAMAZ5320-CANVAS",
+      "prototype_model": "KamAZ-5320",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80673-1.native",
+        "sha256": "99b575672d3d6d1a914bd79def52578d0e407e3e638f23ba759d6b3a4d10207f",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53205-CANVAS",
+      "configuration_key": "KAMAZ53205-CANVAS",
+      "prototype_model": "KamAZ-53205",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_01005-1.native",
+        "sha256": "f90036385831bb7125162a4e55da140ea34d963baecb8327f0efa40fe41148e1",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53212-FLATBED",
+      "configuration_key": "KAMAZ53212-FLATBED",
+      "prototype_model": "KamAZ-53212",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевой53212имеет документированную длинную платформу/базу; обычный5320native автоматически не объявляется той же модификацией.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-84815-1.native",
+        "sha256": "bf15515f82f6202add6e4ff30440e683f7325c5ae593f6613d293bdc2f1474f8",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53212-CANVAS",
+      "configuration_key": "KAMAZ53212-CANVAS",
+      "prototype_model": "KamAZ-53212",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82919-1.native",
+        "sha256": "77798df936af8a22b5811ad54380cf112763c8164bc92778c28f0ea612c430b9",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53212-MILK-TANKER",
+      "configuration_key": "KAMAZ53212-MILK-TANKER",
+      "prototype_model": "KamAZ-53212",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный fuel tanker53215 native имеет позднюю кабину/бамперную основную оптику и другую цистерну; это не целевой ранний молоковоз.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78724-1.native",
+        "sha256": "7db4676e9e62d3917bd4adde62907f03a5b60974e8ba18b3c0cd29226a616383",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53212-CHASSIS",
+      "configuration_key": "KAMAZ53212-CHASSIS",
+      "prototype_model": "KamAZ-53212",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные KamAZ native содержат готовый грузовой кузов/седло, не целевое длинное голое шасси.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_01204-1.native",
+        "sha256": "2aaf2d8951972547e99fee09082c59631543668914b0ea974a1456f05914fea8",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5325-FLATBED",
+      "configuration_key": "KAMAZ5325-FLATBED",
+      "prototype_model": "KamAZ-5325",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81020-1.native",
+        "sha256": "92fd766d54e62b269111e91e2a7302dd7111edac5ba4750ccdfe6669b19ece19",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5325-CANVAS",
+      "configuration_key": "KAMAZ5325-CANVAS",
+      "prototype_model": "KamAZ-5325",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80968-1.native",
+        "sha256": "3744d411ba240209e204b7e1d1ff4a59ff377447d2df9fadd5b344b7d0c4538b",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5325-MILK-TANKER",
+      "configuration_key": "KAMAZ5325-MILK-TANKER",
+      "prototype_model": "KamAZ-5325",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/modellisimo-154540-1.native",
+        "sha256": "d28e31033f9dbc128c413a335a9607b323c8a51ffca9a969ef64006c34a2a97e",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4310-FLATBED",
+      "configuration_key": "KAMAZ4310-FLATBED",
+      "prototype_model": "KamAZ-4310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая кабина/привод/грузовая конфигурация не подтверждена подходящим вариантом из четырёх известных KamAZ native; совпадение названия семейства недостаточно.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78719-1.native",
+        "sha256": "30f86a37cfa0d0c3fc8266c13c0468e087fe252f28cd54f8621d13deff428738",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4310-CANVAS",
+      "configuration_key": "KAMAZ4310-CANVAS",
+      "prototype_model": "KamAZ-4310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-83068-1.native",
+        "sha256": "09db7400772bccc7faf1448386716bb1dcf24d9b6c83e7dd4eb3d240e1ed2266",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4310-KUNG",
+      "configuration_key": "KAMAZ4310-KUNG",
+      "prototype_model": "KamAZ-4310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного KamAZ native с требуемой закрытой специальной надстройкой, наружным каркасом, порошковым пожарным оборудованием либо пусковой установкой.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80922-1.native",
+        "sha256": "14b23e09dd4f1ac9ebba627dc3a9a68b517c7ac4ae51f769f69f73dc68c38b25",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ43101-010-CANVAS",
+      "configuration_key": "KAMAZ43101-010-CANVAS",
+      "prototype_model": "KamAZ-43101-010",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82668-1.native",
+        "sha256": "4afe00075b8c3d58a655b7c1d5b9b8fe689b907124417585354b866366ddd646",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ43101-028-CANVAS",
+      "configuration_key": "KAMAZ43101-028-CANVAS",
+      "prototype_model": "KamAZ-43101-028",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78971-1.native",
+        "sha256": "bf973b0b95a343dc2f5084220fe43b2fabb5eb27e5c7d44011ccb46158501e16",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ43105-FLATBED",
+      "configuration_key": "KAMAZ43105-FLATBED",
+      "prototype_model": "KamAZ-43105",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая кабина/привод/грузовая конфигурация не подтверждена подходящим вариантом из четырёх известных KamAZ native; совпадение названия семейства недостаточно.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80923-1.native",
+        "sha256": "a21307c7467e32d0a15b502369d9e6e92f05d05be1d5420ecfd7d131fc7f12ea",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ43105-CANVAS",
+      "configuration_key": "KAMAZ43105-CANVAS",
+      "prototype_model": "KamAZ-43105",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81021-1.native",
+        "sha256": "0a99879af3df0e371e8225ff346773758b662a50cb7445f0af61bc4b19a8c20e",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4326-FLATBED",
+      "configuration_key": "KAMAZ4326-FLATBED",
+      "prototype_model": "KamAZ-4326",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_01028-1.native",
+        "sha256": "b7ea6fd63b830d44548c3f2b51a8b2fa7814a4b2dedaef79d49a5632cca50ca8",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4326-CANVAS",
+      "configuration_key": "KAMAZ4326-CANVAS",
+      "prototype_model": "KamAZ-4326",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-83077-1.native",
+        "sha256": "451d3ba3e275815dcc4f5401435c0be5df60642f2d2df8034bbb68c39c6735b2",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4350-CANVAS",
+      "configuration_key": "KAMAZ4350-CANVAS",
+      "prototype_model": "KamAZ-4350",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, четыре известных KamAZ native — трёхосные с другими грузовыми исполнениями.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81018-1.native",
+        "sha256": "9368472ba86af9901501b893000a21a7aef484061b2ed2b528629f00011a006b",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5350-CANVAS",
+      "configuration_key": "KAMAZ5350-CANVAS",
+      "prototype_model": "KamAZ-5350",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный5320native содержит открытый борт, не тент. Поздний фасад53205 и полноприводные/новые кабины431x/5350не утверждаются по одному семейному имени.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-79010-1.native",
+        "sha256": "937f873c515b340ef21120f9b51a7f0e9797daf82a95f1557a5b57014e3ae395",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5350-GRAD",
+      "configuration_key": "KAMAZ5350-GRAD",
+      "prototype_model": "KamAZ-5350 BM-21 Grad",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного KamAZ native с требуемой закрытой специальной надстройкой, наружным каркасом, порошковым пожарным оборудованием либо пусковой установкой.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_01938-1.native",
+        "sha256": "348083b50a81cd48b83e382da111b5d81b12226bbf933be88ac13f2044728259",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5410-TRACTOR",
+      "configuration_key": "KAMAZ5410-TRACTOR",
+      "prototype_model": "KamAZ-5410",
+      "status": "DONOR_REVIEW_NO_UPLOAD",
+      "reason_ru": "Целевая кабина/привод/грузовая конфигурация не подтверждена подходящим вариантом из четырёх известных KamAZ native; совпадение названия семейства недостаточно.",
+      "source_item_id": "a3df16b6-2ab3-462b-aed7-1895c9fb2ed7",
+      "source_media_id": "1e4495a7-d8fb-509f-b59b-4d33b4a8565d",
+      "native_sha256": "b6d9dfb842fcbdb4014c909eaf38053bd7a9d006f6de421d9f9139ac3a21e3d1",
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78742-1.native",
+        "sha256": "a98c9478649a3f9e77d7a911c857e332d15c28bb9b57f779f56d0c31c9639a3b",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5410-ROADTRAIN-FLATBED",
+      "configuration_key": "KAMAZ5410-ROADTRAIN-FLATBED",
+      "prototype_model": "KamAZ-5410 with OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Четыре известных KamAZ native не содержат полуприцепа; трактор без прицепа не выдаётся за весь автопоезд.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82796-1.native",
+        "sha256": "9ce9055c38212fc9dfebdcd385dc35484a3df4659e13055c389e03f095d8c0ee",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5410-ROADTRAIN-CANVAS",
+      "configuration_key": "KAMAZ5410-ROADTRAIN-CANVAS",
+      "prototype_model": "KamAZ-5410 with OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Четыре известных KamAZ native не содержат полуприцепа; трактор без прицепа не выдаётся за весь автопоезд.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82292-1.native",
+        "sha256": "d6cb28c1c53db0a74e47658f070698b89258ded143871f6936e3f4f9b2e603f2",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ54112-ROADTRAIN-CONTAINER",
+      "configuration_key": "KAMAZ54112-ROADTRAIN-CONTAINER",
+      "prototype_model": "KamAZ tractor with container semitrailer",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Четыре известных KamAZ native не содержат полуприцепа; трактор без прицепа не выдаётся за весь автопоезд.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81188-1.native",
+        "sha256": "b4615da914830991c92dd6be0d02db01304591a3962e29f41d5b77ab77f98a04",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5511-DUMP",
+      "configuration_key": "KAMAZ5511-DUMP",
+      "prototype_model": "KamAZ-5511",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason_ru": "Root лично принял видимую конфигурацию реального прототипа/base_vehicle; точное исполнение миниатюры, цвет и полиграфия не обещаются.",
+      "source_item_id": "cc385c3b-218c-4148-a316-4b54c20b0246",
+      "source_media_id": "3f3f35b8-89cc-5c9e-a066-673cb2f3a98b",
+      "native_sha256": "a02fd8813bdac1dc97d48ee1dab968c188b1cca602738707fff14b9a0a6fe95d",
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82111-1.native",
+        "sha256": "a0178cbdaf92dc775847a5a92b5de11259d39afce30eb8877dea3419fc856bae",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55111-DUMP",
+      "configuration_key": "KAMAZ55111-DUMP",
+      "prototype_model": "KamAZ-55111",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный normal5511 native принят только для generic5511. Остальные target имеют откидной задний борт, высокую кабину, две запаски либо иной сельскохозяйственный кузов; автоматического расширения нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78745-1.native",
+        "sha256": "c38ee84bab1e084bab5c44083f7b22671ea44ed91e6839414146739d38f294ce",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55111-HIGH-CAB-DUMP",
+      "configuration_key": "KAMAZ55111-HIGH-CAB-DUMP",
+      "prototype_model": "KamAZ-55111",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный normal5511 native принят только для generic5511. Остальные target имеют откидной задний борт, высокую кабину, две запаски либо иной сельскохозяйственный кузов; автоматического расширения нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81444-1.native",
+        "sha256": "653a2ab491e4be3ae41527bf99cccc5f38bd79c089858d82844af427af1ff53a",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+      "configuration_key": "KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+      "prototype_model": "KamAZ-55111",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный normal5511 native принят только для generic5511. Остальные target имеют откидной задний борт, высокую кабину, две запаски либо иной сельскохозяйственный кузов; автоматического расширения нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81189-1.native",
+        "sha256": "db4c37a682b91a6cdfe34e7dceccf894e5e206cf3cb79f8b8f27e8a77738ce9a",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55102-AGRICULTURAL-DUMP",
+      "configuration_key": "KAMAZ55102-AGRICULTURAL-DUMP",
+      "prototype_model": "KamAZ-55102",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный normal5511 native принят только для generic5511. Остальные target имеют откидной задний борт, высокую кабину, две запаски либо иной сельскохозяйственный кузов; автоматического расширения нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_01035-1.native",
+        "sha256": "775834afb98b577bb10770b2033f3f5271feb15a7f606a574010d04d5075e359",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ55105-AGRICULTURAL-DUMP",
+      "configuration_key": "KAMAZ55105-AGRICULTURAL-DUMP",
+      "prototype_model": "KamAZ-55105",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известный normal5511 native принят только для generic5511. Остальные target имеют откидной задний борт, высокую кабину, две запаски либо иной сельскохозяйственный кузов; автоматического расширения нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78792-1.native",
+        "sha256": "156320cabb0445b733d9d1ee6f4cf566569ab7960d10948a5469a99a795ef4a7",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4911-RALLY",
+      "configuration_key": "KAMAZ4911-RALLY",
+      "prototype_model": "KamAZ-4911",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные обычные KamAZ native не имеют фактического раллийного кузова/каркаса и требуемого спортивного оборудования.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_10011-1.native",
+        "sha256": "2b48731e2b6aed1985acbe6302bda34e0349af9fc4e6795dd8eb2d0cd27e1661",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4925-RALLY",
+      "configuration_key": "KAMAZ4925-RALLY",
+      "prototype_model": "KamAZ-4925",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные обычные KamAZ native не имеют фактического раллийного кузова/каркаса и требуемого спортивного оборудования.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81190-1.native",
+        "sha256": "4aba3a7c853dec91248f3a4ce47ec44a815441a9baf46df352301cfbfbdfb1c8",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ53213-AP5",
+      "configuration_key": "KAMAZ53213-AP5",
+      "prototype_model": "KamAZ-53213 AP-5",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного KamAZ native с требуемой закрытой специальной надстройкой, наружным каркасом, порошковым пожарным оборудованием либо пусковой установкой.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78723-1.native",
+        "sha256": "b7f08da50bddfabd6f250ac3ee0d5bebcaf7a3ec554ffdec8fd755c4d421a6f4",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-FLATBED",
+      "configuration_key": "URAL4320-FLATBED",
+      "prototype_model": "Ural-4320",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason_ru": "Root лично принял видимую конфигурацию реального прототипа/base_vehicle; точное исполнение миниатюры, цвет и полиграфия не обещаются.",
+      "source_item_id": "0d64fd5a-9c0c-45ec-b5fe-8d7ab5f1b71e",
+      "source_media_id": "ec07ee32-b113-51f6-be4f-d8f662c09cc5",
+      "native_sha256": "96a47caa4086941c7c12893cf4dabd756d7759f93d31dcdfd479d98514217dfa",
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80897-1.native",
+        "sha256": "ff2ebb4c07a3e83221dcefdb0b4afd21050003111b9c98878090b3f3c73196ee",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-CANVAS",
+      "configuration_key": "URAL4320-CANVAS",
+      "prototype_model": "Ural-4320",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Native4320и43202имеют открытый борт. Известный тентованный native зарегистрирован375Д, с иным видимым исполнением тента; точный4320canvasmatch не подтверждён, автоматической подмены нет.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82963-1.native",
+        "sha256": "f1108bc186bd959006d6cd7a92f82b3e6cfb45bd883e218a7f9483223c4869e0",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-KUNG",
+      "configuration_key": "URAL4320-KUNG",
+      "prototype_model": "Ural-4320",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с нужной закрытой надстройкой, пусковой установкой либо самосвальным кузовом; обычный борт не заменяет оборудование.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-87706-1.native",
+        "sha256": "052fb3aee5b765c58ba03f397b518e8bbeabc66db290c195c884eee65e9e7afd",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-GRAD",
+      "configuration_key": "URAL4320-GRAD",
+      "prototype_model": "Ural-4320 BM-21 Grad",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с нужной закрытой надстройкой, пусковой установкой либо самосвальным кузовом; обычный борт не заменяет оборудование.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78476-1.native",
+        "sha256": "43630677fd99e846767651de852ba6995a7501b3e05e34ac23c46a4331cfd5e5",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL43206-FLATBED",
+      "configuration_key": "URAL43206-FLATBED",
+      "prototype_model": "Ural-43206",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, все три известных современных Ural native — трёхосные.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_04005-1.native",
+        "sha256": "8171d55503daba279b3106dad76216c9e646d5116ce398f5ad155982d97dc672",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL43206-CANVAS",
+      "configuration_key": "URAL43206-CANVAS",
+      "prototype_model": "Ural-43206",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Целевая конфигурация двухосная, все три известных современных Ural native — трёхосные.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-84441-1.native",
+        "sha256": "70e2d80592d98d26acceb67c4b1c2664b6dd037ed4f4cb4aa5f61f7e0eb9ab93",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL44202-TRACTOR",
+      "configuration_key": "URAL44202-TRACTOR",
+      "prototype_model": "Ural-44202",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные Ural native имеют грузовую платформу/тент, а не открытое шасси или седельное устройство.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82396-1.native",
+        "sha256": "59e9220439b45555b0a5e73da6b854d19aad4dc2ec7ad4b0e51804ffa9500b06",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL44202-CHASSIS",
+      "configuration_key": "URAL44202-CHASSIS",
+      "prototype_model": "Ural-44202",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные Ural native имеют грузовую платформу/тент, а не открытое шасси или седельное устройство.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_04012-1.native",
+        "sha256": "8594a6318dc4e41c3231653f226cb73fdad0048d5fb784c87555c54a74ed7c9d",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL44202-ROADTRAIN-FLATBED",
+      "configuration_key": "URAL44202-ROADTRAIN-FLATBED",
+      "prototype_model": "Ural-44202 with OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с требуемым тягачом и соответствующим полуприцепом; имеющиеся4320/43202обычные борта и375Дтент не подставляются.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-82512-1.native",
+        "sha256": "0aa481dc8558707443808ec9f9761f5541224d2652cd3f0cae82d8c2e3962992",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL44202-ROADTRAIN-CANVAS",
+      "configuration_key": "URAL44202-ROADTRAIN-CANVAS",
+      "prototype_model": "Ural-44202 with OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с требуемым тягачом и соответствующим полуприцепом; имеющиеся4320/43202обычные борта и375Дтент не подставляются.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_04015-1.native",
+        "sha256": "479c9c177defacc164abb26f437295c25fd09fc3307efd542b964a92da3c07de",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL44202-ROADTRAIN-CONTAINER",
+      "configuration_key": "URAL44202-ROADTRAIN-CONTAINER",
+      "prototype_model": "Ural-44202",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с требуемым тягачом и соответствующим полуприцепом; имеющиеся4320/43202обычные борта и375Дтент не подставляются.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-87707-1.native",
+        "sha256": "ac8fa279072fc5a99db676cb1d59bff4cb81f94b0bbf122a37093a11bfbe83e5",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL5557-AGRICULTURAL-DUMP",
+      "configuration_key": "URAL5557-AGRICULTURAL-DUMP",
+      "prototype_model": "Ural-5557",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с нужной закрытой надстройкой, пусковой установкой либо самосвальным кузовом; обычный борт не заменяет оборудование.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_04031-1.native",
+        "sha256": "2ed8db8c9a1711a74c2c12feaee58b7ad30658bc2711592dba7c794be4376966",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL55571-DUMP",
+      "configuration_key": "URAL55571-DUMP",
+      "prototype_model": "Ural-55571",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного Ural native с нужной закрытой надстройкой, пусковой установкой либо самосвальным кузовом; обычный борт не заменяет оборудование.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80731-1.native",
+        "sha256": "40b8f61a2e12a0bc8256e0739da22fd56345133db079216dcf4adda0dd6296f9",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-FLATBED",
+      "configuration_key": "ZIL131-FLATBED",
+      "prototype_model": "ZIL-131",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Обычный открытый борт: известный грузовой native имеет тент. Другие ZiL131 native — вахтовка, УМП350 и ПНС110; тент не удаляется.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78420-1.native",
+        "sha256": "2cbf7677fff0fc809f02e7a8a3ad5deca4cc60fef12dc03ea9761a4166e06c6c",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-CANVAS",
+      "configuration_key": "ZIL131-CANVAS",
+      "prototype_model": "ZIL-131",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason_ru": "Root лично принял видимую конфигурацию реального прототипа/base_vehicle; точное исполнение миниатюры, цвет и полиграфия не обещаются.",
+      "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "native_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-79012-1.native",
+        "sha256": "48129cdfd215a052a7bb969bf45b16f4cf503ea36e99f1dee5fab23c5dee53d7",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-FUEL-TANKER",
+      "configuration_key": "ZIL131-FUEL-TANKER",
+      "prototype_model": "ZIL-131",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Топливная цистерна не совпадает с известными ZiL131 грузовым тентом, вахтовкой, УМП350 либо прямоугольным насосным кузовом ПНС110.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-88179-1.native",
+        "sha256": "1d298a38ece5e4f596ba2fb45090eff7ed5757394d7bb79454831932cc278f3d",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-FIRE",
+      "configuration_key": "ZIL131-FIRE",
+      "prototype_model": "ZIL-131",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Фактический Elecon пожарный автомобиль имеет удлинённую кабину/верхние лестницы и другую надстройку; известный PNS110 native имеет обычную кабину и иной закрытый насосный кузов.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78746-1.native",
+        "sha256": "cded17d4a62c7b4b2a53ad09374fcb94f55ff045a834906da840022ab2519401",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-MAZ7310-FLATBED",
+      "configuration_key": "MAZ7310-FLATBED",
+      "prototype_model": "MAZ-7310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "В замороженной полной публичной базе не найден ни один MAZ7310 с primary image; подмена на обычный MAZ5432/5433 не выполняется.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-78477-1.native",
+        "sha256": "e9b835825c3ec5dda89d0cb2f42a70bfe57e21834ba8ca65b2de3623bedbc593",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-MAZ7310-AIRPORT-FIRE",
+      "configuration_key": "MAZ7310-AIRPORT-FIRE",
+      "prototype_model": "MAZ-7310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "В замороженной полной публичной базе не найден ни один MAZ7310 с primary image; подмена на обычный MAZ5432/5433 не выполняется.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80675-1.native",
+        "sha256": "e656c6b905abc62d924480da993c9e2c76a68793d67002e7fab123be81ab552f",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ODAZ9370-FLATBED",
+      "configuration_key": "ODAZ9370-FLATBED",
+      "prototype_model": "OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Среди известных15native нет самостоятельных полуприцепов; изображение тягача или грузовика не заменяет отдельный trailer.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_05002-1.native",
+        "sha256": "2ab461b127ef6e767b2ca918efa177a4b2636efb04a27f6f0e8fb98c1bc523db",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-ODAZ9370-CANVAS",
+      "configuration_key": "ODAZ9370-CANVAS",
+      "prototype_model": "OdAZ-9370",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Среди известных15native нет самостоятельных полуприцепов; изображение тягача или грузовика не заменяет отдельный trailer.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-84264-1.native",
+        "sha256": "5bc65734c724b3cf896e40caf1c39fc2a11d1f55641b81ae01028219c0129060",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-CONTAINER-SEMITRAILER",
+      "configuration_key": "CONTAINER-SEMITRAILER",
+      "prototype_model": null,
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Среди известных15native нет самостоятельных полуприцепов; изображение тягача или грузовика не заменяет отдельный trailer.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/mm93-elecon_05001-1.native",
+        "sha256": "b0283b7aedf4d1e65aadf16d1a184771c0722fda838af5ae791ba476c24b8e23",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4310-KUNG-CAB-GUARD",
+      "configuration_key": "KAMAZ4310-KUNG-CAB-GUARD",
+      "prototype_model": "KamAZ-4310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Нет известного KamAZ native с требуемой закрытой специальной надстройкой, наружным каркасом, порошковым пожарным оборудованием либо пусковой установкой.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-80676-1.native",
+        "sha256": "350c0ae4f1570978e101ebd9cc1b109a49525cfe24764961c61b037c284361a6",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ4310-RALLY-BOX",
+      "configuration_key": "KAMAZ4310-RALLY-BOX",
+      "prototype_model": "KamAZ-4310",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные обычные KamAZ native не имеют фактического раллийного кузова/каркаса и требуемого спортивного оборудования.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "retail-facts-only/product-photos/homerailway-81270-1.native",
+        "sha256": "27f8eecd36b350d079e312e359029295aabae220221524c4590c310bc70c6b3c",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-FLATBED",
+      "configuration_key": "AMOF15-FLATBED",
+      "prototype_model": "AMO-F15",
+      "status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason_ru": "Root лично принял видимую конфигурацию реального прототипа/base_vehicle; точное исполнение миниатюры, цвет и полиграфия не обещаются.",
+      "source_item_id": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+      "source_media_id": "0e150a3d-8797-5ca5-8f7b-35e43ef89c36",
+      "native_sha256": "132b0512e37a8484b27a3065172e74b34be370cadeae1b1c9d05748eebfee1c2",
+      "primary_factual_photo": {
+        "path": "gallery-physical-review/native-photos/830501023d0263b2679878de013414a6c041c6e9b9314626e63ba6b31f879a31.jpg",
+        "sha256": "830501023d0263b2679878de013414a6c041c6e9b9314626e63ba6b31f879a31",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-TANKER",
+      "configuration_key": "AMOF15-TANKER",
+      "prototype_model": "AMO-F15",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные AMO-F15 native: обычные бортовые, автобус и низкий цельный санитарный кузов. Целевые цистерна/высокий отдельный фургон на обычном борту имеют другую внешнюю надстройку.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "gallery-physical-review/native-photos/2a17ff66eb5ad13e5a9f5e8f3500dca394a322e60cdb455406ae00fdeefcff31.jpg",
+        "sha256": "2a17ff66eb5ad13e5a9f5e8f3500dca394a322e60cdb455406ae00fdeefcff31",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-VAN",
+      "configuration_key": "AMOF15-VAN",
+      "prototype_model": "AMO-F15",
+      "status": "NO_ADEQUATE_DONOR_CONFIRMED_IN_BOUNDED_KNOWN_POOL",
+      "reason_ru": "Известные AMO-F15 native: обычные бортовые, автобус и низкий цельный санитарный кузов. Целевые цистерна/высокий отдельный фургон на обычном борту имеют другую внешнюю надстройку.",
+      "source_item_id": null,
+      "source_media_id": null,
+      "native_sha256": null,
+      "primary_factual_photo": {
+        "path": "gallery-physical-review/native-photos/514a61c3cdf9c8cfeeaf1e9eef04d56aa166f40725c0ee74db1eb4895cfc7be3.jpg",
+        "sha256": "514a61c3cdf9c8cfeeaf1e9eef04d56aa166f40725c0ee74db1eb4895cfc7be3",
+        "role": "FACTS_ONLY_NOT_ASSET"
+      },
+      "source_factory_article_number": null,
+      "new_generation_allowed": false
+    }
+  ]
+}

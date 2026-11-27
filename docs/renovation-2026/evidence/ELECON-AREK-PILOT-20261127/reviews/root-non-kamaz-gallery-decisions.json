@@ -1,0 +1,1631 @@
+{
+  "schema": "ELECON_AREK_ROOT_NON_KAMAZ_91_ACTUAL_VISUAL_DECISIONS_V1",
+  "at_utc": "2026-11-27T11:24:23.286826+00:00",
+  "status": "ROOT_ADOPTED_SCOPED_BASE_COMPATIBILITY_NOT_BLANKET_FACTORY_EXECUTION_OR_PUBLICATION_APPROVAL",
+  "source_native_index_sha256": "838aa498f390eb67deaf37fc3b882f47b3041a348682f9060460c51c89bddf27",
+  "primary_photos_personally_viewed": 91,
+  "contact_pages": [
+    1,
+    2,
+    3,
+    34,
+    35,
+    36,
+    37
+  ],
+  "full_gallery_photos_also_viewed": [
+    269,
+    270,
+    334,
+    337,
+    403
+  ],
+  "full_retail_photo_also_viewed": "homerailway-87706-1.native",
+  "groups": [
+    {
+      "gallery_ids": [
+        "173",
+        "174",
+        "786",
+        "915",
+        "916"
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Visible three-axle bonneted131 with the same firefighting body, roofladder/monitor. Printed service numbers and locality names do not independently prove dedicated factory releases."
+    },
+    {
+      "gallery_ids": [
+        "268",
+        "418",
+        "488",
+        "789",
+        "790",
+        "791",
+        "792",
+        "793"
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Visible three-axle bonneted131, ordinary cargo sides and rounded-rib canvas. Paint/UN/MChS text and model casting/glazing differences do not create additional base releases. Exact same photo790/793 does not remove either URL."
+    },
+    {
+      "gallery_ids": [
+        "387",
+        "685",
+        "785",
+        "787",
+        "794",
+        "795"
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Open slatted cargo body, three axles. Aeroflot paint/beacon does not establish a separate factorymodelnumber or independently approved special execution."
+    },
+    {
+      "gallery_ids": [
+        "176",
+        "400",
+        "402",
+        "684",
+        "788",
+        "796"
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Visible horizontal tank body with top filling hatch on131. Printed cargo/service wording remains observation metadata, not a claim of separate factory modelnumber."
+    },
+    {
+      "gallery_ids": [
+        "175"
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_CONFIGURATION",
+      "reason": "Visible ZiL131 cab with BM21 launcher; its presence in the generic gallery does not corroborate an Elecon factory launcher release. Ural/KamAZ launcher evidence cannot be transferred to this cab."
+    },
+    {
+      "gallery_ids": [
+        "386",
+        "415",
+        "490"
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Three-axle Ural bonneted canvas cargo configuration; paint/camouflage/UN not separate identities."
+    },
+    {
+      "gallery_ids": [
+        "401"
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Three-axle Ural with open slatted cargo platform."
+    },
+    {
+      "gallery_ids": [
+        "255",
+        "388",
+        "389"
+      ],
+      "configuration_key": "ELECON-BASE-URAL43206-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Two-axle Ural4x4 with canvas covered cargo platform, different chassis from4320."
+    },
+    {
+      "gallery_ids": [
+        "184",
+        "328"
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-BM21",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Ural bonneted three-axle truck with multi-tube launcher; same known historicalfactory configuration, paint ignored."
+    },
+    {
+      "gallery_ids": [
+        "329"
+      ],
+      "configuration_key": "ELECON-BASE-URAL55571-DUMP",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Three-axle Ural with short agricultural tipping body. Distinct from flatbed/canvas."
+    },
+    {
+      "gallery_ids": [
+        "334",
+        "337",
+        "403"
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-KUNG",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Root full-viewed all three1000px gallery natives and current700x467 Homerailway87706. Same high enclosed faceted special-service van, roofrails, forward box and two blue beacons. Named manufacturer currentretail counterpart supports the narrow van configuration; fire/army/road-assist printed labels not separately authenticated factory executions. This supersedes root initial precautionary HOLD on these three observations."
+    },
+    {
+      "gallery_ids": [
+        "185"
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_CONFIGURATION",
+      "reason": "Visible Ural4320 tanker; no independent exact factory configuration counterpart adopted. Factory cargo or another manufacturer tanker is not sufficient evidence. No claim definitely converted."
+    },
+    {
+      "gallery_ids": [
+        "263",
+        "264",
+        "271"
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Four-axle MAZ twin-cab vehicle with open slatted cargo platform; paint ignored."
+    },
+    {
+      "gallery_ids": [
+        "270"
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-AIRPORT-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Root full-view1000x750: twin front cabs, long fire body with paired top hatches and prominent front water monitor/nozzles. Historical factoryAA60 range corroborates this configuration."
+    },
+    {
+      "gallery_ids": [
+        "269"
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_EXECUTION_OR_CONFIGURATION",
+      "reason": "Root full-view1000x750: yellow Aeroflot body has same general toolshape as fire270 but front monitor/nozzles absent. Gallery title calls fuel tanker; no independent factory fuel release corroboration. Could be altered/condition or execution; do not create a new fuel SKU from this photo or repaint."
+    },
+    {
+      "gallery_ids": [
+        "569",
+        "577",
+        "578",
+        "579",
+        "580",
+        "581",
+        "582",
+        "583",
+        "584",
+        "585",
+        "586",
+        "590",
+        "591",
+        "593",
+        "597",
+        "598",
+        "599",
+        "600",
+        "601",
+        "602",
+        "611",
+        "613",
+        "616"
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "Closed/frontcanvas-cab AMOF15 with ordinary open cargo bed. Colours/tyrefinish/chrome/anniversary lettering are source observations, not autonomous factory releases. Actual prototype/configuration separated from casting and specimen-condition differences."
+    },
+    {
+      "gallery_ids": [
+        "587",
+        "588",
+        "589",
+        "592",
+        "604",
+        "606",
+        "607",
+        "608",
+        "609",
+        "610",
+        "615"
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "AMOF15 horizontal small cylindrical tanker with filling hatch. Kerosene/beer/kvass/water/mazut labels not independent factory identities;592 title and visible label differ, both raw facts retained."
+    },
+    {
+      "gallery_ids": [
+        "570",
+        "571",
+        "572",
+        "573",
+        "574",
+        "575",
+        "576",
+        "596",
+        "603",
+        "605",
+        "614"
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "reason": "AMOF15 high enclosed rounded-roof van with upper windows. Postal and medical paint share the visible basicbody; exact factory service/print executions not independently approved."
+    },
+    {
+      "gallery_ids": [
+        "612"
+      ],
+      "configuration_key": null,
+      "status": "EXCLUDE_EXPLICIT_CONVERSION",
+      "reason": "Source title explicitly says conversion; actual specimen has altered open cab. Do not catalogue it as an independently finished factory release."
+    }
+  ],
+  "records": [
+    {
+      "gallery_id": "173",
+      "gallery_url": "https://modelecon.ru/shop/33/173/",
+      "ordinal": 1,
+      "raw_title": "ЗИЛ - 131 \"Казань - 48\"",
+      "native_photo_sha256": "1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "174",
+      "gallery_url": "https://modelecon.ru/shop/33/174/",
+      "ordinal": 2,
+      "raw_title": "ЗИЛ - 131 \"Элекон\" пожарный, \"Москва 21\"",
+      "native_photo_sha256": "b717fb0cd8472470017fae67fcaf612861598648c47ff47839aabad6e7fdbe67",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "175",
+      "gallery_url": "https://modelecon.ru/shop/33/175/",
+      "ordinal": 3,
+      "raw_title": "ЗИЛ - 131 \"Элекон\", \"Град\"",
+      "native_photo_sha256": "63c53bb334f90124c4afbf639f561ca3afdb05862f9438073aac3bb8065a5164",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_CONFIGURATION",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "176",
+      "gallery_url": "https://modelecon.ru/shop/33/176/",
+      "ordinal": 4,
+      "raw_title": "ЗИЛ - 131 \"Элекон\", \"ОГНЕОПАСНО - АЭРОФЛОТ\"",
+      "native_photo_sha256": "0f2582553548a21c7eef4392faa5cfe0730259750ae08f25c67e201cd110b1aa",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "268",
+      "gallery_url": "https://modelecon.ru/shop/33/268/",
+      "ordinal": 5,
+      "raw_title": "ЗИЛ - 131 \"Элекон\" хаки",
+      "native_photo_sha256": "0ebe88f37f2add79c545bfc774b05e65cbcfff96c69d0b9492522c016b6d3473",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "387",
+      "gallery_url": "https://modelecon.ru/shop/33/387/",
+      "ordinal": 6,
+      "raw_title": "ЗИЛ - 131 камуфляж",
+      "native_photo_sha256": "6b66d8d761998269b43a423c38e0b6618f28e579e53931162102850b3dc29c4e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "400",
+      "gallery_url": "https://modelecon.ru/shop/33/400/",
+      "ordinal": 7,
+      "raw_title": "ЗИЛ - 131 \"Лукойл\"",
+      "native_photo_sha256": "39644f43a475dc9313326e7a89040d5f8f421178444e89c94dcd5d7d63cf6099",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "402",
+      "gallery_url": "https://modelecon.ru/shop/33/402/",
+      "ordinal": 8,
+      "raw_title": "ЗИЛ - 131 \"Русская Коллекция\"",
+      "native_photo_sha256": "51f1cdc68d9e56c1fb117176af23351ca1e0cbcc164febad7bc2d9b4bc52bedd",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "418",
+      "gallery_url": "https://modelecon.ru/shop/33/418/",
+      "ordinal": 9,
+      "raw_title": "ЗИЛ - 131 \"UN\"",
+      "native_photo_sha256": "7c4f42542a300414cb272de8cbda262ffadc675604cb5a44554e843313645cd8",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "488",
+      "gallery_url": "https://modelecon.ru/shop/33/488/",
+      "ordinal": 10,
+      "raw_title": "ЗИЛ - 131 \"МЧС РОССИИ\"",
+      "native_photo_sha256": "0ef2af999694ccc191f28c36f81766550fae6e0332d6208f78991326c8cd6f80",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "684",
+      "gallery_url": "https://modelecon.ru/shop/33/684/",
+      "ordinal": 11,
+      "raw_title": "ЗИЛ - 131 \"ОГНОПАСНО\"",
+      "native_photo_sha256": "553e17309fd2531b1440e82da27e76a28eee5edddd05c56b63a129cadbe07152",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "685",
+      "gallery_url": "https://modelecon.ru/shop/33/685/",
+      "ordinal": 12,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "10e7a914ec8ae516a1912836aed7e64ac9dcb1c42ffde47b27fbcdddd2500c8e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "785",
+      "gallery_url": "https://modelecon.ru/shop/33/785/",
+      "ordinal": 13,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "9e9dadc77f62659fa0b0b5a902999f2bc5704bb3c7dc9ac9608451e583bf9791",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "786",
+      "gallery_url": "https://modelecon.ru/shop/33/786/",
+      "ordinal": 14,
+      "raw_title": "ЗИЛ - 131 \"Казань - 48\"",
+      "native_photo_sha256": "177e265142b67a3a72cc79bfc2858dd45eb6e2c13e98e8afc300ac6b1519e48e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "787",
+      "gallery_url": "https://modelecon.ru/shop/33/787/",
+      "ordinal": 15,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "0b9e774986796caa7ac6d15bdc86a79d56b9173bf6daea78ec83f3e403885d69",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "788",
+      "gallery_url": "https://modelecon.ru/shop/33/788/",
+      "ordinal": 16,
+      "raw_title": "ЗИЛ - 131 \"Огнеопасно\"",
+      "native_photo_sha256": "0a25155c1207023a2ccf740ed57671d6c2c906eb5b92da778e838d3b8d0d8ff3",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "789",
+      "gallery_url": "https://modelecon.ru/shop/33/789/",
+      "ordinal": 17,
+      "raw_title": "ЗИЛ - 131 \"UN\"",
+      "native_photo_sha256": "0c9c2ea40d67d3f095e1c4acf9a8f927597dbbcac3a3f21202c2148184d5fc10",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "790",
+      "gallery_url": "https://modelecon.ru/shop/33/790/",
+      "ordinal": 18,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "13a59317fd31e0100ff3fe2d928c7fd34bb9dfcb8b8367a9b4200b875a3ef0b5",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "791",
+      "gallery_url": "https://modelecon.ru/shop/33/791/",
+      "ordinal": 19,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "e5a70f78ae129b7791929bb7dde3e7f0f7943f952ddf4a1def17945eefebd7c4",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "792",
+      "gallery_url": "https://modelecon.ru/shop/33/792/",
+      "ordinal": 20,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "3c1f6e8902769737e143b9f8212d2af8c96079b17731d0d748be1981ce063362",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "793",
+      "gallery_url": "https://modelecon.ru/shop/33/793/",
+      "ordinal": 21,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "13a59317fd31e0100ff3fe2d928c7fd34bb9dfcb8b8367a9b4200b875a3ef0b5",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "794",
+      "gallery_url": "https://modelecon.ru/shop/33/794/",
+      "ordinal": 22,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "da5a9daf18a824792f48c97f1e78f7c43a084a1245543f6cd46ad30fc7564546",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "795",
+      "gallery_url": "https://modelecon.ru/shop/33/795/",
+      "ordinal": 23,
+      "raw_title": "ЗИЛ - 131 \"Элекон\"",
+      "native_photo_sha256": "a72aef7e218e0857893bdc0ccaf3b57b9e14a4fa42b0f70819ea381a30b07805",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "796",
+      "gallery_url": "https://modelecon.ru/shop/33/796/",
+      "ordinal": 24,
+      "raw_title": "ЗИЛ - 131 \"Аэрофлот\"",
+      "native_photo_sha256": "646207fd6b2cdbe8d8c20da61efa8c147f95496c40c996bfda27f2a401762d9b",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "915",
+      "gallery_url": "https://modelecon.ru/shop/33/915/",
+      "ordinal": 25,
+      "raw_title": "ЗИЛ - 131 \"Припять\"",
+      "native_photo_sha256": "90fca7c8c0cd8bfb7d3960a0a28315d94777a56d76723cd5a622b885378c2a09",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "916",
+      "gallery_url": "https://modelecon.ru/shop/33/916/",
+      "ordinal": 26,
+      "raw_title": "ЗИЛ - 131 \"ЧАЭС\"",
+      "native_photo_sha256": "f65070fed41bf39803710336c26bb574989f5b5f2799718dd9c8ac03d592b0ac",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-ZIL131-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "185",
+      "gallery_url": "https://modelecon.ru/shop/34/55/185/",
+      "ordinal": 27,
+      "raw_title": "УРАЛ - 4320 \"ОГНЕОПАСНО\"",
+      "native_photo_sha256": "484c620bdc3ed9e4a2f6c6b4851e639e299c0fb2d89663fd8a647c6f704ed203",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_CONFIGURATION",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "334",
+      "gallery_url": "https://modelecon.ru/shop/34/55/334/",
+      "ordinal": 28,
+      "raw_title": "Урал - 4320 \"Пожарный\"",
+      "native_photo_sha256": "1c82f931fddc48c4c3704f72abb9a134b797a109b5af2a349bc2010c505f14cf",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-KUNG",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "337",
+      "gallery_url": "https://modelecon.ru/shop/34/55/337/",
+      "ordinal": 29,
+      "raw_title": "УРАЛ - 4320 кунг хаки",
+      "native_photo_sha256": "d7800014ed79a3b5441aa26735fc60f7a3ddd9425056e05be3aa82674963ad76",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-KUNG",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "386",
+      "gallery_url": "https://modelecon.ru/shop/34/55/386/",
+      "ordinal": 30,
+      "raw_title": "УРАЛ - 4320 камуфляж",
+      "native_photo_sha256": "20e50e63a7b381ff5952a6d8d5a4bd1780cca7e0e1780c0ea8221678e84d17e2",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "401",
+      "gallery_url": "https://modelecon.ru/shop/34/55/401/",
+      "ordinal": 31,
+      "raw_title": "УРАЛ - 4320",
+      "native_photo_sha256": "f7a6a39492641792c91533e166a25ddb21901faff5cbdbc29ab3163756449e0e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "403",
+      "gallery_url": "https://modelecon.ru/shop/34/55/403/",
+      "ordinal": 32,
+      "raw_title": "УРАЛ - 4320 \"АВАРИЙНАЯ ТЕХПОМОЩЬ\"",
+      "native_photo_sha256": "c8de1d603f0d8bd9cb5fadd3fd3c3e03a722b349fbf801a3b13a88811df141a3",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-KUNG",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "415",
+      "gallery_url": "https://modelecon.ru/shop/34/55/415/",
+      "ordinal": 33,
+      "raw_title": "УРАЛ - 4320 \"UN\"",
+      "native_photo_sha256": "7485c265b553a3d0784c521319fc8b9b4d5071f0c7139fe171911d1dba8fa035",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "490",
+      "gallery_url": "https://modelecon.ru/shop/34/55/490/",
+      "ordinal": 34,
+      "raw_title": "УРАЛ - 4320 зимний камуфляж",
+      "native_photo_sha256": "72e802b9061075a225a175f16077455df285749d9ab5cb6f675f16182c9f2050",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "255",
+      "gallery_url": "https://modelecon.ru/shop/34/56/255/",
+      "ordinal": 35,
+      "raw_title": "УРАЛ - 43206 \"Элекон\"",
+      "native_photo_sha256": "93f6e434e5e474ce141b957b839102f7a0665c5c408199a5dfcc44426622fb45",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL43206-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "388",
+      "gallery_url": "https://modelecon.ru/shop/34/56/388/",
+      "ordinal": 36,
+      "raw_title": "УРАЛ - 43206 камуфляж",
+      "native_photo_sha256": "ff38c88f6c703e98b3bca158f0086c1cbc0bd606db8004659c33f2faeccd9f1b",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL43206-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "389",
+      "gallery_url": "https://modelecon.ru/shop/34/56/389/",
+      "ordinal": 37,
+      "raw_title": "УРАЛ - 43206 камуфляж",
+      "native_photo_sha256": "428a9d588ef0de589e2cb4c8ecd1ce2541c59f97cbb6ab55afaee3ef8c4e8329",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL43206-CANVAS",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "184",
+      "gallery_url": "https://modelecon.ru/shop/34/58/184/",
+      "ordinal": 38,
+      "raw_title": "УРАЛ - БМ - 21 \"ГРАД\" бежевый",
+      "native_photo_sha256": "41f0fe6e1edd3ac69cbb2f3c239d40e927db94c345d1da23ad3290e7fab0c362",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-BM21",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "328",
+      "gallery_url": "https://modelecon.ru/shop/34/58/328/",
+      "ordinal": 39,
+      "raw_title": "УРАЛ - БМ - 21 \"ГРАД\" хаки",
+      "native_photo_sha256": "860723cda5513d0ee648479f00d616ba25b29af547a23962643276267443be20",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL4320-BM21",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "329",
+      "gallery_url": "https://modelecon.ru/shop/34/69/329/",
+      "ordinal": 40,
+      "raw_title": "УРАЛ - 55571",
+      "native_photo_sha256": "4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-URAL55571-DUMP",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "263",
+      "gallery_url": "https://modelecon.ru/shop/40/263/",
+      "ordinal": 534,
+      "raw_title": "МАЗ - 7310 \"Элекон\" камуфляж",
+      "native_photo_sha256": "c9f20bd4b8c32de1e3fec21e4e2a1904077c9fc4a421936d941a8e4ca1cd976b",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "264",
+      "gallery_url": "https://modelecon.ru/shop/40/264/",
+      "ordinal": 535,
+      "raw_title": "МАЗ - 7310 \"Элекон\" хаки",
+      "native_photo_sha256": "6bfa3014c083b6ab3a6a6666f787254381f91ef7634ce05b5c7001c284dafe0c",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "269",
+      "gallery_url": "https://modelecon.ru/shop/40/269/",
+      "ordinal": 536,
+      "raw_title": "МАЗ - 7310 \"Элекон\" топливозаправщик \"Аэрофлот\"",
+      "native_photo_sha256": "f111b7f38f242dd0474267c86985a4eb9baea71b43d59ba54ae62b28ac8480e3",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": null,
+      "status": "HOLD_FACTORY_EXECUTION_OR_CONFIGURATION",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "270",
+      "gallery_url": "https://modelecon.ru/shop/40/270/",
+      "ordinal": 537,
+      "raw_title": "МАЗ - 7310 \"Элекон\" пожарный",
+      "native_photo_sha256": "69c3e4d16366c9f9c0c63d13cff57aa5c208dfda6016a26e6b77b64cfb56b7bc",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-AIRPORT-FIRE",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "271",
+      "gallery_url": "https://modelecon.ru/shop/40/271/",
+      "ordinal": 538,
+      "raw_title": "МАЗ - 7310 \"Элекон\"",
+      "native_photo_sha256": "5ba3ff36585f9318436b88dd7c4689cdf1e72710f4cc5a25e023139f5bc3293a",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-MAZ7310-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "569",
+      "gallery_url": "https://modelecon.ru/shop/41/569/",
+      "ordinal": 539,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "830501023d0263b2679878de013414a6c041c6e9b9314626e63ba6b31f879a31",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "570",
+      "gallery_url": "https://modelecon.ru/shop/41/570/",
+      "ordinal": 540,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "514a61c3cdf9c8cfeeaf1e9eef04d56aa166f40725c0ee74db1eb4895cfc7be3",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "571",
+      "gallery_url": "https://modelecon.ru/shop/41/571/",
+      "ordinal": 541,
+      "raw_title": "АМО - Ф15 \"Санитарный\" хаки",
+      "native_photo_sha256": "0fd734c53e3ccad7ba6bbec661ecb1334c4a1e390ce7de9c376f4159f8ca64f3",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "572",
+      "gallery_url": "https://modelecon.ru/shop/41/572/",
+      "ordinal": 542,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "1bcb73cc248b3da3c6ac0d74a74bd7ebb58deef22bd789f55e531c0e5e063a13",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "573",
+      "gallery_url": "https://modelecon.ru/shop/41/573/",
+      "ordinal": 543,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "0113686485c5a4929123125ca788b2667651c7f31a02f396742f78f6c243f41a",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "574",
+      "gallery_url": "https://modelecon.ru/shop/41/574/",
+      "ordinal": 544,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "86df0d67756ee25952a236c53162e91150e2c57f3f0f827a8cf6c353e121d464",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "575",
+      "gallery_url": "https://modelecon.ru/shop/41/575/",
+      "ordinal": 545,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "ab33e2181c5c07a6a26f9ff8d59eda11442f5c1f14c21bbeaf379bb5f940a101",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "576",
+      "gallery_url": "https://modelecon.ru/shop/41/576/",
+      "ordinal": 546,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "650d4ede29541d4ebbc980566c08b0e1f588488871889c32bf67881f893762ff",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "577",
+      "gallery_url": "https://modelecon.ru/shop/41/577/",
+      "ordinal": 547,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "511250875be23044ec139d20e723565127f71e29d422cac75f2443186ad185f5",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "578",
+      "gallery_url": "https://modelecon.ru/shop/41/578/",
+      "ordinal": 548,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "6741a1be0a066a0928ea61746e6b41523fac2aaf89eb4fae28119e4a6238a0ae",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "579",
+      "gallery_url": "https://modelecon.ru/shop/41/579/",
+      "ordinal": 549,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "e33ae1a14bd174d6099a27604f0a6b2a364b5a88e8b28c1e7fa67fa8f3e8cd74",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "580",
+      "gallery_url": "https://modelecon.ru/shop/41/580/",
+      "ordinal": 550,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "04911b83102bd88db516841f40251e6f19fd26fd5c03e2faf535aa321402b5f9",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "581",
+      "gallery_url": "https://modelecon.ru/shop/41/581/",
+      "ordinal": 551,
+      "raw_title": "АМО - Ф15 \"1Й АМО\"",
+      "native_photo_sha256": "f937b474c67ee0e894706a040c5aca27e7dd07b8b7256eb7976ffef95c8179bf",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "582",
+      "gallery_url": "https://modelecon.ru/shop/41/582/",
+      "ordinal": 552,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "6cd6d6f679079acd0781497dc2b64023725d54fa3594e8087fca85855a21f644",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "583",
+      "gallery_url": "https://modelecon.ru/shop/41/583/",
+      "ordinal": 553,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "53d5a2d9c6691ae721615c65d524df9d8e34b838ee2fb5428d2b6975aa270912",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "584",
+      "gallery_url": "https://modelecon.ru/shop/41/584/",
+      "ordinal": 554,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "9a701048a21dfa44e6d5d77a9acb76f8b7313e0e6752d750bee60eb6b491d5a0",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "585",
+      "gallery_url": "https://modelecon.ru/shop/41/585/",
+      "ordinal": 555,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "eaaa1ec1f0f83dee303032d124b2c93589348610ee8150acf1631e3278ddd0f1",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "586",
+      "gallery_url": "https://modelecon.ru/shop/41/586/",
+      "ordinal": 556,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "a04cf5852a3c3ad5127a91fe5773e7e0774a954a07c2552fac4d4fb5501df676",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "587",
+      "gallery_url": "https://modelecon.ru/shop/41/587/",
+      "ordinal": 557,
+      "raw_title": "АМО - Ф15 \"Керосин\"",
+      "native_photo_sha256": "2a17ff66eb5ad13e5a9f5e8f3500dca394a322e60cdb455406ae00fdeefcff31",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "588",
+      "gallery_url": "https://modelecon.ru/shop/41/588/",
+      "ordinal": 558,
+      "raw_title": "АМО - Ф15 \"Керосин\"",
+      "native_photo_sha256": "bce3957656b5818fa5c1fac90f642e513cf253acbcb2757ba8d92161a18e2894",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "589",
+      "gallery_url": "https://modelecon.ru/shop/41/589/",
+      "ordinal": 559,
+      "raw_title": "АМО - Ф15 \"Керосин\"",
+      "native_photo_sha256": "f78e3935ead1278c07d1317e73047b030e883cc3aed3390c0fc21af095841f85",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "590",
+      "gallery_url": "https://modelecon.ru/shop/41/590/",
+      "ordinal": 560,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "7e2db4a1f354b7ee8c107a8c05795e4c54a3b5966bd1f2ebdadfbd4376bdd9cd",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "591",
+      "gallery_url": "https://modelecon.ru/shop/41/591/",
+      "ordinal": 561,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "8162d8359f7ec1236dbffb3bf9451da156e40a15dbfc2245aa4cf1d47872bc95",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "592",
+      "gallery_url": "https://modelecon.ru/shop/41/592/",
+      "ordinal": 562,
+      "raw_title": "АМО - Ф15 \"КВАС\"",
+      "native_photo_sha256": "6d0a86ff109f226a1e9605c51ad80cca93911b8ffd7fbb1cf447873ba1d74a34",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "593",
+      "gallery_url": "https://modelecon.ru/shop/41/593/",
+      "ordinal": 563,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "6b584fd79df21b5481dc5d1936d527640055987ab27d8b3df2d83583e5ba7c1a",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "596",
+      "gallery_url": "https://modelecon.ru/shop/41/596/",
+      "ordinal": 564,
+      "raw_title": "АМО - Ф15 \"Санитарный\"",
+      "native_photo_sha256": "46c6813c57ccb2565f7e468714cbf90aabd5fc97b5b71be0d95a9cb5bae799b0",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "597",
+      "gallery_url": "https://modelecon.ru/shop/41/597/",
+      "ordinal": 565,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "580ed7d84cea81fdb55c79b88f53065e33c9a715abeb2d2f43f6ac30ea308105",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "598",
+      "gallery_url": "https://modelecon.ru/shop/41/598/",
+      "ordinal": 566,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "b91bae2b6177d300019d1fd2ac9658e01fa6ebe22257e526c099eaa85f0a9abe",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "599",
+      "gallery_url": "https://modelecon.ru/shop/41/599/",
+      "ordinal": 567,
+      "raw_title": "АМО - Ф15 \"Элекон\"",
+      "native_photo_sha256": "e7f0c1a434a2f71e3940881d75c0aa90e53edb71b0505316072d91a7a2a88be9",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "600",
+      "gallery_url": "https://modelecon.ru/shop/41/600/",
+      "ordinal": 568,
+      "raw_title": "АМО - Ф15  \"АМО - 100 ЛЕТ\"",
+      "native_photo_sha256": "7690df390b32ad8a55ad4ba7601e629facfe11feb127f3cc12b0e034e92628ea",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "601",
+      "gallery_url": "https://modelecon.ru/shop/41/601/",
+      "ordinal": 569,
+      "raw_title": "АМО - Ф15 \"АМО - 100 ЛЕТ\"",
+      "native_photo_sha256": "2ead7d1ba982daf088e6d6300a6a9a66cc97e46445b2eb81977b4fac8e8a943e",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "602",
+      "gallery_url": "https://modelecon.ru/shop/41/602/",
+      "ordinal": 570,
+      "raw_title": "АМО - Ф15 \"1Й АМО\"",
+      "native_photo_sha256": "e816dee46d7c4edc773487441faa2f9f9d144812fa8275d814e9e45679ecd559",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "603",
+      "gallery_url": "https://modelecon.ru/shop/41/603/",
+      "ordinal": 571,
+      "raw_title": "АМО - Ф15 \"Санитарный\"",
+      "native_photo_sha256": "ef64a1d745eec22f86f9a8608cd00535c3adcf3a04b1ef65bf3deb59f426e221",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "604",
+      "gallery_url": "https://modelecon.ru/shop/41/604/",
+      "ordinal": 572,
+      "raw_title": "АМО - Ф15 \"КВАС\"",
+      "native_photo_sha256": "04a25a9f3456f4ca2b81be7af36cc9d2099064d6b8e08b0abaf70c005c9a9a72",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "605",
+      "gallery_url": "https://modelecon.ru/shop/41/605/",
+      "ordinal": 573,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "daa9c1ee94a4b3f779811021b85326327315d87dc020f2062844ab13b8a76f1f",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "606",
+      "gallery_url": "https://modelecon.ru/shop/41/606/",
+      "ordinal": 574,
+      "raw_title": "АМО - Ф15 \"БЕНЗИН\"",
+      "native_photo_sha256": "4e010c7e3a3d87989ba05a28960aae4c534318f36ff48ba649f7307fb131330f",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "607",
+      "gallery_url": "https://modelecon.ru/shop/41/607/",
+      "ordinal": 575,
+      "raw_title": "АМО - Ф15 \"РЫБА\"",
+      "native_photo_sha256": "ca3edd53a2c2c52f1e26f84783ee3d6f9ddf4f9a9b050bb5881fdf6637a19f80",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "608",
+      "gallery_url": "https://modelecon.ru/shop/41/608/",
+      "ordinal": 576,
+      "raw_title": "АМО - Ф15 \"КЕРОСИН\"",
+      "native_photo_sha256": "0915845f154d453725503f861f544dc781ec1f082e10695e32e3e571504ebd2f",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "609",
+      "gallery_url": "https://modelecon.ru/shop/41/609/",
+      "ordinal": 577,
+      "raw_title": "АМО - Ф15 \"МАЗУТ\"",
+      "native_photo_sha256": "b7c7b4be48549614b7215a3c2dfe2afd0d54b4eb825e13b53937b7108103162b",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "610",
+      "gallery_url": "https://modelecon.ru/shop/41/610/",
+      "ordinal": 578,
+      "raw_title": "АМО - Ф15 \"ВОДА\"",
+      "native_photo_sha256": "a4b21cdc9654cb78b7a0802708f05ad71592ed71596e0877ac6b3d9c6adc245c",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "611",
+      "gallery_url": "https://modelecon.ru/shop/41/611/",
+      "ordinal": 579,
+      "raw_title": "АМО - Ф15 \"Хром\"",
+      "native_photo_sha256": "a10e9c37433fb9bbcf8e519c4e66147c09fb121df05280239df44e2599e91681",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "612",
+      "gallery_url": "https://modelecon.ru/shop/41/612/",
+      "ordinal": 580,
+      "raw_title": "АМО - Ф15 конверсия",
+      "native_photo_sha256": "f840426ebcad0f62255b1c434babe930abf940339ee830924799a0c40137ae6c",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": null,
+      "status": "EXCLUDE_EXPLICIT_CONVERSION",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "613",
+      "gallery_url": "https://modelecon.ru/shop/41/613/",
+      "ordinal": 581,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "63f9c3510ba2d6592f9a36a634a67bb621e2144512c193169d0b820da57c4495",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "614",
+      "gallery_url": "https://modelecon.ru/shop/41/614/",
+      "ordinal": 582,
+      "raw_title": "АМО - Ф15 \"ПОЧТА\"",
+      "native_photo_sha256": "d1de50ebda6ddfeafceaf2c2ee5016748e2d461fddde3d9d554dd9522d770539",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-VAN",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "615",
+      "gallery_url": "https://modelecon.ru/shop/41/615/",
+      "ordinal": 583,
+      "raw_title": "АМО - Ф15 \"КЕРОСИН\"",
+      "native_photo_sha256": "06137c36780ccbd347f68ed22faa8949aa30881c873c196b87a31ace4b010a45",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-TANKER",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    },
+    {
+      "gallery_id": "616",
+      "gallery_url": "https://modelecon.ru/shop/41/616/",
+      "ordinal": 584,
+      "raw_title": "АМО - Ф15",
+      "native_photo_sha256": "e6da8e18acd185b0b18d0d426399adf1a6f1902ebca1e4b2a9666d9bd27c886b",
+      "native_dimensions": [
+        1000,
+        750
+      ],
+      "configuration_key": "ELECON-BASE-AMOF15-FLATBED",
+      "status": "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED",
+      "root_personally_viewed_primary": true,
+      "new_generation_allowed": false
+    }
+  ],
+  "counts": {
+    "BASE_CONFIGURATION_COMPATIBLE_NOT_EACH_FACTORY_EXECUTION_APPROVED": 87,
+    "HOLD_FACTORY_CONFIGURATION": 2,
+    "HOLD_FACTORY_EXECUTION_OR_CONFIGURATION": 1,
+    "EXCLUDE_EXPLICIT_CONVERSION": 1
+  },
+  "factory_articles_inferred": 0,
+  "production_mutations_by_this_review": false,
+  "generation_calls": 0,
+  "limits": [
+    "Gallery-specimen compatibility is not proof that every decoration or historic execution was factory made.",
+    "Roots prior preliminary cautions about Ural334/337/403 were resolved only for the shared narrow enclosed-van body by the actually viewed named-manufacturer retailer counterpart.",
+    "The observed public graph count does not prove historical627 completeness."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "ELECON_AREK_ACTUAL_PRODUCTION_MEDIA_BATCH02_V1",
+  "at_utc": "2026-11-27T12:03:48.037956+00:00",
+  "sealed_plan_file": "media-upload-plan-batch-02.json",
+  "sealed_plan_sha256": "58b48e88d9c2ce0b72ab5ab24e32803906c2b815d83ab5a6a9db8ff34c13b2b7",
+  "root_visual_scope_sha256": "121fa9e2b4ce278de47c133ba7aee111b917030f50b458e7cc2d7320a13c29f4",
+  "rows": [
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5320-FLATBED",
+      "target_item_id": "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "source_original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "media_id": "872bccc7-8081-5a27-bcfa-2be15ab2d877",
+      "original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "selection_fingerprint": "f9efb159f34b8b7144b73fbac9959eab765e9a0b24fce0023647820f9c15f234",
+      "publication_fingerprint": "b901c48b29ebae928e823ba6f6a9d32a7d0fb6060e70ed74de10606bd6c76eb2",
+      "state": "published",
+      "actual_owner_original_sha_witness": true,
+      "actual_ordinary_owner_ui_upload_publish": true,
+      "upload_button_clicked_once": true
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5511-DUMP",
+      "target_item_id": "877e5d6a-a737-4199-9a73-8ec84baabb47",
+      "source_item_id": "cc385c3b-218c-4148-a316-4b54c20b0246",
+      "source_media_id": "3f3f35b8-89cc-5c9e-a066-673cb2f3a98b",
+      "source_original_sha256": "a02fd8813bdac1dc97d48ee1dab968c188b1cca602738707fff14b9a0a6fe95d",
+      "media_id": "a4b54a84-667d-51ed-95a2-8d149b620207",
+      "original_sha256": "a02fd8813bdac1dc97d48ee1dab968c188b1cca602738707fff14b9a0a6fe95d",
+      "selection_fingerprint": "ace7257dea07fe45793762994843ad5ae0d4c6c2aa307429ecc1054c26dae5c2",
+      "publication_fingerprint": "cdc2cb29bae664d2365cf39db0d871a1b46ce782d153df05e90f0d633ae5926a",
+      "state": "published",
+      "actual_owner_original_sha_witness": true,
+      "actual_ordinary_owner_ui_upload_publish": true,
+      "upload_button_clicked_once": true
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-FLATBED",
+      "target_item_id": "1a046871-758b-4ee6-98ed-a6e15648e040",
+      "source_item_id": "0d64fd5a-9c0c-45ec-b5fe-8d7ab5f1b71e",
+      "source_media_id": "ec07ee32-b113-51f6-be4f-d8f662c09cc5",
+      "source_original_sha256": "96a47caa4086941c7c12893cf4dabd756d7759f93d31dcdfd479d98514217dfa",
+      "media_id": "5bdef52b-5306-5251-9500-dc66ab22df3e",
+      "original_sha256": "96a47caa4086941c7c12893cf4dabd756d7759f93d31dcdfd479d98514217dfa",
+      "selection_fingerprint": "f93e7ed83ff3e59e85b31dbe2380d50065dd5741874700d9220813802a3516bf",
+      "publication_fingerprint": "f9f8e141513fbc7f28c409ff33dfb3d8bd43c6c2f310d2540b23255bba3dabe8",
+      "state": "published",
+      "actual_owner_original_sha_witness": true,
+      "actual_ordinary_owner_ui_upload_publish": true,
+      "upload_button_clicked_once": true
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-FLATBED",
+      "target_item_id": "4085811a-9925-49ce-ba39-eb81a25730c6",
+      "source_item_id": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+      "source_media_id": "0e150a3d-8797-5ca5-8f7b-35e43ef89c36",
+      "source_original_sha256": "132b0512e37a8484b27a3065172e74b34be370cadeae1b1c9d05748eebfee1c2",
+      "media_id": "a8c0f193-5a72-577c-a533-8e7f1a2ecc37",
+      "original_sha256": "132b0512e37a8484b27a3065172e74b34be370cadeae1b1c9d05748eebfee1c2",
+      "selection_fingerprint": "1ee73f47747429a6c9e745457dd47c674347dad4ec56c85f6d3395f0749dc13b",
+      "publication_fingerprint": "9587bfe968bbd0f95178e24ea85d7495bf571269d8c65fd1b108595265bb537a",
+      "state": "published",
+      "actual_owner_original_sha_witness": true,
+      "actual_ordinary_owner_ui_upload_publish": true,
+      "upload_button_clicked_once": true
+    }
+  ],
+  "generation_calls": 0,
+  "ordinary_browser_ui_only": true,
+  "source_bytes_unmodified": true
+}

@@ -1,0 +1,56 @@
+{
+  "count": 5,
+  "unique_originals": 5,
+  "rows": [
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-CANVAS",
+      "actual_item_uuid": "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "media_uuid": "205c890d-714f-5808-ab24-0d957b6a2c9e",
+      "source_item_uuid": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_uuid": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "actual_owner_original_sha_witness": true,
+      "state": "published"
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5320-FLATBED",
+      "actual_item_uuid": "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "media_uuid": "872bccc7-8081-5a27-bcfa-2be15ab2d877",
+      "source_item_uuid": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_uuid": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "actual_owner_original_sha_witness": true,
+      "state": "published"
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5511-DUMP",
+      "actual_item_uuid": "877e5d6a-a737-4199-9a73-8ec84baabb47",
+      "media_uuid": "a4b54a84-667d-51ed-95a2-8d149b620207",
+      "source_item_uuid": "cc385c3b-218c-4148-a316-4b54c20b0246",
+      "source_media_uuid": "3f3f35b8-89cc-5c9e-a066-673cb2f3a98b",
+      "original_sha256": "a02fd8813bdac1dc97d48ee1dab968c188b1cca602738707fff14b9a0a6fe95d",
+      "actual_owner_original_sha_witness": true,
+      "state": "published"
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-FLATBED",
+      "actual_item_uuid": "1a046871-758b-4ee6-98ed-a6e15648e040",
+      "media_uuid": "5bdef52b-5306-5251-9500-dc66ab22df3e",
+      "source_item_uuid": "0d64fd5a-9c0c-45ec-b5fe-8d7ab5f1b71e",
+      "source_media_uuid": "ec07ee32-b113-51f6-be4f-d8f662c09cc5",
+      "original_sha256": "96a47caa4086941c7c12893cf4dabd756d7759f93d31dcdfd479d98514217dfa",
+      "actual_owner_original_sha_witness": true,
+      "state": "published"
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-FLATBED",
+      "actual_item_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+      "media_uuid": "a8c0f193-5a72-577c-a533-8e7f1a2ecc37",
+      "source_item_uuid": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+      "source_media_uuid": "0e150a3d-8797-5ca5-8f7b-35e43ef89c36",
+      "original_sha256": "132b0512e37a8484b27a3065172e74b34be370cadeae1b1c9d05748eebfee1c2",
+      "actual_owner_original_sha_witness": true,
+      "state": "published"
+    }
+  ]
+}

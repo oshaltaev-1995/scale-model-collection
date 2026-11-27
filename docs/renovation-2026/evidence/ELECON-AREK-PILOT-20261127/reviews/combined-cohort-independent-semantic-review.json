@@ -1,0 +1,148 @@
+{
+  "schema": "ELECON_AREK_COMBINED_COHORT_INDEPENDENT_SEMANTIC_REVIEW_V1",
+  "created_at_utc": "2026-11-27T11:45:41.865223+00:00",
+  "status": "PASS_WITH_EXACT_ROOT_ADOPTED_CORRECTIONS_BEFORE_NEW_PUBLICATION",
+  "scope": "Read-only static 64-row field/identity checks plus targeted actual-photo review of tractor, canvas/container road-train, and closed-tailgate twin-spare dump risks. This receipt does not claim every retail photo was independently viewed here. All 584 gallery photos were separately partition-reviewed by this agent and root.",
+  "checks": {
+    "actual_draft_sha256": "15e51b4661587d53c3e2674b6a4f8393dbb5afc58debd02f0bfb5ceab1f39fb2",
+    "exact_input_sha256_matches": true,
+    "draft_count": 64,
+    "unique_candidate_ids": 64,
+    "unique_canonical_names": 64,
+    "keep_published_count": 11,
+    "first11_catalogue_fields_identical_to_immutable_sealed_batch01": true,
+    "all_factory_articles_null": true,
+    "all_colour_fields_null": true,
+    "all_typed_dates_years_series_issue_null": true,
+    "all_new_generation_disallowed": true
+  },
+  "actual_photos": [
+    {
+      "key": "mm93-elecon_01014-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01014-1.native",
+      "sha256": "f768c6b2064da88521296b3e573ba61ab782b8b5e2f0d1271a7db48b269e2d65",
+      "byte_size": 82910,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01018-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01018-1.native",
+      "sha256": "79cdba16675a3c79bfda86cd51a333f0443d73897945be378a5a399e067bf73a",
+      "byte_size": 53290,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01017-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01017-1.native",
+      "sha256": "b0107e5f08fed8dbe2f569da613fb829fecd89350d7280bf7df155b6c5d91441",
+      "byte_size": 89508,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01019-02-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01019-02-1.native",
+      "sha256": "44c1568349b0d93bd040c4e14a3ab43ccdf79adf8ca3b716a3eb5c14b12fdbd9",
+      "byte_size": 83237,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01019-01-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01019-01-1.native",
+      "sha256": "ab89ae3664ff0795feb286a35974e9b920dcb181a9be84f2fc96715b90cf761c",
+      "byte_size": 85580,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01025-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01025-1.native",
+      "sha256": "122fc4e6d9899c7bd6c954af6bb5b8f2cde5947040d237e9d6656afa8ed81cd7",
+      "byte_size": 53386,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "homerailway-81189-1",
+      "relative_path": "retail-facts-only/product-photos/homerailway-81189-1.native",
+      "sha256": "db4c37a682b91a6cdfe34e7dceccf894e5e206cf3cb79f8b8f27e8a77738ce9a",
+      "byte_size": 41954,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "homerailway-78975-1",
+      "relative_path": "retail-facts-only/product-photos/homerailway-78975-1.native",
+      "sha256": "d52f9d8e69d2e9ba2704050f0345b2940f94822797cc98e1cc25b1fc88bac11e",
+      "byte_size": 41822,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "mm93-elecon_01113-1",
+      "relative_path": "retail-facts-only/product-photos/mm93-elecon_01113-1.native",
+      "sha256": "f7133d7e196457b0673ea9988a18746dbb67831c177b20d8761706cfd447ed7c",
+      "byte_size": 99551,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    },
+    {
+      "key": "homerailway-78793-1",
+      "relative_path": "retail-facts-only/product-photos/homerailway-78793-1.native",
+      "sha256": "2bbd3387f7cbf548acac204e5893634186b999f39f05ca5866a374b97a218068",
+      "byte_size": 40876,
+      "actually_viewed": true,
+      "role": "FACTS_ONLY_NOT_UPLOAD_ASSET",
+      "metadata_sources_matching": 1
+    }
+  ],
+  "decisions": [
+    {
+      "source_candidate": "ELECON-BASE-KAMAZ54112-TRACTOR",
+      "action": "MERGE_INTO_EXISTING_PROPOSED_BASE",
+      "destination": "ELECON-BASE-KAMAZ5410-TRACTOR",
+      "actual_facts": "MM01014 and MM01018 show equivalent conventional cab, three-axle chassis and fifth wheel; the additional visible external part is the roof deflector. No distinct real prototype identity established by these photos.",
+      "limits": "Retain source names and physical roof-deflector execution notes; this does not assert 54112 was never manufactured, and does not grant unconditional illustration suitability across different equipment."
+    },
+    {
+      "source_candidate": "ELECON-BASE-KAMAZ54112-ROADTRAIN-CANVAS",
+      "action": "MERGE_INTO_EXISTING_PROPOSED_BASE",
+      "destination": "ELECON-BASE-KAMAZ5410-ROADTRAIN-CANVAS",
+      "actual_facts": "MM01017 and MM01019-02/-01 show the same basic conventional tractor plus two-axle canvas-covered semitrailer. Deflectors vary rectangular/arched; multiple retailer observations within the 54112 group explicitly name 5410. No adequately established second real base identity here.",
+      "limits": "Preserve raw indexes and roof hardware variations; no title-only prototype inference."
+    },
+    {
+      "source_candidate": "ELECON-BASE-KAMAZ54112-ROADTRAIN-CONTAINER",
+      "action": "KEEP_DISTINCT_CONTAINER_BODY_WITH_ROOT_NARROWED_PUBLIC_TRACTOR_NAME",
+      "actual_facts": "MM01025 and HR78793 show an actual corrugated container on a semitrailer, physically distinct from the canvas body. HR78793 background visibly prints KamAZ-54112 and a container-carrier caption; this is prototype-caption corroboration, not a printed factory article number.",
+      "root_adopted_public_prototype": "KamAZ tractor with container semitrailer",
+      "limits": "No printed manufacturer model/article number established. Root deliberately selected the broader public title; raw 54112 caption preserved as evidence."
+    },
+    {
+      "source_candidate": "ELECON-BASE-KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+      "action": "KEEP_PHYSICAL_CONFIGURATION_WITH_ROOT_REMOVAL_OF_UNPROVEN_PUBLIC_MINUS01",
+      "actual_facts": "HR81189, HR78975 and MM01113 each show conventional cab, horizontal-rib closed rear tailgate with raised hinge ears, and two spare tyres above the cab. Unlike gallery469/471/719 open tubs, this is physically compatible with the closed-tailgate 55111 body.",
+      "root_adopted_public_prototype": "KamAZ-55111",
+      "limits": "Repeated retailer -01 remains raw provenance, not verified factory article or necessary public prototype suffix."
+    }
+  ],
+  "other_scope_checks": [
+    "No changes to first 11 published catalogue fields or UUID bindings.",
+    "Independently offered trailer/chassis products and explicitly offered complete road trains remain distinct products; no phantom component cards.",
+    "Paint, inscriptions and miniature casting/glazing approximations alone do not create base identities.",
+    "All source photos remain facts-only and are excluded from generation, upload and application asset use."
+  ],
+  "root_adoption": "Parent message explicitly adopted two merges (64 to 62, with 11 published kept and 51 remaining), broad container tractor wording and omission of public -01. No plans, production, ledger or Git mutated by this reviewer."
+}

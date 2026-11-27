@@ -1,0 +1,87 @@
+{
+  "schema": "ELECON_FINAL_ACTUAL_FROZEN_LOCAL_INPUTS_V1",
+  "status": "PASS_ACTUAL_FROZEN_INPUTS_NO_NETWORK",
+  "at_utc": "2026-11-27T12:04:29.849481+00:00",
+  "script_sha256": "29c286cd5e5258d1ea5b25065be21fa30083f73dd9c959a0ecbf78f631f5cc7c",
+  "input_sha256": {
+    "production-mutation-ledger.json": "f14004d4da2665fab29eb0d1156573d00ed7c4e1178aa9e219c5e6722a845418",
+    "production-mutation-ledger-at-final-verification.json": "f14004d4da2665fab29eb0d1156573d00ed7c4e1178aa9e219c5e6722a845418",
+    "preflight-public-catalogue.json": "bd0c18d1fda2829554dd4fb98111a25fd6e08827a1719c5650b9137cd010a9a8",
+    "root-final62-scope-adoption.json": "571feaae6e41fe8e331c2b22b01dfd8c0a51c7aa0afae7d039dbeba2f6b5e26b",
+    "publication-plan.json": "83ad89e180dda1d718d90a4252964bc2bfbe2df97b3d4f8a3d5c20a1ea1624b5",
+    "root-media-scope-final.json": "121fa9e2b4ce278de47c133ba7aee111b917030f50b458e7cc2d7320a13c29f4",
+    "logo-independent-expected-body.json": "100c4c00d73558493f74cf00ab55fd755d1c679b85eef5f14b51889fef0a176a",
+    "logo-actual-public-ru-en.json": "b7f4c8e1134c502d0a08b540362cc231cdbab0dbb64e4e3e54cf0227b964d89a",
+    "owner-final62-readback.json": "8ee2e288653c40358b3957390623a908724469a14ba6c7439eff7aecee3c4a3f",
+    "publication-plan-batch-01.json": "dff08983699b09f562d3c0cfc224450065bb271fbfeeafe3c37cf66df230afb0",
+    "publication-plan-batch-02.json": "5585bd6e1d81fd75993969bccf2c5d034afc70c7d7fb7a02c7f9c5d9132ad96f",
+    "publication-plan-batch-03.json": "072cc59e83da99ae9e4f6f20d88c2a6d4a43c95263908e3eca50fb1e76f73dd1",
+    "media-upload-plan.json": "a77f755483e7c5726536ac7fde2c85bb84430a27402b26f78342b15bba5f1267"
+  },
+  "actual_new_target_UUIDs": 62,
+  "actual_published_media_registrations": 5,
+  "actual_unique_original_master_sha256_count": 5,
+  "actual_owner19_field_witness": {
+    "status": "PASS_BOUND_ACTUAL_OWNER_19_FIELD_READBACK",
+    "unique_target_ids": 62,
+    "receipt": "owner-final62-readback.json",
+    "receipt_sha256": "8ee2e288653c40358b3957390623a908724469a14ba6c7439eff7aecee3c4a3f",
+    "checked_fields": [
+      "manufacturer_id",
+      "name",
+      "display_name_ru",
+      "display_name_en",
+      "description_ru",
+      "description_en",
+      "brand_id",
+      "scale_id",
+      "series_id",
+      "article_number",
+      "issue_number",
+      "prototype_model",
+      "colour_name",
+      "prototype_production_years",
+      "prototype_production_years_source",
+      "release_date",
+      "aliases",
+      "display_order",
+      "editorial_state"
+    ],
+    "owner_projection_sha256_independently_recomputed": "02362dc4d59029a4759f5275be9ee8ffd8dad43f7ddc99201e06a66477ba8599",
+    "independently_exposed_anonymously": false
+  },
+  "source_archive_preservation": {
+    "status": "PASS",
+    "source_archive_sha256": "ac3cbb399c6b556948b95d168cc98d175c2d4efc7bb9bba3d4cba0dc26b63df5",
+    "source_members_recomputed": 8,
+    "source_declared_checksums_recomputed": 7,
+    "names_archive_sha256": "70b438661a323fbebcd29a16e620008da552752102b364522ebba120b4cd5af2",
+    "names_declared_checksums_recomputed": 4,
+    "untrusted_archive_scripts_executed": false
+  },
+  "logo_source_and_independent_reproduction": {
+    "status": "PASS_BOUND_NATIVE_AND_INDEPENDENT_PROCESSOR_REPRODUCTION",
+    "native_sha256": "058c92b63d9312b91034d5b8a9884286f01adc22c9a9f849771e1c8ec763e944",
+    "expected_body_sha256": "1bdabb21706a8740f43c1a3b65c411a2717590d3b3a9f00adafa928f08f0d6ef",
+    "expected_dimensions": [
+      960,
+      640
+    ],
+    "expected_bytes": 58674,
+    "expected_proof_sha256": "100c4c00d73558493f74cf00ab55fd755d1c679b85eef5f14b51889fef0a176a",
+    "previous_actual_body_receipt_sha256": "b7f4c8e1134c502d0a08b540362cc231cdbab0dbb64e4e3e54cf0227b964d89a",
+    "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44"
+  },
+  "all_exact_native_originals_read_and_validated": 5,
+  "old_baseline_items": 2213,
+  "old_baseline_primary_media_references": 1327,
+  "expected_public_totals_after_verification": {
+    "items": 2275,
+    "primary_media_references": 1332,
+    "missing_primary": 943,
+    "known_manufacturers": 16
+  },
+  "network_calls": 0,
+  "production_mutations": false,
+  "network_verification_status": "NOT_EXECUTED_BY_THIS_REVIEWER"
+}

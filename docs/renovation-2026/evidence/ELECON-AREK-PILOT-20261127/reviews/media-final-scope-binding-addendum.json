@@ -1,0 +1,29 @@
+{
+  "schema": "ELECON_AREK_MEDIA_ROOT_SCOPE_ADDITIVE_BINDING_V1",
+  "at_utc": "2026-11-27T12:01:48.919276+00:00",
+  "status": "PASS_ROOT_FINAL_SCOPE_EXACT_FIVE_SEALED_NATIVE_TARGET_BINDINGS",
+  "root_media_scope_file": "root-media-scope-final.json",
+  "root_media_scope_sha256": "121fa9e2b4ce278de47c133ba7aee111b917030f50b458e7cc2d7320a13c29f4",
+  "unified_media_plan_file": "media-upload-plan.json",
+  "unified_media_plan_sha256": "a77f755483e7c5726536ac7fde2c85bb84430a27402b26f78342b15bba5f1267",
+  "remaining_batch_file": "media-upload-plan-batch-02.json",
+  "remaining_batch_sha256": "58b48e88d9c2ce0b72ab5ab24e32803906c2b815d83ab5a6a9db8ff34c13b2b7",
+  "owner_final62_readback_sha256": "8ee2e288653c40358b3957390623a908724469a14ba6c7439eff7aecee3c4a3f",
+  "compared_fields": [
+    "candidate_id",
+    "target_actual_uuid",
+    "source_item_id",
+    "source_media_id",
+    "source_original_sha256",
+    "content_kind",
+    "prototype_granularity",
+    "rights_basis"
+  ],
+  "matched_rows": 5,
+  "remaining_batch_rows": 4,
+  "plans_rewritten": false,
+  "publication_claim": "Root final scope is visual adoption, not a claim of all5already published. Actual publication is separately recorded in root ledger and final anonymous verification.",
+  "production_mutations": false,
+  "network_requests": 0,
+  "generation_calls": 0
+}

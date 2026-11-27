@@ -1,0 +1,80 @@
+{
+  "schema": "ELECON_SOURCE_RESEARCH_BOUNDARY_SNAPSHOT_V1",
+  "at_utc": "2026-11-27T11:20:39.602991+00:00",
+  "status": "SOURCE_AUDIT_READY_COMBINED_FACTORY_COHORT_PENDING_ROOT_ADOPTION",
+  "pins": {
+    "source-intake-relational-xlsx-audit.json": {
+      "sha256": "531ac60b6db359f2be74bbbbd2bb8d8deda0f5707545b489a69de7242a7c4d76",
+      "bytes": 10195
+    },
+    "retail-current-coverage-summary.json": {
+      "sha256": "232da5f42eb2d572df7707be3cc982f4a1c239b41b78b5cd9b2221b99b4ce089",
+      "bytes": 66799
+    },
+    "retail-native-visual-review.json": {
+      "sha256": "bf298f9d7d0008569494e61babefc19485bc0a49245a89437f2681d3b035e451",
+      "bytes": 188877
+    },
+    "retail-identity-conflict-review.json": {
+      "sha256": "931d299982d4d2919dc07d456ba72fd635a66e6fca375f162fce2f45e755cecb",
+      "bytes": 11646
+    },
+    "retail-packaging-followup-review.json": {
+      "sha256": "70ba507816822405fcc146d1d33860d7f9cd604e466bca9c2f1124ffe1694b3c",
+      "bytes": 4239
+    },
+    "retail-configuration-union-draft.json": {
+      "sha256": "7560d855808356f98e27f6e6ba4d64a1caa1d02e7d8acc05fe54cebc31bfd3e3",
+      "bytes": 618225
+    },
+    "archive150-source-crosswalk-draft.json": {
+      "sha256": "3c15f60b33deef63f9f25f79792a593f5fa30c7c869964eaf07dcaf6cec90569",
+      "bytes": 303529
+    },
+    "modelecon-harvest/gallery-context-full.json": {
+      "sha256": "6059236e3eb9471bb4430d6f32c14d5bbf658c2a50da87cbca4891ce6b58359d",
+      "bytes": 5455481
+    },
+    "modelecon-harvest/FINAL_HANDOFF.json": {
+      "sha256": "b31da267748487ecbbc1cede2390fd3bb7b8adbec8e5b02859232c9da81cb405",
+      "bytes": 3312
+    }
+  },
+  "archive": {
+    "observations150_not_unique_models": true,
+    "coded82_includes30_seller_ELK": true,
+    "historical_family_rows35_not_SKUs": true
+  },
+  "retail": {
+    "index_observations284": 284,
+    "parts_accessory_observations29": 29,
+    "full_miniature_individual_observations255": 255,
+    "actual_native_photo_bytes": 88196279,
+    "photos590_not_release_count": true,
+    "first255_products_personally_visually_reviewed": true,
+    "proposal_groups61_not_approved_release_count": true
+  },
+  "gallery": {
+    "observed_main_individual_urls": 584,
+    "observed_kamaz": 493,
+    "observed_zil": 26,
+    "observed_ural": 14,
+    "observed_maz": 5,
+    "observed_amo": 46,
+    "separate_conversion_urls": 45,
+    "separate_author_project_urls": 239,
+    "all_observed_individual_detail_http200": 868,
+    "archive_historical_main_counter": 627,
+    "unreconciled_main_count_difference": 43,
+    "difference_is_not_a_missing_factory_SKU_count": true,
+    "independent_visual_factory_base_crosswalk": "IN_PROGRESS_BY_PARENT_AND_PEER"
+  },
+  "limitations": [
+    "The initial archive and live source inventories have different scopes and dates. Their row counts are never added into a release count.",
+    "No full Elecon historical factory catalogue completeness claim.",
+    "Code matches, source record IDs, gallery URLs, decorative prints and specimen shades do not automatically create CatalogueItems.",
+    "Factory articles remain unasserted pending exact packaging/primary proof; no dates or years are proposed."
+  ],
+  "production_mutations_by_this_child": false,
+  "generation_calls": 0
+}

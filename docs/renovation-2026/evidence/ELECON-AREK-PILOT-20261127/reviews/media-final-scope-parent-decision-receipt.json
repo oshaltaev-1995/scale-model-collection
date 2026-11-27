@@ -1,0 +1,25 @@
+{
+  "schema": "ELECON_AREK_PARENT_FINAL_MEDIA_DECISION_MESSAGE_WITNESS_V1",
+  "at_utc": "2026-11-27T11:47:41.689983+00:00",
+  "recorded_by": "child cache_space_audit, not a new production decision",
+  "authority": "Direct parent /root task message after root personally full-viewed retained PNGs and factual target photos.",
+  "root_adopted_candidate_ids": [
+    "ELECON-BASE-ZIL131-CANVAS",
+    "ELECON-BASE-KAMAZ5511-DUMP",
+    "ELECON-BASE-AMOF15-FLATBED",
+    "ELECON-BASE-URAL4320-FLATBED",
+    "ELECON-BASE-KAMAZ5320-FLATBED"
+  ],
+  "root_initial_four_receipt_sha256": "5b822da150596e397bf048d82de7c0d06a45506c687ab5e4443ac5b3ff2c6d03",
+  "fifth_proposal_sha256": "b05e49dcd02d70b16606574b5ad0a36ec65bde9e4ac709533530daacb516fc17",
+  "fifth_accepted": "ELECON-BASE-KAMAZ5320-FLATBED",
+  "sixth_reuse_rejected_pending_review": "ELECON-BASE-KAMAZ5410-TRACTOR",
+  "sixth_reason": "The unmodified native42 contains a clear visible54112 badge, while the target published prototype is5410; no repaint/edit/generation authorised.",
+  "scope_limits": [
+    "Five actual base configurations, not exact colour, lettering, miniature tooling or hidden-engine identity.",
+    "No assertion that generic5511 illustration depicts every historical rib/tooling version.",
+    "Two versus three small Ural roofmarkers and minor board/casting detail were personally accepted by root as base_vehicle illustration, not a new actual prototype."
+  ],
+  "generation_calls": 0,
+  "production_mutations": false
+}

@@ -1,0 +1,243 @@
+{
+  "schema": "ELECON_BOUNDED_TEXT_EVIDENCE_MANIFEST_V1",
+  "at_utc": "2026-11-27T12:07:26.244133+00:00",
+  "source_plan_sha256": "83ad89e180dda1d718d90a4252964bc2bfbe2df97b3d4f8a3d5c20a1ea1624b5",
+  "source_complete_ledger_sha256": "62659837a354454625b187257b7cf128a0bb6d5a09911c70f62486d379da977f",
+  "source_final_receipt_sha256": "f06e88238f56d85115fecf4dcf9cb3c77ff0f3d58274f6c87cbf0f89c96b1ea2",
+  "report": {
+    "path": "../../reports/2026-11-27-ELECON-AREK-PRODUCTION-IMPORT.md",
+    "bytes": 5170,
+    "sha256": "a7fc514bd5b92a8db7ec7e569e6fc1a4b792f0c1e1ec74d4aa3e0751bfbc9294"
+  },
+  "file_count_excluding_manifest": 45,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2146,
+      "sha256": "51458ec2eaefc9c98e9474ed5ae0048887d5b1919eef7882fb7abdb586b5a818"
+    },
+    {
+      "path": "actual-media-bindings.json",
+      "bytes": 2527,
+      "sha256": "bee59c7ea8acff9a98c52031f0f77ab2174a1c9f581824a565571220fc02a88a"
+    },
+    {
+      "path": "actual-owner-62-readback.json",
+      "bytes": 4873,
+      "sha256": "8ee2e288653c40358b3957390623a908724469a14ba6c7439eff7aecee3c4a3f"
+    },
+    {
+      "path": "batches/batch-01-fields.json",
+      "bytes": 13314,
+      "sha256": "b2bffe0227367df8762900ec1945417d7df31209ee0f5cc95c9e8a582e1df013"
+    },
+    {
+      "path": "batches/batch-02-fields.json",
+      "bytes": 30223,
+      "sha256": "452580ea9d4d4024a6acf61690ccdd31c110b73dbae093631724257fffe585d0"
+    },
+    {
+      "path": "batches/batch-03-fields.json",
+      "bytes": 30683,
+      "sha256": "595725984c5f4f4db30ee3ddb03c80a06841fbd158f720fa163414ca70d125af"
+    },
+    {
+      "path": "effective-62-fields.json",
+      "bytes": 73845,
+      "sha256": "8ec04ed9417dec2671c18e537c8ea0d2c2df76245e5499270c3d289d9b1494a8"
+    },
+    {
+      "path": "existing-media-audit-summary.json",
+      "bytes": 58745,
+      "sha256": "d8ed3ef561b10a35bb1f004a80540f9f4c21be1a303cd41aa372f5a40e961e3d"
+    },
+    {
+      "path": "final-public-verification-summary.json",
+      "bytes": 7329,
+      "sha256": "9da66ed7b58c4bf0e453a93cd7f2445dd963d56a5617f5a45870cee3eaeab5ba"
+    },
+    {
+      "path": "final-verifier-offline-guards.json",
+      "bytes": 5148,
+      "sha256": "4844daa397934057341d5736dc4383fc61e619b59c8385b4723b012a848ec078"
+    },
+    {
+      "path": "future-images/future-image-group-mapping.json",
+      "bytes": 128199,
+      "sha256": "295f37e1f9a48d4ef55328fd033be3b7962983c291bae6275f20f217f63a50f4"
+    },
+    {
+      "path": "future-images/future-image-policy-adoption.json",
+      "bytes": 2421,
+      "sha256": "648ad73331160aa3822f71d4778c905b05da4e57c1fc5b7e6dd0be8cbebacd23"
+    },
+    {
+      "path": "future-images/image-needed-queue-validation.json",
+      "bytes": 1851,
+      "sha256": "6b70c3ce1fe71c4d43acfec18b34a6617c6a2ffe7b96f15ccf401b3d09ea3433"
+    },
+    {
+      "path": "future-images/image-needed-queue.csv",
+      "bytes": 41828,
+      "sha256": "808aedb3c89377dceacc5e8a623d14078333641a70cab7a7c6e7e830b0e22462"
+    },
+    {
+      "path": "ledger-summary.json",
+      "bytes": 5352,
+      "sha256": "58eeb2c7c9a36224111badfd2a4a1a576350ee933ef05a7df6486a17984b0390"
+    },
+    {
+      "path": "review-scripts/build-source-reconciliation.py",
+      "bytes": 15166,
+      "sha256": "0c681aa0b5cbadcb5a8624eb5a2088823fc439821389777dbb7d80b7abed1099"
+    },
+    {
+      "path": "review-scripts/review-image-queue-independent.py",
+      "bytes": 4629,
+      "sha256": "16b9098d8264b5e3943bc026130513d7cf9086884a46ccb63e1b0e8d39a2a1a5"
+    },
+    {
+      "path": "review-scripts/test_verify_public_result_offline.py",
+      "bytes": 8528,
+      "sha256": "5d23aba91f8ea215f32e7d1450649e04fd3047eba5d5c28ae5448a13ba776eb7"
+    },
+    {
+      "path": "review-scripts/verify_public_result.py",
+      "bytes": 49373,
+      "sha256": "29c286cd5e5258d1ea5b25065be21fa30083f73dd9c959a0ecbf78f631f5cc7c"
+    },
+    {
+      "path": "reviews/combined-cohort-independent-semantic-review.json",
+      "bytes": 8043,
+      "sha256": "91edd2f9b038b51e885ddbc6c2bd961019d6ad2c1e3ddcbf860fc8f2a51da468"
+    },
+    {
+      "path": "reviews/final-local-inputs-verification.json",
+      "bytes": 4255,
+      "sha256": "3d14633ebed6c402b1785df1cc3fb4f06c627c72cb6f1d04760a903dcb55da63"
+    },
+    {
+      "path": "reviews/independent-queue-review-final.json",
+      "bytes": 2001,
+      "sha256": "69636928b5942b0671bf067999ff31eeb6bd34e095e6bd61c4902967c216df5c"
+    },
+    {
+      "path": "reviews/media-final-scope-binding-addendum.json",
+      "bytes": 1332,
+      "sha256": "92d7c1a0b7641d7f92cb4d1d2c1d20cee8cdbddc3c640eb80aaac183db9bc815"
+    },
+    {
+      "path": "reviews/media-final-scope-parent-decision-receipt.json",
+      "bytes": 1493,
+      "sha256": "01de9ad336415be6fd7ab79b1a787f3cf269eea3050e53be63f5c628dab53173"
+    },
+    {
+      "path": "reviews/production-media-receipt-batch01.json",
+      "bytes": 1014,
+      "sha256": "4e0878657206640da804fc57225e4ca211f4e58138a671328481ba8ec2abdfe6"
+    },
+    {
+      "path": "reviews/production-media-receipt-batch02.json",
+      "bytes": 4005,
+      "sha256": "2922978a8244ca23fd056e6313762df6bd6f75d7020fe6b2c2ccbf2a04fdd951"
+    },
+    {
+      "path": "reviews/retail-identity-conflict-review.json",
+      "bytes": 11646,
+      "sha256": "931d299982d4d2919dc07d456ba72fd635a66e6fca375f162fce2f45e755cecb"
+    },
+    {
+      "path": "reviews/retail-packaging-followup-review.json",
+      "bytes": 4239,
+      "sha256": "70ba507816822405fcc146d1d33860d7f9cd604e466bca9c2f1124ffe1694b3c"
+    },
+    {
+      "path": "reviews/root-final62-scope-adoption.json",
+      "bytes": 4156,
+      "sha256": "571feaae6e41fe8e331c2b22b01dfd8c0a51c7aa0afae7d039dbeba2f6b5e26b"
+    },
+    {
+      "path": "reviews/root-media-scope-final.json",
+      "bytes": 4659,
+      "sha256": "121fa9e2b4ce278de47c133ba7aee111b917030f50b458e7cc2d7320a13c29f4"
+    },
+    {
+      "path": "reviews/root-non-kamaz-gallery-decisions.json",
+      "bytes": 60519,
+      "sha256": "7b6095c7c13ab720996dd12d33bfbd838bf2a9f1cb2864cd58a8d2b0f30dff8f"
+    },
+    {
+      "path": "reviews/source-intake-relational-xlsx-audit.json",
+      "bytes": 10195,
+      "sha256": "531ac60b6db359f2be74bbbbd2bb8d8deda0f5707545b489a69de7242a7c4d76"
+    },
+    {
+      "path": "reviews/source-output-validation.json",
+      "bytes": 4889,
+      "sha256": "3e6e6de2d3d513177d967c97b072f93642a9266b57a29f46643e5fb8673dc6cf"
+    },
+    {
+      "path": "reviews/source-research-boundary-snapshot.json",
+      "bytes": 3250,
+      "sha256": "8d0b2084290a2d14b20d66b5370fcf314ea4dc9bbdbabc690b1cf03d16a7ffb7"
+    },
+    {
+      "path": "reviews/verifier-final-independent-review.json",
+      "bytes": 3246,
+      "sha256": "14c0c1e0e1679a2eabd7223dde7f9c23b370c548192286300da9eba999c387f2"
+    },
+    {
+      "path": "source-input/ELECON_AREK_FAMILIES.csv",
+      "bytes": 6260,
+      "sha256": "a909c2a133e2ca0cc730ce7ec66c0ee5187ab95e63c03d8074e6d2bd94c1f725"
+    },
+    {
+      "path": "source-input/ELECON_AREK_GALLERY_COVERAGE.csv",
+      "bytes": 1919,
+      "sha256": "dea973cb9089fc1b00dd25bdc5d40a16f295522d45e8dcaa32d783f5cda61def"
+    },
+    {
+      "path": "source-input/ELECON_AREK_SOURCE_EVIDENCE.csv",
+      "bytes": 40435,
+      "sha256": "7fdb02a91be60db59f542dba668afbf0089e844a7b14cb6e2989001e06b161d4"
+    },
+    {
+      "path": "source-input/ELECON_AREK_SOURCE_REPORT.md",
+      "bytes": 9047,
+      "sha256": "d352b460af8ec101810da2c36c56be552fb4dfd9ad4e69c14289715d6e7dd8fc"
+    },
+    {
+      "path": "source-input/README_FOR_CODEX.md",
+      "bytes": 4646,
+      "sha256": "93c2cc46e9814eff7563a891dcb2678034fb434857e20421bc993ff64714ab7d"
+    },
+    {
+      "path": "source-input/SHA256SUMS.txt",
+      "bytes": 669,
+      "sha256": "66d063160dc6d0dc78ba2d23b3ef067ef6e32d08dad7caf690dbebcd4971c705"
+    },
+    {
+      "path": "source-outputs/ELECON_AREK_HOLD_DECISIONS.csv",
+      "bytes": 121308,
+      "sha256": "d98ff77ff365c6b6dfeb0c006c7c8300ea7ebf0bd54dd0b24524e19b97cb495a"
+    },
+    {
+      "path": "source-outputs/ELECON_AREK_IMAGE_DONOR_MATRIX.csv",
+      "bytes": 13979,
+      "sha256": "7f0ea8afa20afb30bf418e1dbe659983618ae7b6e450dea4024864a141e9cc8c"
+    },
+    {
+      "path": "source-outputs/ELECON_AREK_IMPORT_GAP_REPORT.md",
+      "bytes": 4779,
+      "sha256": "1d84713ff28524c5d0158b5040fd6839a4f3eab4f02873748e16f6b00071ebc7"
+    },
+    {
+      "path": "source-outputs/ELECON_AREK_MATCH_MATRIX.csv",
+      "bytes": 702849,
+      "sha256": "6b8e60b51abff3c14ecc765dfddc3e40af511d9bbb62d31e7630ae55f73bf94b"
+    }
+  ],
+  "privacy_scan_pass": true,
+  "binary_files_included": false,
+  "full_global_census_included": false
+}

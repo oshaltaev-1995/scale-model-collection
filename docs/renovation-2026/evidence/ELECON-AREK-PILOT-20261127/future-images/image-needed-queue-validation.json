@@ -1,0 +1,37 @@
+{
+  "schema": "ELECON_AREK_IMAGE_QUEUE_VALIDATION_V1",
+  "at_utc": "2026-11-27T11:56:47.801680+00:00",
+  "status": "PASS_EXACT_FINAL62_SCOPE_ALL57_ACTUAL_UUIDS",
+  "publication_plan_sha256": "83ad89e180dda1d718d90a4252964bc2bfbe2df97b3d4f8a3d5c20a1ea1624b5",
+  "existing_media_audit_sha256": "ab44c34153a90db42ce1155f52e2eb7a96f456f03b1c840caf33be5274238177",
+  "queue_sha256": "ead4f18d6302734ba465bf9711ae8e58eb66c69d3135c70f11d62f56230a64b0",
+  "mapping_sha256": "295f37e1f9a48d4ef55328fd033be3b7962983c291bae6275f20f217f63a50f4",
+  "policy_sha256": "648ad73331160aa3822f71d4778c905b05da4e57c1fc5b7e6dd0be8cbebacd23",
+  "ledger_sha256_at_uuid_capture": "a4ebdf5ef18270d15c21d71ee68b4794a65f42608dbd0dab60ea2cc4b7a01676",
+  "counts": {
+    "cohort": 62,
+    "adopted_existing_images": 5,
+    "gap_cards": 57,
+    "new_master_planning_slots": 56,
+    "known_donor_review_slots": 1,
+    "total_slots": 57,
+    "cross_card_group_savings_in_this_queue": 0
+  },
+  "unique_gap_candidate_ids": 57,
+  "known_actual_uuid_count": 57,
+  "pending_actual_uuid_count": 0,
+  "uuid_binding_complete": true,
+  "no_accepted_media_target_in_gap": true,
+  "no_duplicate_gap_ids": true,
+  "no_duplicate_group_ids": true,
+  "every_factual_photo_sha_recomputed": true,
+  "no_factory_article_invented": true,
+  "no_new_generation_authorised": true,
+  "production_mutations": false,
+  "prior_versions": {
+    "future-image-group-mapping-v1-sealed.json": "ed67eee6f0dc5294d8139faa2f68f9c0c2e027e360f82b62d1b8c808c79f7b63",
+    "image-needed-queue-validation-v1-sealed.json": "f80554cacf1d3e03dcfd0d209ebd855e157fa804983ce5acf608e99b220d1374",
+    "image-needed-queue-v1-sealed.csv": "fb3385ebfc9254afafc03732f7678d8f9028c2a10f794963faad9a5f02c59257",
+    "future-image-policy-adoption-v1-sealed.json": "2852e5ade09c6e31d3db77b987fc935eaa5626cec73d37cef48859c50ecc114e"
+  }
+}

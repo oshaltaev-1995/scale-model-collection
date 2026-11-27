@@ -1,0 +1,82 @@
+{
+  "schema": "ELECON_RETAIL_PACKAGING_FOLLOWUP_V1",
+  "at_utc": "2026-11-27T11:18:37.020528+00:00",
+  "rows": [
+    {
+      "key": "modellisimo-154381-3",
+      "source_product_url": "https://modellisimo.ru/shop/gruzovye-avtomobili/cisterni/154381-kamskiy-visokaya-dnevnaya-kabina-s-polypricepom-cisternoy-moloko-krasniy-oranjeviy-cherniy/",
+      "native_photo_url": "https://alfamodeli.ru/photo/ELK-0936-3.jpg",
+      "path": "retail-facts-only/product-photos/modellisimo-154381-3.native",
+      "sha256": "d0f056d19aa52a298688a1048be850fc2cb4abdb8ef58baf399d118d3f68b063",
+      "width": 1000,
+      "height": 667,
+      "personally_viewed_native_full_resolution": true,
+      "role": "FACTS_ONLY_NOT_PUBLIC_OR_GENERATOR_INPUT"
+    },
+    {
+      "key": "modellisimo-127041-3",
+      "source_product_url": "https://modellisimo.ru/shop/spectehnika/aeroportovie/127041-kamskiy-visokaya-dnevnaya-kabina-toplivozapravschik-rossiyskaya-aviaciya-jeltiy/",
+      "native_photo_url": "https://alfamodeli.ru/photo/ELK-1024-1.jpg",
+      "path": "retail-facts-only/product-photos/modellisimo-127041-3.native",
+      "sha256": "a221eb3e0e96bfa7f65261e8d961a439e8eaf701d638f72780e67e7780894a1e",
+      "width": 2000,
+      "height": 1334,
+      "personally_viewed_native_full_resolution": true,
+      "role": "FACTS_ONLY_NOT_PUBLIC_OR_GENERATOR_INPUT"
+    },
+    {
+      "key": "modellisimo-127041-4",
+      "source_product_url": "https://modellisimo.ru/shop/spectehnika/aeroportovie/127041-kamskiy-visokaya-dnevnaya-kabina-toplivozapravschik-rossiyskaya-aviaciya-jeltiy/",
+      "native_photo_url": "https://alfamodeli.ru/photo/ELK-1024-2.jpg",
+      "path": "retail-facts-only/product-photos/modellisimo-127041-4.native",
+      "sha256": "bc202f92e59b8c70163df79771900c72f3efc30d7f055485f2187146ccfe35a7",
+      "width": 2000,
+      "height": 1334,
+      "personally_viewed_native_full_resolution": true,
+      "role": "FACTS_ONLY_NOT_PUBLIC_OR_GENERATOR_INPUT"
+    },
+    {
+      "key": "modellisimo-127041-5",
+      "source_product_url": "https://modellisimo.ru/shop/spectehnika/aeroportovie/127041-kamskiy-visokaya-dnevnaya-kabina-toplivozapravschik-rossiyskaya-aviaciya-jeltiy/",
+      "native_photo_url": "https://alfamodeli.ru/photo/ELK-1024-3.jpg",
+      "path": "retail-facts-only/product-photos/modellisimo-127041-5.native",
+      "sha256": "bc09ab31e68e863047b382bd346ef7a165c7305f24917ce9eb1f26f50ccee818",
+      "width": 2000,
+      "height": 1334,
+      "personally_viewed_native_full_resolution": true,
+      "role": "FACTS_ONLY_NOT_PUBLIC_OR_GENERATOR_INPUT"
+    },
+    {
+      "key": "modellisimo-195400-3",
+      "source_product_url": "https://modellisimo.ru/shop/gruzovye-avtomobili/benzovozi/195400-lihachev-toplivozapravschik-ogneopasno-haki/",
+      "native_photo_url": "https://alfamodeli.ru/photo/ELK-0054-KNF-1.jpg",
+      "path": "retail-facts-only/product-photos/modellisimo-195400-3.native",
+      "sha256": "070a72e783d1fe9610f481780dd9c7c2b1bcbae1b577c149553ccc63d5a20623",
+      "width": 2000,
+      "height": 1334,
+      "personally_viewed_native_full_resolution": true,
+      "role": "FACTS_ONLY_NOT_PUBLIC_OR_GENERATOR_INPUT"
+    }
+  ],
+  "findings": [
+    {
+      "photo": "modellisimo-195400-3",
+      "visible": "The actual ZiL-131 tanker is pictured in an Elecon-branded box printed ZiL-131 and1/43.",
+      "factory_article_number_visible": false,
+      "limitation": "Generic ZiL-131 packaging alone does not bind tanker to article02006; retain the original collector warning."
+    },
+    {
+      "photo": "modellisimo-127041-5",
+      "visible": "Same high-roof yellow KamAZ tanker is pictured in an Elecon-branded1/43box printed KamAZ-5511.",
+      "factory_article_number_visible": false,
+      "limitation": "Box may be generic or reused. Do not infer exact tanker chassis index merely from this dump-truck family caption."
+    },
+    {
+      "photo": "modellisimo-154381-3",
+      "visible": "Actual high-cab tractor and two-axle milk-tanker semitrailer, photographed broadside as an assembled road train.",
+      "limitation": "No factory packaging/printed article in the captured three views; exact54115identity remains review."
+    }
+  ],
+  "production_mutations": false,
+  "generation_calls": 0
+}

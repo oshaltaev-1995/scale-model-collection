@@ -1,0 +1,40 @@
+{
+  "schema": "ELECON_INDEPENDENT_TARGETED_QUEUE_REVIEW_V1",
+  "status": "PASS_QUEUE_LOGIC_EXACT62_SCOPE_FULL_UUID_BINDING",
+  "at_utc": "2026-11-27T11:59:25.203293+00:00",
+  "reviewer": "source-agent",
+  "inputs": {
+    "publication-plan.json": "83ad89e180dda1d718d90a4252964bc2bfbe2df97b3d4f8a3d5c20a1ea1624b5",
+    "existing-media-audit-final.json": "ab44c34153a90db42ce1155f52e2eb7a96f456f03b1c840caf33be5274238177",
+    "image-needed-queue.csv": "ead4f18d6302734ba465bf9711ae8e58eb66c69d3135c70f11d62f56230a64b0",
+    "future-image-group-mapping.json": "295f37e1f9a48d4ef55328fd033be3b7962983c291bae6275f20f217f63a50f4",
+    "future-image-policy-adoption.json": "648ad73331160aa3822f71d4778c905b05da4e57c1fc5b7e6dd0be8cbebacd23",
+    "image-needed-queue-validation.json": "6b70c3ce1fe71c4d43acfec18b34a6617c6a2ffe7b96f15ccf401b3d09ea3433"
+  },
+  "checks": {
+    "exact62_scope": true,
+    "adopted5_complement_exact57": true,
+    "groups57_single_member": true,
+    "new_master_planning56_and_review1": true,
+    "review_exact_KAMAZ5410_tractor": true,
+    "all57_names_prototypes_null_articles_colours_match_effective_fields": true,
+    "all57_source_photo_bytes_match": true,
+    "all5_adopted_native_original_bytes_match": true,
+    "no_new_generation_authorised": true,
+    "known_actual_UUIDs_match_ledger": true
+  },
+  "actual_queue_uuid_binding": {
+    "complete": true,
+    "known": 57,
+    "pending": 0
+  },
+  "scope_limits": [
+    "Structural/factual-relationship and byte-identity review only; does not independently repeat all15native body/style visual decisions.",
+    "Root-adopted5media are proposed bindings until actual publication is independently evidenced by Owner ledger and final public verifier.",
+    "Partial UUIDbinding, if present, must be refreshed and rehashed after all62actualrecords.",
+    "57slots are conservative planning, not a proven minimum or generation-call budget."
+  ],
+  "production_mutations": false,
+  "network_requests": 0,
+  "generation_calls": 0
+}

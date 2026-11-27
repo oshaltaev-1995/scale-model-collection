@@ -1,0 +1,182 @@
+{
+  "schema": "ELECON_OFFLINE_VERIFIER_GUARDS_V1",
+  "status": "PASS",
+  "script_sha256": "29c286cd5e5258d1ea5b25065be21fa30083f73dd9c959a0ecbf78f631f5cc7c",
+  "tests_passed": 36,
+  "tests": [
+    {
+      "name": "unbound_final_gate_refuses_before_HTTP",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "actual_three_immutable_source_batches_exact62",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "effective62_scope_complete_fixture_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial_real_ledger_fixture_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "omitted_source_batch_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_source_hash_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "unknown_source_action_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "invented_factory_article_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved_public_colour_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "partial_final_fixture_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate_actual_UUID_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "changed_first11_UUID_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "unpublished_actual_target_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "changed_effective_field_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_effective_source_hash_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "missing_exact_root_merge_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_root_narrowing_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "actual_first_native_media_schema_and_bytes_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "partial_nonzero_registration_never_becomes_zero",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_target_candidates_count_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "invented_media_factory_article_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_target_media_UUID_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong_native_SHA_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "explicit_zero_image_fixture_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "zero_claim_with_live_registration_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "authoritative_top_level_count62_nested_default0_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "wrong_authoritative_top_level61_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "original_source8members7checksums_names4_preserved",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "own_logo_source_exact_processor_reproduction_bound",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "actual_new_maker_owner_witness_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "actual_root_five_native_scope_exact_plan_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "changed_final_root_media_target_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "actual_Owner62_exact19_fields_hash_accepts",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "changed_actual_Owner62_projection_rejects",
+      "status": "PASS_REJECTED",
+      "error_type": "VerificationFailure"
+    },
+    {
+      "name": "actual_final62_scope_accepts_without_fixtures",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "all_actual_frozen_local_inputs_Owner62_and_final_native_media_accept",
+      "status": "PASS_ACCEPTED"
+    }
+  ],
+  "source_scope_actual_immutable_rows": 62,
+  "actual_first_native_media_test_count": 1,
+  "final_media5_and_full_Owner_ledger_not_yet_bound": false,
+  "synthetic_complete_scope_fixture_explicitly_not_production_proof": true,
+  "network_calls": 0,
+  "production_mutations": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "ELECON_AREK_FUTURE_IMAGE_POLICY_ADOPTION_V1",
+  "at_utc": "2026-11-27T11:56:47.801680+00:00",
+  "status": "CONSERVATIVE_PLANNING_ONLY_NO_NEW_IMAGE_AUTHORISATION",
+  "publication_plan_sha256": "83ad89e180dda1d718d90a4252964bc2bfbe2df97b3d4f8a3d5c20a1ea1624b5",
+  "root_final62_scope_adoption_sha256": "571feaae6e41fe8e331c2b22b01dfd8c0a51c7aa0afae7d039dbeba2f6b5e26b",
+  "root_media_scope_message_witness_sha256": "01de9ad336415be6fd7ab79b1a787f3cf269eea3050e53be63f5c628dab53173",
+  "owner_policy": "Use existing compatible real-prototype/base_vehicle illustrations, ignore paint; no new generation. All supplied logos owner-generated.",
+  "root_editorial_interpretation": [
+    "Execution colours and printed liveries were consolidated into base Items under current user scope.",
+    "Roof deflector-only proposals54112tractor/train merged into5410base; raw source metadata preserved.",
+    "Casting, assembly, wear, non-scale miniature proportions and combined plastic glazing alone do not force a new real-prototype picture.",
+    "Exterior cab/body/axle/equipment configurations remain separate; source labels alone do not prove physical identity.",
+    "Accepted generic5511 artwork depicts a documented ordinary vertical-rib execution without promising every historical tooling variant."
+  ],
+  "future_grouping_basis": "The final62cohort already represents colour/print-independent base configurations. Keep each remaining base configuration as one conservative planning slot; no extra cross-prototype consolidation is asserted without new evidence.",
+  "counts": {
+    "cohort": 62,
+    "adopted_existing_images": 5,
+    "gap_cards": 57,
+    "new_master_planning_slots": 56,
+    "known_donor_review_slots": 1,
+    "total_slots": 57,
+    "cross_card_group_savings_in_this_queue": 0
+  },
+  "review": {
+    "candidate_id": "ELECON-BASE-KAMAZ5410-TRACTOR",
+    "reason": "Existing native42 has explicit visible54112badge; no upload/edit/generation currently authorised."
+  },
+  "counts_are_proven_minimum": false,
+  "counts_are_generation_call_budget": false,
+  "new_generation_allowed": false,
+  "production_mutations": false,
+  "actual_uuid_binding": "All57gapUUIDs bound from actual62published ledger, not candidate-derived UUIDs.",
+  "prior_version_file": "future-image-policy-adoption-v1-sealed.json",
+  "prior_version_sha256": "2852e5ade09c6e31d3db77b987fc935eaa5626cec73d37cef48859c50ecc114e"
+}

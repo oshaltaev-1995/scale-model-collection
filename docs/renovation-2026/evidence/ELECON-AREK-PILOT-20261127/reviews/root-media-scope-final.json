@@ -1,0 +1,80 @@
+{
+  "schema": "ELECON_AREK_ROOT_FINAL_MEDIA_SCOPE_V1",
+  "at_utc": "2026-11-27T12:00:46.159392+00:00",
+  "status": "ROOT_ADOPTED_FIVE_EXACT_NATIVE_ACTUAL_TARGET_BINDINGS",
+  "root_personally_full_viewed_native_and_factual_target_photos": true,
+  "media_plan_file": "media-upload-plan.json",
+  "media_plan_sha256": "a77f755483e7c5726536ac7fde2c85bb84430a27402b26f78342b15bba5f1267",
+  "remaining_batch_file": "media-upload-plan-batch-02.json",
+  "remaining_batch_sha256": "58b48e88d9c2ce0b72ab5ab24e32803906c2b815d83ab5a6a9db8ff34c13b2b7",
+  "owner62_file": "owner-final62-readback.json",
+  "owner62_sha256": "8ee2e288653c40358b3957390623a908724469a14ba6c7439eff7aecee3c4a3f",
+  "initial_four_adoption_sha256": "5b822da150596e397bf048d82de7c0d06a45506c687ab5e4443ac5b3ff2c6d03",
+  "fifth_proposal_sha256": "b05e49dcd02d70b16606574b5ad0a36ec65bde9e4ac709533530daacb516fc17",
+  "rows": [
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5320-FLATBED",
+      "target_actual_uuid": "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "source_original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "physical_QA": "Root personally full-viewed native24 and actual82655, adopted ordinary5320open flatbed as base_vehicle; no exact miniature casting, finish or hidden-engine claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated"
+    },
+    {
+      "candidate_id": "ELECON-BASE-KAMAZ5511-DUMP",
+      "target_actual_uuid": "877e5d6a-a737-4199-9a73-8ec84baabb47",
+      "source_item_id": "cc385c3b-218c-4148-a316-4b54c20b0246",
+      "source_media_id": "3f3f35b8-89cc-5c9e-a066-673cb2f3a98b",
+      "source_original_sha256": "a02fd8813bdac1dc97d48ee1dab968c188b1cca602738707fff14b9a0a6fe95d",
+      "physical_QA": "Generic normal5511 may be illustrated by its documented ordinary vertical-rib body; image does not promise each historical tooling execution or55111hingedgate.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated"
+    },
+    {
+      "candidate_id": "ELECON-BASE-URAL4320-FLATBED",
+      "target_actual_uuid": "1a046871-758b-4ee6-98ed-a6e15648e040",
+      "source_item_id": "0d64fd5a-9c0c-45ec-b5fe-8d7ab5f1b71e",
+      "source_media_id": "ec07ee32-b113-51f6-be4f-d8f662c09cc5",
+      "source_original_sha256": "96a47caa4086941c7c12893cf4dabd756d7759f93d31dcdfd479d98514217dfa",
+      "physical_QA": "Ordinary threeaxle Ural4320 bonneted highopen cargo platform accepted. Two versus three small roofmarkers and board/casting detail are not asserted as distinct actual prototype configuration. Exact marker fitting is not promised.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated"
+    },
+    {
+      "candidate_id": "ELECON-BASE-ZIL131-CANVAS",
+      "target_actual_uuid": "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "source_item_id": "887c74bb-c918-4760-b727-9c6fe6df0137",
+      "source_media_id": "efae607b-0bb5-53f4-85a9-0507846901c6",
+      "source_original_sha256": "424a0cf37a491fe6b1c8e039ae8162800138f4a7986c92d78956a63afa0fbab4",
+      "physical_QA": "Real ZiL1316x6 with ordinary curved canvas cargo platform, headlamp guards and cab spotlight matches. Miniature glazing/casting and paint not promised.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated"
+    },
+    {
+      "candidate_id": "ELECON-BASE-AMOF15-FLATBED",
+      "target_actual_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+      "source_item_id": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+      "source_media_id": "0e150a3d-8797-5ca5-8f7b-35e43ef89c36",
+      "source_original_sha256": "132b0512e37a8484b27a3065172e74b34be370cadeae1b1c9d05748eebfee1c2",
+      "physical_QA": "Disc wheels, ordinarycargo bed and open-side cab under soft roof match. Not a tanker or highvan.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated"
+    }
+  ],
+  "rejected_pending_review": {
+    "candidate_id": "ELECON-BASE-KAMAZ5410-TRACTOR",
+    "reason": "Native42 visibly carries 54112 badge; source prototype designation differs. No edit or generation authorised."
+  },
+  "paint_waived": true,
+  "native_transformations": [],
+  "generation_calls": 0,
+  "factory_photograph_claim": false,
+  "scope_is_exhaustive_all1327_library_images": false
+}

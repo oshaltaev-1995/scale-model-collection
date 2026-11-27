@@ -690,8 +690,8 @@
     },
     {
       "path": "docs/renovation-2026/evidence/SOVA-PILOT-20261127/source-reconciliation/SOVA_IMPORT_GAP_REPORT.md",
-      "bytes": 7945,
-      "sha256": "73251433893bd1027cd0c04c95cb4787fbb0e193f8187ed93d4ae64705428fbe",
+      "bytes": 8018,
+      "sha256": "2deba6a0d4b777d957d2bae25ba49a6a0f62b49f6ffe7486f6f35c2d199b656c",
       "role": "Final fifth source report"
     },
     {
@@ -742,9 +742,25 @@
     },
     {
       "path": "docs/renovation-2026/reports/2026-11-27-SOVA-PRODUCTION-IMPORT.md",
-      "bytes": 7974,
-      "sha256": "157f447e73945527510ebe43b9818fa635d0a4e4b81dc3838e5e09ebe36de5b6",
+      "bytes": 8047,
+      "sha256": "b88fdccb604f46efd7b6a369d70e46c4b977ec04cdf3eb3254b6bd63b85cbf84",
       "role": "Main factual final report"
     }
-  ]
+  ],
+  "post_build_editorial_corrections": {
+    "at_utc": "2026-11-27T22:07:58.444819+00:00",
+    "reason": "Clarify actual zero redactions rather than imply session values were edited; factual counts, all original inputs, runtime, NET and ledger unchanged.",
+    "changes": [
+      {
+        "path": "docs/renovation-2026/reports/2026-11-27-SOVA-PRODUCTION-IMPORT.md",
+        "before_sha256": "157f447e73945527510ebe43b9818fa635d0a4e4b81dc3838e5e09ebe36de5b6",
+        "after_sha256": "b88fdccb604f46efd7b6a369d70e46c4b977ec04cdf3eb3254b6bd63b85cbf84"
+      },
+      {
+        "path": "docs/renovation-2026/evidence/SOVA-PILOT-20261127/source-reconciliation/SOVA_IMPORT_GAP_REPORT.md",
+        "before_sha256": "73251433893bd1027cd0c04c95cb4787fbb0e193f8187ed93d4ae64705428fbe",
+        "after_sha256": "2deba6a0d4b777d957d2bae25ba49a6a0f62b49f6ffe7486f6f35c2d199b656c"
+      }
+    ]
+  }
 }

@@ -1,0 +1,472 @@
+{
+  "schema": "SOVIET_REMAKES_TWO_LOGO_TARGETS_PREFLIGHT_V1",
+  "status": "PASS_NO_EXISTING_LOGOS_EXACT_5_ITEMS",
+  "at_utc": "2026-11-27T18:30:43.883247+00:00",
+  "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+  "series_id": "e259db9a-93eb-4019-95d3-d084618362bd",
+  "locales": {
+    "ru": {
+      "manufacturer": {
+        "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Советские ремейки",
+        "created_at": "2026-11-27T18:27:21.035283Z",
+        "updated_at": "2026-11-27T18:27:28.410849Z",
+        "description": "Историческая тематическая подборка советских ремейков зарубежных автомобильных моделей. Название используется для общего каталога; подтверждённые изготовители и материалы указываются в карточках моделей.",
+        "display_name": "Советские ремейки",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "series": {
+        "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Советские ремейки",
+        "created_at": "2026-11-27T18:27:50.476380Z",
+        "updated_at": "2026-11-27T18:27:56.423102Z",
+        "description": "Единая историческая подборка советских ремейков зарубежных моделей автомобилей в масштабе 1:43. Разные подтверждённые исполнения сохраняют отдельные карточки.",
+        "display_name": "Советские ремейки",
+        "release_state": "unknown",
+        "catalogue_completeness": "incomplete",
+        "expected_item_count": null,
+        "release_start": null,
+        "release_end": null,
+        "release_date_precision": "unknown",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "public_logo_present": false
+      },
+      "item_count": 5,
+      "item_projections": [
+        {
+          "id": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+          "name": "Maserati Mistral 3700 Coupé — «Прогресс», пластик",
+          "article_number": "Н-85-МГ",
+          "issue_number": null,
+          "prototype_model": "Maserati Mistral 3700 Coupé",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:11.282535Z",
+          "updated_at": "2026-11-27T18:29:11.616865Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Советские ремейки",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Советские ремейки"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "0666c84c-dfda-4ab6-946f-b575114bae63",
+          "name": "Alfa Romeo Giulia 1600SS",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Alfa Romeo Giulia 1600SS",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:35.297712Z",
+          "updated_at": "2026-11-27T18:29:35.731988Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Советские ремейки",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Советские ремейки"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "4044267e-3f0f-481b-81f3-45e5f17c12b6",
+          "name": "Fiat 500 Giardiniera",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Fiat 500 Giardiniera",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:38.805881Z",
+          "updated_at": "2026-11-27T18:29:39.356659Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Советские ремейки",
+          "aliases": [],
+          "brand": {
+            "id": "d9e08adb-61f2-4992-9b57-7b33f6438815",
+            "name": "FIAT"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Советские ремейки"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "babe2740-bbda-4867-b377-1e693cb14541",
+          "name": "Innocenti Morris IM3",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Innocenti Morris IM3",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:29.126932Z",
+          "updated_at": "2026-11-27T18:29:29.577014Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Советские ремейки",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Советские ремейки"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "62290954-823e-4419-8504-44f5bd4bee6a",
+          "name": "Maserati Mistral 3700 Coupé — АТЭ-1, металл",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Maserati Mistral 3700 Coupé",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:32.235658Z",
+          "updated_at": "2026-11-27T18:29:32.657179Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Советские ремейки",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Советские ремейки"
+          },
+          "primary_image": null
+        }
+      ]
+    },
+    "en": {
+      "manufacturer": {
+        "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Soviet Model Remakes",
+        "created_at": "2026-11-27T18:27:21.035283Z",
+        "updated_at": "2026-11-27T18:27:28.410849Z",
+        "description": "Historical collection of Soviet remakes of foreign model cars. This name identifies the shared catalogue; confirmed producers and materials are recorded on individual model cards.",
+        "display_name": "Soviet Model Remakes",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": false
+      },
+      "series": {
+        "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Soviet Model Remakes",
+        "created_at": "2026-11-27T18:27:50.476380Z",
+        "updated_at": "2026-11-27T18:27:56.423102Z",
+        "description": "A single historical collection of Soviet remakes of foreign model cars in 1:43 scale. Distinct confirmed model executions retain separate catalogue records.",
+        "display_name": "Soviet Model Remakes",
+        "release_state": "unknown",
+        "catalogue_completeness": "incomplete",
+        "expected_item_count": null,
+        "release_start": null,
+        "release_end": null,
+        "release_date_precision": "unknown",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "public_logo_present": false
+      },
+      "item_count": 5,
+      "item_projections": [
+        {
+          "id": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+          "name": "Maserati Mistral 3700 Coupé — Progress, plastic",
+          "article_number": "Н-85-МГ",
+          "issue_number": null,
+          "prototype_model": "Maserati Mistral 3700 Coupé",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:11.282535Z",
+          "updated_at": "2026-11-27T18:29:11.616865Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Soviet Model Remakes",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Soviet Model Remakes"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "0666c84c-dfda-4ab6-946f-b575114bae63",
+          "name": "Alfa Romeo Giulia 1600SS",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Alfa Romeo Giulia 1600SS",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:35.297712Z",
+          "updated_at": "2026-11-27T18:29:35.731988Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Soviet Model Remakes",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Soviet Model Remakes"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "4044267e-3f0f-481b-81f3-45e5f17c12b6",
+          "name": "Fiat 500 Giardiniera",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Fiat 500 Giardiniera",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:38.805881Z",
+          "updated_at": "2026-11-27T18:29:39.356659Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Soviet Model Remakes",
+          "aliases": [],
+          "brand": {
+            "id": "d9e08adb-61f2-4992-9b57-7b33f6438815",
+            "name": "FIAT"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Soviet Model Remakes"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "babe2740-bbda-4867-b377-1e693cb14541",
+          "name": "Innocenti Morris IM3",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Innocenti Morris IM3",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:29.126932Z",
+          "updated_at": "2026-11-27T18:29:29.577014Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Soviet Model Remakes",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Soviet Model Remakes"
+          },
+          "primary_image": null
+        },
+        {
+          "id": "62290954-823e-4419-8504-44f5bd4bee6a",
+          "name": "Maserati Mistral 3700 Coupé — ATE-1, metal",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "Maserati Mistral 3700 Coupé",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T18:29:32.235658Z",
+          "updated_at": "2026-11-27T18:29:32.657179Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "manufacturer_name": "Soviet Model Remakes",
+          "aliases": [],
+          "brand": null,
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": {
+            "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+            "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+            "name": "Soviet Model Remakes"
+          },
+          "primary_image": null
+        }
+      ]
+    }
+  },
+  "request_receipts": [
+    {
+      "at_utc": "2026-11-27T18:30:44.146540+00:00",
+      "http_status": 200,
+      "bytes": 1634,
+      "content_type": "application/json",
+      "sha256": "047f3d62a9e792552f0df67cbc12eada447ebc29dc04c65ce29f7308011665c8",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/manufacturers/03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:44.384342+00:00",
+      "http_status": 200,
+      "bytes": 1617,
+      "content_type": "application/json",
+      "sha256": "59e3dbe013d4231c66598cc0cf165dfed674942d9c32303db2e5116e72913b87",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/series/e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:44.636351+00:00",
+      "http_status": 200,
+      "bytes": 11562,
+      "content_type": "application/json",
+      "sha256": "bf9af02919297ba88854e1b534e7abf3993eb728cc517585c3b2c11552b1ba6c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:44.954401+00:00",
+      "http_status": 200,
+      "bytes": 11562,
+      "content_type": "application/json",
+      "sha256": "bf9af02919297ba88854e1b534e7abf3993eb728cc517585c3b2c11552b1ba6c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:45.230024+00:00",
+      "http_status": 200,
+      "bytes": 1240,
+      "content_type": "application/json",
+      "sha256": "98fd8a6cd16e009da3a0897a16983503fe20844c2a0a40bbc9f0d82ca516e43d",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/manufacturers/03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:45.434497+00:00",
+      "http_status": 200,
+      "bytes": 1223,
+      "content_type": "application/json",
+      "sha256": "29c6697eed4cd34ceb49d1796e06729263eac7e9b7df5955ab38215777713382",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/series/e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:45.705984+00:00",
+      "http_status": 200,
+      "bytes": 9563,
+      "content_type": "application/json",
+      "sha256": "4174cd9d859a9c83e7e5cd18fe5ca96f51feee50a4a4e542a54d32906b58f28c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:30:46.698120+00:00",
+      "http_status": 200,
+      "bytes": 9563,
+      "content_type": "application/json",
+      "sha256": "4174cd9d859a9c83e7e5cd18fe5ca96f51feee50a4a4e542a54d32906b58f28c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "en"
+    }
+  ],
+  "signed_urls_persisted": false,
+  "authorization_or_cookies_used": false,
+  "production_mutations": false
+}

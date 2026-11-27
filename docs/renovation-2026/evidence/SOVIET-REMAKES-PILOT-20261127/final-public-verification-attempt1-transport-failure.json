@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE_TRANSPORT_FAILURE_NO_PASS_WRITTEN",
+  "at_utc": "2026-11-27T18:50:21.773862+00:00",
+  "failed_phase": "additional54 detailreadback after successful global old/new items, makers and series assertions",
+  "failing_public_item_id": "9d0ccac7-8864-4742-a34b-6197c00406c1",
+  "error": "Anonymous HTTPS GET transport failure, helper30secondtimeout; no HTTP denial or auth bypass",
+  "runtime_sha256": "8a07e07ff8119a0730d71d278ce0a62ab71a8560ea5fc85b49b00abe90e945ff",
+  "frozen_ledger_sha256": "dfbee3db190aee1a8f1fb89a7efc8592990b3f42eedfaf929bebbf96889c3366",
+  "output_PASS_file_created": false,
+  "production_mutations": false,
+  "action": "Repeat same read-only final capture with identical code and frozen inputs; no publication retry."
+}

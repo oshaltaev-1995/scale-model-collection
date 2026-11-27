@@ -1,0 +1,646 @@
+{
+  "schema": "SOVIET_REMAKES_PROPOSED_FUTURE_ILLUSTRATION_GROUPS_V1",
+  "status": "PLANNING_ONLY_NOT_GENERATION_AUTHORIZATION_OR_MINIMUM_CALL_ESTIMATE",
+  "at_utc": "2026-11-27T18:40:39.733419+00:00",
+  "sealed_field_plan_sha256": "c21676d02c97c605e788f098a38c12c9332f034d42fcaa5c45242e5b115a8b6f",
+  "target_candidate_count": 54,
+  "unique_exact_prototype_labels": 50,
+  "planning_groups": 52,
+  "grouped_double_card_families": 2,
+  "existing_reuse_bindings": 0,
+  "new_generation_allowed": false,
+  "groups": [
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-001",
+      "prototype_model": "Simca Oceane",
+      "candidate_ids": [
+        "REM-001"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-002",
+      "prototype_model": "Renault Dauphine",
+      "candidate_ids": [
+        "REM-002"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-003",
+      "prototype_model": "Panhard 24CT",
+      "candidate_ids": [
+        "REM-004"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-004",
+      "prototype_model": "Panhard 24BT",
+      "candidate_ids": [
+        "REM-005"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-005",
+      "prototype_model": "Fiat 850",
+      "candidate_ids": [
+        "REM-006"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-006",
+      "prototype_model": "Alfa Romeo Giulia TZ",
+      "candidate_ids": [
+        "REM-008"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-007",
+      "prototype_model": "Lotus Europa",
+      "candidate_ids": [
+        "REM-009"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-008",
+      "prototype_model": "Silhouette GS 70",
+      "candidate_ids": [
+        "REM-010"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-009",
+      "prototype_model": "Abarth 3000 SP",
+      "candidate_ids": [
+        "REM-011"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-010",
+      "prototype_model": "Alfa Romeo 2600 Berlina",
+      "candidate_ids": [
+        "REM-014"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-011",
+      "prototype_model": "Opel Kadett L",
+      "candidate_ids": [
+        "REM-015"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-012",
+      "prototype_model": "Iso Fidia",
+      "candidate_ids": [
+        "REM-016"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-013",
+      "prototype_model": "Matra 530 Vignale",
+      "candidate_ids": [
+        "REM-018"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-014",
+      "prototype_model": "Lancia Flavia Berlina",
+      "candidate_ids": [
+        "REM-019"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-015",
+      "prototype_model": "Mercedes-Benz 250 SE Coupé",
+      "candidate_ids": [
+        "REM-021"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-016",
+      "prototype_model": "Chevrolet Corvette Rondine",
+      "candidate_ids": [
+        "REM-022"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-017",
+      "prototype_model": "Rolls-Royce Silver Shadow Coupé",
+      "candidate_ids": [
+        "REM-023"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-018",
+      "prototype_model": "Bertone Runabout",
+      "candidate_ids": [
+        "REM-024"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-019",
+      "prototype_model": "Renault 16",
+      "candidate_ids": [
+        "REM-026"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-020",
+      "prototype_model": "Fiat 125",
+      "candidate_ids": [
+        "REM-027"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-021",
+      "prototype_model": "Volkswagen 1600 Variant",
+      "candidate_ids": [
+        "REM-028"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-022",
+      "prototype_model": "Chrysler Valiant Ghia V-280",
+      "candidate_ids": [
+        "REM-029"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-023",
+      "prototype_model": "Autobianchi Primula Coupé",
+      "candidate_ids": [
+        "REM-030"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-024",
+      "prototype_model": "Iso Grifo",
+      "candidate_ids": [
+        "REM-031"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-025",
+      "prototype_model": "Ferrari 275 GTB/4",
+      "candidate_ids": [
+        "REM-032"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-026",
+      "prototype_model": "Ford Mustang 2+2 Bertone",
+      "candidate_ids": [
+        "REM-033"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-027",
+      "prototype_model": "Chaparral 2J",
+      "candidate_ids": [
+        "REM-034"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-028",
+      "prototype_model": "Ferrari 330 P4",
+      "candidate_ids": [
+        "REM-035"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-029",
+      "prototype_model": "Toyota 2000GT",
+      "candidate_ids": [
+        "REM-036"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-030",
+      "prototype_model": "Alfa Romeo Iguana",
+      "candidate_ids": [
+        "REM-037"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-031",
+      "prototype_model": "De Tomaso Pantera",
+      "candidate_ids": [
+        "REM-038"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-032",
+      "prototype_model": "NSU Ro 80",
+      "candidate_ids": [
+        "REM-039"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-033",
+      "prototype_model": "Maserati 3500 GTi Sebring",
+      "candidate_ids": [
+        "REM-040"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-034",
+      "prototype_model": "Mercedes-Benz 230 SL",
+      "candidate_ids": [
+        "REM-041"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-035",
+      "prototype_model": "Ferrari 250 GT Berlinetta Lusso",
+      "candidate_ids": [
+        "REM-042"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-036",
+      "prototype_model": "Fiat 1500 Siata TS",
+      "candidate_ids": [
+        "REM-043"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-037",
+      "prototype_model": "Fiat 1100R",
+      "candidate_ids": [
+        "REM-045"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-038",
+      "prototype_model": "Maserati Mistral 3700 Coupé",
+      "candidate_ids": [
+        "REM-046",
+        "REM-048"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Shared exactprototype label and no reviewed configuration distinction between material/factorymembers",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-039",
+      "prototype_model": "Autobianchi Primula",
+      "candidate_ids": [
+        "REM-047",
+        "REM-049"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Shared exactprototype label and no reviewed configuration distinction between material/factorymembers",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-040",
+      "prototype_model": "Stutz DV32",
+      "candidate_ids": [
+        "REM-050"
+      ],
+      "body_configuration": "1931 open-body casting",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-041",
+      "prototype_model": "Stutz DV32",
+      "candidate_ids": [
+        "REM-051"
+      ],
+      "body_configuration": "1933 raised canvas roof",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-042",
+      "prototype_model": "Stutz DV32",
+      "candidate_ids": [
+        "REM-052"
+      ],
+      "body_configuration": "1933 folded canvas roof",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-043",
+      "prototype_model": "Wanderer 1904",
+      "candidate_ids": [
+        "REM-053"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-044",
+      "prototype_model": "Ford Model T (1911)",
+      "candidate_ids": [
+        "REM-054"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-045",
+      "prototype_model": "Ford Consul Cortina",
+      "candidate_ids": [
+        "REM-057"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-046",
+      "prototype_model": "Innocenti Morris IM3",
+      "candidate_ids": [
+        "REM-058"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-047",
+      "prototype_model": "Alfa Romeo Giulia 1600SS",
+      "candidate_ids": [
+        "REM-059"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-048",
+      "prototype_model": "Fiat 500 Giardiniera",
+      "candidate_ids": [
+        "REM-060"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-049",
+      "prototype_model": "Ford Mustang Boss 302",
+      "candidate_ids": [
+        "REM-061"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-050",
+      "prototype_model": "Alfa Romeo 33/3",
+      "candidate_ids": [
+        "REM-062"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-051",
+      "prototype_model": "Chevrolet Corvette Astro II XP-880",
+      "candidate_ids": [
+        "REM-063"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    },
+    {
+      "planning_group_id": "SREM-ILLUSTRATION-052",
+      "prototype_model": "Ferrari 312 P Can-Am",
+      "candidate_ids": [
+        "REM-064"
+      ],
+      "body_configuration": "Accepted ordinary prototype/body, no material-only split for full-size illustration",
+      "basis": "Conservative single record; no broad same-brand merge",
+      "new_generation_authorized": false,
+      "current_existing_image_reuse_bindings": 0,
+      "render_or_generation_call_count_not_estimated": true
+    }
+  ],
+  "limits": [
+    "CandidateIDs only until actual all54UUIDs sealed.",
+    "52planninggroups is not52minimum generationcalls or budget.",
+    "Samefullsize prototype picture may serve distincttoycards after future exactbody/styleQA.",
+    "Actualgeneration remains separately unauthorized; no images created here."
+  ]
+}

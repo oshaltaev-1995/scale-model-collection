@@ -1,0 +1,10 @@
+﻿family,variant_description,evidence_detail,source_ids,recommendation
+Maserati Mistral ATE-1,Ранний металл A-10 vs поздний металл,"пластиковые/металлические спицы, кузовные эмблемы, надписи на днище",S01;S08,one casting family; split only if collector contract deems a stable manufacturer variant distinct
+Maserati Mistral Progress,Н-85-МГ vs МГ-085-01-4878,маркировка менялась по периоду; часть цвета/фары,S01;S08,"article alias/era, not automatic two cards"
+Autobianchi Primula ATE-1,Ранний vs поздний металл,"оконные рамки, эмблема, колёса",S01,not separate unless stable and supported
+Opel Kadett L Krugozor,"Ранние колёса, поздний винт вместо защёлок","8/10 выступов на дисках, крепление дна",S01,variant-history metadata
+Renault Dauphine Siharuli,Пять табличек регистрационных знаков,4769-A*69;7396-CD75;562-CC88;702-DC83;856-EN78,S01,"may be five decal variants, need manufacturer evidence before SKU splitting"
+NSU Ro-80,Три фабрики,Кругозор пластик; КФИ металл; ЗТМК металл,S01;S02,keep factory-specific distinct
+Ferrari 250GT Berlinetta Lusso,ЗТМК и КФИ,отделка хрома и тип коробки,S01;S02,factory-specific distinct
+Ferrari 275GTB/4 Донецк,Металл и пластик,ранние металлические экземпляры имеют иные днище/глушители,S01,check whether factory variations merit separate SKUs
+Stutz IA-1932 / IA-1933,Поднятый / сложенный тент,"сходный прототип, разный кузов",S12;S13,two distinct shapes not duplicates

@@ -1,0 +1,31 @@
+{
+  "schema": "SOVIET_REMAKES_SOURCE_FIELDS_LOCAL_INTEGRITY_V1",
+  "status": "PASS_LOCAL_REVIEW_INPUTS_NOT_PUBLICATION_OR_PUBLIC_SCOPE_VERIFICATION",
+  "at_utc": "2026-11-27T18:37:56.402541+00:00",
+  "input_pins": {
+    "source78-final-factual-review-v3.json": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e",
+    "publication-field-proposal54-v3.json": "e26de70683fd93019f66ffc0ed1d4c74dc654b96210e94ccecf430be32617f69",
+    "publication-field-proposal54-compact-v3.json": "3ce45c5389ab4ace2796bfa9b530f53f28979b25a53a01780cd4ffe9ad0c3620",
+    "source78-final-decision-crosswalk-v3.csv": "e234188a2d01d4da4b09375eaaea01c8d0093e5193a207361905538e8b080ae1",
+    "source16-conflicts-and-9-variants-review-v2.json": "295748efd817fa9b192d7d2be09ac61fa00d47c9ef5838b89a4974a629cf65a8"
+  },
+  "counts": {
+    "source78": 78,
+    "proposed54": 54,
+    "no_new_card24": 24,
+    "first5_fields_equal_root_sealed": 5,
+    "selected_factual_photo_paths_rehashed": 209,
+    "catalogue_fields_per_item": 19,
+    "Soviet_article_verified": 2,
+    "article_NULL": 52,
+    "public_factory_unknown_not_blocker": true,
+    "new_generation": 0
+  },
+  "no_network_calls": true,
+  "no_production_calls": true,
+  "no_raw_archive_mutation": true,
+  "first5_field_source": "sealed-batch1-fields.json",
+  "first5_field_source_sha256": "9efda541b459643486d6763655929957478d75aec1c9e54574132b26a61b9df4",
+  "historical_full_catalogue_completeness_claimed": false,
+  "sealing_and_production_state": "Root exact-field seal remains authoritative; source proposals never authorize duplicate creation of already published five."
+}

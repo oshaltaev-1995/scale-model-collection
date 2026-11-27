@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "at_utc": "2026-11-27T18:07:35.363567+00:00",
+  "archive_sha256": "e7cf1669439d2abe3e6ba50c859d237724088ac2404c11add94c6ebc1a4803b6",
+  "members": 12,
+  "validated_hashes": [
+    {
+      "file": "CONFLICTS_16.csv",
+      "sha256": "d11e1ec495572b9442bdf7019f90d0520fc69718370ce8b6e81a9dbc9fd54b6f"
+    },
+    {
+      "file": "CORE_143_RESEARCH_QUEUE.csv",
+      "sha256": "7ba79bf39fe187c940bb28f5eef6c25733fdf193d7e3586a85a1bf534b72e602"
+    },
+    {
+      "file": "HISTORIC_VARIANT_NOTES_9.csv",
+      "sha256": "94b820e40dddfaa7af4a8abcf369ca7c408ed9ec48d5cb5d76fccf559390d252"
+    },
+    {
+      "file": "NONSTANDARD_AND_HOLD.csv",
+      "sha256": "54cd462c8f75c8054172bca7078f2c239e9f93b83b044fb422d19a84e60a6c50"
+    },
+    {
+      "file": "PACKAGE_README.md",
+      "sha256": "47162c85d3a72e48525776863b400fd42c50e22f3bb9a6fb6489a72b6b89dff0"
+    },
+    {
+      "file": "PREVIOUS_SEED_67_AS_RECEIVED.csv",
+      "sha256": "ccc66ade3004ad98dc3a8af8b7ecb1dac18486b930afc6a70af7e0e8c004f8ed"
+    },
+    {
+      "file": "README_FOR_CODEX.md",
+      "sha256": "1ddb553f9014e75468578bb43c50d86c304afcff83e0a345786e0da9b44152c0"
+    },
+    {
+      "file": "SOURCE_INDEX_25.csv",
+      "sha256": "1d6c61465f4d21676495cf190cf614e05b98ef119344cba9082ed69b3fe9ce00"
+    },
+    {
+      "file": "SOVIET_REMAKES_REGISTER_78.csv",
+      "sha256": "42510b5d377b8d6c4e9af70738d87db3b347eabe53c7bc2ee4f756fc5e35402b"
+    },
+    {
+      "file": "SOVIET_REMAKES_SOURCE_REPORT.md",
+      "sha256": "ab8505a7711f1a3889cd02c36b9518f2a89f0de81053d2bdba9ecbbedddbc2c9"
+    },
+    {
+      "file": "SOVIET_REMAKES_VERIFIED_RESEARCH_2026-11-19.xlsx",
+      "sha256": "f5b6383dbb38eceb0153908e4eeb6c6ea0727afbeffdaec12e485adf3fa5da4a"
+    }
+  ],
+  "archive_scripts_executed": false
+}

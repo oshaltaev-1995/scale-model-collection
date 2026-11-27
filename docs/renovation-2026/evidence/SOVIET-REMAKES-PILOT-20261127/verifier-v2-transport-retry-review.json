@@ -1,0 +1,65 @@
+{
+  "schema": "SOVIET_REMAKES_V2_BOUNDED_TRANSPORT_RETRY_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_TRANSPORT_ONLY_DELTA",
+  "at_utc": "2026-11-27T18:53:36.813815+00:00",
+  "reviewed_v2_sha256": "3c5358d3806cb479dfa52fb2faaba5343d866e172272da45150c8b5b093ae334",
+  "previous_reviewed_v1_sha256": "8a07e07ff8119a0730d71d278ce0a62ab71a8560ea5fc85b49b00abe90e945ff",
+  "exact_reverse_delta_equals_v1": true,
+  "only_delta": "Same get_json call wrapped with atmost3 attempts on pinnedhelper transportmarker, plus bounded recoverymetadata inresult.",
+  "checks": {
+    "same_path_locale_params_each_attempt": true,
+    "at_most_three_total_attempts": true,
+    "HTTP_status_or_invalidJSON_not_retried": true,
+    "semantic_assertions_not_caught": true,
+    "no_credentials_or_alternateURL_or_mutations": true,
+    "retry_log_only_relativeAPIpath_locale_attempt_and_genericreason": true,
+    "all_previous_code_ledger_input_stability_checks_exactly_unchanged": true,
+    "ownruntimeSHA_uses_v2___file___bytes": true,
+    "output_only_after_complete_success_and_prior_output_refused": true,
+    "method_is_GET_only_via_previously_pinnedhelper": true
+  },
+  "isolated_offline_wrapper_tests": [
+    {
+      "test": "Firstattemptsuccess unchangedresponse",
+      "passed": true,
+      "actual_attempts": 1,
+      "recovery_log_rows": 0
+    },
+    {
+      "test": "Exactly2transportfailures then3rdsuccess",
+      "passed": true,
+      "actual_attempts": 3,
+      "recovery_log_rows": 2
+    },
+    {
+      "test": "Three transportfailures rethrow, nofourthattempt",
+      "passed": true,
+      "actual_attempts": 3,
+      "recovery_log_rows": 2
+    },
+    {
+      "test": "HTTP503 not retried",
+      "passed": true,
+      "actual_attempts": 1,
+      "recovery_log_rows": 0
+    },
+    {
+      "test": "InvalidJSON not retried",
+      "passed": true,
+      "actual_attempts": 1,
+      "recovery_log_rows": 0
+    },
+    {
+      "test": "SemanticAssertionError not swallowed",
+      "passed": true,
+      "actual_attempts": 1,
+      "recovery_log_rows": 0
+    }
+  ],
+  "isolated_test_code_scope": "Only extracted retryfunction AST executed against fake get_json callback; no real verifier/helper import or HTTP.",
+  "tests_passed": 6,
+  "actual_HTTP_requests": 0,
+  "production_mutations": false,
+  "verifier_or_input_or_ledger_mutations": false,
+  "scope_limit": "Review adds no new finalinput/Owner/publicdata claims; existing accepted V1logic remains authority."
+}

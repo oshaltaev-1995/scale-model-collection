@@ -1,0 +1,30 @@
+{
+  "schema": "SOVIET_REMAKES_INDEPENDENT_VERIFIER_STATIC_REVIEW_V2",
+  "at_utc": "2026-11-27T18:36:59.456198+00:00",
+  "status": "PASS_STATIC_REVIEW_FINAL_FROZEN_INPUTS_PENDING",
+  "reviewed_code_sha256": "8a07e07ff8119a0730d71d278ce0a62ab71a8560ea5fc85b49b00abe90e945ff",
+  "code_lines": 122,
+  "prior_review_sha256": "1739498e6a8efa0d73959ce71bfd85094c6ddb0bd6a611efe56dc810af1cab75",
+  "reviewed_changes": {
+    "mandatory_six_input_keys": "Requiredsixkeysare asserted before anyHTTP; allpinsrehash atstart.",
+    "source78_scope": "ApprovedIDs exactexpected and disjointno-newcard set, unionexactREM001..078.",
+    "start_end_stability": "Startcode/ledgerSHA captured; code/ledger andallinputpins rehashed beforePASSwrite.",
+    "initial_runtime_identity": "Resultuses initialcode/ledgerSHA ratherthanunreviewedendbytes.",
+    "OwnerUUID_coverage": "Listlength=setlength=actualmappinglength and exactUUIDset.",
+    "generic_maker_scope": "Anonymousgenericlisting exactbaselineUUIDset plusoneactualnewmaker.",
+    "logo_coverage": "PresenceonlyinthisNETadapter; separatepinnedOwner/RUENbodyreceipts explicitly identified."
+  },
+  "schema_and_safety": "Previouslyreadwhole4c9832 code plus all8a07delta andmiddle flow checked againstpublicDTO/projections. GET-only previoushelpers bytespinned, localeprojections/canonicalnames/sourcecount/Owner19imageNULLscope compatible.",
+  "material_findings_remaining": [],
+  "current_final_input_files_not_yet_complete": true,
+  "final_input_or_ledger_binding_claimed": false,
+  "code_executed": false,
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "source_or_ledger_or_code_edits": false,
+  "limits": [
+    "Staticreview only; no actualNETPASS or finalOwner/ledger source verification claimed.",
+    "Rootmustfreeze complete finalinputsincluding actualOwnerhash; main currently refuses unsealedpublication ledger beforeHTTP.",
+    "Logoactualbodyproof is separate coverage, not bodydecode performedbythisadapter."
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema": "SOVIET_REMAKES_TWO_LOGOS_ACTUAL_PUBLIC_RU_EN_V1",
+  "status": "PASS_FOUR_LOGO_BODIES_EXACT_EXPECTED_RU_EN",
+  "at_utc": "2026-11-27T18:39:30.102701+00:00",
+  "source_preflight_sha256": "058aa547a7017ab59728622e0676a81891313c0ef338ef37393bd09a19e363bc",
+  "target_preflight_sha256": "02d25a6f9009a675b036ac3e88681b60b08ca516f39361f5867bc66e802273f8",
+  "rows": [
+    {
+      "target_kind": "manufacturer",
+      "target_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "ru",
+      "current_item_count_observed": 9,
+      "public_projection": {
+        "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Советские ремейки",
+        "created_at": "2026-11-27T18:27:21.035283Z",
+        "updated_at": "2026-11-27T18:27:28.410849Z",
+        "description": "Историческая тематическая подборка советских ремейков зарубежных автомобильных моделей. Название используется для общего каталога; подтверждённые изготовители и материалы указываются в карточках моделей.",
+        "display_name": "Советские ремейки",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "actual_and_expected_body_sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+      "body_bytes": 48830,
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "body_receipt": {
+        "at_utc": "2026-11-27T18:39:25.758214+00:00",
+        "http_status": 200,
+        "bytes": 48830,
+        "content_type": "image/webp",
+        "sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "en",
+      "current_item_count_observed": 10,
+      "public_projection": {
+        "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Soviet Model Remakes",
+        "created_at": "2026-11-27T18:27:21.035283Z",
+        "updated_at": "2026-11-27T18:27:28.410849Z",
+        "description": "Historical collection of Soviet remakes of foreign model cars. This name identifies the shared catalogue; confirmed producers and materials are recorded on individual model cards.",
+        "display_name": "Soviet Model Remakes",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "actual_and_expected_body_sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+      "body_bytes": 48830,
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "body_receipt": {
+        "at_utc": "2026-11-27T18:39:26.549098+00:00",
+        "http_status": 200,
+        "bytes": 48830,
+        "content_type": "image/webp",
+        "sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "target_kind": "series",
+      "target_id": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "ru",
+      "current_item_count_observed": 10,
+      "public_projection": {
+        "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Советские ремейки",
+        "created_at": "2026-11-27T18:27:50.476380Z",
+        "updated_at": "2026-11-27T18:27:56.423102Z",
+        "description": "Единая историческая подборка советских ремейков зарубежных моделей автомобилей в масштабе 1:43. Разные подтверждённые исполнения сохраняют отдельные карточки.",
+        "display_name": "Советские ремейки",
+        "release_state": "unknown",
+        "catalogue_completeness": "incomplete",
+        "expected_item_count": null,
+        "release_start": null,
+        "release_end": null,
+        "release_date_precision": "unknown",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "public_logo_present": true
+      },
+      "actual_and_expected_body_sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+      "body_bytes": 48830,
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "body_receipt": {
+        "at_utc": "2026-11-27T18:39:27.566987+00:00",
+        "http_status": 200,
+        "bytes": 48830,
+        "content_type": "image/webp",
+        "sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    },
+    {
+      "target_kind": "series",
+      "target_id": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "en",
+      "current_item_count_observed": 10,
+      "public_projection": {
+        "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "name": "Soviet Model Remakes",
+        "created_at": "2026-11-27T18:27:50.476380Z",
+        "updated_at": "2026-11-27T18:27:56.423102Z",
+        "description": "A single historical collection of Soviet remakes of foreign model cars in 1:43 scale. Distinct confirmed model executions retain separate catalogue records.",
+        "display_name": "Soviet Model Remakes",
+        "release_state": "unknown",
+        "catalogue_completeness": "incomplete",
+        "expected_item_count": null,
+        "release_start": null,
+        "release_end": null,
+        "release_date_precision": "unknown",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "public_logo_present": true
+      },
+      "actual_and_expected_body_sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+      "body_bytes": 48830,
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "WEBP",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "body_receipt": {
+        "at_utc": "2026-11-27T18:39:28.506185+00:00",
+        "http_status": 200,
+        "bytes": 48830,
+        "content_type": "image/webp",
+        "sha256": "3b23550be21c3fd4424272e4c3bd782b3334734f7b3cf2fdfd1ce6553a2d1115",
+        "authenticated": false,
+        "signed_url_persisted": false
+      },
+      "signed_URL_persisted": false,
+      "body_saved": false
+    }
+  ],
+  "old5_subset_preservation": [
+    {
+      "locale": "ru",
+      "original_five_item_ids": [
+        "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+        "0666c84c-dfda-4ab6-946f-b575114bae63",
+        "4044267e-3f0f-481b-81f3-45e5f17c12b6",
+        "babe2740-bbda-4867-b377-1e693cb14541",
+        "62290954-823e-4419-8504-44f5bd4bee6a"
+      ],
+      "original_five_projections_exactly_preserved": true,
+      "current_scope_count": 11
+    },
+    {
+      "locale": "en",
+      "original_five_item_ids": [
+        "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+        "0666c84c-dfda-4ab6-946f-b575114bae63",
+        "4044267e-3f0f-481b-81f3-45e5f17c12b6",
+        "babe2740-bbda-4867-b377-1e693cb14541",
+        "62290954-823e-4419-8504-44f5bd4bee6a"
+      ],
+      "original_five_projections_exactly_preserved": true,
+      "current_scope_count": 11
+    }
+  ],
+  "nonlogo_maker_and_series_metadata_exactly_unchanged_RU_EN": true,
+  "scope_limit": "Root resumed authorized remaining card publication after terminal logo success; observed current itemcounts may grow. This receipt proves original five item projections preserved, not final54 card scope.",
+  "anonymous_metadata_GET_receipts": [
+    {
+      "at_utc": "2026-11-27T18:39:25.104523+00:00",
+      "http_status": 200,
+      "bytes": 2446,
+      "content_type": "application/json",
+      "sha256": "3245e398a730a72bc27b1418fbf9787c56d24f6d3ee91951a2ba0721f3c9a151",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/manufacturers/03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:26.024799+00:00",
+      "http_status": 200,
+      "bytes": 2054,
+      "content_type": "application/json",
+      "sha256": "b6bc07430afa4f6ada224bf6df57b9e4288687e02a934b3c7af3d227c27333ab",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/manufacturers/03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:27.019450+00:00",
+      "http_status": 200,
+      "bytes": 2430,
+      "content_type": "application/json",
+      "sha256": "cbf5b82aa98ba980d205f4c78c4b159719df7bc5672701300ed24ef3ffc8042c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/series/e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:27.861257+00:00",
+      "http_status": 200,
+      "bytes": 2036,
+      "content_type": "application/json",
+      "sha256": "28b8faa3fb1980ee75910de101493f5758b691c8c093beb22b526f338ecbc57f",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/series/e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:28.903723+00:00",
+      "http_status": 200,
+      "bytes": 25113,
+      "content_type": "application/json",
+      "sha256": "092729c2899d11775bda566b83a45d043e32aab6cc9dd1050bee98175e45704c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:29.309024+00:00",
+      "http_status": 200,
+      "bytes": 25113,
+      "content_type": "application/json",
+      "sha256": "092729c2899d11775bda566b83a45d043e32aab6cc9dd1050bee98175e45704c",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "ru"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:29.703432+00:00",
+      "http_status": 200,
+      "bytes": 20750,
+      "content_type": "application/json",
+      "sha256": "097cb0b84cde0c3d1ab5c663f5a465cf39c75e8ef8590012c0d3300a1d9c3b23",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "en"
+    },
+    {
+      "at_utc": "2026-11-27T18:39:30.101970+00:00",
+      "http_status": 200,
+      "bytes": 20750,
+      "content_type": "application/json",
+      "sha256": "097cb0b84cde0c3d1ab5c663f5a465cf39c75e8ef8590012c0d3300a1d9c3b23",
+      "authenticated": false,
+      "signed_url_persisted": false,
+      "api_path": "/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page=1&page_size=100",
+      "locale": "en"
+    }
+  ],
+  "authorization_or_cookies_used": false,
+  "signed_URLs_persisted": false,
+  "body_files_saved": false,
+  "additional_production_mutations": false,
+  "generation_calls": 0
+}

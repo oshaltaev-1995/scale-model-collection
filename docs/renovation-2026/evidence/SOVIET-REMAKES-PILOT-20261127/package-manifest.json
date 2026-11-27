@@ -1,0 +1,259 @@
+{
+  "schema": "SOVIET_REMAKES_COMPLETED_EVIDENCE_MANIFEST_V1",
+  "status": "PASS_COMPLETE_PUBLICATION_EVIDENCE",
+  "at_utc": "2026-11-27T18:55:21.722867+00:00",
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/README.md",
+      "bytes": 1616,
+      "sha256": "3ad6621f17121594045d9bd58d379f43dfdff67c7bdbcd45cdee379177ce03da"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/existing-image-prefilter-and-lineage.json",
+      "bytes": 66858,
+      "sha256": "f5077e4c561dbccade6235342161aa5d214f485dedee60ee38fdaf00b68c8bc0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/final-public-verification-actual.json",
+      "bytes": 7088512,
+      "sha256": "2d02bb0a93cd9c3066d2e47f0f7056402dcb2946fc56d474da331cf59cca0ab6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/final-public-verification-attempt1-transport-failure.json",
+      "bytes": 766,
+      "sha256": "5c7c544b419c1faf4abc949b6deb1cbd11b005e67f869c6ec2100fcbf111923d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/final-public-verification-attempt2-transport-failure.json",
+      "bytes": 757,
+      "sha256": "3ae662cf7534f71ec8b4e8be0608b88993191cd1bbef53ae993eb56b0ce1de80"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/future-image-planning-groups-proposed.json",
+      "bytes": 26930,
+      "sha256": "50c055f73009a41e2045c7ee20851455475aaf1b8e7151d89855ad124554274d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/independent-final54-local-review.json",
+      "bytes": 38022,
+      "sha256": "e49657fd7affa28a70c2568d46e971c6f3fbe50eeb5045a56da872b985077351"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/input-integrity.json",
+      "bytes": 1786,
+      "sha256": "e316f7b57394afd4a436297c03a35297db59ba28c52f71131d0fe7b27499b608"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/logo-actual-owner-two-targets.json",
+      "bytes": 2976,
+      "sha256": "ef35b8ea3f4a2f698e7774094153d06a37dbf9b5067edbbf5ebc1cbaaed91e6a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/logo-actual-public-two-targets-ru-en.json",
+      "bytes": 11897,
+      "sha256": "90b2c92fdb4553fe4fdc5ce163e490e33a750fafccca39a18dd7092f5949e1b1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/modimio-series-logos/actual-owner-three-series-logos.json",
+      "bytes": 5302,
+      "sha256": "1751265fa17e2c13d9d3e28199ebeed91d3815928c7187b982391a341e9dd502"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/modimio-series-logos/actual-public-three-series-logos-ru-en.json",
+      "bytes": 17635,
+      "sha256": "09f13933ff182913da034339ea0ea122c4f952b422b4df373f129964c2096fa7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/modimio-series-logos/preflight-three-series-logos.json",
+      "bytes": 519692,
+      "sha256": "42aa397a358bcb8ec7c49fb39e0f2697d4f989b2e82a8751cbf4bf02a6429898"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/own-logos-and-names-preflight.json",
+      "bytes": 5004,
+      "sha256": "058aa547a7017ab59728622e0676a81891313c0ef338ef37393bd09a19e363bc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/owner-final-readback.json",
+      "bytes": 4062,
+      "sha256": "50f91a203924f5ed1aecd0f3144a8e936eccb44e1dc2df28f4f1c49235318dfd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/owner-target-preflight.json",
+      "bytes": 630,
+      "sha256": "728d4a481abacf04fc53c3bf1337bb3ce21ca0cff2d1f87667f3ef3e7642a5bd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/preflight-items-makers.json",
+      "bytes": 6529067,
+      "sha256": "c3ba6b5f2ecf10d6c8d214980d2a6a97708d24bccbdcf76506022ac33293a39f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/preflight-own-logo-targets.json",
+      "bytes": 18792,
+      "sha256": "02d25a6f9009a675b036ac3e88681b60b08ca516f39361f5867bc66e802273f8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/preflight-series-after-modimio-logos.json",
+      "bytes": 23375,
+      "sha256": "e358544705370d35c59d3c2614dc1547292db904f932909d7798c2cc6669494c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/production-mutation-ledger-at-verification.json",
+      "bytes": 19597,
+      "sha256": "dfbee3db190aee1a8f1fb89a7efc8592990b3f42eedfaf929bebbf96889c3366"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/production-mutation-ledger.json",
+      "bytes": 19834,
+      "sha256": "05ac908559472f7d97c5ce606a05949512707ba23f4df9a3551c2a6529ce72c0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/reviewed-helper-sources/aist-pilot-20261127/verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/reviewed-helper-sources/modimio-pilot-20261127/verify_public_result.py",
+      "bytes": 11216,
+      "sha256": "6522198997b2f9ae77e404298d729c104d9f22ca5e76609f9fef88e8f05823cd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/root-final-source-disposition.json",
+      "bytes": 2081,
+      "sha256": "bc9feba91cdea124ee84e8c5e1003d87504b167503e7d406904aa55d1ba17c75"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/root-unified-catalogue-policy-and-metadata-plan.json",
+      "bytes": 2765,
+      "sha256": "b042bb4df3f2c826432f91bfeab11ed42fb926b4fbc2a9089cf1fd47f4089fd7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/sealed-batch1-fields.json",
+      "bytes": 7365,
+      "sha256": "9efda541b459643486d6763655929957478d75aec1c9e54574132b26a61b9df4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/sealed-batch2-fields.json",
+      "bytes": 47366,
+      "sha256": "e940a0121e433acf8578a19c9778981f5073e4b1632ff25006739fb0207a4498"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/sealed-batch3-fields.json",
+      "bytes": 11900,
+      "sha256": "f433a505ea8ca55bd06315188d9b4f530e003dd0cc32842667916e3b748da419"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/sealed-final-fields.json",
+      "bytes": 65946,
+      "sha256": "c21676d02c97c605e788f098a38c12c9332f034d42fcaa5c45242e5b115a8b6f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-fields-local-integrity-v3.json",
+      "bytes": 1619,
+      "sha256": "a0812a4fa1f697fac224d03599028ab654c38523238ecd9d10ae015db687aefc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/CHECKSUMS_SHA256.txt",
+      "bytes": 1028,
+      "sha256": "589b917d774ace7c87be8a4e6a958f4a383db49f7468d5bae420285270043583"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/CONFLICTS_16.csv",
+      "bytes": 4048,
+      "sha256": "d11e1ec495572b9442bdf7019f90d0520fc69718370ce8b6e81a9dbc9fd54b6f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/HISTORIC_VARIANT_NOTES_9.csv",
+      "bytes": 1875,
+      "sha256": "94b820e40dddfaa7af4a8abcf369ca7c408ed9ec48d5cb5d76fccf559390d252"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/NONSTANDARD_AND_HOLD.csv",
+      "bytes": 15565,
+      "sha256": "54cd462c8f75c8054172bca7078f2c239e9f93b83b044fb422d19a84e60a6c50"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/PACKAGE_README.md",
+      "bytes": 1910,
+      "sha256": "47162c85d3a72e48525776863b400fd42c50e22f3bb9a6fb6489a72b6b89dff0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/README_FOR_CODEX.md",
+      "bytes": 6999,
+      "sha256": "1ddb553f9014e75468578bb43c50d86c304afcff83e0a345786e0da9b44152c0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/SOURCE_INDEX_25.csv",
+      "bytes": 6371,
+      "sha256": "1d6c61465f4d21676495cf190cf614e05b98ef119344cba9082ed69b3fe9ce00"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/SOVIET_REMAKES_REGISTER_78.csv",
+      "bytes": 71817,
+      "sha256": "42510b5d377b8d6c4e9af70738d87db3b347eabe53c7bc2ee4f756fc5e35402b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source-input/SOVIET_REMAKES_SOURCE_REPORT.md",
+      "bytes": 11396,
+      "sha256": "ab8505a7711f1a3889cd02c36b9518f2a89f0de81053d2bdba9ecbbedddbc2c9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source16-conflicts-and-9-variants-review-v2.json",
+      "bytes": 14957,
+      "sha256": "295748efd817fa9b192d7d2be09ac61fa00d47c9ef5838b89a4974a629cf65a8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source78-final-decision-crosswalk-v3.csv",
+      "bytes": 19828,
+      "sha256": "e234188a2d01d4da4b09375eaaea01c8d0093e5193a207361905538e8b080ae1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/source78-final-factual-review-v3.json",
+      "bytes": 571581,
+      "sha256": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/structural-semantic-addendum.json",
+      "bytes": 953,
+      "sha256": "4e739ebda6c6f57d280f691865e03269324ec89c1487a3a4a9269cfc36a7bef9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/structural-validation.json",
+      "bytes": 41590,
+      "sha256": "2adac31f0a96477c94762c145f3401294d2b7f61e4c1e410ee14999c085d721c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/verifier-independent-static-review-final.json",
+      "bytes": 1973,
+      "sha256": "f1d353d35686ddf3987a7fa8a8368d1117d826c8da6923170d425096eda7d452"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/verifier-v2-transport-retry-review.json",
+      "bytes": 2453,
+      "sha256": "41d1382c6429fca70d54f8b33a841b28318dd4f60b6b7fb866c77517bc35eec8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/verify_public_result.py",
+      "bytes": 9612,
+      "sha256": "8a07e07ff8119a0730d71d278ce0a62ab71a8560ea5fc85b49b00abe90e945ff"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-PILOT-20261127/verify_public_result_v2.py",
+      "bytes": 10442,
+      "sha256": "3c5358d3806cb479dfa52fb2faaba5343d866e172272da45150c8b5b093ae334"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-27-SOVIET-REMAKES-PRODUCTION-IMPORT.md",
+      "bytes": 10834,
+      "sha256": "ee2c5292a9f20e5292a8b4439ca6d425260496bd1df7af26999db30c1148ca50"
+    }
+  ],
+  "file_count_excluding_manifest": 49,
+  "content_bytes": 15411263,
+  "publication_count": 54,
+  "new_model_images": 0,
+  "new_generation_calls": 0,
+  "source_rows": 78,
+  "no_new_card_source_rows": 24
+}

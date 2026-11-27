@@ -1,0 +1,27 @@
+{
+  "schema": "SOVIET_REMAKES_STRUCTURAL_SEMANTIC_ADDENDUM_V1",
+  "at_utc": "2026-11-27T18:18:40.426297+00:00",
+  "status": "PASS_WITH_SOURCE_SEMANTIC_WARNING",
+  "structural_validation_sha256": "2adac31f0a96477c94762c145f3401294d2b7f61e4c1e410ee14999c085d721c",
+  "warning": {
+    "source_file": "CONFLICTS_16.csv",
+    "source_sha256": "d11e1ec495572b9442bdf7019f90d0520fc69718370ce8b6e81a9dbc9fd54b6f",
+    "conflict_id": "SC-16",
+    "raw_affected_record_ids": [
+      "REM-024",
+      "REM-038"
+    ],
+    "raw_subject": "Киевская/Донецкая De Tomaso Pantera",
+    "register_identity": {
+      "REM-024": "Bertone Runabout",
+      "REM-025": "De Tomaso Pantera / Donetsk",
+      "REM-038": "De Tomaso Pantera / Kyiv"
+    },
+    "derived_semantic_reference_recommendation": [
+      "REM-025",
+      "REM-038"
+    ],
+    "source_file_changed": false,
+    "scope": "Source cross-reference warning, not physical release approval."
+  }
+}

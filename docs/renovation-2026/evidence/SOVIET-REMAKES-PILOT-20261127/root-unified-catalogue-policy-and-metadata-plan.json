@@ -1,0 +1,43 @@
+{
+  "status": "ROOT_REVIEWED_CURRENT_USER_SINGLE_CATALOGUE_POLICY",
+  "at_utc": "2026-11-27T18:19:59.429900+00:00",
+  "authority": "User explicitly requested one catalogue/one series Soviet remakes; confirmed factory information may be mentioned in model cards. This overrides the archive factory-specific navigation recommendation.",
+  "reference_manufacturer": {
+    "name": "Советские ремейки",
+    "display_name_ru": "Советские ремейки",
+    "display_name_en": "Soviet Model Remakes",
+    "description_ru": "Историческая тематическая подборка советских ремейков зарубежных автомобильных моделей. Название используется для общего каталога; подтверждённые изготовители и материалы указываются в карточках моделей.",
+    "description_en": "Historical collection of Soviet remakes of foreign model cars. This name identifies the shared catalogue; confirmed producers and materials are recorded on individual model cards.",
+    "official_website_url": null,
+    "is_catalogue_placeholder": false,
+    "display_order": 120,
+    "editorial_state": "published"
+  },
+  "single_series": {
+    "name": "Советские ремейки",
+    "display_name_ru": "Советские ремейки",
+    "display_name_en": "Soviet Model Remakes",
+    "description_ru": "Единая историческая подборка советских ремейков зарубежных моделей автомобилей в масштабе 1:43. Разные подтверждённые исполнения сохраняют отдельные карточки.",
+    "description_en": "A single historical collection of Soviet remakes of foreign model cars in 1:43 scale. Distinct confirmed model executions retain separate catalogue records.",
+    "release_state": "unknown",
+    "catalogue_completeness": "incomplete",
+    "expected_item_count": null,
+    "release_start": null,
+    "release_end": null,
+    "release_date_precision": "unknown",
+    "composition_source_url": "https://mossarincotex.forumbb.ru/viewtopic.php?id=35",
+    "composition_source_note": null,
+    "display_order": 10,
+    "editorial_state": "published"
+  },
+  "item_policy": {
+    "issue_number": null,
+    "foreign_donor_code_as_article": false,
+    "unknown_factory_alone_is_not_publication_blocker": true,
+    "uncertain_attribution_is_not_public_fact": true,
+    "actual_Soviet_release_prototype_casting_scale_evidence_required": true,
+    "distinct_factory_material_casting_records_not_auto_merged": true,
+    "no_new_generation": true
+  },
+  "production_mutations": false
+}

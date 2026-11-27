@@ -1,0 +1,1249 @@
+{
+  "schema": "SOVIET_REMAKES_INDEPENDENT_FINAL54_LOCAL_REVIEW_V1",
+  "status": "PASS_LOCAL_SOURCE_AND_FIELDS_ACTUAL_PRODUCTION_VERIFICATION_PENDING",
+  "at_utc": "2026-11-27T18:40:39.733419+00:00",
+  "input_pins": {
+    "sealed-final-fields.json": "c21676d02c97c605e788f098a38c12c9332f034d42fcaa5c45242e5b115a8b6f",
+    "source78-final-factual-review-v3.json": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e",
+    "root-final-source-disposition.json": "bc9feba91cdea124ee84e8c5e1003d87504b167503e7d406904aa55d1ba17c75",
+    "publication-field-proposal54-v3.json": "e26de70683fd93019f66ffc0ed1d4c74dc654b96210e94ccecf430be32617f69",
+    "sealed-batch1-fields.json": "9efda541b459643486d6763655929957478d75aec1c9e54574132b26a61b9df4",
+    "research-input/SOVIET_REMAKES_REGISTER_78.csv": "42510b5d377b8d6c4e9af70738d87db3b347eabe53c7bc2ee4f756fc5e35402b"
+  },
+  "counts": {
+    "sealed_fields": 54,
+    "raw_source_rows": 78,
+    "no_new_card_rows": 24,
+    "first5_unchanged": 5,
+    "field_count_each": 19,
+    "verified_Soviet_articles": 2,
+    "article_NULL": 52,
+    "photo_metadata_occurrences_rehashed": 209,
+    "unique_photo_paths_rehashed": 209,
+    "unique_photo_SHA256": 209,
+    "exact_prototype_labels": 50,
+    "future_planning_groups": 52,
+    "all54_image_gaps_expected": 54
+  },
+  "no_new_card_action_counts": {
+    "HOLD_NON_143_OR_SCALE_CONFLICT": 10,
+    "HOLD_PHOTOGRAPHS_NOT_VISUALLY_VERIFIED": 1,
+    "HOLD_PHYSICAL_RELEASE_AND_SCALE_NOT_ESTABLISHED": 4,
+    "HOLD_EXPERIMENTAL_EDITORIAL_GATE": 3,
+    "HOLD_PLASTIC_SECOND_RELEASE_NOT_ESTABLISHED": 1,
+    "NO_SECOND_PHYSICAL_IDENTITY_PROVED": 3,
+    "HOLD_PLASTIC_SPECIMEN_NOT_INSPECTED": 1,
+    "HOLD_SECOND_FACTORY_EXECUTION_NOT_INDEPENDENTLY_PROVEN": 1
+  },
+  "checks_passed": 293,
+  "checks": [
+    {
+      "check": "Exact root final54 field seal",
+      "passed": true
+    },
+    {
+      "check": "Exact source78 finalV3 pin",
+      "passed": true
+    },
+    {
+      "check": "54 unique sealed/approved candidates",
+      "passed": true
+    },
+    {
+      "check": "78 unique original/source rows",
+      "passed": true
+    },
+    {
+      "check": "54/24 disjoint exact source78 partition",
+      "passed": true
+    },
+    {
+      "check": "Source dispositions/source fieldproposal/sealed fields exact same approved set",
+      "passed": true
+    },
+    {
+      "check": "Source/plan ancestry pins exact",
+      "passed": true
+    },
+    {
+      "check": "All78 original parsed CSV field dictionaries retained unchanged",
+      "passed": true
+    },
+    {
+      "check": "All54 sealed typed fields byte-equivalent parsed source proposals",
+      "passed": true
+    },
+    {
+      "check": "First5 published authoritative fields unchanged",
+      "passed": true
+    },
+    {
+      "check": "Exact19 Owner fields each of54 cards",
+      "passed": true
+    },
+    {
+      "check": "One actual reference manufacturer and one actual series, no factory navigation split",
+      "passed": true
+    },
+    {
+      "check": "Single canonical1:43 scale only for accepted54",
+      "passed": true
+    },
+    {
+      "check": "No fictitious issue/colour/dates/years/aliases; canonicalorder0/published fields",
+      "passed": true
+    },
+    {
+      "check": "Consistent canonical prefix, nonblank bilingual names/descriptions/prototype",
+      "passed": true
+    },
+    {
+      "check": "Distinct canonical names retain separate confirmed material/factory records",
+      "passed": true
+    },
+    {
+      "check": "Only2 root-verified Cyrillic Soviet articles;52NULL, no foreign donor substitution",
+      "passed": true
+    },
+    {
+      "check": "Root006 narrow sedan correction exact, separatecoupe not appended",
+      "passed": true
+    },
+    {
+      "check": "Root030 distinctcoupe and upright047/049 retained",
+      "passed": true
+    },
+    {
+      "check": "RootneutralFerrari042/no unprovedsecond055 factory record",
+      "passed": true
+    },
+    {
+      "check": "RootFULL-confirmed04943notwithdrawn45 retained",
+      "passed": true
+    },
+    {
+      "check": "RootactualAstro rescue retained",
+      "passed": true
+    },
+    {
+      "check": "Approved54 marked eligible by finalsource record",
+      "passed": true
+    },
+    {
+      "check": "No held/no-second record included in field scope",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-001",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-001/post-736-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-001/post-736-03.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-002",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-002/post-364-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-002/post-364-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-004",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-004/post-621-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-004/post-621-12.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-005",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-005/TARGET-17-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-005/TARGET-17-PHOTO-4.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-005/TARGET-17-PHOTO-5.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-006",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-006/TARGET-8-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-006/TARGET-8-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-006/TARGET-8-PHOTO-3.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-006/TARGET-8-PHOTO-5.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-006/TARGET-9-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-008",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-008/post-575-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-008/post-575-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-008/post-575-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-008/post-575-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-009",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-009/post-254-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-010",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-010/post-133-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-010/post-133-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-011",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-011/post-453-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-011/post-453-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-014",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-014/post-197-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-014/post-197-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-015",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-015/post-426-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-015/post-426-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-016",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-016/post-111-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-016/post-111-10.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-018",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-018/post-400-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-018/post-400-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-019",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-019/post-11-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-019/post-11-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-021",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-021/post-344-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-021/post-344-09.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-022",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-022/post-181-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-022/post-181-09.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-023",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-023/post-689-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-023/post-689-10.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-024",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-08.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-024/post-82-09.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-026",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-026/post-763-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-026/post-763-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-026/post-763-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-026/post-763-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-026/post-763-05.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-027",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-027/post-513-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-027/post-513-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-027/post-513-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-027/post-513-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-028",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-028/post-648-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-028/post-648-03.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-029",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-029/post-496-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-029/post-496-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-029/post-496-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-029/post-496-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-029/post-496-05.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-030",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-030/TARGET-2-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-030/TARGET-2-PHOTO-4.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-030/TARGET-3-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-030/TARGET-3-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-030/TARGET-3-PHOTO-5.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-031",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-031/post-444-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-031/post-444-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-032",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-032/post-264-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-032/post-264-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-032/post-264-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-032/post-264-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-033",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-033/post-675-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-033/post-675-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-033/post-675-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-033/post-675-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-034",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-034/TARGET-4-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-034/TARGET-4-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-034/TARGET-4-PHOTO-3.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-035",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-035/post-526-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-035/post-526-03.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-036",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-036/post-480-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-036/post-480-10.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-037",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-037/post-590-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-037/post-590-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-038",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-038/TARGET-6-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-038/TARGET-6-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-038/TARGET-6-PHOTO-5.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-039",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-039/post-164-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-040",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-040/post236-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-041",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-041/post-386-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-041/post-386-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-042",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-08.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-09.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-042/post-319-10.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-043",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-043/post-711-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-043/post-711-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-045",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-045/TARGET-7-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-045/TARGET-7-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-045/FIAT1100-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-045/FIAT1100-PHOTO-6.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-046",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-046/S23-01.jpg",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-046/S23-08.jpg",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-047",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-047/post-149-06.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-048",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-048/post-209-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-048/post-209-05.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-049",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-08.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-09.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-10.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-11.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-12.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-13.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-14.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-15.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-16.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-17.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-049/post-149-18.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-050",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-08.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-09.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-10.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-050/post-825-11.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-051",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-051/post-791-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-051/post-791-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-051/post-791-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-051/post-791-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-052",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-052/post-810-08.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-053",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-053/TARGET-16-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-053/TARGET-16-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-053/TARGET-16-PHOTO-4.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-054",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-054/TARGET-13-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-054/TARGET-13-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-054/TARGET-13-PHOTO-3.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-054/TARGET-13-PHOTO-4.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-057",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-04.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-05.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-06.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-07.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-08.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-09.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-057/post-274-10.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-058",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-058/S24-01.jpg",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-058/S24-07.jpg",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-059",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-059/post-225-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-059/post-225-16.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-060",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-060/post-697-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-060/post-697-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-060/post-697-03.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-061",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-061/post-471-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-061/post-471-04.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-062",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-062/TARGET-1-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-062/TARGET-1-PHOTO-2.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-062/TARGET-1-PHOTO-3.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-063",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-063/TARGET-5-PHOTO-1.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-063/TARGET-5-PHOTO-3.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-063/TARGET-5-PHOTO-6.native",
+      "passed": true
+    },
+    {
+      "check": "Actual source photo metadata present REM-064",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-064/post566-01.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-064/post566-02.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-064/post566-03.native",
+      "passed": true
+    },
+    {
+      "check": "Selected factual photograph bytes preserved REM-064/post566-04.native",
+      "passed": true
+    },
+    {
+      "check": "All nonnull canonical brands from frozen publiclookup, no invented foreignbrands",
+      "passed": true
+    },
+    {
+      "check": "All24 no-new rows have explicit action/reason",
+      "passed": true
+    },
+    {
+      "check": "No blank skipped reason",
+      "passed": true
+    },
+    {
+      "check": "Computed52 conservative planninggroups cover54 candidates exactlyonce",
+      "passed": true
+    },
+    {
+      "check": "OnlyMistral and uprightPrimula material/factorypairs share planninggroup; Stutz3keepseparate",
+      "passed": true
+    },
+    {
+      "check": "All reviewed sealed/source inputs unchanged after local review",
+      "passed": true
+    }
+  ],
+  "group_plan_sha256": "50c055f73009a41e2045c7ee20851455475aaf1b8e7151d89855ad124554274d",
+  "report_draft_sha256": "25498704e0093bdfb618415368a7cdd5cebd08cc6f03ea0755a93997d925f4e2",
+  "logo_evidence_paths_for_closeout": [
+    "modimio-series-logos/actual-owner-three-series-logos.json",
+    "modimio-series-logos/actual-public-three-series-logos-ru-en.json"
+  ],
+  "scope": "All54fields/all78 rawcrosswalk/explicitrootdecisions/selectedphotobytes integrity. Independent newbody visualreview limited to previous boundedcase receipts; no claim independentlyFULLviewingall54photos here.",
+  "production_mutations": false,
+  "HTTP_requests": 0,
+  "source_or_ledger_mutations": false,
+  "new_generation_calls": 0,
+  "final_NET_status_not_claimed": true,
+  "logo_completion_addendum_at_utc": "2026-11-27T18:41:15.936423+00:00",
+  "logo_proof_pins": {
+    "logo-actual-owner-two-targets.json": {
+      "sha256": "ef35b8ea3f4a2f698e7774094153d06a37dbf9b5067edbbf5ebc1cbaaed91e6a",
+      "status": "SUCCEEDED_TWO_OWNER_ORIGINAL_SHA_VERIFIED",
+      "rows": 2
+    },
+    "logo-actual-public-two-targets-ru-en.json": {
+      "sha256": "90b2c92fdb4553fe4fdc5ce163e490e33a750fafccca39a18dd7092f5949e1b1",
+      "status": "PASS_FOUR_LOGO_BODIES_EXACT_EXPECTED_RU_EN",
+      "rows": 4
+    },
+    "modimio-series-logos/actual-owner-three-series-logos.json": {
+      "sha256": "1751265fa17e2c13d9d3e28199ebeed91d3815928c7187b982391a341e9dd502",
+      "status": "SUCCEEDED_ALL_THREE_EXACT_ORIGINAL_SHA_OWNER_UI",
+      "rows": 3
+    },
+    "modimio-series-logos/actual-public-three-series-logos-ru-en.json": {
+      "sha256": "09f13933ff182913da034339ea0ea122c4f952b422b4df373f129964c2096fa7",
+      "status": "PASS_ALL_SIX_PUBLIC_LOGO_BODIES_EXACT_EXPECTED_AND_232_OLD_ITEMS_UNCHANGED",
+      "rows": 6
+    }
+  },
+  "logo_review_limit": "Separate actual Owner and anonymous body receipts read/linked; no repeatHTTP or mutation."
+}

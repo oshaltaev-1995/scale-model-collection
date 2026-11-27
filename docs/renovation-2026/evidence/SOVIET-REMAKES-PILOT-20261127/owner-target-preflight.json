@@ -1,0 +1,29 @@
+{
+  "status": "PASS_NO_OWNER_TARGET_MATCH",
+  "at_utc": "2026-11-27T18:26:40.988523+00:00",
+  "method": "Ordinary authenticated Owner manage UI manufacturer and series tab search; no state filter, all authoring states.",
+  "queries": [
+    {
+      "kind": "manufacturer",
+      "query": "рем",
+      "count": 0
+    },
+    {
+      "kind": "manufacturer",
+      "query": "remak",
+      "count": 0
+    },
+    {
+      "kind": "series",
+      "query": "рем",
+      "count": 0
+    },
+    {
+      "kind": "series",
+      "query": "remak",
+      "count": 0
+    }
+  ],
+  "root_tab_id": "575505229",
+  "production_mutations": false
+}

@@ -1,0 +1,293 @@
+{
+  "schema": "SOVIET_REMAKES_16_CONFLICTS_AND_9_VARIANT_REVIEW_V2",
+  "status": "BOUNDED_SOURCE_REVIEW_NOT_PUBLICATION_AUTHORIZATION",
+  "at_utc": "2026-11-27T18:32:20.530045+00:00",
+  "raw_source_unchanged": true,
+  "conflicts": [
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-01",
+        "affected_record_ids": "REM-012",
+        "subject": "Lola T212 — Сихарули или Баку?",
+        "evidence_disagreement": "Форум: Сихарули; видео Rob Marc: Бакинский трансформаторный завод.",
+        "source_ids": "S01;S03",
+        "safe_decision": "HOLD; не создавать обе заводские карточки по одной модели."
+      },
+      "derived_resolution": "HOLD_PHYSICAL_RELEASE_NOT_FACTORY_UNKNOWN_ALONE",
+      "reason": "No inspected Soviet LolaT212/scale specimen; neither factory claim becomes an extra card."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-02",
+        "affected_record_ids": "REM-007",
+        "subject": "Alfa Romeo Sprint масштаб",
+        "evidence_disagreement": "Форум: вероятно 1:41; тематический блог: 1:43.",
+        "source_ids": "S01;S02",
+        "safe_decision": "Фактический масштаб не установлен; ручной обмер."
+      },
+      "derived_resolution": "HOLD_SCALE_DISPUTED",
+      "reason": "Collector category1:43 versus sourceapprox1:41 not resolved by measurement."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-03",
+        "affected_record_ids": "REM-013",
+        "subject": "Fiat 1500 не 1:43",
+        "evidence_disagreement": "Форум фиксирует масштаб 1:42 на раннем днище; блог тегирует 1:43.",
+        "source_ids": "S01;S02",
+        "safe_decision": "Хранить 1:42 или «примерно 1:42»."
+      },
+      "derived_resolution": "HOLD_NON_143",
+      "reason": "Explicit1:42 despite genericblogcategory1:43."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-04",
+        "affected_record_ids": "REM-003",
+        "subject": "Panhard 35CV не 1:43",
+        "evidence_disagreement": "Форум и тематический блог говорят около 1:50.",
+        "source_ids": "S01;S14",
+        "safe_decision": "Дополнение heritage, не текущий 1:43."
+      },
+      "derived_resolution": "HOLD_NON_143",
+      "reason": "Approx1:50; outsidecurrentstrict43series."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-05",
+        "affected_record_ids": "REM-046;REM-048",
+        "subject": "Одинаковый Maserati, разные заводы",
+        "evidence_disagreement": "АТЭ-1 металл A-10, Прогресс пластик Н-85-МГ/МГ-085-01-4878.",
+        "source_ids": "S01;S08;S23",
+        "safe_decision": "Две независимые заводские позиции, не слить."
+      },
+      "derived_resolution": "TWO_DISTINCT_PHYSICAL_EXECUTIONS_ROOT_ADOPTED",
+      "reason": "Actual Progressplastic articleН-85-МГ versus ATE1metal M1:43/ATElogo; no foreignA10 article inferred."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-06",
+        "affected_record_ids": "REM-051;REM-052",
+        "subject": "Stutz перепутаны тенты",
+        "evidence_disagreement": "ИА-1932 с поднятым тентом; ИА-1933 со сложенным (проверено по отдельным фото-постам).",
+        "source_ids": "S12;S13",
+        "safe_decision": "Исправить подписи; не менять исходные UUID OMA без ревью."
+      },
+      "derived_resolution": "THREE_ACTUAL_BODIES_NARROW_YEAR_CODE",
+      "reason": "Raised andfoldedhood distinct; earlyopenbody distinct. Publicyears/IAcodes omitted because sourcepost825 includesmixedIA1932box."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-07",
+        "affected_record_ids": "REM-021",
+        "subject": "Mercedes 250SE тип кузова",
+        "evidence_disagreement": "Форум говорит «250SE», блог называет «250 Coupe».",
+        "source_ids": "S01;S02",
+        "safe_decision": "Точное кузовное исполнение на фото."
+      },
+      "derived_resolution": "NARROW_COUPÉ_ACTUAL_CASTING",
+      "reason": "ActualMercedes250SEunderplate andtwo-doorcoupe body, sourcecalls250Coupe; public250SECoupé."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-08",
+        "affected_record_ids": "REM-040;REM-068",
+        "subject": "Maserati 3500 GT: КФИ vs ЗТМК",
+        "evidence_disagreement": "Форум только КФИ, блог дополнительно ЗТМК.",
+        "source_ids": "S01;S10",
+        "safe_decision": "ЗТМК кандидат только после фото маркировки."
+      },
+      "derived_resolution": "ONE_PHYSICAL_RECORD_NO_SECOND_FACTORY_PROVED",
+      "reason": "ActualSovietSebringbodyand1:43underplate confirmed. Rootfields omituncertainfactory; REM068 secondZTMKproductionnotproved anddoesnotcreateanothercard."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-09",
+        "affected_record_ids": "REM-065",
+        "subject": "Радон Porsche 924",
+        "evidence_disagreement": "Форум: пробная партия, серийно не выпускался.",
+        "source_ids": "S01",
+        "safe_decision": "Не вводить как массовый выпуск."
+      },
+      "derived_resolution": "HOLD_RARE_EDITORIAL_AND_PHYSICAL_GATES",
+      "reason": "No newproductionclaim; notnevermade."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-10",
+        "affected_record_ids": "REM-066",
+        "subject": "Прогресс Fiat 124S",
+        "evidence_disagreement": "Форум: опытная партия ~400; прочая пластиковая проба 3 шт.",
+        "source_ids": "S01",
+        "safe_decision": "Не публиковать как серийное исполнение."
+      },
+      "derived_resolution": "HOLD_RARE_EDITORIAL_AND_PHYSICAL_GATES",
+      "reason": "No massproductionclaim/no madequantityassertion."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-11",
+        "affected_record_ids": "REM-067",
+        "subject": "АТЭ Fiat 1100R",
+        "evidence_disagreement": "Форум: эксперимент ~10 экземпляров.",
+        "source_ids": "S01",
+        "safe_decision": "Только историческая редкость при явном раскрытии статуса."
+      },
+      "derived_resolution": "HOLD_RARE_EDITORIAL_AND_PHYSICAL_GATES",
+      "reason": "No new experimentalseries scope adoption."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-12",
+        "affected_record_ids": "REM-076",
+        "subject": "Peugeot 104 другой масштаб",
+        "evidence_disagreement": "Тег 1:24, в тексте исходник 1:25.",
+        "source_ids": "S15;S17",
+        "safe_decision": "Не подставлять без проверки 1:24."
+      },
+      "derived_resolution": "HOLD_NON_143",
+      "reason": "Peugeot104scale24/25 discrepancy remainsoutsidecurrent43."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-13",
+        "affected_record_ids": "REM-001..078",
+        "subject": "Итальянский код не равен советскому SKU",
+        "evidence_disagreement": "Унаследованные A-*, 50*, 66**, 118 и т.п. — коды исходных моделей, без фото советской упаковки не считать заводским номером.",
+        "source_ids": "S01;S02",
+        "safe_decision": "Отдельные поля donor_index / soviet_article."
+      },
+      "derived_resolution": "DONOR_AND_SOVIET_ARTICLES_SEPARATE",
+      "reason": "Foreign donor codes remain donor-only. Two unambiguous Soviet actualarticle markings adopted: ProgressMistralН-85-МГ and KyivPantera333-КГ. Collectorlocalnumbers notautomaticarticles."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-14",
+        "affected_record_ids": "REM-030",
+        "subject": "Autobianchi Primula Coupe vs Primula",
+        "evidence_disagreement": "Полноразмерные модели автомобиля различаются по кузову; в СССР существовали Mebetoys Primula и Politoys Primula Coupé.",
+        "source_ids": "S01",
+        "safe_decision": "Две разные модели прототипа, не общий товар."
+      },
+      "derived_resolution": "TWO_CONFIRMED_BODY_FORMS_NOT_CODE_MERGE",
+      "reason": "Root FULLadopted separate actualfastbackCoupé030 fromTARGET3 versusuprighthatch047/049. RetailerdonorA5/548labels unreliable and preservedraw; public030neutralno factory/donor/article."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-15",
+        "affected_record_ids": "REM-040;REM-068",
+        "subject": "Maserati 3500 GTi Sebring vs Coupé",
+        "evidence_disagreement": "Разные авторы называют donor Politoys 501 «3500GTi Sebring» или «3500 GT Coupé».",
+        "source_ids": "S01;S10",
+        "safe_decision": "Не переименовывать без сверки фото/исторической идентичности кузова."
+      },
+      "derived_resolution": "NARROW_ONE_SEBRING_SPECIMEN",
+      "reason": "PublicMaserati3500GTiSebring followsactualbody source; Coupé alternatecaptionretainedraw, notnewversion."
+    },
+    {
+      "raw_conflict": {
+        "conflict_id": "SC-16",
+        "affected_record_ids": "REM-024;REM-038",
+        "subject": "Киевская/Донецкая De Tomaso Pantera",
+        "evidence_disagreement": "Киев металл и Донецк пластик с другими колёсами/коробкой, у обеих A-102.",
+        "source_ids": "S01",
+        "safe_decision": "Не слить по оригинальному A-102."
+      },
+      "derived_resolution": "KYIV_METAL_PROVEN_DONETSK_PLASTIC_HOLD",
+      "reason": "Correctaffectedpair025+038 (raw024Runabouterrorpreserved). ActualKyivmetalPanteraand333-КГfactoryboxrootFULLconfirmed; separateDonetskplastic025notproved bysamemetalphotos."
+    }
+  ],
+  "historic_variant_notes": [
+    {
+      "raw_note": {
+        "family": "Maserati Mistral ATE-1",
+        "variant_description": "Ранний металл A-10 vs поздний металл",
+        "evidence_detail": "пластиковые/металлические спицы, кузовные эмблемы, надписи на днище",
+        "source_ids": "S01;S08",
+        "recommendation": "one casting family; split only if collector contract deems a stable manufacturer variant distinct"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Maserati Mistral Progress",
+        "variant_description": "Н-85-МГ vs МГ-085-01-4878",
+        "evidence_detail": "маркировка менялась по периоду; часть цвета/фары",
+        "source_ids": "S01;S08",
+        "recommendation": "article alias/era, not automatic two cards"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Autobianchi Primula ATE-1",
+        "variant_description": "Ранний vs поздний металл",
+        "evidence_detail": "оконные рамки, эмблема, колёса",
+        "source_ids": "S01",
+        "recommendation": "not separate unless stable and supported"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Opel Kadett L Krugozor",
+        "variant_description": "Ранние колёса, поздний винт вместо защёлок",
+        "evidence_detail": "8/10 выступов на дисках, крепление дна",
+        "source_ids": "S01",
+        "recommendation": "variant-history metadata"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Renault Dauphine Siharuli",
+        "variant_description": "Пять табличек регистрационных знаков",
+        "evidence_detail": "4769-A*69;7396-CD75;562-CC88;702-DC83;856-EN78",
+        "source_ids": "S01",
+        "recommendation": "may be five decal variants, need manufacturer evidence before SKU splitting"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "NSU Ro-80",
+        "variant_description": "Три фабрики",
+        "evidence_detail": "Кругозор пластик; КФИ металл; ЗТМК металл",
+        "source_ids": "S01;S02",
+        "recommendation": "keep factory-specific distinct"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Ferrari 250GT Berlinetta Lusso",
+        "variant_description": "ЗТМК и КФИ",
+        "evidence_detail": "отделка хрома и тип коробки",
+        "source_ids": "S01;S02",
+        "recommendation": "factory-specific distinct"
+      },
+      "current_policy": "ROOT_ONE_NEUTRAL_PHYSICAL_RECORD042; secondfactory055HOLD pendingindependentfactoryexecutionproof. Bothactualgalleriesinspected; thisisnotpermanenthistoricalidentitymerge."
+    },
+    {
+      "raw_note": {
+        "family": "Ferrari 275GTB/4 Донецк",
+        "variant_description": "Металл и пластик",
+        "evidence_detail": "ранние металлические экземпляры имеют иные днище/глушители",
+        "source_ids": "S01",
+        "recommendation": "check whether factory variations merit separate SKUs"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    },
+    {
+      "raw_note": {
+        "family": "Stutz IA-1932 / IA-1933",
+        "variant_description": "Поднятый / сложенный тент",
+        "evidence_detail": "сходный прототип, разный кузов",
+        "source_ids": "S12;S13",
+        "recommendation": "two distinct shapes not duplicates"
+      },
+      "current_policy": "HISTORICAL_PROVENANCE_ONLY_NO_ADDITIONAL_CARD_FROM_NOTE_ALONE"
+    }
+  ],
+  "all78_current_review_sha256": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e"
+}

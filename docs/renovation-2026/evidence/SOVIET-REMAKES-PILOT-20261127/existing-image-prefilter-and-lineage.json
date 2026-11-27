@@ -1,0 +1,1526 @@
+{
+  "schema": "SOVIET_REMAKES_FINITE_EXISTING_IMAGE_PREFILTER_AND_LINEAGE_V1",
+  "status": "CLOSED_FINITE_METADATA_PREFILTER_ZERO_ELIGIBLE_EXISTING_IMAGES",
+  "at_utc": "2026-11-27T18:23:07.306389+00:00",
+  "input_pins": {
+    "baseline_sha256": "c3ba6b5f2ecf10d6c8d214980d2a6a97708d24bccbdcf76506022ac33293a39f",
+    "source78_csv_sha256": "42510b5d377b8d6c4e9af70738d87db3b347eabe53c7bc2ee4f756fc5e35402b",
+    "priority_field_drafts": {
+      "priority-two-field-review-draft.json": "50b983ff03b80d7eaa621ea30a490761ff7137a4eae38708964e13b9560e949b",
+      "priority-additional-three-field-review-draft.json": "bd689bb474b925194d8d1c9759a731741e3903fd9a1c93319074743ef01139a3"
+    }
+  },
+  "scope": {
+    "source_observations": 78,
+    "all_published_items_searched_RU_EN": 2791,
+    "published_items_with_primary_image_reference": 1356,
+    "all_published_manufacturer_ids_in_items": 16,
+    "exact_target_prototype_metadata_hits": 0,
+    "candidate_sources_with_images": 0,
+    "accepted_reuse_bindings": 0,
+    "same_brand_other_model_near_rows": 14,
+    "same_brand_near_rows_with_primary_image": 9,
+    "unique_excluded_native_originals_rehashed_and_FULL_viewed": 1
+  },
+  "rows": [
+    {
+      "source_record_id": "REM-001",
+      "raw_model": "Simca Oceane",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "simca",
+      "lookup_aliases_not_factory_articles": [
+        "Simca Oceane"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-002",
+      "raw_model": "Renault Dauphine",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "renault",
+      "lookup_aliases_not_factory_articles": [
+        "Renault Dauphine"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-003",
+      "raw_model": "Panhard 35CV",
+      "source_scale_raw": "~1:50",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "panhard",
+      "lookup_aliases_not_factory_articles": [
+        "Panhard 35CV"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-004",
+      "raw_model": "Panhard 24CT",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "panhard",
+      "lookup_aliases_not_factory_articles": [
+        "Panhard 24CT"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-005",
+      "raw_model": "Panhard 24BT",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "panhard",
+      "lookup_aliases_not_factory_articles": [
+        "Panhard 24BT"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-006",
+      "raw_model": "Fiat 850 Coupe",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 850 Coupe"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-007",
+      "raw_model": "Alfa Romeo 2600 Sprint Bertone",
+      "source_scale_raw": "~1:41 (спорно)",
+      "source_action_raw": "CONFIRM_SCALE_AND_SCHEMA_THEN_CONSIDER",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo 2600 Sprint Bertone"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-008",
+      "raw_model": "Alfa Romeo Giulia TZ",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo Giulia TZ"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-009",
+      "raw_model": "Lotus Type 47 Europa",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "lotus",
+      "lookup_aliases_not_factory_articles": [
+        "Lotus Type 47 Europa"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-010",
+      "raw_model": "Silhouette GS 70",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "silhouette",
+      "lookup_aliases_not_factory_articles": [
+        "Silhouette GS 70"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-011",
+      "raw_model": "Abarth 3000 SP",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "abarth",
+      "lookup_aliases_not_factory_articles": [
+        "Abarth 3000 SP"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-012",
+      "raw_model": "Lola T212",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "HOLD_FACTORY_CONFLICT",
+      "prototype_lookup_brand": "lola",
+      "lookup_aliases_not_factory_articles": [
+        "Lola T212"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-013",
+      "raw_model": "Fiat 1500",
+      "source_scale_raw": "1:42",
+      "source_action_raw": "CONFIRM_SCALE_AND_SCHEMA_THEN_CONSIDER",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 1500"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-014",
+      "raw_model": "Alfa Romeo 2600 Berlina",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo 2600 Berlina"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-015",
+      "raw_model": "Opel Kadett L",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "opel",
+      "lookup_aliases_not_factory_articles": [
+        "Opel Kadett L"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-016",
+      "raw_model": "Iso Fidia (историческая подпись: Iso Rivolta)",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "iso",
+      "lookup_aliases_not_factory_articles": [
+        "Iso Fidia"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-017",
+      "raw_model": "NSU Ro-80",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "nsu",
+      "lookup_aliases_not_factory_articles": [
+        "NSU Ro-80",
+        "NSU Ro80"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-018",
+      "raw_model": "Matra 530 Vignale",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "matra",
+      "lookup_aliases_not_factory_articles": [
+        "Matra 530 Vignale"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-019",
+      "raw_model": "Lancia Flavia Berlina",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "lancia",
+      "lookup_aliases_not_factory_articles": [
+        "Lancia Flavia Berlina"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-020",
+      "raw_model": "Lancia Fulvia Coupe",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "lancia",
+      "lookup_aliases_not_factory_articles": [
+        "Lancia Fulvia Coupe"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-021",
+      "raw_model": "Mercedes-Benz 250SE",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "mercedes-benz",
+      "lookup_aliases_not_factory_articles": [
+        "Mercedes-Benz 250SE"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "d56a9d1b-81d8-4cc5-b8fe-8952197e5030"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-022",
+      "raw_model": "Chevrolet Corvette Rondine",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "chevrolet",
+      "lookup_aliases_not_factory_articles": [
+        "Chevrolet Corvette Rondine"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "736da372-7e01-4282-8b2d-e80868f32a49",
+        "b2a57a2d-5d55-4052-a1ed-b07ccb8946d3",
+        "fe55555b-af2f-4c0d-8bc7-bbddfa82f1bf"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-023",
+      "raw_model": "Rolls-Royce Silver Shadow Coupe",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "rolls-royce",
+      "lookup_aliases_not_factory_articles": [
+        "Rolls-Royce Silver Shadow Coupe"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-024",
+      "raw_model": "Bertone Runabout",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "bertone",
+      "lookup_aliases_not_factory_articles": [
+        "Bertone Runabout"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-025",
+      "raw_model": "De Tomaso Pantera",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "de tomaso",
+      "lookup_aliases_not_factory_articles": [
+        "De Tomaso Pantera"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-026",
+      "raw_model": "Renault R16",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "renault",
+      "lookup_aliases_not_factory_articles": [
+        "Renault R16",
+        "Renault 16"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-027",
+      "raw_model": "Fiat 125",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 125"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-028",
+      "raw_model": "Volkswagen Variant 1600",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "volkswagen",
+      "lookup_aliases_not_factory_articles": [
+        "Volkswagen Variant 1600"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-029",
+      "raw_model": "Chrysler Valiant V-280 (Ghia)",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "chrysler",
+      "lookup_aliases_not_factory_articles": [
+        "Chrysler Valiant V-280 (Ghia)"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-030",
+      "raw_model": "Autobianchi Primula Coupe",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "autobianchi",
+      "lookup_aliases_not_factory_articles": [
+        "Autobianchi Primula Coupe"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-031",
+      "raw_model": "Iso Grifo",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "iso",
+      "lookup_aliases_not_factory_articles": [
+        "Iso Grifo"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-032",
+      "raw_model": "Ferrari 275GTB/4",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ferrari",
+      "lookup_aliases_not_factory_articles": [
+        "Ferrari 275GTB/4",
+        "Ferrari 275 GTB4",
+        "Ferrari 275 GTB/4"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-033",
+      "raw_model": "Ford Mustang 2+2 Bertone",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Mustang 2+2 Bertone"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-034",
+      "raw_model": "Chaparral 2J",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "chaparral",
+      "lookup_aliases_not_factory_articles": [
+        "Chaparral 2J"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-035",
+      "raw_model": "Ferrari 330 P4",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ferrari",
+      "lookup_aliases_not_factory_articles": [
+        "Ferrari 330 P4"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-036",
+      "raw_model": "Toyota 2000GT",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "toyota",
+      "lookup_aliases_not_factory_articles": [
+        "Toyota 2000GT"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-037",
+      "raw_model": "Alfa Romeo Iguana",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo Iguana"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-038",
+      "raw_model": "De Tomaso Pantera",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "de tomaso",
+      "lookup_aliases_not_factory_articles": [
+        "De Tomaso Pantera"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-039",
+      "raw_model": "NSU Ro-80",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "nsu",
+      "lookup_aliases_not_factory_articles": [
+        "NSU Ro-80",
+        "NSU Ro80"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-040",
+      "raw_model": "Maserati 3500GTi Sebring",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "maserati",
+      "lookup_aliases_not_factory_articles": [
+        "Maserati 3500GTi Sebring"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-041",
+      "raw_model": "Mercedes-Benz 230SL",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "mercedes-benz",
+      "lookup_aliases_not_factory_articles": [
+        "Mercedes-Benz 230SL"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "d56a9d1b-81d8-4cc5-b8fe-8952197e5030"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-042",
+      "raw_model": "Ferrari 250GT Berlinetta Lusso",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ferrari",
+      "lookup_aliases_not_factory_articles": [
+        "Ferrari 250GT Berlinetta Lusso",
+        "Ferrari 250 GT Berlinetta Lusso"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-043",
+      "raw_model": "Fiat 1500 Siata TS",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 1500 Siata TS"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-044",
+      "raw_model": "Ford Mustang 2+2 Bertone",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Mustang 2+2 Bertone"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-045",
+      "raw_model": "Fiat 1100R",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 1100R"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-046",
+      "raw_model": "Maserati Mistral 3700 Coupé — Прогресс, пластик",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "maserati",
+      "lookup_aliases_not_factory_articles": [
+        "Maserati Mistral 3700 Coupé",
+        "Maserati Mistral 3700"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-047",
+      "raw_model": "Autobianchi Primula",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "autobianchi",
+      "lookup_aliases_not_factory_articles": [
+        "Autobianchi Primula"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-048",
+      "raw_model": "Maserati Mistral 3700 Coupé — АТЭ-1, металл",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "maserati",
+      "lookup_aliases_not_factory_articles": [
+        "Maserati Mistral 3700 Coupé",
+        "Maserati Mistral 3700"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-049",
+      "raw_model": "Autobianchi Primula",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "autobianchi",
+      "lookup_aliases_not_factory_articles": [
+        "Autobianchi Primula"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-050",
+      "raw_model": "Stutz DV32 (1931)",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "stutz",
+      "lookup_aliases_not_factory_articles": [
+        "Stutz DV32 (1931)",
+        "Stutz DV32"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-051",
+      "raw_model": "Stutz 8 DV32 (1933), ПОДНЯТЫЙ тент",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "stutz",
+      "lookup_aliases_not_factory_articles": [
+        "Stutz 8 DV32 (1933), ПОДНЯТЫЙ тент",
+        "Stutz 8 DV32"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-052",
+      "raw_model": "Stutz 8 DV32 (1933), СЛОЖЕННЫЙ тент",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "stutz",
+      "lookup_aliases_not_factory_articles": [
+        "Stutz 8 DV32 (1933), СЛОЖЕННЫЙ тент",
+        "Stutz 8 DV32"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-053",
+      "raw_model": "Wanderer 1904",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "wanderer",
+      "lookup_aliases_not_factory_articles": [
+        "Wanderer 1904"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-054",
+      "raw_model": "Ford T (1911)",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford T (1911)"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-055",
+      "raw_model": "Ferrari 250GT Berlinetta Lusso",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ferrari",
+      "lookup_aliases_not_factory_articles": [
+        "Ferrari 250GT Berlinetta Lusso",
+        "Ferrari 250 GT Berlinetta Lusso"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-056",
+      "raw_model": "NSU Ro-80",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "nsu",
+      "lookup_aliases_not_factory_articles": [
+        "NSU Ro-80",
+        "NSU Ro80"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-057",
+      "raw_model": "Ford Consul Cortina",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Consul Cortina"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-058",
+      "raw_model": "Innocenti Morris IM3",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "innocenti",
+      "lookup_aliases_not_factory_articles": [
+        "Innocenti Morris IM3"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-059",
+      "raw_model": "Alfa Romeo Giulia 1600SS",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo Giulia 1600SS"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-060",
+      "raw_model": "Fiat 500 Giardiniera",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 500 Giardiniera"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-061",
+      "raw_model": "Ford Mustang Boss 302",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Mustang Boss 302"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-062",
+      "raw_model": "Alfa Romeo 33/3",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo 33/3"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-063",
+      "raw_model": "Chevrolet Corvette Astro II XP880",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "chevrolet",
+      "lookup_aliases_not_factory_articles": [
+        "Chevrolet Corvette Astro II XP880"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "736da372-7e01-4282-8b2d-e80868f32a49",
+        "b2a57a2d-5d55-4052-a1ed-b07ccb8946d3",
+        "fe55555b-af2f-4c0d-8bc7-bbddfa82f1bf"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-064",
+      "raw_model": "Ferrari 312P",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD",
+      "prototype_lookup_brand": "ferrari",
+      "lookup_aliases_not_factory_articles": [
+        "Ferrari 312P"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-065",
+      "raw_model": "Porsche 924",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "HISTORICAL_RARITY_HOLD_NO_PROD",
+      "prototype_lookup_brand": "porsche",
+      "lookup_aliases_not_factory_articles": [
+        "Porsche 924"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-066",
+      "raw_model": "Fiat 124S",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "HISTORICAL_RARITY_HOLD_NO_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 124S"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-067",
+      "raw_model": "Fiat 1100R",
+      "source_scale_raw": "1:43 (каталожное, не измерено)",
+      "source_action_raw": "HISTORICAL_RARITY_HOLD_NO_PROD",
+      "prototype_lookup_brand": "fiat",
+      "lookup_aliases_not_factory_articles": [
+        "Fiat 1100R"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "176b9cb8-d89d-419e-952e-a87078cf39dc",
+        "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+        "b53c4d50-64be-4a06-a314-4e242898b3d8",
+        "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+        "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-068",
+      "raw_model": "Maserati 3500 GT Coupé / GTi Sebring",
+      "source_scale_raw": "1:43 (сверить)",
+      "source_action_raw": "HOLD_UNRESOLVED_FACTORY_AND_PRODUCT",
+      "prototype_lookup_brand": "maserati",
+      "lookup_aliases_not_factory_articles": [
+        "Maserati 3500 GT Coupé / GTi Sebring",
+        "Maserati 3500 GT",
+        "Maserati 3500 GTi Sebring"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-069",
+      "raw_model": "Alfa Romeo P33 Pininfarina",
+      "source_scale_raw": "1:43?",
+      "source_action_raw": "HOLD_UNRESOLVED_FACTORY_AND_PRODUCT",
+      "prototype_lookup_brand": "alfa romeo",
+      "lookup_aliases_not_factory_articles": [
+        "Alfa Romeo P33 Pininfarina"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-070",
+      "raw_model": "Rolls-Royce Corniche",
+      "source_scale_raw": "1:43?",
+      "source_action_raw": "HOLD_UNRESOLVED_FACTORY_AND_PRODUCT",
+      "prototype_lookup_brand": "rolls-royce",
+      "lookup_aliases_not_factory_articles": [
+        "Rolls-Royce Corniche"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-071",
+      "raw_model": "Porsche 910 Carrera",
+      "source_scale_raw": "1:43?",
+      "source_action_raw": "HOLD_UNRESOLVED_FACTORY_AND_PRODUCT",
+      "prototype_lookup_brand": "porsche",
+      "lookup_aliases_not_factory_articles": [
+        "Porsche 910 Carrera"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-072",
+      "raw_model": "Opel Kadett C Coupé",
+      "source_scale_raw": "1:24",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "opel",
+      "lookup_aliases_not_factory_articles": [
+        "Opel Kadett C Coupé"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-073",
+      "raw_model": "Ford Escort RS1800",
+      "source_scale_raw": "1:24",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Escort RS1800"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-074",
+      "raw_model": "Opel Kadett GT-E Rally",
+      "source_scale_raw": "1:24",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "opel",
+      "lookup_aliases_not_factory_articles": [
+        "Opel Kadett GT-E Rally"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-075",
+      "raw_model": "Ford Escort 1100",
+      "source_scale_raw": "1:24",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "ford",
+      "lookup_aliases_not_factory_articles": [
+        "Ford Escort 1100"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [
+        "23be2819-da78-4322-99f1-264168f1b5a8",
+        "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+        "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+        "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+        "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6"
+      ],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-076",
+      "raw_model": "Peugeot 104",
+      "source_scale_raw": "1:24 или 1:25 — спорно",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "peugeot",
+      "lookup_aliases_not_factory_articles": [
+        "Peugeot 104"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-077",
+      "raw_model": "Porsche Carrera 6",
+      "source_scale_raw": "1:50",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "porsche",
+      "lookup_aliases_not_factory_articles": [
+        "Porsche Carrera 6"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    },
+    {
+      "source_record_id": "REM-078",
+      "raw_model": "AMC Pacer",
+      "source_scale_raw": "1:64",
+      "source_action_raw": "APPENDIX_NON43_DO_NOT_IMPORT_TODAY",
+      "prototype_lookup_brand": "amc",
+      "lookup_aliases_not_factory_articles": [
+        "AMC Pacer"
+      ],
+      "all_published_exact_metadata_hits": [],
+      "other_same_brand_item_ids_excluded_from_exact_model_matching": [],
+      "status": "NO_EXACT_PUBLISHED_PROTOTYPE_FAMILY_METADATA_HIT",
+      "accepted_media_sources": [],
+      "not_an_authorization_to_create_or_generate": true
+    }
+  ],
+  "other_same_brand_exclusions": [
+    {
+      "item_id": "176b9cb8-d89d-419e-952e-a87078cf39dc",
+      "title": "Polski Fiat 126p",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "f4e04839-1986-5c6e-afd9-f230a9026fa1",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "23be2819-da78-4322-99f1-264168f1b5a8",
+      "title": "Ford GPA",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "0731dd22-8357-5db9-9883-bf4a9556befb",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+      "title": "Форд Краун Виктория ДПС ГАИ",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "436cafed-d2a3-5e6e-b459-40401d8ec144",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "736da372-7e01-4282-8b2d-e80868f32a49",
+      "title": "Chevrolet G7117",
+      "prototype_model": "Chevrolet G7117",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "media_id": null,
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "9523c363-4b4f-4da3-8c61-cfb38ebbe989",
+      "title": "Willys MB / Ford GPW",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "0372eeab-13ad-5c02-9342-cff5b5d1527c",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+      "title": "Polski FIAT 125P",
+      "prototype_model": "Polski FIAT 125P",
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "media_id": "c80fa2f2-7b68-5176-8b09-21f983a448a1",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+      "title": "Ford Transit, Investigative Committee of Russia",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "f53e065a-ebc3-5368-841b-023bbec9c3ec",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "b2a57a2d-5d55-4052-a1ed-b07ccb8946d3",
+      "title": "Chevrolet G7107 BM-13 Katyusha multiple rocket launcher",
+      "prototype_model": "Chevrolet G7107 BM-13 Katyusha",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "media_id": null,
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "b53c4d50-64be-4a06-a314-4e242898b3d8",
+      "title": "Polski FIAT 126P (Maluch) — Light Yellow (Metal Bumpers)",
+      "prototype_model": "Polski FIAT 126P (Maluch)",
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "media_id": "62349cce-d027-5fc7-b1a8-27033ca1fbe2",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+      "title": "Polski Fiat 125p",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "a8394820-8890-5c40-9897-340e87d613c9",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "d56a9d1b-81d8-4cc5-b8fe-8952197e5030",
+      "title": "Mercedes-Benz O345",
+      "prototype_model": "Mercedes-Benz O345",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "media_id": null,
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6",
+      "title": "Ford-AA",
+      "prototype_model": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "media_id": "57076390-8368-5342-b927-3e93d8efb695",
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "f9b247d1-64c2-4cb8-bac7-7b9ac831c21d",
+      "title": "Polski Fiat 125P Kombi — Light Grey",
+      "prototype_model": "Polski Fiat 125P Kombi",
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "media_id": null,
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    },
+    {
+      "item_id": "fe55555b-af2f-4c0d-8bc7-bbddfa82f1bf",
+      "title": "Chevrolet G7117 flatbed truck with canvas cover",
+      "prototype_model": "Chevrolet G7117",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "media_id": null,
+      "decision": "EXCLUDED_DIFFERENT_EXACT_PROTOTYPE",
+      "basis": "Shared brand only; not a target model. No colour waiver can replace prototype/body identity."
+    }
+  ],
+  "explicit_excluded_native_lineage": [
+    {
+      "target_source_record_id": "REM-027",
+      "target_model": "Fiat125 (Italy, source Politoys578)",
+      "status": "REJECT_DIFFERENT_PROTOTYPE_NOT_APPROVED_REUSE",
+      "canonical_native_path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-01-50-20261116/sources/01-17/oma-inputs/165.png",
+      "native_sha256_recomputed": "563b2729c2eb40c4597f623543d82bda7f745a689922cd1c738734610bac9291",
+      "byte_size": 1661846,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "source_item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+      "source_media_id": "a8394820-8890-5c40-9897-340e87d613c9",
+      "same_native_current_IST_item_id": "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+      "same_native_current_IST_media_id": "c80fa2f2-7b68-5176-8b09-21f983a448a1",
+      "lineage_trace_sha256": "0650387a5deaaed130e3fd087ab024586b8553cea987de44919ced7762eb6beb",
+      "IST_publication_ledger_sha256": "95139798353cbe5c845185e209e0fdb70e4eff8528673c4f093c1730d4a96311",
+      "historical_binding_pointers": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-01-50-20261116/logs/inventory-final.private.json",
+          "pointer": "/media/92",
+          "verified_target_item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-01-50-20261116/logs/inventory-after-160-164.private.json",
+          "pointer": "/media/89",
+          "verified_target_item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/AUTOLEGENDS-SOC-01-50-20261116/logs/inventory-after-166.private.json",
+          "pointer": "/media/82",
+          "verified_target_item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3"
+        }
+      ],
+      "manual_visual_check": "FULL retained1536x1024 original viewed. Published illustration depicts PolskiFiat125p with four round headlights; no assertion of Italian125 identity. Shared FIAT brand/model-number prefix is insufficient.",
+      "target_compatibility_PASS": false
+    }
+  ],
+  "prior_native_lookup_index_pins": [
+    {
+      "path": "work/dip-models-pilot-20261127/existing-native-source-trace.json",
+      "sha256": "a4af9e97c4bf717c3aa86f624228b5595830a0f441effbdcfff4dc7eedbe350b",
+      "role": "Prior native lookup index; no SovietRemakes exact-family candidate needed lookup beyond explicit rejected125p."
+    },
+    {
+      "path": "work/ssm-pilot-20261127/existing-native-source-trace.json",
+      "sha256": "c5dd1faab8401a65d920d8bf47a3423608e07fe93fe8cd213322378a39aac2d1",
+      "role": "Prior native lookup index; no SovietRemakes exact-family candidate needed lookup beyond explicit rejected125p."
+    },
+    {
+      "path": "work/aist-pilot-20261127/existing-native-source-trace.json",
+      "sha256": "fc096f5f84947d6031cfac62acd81683e51547c2fda1dd1802326ac476d71c29",
+      "role": "Prior native lookup index; no SovietRemakes exact-family candidate needed lookup beyond explicit rejected125p."
+    },
+    {
+      "path": "work/modimio-pilot-20261127/existing-native-source-trace.json",
+      "sha256": "65049121ad4e700d69c89b07bffb0adc87d7b3ac1187707c7ad80d92d2452af7",
+      "role": "Prior native lookup index; no SovietRemakes exact-family candidate needed lookup beyond explicit rejected125p."
+    }
+  ],
+  "policy": {
+    "colour_ignored_for_matching": true,
+    "different_factory_or_model_material_not_automatic_reuse_rejection_for_fullsize_prototype_illustration": true,
+    "prototype_body_equipment_must_match": true,
+    "foreign_miniature_photos_not_uploadable": true,
+    "VAZ2101_not_substituted_for_Fiat124_or124S": true,
+    "Polski125p_or126p_not_substituted_for_ItalianFiat125": true,
+    "generic_foreign_donor_or_model_number_not_a_match": true
+  },
+  "limits": [
+    "Finite metadata/token-boundary prefilter over all published RU/EN records, not full1356×78 physical-image inspection.",
+    "Zero eligible source candidates is not a conclusion that no private/unpublished/original archive image exists.",
+    "Only one close-family excluded native original was independently hashed/decoded and FULL viewed.",
+    "Rows preserve source action/scale, including outside43 and unresolved hypotheses; not all78 are approved publication targets.",
+    "No broad physical similarity or manufacturer-based image reuse was inferred."
+  ],
+  "production_mutations": false,
+  "new_generation_calls": 0,
+  "image_transformations": 0,
+  "source_files_modified": false,
+  "network_requests": 0
+}

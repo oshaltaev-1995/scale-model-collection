@@ -1,0 +1,1364 @@
+{
+  "schema": "SOVIET_REMAKES_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_STRUCTURAL_ONLY_PHYSICAL_IDENTITY_REVIEW_REQUIRED",
+  "at_utc": "2026-11-27T18:13:29.524551+00:00",
+  "counts": {
+    "register": 78,
+    "prior_seed": 67,
+    "extras": 11,
+    "core_143_research_queue": 60,
+    "nonstandard_and_hold": 18,
+    "conflicts": 16,
+    "variant_notes": 9,
+    "sources": 25,
+    "worksheets": 7
+  },
+  "input_sha256": {
+    "PACKAGE_README.md": "47162c85d3a72e48525776863b400fd42c50e22f3bb9a6fb6489a72b6b89dff0",
+    "README_FOR_CODEX.md": "1ddb553f9014e75468578bb43c50d86c304afcff83e0a345786e0da9b44152c0",
+    "PREVIOUS_SEED_67_AS_RECEIVED.csv": "ccc66ade3004ad98dc3a8af8b7ecb1dac18486b930afc6a70af7e0e8c004f8ed",
+    "HISTORIC_VARIANT_NOTES_9.csv": "94b820e40dddfaa7af4a8abcf369ca7c408ed9ec48d5cb5d76fccf559390d252",
+    "SOVIET_REMAKES_VERIFIED_RESEARCH_2026-11-19.xlsx": "f5b6383dbb38eceb0153908e4eeb6c6ea0727afbeffdaec12e485adf3fa5da4a",
+    "SOURCE_INDEX_25.csv": "1d6c61465f4d21676495cf190cf614e05b98ef119344cba9082ed69b3fe9ce00",
+    "CHECKSUMS_SHA256.txt": "589b917d774ace7c87be8a4e6a958f4a383db49f7468d5bae420285270043583",
+    "SOVIET_REMAKES_REGISTER_78.csv": "42510b5d377b8d6c4e9af70738d87db3b347eabe53c7bc2ee4f756fc5e35402b",
+    "CONFLICTS_16.csv": "d11e1ec495572b9442bdf7019f90d0520fc69718370ce8b6e81a9dbc9fd54b6f",
+    "NONSTANDARD_AND_HOLD.csv": "54cd462c8f75c8054172bca7078f2c239e9f93b83b044fb422d19a84e60a6c50",
+    "CORE_143_RESEARCH_QUEUE.csv": "7ba79bf39fe187c940bb28f5eef6c25733fdf193d7e3586a85a1bf534b72e602",
+    "SOVIET_REMAKES_SOURCE_REPORT.md": "ab8505a7711f1a3889cd02c36b9518f2a89f0de81053d2bdba9ecbbedddbc2c9"
+  },
+  "checks_passed": 92,
+  "checks": [
+    {
+      "check": "Declared member SHA256 CONFLICTS_16.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 CORE_143_RESEARCH_QUEUE.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 HISTORIC_VARIANT_NOTES_9.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 NONSTANDARD_AND_HOLD.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 PACKAGE_README.md",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 PREVIOUS_SEED_67_AS_RECEIVED.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 README_FOR_CODEX.md",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 SOURCE_INDEX_25.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 SOVIET_REMAKES_REGISTER_78.csv",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 SOVIET_REMAKES_SOURCE_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "Declared member SHA256 SOVIET_REMAKES_VERIFIED_RESEARCH_2026-11-19.xlsx",
+      "passed": true
+    },
+    {
+      "check": "12 files / 11 manifest checksums",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers SOVIET_REMAKES_REGISTER_78.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV SOVIET_REMAKES_REGISTER_78.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers CORE_143_RESEARCH_QUEUE.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV CORE_143_RESEARCH_QUEUE.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers NONSTANDARD_AND_HOLD.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV NONSTANDARD_AND_HOLD.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers PREVIOUS_SEED_67_AS_RECEIVED.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV PREVIOUS_SEED_67_AS_RECEIVED.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers CONFLICTS_16.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV CONFLICTS_16.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers HISTORIC_VARIANT_NOTES_9.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV HISTORIC_VARIANT_NOTES_9.csv",
+      "passed": true
+    },
+    {
+      "check": "Unique CSV headers SOURCE_INDEX_25.csv",
+      "passed": true
+    },
+    {
+      "check": "Rectangular exact string CSV SOURCE_INDEX_25.csv",
+      "passed": true
+    },
+    {
+      "check": "Exact78 unique contiguous source record IDs",
+      "passed": true
+    },
+    {
+      "check": "60 core / 18 nonstandard-HOLD observations",
+      "passed": true
+    },
+    {
+      "check": "Core/nonstandard disjoint exact78 partition",
+      "passed": true
+    },
+    {
+      "check": "Every subset row byte-equivalent parsed fields to full register",
+      "passed": true
+    },
+    {
+      "check": "Core membership is exact VERIFY action subset",
+      "passed": true
+    },
+    {
+      "check": "67 prior corrected observations +11 additional source hypotheses",
+      "passed": true
+    },
+    {
+      "check": "25 unique source IDs S01..S25",
+      "passed": true
+    },
+    {
+      "check": "16 unique conflicts / 9 variant notes",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-01",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-02",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-03",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-04",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-05",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-06",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-07",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-08",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-09",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-10",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-11",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-12",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-13",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-14",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-15",
+      "passed": true
+    },
+    {
+      "check": "Conflict affected IDs resolve SC-16",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 1",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 2",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 3",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 4",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 5",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 6",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 7",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 8",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 9",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 10",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 11",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 12",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 13",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 14",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 15",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 16",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 17",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 18",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 19",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 20",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 21",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 22",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 23",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 24",
+      "passed": true
+    },
+    {
+      "check": "Conflict/variant source IDs resolve 25",
+      "passed": true
+    },
+    {
+      "check": "Indexed source URLs have public HTTP(S) syntax",
+      "passed": true
+    },
+    {
+      "check": "All six package action counts reconcile",
+      "passed": true
+    },
+    {
+      "check": "XLSX ZIP CRC integrity",
+      "passed": true
+    },
+    {
+      "check": "No duplicate XLSX package paths",
+      "passed": true
+    },
+    {
+      "check": "All XLSX package paths bounded",
+      "passed": true
+    },
+    {
+      "check": "Seven source worksheets",
+      "passed": true
+    },
+    {
+      "check": "No formulas/external relationships/macros/defined-name expressions",
+      "passed": true
+    },
+    {
+      "check": "No external workbook/connection/query package parts",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection Реестр 78",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection Очередь 143",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection HOLD и масштабы",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection Конфликты 16",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection Эволюция 9",
+      "passed": true
+    },
+    {
+      "check": "Exact all-column CSV→XLSX projection Источники 25",
+      "passed": true
+    },
+    {
+      "check": "All six overview numeric controls reconcile",
+      "passed": true
+    },
+    {
+      "check": "Canonical names dictionary explicitly identifies editorial group, not manufacturer",
+      "passed": true
+    },
+    {
+      "check": "All12 source files byte-unchanged after readonly audit",
+      "passed": true
+    }
+  ],
+  "action_counts": {
+    "VERIFY_FACTORY_AND_CASTING_BEFORE_PROD": 60,
+    "APPENDIX_NON43_DO_NOT_IMPORT_TODAY": 8,
+    "CONFIRM_SCALE_AND_SCHEMA_THEN_CONSIDER": 2,
+    "HOLD_FACTORY_CONFLICT": 1,
+    "HISTORICAL_RARITY_HOLD_NO_PROD": 3,
+    "HOLD_UNRESOLVED_FACTORY_AND_PRODUCT": 4
+  },
+  "raw_factory_labels": {
+    "Сихарули": 11,
+    "Сихарули (по форуму) / Баку (по видео)": 1,
+    "Кругозор": 6,
+    "Укрпромигрушка (Донецк)": 15,
+    "Киевская фабрика игрушек им. Ватутина": 11,
+    "Прогресс (Москва)": 4,
+    "Московский завод автотракторного электрооборудования": 2,
+    "Северодонецкий приборостроительный завод": 3,
+    "Электрон (Жёлтые Воды)": 2,
+    "Запорожский титано-магниевый комбинат": 2,
+    "Ленинградский опытный завод металлической галантереи и сувениров": 4,
+    "Мир (Минск)": 2,
+    "Челябинск / неустановленный кооператив (атрибуция спорна)": 2,
+    "Радон (Маркс) — опытный образец": 1,
+    "Прогресс": 1,
+    "Московский завод АТЭ-1 (опытный выпуск)": 1,
+    "ЗТМК (по тематическому блогу, форум не подтверждает)": 1,
+    "Неустановленный изготовитель": 3,
+    "Сихарули (Тбилиси)": 4,
+    "НПО «Спутник» / «Ленинец» (Ленинград)": 1,
+    "АФМИ (Астрецово)": 1
+  },
+  "scale_assessed_raw_counts": {
+    "1:43 (каталожное, не измерено)": 64,
+    "~1:50": 1,
+    "~1:41 (спорно)": 1,
+    "1:42": 1,
+    "1:43 (сверить)": 1,
+    "1:43?": 3,
+    "1:24": 4,
+    "1:24 или 1:25 — спорно": 1,
+    "1:50": 1,
+    "1:64": 1
+  },
+  "materials_raw_counts": {
+    "пластик": 34,
+    "металл / пластик": 3,
+    "металл": 34,
+    "металл? (в форуме неуверенно)": 1,
+    "пластик / металл": 4,
+    "металл?": 1,
+    "металл + пластиковая эстакада": 1
+  },
+  "source_code_types_raw_counts": {
+    "COLLECTOR_LOCAL_SEQUENCE_SIKHARULI": 8,
+    "FOREIGN_MOLD_NUMBER_INHERITED_OR_SOURCE_INDEX": 26,
+    "INHERITED_CODE_REPORTED_ON_EARLY_SOVIET_BASE": 1,
+    "NO_CONFIRMED_SOVIET_ARTICLE": 26,
+    "SOURCE_FOREIGN_DONOR_CODE_NOT_USSR_ARTICLE": 2,
+    "COLLECTOR_SOVIET_IDENTIFICATION_NOT_BASE_VERIFIED": 3,
+    "HISTORIC_EXPERIMENTAL_ARTICLE_CLAIM": 1,
+    "FOREIGN_DONOR_INDEX_NOT_SOVIET_ARTICLE": 9,
+    "UNVERIFIED_SOURCE_NUMBER": 2
+  },
+  "prior_67_comparison": {
+    "mapping_basis": "Source explicitly declares first67 corrected; prior has no IDs. Ordinal linkage retained, not asserted fuzzy identity proof.",
+    "raw_label_or_scale_deltas": [
+      {
+        "record_id": "REM-001",
+        "source_ordinal_1_based": 1,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-002",
+        "source_ordinal_1_based": 2,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-003",
+        "source_ordinal_1_based": 3,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "около 1:50",
+            "current_raw": "~1:50"
+          }
+        }
+      },
+      {
+        "record_id": "REM-004",
+        "source_ordinal_1_based": 4,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-005",
+        "source_ordinal_1_based": 5,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-006",
+        "source_ordinal_1_based": 6,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-007",
+        "source_ordinal_1_based": 7,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "вероятно 1:41",
+            "current_raw": "~1:41 (спорно)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-008",
+        "source_ordinal_1_based": 8,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-009",
+        "source_ordinal_1_based": 9,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-010",
+        "source_ordinal_1_based": 10,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-011",
+        "source_ordinal_1_based": 11,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-012",
+        "source_ordinal_1_based": 12,
+        "changes": {
+          "factory": {
+            "prior_raw": "Сихарули",
+            "current_raw": "Сихарули (по форуму) / Баку (по видео)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-013",
+        "source_ordinal_1_based": 13,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "около 1:42",
+            "current_raw": "1:42"
+          }
+        }
+      },
+      {
+        "record_id": "REM-014",
+        "source_ordinal_1_based": 14,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-015",
+        "source_ordinal_1_based": 15,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-016",
+        "source_ordinal_1_based": 16,
+        "changes": {
+          "model": {
+            "prior_raw": "Iso Fidia / Iso Rivolta",
+            "current_raw": "Iso Fidia (историческая подпись: Iso Rivolta)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-017",
+        "source_ordinal_1_based": 17,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-018",
+        "source_ordinal_1_based": 18,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-019",
+        "source_ordinal_1_based": 19,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-020",
+        "source_ordinal_1_based": 20,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-021",
+        "source_ordinal_1_based": 21,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-022",
+        "source_ordinal_1_based": 22,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-023",
+        "source_ordinal_1_based": 23,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-024",
+        "source_ordinal_1_based": 24,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-025",
+        "source_ordinal_1_based": 25,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-026",
+        "source_ordinal_1_based": 26,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-027",
+        "source_ordinal_1_based": 27,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-028",
+        "source_ordinal_1_based": 28,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-029",
+        "source_ordinal_1_based": 29,
+        "changes": {
+          "model": {
+            "prior_raw": "Chrysler Ghia Valiant V-280",
+            "current_raw": "Chrysler Valiant V-280 (Ghia)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-030",
+        "source_ordinal_1_based": 30,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-031",
+        "source_ordinal_1_based": 31,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-032",
+        "source_ordinal_1_based": 32,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-033",
+        "source_ordinal_1_based": 33,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-034",
+        "source_ordinal_1_based": 34,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-035",
+        "source_ordinal_1_based": 35,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-036",
+        "source_ordinal_1_based": 36,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-037",
+        "source_ordinal_1_based": 37,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-038",
+        "source_ordinal_1_based": 38,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-039",
+        "source_ordinal_1_based": 39,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-040",
+        "source_ordinal_1_based": 40,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-041",
+        "source_ordinal_1_based": 41,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-042",
+        "source_ordinal_1_based": 42,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-043",
+        "source_ordinal_1_based": 43,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-044",
+        "source_ordinal_1_based": 44,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-045",
+        "source_ordinal_1_based": 45,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-046",
+        "source_ordinal_1_based": 46,
+        "changes": {
+          "model": {
+            "prior_raw": "Maserati Mistral 3700 Coupe",
+            "current_raw": "Maserati Mistral 3700 Coupé — Прогресс, пластик"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-047",
+        "source_ordinal_1_based": 47,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-048",
+        "source_ordinal_1_based": 48,
+        "changes": {
+          "model": {
+            "prior_raw": "Maserati Mistral 3700 Coupe",
+            "current_raw": "Maserati Mistral 3700 Coupé — АТЭ-1, металл"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-049",
+        "source_ordinal_1_based": 49,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-050",
+        "source_ordinal_1_based": 50,
+        "changes": {
+          "source_code_as_printed": {
+            "prior_raw": "ИА-1931?",
+            "current_raw": "ИА-1931"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-051",
+        "source_ordinal_1_based": 51,
+        "changes": {
+          "model": {
+            "prior_raw": "Stutz DV32 (1933), открытый",
+            "current_raw": "Stutz 8 DV32 (1933), ПОДНЯТЫЙ тент"
+          },
+          "source_code_as_printed": {
+            "prior_raw": "ИА-1932?",
+            "current_raw": "ИА-1932"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-052",
+        "source_ordinal_1_based": 52,
+        "changes": {
+          "model": {
+            "prior_raw": "Stutz DV32 (1933), сложенный тент",
+            "current_raw": "Stutz 8 DV32 (1933), СЛОЖЕННЫЙ тент"
+          },
+          "source_code_as_printed": {
+            "prior_raw": "ИА-1933?",
+            "current_raw": "ИА-1933"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-053",
+        "source_ordinal_1_based": 53,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-054",
+        "source_ordinal_1_based": 54,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-055",
+        "source_ordinal_1_based": 55,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-056",
+        "source_ordinal_1_based": 56,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-057",
+        "source_ordinal_1_based": 57,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-058",
+        "source_ordinal_1_based": 58,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-059",
+        "source_ordinal_1_based": 59,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-060",
+        "source_ordinal_1_based": 60,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-061",
+        "source_ordinal_1_based": 61,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-062",
+        "source_ordinal_1_based": 62,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-063",
+        "source_ordinal_1_based": 63,
+        "changes": {
+          "factory": {
+            "prior_raw": "Не установлен (Челябинск?)",
+            "current_raw": "Челябинск / неустановленный кооператив (атрибуция спорна)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-064",
+        "source_ordinal_1_based": 64,
+        "changes": {
+          "factory": {
+            "prior_raw": "Не установлен (Челябинск?)",
+            "current_raw": "Челябинск / неустановленный кооператив (атрибуция спорна)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-065",
+        "source_ordinal_1_based": 65,
+        "changes": {
+          "factory": {
+            "prior_raw": "Радон",
+            "current_raw": "Радон (Маркс) — опытный образец"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-066",
+        "source_ordinal_1_based": 66,
+        "changes": {
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      },
+      {
+        "record_id": "REM-067",
+        "source_ordinal_1_based": 67,
+        "changes": {
+          "factory": {
+            "prior_raw": "Московский завод автотракторного электрооборудования",
+            "current_raw": "Московский завод АТЭ-1 (опытный выпуск)"
+          },
+          "scale_assessed": {
+            "prior_raw": "1:43 (сверить)",
+            "current_raw": "1:43 (каталожное, не измерено)"
+          }
+        }
+      }
+    ]
+  },
+  "CSV_formula_prefix_text_cells_preserved": [],
+  "XLSX_formula_prefix_text_cells": [],
+  "URL_values_absent_from_index_exactmatch": [],
+  "workbook": {
+    "sha256_before": "f5b6383dbb38eceb0153908e4eeb6c6ea0727afbeffdaec12e485adf3fa5da4a",
+    "sha256_after": "f5b6383dbb38eceb0153908e4eeb6c6ea0727afbeffdaec12e485adf3fa5da4a",
+    "sheets": {
+      "Обзор": {
+        "rows": 12,
+        "columns": 2,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 18,
+          "n": 6
+        },
+        "xml_part": "xl/worksheets/sheet1.xml"
+      },
+      "Реестр 78": {
+        "rows": 79,
+        "columns": 19,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 1501
+        },
+        "xml_part": "xl/worksheets/sheet2.xml"
+      },
+      "Очередь 143": {
+        "rows": 61,
+        "columns": 19,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 1159
+        },
+        "xml_part": "xl/worksheets/sheet3.xml"
+      },
+      "HOLD и масштабы": {
+        "rows": 19,
+        "columns": 19,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 361
+        },
+        "xml_part": "xl/worksheets/sheet4.xml"
+      },
+      "Конфликты 16": {
+        "rows": 17,
+        "columns": 6,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 102
+        },
+        "xml_part": "xl/worksheets/sheet5.xml"
+      },
+      "Эволюция 9": {
+        "rows": 10,
+        "columns": 5,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 50
+        },
+        "xml_part": "xl/worksheets/sheet6.xml"
+      },
+      "Источники 25": {
+        "rows": 26,
+        "columns": 5,
+        "hidden_state": "visible",
+        "cell_types": {
+          "str": 130
+        },
+        "xml_part": "xl/worksheets/sheet7.xml"
+      }
+    },
+    "CSV_projections": {
+      "Реестр 78": {
+        "rows": 78,
+        "columns": 19,
+        "all_fields_exact": true
+      },
+      "Очередь 143": {
+        "rows": 60,
+        "columns": 19,
+        "all_fields_exact": true
+      },
+      "HOLD и масштабы": {
+        "rows": 18,
+        "columns": 19,
+        "all_fields_exact": true
+      },
+      "Конфликты 16": {
+        "rows": 16,
+        "columns": 6,
+        "all_fields_exact": true
+      },
+      "Эволюция 9": {
+        "rows": 9,
+        "columns": 5,
+        "all_fields_exact": true
+      },
+      "Источники 25": {
+        "rows": 25,
+        "columns": 5,
+        "all_fields_exact": true
+      }
+    },
+    "formulas": [],
+    "external_relationships": [],
+    "macros": [],
+    "defined_names": [],
+    "cell_types": {
+      "str": 3321,
+      "n": 6
+    },
+    "readonly_OOXML_XML_extraction": true,
+    "source_formula_evaluation": false,
+    "source_rewrite_or_recalculation": false,
+    "visual_layout_not_reviewed": true
+  },
+  "names_dictionary": {
+    "sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+    "editorial_group_entry": {
+      "source_number": 32,
+      "delivery_key": "soviet-model-remakes",
+      "entity_category": "editorial_group",
+      "parent_brand_or_group": null,
+      "label_ru": "Советские ремейки",
+      "recommended_display_name_en": "Soviet Model Remakes",
+      "recommended_logo_lines_en": [
+        "SOVIET",
+        "MODEL REMAKES"
+      ],
+      "logo_action": "create_en_variant",
+      "recommended_output_filename": "soviet-model-remakes.en.png",
+      "original_relative_path": "Лого/советские ремейки.png",
+      "original_logo_lines": [
+        "СОВЕТСКИЕ",
+        "РЕМЕЙКИ"
+      ],
+      "original_sha256": "2d29674b8530451fc6bdcdde0f1585ced1301bab02ddcfd70d9b4b0f21ee6854",
+      "canvas_px": [
+        1536,
+        1024
+      ],
+      "source_has_transparency": true,
+      "naming_basis": "OMA editorial English localization; not asserted to be an official English-edition title",
+      "search_aliases_to_preserve": [
+        "Советские ремейки",
+        "Soviet remakes"
+      ],
+      "production": null,
+      "note_ru": "Историческая подборка изделий разных предприятий, включая металл и пластик. Не добавлять Die-Cast, не создавать фиктивного общего производителя."
+    },
+    "factory_aliases_not_automatically_resolved_from_source_labels": true
+  },
+  "modeling": {
+    "current_user_authorized_grouping": "One transparently described reference/display manufacturer entry and one Soviet Remakes series; no separate factory navigation. Historical factory, where confirmed, is optional card provenance.",
+    "source_archive_original_recommendation": "Archive recommends cross-manufacturer presentation group; later explicit user grouping decision supersedes that operational recommendation without changing source bytes.",
+    "issue_number": null,
+    "factory_article": "Only verified Soviet marking/evidence; donor_number and collector sequence remain source provenance, never inferred Soviet SKU.",
+    "scale": "Preserve exact canonical ratio or leave unresolved; do not coerce 1:42/~1:41/1:50/1:24/1:64 to 1:43.",
+    "identity": "Source78 observations are historical hypotheses, not78approved SKUs. Keep independently confirmed different factory/material releases distinct; factory uncertainty alone does not prevent otherwise confirmed physical Soviet model identity.",
+    "new_feature_extension_proposed_or_implemented": false,
+    "uncertain_factory_attribution": "Retain in audit rather than assert publicly; known historical factory may be mentioned in description.",
+    "policy_basis": "Explicit current user steering relayed by parent before publication; no new application feature/deployment authorized."
+  },
+  "raw_snapshot_sha256": "fecfcb7e91ed2e9c30ea5800bf4fd6c3239e18e80dd8d420dc2317faa80f3be8",
+  "archive_code_executed": false,
+  "production_mutations": false,
+  "source_files_changed": false,
+  "generation_calls": 0
+}

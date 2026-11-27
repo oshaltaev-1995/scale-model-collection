@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE_TRANSPORT_FAILURE_NO_PASS_WRITTEN",
+  "at_utc": "2026-11-27T18:52:21.521567+00:00",
+  "failed_phase": "individual new-card detailGET after global old/new item/maker/series guards",
+  "failing_public_item_id": "7dad2e02-f388-4f2c-bfd2-9bdce89a3364",
+  "error": "Anonymous HTTPS GET transport failure; different item from attempt1; no HTTP denial",
+  "runtime_sha256": "8a07e07ff8119a0730d71d278ce0a62ab71a8560ea5fc85b49b00abe90e945ff",
+  "frozen_ledger_sha256": "dfbee3db190aee1a8f1fb89a7efc8592990b3f42eedfaf929bebbf96889c3366",
+  "output_PASS_file_created": false,
+  "production_mutations": false,
+  "action": "Use explicitly reviewed bounded retry only for transport failures of anonymous GETs; keep HTTP denials fail-closed."
+}

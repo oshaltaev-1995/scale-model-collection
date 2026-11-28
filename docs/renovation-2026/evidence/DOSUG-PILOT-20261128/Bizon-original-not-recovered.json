@@ -1,0 +1,72 @@
+{
+  "schema": "DOSUG_LEGACY_AGAT_BIZON_BOUNDED_KNOWN_MAPPING_RECOVERY_V1",
+  "status": "NO_ELIGIBLE_EXACT_RETAINED_NATIVE_LOCATED_IN_BOUNDED_MAPPING_PASS",
+  "at_utc": "2026-11-28T20:23:53.836979+00:00",
+  "source_item_id": "35a52b22-fb6e-4836-bc1f-23981cc677cb",
+  "source_media_id": "7c268c94-a246-5d48-85ae-0ca7033292d8",
+  "accepted_original_sha256": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+  "literal_accepted_mapping": {
+    "file": "reference/catalogue/saratov-complete-reviewed-cohort-v1.json",
+    "file_sha256": "58e13811074abce48e971151bcc5d26a4353760f081edce391289a75b6e11f70",
+    "pointer": "/relationships/46",
+    "selected_asset_path_literal": "production-media://7c268c94-a246-5d48-85ae-0ca7033292d8"
+  },
+  "literal_historical_raster_record": {
+    "file": "reference/catalogue/saratov-complete-visual-audit-v1.json",
+    "file_sha256": "e5f955c6e14aabac90e5857c8996f1f4dd92ff4153bd88d76db570dd3765553e",
+    "pointer": "/records/46",
+    "reported_dimensions": [
+      1536,
+      1024
+    ],
+    "scope": "Historical metadata only, not located original byte body."
+  },
+  "accepted_derivative_manifest": {
+    "file": "artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/saratov-accepted/manifest.json",
+    "file_sha256": "2d5b6f8533836036ce9e4591936c49ea633e320d4aafdbfe174d0fa7f1b53447"
+  },
+  "retained_derivatives": [
+    {
+      "manifest_pointer": "/rows/92",
+      "file": "artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/saratov-accepted/saratov_unnumbered_fvk_2302_bizon-thumbnail.webp",
+      "actual_sha256": "7fb607d028e0b48e2faa5b096254411f71db355eb11ccb8181531a93645927ca",
+      "format": "WEBP",
+      "dimensions": [
+        320,
+        213
+      ],
+      "bytes": 4796,
+      "accepted_original_sha256_as_reported": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+      "equals_accepted_original_bytes": false
+    },
+    {
+      "manifest_pointer": "/rows/93",
+      "file": "artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/saratov-accepted/saratov_unnumbered_fvk_2302_bizon-detail.webp",
+      "actual_sha256": "006966abaa391a64ad4767c3bedbdec4e001d3fe37cacc8df294fd51ded1e0e6",
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 51224,
+      "accepted_original_sha256_as_reported": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+      "equals_accepted_original_bytes": false
+    }
+  ],
+  "inspected_known_mapping_file_sha256": {
+    "reference/catalogue/saratov-complete-reviewed-cohort-v1.json": "58e13811074abce48e971151bcc5d26a4353760f081edce391289a75b6e11f70",
+    "reference/catalogue/saratov-complete-visual-audit-v1.json": "e5f955c6e14aabac90e5857c8996f1f4dd92ff4153bd88d76db570dd3765553e",
+    "reference/catalogue/saratov-final-cross-series-owner-review-v1.json": "a8dd13212f91bed8b3560cc7f7b71db81d2b6a1640042097742c62e9eb297a9e",
+    "reference/catalogue/saratov-curated-v2.json": "cc9de168d4bb577f5d9413258c0f59af778f1cbc41f2c10945fe23decb9174e5"
+  },
+  "finding": "Known original mappings identify an internal production-media URI and accepted original SHA, but do not expose a retained native filesystem path. Two locally retained WebP derivatives have different SHA from accepted original; even a1536detail derivative is not the original. No reuse approval or conversion is proposed.",
+  "limits": [
+    "One bounded pass through the provided legacy lead, its known accepted manifest and linked four Saratov catalogue mapping files.",
+    "No fullfilesystem hash scan; no new source cohort; no network/private storage request; no pixel conversion or generation.",
+    "No statement that original never existed or is globally absent; only no eligible path recovered in this bounded mapping pass."
+  ],
+  "eligible_native_recovered": 0,
+  "approved_bindings": 0,
+  "generation_calls": 0,
+  "production_or_Git_mutations": 0
+}

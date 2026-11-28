@@ -1,0 +1,214 @@
+[
+  {
+    "path_label": "work/dosug-pilot-20261128/actual-maker-logo-receipt.json",
+    "sha256": "0b474353cecb578e77993327fe34d902450b6d23e86f343518cdb54bdb6721c3"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/actual-public-logo-preflight-dosug.json",
+    "sha256": "410fc05b8ea733db4d7053436f6a50bced8eb348edfdb1d1a9a41cec05c1c88f"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/build-curated-final-DRAFT.py",
+    "sha256": "52d064721aaee0cbbadfa4cdc013b7ba1dbd6c0ed36354402cadf552a5991787"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/companion17-dosug-attribution-local-addendum.json",
+    "sha256": "71e1f3179b4fbf10fdee82c77d6af49ec44a18d1c5089740cdec231160b7877a"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/curation-documentary-input-pins-DRAFT.json",
+    "sha256": "78a52e74ad36e3b437a9520439d9c667a8bc01715b449feeaf15e3bfea91e8b4"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/final-binding.json",
+    "sha256": "2f42bf733cca32a8de3835b4450f5bd5be139381976ec54e45fa44f767d6bdf4"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/independent-root17-field-source-review.json",
+    "sha256": "fcb1e62cab162271ca66eebf5f152d0305b193fe2c78206ce9870a46c9cc0729"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/independent-tabular-validation.json",
+    "sha256": "063bea777d319912fe87f9e6e492c23fb06bfbd2c6e18532b8e49a9450890869"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/intake-audit.json",
+    "sha256": "67324506e9ed2a62bde13ecf19a6b46ff5b537d376e40438e46f672606cbe9e6"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/ledger-final-frozen.json",
+    "sha256": "fc6ec97979e7acee84ecbcafa9ac16bee76f998a5963171a6cdd6291cdd56ce7"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/legacy-bizon-known-mapping-recovery.json",
+    "sha256": "6ec6df3f34ba87adfe8e01175c71a14bf8ac9aa9372f5f8729f283ce6286378b"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/owner19-actual17.json",
+    "sha256": "9728ed08ba840b0e0af9ea0691f59ec94a21a3548e00add73dc513d02bda51b3"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/publication-field-proposal17-unbound-v3.json",
+    "sha256": "d15fba0391a9b0ed75810350640cede95d7927679e2ed95019a3695f745b5afb"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/CODEX_TASK.md",
+    "sha256": "bc0c3c41b9c834f42692c714b8d061d8bef2644aeed651caa4887bb55f296485"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/METHODOLOGY.md",
+    "sha256": "c63bd3ada50555692047fecf11df15f281c96770adb94e60fa261df5f5e87d0d"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/README.md",
+    "sha256": "62831986a4b212a1a32c0112bc9987d74fd812b418686215b28ad5fdd099a3d3"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/VALIDATION.md",
+    "sha256": "2a2b182cbc7363c8ec7db08bdb7f98131acaf09afd6d1cf1d227a0e952dd6db5"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/codes.jsonl",
+    "sha256": "c515bc92a9aa7d4542f9150cd7795badbd901ca02fd2a514442b673250db3bff"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/cross_check.jsonl",
+    "sha256": "6e7476eab451621d7e67e78e39da6deb5c46740d69e5b422a8dcb23c89bf07f9"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/donors.jsonl",
+    "sha256": "eef6fae6e03e1ca2b38305b1f1081ba09fb47b09c2c60a3e014f55faa825bb6a"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/exclusions.jsonl",
+    "sha256": "f2eaabe5c7a3cfb50966f8e1a293f8f1f3485d7be9aca4dabcc774ea20fa7310"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/hold.jsonl",
+    "sha256": "0604920412de719795f1482cd4f527b23bd446279b9d3df60a8eac33952486aa"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/image_queue.jsonl",
+    "sha256": "aea83b78bd7daea4537ca0e513c0797f1046246fedd04f6bff7469f374877d68"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/issues.jsonl",
+    "sha256": "27fa38c8eec71a56c1727142e40bb28b4a34c2379178d31f5764264af6c9c657"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/kits.jsonl",
+    "sha256": "943bc6950760be41e587097fd487b7e01e58ae528b26415204d396848cfcefbf"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/manufacturer.jsonl",
+    "sha256": "82ebf4eef78473009da30d5715de4a9bc25b8579b6a51501543167e8d7f5b049"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/metadata.json",
+    "sha256": "eb74e79f6c626e3a60b3ebf52dc7669f0fe4484a276de6f65a3cd7e7535b9daf"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/models.jsonl",
+    "sha256": "8070c3c66b8c32c91031fb92e6547296dac478b76a2161e25e09233ea440d33b"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/observations.jsonl",
+    "sha256": "02bfadab6d40bd85f822447cbd1abd67051972105c016af2b806372b5d48f5c5"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/production_match.jsonl",
+    "sha256": "ae8cbde7a980b8673f944c304c107fbdfc9b0d4b19cc12daaa6e407a2c21ae4d"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/relations.jsonl",
+    "sha256": "f81ac60511901db6d2744bcc5845fcbd829a0cc5689cc7389c44207237383b53"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/review.jsonl",
+    "sha256": "254c485e2ea5f6c9a0eef391d92ec4192f1d5c669975d51dc9d0cb737b9edbc6"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/sources.jsonl",
+    "sha256": "02fec4822d7f344a341f94b523a53d759bc1d9959d69aa19f5eb213a62feac78"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/summary.jsonl",
+    "sha256": "57ee650f1cb9d07499e1b2b4a776071799c19a3edeebb6f02dc4d6cc5d55107d"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/research-input/DOSUG_RESEARCH_2026-11-28/variants.jsonl",
+    "sha256": "44f56fa69dc06e54276dd83c018f324ff16ae6dad8ed487f82261bdf12578a41"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root-final-zero-media-adoption.json",
+    "sha256": "6e10b1c4efffa33c43a9fd12029174b685ae0dcab79e061baf8e6f356f60c658"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root-review-pack17-v3.json",
+    "sha256": "74eb0f75f5f876a48eca039b89d2aea9910706a66021e1b3529145335064856c"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root-visual-source-and-logo-review.json",
+    "sha256": "5aea1000708ebd7075f0107618e4b2c044ffa17decbf8309a6462be2e166cc45"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root-volga-saloon-distinct-adoption-addendum.json",
+    "sha256": "465f401140c4fe936bf6c6713c4ef0565a1a7a5f566e98cde7ad5d557f972a21"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root-work-contract.json",
+    "sha256": "6239cb94892b49b045448cc13ec35e4dfd1594ac99af2c05dc6613c2f603187c"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/root17-field-adoption.json",
+    "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/source26-actual17-disposition.json",
+    "sha256": "07eca6a07fdace9df78198044783c07c794d2585f10a46c45203fc4c5217465a"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/source26-plus-derived1-finite-factual-review-v3.json",
+    "sha256": "26d2da3e839fe18c66526ab2f542b3628acaee7366c9c92836a49bb6e2a3adc8"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/source26-to-proposed17-crosswalk-v3.json",
+    "sha256": "e265c32c0042c57bad7c237eca0026f17451b5a9df36aa0ad4e31374118c161d"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/verification-draft/verify-dosug-final-actual.py",
+    "sha256": "15ed783bd36bcea3c7b6de235764ca980f0022f95cfc82c9cc46c1633fdea160"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+    "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-public-verification-actual.json",
+    "sha256": "09ff5d7eb266711823cbff472d2ecb033330402f45928343b935e7c7c866a315"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/1-oma-verstas-dosug-ru.png",
+    "sha256": "b402cf6178868ebbc929efdfdc524d26ed02ff35ea09bf8c5d47c4c3a9def655"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/final-binding.json",
+    "sha256": "2f42bf733cca32a8de3835b4450f5bd5be139381976ec54e45fa44f767d6bdf4"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/final-public-verification-actual.json",
+    "sha256": "66d6225592fd32f8f2c74c885c199735613682b1e701b5c527867b7b29bcb880"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/ledger-final-frozen.json",
+    "sha256": "fc6ec97979e7acee84ecbcafa9ac16bee76f998a5963171a6cdd6291cdd56ce7"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/production-mutation-ledger.json",
+    "sha256": "e69c5d51e8d1f81fee2bde376e60094b69ca0d0e889909ff62778702c24a1293"
+  },
+  {
+    "path_label": "work/dosug-pilot-20261128/verification-draft/verify-dosug-final-actual.py",
+    "sha256": "15ed783bd36bcea3c7b6de235764ca980f0022f95cfc82c9cc46c1633fdea160"
+  }
+]

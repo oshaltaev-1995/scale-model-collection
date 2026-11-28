@@ -1,0 +1,1452 @@
+[
+  {
+    "candidate_id": "DOS-2102-dacha",
+    "actual_UUID": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "05f3c6434539f7861e6537c2eb8452de6c61a4a55eabd739403fffd7a677927c"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L02",
+        "url": "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Ваз-2102 зеленый с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "de8e646133fe5482c83d7606d56bb15cfa344c9e728658a3b34075e6a521b076",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L02-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L02-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02741_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "906576bf775810763ea9bc5c0d4a8d2797bf559327e88f77495be935c2fb3499",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L02-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L02-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02742_9.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "a1c3f5326010b0d910941a32588cfc4dfc650006b5ed8207b07d7f844b666947",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L02-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L02-PHOTO09.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02749_6.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-2105-dacha",
+    "actual_UUID": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "e8628b6b02e3e7d0da67623b4be7cd6798ce4e32a0c3e8bfa14a32502a9455fb"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L07",
+        "url": "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Ваз-2105 с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "8a78e51aa6d63cb9a5069a66b739c270b7cb27658e2045473e80601ff2a1edba",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L07-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L07",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L07-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02696_11.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "fe381805847d38ddec64f6b4cb5520cdd4576c321c707fd02c6a3a38f711bf9a",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L07-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L07",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L07-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02698_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "da8538bf8bcd20b886844cce234ac121242fb9d3d5ff4080f1ece8ce57283f5f",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L07-PHOTO13",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L07",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L07-PHOTO13.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02697_9.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-2108-09-dacha",
+    "actual_UUID": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "77b6aa77f4ffee39feffd575e776c1fba230f9fb48ff455d2653e7edc00aafca"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L05",
+        "url": "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Ваз-2108 с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "c178a9d73e64ecd5419658b88aebd13db41835bded22a918003ba5f65ceeceb5",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L05-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L05-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02722_7.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "fcb0a686bc1c25b4a593403abf89701ac705b9508d3de404f50ad2838a6474b7",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L05-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L05-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02723_7.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "d4a7cdbd05999e23246e663f0d87394f87d22085bff25af6d27d5d67fe7cb5fb",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L05-PHOTO11",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L05-PHOTO11.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02721_8.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "FULL actual photo shows one side door per side, three-door hatchback2108; exact companyDosug1:43 box shown. Raw2108/2109 uncertainty preserved, not used as public2109 identity.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-21213",
+    "actual_UUID": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_21213_lada_niva_4kh4_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+    ],
+    "HTML_sha256": [
+      "a1325ee4217f22daae147793b10b31e58f735f4785ca8d56e0ff0c069550d3f6"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A06",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_21213_lada_niva_4kh4_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+        "h1": [
+          "Ваз 21213 Lada Нива 4х4 1994 мастерская Досуг на базе Агат Тантал Радон 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "e57e7626825313eccfa728a12d377bebddf4805758c5236a7ef41cc25d09d2fe",
+        "dimensions": [
+          1800,
+          1107
+        ],
+        "format": "JPEG",
+        "photo_id": "A06-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A06-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/9a5/9a5167094fee31d2eb7b09fe05859530.JPG"
+      },
+      {
+        "sha256": "3c7bddb511e2a44d15d35af6fd24efd142ed20f5e1dc9849babe9132ad9731b3",
+        "dimensions": [
+          1737,
+          1098
+        ],
+        "format": "JPEG",
+        "photo_id": "A06-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A06-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/9c0/9c063144351feeb11d0f7b4402a1c2b7.JPG"
+      },
+      {
+        "sha256": "88cc05509a86148f17e60fc62deb5c5c1e41d0d047e3a86aecbcd4a2ceeb7070",
+        "dimensions": [
+          1941,
+          1383
+        ],
+        "format": "JPEG",
+        "photo_id": "A06-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A06-PHOTO09.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/475/475cb7f2899731590f74c126b7df6db6.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Visible front guard/external rear spare/side steps identify a conversion beyond an ordinary donor. Donorbox mark is not final-model manufacturer or release date.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-2329",
+    "actual_UUID": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_2329_medved_pikap_4kh4_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+    ],
+    "HTML_sha256": [
+      "b942371d74efab20a60ab3f656bdf075edbf1be68ab0fabbc731e317d05fd5ec"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A01",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_2329_medved_pikap_4kh4_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+        "h1": [
+          "Ваз 2121 Lada Нива 2329 Медведь Пикап 4х4 мастерская Досуг на базе Агат Тантал Радон 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "05c793abb92712a8e12cbafd144abb83fd1cc2d09bc5926c389fa940a0c3f60d",
+        "dimensions": [
+          1671,
+          1071
+        ],
+        "format": "JPEG",
+        "photo_id": "A01-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A01-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/b01/b01cde57ebdbd9112cb5c6ec17454afd.JPG"
+      },
+      {
+        "sha256": "50d34e9ef47d7f5786ff7980fd62706becb1995a0ad25c651f897e17e3529166",
+        "dimensions": [
+          1716,
+          1134
+        ],
+        "format": "JPEG",
+        "photo_id": "A01-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A01-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/e5e/e5e8387756eb1388b42f2b9188a58596.JPG"
+      },
+      {
+        "sha256": "0636a53c1c96274fd6ca3610f615ed5e8ea38f8b5acbcfc0f13c1a029f76fe72",
+        "dimensions": [
+          1815,
+          1098
+        ],
+        "format": "JPEG",
+        "photo_id": "A01-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A01-PHOTO09.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/b14/b14c811de49383940e2b7d77b4d55c1f.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-24-dacha",
+    "actual_UUID": "82b63784-9f11-4481-b18a-d10343a243f8",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "ef81ffb5cbb224922097a84ecd6495d35ee32d0480a6cbfdfd369fb71deaf51f"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L10",
+        "url": "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Газ-24 Волга с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "60f0db1f5c368cfe65cd6c65e2c1b49d298da071c74c5972c29fbbde1524b34f",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L10-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L10",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L10-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04204_2.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "5fae816d0e8e73c2be4039ca77976560066095a6ab2633f056fe34c64464d551",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L10-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L10",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L10-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04206_2.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "4510df9b210196d384f655213c4a0ce4ed87f4d2c844376b83254c3a9dceb2f3",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L10-PHOTO11",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L10",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L10-PHOTO11.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04205_8.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "FULL currentL10photo02 proves estate/longroof/cargo-sideglazing. Merchant genericGAZ24 title retained asrawprovenance. No unsupported24-02/2412suffix assigned. The redScaleforumsaloon is a separate body and is not a supportingvariant of this estate.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-3102-dacha",
+    "actual_UUID": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "c37d02b81ae7e6af893eea67d6eeeb8d63fc7548a1ae8bd7edaf5de6524089d2"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L06",
+        "url": "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Газ-3102 Волга с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "23cff1ce32016b669d2c6d96447492ec804fa90c40e5b8efea0f545dd7f827a4",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L06-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L06-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02760_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "f63a613da6130a8ade4e38084961d8c1e953b4d86608ae54e1e37ae501e2bacd",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L06-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L06-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02762_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "4794ecd75b08a38b929f5aa2006ad8f64d55b9ea065b450ad6cd3998c0fc3ef8",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L06-PHOTO14",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L06",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L06-PHOTO14.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02761_3.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-426-dacha",
+    "actual_UUID": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+      "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+      "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "3e84f5e103fd1c2895043d8bc053a75a4039be04594685483be25c385aa58627",
+      "cfd4fa3ff6224d678ff949b24385df3f48818c2ae9193482d9e0b3493075fa15",
+      "f360936eda423efde837d3da9b3d6a0b655a21c3a4b5f2ab204dde9f52bce20d"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L01",
+        "url": "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Москвич-426 серый с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      },
+      {
+        "source_id": "L03",
+        "url": "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Москвич-426 зеленый с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      },
+      {
+        "source_id": "L09",
+        "url": "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Москвич-426 с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "ff37349081f63cfc0b03deeb3926464adfc57c80b85b6e16e6e7ca2229664905",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L01-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02750_7.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "9536f26042527d89cb0af9b2a82387c26a5144336f4912b6f8548ad1fd05c402",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L01-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02751_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "c270bbf9fd3eba3a6f3d536e0b6478611eb8c7089c26b19697dede7181025c0f",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L01-PHOTO10",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L01",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO10.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02774_5.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "30097fa7367c4c7ba8fc1f6a4654df229b5bdedf3690ac8a7da917fe3aaacdb3",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L03-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L03-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02709_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "d849a60f2502d4dfeb8d6e3d2e578f34e886de1c5c37a335f03c3ec8f98b7f9a",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L03-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L03-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02710_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "45ab8d382dce5cd8e5525296f78ab302b66c4dc4a72c7b02f01e74403a8109db",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L03-PHOTO11",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L03-PHOTO11.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02719_8.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "6540e9c3f0eda7cf2bac4005983ddb57bcc27d0e0cb067b81661459ee0829757",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "JPEG",
+        "photo_id": "L09-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L09",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L09-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04215_10.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "fb53b855c3558ac300e49740cbba6705448ae088dbe03f898223257b8b59e4aa",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "JPEG",
+        "photo_id": "L09-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L09",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L09-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04217_8.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "8445f01ce45fbdf6f4ad4b176b1cd3bc30c1c760aec5b500ee965b25d60f2ec3",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "JPEG",
+        "photo_id": "L09-PHOTO11",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L09",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L09-PHOTO11.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04216_8.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Three supplied gray/green/blue listings consolidate to one generic426+boat+caravan reference, ordinary paint only; no separate verified factory releases claimed.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-427-dacha",
+    "actual_UUID": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "8759e6f525b2039d499cb41eda27a0435e39cf736a11e919d9e2a5d2a053f3b6"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L08",
+        "url": "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Москвич-427 с прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "6d963786b489d8cff010159800ef9c2cba2f3c07a40b98185f75a4275ff77724",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L08-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L08",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L08-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04226_2.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "22444069e5d77480992387bb4b4c4dc05d087bdb2293b2ca7f96c2be913875ec",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L08-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L08",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L08-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04228_2.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "63097cfa8e36b0a7df311993e77249cf4e4e39fb0ae774d51a29a8986724a1bc",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "format": "WEBP",
+        "photo_id": "L08-PHOTO11",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L08",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L08-PHOTO11.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc04227_6.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-DERIVED-2141-DACHA",
+    "actual_UUID": "3f375183-510c-4dc6-8726-5693b43f470d",
+    "product_source_URLs": [
+      "https://model-car.ru/catalog/builders/companion/moskvich_2141_with_a_trailer_dacha/"
+    ],
+    "HTML_sha256": [
+      "dcf79f6932672b741113c9d0bc4d8b380a5c58dc89c9ed4bd7264909e1efc535"
+    ],
+    "observed_source_text": [],
+    "selected_photo_metadata": [
+      {
+        "sha256": "092f91c390991109695f8d877ab199f7aa3af6a61fe06f98aae3914905cc981a",
+        "dimensions": [
+          700,
+          467
+        ],
+        "format": "JPEG",
+        "photo_id": "PRODUCT-022-PHOTO01",
+        "role": "FOREIGN_FACTUAL_PROOF_ONLY_NEVER_CONDITIONING_OR_UPLOAD",
+        "review_scope": "CONTACT_SHEET_PERSONAL_REVIEW; individual_FULL_only_if_explicitly_listed",
+        "local_path_label": "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO01.native",
+        "source_image_URL": "https://model-car.ru/upload/resize_cache/iblock/fad/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/fad8f54f1ef35d0d3101da34dfed13a6.jpg"
+      },
+      {
+        "sha256": "f4c3891e1d6931417048a327260a4d236f623f2c9091793217db4bd6d431bb80",
+        "dimensions": [
+          700,
+          467
+        ],
+        "format": "JPEG",
+        "photo_id": "PRODUCT-022-PHOTO03",
+        "role": "FOREIGN_FACTUAL_PROOF_ONLY_NEVER_CONDITIONING_OR_UPLOAD",
+        "review_scope": "CONTACT_SHEET_PERSONAL_REVIEW; individual_FULL_only_if_explicitly_listed",
+        "local_path_label": "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO03.native",
+        "source_image_URL": "https://model-car.ru/upload/resize_cache/iblock/fff/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/fff5acfaac1bfbca8e1b8448edc45998.jpg"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Already captured actual specimen shows companyDosug1:43 box; merchantCompanion category conflicts. Comp20 remainedHOLD/no publishedUUID; this is one explicit newDosug supplement, no autoexistingUUID merge or Companion card creation."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-bizon",
+    "actual_UUID": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_bizon_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+    ],
+    "HTML_sha256": [
+      "4e1533bfc8b52b66dd5d615c6a71129b65f03129316b4de9998dda0cb4c20fe5"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A02",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_bizon_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+        "h1": [
+          "Ваз 2121 Lada Нива 4х4 Бизон 1994 мастерская Досуг на базе Агат Тантал Радон 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "66215a1efb9212d0f83e897645d67fa84a8f8a7397c3b7a53251ff47e47fa79c",
+        "dimensions": [
+          1794,
+          1140
+        ],
+        "format": "JPEG",
+        "photo_id": "A02-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A02-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/fcb/fcbe75527447fc27906a9893ffe4b571.JPG"
+      },
+      {
+        "sha256": "be531edc8b32a348f79438955f267062912d6352cc85ee9aa42c510faf0e0501",
+        "dimensions": [
+          1512,
+          1005
+        ],
+        "format": "JPEG",
+        "photo_id": "A02-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A02-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/548/5489f2c972bb0b7494204a29c2e007d5.JPG"
+      },
+      {
+        "sha256": "a3cdcd08ec1aceaf2dcc0263ed34113602c4a6acd043e139e5df2e259fc89715",
+        "dimensions": [
+          1590,
+          1293
+        ],
+        "format": "JPEG",
+        "photo_id": "A02-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A02-PHOTO09.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/774/7741095067bd55c4f77e7b33137eb528.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Actual platform configuration differs betweenA02 andA05. FVK2302 is not promoted from a search candidate to a confirmed specimen index.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-bizon-flat",
+    "actual_UUID": "5c8f81a7-af90-47e4-a6db-285d74921340",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_bizon_4kh4_bortovoy_masterskaya_dosug_na_baze_agat_tantal_radon_1_43_raritet/"
+    ],
+    "HTML_sha256": [
+      "e5bee05ecbc97b59464de91eecd5f27fec4349445e4856c1cb523879581e8008"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A05",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_bizon_4kh4_bortovoy_masterskaya_dosug_na_baze_agat_tantal_radon_1_43_raritet/",
+        "h1": [
+          "Ваз 2121 Lada Нива Бизон 4х4 Бортовой мастерская Досуг на базе Агат Тантал Радон 1:43 Раритет"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "d16374fe80d508210cc8633c4392d4baa9f6175004c69ecc3d765ada8f075b17",
+        "dimensions": [
+          1875,
+          1191
+        ],
+        "format": "JPEG",
+        "photo_id": "A05-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A05-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/c6b/c6b15c82655af8cf962cdd18af552b58.JPG"
+      },
+      {
+        "sha256": "e26363d219c86866cd491a4f09e2f1a3d9811a345f8110643a1e4c1de0ca4bef",
+        "dimensions": [
+          2019,
+          1305
+        ],
+        "format": "JPEG",
+        "photo_id": "A05-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A05-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/21d/21d1fea465b433c4d4cfed711a110040.JPG"
+      },
+      {
+        "sha256": "efe5793b58def82706230fbd05f94bc663238f7c1101de9e8bbe91bc4dc60450",
+        "dimensions": [
+          1800,
+          1083
+        ],
+        "format": "JPEG",
+        "photo_id": "A05-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A05",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A05-PHOTO09.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/c28/c28ca23c76375491756ceba4081a2a11.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Actual platform configuration differs betweenA02 andA05. FVK2302 is not promoted from a search candidate to a confirmed specimen index.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-cabrio",
+    "actual_UUID": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+    ],
+    "HTML_sha256": [
+      "d686075e7b3b05de74bbd8ab5b988953e19d0f7d508a74fa6f9a1fd3948c2402"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A04",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+        "h1": [
+          "Ваз 2121 Lada Нива 4х4 Кабриолет мастерская Досуг на базе Агат Тантал Радон 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "1bb10783a9b22f223887ef38dc87768845f9ef178f44bf768f957a8408ff2944",
+        "dimensions": [
+          1863,
+          1131
+        ],
+        "format": "JPEG",
+        "photo_id": "A04-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A04-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/3e1/3e1f1760295923a88da404f7fbd8f0b1.JPG"
+      },
+      {
+        "sha256": "a5e00218526e1ac796e33e357908c7555464446454b228dab60cd14f76710e75",
+        "dimensions": [
+          1671,
+          1116
+        ],
+        "format": "JPEG",
+        "photo_id": "A04-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A04-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/718/718f747b480e656da276ad5fa6857343.JPG"
+      },
+      {
+        "sha256": "91d8b877571a74359ae765f99c466d99f111c39807620c116816e04e8438ceb0",
+        "dimensions": [
+          1656,
+          1245
+        ],
+        "format": "JPEG",
+        "photo_id": "A04-PHOTO09",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A04-PHOTO09.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/13e/13ee36f3fde0758eb0ba82d0fafc4d70.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Actual full-height door frames remain, unlike low-cutA03; no automaticmerge by ordinary paint.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-cabrio-film",
+    "actual_UUID": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+    "product_source_URLs": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_iz_k_f_chtoby_vyzhit_masterskaya_dosug_na_baze_agat_tantal_radon_1/"
+    ],
+    "HTML_sha256": [
+      "cec8acd170e9f860d652d9cf3646f3895c8655dfba48c51957ff318c955ec3d7"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "A03",
+        "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_iz_k_f_chtoby_vyzhit_masterskaya_dosug_na_baze_agat_tantal_radon_1/",
+        "h1": [
+          "Ваз 2121 Lada Нива 4х4 Кабриолет из к/ф Чтобы выжить мастерская Досуг на базе Агат Тантал Радон 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "01e09edbdbbfc8ff2b8d423c026cdab53c4c700770058e28019b7c33bcd14c0d",
+        "dimensions": [
+          2946,
+          2028
+        ],
+        "format": "JPEG",
+        "photo_id": "A03-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A03-PHOTO01.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/f29/f292c45a24551a7cb19047bd685dc0ea.JPG"
+      },
+      {
+        "sha256": "9365876069e5bc63d15e2dae20b71be6ebda51eef2f3bc7bcd85baa03cea2de7",
+        "dimensions": [
+          2796,
+          1896
+        ],
+        "format": "JPEG",
+        "photo_id": "A03-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "A03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A03-PHOTO02.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/ba8/ba85eaf600acfc1cc2661f6bed46532f.JPG"
+      },
+      {
+        "sha256": "c3c9f01ba39cee8cf8ec2d666c1a4bff3aad7e3c7402fa76a2a2ab9ff634951f",
+        "dimensions": [
+          3060,
+          1872
+        ],
+        "format": "JPEG",
+        "photo_id": "A03-PHOTO08",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "A03",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/A03-PHOTO08.native",
+        "source_image_URL": "https://www.autohobbi.com/upload/iblock/69a/69ab4d68fbd8aae9a5f20fc94c155fff.JPG"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Seller movie attribution retained in source only, not independently established; distinctive actual low-cut door body is public identity.",
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-izh-dacha",
+    "actual_UUID": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+    "product_source_URLs": [
+      "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143"
+    ],
+    "HTML_sha256": [
+      "5132a3068dfea9c6bad2910ad2d18f4535a7f9b56d045f201b170eb377fb1ac2"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "L04",
+        "url": "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143",
+        "h1": [
+          "Иж-1500 Комби прицепом Дача, Фирма Досуг 1:43"
+        ]
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "dbea1b9c60a4f052bcb8912624cb949e4a7075d108ca5d2209f8f940fb3d71af",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L04-PHOTO01",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "L04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L04-PHOTO01.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02733_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "b5a9092864df6642482c8c761fa487642f5c673fba37ef506338698342de5c6b",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L04-PHOTO02",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L04-PHOTO02.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02734_3.jpg.1024x768w.webp"
+      },
+      {
+        "sha256": "a99df66687eb5a18a4b530f83bd38afcea2a19f0416d2a61c047e2ccc3741041",
+        "dimensions": [
+          1024,
+          682
+        ],
+        "format": "WEBP",
+        "photo_id": "L04-PHOTO10",
+        "role": "ACTUAL_PRODUCT_GALLERY_UNCLASSIFIED_UNTIL_VIEWED",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "L04",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/L04-PHOTO10.native",
+        "source_image_URL": "https://modellux.kiev.ua/files/products/dsc02732_3.jpg.1024x768w.webp"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-maz509a",
+    "actual_UUID": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+    "product_source_URLs": [
+      "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+    ],
+    "HTML_sha256": [
+      "990758b2ffee4802465d9b98efdadf3911544e2327805b72d418b7dab9395b6b"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "F02",
+        "url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+        "h1": []
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "ae5ed1bd6dd7dcb4f9b391975e61c07ee099ee9bf15ab6566b360d8284b52dd1",
+        "dimensions": [
+          2048,
+          1371
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO01",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO01.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "889c99826e3d8e31c1cacd15a0d4c340e456a32f7ec21eb1d854c81e40adaa96",
+        "dimensions": [
+          2043,
+          1368
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO02",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO02.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "d7577b08b392f92feafd7cd271051a15752e21f5edbfabd3372828551f101675",
+        "dimensions": [
+          2048,
+          1371
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO03",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO03.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "8328df7acc5971e1c06ca1480c124e871e137546f1490024cad26fd6fd7b3340",
+        "dimensions": [
+          2048,
+          1371
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO04",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "INDIVIDUAL_FULL",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO04.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "5127d1b4abead7240161d5376196db4202233669e2b91150a894f424b992a493",
+        "dimensions": [
+          2048,
+          1371
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO05",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO05.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "9a96c9aa29820c4779426f52cc6ef76ecc567fbce27457bef94f46698f2fb15c",
+        "dimensions": [
+          2048,
+          1371
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST416895-PHOTO06",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "personal_review_scope": "PERSONAL_CONTACT_SHEET_VIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST416895-PHOTO06.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      }
+    ],
+    "facts_and_limits": {
+      "article_policy": "All researchDOS IDs/---/donor marks are provenance only, not factorySKU."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  },
+  {
+    "candidate_id": "DOS-volga-unidentified",
+    "actual_UUID": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+    "product_source_URLs": [
+      "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+    ],
+    "HTML_sha256": [
+      "990758b2ffee4802465d9b98efdadf3911544e2327805b72d418b7dab9395b6b"
+    ],
+    "observed_source_text": [
+      {
+        "source_id": "F02",
+        "url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+      }
+    ],
+    "selected_photo_metadata": [
+      {
+        "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO02",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO02.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "7d22dc1018bf2310dd80c28312605d35101a1fbf23d0a71a97cd273e725e2d6b",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO03",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO03.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "25cdaa01fcab10f5b31691085162e449662484f6fc567a1680eae2047321028d",
+        "dimensions": [
+          1621,
+          1216
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO04",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO04.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "a894edcf782d8617294931c583aebf000dcf02f37f77b274878e4e2dc7abfb43",
+        "dimensions": [
+          1639,
+          1229
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO07",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO07.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "fb3a39d685ebf8ad37139a653ff3eda49e60a32ff22d34a0f2ee9e0c1f8aeba6",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO08",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO08.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "0c6c534797f355d303bc17fb6d3382aef37357220e8f6de809bbb0128a9231ef",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO09",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO09.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      },
+      {
+        "sha256": "8025fae62103f9136cfcdc1dc0127f078cd3eac75e02f654a34326b00434032d",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "format": "JPEG",
+        "photo_id": "F02-POST622236-PHOTO10",
+        "role": "FORUM_MINIATURE_OR_BOX_FACTS_PENDING_VIEW",
+        "pixel_role": "FACTS_ONLY_NOT_ASSET_NOT_CONDITIONING",
+        "classification": "PENDING_PERSONAL_VISUAL_REVIEW",
+        "source_id": "F02",
+        "local_path_label": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO10.native",
+        "source_image_URL": "https://www.scaleforum.ru/attachment.php"
+      }
+    ],
+    "facts_and_limits": {
+      "scope_note": "Own androotFULLactualredsaloon+boat+caravan,underplateGAZ24/model1:43 andDosugcompany/licensedbox prove this originalsourcegroup asdistinctsaloonreference. EarlierSUPPORT→DOS24estateconsolidationisWITHDRAWN. No newexternalresearch, no existingUUIDmerge."
+    },
+    "review_scope_note": "Historical photo classification strings remain literal; personal_review_scope distinguishes contact-sheet review from individual FULL review. The overall95-photo pass is not95 individual FULL inspections.",
+    "foreign_pixels": "FACTS_ONLY_NOT_PUBLISHED_NOT_CONDITIONING"
+  }
+]

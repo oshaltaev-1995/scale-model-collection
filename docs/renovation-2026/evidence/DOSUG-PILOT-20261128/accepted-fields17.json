@@ -1,0 +1,495 @@
+[
+  {
+    "candidate_id": "DOS-2102-dacha",
+    "actual_UUID": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "VAZ-2102 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2102 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2102 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-2105-dacha",
+    "actual_UUID": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2105 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ВАЗ-2105 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "VAZ-2105 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2105 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2105 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2105 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-2108-09-dacha",
+    "actual_UUID": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "VAZ-2108 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2108 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2108 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-21213",
+    "actual_UUID": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+      "display_name_ru": "ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+      "display_name_en": "VAZ-21213 Niva conversion with front protection bar and external spare wheel",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-21213 Niva conversion with front protection bar and external spare wheel. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-21213 conversion",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-2329",
+    "actual_UUID": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2329 «Медведь», пикап",
+      "display_name_ru": "ВАЗ-2329 «Медведь», пикап",
+      "display_name_en": "VAZ-2329 Medved pickup",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2329 «Медведь», пикап. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2329 Medved pickup. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2329",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-24-dacha",
+    "actual_UUID": "82b63784-9f11-4481-b18a-d10343a243f8",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "GAZ-24 Volga estate with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: GAZ-24 Volga estate with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "GAZ-24 estate with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-3102-dacha",
+    "actual_UUID": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "GAZ-3102 Volga with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: GAZ-3102 Volga with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "GAZ-3102 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-426-dacha",
+    "actual_UUID": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — Москвич-426 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "Москвич-426 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "Moskvich-426 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: Москвич-426 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: Moskvich-426 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Moskvich-426 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-427-dacha",
+    "actual_UUID": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — Москвич-427 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "Москвич-427 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "Moskvich-427 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: Москвич-427 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: Moskvich-427 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Moskvich-427 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-DERIVED-2141-DACHA",
+    "actual_UUID": "3f375183-510c-4dc6-8726-5693b43f470d",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "Moskvich-2141 with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: Moskvich-2141 with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Moskvich-2141 with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-bizon",
+    "actual_UUID": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — «Нива», конверсия «Бизон» с металлической бортовой платформой",
+      "display_name_ru": "«Нива», конверсия «Бизон» с металлической бортовой платформой",
+      "display_name_en": "Niva Bizon conversion with metal flatbed platform",
+      "description_ru": "Коллекционная модель «Досуг»: «Нива», конверсия «Бизон» с металлической бортовой платформой. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: Niva Bizon conversion with metal flatbed platform. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Niva Bizon flatbed conversion",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-bizon-flat",
+    "actual_UUID": "5c8f81a7-af90-47e4-a6db-285d74921340",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — «Нива», конверсия «Бизон» с отдельной ребристой бортовой платформой",
+      "display_name_ru": "«Нива», конверсия «Бизон» с отдельной ребристой бортовой платформой",
+      "display_name_en": "Niva Bizon conversion with separate ribbed flatbed platform",
+      "description_ru": "Коллекционная модель «Досуг»: «Нива», конверсия «Бизон» с отдельной ребристой бортовой платформой. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: Niva Bizon conversion with separate ribbed flatbed platform. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Niva Bizon ribbed-flatbed conversion",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-cabrio",
+    "actual_UUID": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+      "display_name_ru": "ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+      "display_name_en": "VAZ-2121 Niva convertible with retained door frames",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2121 Niva convertible with retained door frames. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2121 convertible, retained door frames",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-cabrio-film",
+    "actual_UUID": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+      "display_name_ru": "ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+      "display_name_en": "VAZ-2121 Niva open conversion with low-cut doors",
+      "description_ru": "Коллекционная модель «Досуг»: ВАЗ-2121 «Нива», открытая конверсия с низкими дверями. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: VAZ-2121 Niva open conversion with low-cut doors. Nominal scale 1:43.",
+      "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "VAZ-2121 open conversion, low-cut doors",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-izh-dacha",
+    "actual_UUID": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ИЖ-1500 «Комби» с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ИЖ-1500 «Комби» с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "IZH-1500 Kombi with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ИЖ-1500 «Комби» с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: IZH-1500 Kombi with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "951ae12e-314e-450f-a43e-7142b35635cd",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "IZH-1500 Kombi with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-maz509a",
+    "actual_UUID": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — МАЗ-509А, лесовоз с двухосным прицепом-роспуском",
+      "display_name_ru": "МАЗ-509А, лесовоз с двухосным прицепом-роспуском",
+      "display_name_en": "MAZ-509A logging truck with two-axle pole trailer",
+      "description_ru": "Коллекционная модель «Досуг»: МАЗ-509А, лесовоз с двухосным прицепом-роспуском. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: MAZ-509A logging truck with two-axle pole trailer. Nominal scale 1:43.",
+      "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "MAZ-509A with pole trailer",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  },
+  {
+    "candidate_id": "DOS-volga-unidentified",
+    "actual_UUID": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+    "catalogue_fields": {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг — ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_ru": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+      "display_name_en": "GAZ-24 Volga saloon with roof-mounted boat and tandem-axle caravan",
+      "description_ru": "Коллекционная модель «Досуг»: ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей. Номинальный масштаб 1:43.",
+      "description_en": "Dosug collectible model: GAZ-24 Volga saloon with roof-mounted boat and tandem-axle caravan. Nominal scale 1:43.",
+      "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+      "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "series_id": null,
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "GAZ-24 saloon with caravan",
+      "colour_name": null,
+      "prototype_production_years": null,
+      "prototype_production_years_source": null,
+      "release_date": null,
+      "aliases": [],
+      "display_order": 0,
+      "editorial_state": "published"
+    },
+    "root_field_adoption": {
+      "path": "root17-field-adoption.json",
+      "sha256": "9d48686eb7aea2e8eca19e62be80d4e56bf6b09ea4385c6df596844a3d9b1fcf"
+    }
+  }
+]

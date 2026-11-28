@@ -1,0 +1,47 @@
+{
+  "manufacturer": {
+    "dosug": {
+      "status": "OWNER_UI_CREATED_AND_PUBLISHED_FIELDS_READ_BACK",
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name": "Досуг",
+      "display_name_ru": "Досуг",
+      "display_name_en": "Dosug",
+      "description_ru": "Производитель масштабных моделей автомобилей.",
+      "description_en": "Manufacturer of scale model vehicles.",
+      "website": null,
+      "show_when_empty": false,
+      "display_order": 0,
+      "at_utc": "2026-11-28T20:25:39.280Z",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "actual_owner_form_values_equal_to_expected": true,
+      "initial_owner_search_Dosug_count": 0
+    }
+  },
+  "logos": {
+    "dosug": {
+      "status": "OWNER_UI_LOGO_ACTIVE_SHA_EXACT",
+      "state": "succeeded",
+      "target_kind": "manufacturer",
+      "target_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "logo_id": "0afb5afb-40e3-4b91-8ca7-182f4194a422",
+      "operation_id": "c4e24272-ac29-45c8-bebe-0bc1edc4d32f",
+      "actual_owner_original_sha256": "b402cf6178868ebbc929efdfdc524d26ed02ff35ea09bf8c5d47c4c3a9def655",
+      "actual_owner_original_sha_verified": true,
+      "rights_basis": "generated_own_navigation",
+      "rights_confirmed": true,
+      "history_count": 1,
+      "filechooser_uploads": 1,
+      "save_activate_clicks": 1,
+      "at_utc": "2026-11-28T20:27:10.127Z",
+      "source_path": "EXTERNAL_OWNED_INPUT/1-oma-verstas-dosug-ru.png",
+      "root_visual_adoption_sha256": "5aea1000708ebd7075f0107618e4b2c044ffa17decbf8309a6462be2e166cc45"
+    }
+  },
+  "media": {},
+  "actual_Owner19_receipt": {
+    "path": "owner19-actual17.json",
+    "sha256": "9728ed08ba840b0e0af9ea0691f59ec94a21a3548e00add73dc513d02bda51b3"
+  },
+  "actual_Owner19_projection_sha256": "c6d33aed1f6cb93ae72a35ffc950b1ad3f54da8620df92bd2aaa08dcc11a847c"
+}

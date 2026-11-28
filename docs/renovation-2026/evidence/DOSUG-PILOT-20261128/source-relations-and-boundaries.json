@@ -1,0 +1,1064 @@
+{
+  "relations": [
+    {
+      "relation_id": "REL-01",
+      "left_id": "DOS-2128",
+      "right_id": "DOS-2129",
+      "relation": "distinct_reported_body_variants",
+      "policy": "Сохранить разные индексы; сверить заднюю часть.",
+      "source_ids": "F02"
+    },
+    {
+      "relation_id": "REL-02",
+      "left_id": "DOS-2129",
+      "right_id": "DOS-2131",
+      "relation": "related_long_niva",
+      "policy": "Сверить число дверей и длину; не объединять.",
+      "source_ids": "F01; F02"
+    },
+    {
+      "relation_id": "REL-03",
+      "left_id": "DOS-2129",
+      "right_id": "DOS-2129-gai",
+      "relation": "possible_livery_variant",
+      "policy": "ГАИ HOLD до проверки происхождения.",
+      "source_ids": "F02; Q01"
+    },
+    {
+      "relation_id": "REL-04",
+      "left_id": "DOS-bizon",
+      "right_id": "DOS-bizon-flat",
+      "relation": "possible_duplicate_or_body_variant",
+      "policy": "Сравнить кузова и коробки; не создавать два выпуска.",
+      "source_ids": "A02; A05; F02"
+    },
+    {
+      "relation_id": "REL-05",
+      "left_id": "DOS-bizon",
+      "right_id": "DOS-2329",
+      "relation": "related_pickup_not_proven_duplicate",
+      "policy": "Не переносить индекс 2329 на Бизон.",
+      "source_ids": "A01; A02; F02"
+    },
+    {
+      "relation_id": "REL-06",
+      "left_id": "DOS-bizon",
+      "right_id": "DOS-pickup-unidentified",
+      "relation": "possible_duplicate",
+      "policy": "Сверить вложение #14.",
+      "source_ids": "F02; A02"
+    },
+    {
+      "relation_id": "REL-07",
+      "left_id": "DOS-2329",
+      "right_id": "DOS-pickup-unidentified",
+      "relation": "possible_duplicate",
+      "policy": "Сверить вложение #14.",
+      "source_ids": "F02; A01"
+    },
+    {
+      "relation_id": "REL-08",
+      "left_id": "DOS-cabrio-film",
+      "right_id": "DOS-cabrio",
+      "relation": "possible_duplicate_or_variant",
+      "policy": "Сравнить крышу, кузов и маркировку.",
+      "source_ids": "A03; A04"
+    },
+    {
+      "relation_id": "REL-09",
+      "left_id": "DOS-cabrio-film",
+      "right_id": "DOS-targa",
+      "relation": "possible_duplicate_or_body_variant",
+      "policy": "Тарга не равна кабриолету автоматически.",
+      "source_ids": "A03; F01"
+    },
+    {
+      "relation_id": "REL-10",
+      "left_id": "DOS-cabrio",
+      "right_id": "DOS-targa",
+      "relation": "possible_duplicate_or_body_variant",
+      "policy": "Сверить фото.",
+      "source_ids": "A04; F01"
+    },
+    {
+      "relation_id": "REL-11",
+      "left_id": "DOS-426-dacha",
+      "right_id": "DOS-427-dacha",
+      "relation": "distinct_towing_vehicle",
+      "policy": "Не объединять Москвич-426 с 427.",
+      "source_ids": "L01; L08"
+    },
+    {
+      "relation_id": "REL-12",
+      "left_id": "DOS-24-dacha",
+      "right_id": "DOS-3102-dacha",
+      "relation": "distinct_towing_vehicle",
+      "policy": "Не объединять Волги.",
+      "source_ids": "L06; L10"
+    },
+    {
+      "relation_id": "REL-13",
+      "left_id": "DOS-24-dacha",
+      "right_id": "DOS-volga-unidentified",
+      "relation": "possible_duplicate",
+      "policy": "Индекс и прицеп неясны.",
+      "source_ids": "L10; F02"
+    },
+    {
+      "relation_id": "REL-14",
+      "left_id": "DOS-3102-dacha",
+      "right_id": "DOS-volga-unidentified",
+      "relation": "possible_duplicate",
+      "policy": "Индекс и прицеп неясны.",
+      "source_ids": "L06; F02"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "VAR-01",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-001",
+      "variant_label": "серый",
+      "variant_type": "colour",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "L01",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+      "description": "Цвет указан в названии",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-02",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-005",
+      "variant_label": "зелёный",
+      "variant_type": "colour",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "L03",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "description": "Цвет указан в названии",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-03",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-017",
+      "variant_label": "цвет не указан",
+      "variant_type": "listing_variant_unknown",
+      "model_year_claim": "",
+      "confidence": "LOW",
+      "source_id": "L09",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+      "description": "Третья карточка без цвета; не новый выпуск",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-04",
+      "research_id": "DOS-2102-dacha",
+      "observation_id": "OBS-003",
+      "variant_label": "зелёный",
+      "variant_type": "colour",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "L02",
+      "source_url": "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "description": "Цвет указан в названии",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-05",
+      "research_id": "DOS-2129",
+      "observation_id": "OBS-025",
+      "variant_label": "последующая перекраска",
+      "variant_type": "post_sale_repaint",
+      "model_year_claim": "",
+      "confidence": "LOW",
+      "source_id": "F01",
+      "source_url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "description": "Коллекционер описывает восстановление после повреждений; не заводская окраска",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-06",
+      "research_id": "DOS-21218",
+      "observation_id": "OBS-028",
+      "variant_label": "высокая крыша",
+      "variant_type": "body_feature",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "F01",
+      "source_url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "description": "Упомянута коллекционером",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-07",
+      "research_id": "DOS-bizon",
+      "observation_id": "OBS-045",
+      "variant_label": "металлический кузов и рама",
+      "variant_type": "construction",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "description": "По свидетельству коллекционера; сопоставить экземпляры",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-08",
+      "research_id": "DOS-2104",
+      "observation_id": "OBS-030",
+      "variant_label": "открывающиеся элементы",
+      "variant_type": "construction",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "F01",
+      "source_url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "description": "Перечень элементов не установлен",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    },
+    {
+      "variant_id": "VAR-09",
+      "research_id": "DOS-21099",
+      "observation_id": "OBS-031",
+      "variant_label": "открывающиеся элементы",
+      "variant_type": "construction",
+      "model_year_claim": "",
+      "confidence": "MEDIUM",
+      "source_id": "F01",
+      "source_url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "description": "Перечень элементов не установлен",
+      "catalogue_policy": "Сохранить наблюдение; самостоятельный выпуск только после проверки."
+    }
+  ],
+  "donors": [
+    {
+      "research_id": "DOS-426-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "Москвич-426",
+      "source_ids": "L01; L00; L03; L09",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-2102-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ВАЗ-2102",
+      "source_ids": "L02; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-izh-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ИЖ-1500 «Комби»",
+      "source_ids": "L04; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-3102-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ГАЗ-3102 «Волга»",
+      "source_ids": "L06; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-2105-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ВАЗ-2105",
+      "source_ids": "L07; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-427-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "Москвич-427",
+      "source_ids": "L08; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-24-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ГАЗ-24 «Волга»",
+      "source_ids": "L10; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-2108-09-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ВАЗ-2108 / ВАЗ-2109",
+      "source_ids": "L05; L00",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-2121-dacha",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "ВАЗ-2121 «Нива»",
+      "source_ids": "C01; C02",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    },
+    {
+      "research_id": "DOS-2128",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F02",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-2129",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F02; F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-2131",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-21218",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-2104",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-21099",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-2329",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "ВАЗ-2121 (вероятная основа, проверить)",
+      "source_ids": "A01; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-bizon",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "ВАЗ-2121 (вероятная основа, проверить)",
+      "source_ids": "A02; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-bizon-flat",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "ВАЗ-2121 (вероятная основа, проверить)",
+      "source_ids": "A05; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-cabrio-film",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "ВАЗ-2121 (вероятная основа, проверить)",
+      "source_ids": "A03; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-cabrio",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "ВАЗ-2121 (вероятная основа, проверить)",
+      "source_ids": "A04; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-targa",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F01",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-21213",
+      "donor_manufacturer_claim": "Агат / Тантал / Радон (групповая атрибуция продавца)",
+      "donor_model_candidate": "Нива, точный индекс донора не установлен",
+      "source_ids": "A06; A00",
+      "evidence_level": "RETAILER_CLAIM",
+      "policy": "Не выбирать конкретный завод без днища, коробки и истории доработки."
+    },
+    {
+      "research_id": "DOS-maz509a",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "F02",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-2129-gai",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "не установлен",
+      "source_ids": "Q01; Q02",
+      "evidence_level": "UNKNOWN",
+      "policy": "Запросить фото днища и маркировки; сходство прототипов не равно общему производителю."
+    },
+    {
+      "research_id": "DOS-volga-unidentified",
+      "donor_manufacturer_claim": "не установлен",
+      "donor_model_candidate": "«Волга» (неопознанная сцепка, сообщения #16–19)",
+      "source_ids": "F02",
+      "evidence_level": "BASE_PROTOTYPE_ONLY",
+      "policy": "Проверить завод автомобиля и отдельно изготовителя прицепа; не считать их Досугом без доказательства."
+    }
+  ],
+  "exclusions": [
+    {
+      "exclusion_id": "EX-01",
+      "subject": "Jeep CJ-7 1986",
+      "scope_status": "OUT_OF_SCOPE",
+      "source_id": "A07",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/dzhip_jeep_cj_7_4x4_usa_1986_ruchnaya_rabota_dosug_1_43/",
+      "locator": "карточка товара",
+      "reason": "Иностранный прототип; сохранить свидетельство об ассортименте, не включать в отечественный каталог."
+    },
+    {
+      "exclusion_id": "EX-02",
+      "subject": "Две неопознанные модели",
+      "scope_status": "UNIDENTIFIED",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "locator": "#12",
+      "reason": "Только указание на две миниатюры без коробок; фотографии не просмотрены."
+    },
+    {
+      "exclusion_id": "EX-03",
+      "subject": "Неопознанная модель с кенгурином",
+      "scope_status": "ATTRIBUTION_CONFLICT",
+      "source_id": "F01",
+      "source_url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "locator": "#7–10",
+      "reason": "Опубликованное изображение участник атрибутирует Танталу; оригинал Досуга автор не нашёл. Не создавать карточку."
+    },
+    {
+      "exclusion_id": "EX-04",
+      "subject": "Пожарные автомобили",
+      "scope_status": "CATEGORY_ONLY",
+      "source_id": "L00",
+      "source_url": "https://modellux.kiev.ua/en/brands/firma-dosug",
+      "locator": "описание бренда",
+      "reason": "Общий текст продавца, конкретный индекс отсутствует."
+    },
+    {
+      "exclusion_id": "EX-05",
+      "subject": "Аэродромная техника",
+      "scope_status": "CATEGORY_ONLY",
+      "source_id": "L00",
+      "source_url": "https://modellux.kiev.ua/en/brands/firma-dosug",
+      "locator": "описание бренда",
+      "reason": "Общий текст продавца, конкретный индекс отсутствует."
+    },
+    {
+      "exclusion_id": "EX-06",
+      "subject": "Специальные машины",
+      "scope_status": "CATEGORY_ONLY",
+      "source_id": "L00",
+      "source_url": "https://modellux.kiev.ua/en/brands/firma-dosug",
+      "locator": "описание бренда",
+      "reason": "Общий текст продавца, конкретный индекс отсутствует."
+    },
+    {
+      "exclusion_id": "EX-07",
+      "subject": "Модельные коробки",
+      "scope_status": "PACKAGING_ONLY",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "locator": "#13, #20",
+      "reason": "Сообщение о фотографии коробки и сходстве с АНВИ; не доказательство тождества изготовителей."
+    }
+  ],
+  "codes": [
+    {
+      "code_id": "CODE-01",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-001",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-02",
+      "research_id": "DOS-2102-dacha",
+      "observation_id": "OBS-003",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-03",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-005",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-04",
+      "research_id": "DOS-izh-dacha",
+      "observation_id": "OBS-007",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-05",
+      "research_id": "DOS-2108-09-dacha",
+      "observation_id": "OBS-009",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-06",
+      "research_id": "DOS-3102-dacha",
+      "observation_id": "OBS-011",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-07",
+      "research_id": "DOS-2105-dacha",
+      "observation_id": "OBS-013",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-08",
+      "research_id": "DOS-427-dacha",
+      "observation_id": "OBS-015",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-09",
+      "research_id": "DOS-426-dacha",
+      "observation_id": "OBS-017",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    },
+    {
+      "code_id": "CODE-10",
+      "research_id": "DOS-24-dacha",
+      "observation_id": "OBS-019",
+      "code_raw": "---",
+      "code_type": "missing_placeholder",
+      "manufacturer_article_verified": "NO",
+      "source_url": "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143",
+      "policy": "Пустой артикул магазина; не использовать как код или SKU."
+    }
+  ],
+  "cross_check": [
+    {
+      "cross_id": "X-01",
+      "research_id": "DOS-426-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-02",
+      "research_id": "DOS-2102-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-03",
+      "research_id": "DOS-izh-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-04",
+      "research_id": "DOS-3102-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-05",
+      "research_id": "DOS-2105-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-06",
+      "research_id": "DOS-427-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-07",
+      "research_id": "DOS-24-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-08",
+      "research_id": "DOS-2108-09-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-09",
+      "research_id": "DOS-2121-dacha",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-10",
+      "research_id": "DOS-volga-unidentified",
+      "other_manufacturer": "Компаньон",
+      "other_model": "сходные сцепки; ВАЗ-2108 и Скиф прямо упомянуты, остальные — запрос сверки",
+      "source_id": "F02",
+      "source_url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "policy": "Сверить прицеп, сцепку, упаковку и подтверждённого изготовителя; не считать аналогичный комплект доказанным выпуском Компаньона для каждого авто.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-11",
+      "research_id": "DOS-2121-dacha",
+      "other_manufacturer": "Саратовская линия / Агат-Тантал-Радон",
+      "other_model": "Нива А20 + Скиф",
+      "source_id": "C02",
+      "source_url": "https://antikskupka.ru/product-category/modelizm/niva/",
+      "policy": "Различать прицеп-дачу и Скиф; не переносить А20 как артикул Досуга.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-12",
+      "research_id": "DOS-bizon",
+      "other_manufacturer": "Агат / Саратовская линия",
+      "other_model": "ФВК-2302 / Бизон, будка",
+      "source_id": "X01",
+      "source_url": "https://meshok.net/listing",
+      "policy": "Проверить форму кузова и донорскую маркировку; не переносить 2302 без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-13",
+      "research_id": "DOS-21213",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "ВАЗ-21213",
+      "source_id": "X02",
+      "source_url": "https://meshok.net/listing",
+      "policy": "Сопоставить серийный кузов и характер доработки.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-14",
+      "research_id": "DOS-cabrio",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "ВАЗ-21213 кабриолет",
+      "source_id": "X02",
+      "source_url": "https://meshok.net/listing",
+      "policy": "Отличить заводской экземпляр от конверсии Досуг.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-15",
+      "research_id": "DOS-2329",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A01",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_2329_medved_pikap_4kh4_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-16",
+      "research_id": "DOS-bizon",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A02",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_bizon_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-17",
+      "research_id": "DOS-bizon-flat",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A05",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_bizon_4kh4_bortovoy_masterskaya_dosug_na_baze_agat_tantal_radon_1_43_raritet/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-18",
+      "research_id": "DOS-cabrio-film",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A03",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_iz_k_f_chtoby_vyzhit_masterskaya_dosug_na_baze_agat_tantal_radon_1/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-19",
+      "research_id": "DOS-cabrio",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A04",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    },
+    {
+      "cross_id": "X-20",
+      "research_id": "DOS-21213",
+      "other_manufacturer": "Агат / Тантал / Радон",
+      "other_model": "донор, точная модель не подтверждена",
+      "source_id": "A06",
+      "source_url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_21213_lada_niva_4kh4_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "policy": "Данные продавца; не назначать конкретное предприятие без подтверждения.",
+      "production_result": "NOT_CHECKED"
+    }
+  ],
+  "kits": [
+    {
+      "observation_id": "OBS-001",
+      "research_id": "DOS-426-dacha",
+      "source_id": "L01",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-003",
+      "research_id": "DOS-2102-dacha",
+      "source_id": "L02",
+      "source_url": "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-005",
+      "research_id": "DOS-426-dacha",
+      "source_id": "L03",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-007",
+      "research_id": "DOS-izh-dacha",
+      "source_id": "L04",
+      "source_url": "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-009",
+      "research_id": "DOS-2108-09-dacha",
+      "source_id": "L05",
+      "source_url": "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-011",
+      "research_id": "DOS-3102-dacha",
+      "source_id": "L06",
+      "source_url": "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-013",
+      "research_id": "DOS-2105-dacha",
+      "source_id": "L07",
+      "source_url": "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-015",
+      "research_id": "DOS-427-dacha",
+      "source_id": "L08",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-017",
+      "research_id": "DOS-426-dacha",
+      "source_id": "L09",
+      "source_url": "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-019",
+      "research_id": "DOS-24-dacha",
+      "source_id": "L10",
+      "source_url": "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    },
+    {
+      "observation_id": "OBS-021",
+      "research_id": "DOS-2121-dacha",
+      "source_id": "C01",
+      "source_url": "https://antikskupka.ru/product/lada-vaz-2121-niva-s-pricepom-dacha-dosug/",
+      "classification": "finished_vehicle_trailer_set",
+      "description": "Комплект автомобиля с прицепом; не сборный кит.",
+      "supply_form": "сцепка авто + прицеп",
+      "policy": "Сохранить комплект; не создавать отдельную карточку прицепа или автомобиля без доказательства самостоятельного выпуска."
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "ISS-01",
+      "priority": "P0",
+      "topic": "Пересечения Компаньон / Досуг",
+      "source_ids": "F00; F02; L00",
+      "action": "Прочитать прежний датасет и реально импортированные записи. Не объединять по одному прототипу."
+    },
+    {
+      "issue_id": "ISS-02",
+      "priority": "P0",
+      "topic": "ВАЗ-2108 vs ВАЗ-2109",
+      "source_ids": "L05",
+      "action": "Сопоставить H1, title, кузов и число боковых дверей; HOLD."
+    },
+    {
+      "issue_id": "ISS-03",
+      "priority": "P1",
+      "topic": "Три карточки Москвич-426",
+      "source_ids": "L01; L03; L09",
+      "action": "Одна группа, два названных цвета и одна неопределённая карточка; проверить комплектность."
+    },
+    {
+      "issue_id": "ISS-04",
+      "priority": "P1",
+      "topic": "Нива 2128 vs 2129 vs 2131",
+      "source_ids": "F01; F02",
+      "action": "Сверить дверность и заднюю часть, не автоматически объединять."
+    },
+    {
+      "issue_id": "ISS-05",
+      "priority": "P1",
+      "topic": "Бизон и ФВК-2302",
+      "source_ids": "A02; A05; F01; F02; X01",
+      "action": "Проверить индекс, форму кузова, раму; бортовой HOLD до сравнения."
+    },
+    {
+      "issue_id": "ISS-06",
+      "priority": "P1",
+      "topic": "Кабриолет / тарга",
+      "source_ids": "A03; A04; F01; X02",
+      "action": "Сопоставить кузов, крышу, фильм и донор; не создавать три дубли."
+    },
+    {
+      "issue_id": "ISS-07",
+      "priority": "P1",
+      "topic": "ВАЗ-2129 ГАИ",
+      "source_ids": "Q01; Q02",
+      "action": "Получить прямую карточку и проверить оригинальность окраски; HOLD."
+    },
+    {
+      "issue_id": "ISS-08",
+      "priority": "P1",
+      "topic": "МАЗ-509А лесовоз",
+      "source_ids": "F02",
+      "action": "Найти фото, проверить масштаб, шасси, роспуск и атрибуцию."
+    },
+    {
+      "issue_id": "ISS-09",
+      "priority": "P1",
+      "topic": "Неизвестный донор",
+      "source_ids": "A01; A02; A03; A04; A05; A06",
+      "action": "Сверить донорские заводские маркировки; не менять maker по бренду базы."
+    },
+    {
+      "issue_id": "ISS-10",
+      "priority": "P1",
+      "topic": "Фора и высокая крыша",
+      "source_ids": "F01",
+      "action": "Уточнить исполнение 21218 и связь между #5 и #6."
+    },
+    {
+      "issue_id": "ISS-11",
+      "priority": "P2",
+      "topic": "Хронология мастерской",
+      "source_ids": "A00; F01",
+      "action": "1990-е — предположение коллекционера и название категории, официальные даты неизвестны."
+    },
+    {
+      "issue_id": "ISS-12",
+      "priority": "P2",
+      "topic": "Упаковка и АНВИ",
+      "source_ids": "F02",
+      "action": "Визуально проверить логотип, не переносить атрибуцию."
+    },
+    {
+      "issue_id": "ISS-13",
+      "priority": "P2",
+      "topic": "Пожарная / аэродромная техника",
+      "source_ids": "L00",
+      "action": "Не добавлять вымышленные индексы по общей рекламе."
+    },
+    {
+      "issue_id": "ISS-14",
+      "priority": "P2",
+      "topic": "Заводские артикулы",
+      "source_ids": "L00; A00",
+      "action": "Нет проверенных оригинальных артикулов; --- и исследовательские ключи не SKU."
+    },
+    {
+      "issue_id": "ISS-15",
+      "priority": "P2",
+      "topic": "Иностранный прототип Jeep",
+      "source_ids": "A07",
+      "action": "Исключён из текущего отечественного scope; сохранить ссылку для будущего расширения."
+    },
+    {
+      "issue_id": "ISS-16",
+      "priority": "P2",
+      "topic": "Вложения форума",
+      "source_ids": "F01; F02",
+      "action": "Текст доступен, фотографии и оригинальные коробки не проверены. Не считать визуальной приёмкой."
+    }
+  ],
+  "V3_body_correction_and_withdrawal": {
+    "estate_candidate_id": "DOS-24-dacha",
+    "saloon_candidate_id": "DOS-volga-unidentified",
+    "old_support_consolidation": "WITHDRAWN_MATERIAL_BODY_DIFFERENCE",
+    "strict17": true,
+    "raw_source_titles_unchanged": true,
+    "no_new_capture": true
+  },
+  "source_notes": {
+    "licensing_box_fact": {
+      "photo_id": "F02-POST622236-PHOTO08",
+      "path": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO08.native",
+      "sha256": "fb3a39d685ebf8ad37139a653ff3eda49e60a32ff22d34a0f2ee9e0c1f8aeba6",
+      "FULL_viewed": true,
+      "finding": "This photographed Dosug caravan package specifically states companyDosug,Domodedovo,underlicencefromCompanion,Krasnodar. This is package-specific provenance, not legalhistory/allperiods/makermerger."
+    },
+    "Companion_crosscheck": [
+      {
+        "candidate_id": "COMP-0017",
+        "finding": "Actual historical2108+boat+twoaxleDacha is unboxed; separate Companion attribution retained. Same trailer/body is not proof of one final manufacturer."
+      },
+      {
+        "candidate_id": "COMP-0018",
+        "finding": "FULL actual historical2108+Skif+boat with original Companion companybox. Current nonoriginalLADA2121package excluded as manufacturer proof."
+      },
+      {
+        "candidate_id": "COMP-0020",
+        "finding": "FULL2141+caravan+boat with actualDosugcompany1:43box; currentmerchantCompanion category conflict; remainedunpublishedHOLD inCompanion."
+      }
+    ],
+    "exclusions": "All7raw exclusions retained; foreignJeep not captured/imported; forumTantal-reference237789 excluded, forumCompanionpost18photos comparison context only; no dates or factoryarticle inferred."
+  }
+}

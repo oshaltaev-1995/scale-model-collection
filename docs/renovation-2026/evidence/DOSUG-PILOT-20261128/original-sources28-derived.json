@@ -1,0 +1,313 @@
+{
+  "original_file_sha256": "02fec4822d7f344a341f94b523a53d759bc1d9959d69aa19f5eb213a62feac78",
+  "rows": [
+    {
+      "source_id": "F00",
+      "url": "https://www.scaleforum.ru/forumdisplay.php",
+      "domain": "www.scaleforum.ru",
+      "source_type": "forum_index",
+      "locator": "Темы Компаньон и Досуг",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Раздельные темы: Краснодар и Москва."
+    },
+    {
+      "source_id": "F01",
+      "url": "https://www.scaleforum.ru/showthread.php?t=9122",
+      "domain": "www.scaleforum.ru",
+      "source_type": "collector_forum",
+      "locator": "стр. 1, сообщения #1–10",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "2012-03-26",
+      "checked_on": "2026-11-28",
+      "notes": "Свидетельства коллекционеров; фотографии вложений не просмотрены."
+    },
+    {
+      "source_id": "F02",
+      "url": "https://www.scaleforum.ru/showthread.php?page=2&t=9122",
+      "domain": "www.scaleforum.ru",
+      "source_type": "collector_forum",
+      "locator": "стр. 2, сообщения #11–20",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "2012-03-26 — 2023-02-08",
+      "checked_on": "2026-11-28",
+      "notes": "Свидетельства, различие прицепов, лесовоз, упаковка. Вложения не просмотрены."
+    },
+    {
+      "source_id": "L00",
+      "url": "https://modellux.kiev.ua/en/brands/firma-dosug",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_brand_index",
+      "locator": "10 карточек, 1:43",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Десять позиций в выдаче; три карточки Москвич-426. Общее описание спецтехники не доказывает конкретные выпуски."
+    },
+    {
+      "source_id": "L01",
+      "url": "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "Москвич-426 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L02",
+      "url": "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ВАЗ-2102 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L03",
+      "url": "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "Москвич-426 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L04",
+      "url": "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ИЖ-1500 Комби + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L05",
+      "url": "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ВАЗ-2108 + прицеп-дача / title ВАЗ-2109",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "В карточке/индексе указан Досуг и масштаб 1:43. L05: HTML title противоречит H1."
+    },
+    {
+      "source_id": "L06",
+      "url": "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ГАЗ-3102 Волга + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L07",
+      "url": "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ВАЗ-2105 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L08",
+      "url": "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "Москвич-427 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L09",
+      "url": "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "Москвич-426 + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "L10",
+      "url": "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143",
+      "domain": "modellux.kiev.ua",
+      "source_type": "retailer_product",
+      "locator": "ГАЗ-24 Волга + прицеп-дача",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка модели; цвет только если указан в названии. Артикул не подтверждён."
+    },
+    {
+      "source_id": "A00",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_brand_index",
+      "locator": "7 карточек",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Шесть отечественных моделей/конверсий и один Jeep; категория мастерской 1990-х. Это не официальный каталог."
+    },
+    {
+      "source_id": "A01",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_2329_medved_pikap_4kh4_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "ВАЗ-2329 «Медведь»",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A02",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_bizon_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "Нива «Бизон» (1994 в названии)",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A03",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_iz_k_f_chtoby_vyzhit_masterskaya_dosug_na_baze_agat_tantal_radon_1/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "Нива кабриолет из к/ф «Чтобы выжить»",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A04",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "Нива кабриолет",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A05",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_bizon_4kh4_bortovoy_masterskaya_dosug_na_baze_agat_tantal_radon_1_43_raritet/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "Нива «Бизон» бортовой",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A06",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_21213_lada_niva_4kh4_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "ВАЗ-21213 Нива (1994 в названии)",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; донор обозначен группой Агат/Тантал/Радон; конкретный завод не установлен."
+    },
+    {
+      "source_id": "A07",
+      "url": "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/dzhip_jeep_cj_7_4x4_usa_1986_ruchnaya_rabota_dosug_1_43/",
+      "domain": "www.autohobbi.com",
+      "source_type": "retailer_product",
+      "locator": "Jeep CJ-7, 1986",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Продавец атрибутирует Досугу; иностранный прототип."
+    },
+    {
+      "source_id": "C01",
+      "url": "https://antikskupka.ru/product/lada-vaz-2121-niva-s-pricepom-dacha-dosug/",
+      "domain": "antikskupka.ru",
+      "source_type": "reseller_archive",
+      "locator": "ВАЗ-2121 с прицепом-дачей",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Карточка оценочного каталога, не подтверждение масштаба или тиража."
+    },
+    {
+      "source_id": "C02",
+      "url": "https://antikskupka.ru/product-category/modelizm/niva/",
+      "domain": "antikskupka.ru",
+      "source_type": "reseller_category",
+      "locator": "Нива А20",
+      "access": "PAGE_TEXT_READ",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Указана сцепка Досуг; соседние сцепки Скиф — отдельные, не приписывать Досугу."
+    },
+    {
+      "source_id": "Q01",
+      "url": "https://meshok.net/listing",
+      "domain": "meshok.net",
+      "source_type": "auction_index",
+      "locator": "ВАЗ-2129 Тайга ГАИ, продавец dr_galkin",
+      "access": "SEARCH_SNIPPET_ONLY",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Индекс аукциона, не прямая карточка; не считать независимыми другие выдачи этого же лота."
+    },
+    {
+      "source_id": "Q02",
+      "url": "https://meshok.net/listing",
+      "domain": "meshok.net",
+      "source_type": "auction_index",
+      "locator": "ВАЗ-2129 Тайга ГАИ",
+      "access": "SEARCH_SNIPPET_ONLY_OPEN_FAILED",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Та же запись; попытка открытия дала redirect loop."
+    },
+    {
+      "source_id": "X01",
+      "url": "https://meshok.net/listing",
+      "domain": "meshok.net",
+      "source_type": "auction_index",
+      "locator": "Агат2302 / Бизон ФВК 2302, будка",
+      "access": "SEARCH_SNIPPET_ONLY",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Соседняя атрибуция Агат, не доказательство выпуска Досуга."
+    },
+    {
+      "source_id": "X02",
+      "url": "https://meshok.net/listing",
+      "domain": "meshok.net",
+      "source_type": "auction_index",
+      "locator": "ВАЗ-21213 Агат/Тантал/Радон: кабриолет и стандарт",
+      "access": "SEARCH_SNIPPET_ONLY",
+      "publication_date": "",
+      "checked_on": "2026-11-28",
+      "notes": "Сходные заводские миниатюры, не Досуг."
+    }
+  ]
+}

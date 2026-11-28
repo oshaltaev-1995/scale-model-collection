@@ -1,0 +1,60 @@
+{
+  "schema": "DOSUG_COMPANION17_LOCAL_ATTRIBUTION_ADDENDUM_V1",
+  "at_utc": "2026-11-28T19:47:34.073419+00:00",
+  "decision": "QUALIFIED_COEXISTING_ATTRIBUTIONS_NO_CONCRETE_CONTRADICTION_NO_MAKER_MERGE",
+  "subject": "PublishedCompanion17VAZ2108+roofboat+twoaxleDacha versuscurrentDosugboxed2108 andlicensedcaravanpackage",
+  "input_pins": {
+    "work/five-new-datasets-20261128/companion-review/provided-source-captures/HIST2015.raw.html": "77db84332ef158a3f0246cbf10b0f149fdc4bf5e19425ab8c6a2df7293d2beba",
+    "work/five-new-datasets-20261128/companion-review/observed-product-details/PRODUCT-002.raw.html": "6d4de8cc62acc7444d7e71945794633c649bbe3cb1641cad07f6d6019db511c2",
+    "work/five-new-datasets-20261128/companion-review/root-phase02-remaining47-field-adoption.json": "f4797529515b1dc5a82ee4a6ddb7236f610d49227bfc8213f8a59e418e10c7b4",
+    "work/five-new-datasets-20261128/companion-review/source89-finite-factual-review-v2.json": "280b0050f80fedd3bddc902f4e8f4756334132156055d20b1dbe2fd95d9c8b75",
+    "work/dosug-pilot-20261128/provided-source-captures/L05.html": "77b6aa77f4ffee39feffd575e776c1fba230f9fb48ff455d2653e7edc00aafca",
+    "work/dosug-pilot-20261128/provided-source-captures/F02.html": "990758b2ffee4802465d9b98efdadf3911544e2327805b72d418b7dab9395b6b"
+  },
+  "independent_positive_Companion_facts": [
+    {
+      "source": "HIST2015 saved interview-based history",
+      "finding": "The history explicitly attributes making theSkif/rack/boat toCompanion and describes the later replacement ofSkif by a two-axleDacha while rack/boat remain. This is a positive historical commercial-line claim, not merely an inference from a shared casting. Mentioned history dates are not added as modelrelease dates.",
+      "limit": "Historical report; not a separately authenticated factoryreleasecatalogue or exactSKU proof."
+    },
+    {
+      "source": "HIST2015PHOTO012",
+      "finding": "An unboxedVAZ2108 withboatandtandemDacha is shown beside the relevant history section; actualbody personally FULLviewed.",
+      "limit": "No companybox for this individualphotographedset."
+    },
+    {
+      "source": "Current productP2",
+      "url": "https://model-car.ru/catalog/builders/companion/utsenka_vaz_2108_s_lodkoy_i_pritsepom_dachey/",
+      "finding": "Specific individualproduct explicitly categorizes makerCompanion andscale1:43; explicitly says originalpackaging absent.",
+      "limit": "Merchantattribution, not originalcompanypackaging; poorcondition not separateSKU."
+    }
+  ],
+  "Dosug_facts": [
+    {
+      "source": "CurrentL05",
+      "finding": "Fullactualmodel hasone side doorperside (VAZ2108three-door); its actual suppliedbox explicitly namesDosug and1:43.",
+      "photo_ids": [
+        "L05-PHOTO01",
+        "L05-PHOTO02",
+        "L05-PHOTO11"
+      ]
+    },
+    {
+      "source": "F02post622236/photo08",
+      "finding": "This exactcaravanpackage namescompanyDosug,Domodedovo,andlicencefromCompanion,Krasnodar. This is compatible withrelatedproducts ofbothmakers; does not byitself establish any exclusiveproducer, ownershiprelation ormakermerger.",
+      "photo_id": "F02-POST622236-PHOTO08",
+      "path": "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO08.native",
+      "sha256": "fb3a39d685ebf8ad37139a653ff3eda49e60a32ff22d34a0f2ee9e0c1f8aeba6",
+      "FULL_viewed": true
+    }
+  ],
+  "conclusion": "RetainComp17asqualifiedhistorical+currentmerchant-attributedCompanionreference. NewDosugboxed2108 is a separately evidenced finalmanufacturer reference. Samecasting, licenceortraileralone cannot prove onlyoneproducer or justifymerging/changingexistingUUIDs. No concrete contradictingprimaryfactory attribution found in thealreadycapturedsources.",
+  "other_boundaries": [
+    "Comp18actualCompanioncompanybox+Skif remainsindependentclear.",
+    "Comp20actualDosugbox/2141 remainedHOLDandunpublishedunderCompanion; explicitnewDosugsupplementproposaldoesnotpublishorrestampComp20."
+  ],
+  "actual_field_adoption_recommendation": "NO_CHANGE_TO_EXISTING_COMP17_WITHOUT_ADDITIONAL_CONTRADICTING_FACT",
+  "HTTP_calls": 0,
+  "production_mutations": 0,
+  "source_mutations": 0
+}

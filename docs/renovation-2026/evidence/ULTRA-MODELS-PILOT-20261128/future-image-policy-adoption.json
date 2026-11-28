@@ -1,0 +1,41 @@
+{
+  "schema": "ULTRA_ROOT_FUTURE_PAINT_PAIR_POLICY_V1",
+  "status": "ROOT_ADOPTED_4_ORDINARY_PAIRS_PLANNING_ONLY",
+  "at_utc": "2026-11-28T03:28:18.634379+00:00",
+  "source_of_authority": "Root explicitly adopts delegated FULL10-photo bounded review fda55b5d; not a claim of root personally viewing all10.",
+  "adopted_review_sha256": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5",
+  "pairs": [
+    [
+      "ULTRA-CAND-001",
+      "ULTRA-CAND-002"
+    ],
+    [
+      "ULTRA-CAND-003",
+      "ULTRA-CAND-004"
+    ],
+    [
+      "ULTRA-CAND-016",
+      "ULTRA-CAND-017"
+    ],
+    [
+      "ULTRA-CAND-018",
+      "ULTRA-CAND-019"
+    ]
+  ],
+  "counts": {
+    "gap_cards": 27,
+    "conservative_slots": 23,
+    "planning_slots": 21,
+    "body_review_slots": 2,
+    "review_cards": 3
+  },
+  "limits": [
+    "Four ordinary colour pairs may share a future base illustration after final native/body QA.",
+    "YaA2 pair not forced to share because projecting roof/header remains unresolved.",
+    "Keep YATB3 rear-only vsfront+rear passenger entrances, allmajorfront/body/axle/equipment boundaries.",
+    "No new generation or current native reuse approved; slots are not a proven minimum or generator-call count."
+  ],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "ULTRA_MODELS_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_WITH_DOCUMENTED_SOURCE_LABEL_LIMITS",
+  "at_utc": "2026-11-28T03:10:59.265143+00:00",
+  "reader_sha256": "e9f41e8adf071bd36024c622896e15cf45624c22eb6e959c624ded3f802228fd",
+  "archive_sha256": "99d8b43c72fd84ec52943b8e3fb4fe900e161a8c44cebbd127100f123163f2e5",
+  "archive_bytes": 55342,
+  "input_integrity_sha256": "6afdd824e3f6b9555363743cf16d1d13e6be718e7fbf2305627e9a3c88130ecb",
+  "source_files": 21,
+  "manifest_entries_verified": 20,
+  "counts": {
+    "candidate_article_groups": 27,
+    "review": 25,
+    "hold": 2,
+    "observations": 109,
+    "sources": 13,
+    "variant_crosslinks": 14,
+    "merchant_code_aliases": 29,
+    "conflict_flags": 14,
+    "source_unique_URLs": 12,
+    "XLSX_sheets": 11,
+    "XLSX_formulas": 0,
+    "cross_brand_policy": 7,
+    "coverage_rows": 6
+  },
+  "checks": 281,
+  "checks_passed": 281,
+  "failed_checks": [],
+  "warnings": [
+    {
+      "kind": "source_labels_not_independent_organisations",
+      "detail": "independent_source_count structurally counts distinct source IDs, not independently corroborating manufacturers/retailers. Multiple Ritmonexx labels and repeated ModelCarURL must not be used as independent origin proof."
+    },
+    {
+      "kind": "duplicate_registry_URL",
+      "source_ids": [
+        "MODELCAR_P1",
+        "MODELCAR_PHOTOTYPE"
+      ],
+      "detail": "13 source records refer to12 distinct URLs; PHOTOTYPE is contextual, not an additional catalogue."
+    },
+    {
+      "kind": "archival_standstill_and_scope_advisories",
+      "detail": "Source read-only/import/photograph standstill is historical research context superseded by the current explicit user/root production/facts-only authorisation. Original bytes remain unchanged; factory identity/physical evidence gates remain."
+    },
+    {
+      "kind": "no_factory_codes_or_dates_authenticated",
+      "detail": "27 are research code buckets,109 are observations,29 merchant-code rows and14 links are not extra releases. All public articles/dates/years/series remain NULL under current root contract."
+    }
+  ],
+  "original_validator_static_read_only": {
+    "file": "VALIDATE_DATASET.py",
+    "sha256": "a4a4b0e36e1d7a514848ec2d3b54d0c04c337a7eba1c0c4b8d6a34311b347e1c",
+    "observed_actions": "Top-level CSV/JSONL reads/assertions/print only; does not independently validate workbook projections/manifest. Read as text; never imported or executed."
+  },
+  "archive_source_code_executed": false,
+  "workbook_modified_or_recalculated": false,
+  "network_requests": 0,
+  "production_mutations": 0,
+  "source_bytes_unchanged": true
+}

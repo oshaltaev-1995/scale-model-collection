@@ -1,0 +1,10 @@
+{
+  "status": "PASS_ROOT_SEALED_27_FIELDS19_SOURCE27",
+  "sealed_sha256": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+  "prewrite_vector_sha256": "0598dccbf7bd0c1f886824314f6ad3cfb04699080122d89b36dc692ec0cab1c8",
+  "row_count": 27,
+  "brand_NULL_count": 16,
+  "source_groups": 27,
+  "HOLD": [],
+  "common_template_delta_count": 0
+}

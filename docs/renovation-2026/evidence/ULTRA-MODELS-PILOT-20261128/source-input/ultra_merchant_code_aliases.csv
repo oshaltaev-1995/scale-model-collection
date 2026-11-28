@@ -1,0 +1,30 @@
+﻿candidate_code,source_id,source_url,code_as_store,code_type,reason_not_new_release,codex_action
+UM43-A5/2,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-A5/2,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-A1/2,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-A1/2,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-T001G,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-T001G,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-B003C,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-B003C,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-B003,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-B003,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-T002G,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzUM43-T002G,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-B001R,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,uzB001R,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-B002R,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/,UM43-B002R-X1,DISCOUNT_OR_USED,"The store marks discount/used; -X1 suffix may be store-specific, not brand variant",NEVER_AUTOCREATE_SPU
+UM43-A003,UNOMAG,https://unomag.ru/ultra_models,A003-X2,USED,Explicit Б/У / pre-owned product,NEVER_AUTOCREATE_SPU
+UM43-B003C,UNOMAG,https://unomag.ru/ultra_models,UM43-B003C-X1,USED,Explicit Б/У / pre-owned product,NEVER_AUTOCREATE_SPU
+UM43-B002,MODELCAR_P2,https://model-car.ru/catalog/builders/ultra_models/?PAGEN_1=2,U695,DISCOUNT_OR_STORE_LABEL,Store uses unrelated prefix for damaged/discount bus; verify matching model,NEVER_AUTOCREATE_SPU
+UM43-A5/1,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,UM43-YATB3,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-A5/2,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,UM43-YATB3_2,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-A2/1,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,0102,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-A4/1,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,0190,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-T001,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,U130bl,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-T001G,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,U130mar,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-T002G,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,U13078kh,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-A6,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,YaG5,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-B003,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,0684,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-A7,URAL,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,0317,SELLER_ONLY_OR_UNVALIDATED,Not verified on original Ultra Models packaging; cannot be separate release or canonical key,NEVER_AUTOCREATE_SPU
+UM43-B004,MM93,https://mm93.ru/ultra-models.html,ultra-mod_B004,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-A002,MM93,https://mm93.ru/ultra-models.html,ultra-mod_A002,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-B003,MM93,https://mm93.ru/ultra-models.html,ultra-mod_B003,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-T001,MM93,https://mm93.ru/ultra-models.html,ultra-mod_T001-1,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-T001G,MM93,https://mm93.ru/ultra-models.html,ultra-mod_T001-2,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-T002,MM93,https://mm93.ru/ultra-models.html,ultra-mod_T002-1,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-T002G,MM93,https://mm93.ru/ultra-models.html,ultra-mod_T002-2,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU
+UM43-A2/1,MM93,https://mm93.ru/ultra-models.html,ultra-mod_A2-1,SELLER_PREFIX,Retailer uses ultra-mod_ prefix; keep raw for search only,NEVER_AUTOCREATE_SPU

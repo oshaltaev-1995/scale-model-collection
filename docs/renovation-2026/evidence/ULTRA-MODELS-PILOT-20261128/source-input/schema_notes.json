@@ -1,0 +1,14 @@
+{
+  "status_definitions": {
+    "REVIEW": "Catalogued publicly and suitable for read-only OMA reconciliation. Not an import approval.",
+    "HOLD": "Concrete code/colour/body conflict requires verification before any import proposal."
+  },
+  "code_rules": [
+    "Never normalize dash/slash/dot away to create a canonical code",
+    "Never use seller-specific uz..., ultra-mod_..., U130..., YATB... as manufacturer SKU",
+    "Keep manufacturer, product issue, prototype, donor separate",
+    "Never treat historical connection to НАП as same manufacturer identity"
+  ],
+  "counting_policy": "27 researched ordinary release codes = unique hypotheses, NOT 27 missing OMA cards",
+  "references": "sources.csv source_id and observations.csv source_id + URL"
+}

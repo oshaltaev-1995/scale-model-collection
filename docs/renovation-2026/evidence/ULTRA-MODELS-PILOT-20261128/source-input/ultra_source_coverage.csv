@@ -1,0 +1,7 @@
+﻿source_id,inventory_count_as_observed,coverage_of_catalogue,missing_or_uncertain
+UNOMAG,29 retailer entries / 27 ordinary / 2 used,Single page; all 27 ordinary product labels captured by search index,Full webpage not fetched; used product listings are not original editions
+MODELCAR_P1,partial first page,14 primary regular listings plus discount stock rows,Variable pagination and live offers; not a factory catalogue
+MODELCAR_P2,partial second page,13 primary regular listings plus several discounted stocks,Includes store SKUs; no factory label
+URAL,25 retailer products,Corroboration; only clearly identifiable rows copied,Many merchant codes and colour contradictions
+MM93,21 retailer products,12 relevant item/code listings copied; abbreviations only,One LAZ B004 and NATI A1/1 conflict flagged
+RIT_MMZLIST,three Ultra MMZ records in mixed catalog,Independent UM43-A001/A002/A003 naming,Mixed publisher categories; not full manufacturer listing

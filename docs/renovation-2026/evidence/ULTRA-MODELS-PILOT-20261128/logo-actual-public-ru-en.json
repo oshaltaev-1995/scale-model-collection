@@ -1,0 +1,121 @@
+{
+  "status": "PASS_ACTUAL_OWN_LOGO_RU_EN_EXACT_BODY",
+  "at_utc": "2026-11-28T03:12:14.754930+00:00",
+  "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+  "rows": [
+    {
+      "locale": "ru",
+      "body": {
+        "at_utc": "2026-11-28T03:12:13.461924+00:00",
+        "http_status": 200,
+        "bytes": 62476,
+        "content_type": "image/webp",
+        "sha256": "5f04fbdaf9979263e5c1fc4fcfc458ff329295595485dd4520625f918622d4c3",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      },
+      "manufacturer": {
+        "id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models",
+        "created_at": "2026-11-28T03:09:24.374576Z",
+        "updated_at": "2026-11-28T03:09:28.323419Z",
+        "description": "Торговая марка коллекционных моделей автомобилей, автобусов и троллейбусов Ultra Models. В этом разделе представлены подтверждённые модели и их исполнения.",
+        "display_name": "Ultra Models",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "receipt": {
+        "at_utc": "2026-11-28T03:12:11.863020+00:00",
+        "http_status": 200,
+        "bytes": 1056,
+        "content_type": "application/json",
+        "sha256": "62ac5fe5a516054961b6f7d4e1d84ac93120ef0ad478323c640025cc752f1ca2",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "locale": "ru"
+      }
+    },
+    {
+      "locale": "en",
+      "body": {
+        "at_utc": "2026-11-28T03:12:14.739710+00:00",
+        "http_status": 200,
+        "bytes": 62476,
+        "content_type": "image/webp",
+        "sha256": "5f04fbdaf9979263e5c1fc4fcfc458ff329295595485dd4520625f918622d4c3",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      },
+      "manufacturer": {
+        "id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models",
+        "created_at": "2026-11-28T03:09:24.374576Z",
+        "updated_at": "2026-11-28T03:09:28.323419Z",
+        "description": "Ultra Models is a brand of collectible cars, trucks, buses and trolleybuses. This section contains verified models and their variants.",
+        "display_name": "Ultra Models",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "receipt": {
+        "at_utc": "2026-11-28T03:12:14.165539+00:00",
+        "http_status": 200,
+        "bytes": 912,
+        "content_type": "application/json",
+        "sha256": "05a4197ddf9559ad424b8d905edf8c88817584d32252655eb22afed8fd6c8238",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "locale": "en"
+      }
+    }
+  ],
+  "signed_urls_persisted": false,
+  "production_mutations": false
+}

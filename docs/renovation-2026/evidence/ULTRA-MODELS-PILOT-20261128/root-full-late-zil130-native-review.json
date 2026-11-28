@@ -1,0 +1,25 @@
+{
+  "schema": "ULTRA_ROOT_FULL_LATE_ZIL130_NATIVE_REVIEW_V1",
+  "at_utc": "2026-11-28T03:15:14.839363+00:00",
+  "candidate_ids": [
+    "ULTRA-CAND-018",
+    "ULTRA-CAND-019"
+  ],
+  "root_FULL_native_and_two_actuals_viewed": true,
+  "image_sha256": [
+    "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+    "c4af09c34f4b1829b6fd5110f10f627e96ab6227d7c70023d6fbcfcea3432291",
+    "cc500084046b5da6850af3ffff56185b267673d9d49d543eb78e88a076d4606a"
+  ],
+  "proposal_sha256": "1907773286cb44c676ee78e6ed90b4fbda790e0dd25b016f7f8afd67f88f2fbb",
+  "adopted": false,
+  "decision": "REJECT_CURRENT_NATIVE_VISIBLE_WINDSHIELD_GEOMETRY",
+  "facts": [
+    "Native illustration has a strong central vertical windshield frame dividing glass into two panes.",
+    "Both actual late-front Ultra miniatures show continuous wide curved windshield without that central structural division.",
+    "Cab roof hatch depiction also differs. Cab/front/open-bed family similarity and ordinary colour waiver do not remove the visible glazing mismatch."
+  ],
+  "next_step": "Check another already-published retained ordinary flatbed native if it has continuous windshield and compatible front/body; otherwise keep gaps. No old published asset repair requested.",
+  "new_generation_allowed": false,
+  "production_mutations": false
+}

@@ -1,0 +1,333 @@
+{
+  "schema": "ULTRA_MODELS_PRODUCTION_MUTATION_LEDGER_V1",
+  "status": "COMPLETE_VERIFIED",
+  "at_utc": "2026-11-28T03:09:49.085225+00:00",
+  "production_origin": "https://omaverstas.com",
+  "method": "ordinary authenticated Owner UI only",
+  "manufacturer": {
+    "id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+    "save_clicks": 1,
+    "publish_clicks": 1,
+    "published_status_observed": true,
+    "plan_sha256": "48aaaaf1dce68a65533a2fbca817f3810846f172f12ccb599ca492e7596f9895"
+  },
+  "items": [
+    {
+      "candidate_id": "ULTRA-CAND-001",
+      "id": "6e9bab21-a3af-4861-a349-2bcb8d70471b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-002",
+      "id": "7703fd08-264e-4104-a59c-d9d4160985f7",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-003",
+      "id": "6d10b306-83d8-4566-af55-aeecb677e0c9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-004",
+      "id": "518b7902-6a97-493b-966e-2bff9c233169",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-005",
+      "id": "152c7148-ebf2-416b-962e-9bada3f12a6f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-006",
+      "id": "aa1c735e-4526-4e48-b956-b1e03d385720",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-007",
+      "id": "9d475e58-e228-498f-b5f1-89b8582d1c57",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-008",
+      "id": "6cb920ac-c414-4884-883e-fc792199b86e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-009",
+      "id": "cdba81cb-ebdf-4fe4-9f23-10a4412eb22e",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-010",
+      "id": "39784eaa-8499-4810-a35b-7507e642c8cc",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-011",
+      "id": "ddf9e895-82f6-4f2f-a290-60a6a51a27c4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-012",
+      "id": "487be851-928f-4dbf-9074-cda8c88b1597",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Actual read-only Owner UUID/name/state after interrupted UI call"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-013",
+      "id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true,
+      "recovery_basis": "Original unsaved form resumed then one save/publish, actual UI terminal observed"
+    },
+    {
+      "candidate_id": "ULTRA-CAND-014",
+      "id": "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-015",
+      "id": "0057f8c3-dbf1-45ac-9d67-e56ea0b09934",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-016",
+      "id": "056a343e-e72c-4160-b461-97fab9d25551",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-017",
+      "id": "cb15a036-26dc-47fe-bac8-1a105473e4d4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-018",
+      "id": "edd933a4-ea8d-4cb6-abc3-b4cf479c95d4",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-019",
+      "id": "6c2aec26-249e-4358-8ee5-83d0ff0eb18b",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-020",
+      "id": "57f7f471-71bf-4ba0-9f4e-a2b5fa855550",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-021",
+      "id": "727a67c7-9640-441f-b1b3-e32cb9c143eb",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-022",
+      "id": "c878b7ec-ebf8-487e-a1ba-5175f5ea961a",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-023",
+      "id": "1a06ae30-0886-4bff-afc6-39f60f0f02f7",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-024",
+      "id": "18a6074d-2427-4497-9ec6-df0936be38f9",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-025",
+      "id": "9c9c2324-42d6-45a4-bef8-754e63d69e4d",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-026",
+      "id": "bba1b107-31d4-48ff-8c05-8dc8c432d984",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ULTRA-CAND-027",
+      "id": "256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c",
+      "save_clicks": 1,
+      "publish_clicks": 1,
+      "publish_initiation_clicks": 1,
+      "published_status_observed": true
+    }
+  ],
+  "media": {},
+  "series_created": 0,
+  "generation_calls": 0,
+  "model_UI_retries": 0,
+  "publication_scope_sealed": true,
+  "logo": {
+    "operation_id": "dbadaca9-33da-4f63-a2aa-d7db790eab39",
+    "state": "succeeded",
+    "filechooser_setFiles_calls": 1,
+    "save_activate_clicks": 1,
+    "upload_retries": 0,
+    "source_sha256": "fb4b8c2cda211660f49a67968df2b0d119f5b31a434fa895e7935ef3966529b3",
+    "logo_id": "10b46204-2124-4da6-96c1-84160816d2b2",
+    "status": "ACTIVATED_AND_EXACT_RU_EN_BODY_VERIFIED",
+    "history_version_count": 1,
+    "actual_owner_original_sha256": "fb4b8c2cda211660f49a67968df2b0d119f5b31a434fa895e7935ef3966529b3",
+    "owner_receipt_sha256": "7ee53d0ceedd367483b07ef5c95e5ea3cab88af9818d6357ea34ed7c8f562d1a",
+    "public_receipt_sha256": "3008424d235f3e9cfbfb720197f05fcd770a897fce401b944c60e5933e30d70e"
+  },
+  "browser_call_timeouts": 1,
+  "browser_timeout_recovery": {
+    "actual_saved_before_timeout": 12,
+    "unsaved_thirteenth_resumed_without_new_record_retry": true,
+    "duplicate_create_retries": 0,
+    "at_utc": "2026-11-28T03:23:36.700170+00:00"
+  },
+  "items_published_count": 27,
+  "owner19_projection_sha256": "3bce0a4831d0c2fdfce19def0e33b4ceaf0480c2aedacbfb032adadaa8869478",
+  "frozen_at_utc": "2026-11-28T03:29:56.827175+00:00",
+  "offline_guard_receipt_policy": "Final actual-bound receipt outside frozen pins to avoid self-reference; code/test/source inputs pinned.",
+  "completed_at_utc": "2026-11-28T03:32:19.416449+00:00",
+  "final_public_verification_sha256": "9f5229b69b13257786cbcc15de3fd10545c23250db67c4fb351cb33f49595638",
+  "frozen_ledger_sha256": "5eb5d900e5f14a5a74a95e62ab034c66f3ef25b5fb4813faf2f126f63634ff9e",
+  "published_count": 27,
+  "image_bindings": 0,
+  "remaining_image_gaps": 27,
+  "actual_final_offline_guards_sha256": "5b809e7e059e1d03f64b490c293a2bd6ad5edce2d22eba8f20ceea29ad38a9a7",
+  "original_complete_ledger_sha256": "5ab8c596b74050b6fa17ebb64a2363a71af7828d705373172833a4dc390fe2dd",
+  "frozen_input_sha256": {
+    "approved-existing-image-plan.json": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+    "capture-adapter-independent-review.json": "03bcfcc07ac79689a06fd658392a7d82dfc736bf6403768e59db509245d81595",
+    "capture_and_verify_public.py": "9cc28c46fb38156c3d7a5aa5bb91c0a7bc37c007c46c7d36a1d60b031415ab63",
+    "existing-media-audit-final.json": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c",
+    "existing-native-source-trace-final.json": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+    "future-image-group-mapping.json": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd",
+    "future-image-policy-adoption.json": "6ded041fb75cfa3386d1b88a427eea1affc7ba5af65f2228a3e317d8f333b052",
+    "image-needed-queue-validation.json": "a074dbe6c63300c9366955adde53c097afee6f2b2e8607b8fad2f90ec8ff0630",
+    "image-needed-queue.csv": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b",
+    "input-integrity.json": "6afdd824e3f6b9555363743cf16d1d13e6be718e7fbf2305627e9a3c88130ecb",
+    "logo-actual-owner-activation.json": "7ee53d0ceedd367483b07ef5c95e5ea3cab88af9818d6357ea34ed7c8f562d1a",
+    "logo-actual-public-ru-en.json": "3008424d235f3e9cfbfb720197f05fcd770a897fce401b944c60e5933e30d70e",
+    "manufacturer-plan.json": "48aaaaf1dce68a65533a2fbca817f3810846f172f12ccb599ca492e7596f9895",
+    "media-actual-owner-receipts.json": "c62376dc16f9b61f369ef840a0511df10021aa3739519e51287bed5e58f6d7ad",
+    "own-logos-and-names-preflight.json": "0f5f30a911528cbf9020c552edd7c9d230b37ee92fe4042055180866da9f763b",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "preflight-public-catalogue.json": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+    "research-input/CODEX_TASK.md": "f84d02c16953338be88668a55319403e7dd3e7808d2def59048cfba6c45cf011",
+    "research-input/README.md": "1774379eb5edb4860be8513d69742b87e5d96d397e3b2cbd2add8e7576f08566",
+    "research-input/SHA256SUMS.txt": "21a17ead482d51ed186499fca5222df738129a2529a1c04e1ff58668a4504635",
+    "research-input/SOURCE_CAPTURE_METHOD.md": "6fca4af166ef3ba295657f1f3356b6c05fae8f200958ae1301f37bde939bf17b",
+    "research-input/ULTRA_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "a2d217b4b166a141a6a5ecb0c19a53c6ff8b789a0df79b2085095ec58149fa0d",
+    "research-input/VALIDATE_DATASET.py": "a4a4b0e36e1d7a514848ec2d3b54d0c04c337a7eba1c0c4b8d6a34311b347e1c",
+    "research-input/VALIDATION_REPORT.md": "5c636cadd8950d4ba2c51d70abfdfbcd6d57239c4937baf552b3cc9f4df4e43a",
+    "research-input/schema_notes.json": "da7b2fc2fde15f3d1e141101a89e71e7b5ae5dccd254a57a553b2114bfef6a9c",
+    "research-input/sources.csv": "998b078d16b4662a0cbcc00ef86566a38e3ea6cb35829a565650abb19a6f741c",
+    "research-input/summary.json": "f88c43ddf0369e0bdbba51510f7e95416dca9e5702c6fba21c3ddca14b22a369",
+    "research-input/ultra_candidates.csv": "bcde3cecc87dc217e35adcec54215ae6291fa6ffeb58a08e0f4b4c311545be38",
+    "research-input/ultra_candidates.jsonl": "62f5c0413334c389df8a916276533dc9ba4294dc4eda7c668780cc2ecf929fb1",
+    "research-input/ultra_cross_brand_policy.csv": "4d9dc092eec86fb4d98e217b6df4421afd000e0e50e334d2924bfbd88a8644d5",
+    "research-input/ultra_hold_and_review_queue.csv": "4f5686585b2d284efcb843f3a2c6f60404054af094e5c5e8393f579ef25d8091",
+    "research-input/ultra_hold_candidates.csv": "57811535b78689da449e5682027c0f504b00f7c581bfeb64e43c02d31eecfaae",
+    "research-input/ultra_merchant_code_aliases.csv": "a57acebf807710af1d8f6adceb8716dc81992da24677b6e76a5eb605f1ab8359",
+    "research-input/ultra_observations.csv": "ba0f02f18e8456488d8797a4c1f022ac352a0d584d19b2fbea9d711c19767f8f",
+    "research-input/ultra_observations.jsonl": "29764af5e55bdbae1d6f289297b283d22b9134b7ddf1916584ddd22a425d4ceb",
+    "research-input/ultra_review_candidates.csv": "89259ac9abfeca9f8fdc0a1527764e8a02c181738fc8dff18409b6d0dc36deb5",
+    "research-input/ultra_source_coverage.csv": "bb80dea10b5f1c73f245cfcc9b3efd94742a93601c15d38b5f0d1a6312d236f2",
+    "research-input/ultra_variant_crosslinks.csv": "82c713f088b158ce4d7108d129542d14ccf9fbd31782af5b6d9837ea01e3e8a9",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "root-full-late-zil130-native-review.json": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+    "root-full-remaining-native-proposals-review.json": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+    "root-media-visual-adoptions.json": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "source27-and-report-drafts-independent-review.json": "b5e1b3fd029aae38af71fb9d1b758541d889e841b9bdb158023826ff95e975da",
+    "source27-final-factual-review.json": "c089cbf0cd4bb3fb889688b3dcd665bb094944ffa0a4ba7a4f6843975ec81321",
+    "structural-validation.json": "ec2ada24f9ce3046f2c333c5bbb7a6f84b7d63c76811c3547728b3beae14a2a3",
+    "test_final_guards_offline.py": "d9027759fbeb8190b8570f7bc8745169eb1905d39054a9107e15c40ea3ea0f97",
+    "verify_public_result.py": "c80674980e809d97ff33a6c5ab4f420d81b7a2ef8d71bf2e98de165f0228dfef"
+  }
+}

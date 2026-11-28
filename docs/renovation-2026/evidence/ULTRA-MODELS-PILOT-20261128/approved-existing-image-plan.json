@@ -1,0 +1,13 @@
+{
+  "schema": "ULTRA_FINAL_ZERO_EXISTING_IMAGE_PLAN_V1",
+  "status": "ROOT_FINAL_ZERO_APPROVED_EXISTING_BINDINGS",
+  "baseline_sha256": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+  "sealed_fields_sha256": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+  "root_adoptions_sha256": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+  "target_candidates": [],
+  "unique_originals": 0,
+  "rows": [],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false
+}

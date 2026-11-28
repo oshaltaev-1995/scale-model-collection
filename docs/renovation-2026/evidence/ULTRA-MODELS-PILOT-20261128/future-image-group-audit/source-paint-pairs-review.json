@@ -1,0 +1,175 @@
+{
+  "schema": "ULTRA_SOURCE_AGENT_BOUNDED_FUTURE_PAINT_PAIRS_FULL_REVIEW_V1",
+  "status": "COMPLETE_BOUNDED_SOURCE_PHOTO_REVIEW_NOT_QUEUE_ADOPTION",
+  "at_utc": "2026-11-28T03:25:45.616261+00:00",
+  "input_sha256": {
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "normal-source-facts-only/normal25-photo-index.json": "2baa7d5ff604dae1d237b3dc4c81f7fb809c0feb89e78db929e9009668e3ebcd"
+  },
+  "pair_count": 5,
+  "FULL_actual_photos_personally_viewed_now": 10,
+  "candidate_same_visible_base_pair_proposals": 4,
+  "conservative_pair_REVIEW": 1,
+  "rows": [
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-001",
+        "ULTRA-CAND-002"
+      ],
+      "recommendation": "SAME_VISIBLE_BASE_FOR_FUTURE_PLANNING_PENDING_ROOT_ADOPTION",
+      "visible_body_glazing_axes_equipment_facts": "Two-axle streamlined NATI-A single-deck bus; same visible front split screen, side-window rhythm, wheelarches, front roof vent and long roof-panel contour. Dark-blue/cream versus green/silver roof plus route/stripe/wheel decoration. No added major apparatus visible.",
+      "door_visibility_limit": "Front-left photographs; opposite passenger entrance side and every hidden hinge were not independently proved equal in this pass. Earlier package contacts are separate evidence.",
+      "photos": [
+        {
+          "candidate_id": "ULTRA-CAND-001",
+          "path": "normal-source-facts-only/ULTRA-CAND-001-PHOTO01.native",
+          "sha256": "1b37c86cc3b8b006787bc4ca8c8772f7213dccbc7b977c899cafdf7de78b3c8e",
+          "source_product_url": "https://unomag.ru/um43-a1-1-nati-a-opytnyy-avtobus-1938-temno-siniy",
+          "source_html_sha256": "af317becd92dd34e1dc5cd157c18692763948d7b9e46e84afbe178e2badcdaa6",
+          "personally_FULL_viewed_now": true
+        },
+        {
+          "candidate_id": "ULTRA-CAND-002",
+          "path": "normal-source-facts-only/ULTRA-CAND-002-PHOTO01.native",
+          "sha256": "5dc01a3d67b072029f9b1fdf19a2764aeb40e786c18710f67f5571b50f46830c",
+          "source_product_url": "https://unomag.ru/um43-a1-2-nati-a-opytnyy-avtobus-1938-zelenyy",
+          "source_html_sha256": "bf2e420c351646bd01521a6d5597ae8afad06e9527c2ba024ae77b941d7080fa",
+          "personally_FULL_viewed_now": true
+        }
+      ],
+      "release_cards_may_merge": false,
+      "existing_native_reuse_approved": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-006",
+        "ULTRA-CAND-007"
+      ],
+      "recommendation": "REVIEW_KEEP_SEPARATE_UNTIL_ROOT_FRONT_ROOF_HEADER_DECISION",
+      "visible_body_glazing_axes_equipment_facts": "Same broad bonneted three-axle bus family, passenger window arrangement, rear spare, raised roof/rack and two small round vents. Red presentation appears to have a more projecting front roof/header/visor/nameplate edge. Bounded photos at different angles do not resolve geometry versus angle. Keep separate REVIEW; do not assume only paint.",
+      "door_visibility_limit": "Front-left photographs; opposite passenger entrance side and every hidden hinge were not independently proved equal in this pass. Earlier package contacts are separate evidence.",
+      "photos": [
+        {
+          "candidate_id": "ULTRA-CAND-006",
+          "path": "normal-source-facts-only/ULTRA-CAND-006-PHOTO01.native",
+          "sha256": "b7cb75c34c22d86dbd1bbc3818dbd802c91f31ce83d2d3fda1a81416a2892774",
+          "source_product_url": "https://unomag.ru/um43-a4-1-yaa-2-gigant-avtobus-1932-siniy",
+          "source_html_sha256": "6e743c8e3f8a2d0955a1360c011d635fdeea47ac593ee7b34c7d2bee256990bc",
+          "personally_FULL_viewed_now": true
+        },
+        {
+          "candidate_id": "ULTRA-CAND-007",
+          "path": "normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native",
+          "sha256": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+          "source_product_url": "https://unomag.ru/um43-a4-2-yaa-2-yagaz-amp-quot-gigant-amp-quot-1934-krasnyy",
+          "source_html_sha256": "75c7825e8606a469483aba9540cde7b2b0fb48c6769fa0359556132bf307d0d0",
+          "personally_FULL_viewed_now": true
+        }
+      ],
+      "release_cards_may_merge": false,
+      "existing_native_reuse_approved": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-016",
+        "ULTRA-CAND-017"
+      ],
+      "recommendation": "SAME_VISIBLE_BASE_FOR_FUTURE_PLANNING_PENDING_ROOT_ADOPTION",
+      "visible_body_glazing_axes_equipment_facts": "Same early ZIL130 cab, divided windscreen/cab door, early grille/headlamp placement and open tall-sided cargo bed with matching visible board/post layout. Two axles, no canvas or added major work equipment. Light-blue versus sea-green and wheel finish differ.",
+      "door_visibility_limit": "Front-left photographs; opposite passenger entrance side and every hidden hinge were not independently proved equal in this pass. Earlier package contacts are separate evidence.",
+      "photos": [
+        {
+          "candidate_id": "ULTRA-CAND-016",
+          "path": "normal-source-facts-only/ULTRA-CAND-016-PHOTO01.native",
+          "sha256": "dd8b569d8f9e3216126863929ff85333b6c62ad0ae218b7f7fbbf63892e53f0d",
+          "source_product_url": "https://unomag.ru/um43-t001-zil-130-bortovoy-staraya-reshetka-goluboy",
+          "source_html_sha256": "dd9edbac9a4cf64920022bf621cf394ec314230b841bbf5d68bf7277b7ab7cf7",
+          "personally_FULL_viewed_now": true
+        },
+        {
+          "candidate_id": "ULTRA-CAND-017",
+          "path": "normal-source-facts-only/ULTRA-CAND-017-PHOTO01.native",
+          "sha256": "20349b8d2bc95de05f3c7a72cbb5bd926b40bb29560d5850e08c08b1002a3902",
+          "source_product_url": "https://unomag.ru/um43-t001g-zil-130-bortovoy-staraya-reshetka-morskaya-volna",
+          "source_html_sha256": "33c91a440d4bfde9985b2e42ddd709f3f0f2b58c4a4d9f8eb9e93979ee31fcee",
+          "personally_FULL_viewed_now": true
+        }
+      ],
+      "release_cards_may_merge": false,
+      "existing_native_reuse_approved": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-018",
+        "ULTRA-CAND-019"
+      ],
+      "recommendation": "SAME_VISIBLE_BASE_FOR_FUTURE_PLANNING_PENDING_ROOT_ADOPTION",
+      "visible_body_glazing_axes_equipment_facts": "Same later ZIL13076 cab, divided windscreen, later grille with headlamps below indicators and matching open cargo bed/post layout. Two axles. Light-blue versus protective green differ; no added major equipment visible. This future comparison does not approve existing rejected donor0018/0019.",
+      "door_visibility_limit": "Front-left photographs; opposite passenger entrance side and every hidden hinge were not independently proved equal in this pass. Earlier package contacts are separate evidence.",
+      "photos": [
+        {
+          "candidate_id": "ULTRA-CAND-018",
+          "path": "normal-source-facts-only/ULTRA-CAND-018-PHOTO01.native",
+          "sha256": "c4af09c34f4b1829b6fd5110f10f627e96ab6227d7c70023d6fbcfcea3432291",
+          "source_product_url": "https://unomag.ru/um43-t002-zil-130-76-bortovoy-novaya-reshetka-goluboy",
+          "source_html_sha256": "69745a2ec00f7446113b3e1f8274203d09163672fdc31540bdc052b914a3f130",
+          "personally_FULL_viewed_now": true
+        },
+        {
+          "candidate_id": "ULTRA-CAND-019",
+          "path": "normal-source-facts-only/ULTRA-CAND-019-PHOTO01.native",
+          "sha256": "cc500084046b5da6850af3ffff56185b267673d9d49d543eb78e88a076d4606a",
+          "source_product_url": "https://unomag.ru/um43-t002g-zil-130-76-bortovoy-novaya-reshetka-zaschitnyy-zelenyy",
+          "source_html_sha256": "256be3c1897ca845f07fd63d48225a2f395e2c9dc18b85085b0f3a43cf5b313c",
+          "personally_FULL_viewed_now": true
+        }
+      ],
+      "release_cards_may_merge": false,
+      "existing_native_reuse_approved": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-003",
+        "ULTRA-CAND-004"
+      ],
+      "recommendation": "SAME_VISIBLE_BASE_FOR_FUTURE_PLANNING_PENDING_ROOT_ADOPTION",
+      "visible_body_glazing_axes_equipment_facts": "Same visible MTB82D two-axle shell, front corner shape, divided front screen, side and small-upper-window rhythm. Roof pole bases, two poles, long roof pad and rear pole-support have matching visible structural arrangement; cream/darkblue versus yellow/darkblue and hardware paint differ. Source prototype factory attributions remain separate card provenance.",
+      "door_visibility_limit": "Front-left photographs; opposite passenger entrance side and every hidden hinge were not independently proved equal in this pass. Earlier package contacts are separate evidence.",
+      "photos": [
+        {
+          "candidate_id": "ULTRA-CAND-003",
+          "path": "normal-source-facts-only/ULTRA-CAND-003-PHOTO01.native",
+          "sha256": "182f26c4092070ac2b698ddba278503434b82257f80d7afb3065bb35d408212d",
+          "source_product_url": "https://unomag.ru/um43-a2-1-mtb-82d-trolleybus-1947-1951-bezhevo-siniy",
+          "source_html_sha256": "ce289719d913ff7c6896e527bd798576af246fdeea06f1fbc05b89831b3377c9",
+          "personally_FULL_viewed_now": true
+        },
+        {
+          "candidate_id": "ULTRA-CAND-004",
+          "path": "normal-source-facts-only/ULTRA-CAND-004-PHOTO01.native",
+          "sha256": "14bddc4f6c7bc173fb7f4e25b74b9535d23fac89120d6418ba75880c5b2ce47f",
+          "source_product_url": "https://unomag.ru/um43-a2-2-mtb-82d-1947-1951-zhelto-siniy",
+          "source_html_sha256": "50a1376618f12f41042fab99d6ba8f11ba95fc8e30ea83be3886378ad77aebe6",
+          "personally_FULL_viewed_now": true
+        }
+      ],
+      "release_cards_may_merge": false,
+      "existing_native_reuse_approved": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "limits": [
+    "Only ten named cached first actual miniature photographs personally FULL viewed now; earlier25 contacts separate.",
+    "Planning proposals preserve body/glazing/axes/major equipment; unseen sides/rear geometry remain limited.",
+    "006/007 stays REVIEW for front roof/header detail, not forced together by common name or paint waiver.",
+    "No existing donor approved and no queue/card/ledger changed; root must adopt any future grouping.",
+    "No minimum generator-call or generation authorization claim; release cards remain distinct."
+  ],
+  "HTTP_requests": 0,
+  "production_mutations": 0,
+  "generation_calls": 0
+}

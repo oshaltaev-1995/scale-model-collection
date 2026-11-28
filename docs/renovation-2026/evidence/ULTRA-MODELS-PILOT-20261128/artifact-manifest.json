@@ -1,0 +1,546 @@
+{
+  "schema": "ULTRA_MODELS_BOUNDED_TEXT_MANIFEST_V1",
+  "status": "PASS_ACTUAL27_MEDIA0_GAPS27_COMPLETE",
+  "builder_sha256": "27ecc5893bc04ea8a1343b6f6c72e2b62743446dd0918ee71b24b4083b7328c5",
+  "at_utc": "2026-11-28T03:36:53.939525+00:00",
+  "counts": {
+    "source_groups": 27,
+    "published_cards": 27,
+    "actual_media": 0,
+    "gaps": 27,
+    "HOLD": 0,
+    "future_groups": 23,
+    "future_planning": 21,
+    "future_review_groups": 2,
+    "review_cards": 3,
+    "source_text_members": 19
+  },
+  "original_inputs_sha256": {
+    "approved-existing-image-plan.json": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+    "capture-adapter-independent-review.json": "03bcfcc07ac79689a06fd658392a7d82dfc736bf6403768e59db509245d81595",
+    "capture_and_verify_public.py": "9cc28c46fb38156c3d7a5aa5bb91c0a7bc37c007c46c7d36a1d60b031415ab63",
+    "existing-media-audit-final.json": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c",
+    "existing-native-source-trace-final.json": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+    "future-image-group-mapping.json": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd",
+    "future-image-policy-adoption.json": "6ded041fb75cfa3386d1b88a427eea1affc7ba5af65f2228a3e317d8f333b052",
+    "image-needed-queue-validation.json": "a074dbe6c63300c9366955adde53c097afee6f2b2e8607b8fad2f90ec8ff0630",
+    "image-needed-queue.csv": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b",
+    "input-integrity.json": "6afdd824e3f6b9555363743cf16d1d13e6be718e7fbf2305627e9a3c88130ecb",
+    "logo-actual-owner-activation.json": "7ee53d0ceedd367483b07ef5c95e5ea3cab88af9818d6357ea34ed7c8f562d1a",
+    "logo-actual-public-ru-en.json": "3008424d235f3e9cfbfb720197f05fcd770a897fce401b944c60e5933e30d70e",
+    "manufacturer-plan.json": "48aaaaf1dce68a65533a2fbca817f3810846f172f12ccb599ca492e7596f9895",
+    "media-actual-owner-receipts.json": "c62376dc16f9b61f369ef840a0511df10021aa3739519e51287bed5e58f6d7ad",
+    "own-logos-and-names-preflight.json": "0f5f30a911528cbf9020c552edd7c9d230b37ee92fe4042055180866da9f763b",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "preflight-public-catalogue.json": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+    "research-input/CODEX_TASK.md": "f84d02c16953338be88668a55319403e7dd3e7808d2def59048cfba6c45cf011",
+    "research-input/README.md": "1774379eb5edb4860be8513d69742b87e5d96d397e3b2cbd2add8e7576f08566",
+    "research-input/SHA256SUMS.txt": "21a17ead482d51ed186499fca5222df738129a2529a1c04e1ff58668a4504635",
+    "research-input/SOURCE_CAPTURE_METHOD.md": "6fca4af166ef3ba295657f1f3356b6c05fae8f200958ae1301f37bde939bf17b",
+    "research-input/ULTRA_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "a2d217b4b166a141a6a5ecb0c19a53c6ff8b789a0df79b2085095ec58149fa0d",
+    "research-input/VALIDATE_DATASET.py": "a4a4b0e36e1d7a514848ec2d3b54d0c04c337a7eba1c0c4b8d6a34311b347e1c",
+    "research-input/VALIDATION_REPORT.md": "5c636cadd8950d4ba2c51d70abfdfbcd6d57239c4937baf552b3cc9f4df4e43a",
+    "research-input/schema_notes.json": "da7b2fc2fde15f3d1e141101a89e71e7b5ae5dccd254a57a553b2114bfef6a9c",
+    "research-input/sources.csv": "998b078d16b4662a0cbcc00ef86566a38e3ea6cb35829a565650abb19a6f741c",
+    "research-input/summary.json": "f88c43ddf0369e0bdbba51510f7e95416dca9e5702c6fba21c3ddca14b22a369",
+    "research-input/ultra_candidates.csv": "bcde3cecc87dc217e35adcec54215ae6291fa6ffeb58a08e0f4b4c311545be38",
+    "research-input/ultra_candidates.jsonl": "62f5c0413334c389df8a916276533dc9ba4294dc4eda7c668780cc2ecf929fb1",
+    "research-input/ultra_cross_brand_policy.csv": "4d9dc092eec86fb4d98e217b6df4421afd000e0e50e334d2924bfbd88a8644d5",
+    "research-input/ultra_hold_and_review_queue.csv": "4f5686585b2d284efcb843f3a2c6f60404054af094e5c5e8393f579ef25d8091",
+    "research-input/ultra_hold_candidates.csv": "57811535b78689da449e5682027c0f504b00f7c581bfeb64e43c02d31eecfaae",
+    "research-input/ultra_merchant_code_aliases.csv": "a57acebf807710af1d8f6adceb8716dc81992da24677b6e76a5eb605f1ab8359",
+    "research-input/ultra_observations.csv": "ba0f02f18e8456488d8797a4c1f022ac352a0d584d19b2fbea9d711c19767f8f",
+    "research-input/ultra_observations.jsonl": "29764af5e55bdbae1d6f289297b283d22b9134b7ddf1916584ddd22a425d4ceb",
+    "research-input/ultra_review_candidates.csv": "89259ac9abfeca9f8fdc0a1527764e8a02c181738fc8dff18409b6d0dc36deb5",
+    "research-input/ultra_source_coverage.csv": "bb80dea10b5f1c73f245cfcc9b3efd94742a93601c15d38b5f0d1a6312d236f2",
+    "research-input/ultra_variant_crosslinks.csv": "82c713f088b158ce4d7108d129542d14ccf9fbd31782af5b6d9837ea01e3e8a9",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "root-full-late-zil130-native-review.json": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+    "root-full-remaining-native-proposals-review.json": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+    "root-media-visual-adoptions.json": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "source27-and-report-drafts-independent-review.json": "b5e1b3fd029aae38af71fb9d1b758541d889e841b9bdb158023826ff95e975da",
+    "source27-final-factual-review.json": "c089cbf0cd4bb3fb889688b3dcd665bb094944ffa0a4ba7a4f6843975ec81321",
+    "structural-validation.json": "ec2ada24f9ce3046f2c333c5bbb7a6f84b7d63c76811c3547728b3beae14a2a3",
+    "test_final_guards_offline.py": "d9027759fbeb8190b8570f7bc8745169eb1905d39054a9107e15c40ea3ea0f97",
+    "verify_public_result.py": "c80674980e809d97ff33a6c5ab4f420d81b7a2ef8d71bf2e98de165f0228dfef",
+    "production-mutation-ledger.json": "5ab8c596b74050b6fa17ebb64a2363a71af7828d705373172833a4dc390fe2dd",
+    "production-mutation-ledger-frozen.json": "5eb5d900e5f14a5a74a95e62ab034c66f3ef25b5fb4813faf2f126f63634ff9e",
+    "final-public-verification-actual.json": "9f5229b69b13257786cbcc15de3fd10545c23250db67c4fb351cb33f49595638",
+    "verifier-offline-guards.json": "5b809e7e059e1d03f64b490c293a2bd6ad5edce2d22eba8f20ceea29ad38a9a7"
+  },
+  "derived_session_redactions": [],
+  "not_standalone_replay_kit": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/.gitattributes",
+      "bytes": 78,
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "role": "Preserve source/runtime bytes; generated CSV LF"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/README.md",
+      "bytes": 813,
+      "sha256": "4b6ae2e5126210b3155c90375bea39ec10fbeaf5c20d30d6904ed85defee4946",
+      "role": "Scope and replay limits"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/approved-existing-image-plan.json",
+      "bytes": 553,
+      "sha256": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "approved-existing-image-plan.json",
+      "original_input_sha256": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/baseline-bounded-summary.json",
+      "bytes": 433,
+      "sha256": "017e51473bf2de8f55078fde37e2253168153691bf1e6fee83936825f7fb6342",
+      "role": "Actual baseline hash/counts without unrelated global rows"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/capture-adapter-independent-review.json",
+      "bytes": 4159,
+      "sha256": "03bcfcc07ac79689a06fd658392a7d82dfc736bf6403768e59db509245d81595",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "capture-adapter-independent-review.json",
+      "original_input_sha256": "03bcfcc07ac79689a06fd658392a7d82dfc736bf6403768e59db509245d81595"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/capture_and_verify_public.py",
+      "bytes": 12146,
+      "sha256": "9cc28c46fb38156c3d7a5aa5bb91c0a7bc37c007c46c7d36a1d60b031415ab63",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "9cc28c46fb38156c3d7a5aa5bb91c0a7bc37c007c46c7d36a1d60b031415ab63"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/existing-media-audit-final.public.json",
+      "bytes": 89553,
+      "sha256": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "existing-media-audit-final.json",
+      "original_input_sha256": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/final-public-verification-summary.json",
+      "bytes": 17285,
+      "sha256": "82a5e2e0f4388fac9fe2ae049ede93fb69c8b97d3b22efd9908a23b002cb1b10",
+      "role": "Actual public/runtime/frozen coupling and decoded shared-logo proof"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/future-image-group-audit/source-paint-pairs-review.json",
+      "bytes": 10583,
+      "sha256": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "future-image-group-audit/source-paint-pairs-review.json",
+      "original_input_sha256": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/future-image-group-mapping.json",
+      "bytes": 12678,
+      "sha256": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "future-image-group-mapping.json",
+      "original_input_sha256": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/future-image-policy-adoption.json",
+      "bytes": 1328,
+      "sha256": "6ded041fb75cfa3386d1b88a427eea1affc7ba5af65f2228a3e317d8f333b052",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "future-image-policy-adoption.json",
+      "original_input_sha256": "6ded041fb75cfa3386d1b88a427eea1affc7ba5af65f2228a3e317d8f333b052"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/image-needed-queue-validation.json",
+      "bytes": 3061,
+      "sha256": "a074dbe6c63300c9366955adde53c097afee6f2b2e8607b8fad2f90ec8ff0630",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "image-needed-queue-validation.json",
+      "original_input_sha256": "a074dbe6c63300c9366955adde53c097afee6f2b2e8607b8fad2f90ec8ff0630"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/image-needed-queue.csv",
+      "bytes": 15295,
+      "sha256": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/input-integrity.json",
+      "bytes": 3734,
+      "sha256": "6afdd824e3f6b9555363743cf16d1d13e6be718e7fbf2305627e9a3c88130ecb",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "6afdd824e3f6b9555363743cf16d1d13e6be718e7fbf2305627e9a3c88130ecb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/logo-actual-owner-activation.json",
+      "bytes": 1882,
+      "sha256": "7ee53d0ceedd367483b07ef5c95e5ea3cab88af9818d6357ea34ed7c8f562d1a",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "7ee53d0ceedd367483b07ef5c95e5ea3cab88af9818d6357ea34ed7c8f562d1a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/logo-actual-public-ru-en.json",
+      "bytes": 3991,
+      "sha256": "3008424d235f3e9cfbfb720197f05fcd770a897fce401b944c60e5933e30d70e",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "3008424d235f3e9cfbfb720197f05fcd770a897fce401b944c60e5933e30d70e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/logo-target-preflight.json",
+      "bytes": 2708,
+      "sha256": "f3daa769dcd8a43bc0073ca492441c285f0d4f4f3a679ae3f7cd9f9932b350a6",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "logo-target-preflight.json",
+      "original_input_sha256": "f3daa769dcd8a43bc0073ca492441c285f0d4f4f3a679ae3f7cd9f9932b350a6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/manufacturer-plan.json",
+      "bytes": 713,
+      "sha256": "48aaaaf1dce68a65533a2fbca817f3810846f172f12ccb599ca492e7596f9895",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "48aaaaf1dce68a65533a2fbca817f3810846f172f12ccb599ca492e7596f9895"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/native-lineage-bounded-summary.json",
+      "bytes": 17615,
+      "sha256": "89aae250c91094b3754bfb814c2676d103a9da5b3106a7049fa5f2beeab4555d",
+      "role": "Bounded source identity proof summary; no raw historical DTOs/absolute local paths"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/own-logos-and-names-preflight.json",
+      "bytes": 4875,
+      "sha256": "8a972fc671babdfffad764e04f34195c4e2aea6c4a36a237492e25cb011e22dc",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "0f5f30a911528cbf9020c552edd7c9d230b37ee92fe4042055180866da9f763b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/owner-final-readback.json",
+      "bytes": 3935,
+      "sha256": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/owner-target-preflight.json",
+      "bytes": 379,
+      "sha256": "7948217e7769bb7f65f5abcfc961523323049e39030bc8572b304a1a5751b948",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "owner-target-preflight.json",
+      "original_input_sha256": "7948217e7769bb7f65f5abcfc961523323049e39030bc8572b304a1a5751b948"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/production-mutation-ledger-summary.json",
+      "bytes": 15336,
+      "sha256": "19390ea4124a096ad4162c27630da614e5bf3e6bbbce97e887febd09fa42c38a",
+      "role": "Actual COMPLETE27/0 closeout, including timeout recovery chronology"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/root-final-source-disposition.json",
+      "bytes": 2429,
+      "sha256": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/root-full-late-zil130-native-review.json",
+      "bytes": 1323,
+      "sha256": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "root-full-late-zil130-native-review.json",
+      "original_input_sha256": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/root-full-remaining-native-proposals-review.json",
+      "bytes": 1620,
+      "sha256": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "root-full-remaining-native-proposals-review.json",
+      "original_input_sha256": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/root-media-visual-adoptions.json",
+      "bytes": 513,
+      "sha256": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/root-sealed-fields-prewrite-review.json",
+      "bytes": 357,
+      "sha256": "c6b972914bb98c93c381e141e577df605ccf919b4a59dd285a745a7dff75f8bd",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "root-sealed-fields-prewrite-review.json",
+      "original_input_sha256": "c6b972914bb98c93c381e141e577df605ccf919b4a59dd285a745a7dff75f8bd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/sealed-final-fields.json",
+      "bytes": 35726,
+      "sha256": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/selected27-factual-source-evidence.json",
+      "bytes": 124804,
+      "sha256": "1ca955bc9b46edaa9e5ef8cffe64674fb6e2b5526687e625815dcde3af708403",
+      "role": "Per-card actual product/miniature/box/photo hash metadata, no HTML or foreign pixels",
+      "original_input": "source27-final-factual-review.json",
+      "original_input_sha256": "c089cbf0cd4bb3fb889688b3dcd665bb094944ffa0a4ba7a4f6843975ec81321"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-agent-final-image-queue-review.json",
+      "bytes": 4336,
+      "sha256": "74a768f8c14509af3c8cb8ea350bdd6a878815d65dba94d1b099209734821766",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "source-agent-final-image-queue-review.json",
+      "original_input_sha256": "74a768f8c14509af3c8cb8ea350bdd6a878815d65dba94d1b099209734821766"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/CODEX_TASK.md",
+      "bytes": 3260,
+      "sha256": "f84d02c16953338be88668a55319403e7dd3e7808d2def59048cfba6c45cf011",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/CODEX_TASK.md",
+      "original_input_sha256": "f84d02c16953338be88668a55319403e7dd3e7808d2def59048cfba6c45cf011"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/README.md",
+      "bytes": 3684,
+      "sha256": "1774379eb5edb4860be8513d69742b87e5d96d397e3b2cbd2add8e7576f08566",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/README.md",
+      "original_input_sha256": "1774379eb5edb4860be8513d69742b87e5d96d397e3b2cbd2add8e7576f08566"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/SHA256SUMS.txt",
+      "bytes": 1797,
+      "sha256": "21a17ead482d51ed186499fca5222df738129a2529a1c04e1ff58668a4504635",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/SHA256SUMS.txt",
+      "original_input_sha256": "21a17ead482d51ed186499fca5222df738129a2529a1c04e1ff58668a4504635"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1743,
+      "sha256": "6fca4af166ef3ba295657f1f3356b6c05fae8f200958ae1301f37bde939bf17b",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "6fca4af166ef3ba295657f1f3356b6c05fae8f200958ae1301f37bde939bf17b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/VALIDATION_REPORT.md",
+      "bytes": 1502,
+      "sha256": "5c636cadd8950d4ba2c51d70abfdfbcd6d57239c4937baf552b3cc9f4df4e43a",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VALIDATION_REPORT.md",
+      "original_input_sha256": "5c636cadd8950d4ba2c51d70abfdfbcd6d57239c4937baf552b3cc9f4df4e43a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/schema_notes.json",
+      "bytes": 758,
+      "sha256": "da7b2fc2fde15f3d1e141101a89e71e7b5ae5dccd254a57a553b2114bfef6a9c",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/schema_notes.json",
+      "original_input_sha256": "da7b2fc2fde15f3d1e141101a89e71e7b5ae5dccd254a57a553b2114bfef6a9c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/sources.csv",
+      "bytes": 3004,
+      "sha256": "998b078d16b4662a0cbcc00ef86566a38e3ea6cb35829a565650abb19a6f741c",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/sources.csv",
+      "original_input_sha256": "998b078d16b4662a0cbcc00ef86566a38e3ea6cb35829a565650abb19a6f741c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/summary.json",
+      "bytes": 468,
+      "sha256": "f88c43ddf0369e0bdbba51510f7e95416dca9e5702c6fba21c3ddca14b22a369",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/summary.json",
+      "original_input_sha256": "f88c43ddf0369e0bdbba51510f7e95416dca9e5702c6fba21c3ddca14b22a369"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_candidates.csv",
+      "bytes": 12304,
+      "sha256": "bcde3cecc87dc217e35adcec54215ae6291fa6ffeb58a08e0f4b4c311545be38",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_candidates.csv",
+      "original_input_sha256": "bcde3cecc87dc217e35adcec54215ae6291fa6ffeb58a08e0f4b4c311545be38"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_candidates.jsonl",
+      "bytes": 27120,
+      "sha256": "62f5c0413334c389df8a916276533dc9ba4294dc4eda7c668780cc2ecf929fb1",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_candidates.jsonl",
+      "original_input_sha256": "62f5c0413334c389df8a916276533dc9ba4294dc4eda7c668780cc2ecf929fb1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_cross_brand_policy.csv",
+      "bytes": 1698,
+      "sha256": "4d9dc092eec86fb4d98e217b6df4421afd000e0e50e334d2924bfbd88a8644d5",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_cross_brand_policy.csv",
+      "original_input_sha256": "4d9dc092eec86fb4d98e217b6df4421afd000e0e50e334d2924bfbd88a8644d5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_hold_and_review_queue.csv",
+      "bytes": 2386,
+      "sha256": "4f5686585b2d284efcb843f3a2c6f60404054af094e5c5e8393f579ef25d8091",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_hold_and_review_queue.csv",
+      "original_input_sha256": "4f5686585b2d284efcb843f3a2c6f60404054af094e5c5e8393f579ef25d8091"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_hold_candidates.csv",
+      "bytes": 1347,
+      "sha256": "57811535b78689da449e5682027c0f504b00f7c581bfeb64e43c02d31eecfaae",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_hold_candidates.csv",
+      "original_input_sha256": "57811535b78689da449e5682027c0f504b00f7c581bfeb64e43c02d31eecfaae"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_merchant_code_aliases.csv",
+      "bytes": 5945,
+      "sha256": "a57acebf807710af1d8f6adceb8716dc81992da24677b6e76a5eb605f1ab8359",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_merchant_code_aliases.csv",
+      "original_input_sha256": "a57acebf807710af1d8f6adceb8716dc81992da24677b6e76a5eb605f1ab8359"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_observations.csv",
+      "bytes": 32055,
+      "sha256": "ba0f02f18e8456488d8797a4c1f022ac352a0d584d19b2fbea9d711c19767f8f",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_observations.csv",
+      "original_input_sha256": "ba0f02f18e8456488d8797a4c1f022ac352a0d584d19b2fbea9d711c19767f8f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_observations.jsonl",
+      "bytes": 61849,
+      "sha256": "29764af5e55bdbae1d6f289297b283d22b9134b7ddf1916584ddd22a425d4ceb",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_observations.jsonl",
+      "original_input_sha256": "29764af5e55bdbae1d6f289297b283d22b9134b7ddf1916584ddd22a425d4ceb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_review_candidates.csv",
+      "bytes": 11374,
+      "sha256": "89259ac9abfeca9f8fdc0a1527764e8a02c181738fc8dff18409b6d0dc36deb5",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_review_candidates.csv",
+      "original_input_sha256": "89259ac9abfeca9f8fdc0a1527764e8a02c181738fc8dff18409b6d0dc36deb5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_source_coverage.csv",
+      "bytes": 961,
+      "sha256": "bb80dea10b5f1c73f245cfcc9b3efd94742a93601c15d38b5f0d1a6312d236f2",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_source_coverage.csv",
+      "original_input_sha256": "bb80dea10b5f1c73f245cfcc9b3efd94742a93601c15d38b5f0d1a6312d236f2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-input/ultra_variant_crosslinks.csv",
+      "bytes": 1908,
+      "sha256": "82c713f088b158ce4d7108d129542d14ccf9fbd31782af5b6d9837ea01e3e8a9",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/ultra_variant_crosslinks.csv",
+      "original_input_sha256": "82c713f088b158ce4d7108d129542d14ccf9fbd31782af5b6d9837ea01e3e8a9"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-reconciliation/ultra_db_reconciliation.csv",
+      "bytes": 16620,
+      "sha256": "e576a4fca97fdea776f06ca2774ac21355ce0dbff9a72d0aca248304591e38a1",
+      "role": "Actual public-verified report derivative; source draft SHA retained",
+      "original_input": "report-proposal/ultra_db_reconciliation.csv",
+      "original_input_sha256": "fe824d5d2a09341fca04d728f3a554a441b654a6f61d8841e0fc520ef2fc3121"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-reconciliation/ultra_execution_report.md",
+      "bytes": 9674,
+      "sha256": "8204ccbdde5827129358f24ebe4bd0d7eab3c960f70968db686409af632eb08b",
+      "role": "Actual fifth source report"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-reconciliation/ultra_identity_conflicts.csv",
+      "bytes": 9859,
+      "sha256": "2c5482db9b168a900741e66e35502b631e92cb16983d3edb63b24bfc4e4cd24a",
+      "role": "Actual public-verified report derivative; source draft SHA retained",
+      "original_input": "report-proposal/ultra_identity_conflicts.csv",
+      "original_input_sha256": "373719cf52d9b506193666be48a9c3bac193de8aff3ac064ed964c654ef3e538"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-reconciliation/ultra_media_gap.csv",
+      "bytes": 6908,
+      "sha256": "8dffbba80d647d68e8cc31862b35340ca9908a787469800bc5e202d3e549c743",
+      "role": "Actual public-verified report derivative; source draft SHA retained",
+      "original_input": "report-proposal/ultra_media_gap.csv",
+      "original_input_sha256": "97832ede043d4012292029b9b9781f11b0c1fdc8643e418a068115d7ad354d30"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/source-reconciliation/ultra_missing_evidence.csv",
+      "bytes": 8676,
+      "sha256": "bb39ffcce192df66dd1c7dfd980659c251849817128558cc615cbd8c89534323",
+      "role": "Actual public-verified report derivative; source draft SHA retained",
+      "original_input": "report-proposal/ultra_missing_evidence.csv",
+      "original_input_sha256": "2a8bf8f3f7958997c9f05eee460b3660bc2e0de38cd51bc7e502e2c935a20642"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/structural-validation.json",
+      "bytes": 2650,
+      "sha256": "ec2ada24f9ce3046f2c333c5bbb7a6f84b7d63c76811c3547728b3beae14a2a3",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "ec2ada24f9ce3046f2c333c5bbb7a6f84b7d63c76811c3547728b3beae14a2a3"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/test_final_guards_offline.py",
+      "bytes": 24334,
+      "sha256": "d9027759fbeb8190b8570f7bc8745169eb1905d39054a9107e15c40ea3ea0f97",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "d9027759fbeb8190b8570f7bc8745169eb1905d39054a9107e15c40ea3ea0f97"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/verification-helpers/aist-verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "role": "Exact imported definitions-only public transport/image helper; ignored originals still needed"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/verifier-offline-guards.json",
+      "bytes": 7326,
+      "sha256": "5b809e7e059e1d03f64b490c293a2bd6ad5edce2d22eba8f20ceea29ad38a9a7",
+      "role": "Curated JSON metadata; local provenance paths summarized; original SHA retained",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "5b809e7e059e1d03f64b490c293a2bd6ad5edce2d22eba8f20ceea29ad38a9a7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-PILOT-20261128/verify_public_result.py",
+      "bytes": 15080,
+      "sha256": "c80674980e809d97ff33a6c5ab4f420d81b7a2ef8d71bf2e98de165f0228dfef",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "c80674980e809d97ff33a6c5ab4f420d81b7a2ef8d71bf2e98de165f0228dfef"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-ULTRA-MODELS-PRODUCTION-IMPORT.md",
+      "bytes": 9711,
+      "sha256": "55769d16d3d40f3840a4742760ea3ef92b21e5eaf33b2bab2c7357577b5cc7eb",
+      "role": "Actual final main report"
+    }
+  ]
+}

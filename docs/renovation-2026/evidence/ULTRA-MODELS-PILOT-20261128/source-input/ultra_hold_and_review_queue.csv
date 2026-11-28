@@ -1,0 +1,15 @@
+﻿candidate_code,status,issue_type,next_check,owner
+UM43-A5/2,HOLD,YTB3_BODY_COLOR,"Original blue/cream listing is two-door; Ural lists green/grey. Verify physical two-door body, side glazing and packaging; do not infer YTB3_2 SKU.",CODEX_READ_ONLY_RECONCILIATION
+UM43-B004,HOLD,LAZ_B004_PAINT,UnoMag B004 beige/red; MM93 ultra-mod_B004 says blue. Verify if source swapped article or describes actual recolour; do not create extra variant.,CODEX_READ_ONLY_RECONCILIATION
+UM43-A1/1,REVIEW,NATI_A_COLOR,UnoMag blue vs MM93 black/beige; check photography/box and do not merge by name only.,CODEX_READ_ONLY_RECONCILIATION
+UM43-A4/2,REVIEW,YA2_YEAR_COLOR,"UnoMag says red (1934), MM93 beige/red; blue A4/1 1932. Preserve all source years and colours until photo QA.",CODEX_READ_ONLY_RECONCILIATION
+UM43-A2/1,REVIEW,MTB_CODE,Ritmonexx UM43-A2.1 vs ModelCar UM43-A2/1 vs Bechet A2-1. Confirm same physical edition on box.,CODEX_READ_ONLY_RECONCILIATION
+UM43-A2/2,REVIEW,MTB_PLANT,"Zavod im. Uritskogo and ZiU naming in different sources; likely same works, verify service/roof and livery.",CODEX_READ_ONLY_RECONCILIATION
+UM43-A001,REVIEW,MMZ_GRILLE,"Retailers A001 vs UM43-A001, older grille (9/1). Verify exact wheel, grille, dump-body and colour.",CODEX_READ_ONLY_RECONCILIATION
+UM43-A002,REVIEW,MMZ_VARIANT,"Ritmonexx calls model 9/1, MM93 calls it late/khaki. Match body and exact paint; no automatic duplicate.",CODEX_READ_ONLY_RECONCILIATION
+UM43-A003,REVIEW,MMZ_9_3,Ritmonexx 9/3; do not merge with A001 or A002 based only on ZIL-MMZ-4502.,CODEX_READ_ONLY_RECONCILIATION
+UM43-B001,REVIEW,LAZ_YEAR,"1956 claimed in store, contemporary GPress describes 1957 LAZ early series; historical prototype year requires independent evidence.",CODEX_READ_ONLY_RECONCILIATION
+UM43-B002,REVIEW,LAZ_YEAR,Retailer says 1956; contemporary review calls earliest launch 1957. Do not auto-correct original labels.,CODEX_READ_ONLY_RECONCILIATION
+UM43-A5/1,REVIEW,YTB3_RETAIL_CODE,Ural UM43-YATB3 appears for early version. Probably store code; do not combine with A5/2.,CODEX_READ_ONLY_RECONCILIATION
+UM43-B002R,REVIEW,USED_VARIANT,"ModelCar -X1 / -dis likely reseller used/damaged stock, not new release.",CODEX_READ_ONLY_RECONCILIATION
+UM43-T001G,REVIEW,ZIL_COLOUR,Sea-green and green names may refer to same or different finishes; inspect actual miniature.,CODEX_READ_ONLY_RECONCILIATION

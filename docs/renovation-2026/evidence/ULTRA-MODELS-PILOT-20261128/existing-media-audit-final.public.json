@@ -1,0 +1,1702 @@
+{
+  "schema": "ULTRA_FINITE27_IMAGE_AUDIT_V1",
+  "status": "FINAL_ACTUAL27_UUID_BOUND",
+  "at_utc": "2026-11-28T03:28:58.099169+00:00",
+  "input_sha256": {
+    "preflight-public-catalogue.json": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "potential-existing-donor-index.json": "145ccbdedca0455bf2891bfe0e292d9d394f10400bf022e940aa7dd4e08bf18e",
+    "existing-native-source-trace-final.json": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+    "approved-existing-image-plan.json": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+    "root-media-visual-adoptions.json": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+    "root-full-late-zil130-native-review.json": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+    "root-full-remaining-native-proposals-review.json": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+    "normal-source-facts-only/normal25-photo-index.json": "2baa7d5ff604dae1d237b3dc4c81f7fb809c0feb89e78db929e9009668e3ebcd",
+    "hold-research/held2-photo-index.json": "538f60bc945029d2a254eff2c19fa075bbde6e4115f09125df6f745f51d99dc0",
+    "hold-research/door-angle-capture.json": "33867cf8ad7632fba3e185a03f446125caa469bcde2364ec4e0d0799891699e1",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "future-image-group-audit/source-paint-pairs-review.json": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5"
+  },
+  "counts": {
+    "source_candidates": 27,
+    "sealed_cards": 27,
+    "source_HOLD_not_in_queue": 0,
+    "approved_media_targets": 0,
+    "unique_approved_originals": 0,
+    "image_gaps": 27,
+    "gap_cards_planning": 24,
+    "gap_cards_body_review": 3,
+    "future_slots": 23,
+    "future_planning_slots": 21,
+    "future_body_review_slots": 2,
+    "shared_groups": 4,
+    "actual_UUIDs_bound": 27,
+    "unbound_UUIDs": 0,
+    "metadata_family_source_records": 19,
+    "exact_native_records": 14,
+    "unique_exact_SHA": 12
+  },
+  "production_mutations": false,
+  "generation_calls": 0,
+  "rows": [
+    {
+      "candidate_id": "ULTRA-CAND-001",
+      "source_record_id": "ULTRA-CAND-001",
+      "target_actual_uuid": "6e9bab21-a3af-4861-a349-2bcb8d70471b",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — НАТИ-А, опытный автобус, тёмно-синий",
+        "display_name_ru": "НАТИ-А, опытный автобус, тёмно-синий",
+        "display_name_en": "NATI-A experimental bus, dark blue",
+        "description_ru": "Коллекционная модель Ultra Models: НАТИ-А, опытный автобус, тёмно-синий. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: NATI-A experimental bus, dark blue. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NATI-A",
+        "colour_name": "тёмно-синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-001-PHOTO01.native",
+          "sha256": "1b37c86cc3b8b006787bc4ca8c8772f7213dccbc7b977c899cafdf7de78b3c8e",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a1-1-nati-a-opytnyy-avtobus-1938-temno-siniy",
+          "source_html_sha256": "af317becd92dd34e1dc5cd157c18692763948d7b9e46e84afbe178e2badcdaa6",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-001-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-001-PHOTO07.native",
+          "sha256": "50ccb0c0b6efebf3c53075715ff77340d70e652955985b0989d1a4e75a4237a2",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a1-1-nati-a-opytnyy-avtobus-1938-temno-siniy",
+          "source_html_sha256": "af317becd92dd34e1dc5cd157c18692763948d7b9e46e84afbe178e2badcdaa6",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-001-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-002",
+      "source_record_id": "ULTRA-CAND-002",
+      "target_actual_uuid": "7703fd08-264e-4104-a59c-d9d4160985f7",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — НАТИ-А, опытный автобус, зелёный",
+        "display_name_ru": "НАТИ-А, опытный автобус, зелёный",
+        "display_name_en": "NATI-A experimental bus, green",
+        "description_ru": "Коллекционная модель Ultra Models: НАТИ-А, опытный автобус, зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: NATI-A experimental bus, green. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NATI-A",
+        "colour_name": "зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-002-PHOTO01.native",
+          "sha256": "5dc01a3d67b072029f9b1fdf19a2764aeb40e786c18710f67f5571b50f46830c",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a1-2-nati-a-opytnyy-avtobus-1938-zelenyy",
+          "source_html_sha256": "bf2e420c351646bd01521a6d5597ae8afad06e9527c2ba024ae77b941d7080fa",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-002-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-002-PHOTO07.native",
+          "sha256": "c52eff6a5820a11ec2d24a6fdbe3fbdab7544745910ae840743c7910ee352d8d",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a1-2-nati-a-opytnyy-avtobus-1938-zelenyy",
+          "source_html_sha256": "bf2e420c351646bd01521a6d5597ae8afad06e9527c2ba024ae77b941d7080fa",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-002-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-003",
+      "source_record_id": "ULTRA-CAND-003",
+      "target_actual_uuid": "6d10b306-83d8-4566-af55-aeecb677e0c9",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — МТБ-82Д, троллейбус, бежевый/синий",
+        "display_name_ru": "МТБ-82Д, троллейбус, бежевый/синий",
+        "display_name_en": "MTB-82D trolleybus, beige/blue",
+        "description_ru": "Коллекционная модель Ultra Models: МТБ-82Д, троллейбус, бежевый/синий. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: MTB-82D trolleybus, beige/blue. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MTB-82D",
+        "colour_name": "бежевый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-003-PHOTO01.native",
+          "sha256": "182f26c4092070ac2b698ddba278503434b82257f80d7afb3065bb35d408212d",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a2-1-mtb-82d-trolleybus-1947-1951-bezhevo-siniy",
+          "source_html_sha256": "ce289719d913ff7c6896e527bd798576af246fdeea06f1fbc05b89831b3377c9",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-003-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-003-PHOTO07.native",
+          "sha256": "d941cc34c9b6320e5350df6557fb5da316d5021b203c050f30e5e6408cc0014c",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a2-1-mtb-82d-trolleybus-1947-1951-bezhevo-siniy",
+          "source_html_sha256": "ce289719d913ff7c6896e527bd798576af246fdeea06f1fbc05b89831b3377c9",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-003-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-004",
+      "source_record_id": "ULTRA-CAND-004",
+      "target_actual_uuid": "518b7902-6a97-493b-966e-2bff9c233169",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — МТБ-82Д, троллейбус, жёлтый/синий",
+        "display_name_ru": "МТБ-82Д, троллейбус, жёлтый/синий",
+        "display_name_en": "MTB-82D trolleybus, yellow/blue",
+        "description_ru": "Коллекционная модель Ultra Models: МТБ-82Д, троллейбус, жёлтый/синий. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: MTB-82D trolleybus, yellow/blue. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MTB-82D",
+        "colour_name": "жёлтый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-004-PHOTO01.native",
+          "sha256": "14bddc4f6c7bc173fb7f4e25b74b9535d23fac89120d6418ba75880c5b2ce47f",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a2-2-mtb-82d-1947-1951-zhelto-siniy",
+          "source_html_sha256": "50a1376618f12f41042fab99d6ba8f11ba95fc8e30ea83be3886378ad77aebe6",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-004-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-004-PHOTO07.native",
+          "sha256": "b6198b84c0fd9ce78d96dccc66f6a885941450a9cce22a57721a770037e732a1",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a2-2-mtb-82d-1947-1951-zhelto-siniy",
+          "source_html_sha256": "50a1376618f12f41042fab99d6ba8f11ba95fc8e30ea83be3886378ad77aebe6",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-004-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-005",
+      "source_record_id": "ULTRA-CAND-005",
+      "target_actual_uuid": "152c7148-ebf2-416b-962e-9bada3f12a6f",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ТБУ-1, троллейбус, жёлтый/зелёный",
+        "display_name_ru": "ТБУ-1, троллейбус, жёлтый/зелёный",
+        "display_name_en": "TBU-1 trolleybus, yellow/green",
+        "description_ru": "Коллекционная модель Ultra Models: ТБУ-1, троллейбус, жёлтый/зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: TBU-1 trolleybus, yellow/green. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "TBU-1",
+        "colour_name": "жёлтый/зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-005-PHOTO01.native",
+          "sha256": "e971b581bc4379a99a978fcb5c0e51f5c08b3eb474b1efd17783213ffa4c2e05",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a3-0-tbu-1-trolleybus-1955-zhelto-zelenyy",
+          "source_html_sha256": "9da0e0c580ead52e77928cdb679f0590e2a383153ddf6ff3b6e705eccc24ad86",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-005-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-005-PHOTO07.native",
+          "sha256": "47581c70fa6f03eb5dd6438feb27095efd90ee559c7378ee567d4702c857de93",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a3-0-tbu-1-trolleybus-1955-zhelto-zelenyy",
+          "source_html_sha256": "9da0e0c580ead52e77928cdb679f0590e2a383153ddf6ff3b6e705eccc24ad86",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-005-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-006",
+      "source_record_id": "ULTRA-CAND-006",
+      "target_actual_uuid": "aa1c735e-4526-4e48-b956-b1e03d385720",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯА-2 «Гигант», автобус, синий",
+        "display_name_ru": "ЯА-2 «Гигант», автобус, синий",
+        "display_name_en": "YaA-2 Gigant bus, blue",
+        "description_ru": "Коллекционная модель Ultra Models: ЯА-2 «Гигант», автобус, синий. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaA-2 Gigant bus, blue. Nominal scale 1:43.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaA-2",
+        "colour_name": "синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-006-PHOTO01.native",
+          "sha256": "b7cb75c34c22d86dbd1bbc3818dbd802c91f31ce83d2d3fda1a81416a2892774",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a4-1-yaa-2-gigant-avtobus-1932-siniy",
+          "source_html_sha256": "6e743c8e3f8a2d0955a1360c011d635fdeea47ac593ee7b34c7d2bee256990bc",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-006-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-006-PHOTO07.native",
+          "sha256": "b25ae9feba627e7edc81c6a0ef3efff883e3fb057f9ee3ff0f29495c8d5482c6",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a4-1-yaa-2-gigant-avtobus-1932-siniy",
+          "source_html_sha256": "6e743c8e3f8a2d0955a1360c011d635fdeea47ac593ee7b34c7d2bee256990bc",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-006-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-007",
+      "source_record_id": "ULTRA-CAND-007",
+      "target_actual_uuid": "9d475e58-e228-498f-b5f1-89b8582d1c57",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯА-2 «Гигант», автобус, красный/бежевый",
+        "display_name_ru": "ЯА-2 «Гигант», автобус, красный/бежевый",
+        "display_name_en": "YaA-2 Gigant bus, red/beige",
+        "description_ru": "Коллекционная модель Ultra Models: ЯА-2 «Гигант», автобус, красный/бежевый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaA-2 Gigant bus, red/beige. Nominal scale 1:43.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaA-2",
+        "colour_name": "красный/бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native",
+          "sha256": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a4-2-yaa-2-yagaz-amp-quot-gigant-amp-quot-1934-krasnyy",
+          "source_html_sha256": "75c7825e8606a469483aba9540cde7b2b0fb48c6769fa0359556132bf307d0d0",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-007-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-007-PHOTO07.native",
+          "sha256": "9558573788bd230362b9758525c130ca91c4a337f76e6fd3e66bb27db789ecf4",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a4-2-yaa-2-yagaz-amp-quot-gigant-amp-quot-1934-krasnyy",
+          "source_html_sha256": "75c7825e8606a469483aba9540cde7b2b0fb48c6769fa0359556132bf307d0d0",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-007-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-008",
+      "source_record_id": "ULTRA-CAND-008",
+      "target_actual_uuid": "6cb920ac-c414-4884-883e-fc792199b86e",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯТБ-3, двухэтажный троллейбус, голубой/бежевый",
+        "display_name_ru": "ЯТБ-3, двухэтажный троллейбус, голубой/бежевый",
+        "display_name_en": "YaTB-3 double-decker trolleybus, light blue/beige",
+        "description_ru": "Коллекционная модель Ultra Models: ЯТБ-3, двухэтажный троллейбус, голубой/бежевый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaTB-3 double-decker trolleybus, light blue/beige. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaTB-3",
+        "colour_name": "голубой/бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-008-PHOTO01.native",
+          "sha256": "6198bb0bc4c131f920d1cd7d57b31cdb18f1189d9a94edaf2fe53735a2c859b3",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a5-1-yatb-3-gorodskoy-trolleybus-1938-1939-goluboy-s-bezhevym",
+          "source_html_sha256": "6ded3340f5be1ebc0d08f02a3a28c9b0284a5ac7c47d9772392e8ae8fb5fbfa4",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-008-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-008-PHOTO07.native",
+          "sha256": "4e73116f10676c65477a2aa8783a3d978f07753065d0c1a718e0278c87092d16",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a5-1-yatb-3-gorodskoy-trolleybus-1938-1939-goluboy-s-bezhevym",
+          "source_html_sha256": "6ded3340f5be1ebc0d08f02a3a28c9b0284a5ac7c47d9772392e8ae8fb5fbfa4",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-008-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-008-UNOMAG-PHOTO02.native",
+          "sha256": "bbd91a409435e0f71d31be521f5e147d9eae926d06b55f91e74180d864570e62",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_HTML_SHA256": "6ded3340f5be1ebc0d08f02a3a28c9b0284a5ac7c47d9772392e8ae8fb5fbfa4",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-008-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-009",
+      "source_record_id": "ULTRA-CAND-009",
+      "target_actual_uuid": "cdba81cb-ebdf-4fe4-9f23-10a4412eb22e",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯТБ-3, двухэтажный двухдверный троллейбус, синий/кремовый",
+        "display_name_ru": "ЯТБ-3, двухэтажный двухдверный троллейбус, синий/кремовый",
+        "display_name_en": "YaTB-3 two-door double-decker trolleybus, blue/cream",
+        "description_ru": "Коллекционная модель Ultra Models: ЯТБ-3, двухэтажный двухдверный троллейбус, синий/кремовый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaTB-3 two-door double-decker trolleybus, blue/cream. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaTB-3",
+        "colour_name": "синий/кремовый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "hold-research/ULTRA-CAND-009-UNOMAG-PHOTO01.native",
+          "sha256": "dff98ddd05716473184c506a1684c1a1eac239ed29153dc7eef4c803357e3a68",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a5-2-yatb-3-gorodskoy-trolleybus-2-h-dvernyy-1938-1939-siniy-kremovyy",
+          "source_HTML_SHA256": "4772fd441ede5458c4b4d8da00c1b553c1a7f5aa972665e032f4f85887708f9c",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-009-UNOMAG-PHOTO07.native",
+          "sha256": "21e716b31d67578b05c9c09556bc699e733a5fe191fb371d247d689687ca4b16",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a5-2-yatb-3-gorodskoy-trolleybus-2-h-dvernyy-1938-1939-siniy-kremovyy",
+          "source_HTML_SHA256": "4772fd441ede5458c4b4d8da00c1b553c1a7f5aa972665e032f4f85887708f9c",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-009-MODELCAR_P1-PHOTO01.native",
+          "sha256": "317d297e5dc9ad728c2c195815f6c25a566ae9415bfd4287da27f40361df8d8b",
+          "dimensions": [
+            170,
+            113
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/ultra_models/atb_3_two_door_1938_1939/",
+          "source_HTML_SHA256": "c4dc005722dc3718c00e8de92260f94a0feade67c8b6e500e9e906d6d89a7eda",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-009-UNOMAG-PHOTO02.native",
+          "sha256": "b149b3457ea3dd0787cd056093f750cc817b78c6565480cbc90f7c3dc4df57be",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_HTML_SHA256": "4772fd441ede5458c4b4d8da00c1b553c1a7f5aa972665e032f4f85887708f9c",
+          "source_html_path": "hold-research/ULTRA-CAND-009-UNOMAG.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-010",
+      "source_record_id": "ULTRA-CAND-010",
+      "target_actual_uuid": "39784eaa-8499-4810-a35b-7507e642c8cc",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯГ-5Д «Коджу», грузовик с тентом, бежевый",
+        "display_name_ru": "ЯГ-5Д «Коджу», грузовик с тентом, бежевый",
+        "display_name_en": "YaG-5D Kodzhu canvas truck, beige",
+        "description_ru": "Коллекционная модель Ultra Models: ЯГ-5Д «Коджу», грузовик с тентом, бежевый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaG-5D Kodzhu canvas truck, beige. Nominal scale 1:43.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaG-5D",
+        "colour_name": "бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Actual YaG5D is two-axle canvas truck; known exact retained YaG10 images are three-axle. Related other YaA source originals were unavailable in bounded prior trace pool; no safe same-prototype/body original established.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-010-PHOTO01.native",
+          "sha256": "4b3b9c139480464877181dac1817986b41b089fd041dc8421228df90a109ccac",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a6-yag-5d-kodzhu-bezhevyy",
+          "source_html_sha256": "f0e60f9b54979fe556e23fff8a71b09e13bb94d8c488e3fbad11f16378972df8",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-010-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-010-PHOTO07.native",
+          "sha256": "edce0d5a2eec57a94cd2106c81480e101d47e3aed13c7a6c4b0376c3e6bb2190",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a6-yag-5d-kodzhu-bezhevyy",
+          "source_html_sha256": "f0e60f9b54979fe556e23fff8a71b09e13bb94d8c488e3fbad11f16378972df8",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-010-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "0593abc8-dc29-4c8a-acdd-5a9e740b21bb",
+        "1ddc6fbf-74c4-4a1a-8d79-3ef2966c2813",
+        "46c2cde1-e36e-4764-aaee-7bb72215eed2",
+        "5a898c11-e918-453c-9aee-157d8ab6b873",
+        "6035a513-fc3a-4159-a533-a2813f7d23e7",
+        "62e5d4ae-2490-4f92-b3cd-954d59aa59a3",
+        "74d3da50-1309-4951-96db-8d3538d0725b",
+        "84c68a3f-a9cc-4fa5-80a3-bb454c20f6e8",
+        "9de3f2b8-5f49-44ea-b957-cb23cd379e1a",
+        "ac602f2a-4ced-4e9f-ac03-37c9156a1b55"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-011",
+      "source_record_id": "ULTRA-CAND-011",
+      "target_actual_uuid": "ddf9e895-82f6-4f2f-a290-60a6a51a27c4",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯГ-10Д НАТИ, грузовик с тентом, песочный",
+        "display_name_ru": "ЯГ-10Д НАТИ, грузовик с тентом, песочный",
+        "display_name_en": "YaG-10D NATI canvas truck, sand",
+        "description_ru": "Коллекционная модель Ultra Models: ЯГ-10Д НАТИ, грузовик с тентом, песочный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaG-10D NATI canvas truck, sand. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaG-10D NATI",
+        "colour_name": "песочный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "BODY_EQUIPMENT_REVIEW_NO_APPROVED_REUSE",
+      "reason": "ROOT deferred closest YaG10 canvas originals: projecting cab visor, low broad target canvas versus higher rounded native canvas, underbody spare and diesel-hood/body equipment remain unresolved.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-011-PHOTO01.native",
+          "sha256": "df5d2a365bac1c2ed91d6c24902a6fa875b3f98bf988639ad8563d981f42dc0d",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a7-yag-10d-nati-pesochnyy",
+          "source_html_sha256": "faf45db221d1b7873c803a8fcad26c29838775d984b953525e4c522d82f30a48",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-011-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-011-PHOTO07.native",
+          "sha256": "969952a0652c6ac2b123d1c52a4ab3dc5fbda4bedcca55744ae0a278c692690f",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a7-yag-10d-nati-pesochnyy",
+          "source_html_sha256": "faf45db221d1b7873c803a8fcad26c29838775d984b953525e4c522d82f30a48",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-011-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "0593abc8-dc29-4c8a-acdd-5a9e740b21bb",
+        "1ddc6fbf-74c4-4a1a-8d79-3ef2966c2813",
+        "46c2cde1-e36e-4764-aaee-7bb72215eed2",
+        "5a898c11-e918-453c-9aee-157d8ab6b873",
+        "6035a513-fc3a-4159-a533-a2813f7d23e7",
+        "62e5d4ae-2490-4f92-b3cd-954d59aa59a3",
+        "74d3da50-1309-4951-96db-8d3538d0725b",
+        "84c68a3f-a9cc-4fa5-80a3-bb454c20f6e8",
+        "9de3f2b8-5f49-44ea-b957-cb23cd379e1a",
+        "ac602f2a-4ced-4e9f-ac03-37c9156a1b55"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-012",
+      "source_record_id": "ULTRA-CAND-012",
+      "target_actual_uuid": "487be851-928f-4dbf-9074-cda8c88b1597",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЯГ-12, опытный бортовой грузовик 8×8, тёмно-зелёный",
+        "display_name_ru": "ЯГ-12, опытный бортовой грузовик 8×8, тёмно-зелёный",
+        "display_name_en": "YaG-12 experimental 8x8 flatbed truck, dark green",
+        "description_ru": "Коллекционная модель Ultra Models: ЯГ-12, опытный бортовой грузовик 8×8, тёмно-зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: YaG-12 experimental 8x8 flatbed truck, dark green. Nominal scale 1:43.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaG-12",
+        "colour_name": "тёмно-зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Actual YaG12 is four-axle open flatbed. Known retained YaG10 originals are three-axle open/canvas trucks; axle/body configuration differs.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-012-PHOTO01.native",
+          "sha256": "9aba67a6ce5321e0a982e0617745517d98c357ed3177d90dd93ceb83995a5dbd",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a8-yag-12-opytnyy-1932-temno-zelenyy",
+          "source_html_sha256": "617ecc1948da10c3e988a0f68adf0d464519f8bbb8fb4b2c37962cd0c3869eaf",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-012-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-012-PHOTO07.native",
+          "sha256": "df59a079b1750b2f61dc5315edbdc2a48aec19216e2a4e2f87b0e092604fe9e7",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-a8-yag-12-opytnyy-1932-temno-zelenyy",
+          "source_html_sha256": "617ecc1948da10c3e988a0f68adf0d464519f8bbb8fb4b2c37962cd0c3869eaf",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-012-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "0593abc8-dc29-4c8a-acdd-5a9e740b21bb",
+        "1ddc6fbf-74c4-4a1a-8d79-3ef2966c2813",
+        "46c2cde1-e36e-4764-aaee-7bb72215eed2",
+        "5a898c11-e918-453c-9aee-157d8ab6b873",
+        "6035a513-fc3a-4159-a533-a2813f7d23e7",
+        "62e5d4ae-2490-4f92-b3cd-954d59aa59a3",
+        "74d3da50-1309-4951-96db-8d3538d0725b",
+        "84c68a3f-a9cc-4fa5-80a3-bb454c20f6e8",
+        "9de3f2b8-5f49-44ea-b957-cb23cd379e1a",
+        "ac602f2a-4ced-4e9f-ac03-37c9156a1b55"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-013",
+      "source_record_id": "ULTRA-CAND-013",
+      "target_actual_uuid": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+        "display_name_ru": "ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+        "display_name_en": "ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-MMZ-4502 dump truck with early grille, light blue/green. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-4502",
+        "colour_name": "голубой/зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-013-PHOTO01.native",
+          "sha256": "3451fdabd87a8ce6272c6008d0b85d265ebe50ba32b820148b830e34ce428472",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a001-mmz-4502-rannyaya-reshetka-goluboy",
+          "source_html_sha256": "8b27be217a0e8fb434c368ef0e1b69e6da28873bb8b56522cd084882c2bbbaee",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-013-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-013-PHOTO07.native",
+          "sha256": "45290d9ba030e38245faf3b6e962a85959a6d1739ce0981814401a995af0736a",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a001-mmz-4502-rannyaya-reshetka-goluboy",
+          "source_html_sha256": "8b27be217a0e8fb434c368ef0e1b69e6da28873bb8b56522cd084882c2bbbaee",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-013-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-014",
+      "source_record_id": "ULTRA-CAND-014",
+      "target_actual_uuid": "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+        "display_name_ru": "ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+        "display_name_en": "ZIL-MMZ-4502 dump truck with later grille, olive/green",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-MMZ-4502 dump truck with later grille, olive/green. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-4502",
+        "colour_name": "оливковый/зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-014-PHOTO01.native",
+          "sha256": "563615a2f439bfab3dae76f4994a41eb4646c5f3b6dfb5b03e6056f93535c965",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a002-mmz-4502-novaya-reshetka-zelenyy",
+          "source_html_sha256": "79f98aacd7c67a8ba88c5ed249533a1dba322c9d3efccc676056a0eb055b1250",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-014-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-014-PHOTO07.native",
+          "sha256": "ddc14de30b81966387c7f89c19c2197c8b09b7247a07dab2eae39bf59a71fc53",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a002-mmz-4502-novaya-reshetka-zelenyy",
+          "source_html_sha256": "79f98aacd7c67a8ba88c5ed249533a1dba322c9d3efccc676056a0eb055b1250",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-014-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-015",
+      "source_record_id": "ULTRA-CAND-015",
+      "target_actual_uuid": "0057f8c3-dbf1-45ac-9d67-e56ea0b09934",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый",
+        "display_name_ru": "ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый",
+        "display_name_en": "ZIL-MMZ-4502 late dump truck, light blue/grey",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-MMZ-4502 late dump truck, light blue/grey. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-4502",
+        "colour_name": "голубой/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-015-PHOTO01.native",
+          "sha256": "e7f59e6b5eca3d92cc21be486749104fbf3c657f7a148471c119d396316ca3f7",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a003-mmz-4502-pozdniy-goluboy-seryy",
+          "source_html_sha256": "b40ef91faa0c36a5d83d1f21aed7e145db8c14313f824df916cd33f483cc3a7e",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-015-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-015-PHOTO07.native",
+          "sha256": "66986d5a49ab1b2572279f7d1c7b61a82af05e993dd23d88aebf76b715c5b31a",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/a003-mmz-4502-pozdniy-goluboy-seryy",
+          "source_html_sha256": "b40ef91faa0c36a5d83d1f21aed7e145db8c14313f824df916cd33f483cc3a7e",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-015-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-016",
+      "source_record_id": "ULTRA-CAND-016",
+      "target_actual_uuid": "056a343e-e72c-4160-b461-97fab9d25551",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-130, бортовой грузовик с ранней решёткой, голубой",
+        "display_name_ru": "ЗИЛ-130, бортовой грузовик с ранней решёткой, голубой",
+        "display_name_en": "ZIL-130 flatbed truck with early grille, light blue",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-130, бортовой грузовик с ранней решёткой, голубой. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-130 flatbed truck with early grille, light blue. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "colour_name": "голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Actual early130 has main front lamps above small lower markers. Known ordinary retained130 originals depict later arrangement; no approved early-front body asset.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-016-PHOTO01.native",
+          "sha256": "dd8b569d8f9e3216126863929ff85333b6c62ad0ae218b7f7fbbf63892e53f0d",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t001-zil-130-bortovoy-staraya-reshetka-goluboy",
+          "source_html_sha256": "dd9edbac9a4cf64920022bf621cf394ec314230b841bbf5d68bf7277b7ab7cf7",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-016-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-016-PHOTO04.native",
+          "sha256": "3252636a07fa5020dfeade57fa064ee328881f0bc9acda42ba270305fb77d8ac",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t001-zil-130-bortovoy-staraya-reshetka-goluboy",
+          "source_html_sha256": "dd9edbac9a4cf64920022bf621cf394ec314230b841bbf5d68bf7277b7ab7cf7",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-016-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+        "2a225f56-d503-4d01-9d0a-c95d37824d03",
+        "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+        "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+        "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+        "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+        "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+        "e8decfed-0183-4495-afd0-53b8113873a7",
+        "f7ab4e4a-0b9f-47f9-9651-ec9347bad975"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-017",
+      "source_record_id": "ULTRA-CAND-017",
+      "target_actual_uuid": "cb15a036-26dc-47fe-bac8-1a105473e4d4",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-130, бортовой грузовик с ранней решёткой, морская волна",
+        "display_name_ru": "ЗИЛ-130, бортовой грузовик с ранней решёткой, морская волна",
+        "display_name_en": "ZIL-130 flatbed truck with early grille, sea green",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-130, бортовой грузовик с ранней решёткой, морская волна. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-130 flatbed truck with early grille, sea green. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130",
+        "colour_name": "морская волна",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Actual early130 has main front lamps above small lower markers. Known ordinary retained130 originals depict later arrangement; no approved early-front body asset.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-017-PHOTO01.native",
+          "sha256": "20349b8d2bc95de05f3c7a72cbb5bd926b40bb29560d5850e08c08b1002a3902",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t001g-zil-130-bortovoy-staraya-reshetka-morskaya-volna",
+          "source_html_sha256": "33c91a440d4bfde9985b2e42ddd709f3f0f2b58c4a4d9f8eb9e93979ee31fcee",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-017-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-017-PHOTO07.native",
+          "sha256": "5c5982acb0d64c9c2fd589fb2ae159a422c128c178d482bf1bf3bbc207e9d5b7",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t001g-zil-130-bortovoy-staraya-reshetka-morskaya-volna",
+          "source_html_sha256": "33c91a440d4bfde9985b2e42ddd709f3f0f2b58c4a4d9f8eb9e93979ee31fcee",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-017-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+        "2a225f56-d503-4d01-9d0a-c95d37824d03",
+        "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+        "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+        "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+        "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+        "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+        "e8decfed-0183-4495-afd0-53b8113873a7",
+        "f7ab4e4a-0b9f-47f9-9651-ec9347bad975"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-018",
+      "source_record_id": "ULTRA-CAND-018",
+      "target_actual_uuid": "edd933a4-ea8d-4cb6-abc3-b4cf479c95d4",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-130-76, бортовой грузовик, голубой",
+        "display_name_ru": "ЗИЛ-130-76, бортовой грузовик, голубой",
+        "display_name_en": "ZIL-130-76 flatbed truck, light blue",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-130-76, бортовой грузовик, голубой. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-130-76 flatbed truck, light blue. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130-76",
+        "colour_name": "голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "BODY_EQUIPMENT_REVIEW_NO_APPROVED_REUSE",
+      "reason": "ROOT rejected issue05 central two-pane windscreen against continuous target glass; alternate52 deferred because standard13076 versus130G long wheelbase/platform equivalence is unproven.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-018-PHOTO01.native",
+          "sha256": "c4af09c34f4b1829b6fd5110f10f627e96ab6227d7c70023d6fbcfcea3432291",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t002-zil-130-76-bortovoy-novaya-reshetka-goluboy",
+          "source_html_sha256": "69745a2ec00f7446113b3e1f8274203d09163672fdc31540bdc052b914a3f130",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-018-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-018-PHOTO04.native",
+          "sha256": "a02a85f8cb74bedb6b30544d3c44907ebec072e845f7da0a71ecdd85334556bc",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t002-zil-130-76-bortovoy-novaya-reshetka-goluboy",
+          "source_html_sha256": "69745a2ec00f7446113b3e1f8274203d09163672fdc31540bdc052b914a3f130",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-018-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+        "2a225f56-d503-4d01-9d0a-c95d37824d03",
+        "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+        "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+        "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+        "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+        "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+        "e8decfed-0183-4495-afd0-53b8113873a7",
+        "f7ab4e4a-0b9f-47f9-9651-ec9347bad975"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-019",
+      "source_record_id": "ULTRA-CAND-019",
+      "target_actual_uuid": "6c2aec26-249e-4358-8ee5-83d0ff0eb18b",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЗИЛ-130-76, бортовой грузовик, защитный зелёный",
+        "display_name_ru": "ЗИЛ-130-76, бортовой грузовик, защитный зелёный",
+        "display_name_en": "ZIL-130-76 flatbed truck, olive green",
+        "description_ru": "Коллекционная модель Ultra Models: ЗИЛ-130-76, бортовой грузовик, защитный зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: ZIL-130-76 flatbed truck, olive green. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-130-76",
+        "colour_name": "защитный зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "BODY_EQUIPMENT_REVIEW_NO_APPROVED_REUSE",
+      "reason": "ROOT rejected issue05 central two-pane windscreen against continuous target glass; alternate52 deferred because standard13076 versus130G long wheelbase/platform equivalence is unproven.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-019-PHOTO01.native",
+          "sha256": "cc500084046b5da6850af3ffff56185b267673d9d49d543eb78e88a076d4606a",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t002g-zil-130-76-bortovoy-novaya-reshetka-zaschitnyy-zelenyy",
+          "source_html_sha256": "256be3c1897ca845f07fd63d48225a2f395e2c9dc18b85085b0f3a43cf5b313c",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-019-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-019-PHOTO07.native",
+          "sha256": "c7ce97dda6b12359a07c6ebff6e195d3927869b20323951aca0d217d503dc8bd",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-t002g-zil-130-76-bortovoy-novaya-reshetka-zaschitnyy-zelenyy",
+          "source_html_sha256": "256be3c1897ca845f07fd63d48225a2f395e2c9dc18b85085b0f3a43cf5b313c",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-019-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [
+        "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+        "2a225f56-d503-4d01-9d0a-c95d37824d03",
+        "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+        "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+        "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+        "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+        "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+        "e8decfed-0183-4495-afd0-53b8113873a7",
+        "f7ab4e4a-0b9f-47f9-9651-ec9347bad975"
+      ],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-020",
+      "source_record_id": "ULTRA-CAND-020",
+      "target_actual_uuid": "57f7f471-71bf-4ba0-9f4e-a2b5fa855550",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695, пригородный автобус, синий/серый",
+        "display_name_ru": "ЛАЗ-695, пригородный автобус, синий/серый",
+        "display_name_en": "LAZ-695 suburban bus, blue/grey",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695, пригородный автобус, синий/серый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695 suburban bus, blue/grey. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695",
+        "colour_name": "синий/серый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-020-PHOTO01.native",
+          "sha256": "e9557f23cf65370e986f158556d28c2f3ac1d873bbde4e63d2fa52e19fefce80",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b001-laz-695-prigorodnyy-1956-siniy-seryy",
+          "source_html_sha256": "e5340b733df546c6cf73754f0805eb9e3de2750b14264d7d60ee2096e42c2532",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-020-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-020-PHOTO07.native",
+          "sha256": "ce1de57d9ce0aa58b5ec546311dea1bccc9a44355dabdf77dd5e1c93d91decbb",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b001-laz-695-prigorodnyy-1956-siniy-seryy",
+          "source_html_sha256": "e5340b733df546c6cf73754f0805eb9e3de2750b14264d7d60ee2096e42c2532",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-020-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-021",
+      "source_record_id": "ULTRA-CAND-021",
+      "target_actual_uuid": "727a67c7-9640-441f-b1b3-e32cb9c143eb",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695, пригородный автобус «Опытный», красный/бежевый",
+        "display_name_ru": "ЛАЗ-695, пригородный автобус «Опытный», красный/бежевый",
+        "display_name_en": "LAZ-695 Opytny suburban bus, red/beige",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695, пригородный автобус «Опытный», красный/бежевый. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695 Opytny suburban bus, red/beige. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695",
+        "colour_name": "красный/бежевый",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-021-PHOTO01.native",
+          "sha256": "74e5d1a3b368e73575499d6adad9a13efd92941702fd66dd087807e0cdf2f28a",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b001r-laz-695-prigorodnyy-opytnyy-1956-krasno-bezhevyy",
+          "source_html_sha256": "3d19369db4a3b120dd97dfde60c5196cdb748cfe4fdfbbd48e27ef3606564337",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-021-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-021-PHOTO07.native",
+          "sha256": "6b3339c2610843a1b505e1979d9a23270fd60fc0bc0157c8158b0f9742832ab7",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b001r-laz-695-prigorodnyy-opytnyy-1956-krasno-bezhevyy",
+          "source_html_sha256": "3d19369db4a3b120dd97dfde60c5196cdb748cfe4fdfbbd48e27ef3606564337",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-021-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-022",
+      "source_record_id": "ULTRA-CAND-022",
+      "target_actual_uuid": "c878b7ec-ebf8-487e-a1ba-5175f5ea961a",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695, городской автобус, тёмно-зелёный",
+        "display_name_ru": "ЛАЗ-695, городской автобус, тёмно-зелёный",
+        "display_name_en": "LAZ-695 city bus, dark green",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695, городской автобус, тёмно-зелёный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695 city bus, dark green. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695",
+        "colour_name": "тёмно-зелёный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-022-PHOTO01.native",
+          "sha256": "883d2d50121a89af40fd9c220025eaa07239e4179a32521731aa4ad95bf16d16",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b002-laz-695-gorodskoy-avtobus-1956-temno-zelenyy",
+          "source_html_sha256": "d0dcd05b603b8f81cba03a474121a09e6c0c8aa61a6f2214111141e3ec4043c9",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-022-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-022-PHOTO07.native",
+          "sha256": "7d68ae4859b6dd2798c1a93db7d9f43d4ed01ba9128b0c319caf84db25df948b",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b002-laz-695-gorodskoy-avtobus-1956-temno-zelenyy",
+          "source_html_sha256": "d0dcd05b603b8f81cba03a474121a09e6c0c8aa61a6f2214111141e3ec4043c9",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-022-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-023",
+      "source_record_id": "ULTRA-CAND-023",
+      "target_actual_uuid": "1a06ae30-0886-4bff-afc6-39f60f0f02f7",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695, городской автобус «Фестивальный», красный",
+        "display_name_ru": "ЛАЗ-695, городской автобус «Фестивальный», красный",
+        "display_name_en": "LAZ-695 Festivalny city bus, red",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695, городской автобус «Фестивальный», красный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695 Festivalny city bus, red. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695",
+        "colour_name": "красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-023-PHOTO01.native",
+          "sha256": "c61ef20e1da14472622ccaf0b6897b256be1fc212a701fa67611d78748560f74",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b002r-laz-695-gorodskoy-festivalnyy-krasnyy",
+          "source_html_sha256": "f1d0cbc2d92db019b64e2558b6e3790dd4483ef25f6256f7e16df27a2994ad6b",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-023-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-023-PHOTO07.native",
+          "sha256": "4176cc4950c5159943e595bd677fe80a99e54080922f6680eba4e56ba2111d04",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b002r-laz-695-gorodskoy-festivalnyy-krasnyy",
+          "source_html_sha256": "f1d0cbc2d92db019b64e2558b6e3790dd4483ef25f6256f7e16df27a2994ad6b",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-023-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-024",
+      "source_record_id": "ULTRA-CAND-024",
+      "target_actual_uuid": "18a6074d-2427-4497-9ec6-df0936be38f9",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695Б, туристический автобус «Стрела», белый/синий",
+        "display_name_ru": "ЛАЗ-695Б, туристический автобус «Стрела», белый/синий",
+        "display_name_en": "LAZ-695B Strela touring bus, white/blue",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695Б, туристический автобус «Стрела», белый/синий. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695B Strela touring bus, white/blue. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695B",
+        "colour_name": "белый/синий",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-024-PHOTO01.native",
+          "sha256": "b8d3b7372c2de75753e21136ab00043ff3157b66e2e83d86c7199e4422ce29ef",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b003-laz-695b-turisticheskiy-strela-1958-belyy-siniy",
+          "source_html_sha256": "3f0bd2437eac506386f9795fea53509cbf1db89abe642da8f4e87bb8979b74e8",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-024-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-024-PHOTO07.native",
+          "sha256": "291eb83fd556c28f2c48ca9a13dd756bd08b9be0eb5f5e4bd4c7497c1e036fd3",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b003-laz-695b-turisticheskiy-strela-1958-belyy-siniy",
+          "source_html_sha256": "3f0bd2437eac506386f9795fea53509cbf1db89abe642da8f4e87bb8979b74e8",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-024-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-025",
+      "source_record_id": "ULTRA-CAND-025",
+      "target_actual_uuid": "9c9c2324-42d6-45a4-bef8-754e63d69e4d",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695Б, туристический автобус «Комета», белый/голубой",
+        "display_name_ru": "ЛАЗ-695Б, туристический автобус «Комета», белый/голубой",
+        "display_name_en": "LAZ-695B Kometa touring bus, white/light blue",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695Б, туристический автобус «Комета», белый/голубой. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695B Kometa touring bus, white/light blue. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695B",
+        "colour_name": "белый/голубой",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-025-PHOTO01.native",
+          "sha256": "12a1e399c7f79d004055c985d08034c510bec729f040e7c2a5a4c97c44d99aa6",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b003c-laz-695b-turisticheskiy-kometa-1958-belyy-goluboy",
+          "source_html_sha256": "120b8b625e5f87108b27621098dd2ec44fa201684282e98d5def440c99631841",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-025-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-025-PHOTO07.native",
+          "sha256": "0c705bba6d4ed5ff7c1b951f2530d892ced09e42600d66c3902d91ac6e4c0a4b",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b003c-laz-695b-turisticheskiy-kometa-1958-belyy-goluboy",
+          "source_html_sha256": "120b8b625e5f87108b27621098dd2ec44fa201684282e98d5def440c99631841",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-025-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-026",
+      "source_record_id": "ULTRA-CAND-026",
+      "target_actual_uuid": "bba1b107-31d4-48ff-8c05-8dc8c432d984",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695Б, городской автобус, бежевый/красный",
+        "display_name_ru": "ЛАЗ-695Б, городской автобус, бежевый/красный",
+        "display_name_en": "LAZ-695B city bus, beige/red",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695Б, городской автобус, бежевый/красный. Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695B city bus, beige/red. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695B",
+        "colour_name": "бежевый/красный",
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "hold-research/ULTRA-CAND-026-UNOMAG-PHOTO01.native",
+          "sha256": "4637577c65454164bd800b4bff378a949a54229714c9f14f1f7562e16126498b",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b004-laz-695b-gorodskoy-1956-bezhevyy-krasnyy",
+          "source_HTML_SHA256": "63b7775a479cf1b56009e049f2148cd5c14dc301407efd027ba565234f27767e",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-026-UNOMAG-PHOTO07.native",
+          "sha256": "f862035b3803f5ede0263c365460285ad2506bbf6fbc22f9a85b64a89c99df77",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b004-laz-695b-gorodskoy-1956-bezhevyy-krasnyy",
+          "source_HTML_SHA256": "63b7775a479cf1b56009e049f2148cd5c14dc301407efd027ba565234f27767e",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "hold-research/ULTRA-CAND-026-MODELCAR_P2-PHOTO01.native",
+          "sha256": "e1c9d075ac1091ce2b5fcd48eecde9ceaa9cf4f63c0370392d66f2ae18458963",
+          "dimensions": [
+            170,
+            113
+          ],
+          "source_product_url": "https://model-car.ru/catalog/builders/ultra_models/laz_695b_gorodskoy/",
+          "source_HTML_SHA256": "50302b2bff8ec1653ed3329c8bd10c9d08238371abefb95331815e3c2567ebc5",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "ULTRA-CAND-027",
+      "source_record_id": "ULTRA-CAND-027",
+      "target_actual_uuid": "256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c",
+      "fields": {
+        "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+        "name": "Ultra Models — ЛАЗ-695Б, городской автобус «Ультрамарин»",
+        "display_name_ru": "ЛАЗ-695Б, городской автобус «Ультрамарин»",
+        "display_name_en": "LAZ-695B Ultramarin city bus",
+        "description_ru": "Коллекционная модель Ultra Models: ЛАЗ-695Б, городской автобус «Ультрамарин». Номинальный масштаб 1:43.",
+        "description_en": "Ultra Models collectible model: LAZ-695B Ultramarin city bus. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LAZ-695B",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "NO_APPROVED_CURRENT_NATIVE",
+      "reason": "Current catalogue family rows lack a primary image matching this prototype/body. Other related chassis/name hits are not qualified image donors; finite metadata/native pass only.",
+      "selected_factual_photos": [
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-027-PHOTO01.native",
+          "sha256": "4ebc068abb201e1a9a277b9e31ed811fc67458b87eb4bf47dac50df41ce538fa",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b004b-laz-695b-gorodskoy-ultramarin-1956-zeleno-seryy",
+          "source_html_sha256": "0d011c3c973f085025b1104269a859a98d8953664fd6d41a57628d47b2236bff",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-027-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        },
+        {
+          "path": "normal-source-facts-only/ULTRA-CAND-027-PHOTO07.native",
+          "sha256": "c1f581d6ff17d1c1b18bf68e5ddac11cd184443392c5cfb8cfa1444757853f71",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "source_product_url": "https://unomag.ru/um43-b004b-laz-695b-gorodskoy-ultramarin-1956-zeleno-seryy",
+          "source_html_sha256": "0d011c3c973f085025b1104269a859a98d8953664fd6d41a57628d47b2236bff",
+          "source_html_path": "normal-source-facts-only/ULTRA-CAND-027-product.html",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_NOT_GENERATOR_INPUT"
+        }
+      ],
+      "potential_current_family_source_ids": [],
+      "approved_existing_media": false,
+      "new_generation_allowed": false
+    }
+  ],
+  "limits": [
+    "Finite whole3365 name/prototype/alias projections and relevant already-retained source pool; no all1362-image pairwise visual claim.",
+    "19 related current source records:14 exact retainedPNG records/12 SHA;5 relatedYaA originals not in bounded prior trace pool, not pursued without demonstrated fit. This is not14 visual approvals.",
+    "ROOT adopted no existing image bindings. No old image repair, transformation, WebP conversion, third-party pixel upload or generation.",
+    "Colour/weathering waiver does not waive body/glazing/front/axles/canvas/equipment differences. Future slots are not proven minimum masters or generator-call counts."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-28T03:06:07.271155+00:00",
+  "source_archive": "ULTRA_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+  "archive_bytes": 55342,
+  "archive_sha256": "99d8b43c72fd84ec52943b8e3fb4fe900e161a8c44cebbd127100f123163f2e5",
+  "members": [
+    {
+      "path": "CODEX_TASK.md",
+      "bytes": 3260,
+      "sha256": "f84d02c16953338be88668a55319403e7dd3e7808d2def59048cfba6c45cf011"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3684,
+      "sha256": "1774379eb5edb4860be8513d69742b87e5d96d397e3b2cbd2add8e7576f08566"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 1797,
+      "sha256": "21a17ead482d51ed186499fca5222df738129a2529a1c04e1ff58668a4504635"
+    },
+    {
+      "path": "SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1743,
+      "sha256": "6fca4af166ef3ba295657f1f3356b6c05fae8f200958ae1301f37bde939bf17b"
+    },
+    {
+      "path": "ULTRA_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx",
+      "bytes": 28490,
+      "sha256": "a2d217b4b166a141a6a5ecb0c19a53c6ff8b789a0df79b2085095ec58149fa0d"
+    },
+    {
+      "path": "VALIDATE_DATASET.py",
+      "bytes": 2151,
+      "sha256": "a4a4b0e36e1d7a514848ec2d3b54d0c04c337a7eba1c0c4b8d6a34311b347e1c"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "bytes": 1502,
+      "sha256": "5c636cadd8950d4ba2c51d70abfdfbcd6d57239c4937baf552b3cc9f4df4e43a"
+    },
+    {
+      "path": "schema_notes.json",
+      "bytes": 758,
+      "sha256": "da7b2fc2fde15f3d1e141101a89e71e7b5ae5dccd254a57a553b2114bfef6a9c"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 3004,
+      "sha256": "998b078d16b4662a0cbcc00ef86566a38e3ea6cb35829a565650abb19a6f741c"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 468,
+      "sha256": "f88c43ddf0369e0bdbba51510f7e95416dca9e5702c6fba21c3ddca14b22a369"
+    },
+    {
+      "path": "ultra_candidates.csv",
+      "bytes": 12304,
+      "sha256": "bcde3cecc87dc217e35adcec54215ae6291fa6ffeb58a08e0f4b4c311545be38"
+    },
+    {
+      "path": "ultra_candidates.jsonl",
+      "bytes": 27120,
+      "sha256": "62f5c0413334c389df8a916276533dc9ba4294dc4eda7c668780cc2ecf929fb1"
+    },
+    {
+      "path": "ultra_cross_brand_policy.csv",
+      "bytes": 1698,
+      "sha256": "4d9dc092eec86fb4d98e217b6df4421afd000e0e50e334d2924bfbd88a8644d5"
+    },
+    {
+      "path": "ultra_hold_and_review_queue.csv",
+      "bytes": 2386,
+      "sha256": "4f5686585b2d284efcb843f3a2c6f60404054af094e5c5e8393f579ef25d8091"
+    },
+    {
+      "path": "ultra_hold_candidates.csv",
+      "bytes": 1347,
+      "sha256": "57811535b78689da449e5682027c0f504b00f7c581bfeb64e43c02d31eecfaae"
+    },
+    {
+      "path": "ultra_merchant_code_aliases.csv",
+      "bytes": 5945,
+      "sha256": "a57acebf807710af1d8f6adceb8716dc81992da24677b6e76a5eb605f1ab8359"
+    },
+    {
+      "path": "ultra_observations.csv",
+      "bytes": 32055,
+      "sha256": "ba0f02f18e8456488d8797a4c1f022ac352a0d584d19b2fbea9d711c19767f8f"
+    },
+    {
+      "path": "ultra_observations.jsonl",
+      "bytes": 61849,
+      "sha256": "29764af5e55bdbae1d6f289297b283d22b9134b7ddf1916584ddd22a425d4ceb"
+    },
+    {
+      "path": "ultra_review_candidates.csv",
+      "bytes": 11374,
+      "sha256": "89259ac9abfeca9f8fdc0a1527764e8a02c181738fc8dff18409b6d0dc36deb5"
+    },
+    {
+      "path": "ultra_source_coverage.csv",
+      "bytes": 961,
+      "sha256": "bb80dea10b5f1c73f245cfcc9b3efd94742a93601c15d38b5f0d1a6312d236f2"
+    },
+    {
+      "path": "ultra_variant_crosslinks.csv",
+      "bytes": 1908,
+      "sha256": "82c713f088b158ce4d7108d129542d14ccf9fbd31782af5b6d9837ea01e3e8a9"
+    }
+  ],
+  "source_code_executed": false,
+  "production_mutations": false,
+  "stage": "research_input_not_production_authority"
+}

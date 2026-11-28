@@ -1,0 +1,34 @@
+{
+  "schema": "ULTRA_ROOT_REMAINING_NATIVE_PROPOSALS_REVIEW_V1",
+  "at_utc": "2026-11-28T03:19:26.220186+00:00",
+  "root_FULL_viewed": true,
+  "decisions": [
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-018",
+        "ULTRA-CAND-019"
+      ],
+      "native_sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+      "native_file_basename": "52-master-v1.png",
+      "decision": "DEFER_ALTERNATE_130G_WHEELBASE_BED_MATCH_UNPROVEN",
+      "reason": "Already-published donor is labelled ZIL-130G, has conspicuously long flatbed/chassis proportions; standard target 130-76 wheelbase/bed equivalence is not established. Alternative glass/reflection interpretation does not establish complete body match. No exact wheelbase measurement claimed."
+    },
+    {
+      "candidate_ids": [
+        "ULTRA-CAND-011"
+      ],
+      "native_SHA256s": [
+        "c4fc0f971e9fc28ce2b0e59e07d21503cafae4a10f9697feab83e04951fd86e7",
+        "6dc9f08294312dfbd3c043887a4e544b002b33e5939c393517fa6bf3fc683d6b"
+      ],
+      "native_file_basenames": [
+        "NAP-H2802T-v1.png",
+        "NAP-H2801T-v1.png"
+      ],
+      "decision": "DEFER_YAG10D_CAB_ROOF_CANVAS_PROFILE_AND_EQUIPMENT",
+      "reason": "Actual YaG-10D has projecting cab visor and a low broad canvas profile. Closest retained YaG-10 natives have flat/weak cab edge and a taller rounded canvas presentation; under-body spare depiction and exact diesel-hood/body compatibility remain unresolved. Ordinary colour waiver alone does not validate the configuration."
+    }
+  ],
+  "new_generation_allowed": false,
+  "production_mutations": false
+}

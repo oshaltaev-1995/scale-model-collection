@@ -1,0 +1,206 @@
+{
+  "schema": "ULTRA_MODELS_OFFLINE_ACTUAL_SOURCE_SYNTHETIC_TRANSPORT_REVIEW_V1",
+  "status": "PASS_OFFLINE_ACTUAL_SOURCE_SYNTHETIC_PUBLICATION_ONLY",
+  "at_utc": "2026-11-28T03:30:20.543445+00:00",
+  "tests_passed": 34,
+  "tests": [
+    {
+      "name": "actual27x19 exactly two independently pinned proposals no root deltas",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "actual27 sources to27 approved cards exact source relation accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "missing slash-code source row rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "held source still creating card rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved article_number rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved release_date rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved series_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved brand_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved manufacturer_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "explicitly synthetic complete27 Owner19 accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "absent Owner rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "changed Owner hash rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "partial actual UUID roster rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate target UUID rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "generation rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "explicit zero media accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "extra zero-scope adoption rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unbound framework entrypoint refuses HTTP",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full actual27-source pipeline mock zero media reaches final PASS",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full actual27-source pipeline mock N1 reaches PASS with real WebP decoding and native rehash",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full pipeline rejects missing Owner",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects changed pinned source",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full pipeline rejects changed reviewed framework code",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full pipeline rejects changed runtime digest at terminal guard",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full pipeline rejects wrong new public UUID",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects old public timestamp changed",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects old series ownership changed",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects partial nonzero media",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects wrong JIT gallery media UUID",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full pipeline rejects decoded detail body wrong dimensions",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects native Owner proof witness false",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects native Owner proof draft",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full pipeline rejects unknown native proof kind",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "actual final frozen inputs Owner and current0orN natives accepted without HTTP",
+      "status": "PASS_ACCEPTED"
+    }
+  ],
+  "framework_sha256": "c80674980e809d97ff33a6c5ab4f420d81b7a2ef8d71bf2e98de165f0228dfef",
+  "capture_adapter_sha256": "9cc28c46fb38156c3d7a5aa5bb91c0a7bc37c007c46c7d36a1d60b031415ab63",
+  "test_helper_sha256": "d9027759fbeb8190b8570f7bc8745169eb1905d39054a9107e15c40ea3ea0f97",
+  "actual_sealed_fields_sha256": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+  "source_disposition_sha256": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+  "baseline_sha256": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+  "proposal_comparison": {
+    "cards": 27,
+    "fields_per_card": 19,
+    "exact_source_proposal_pins": {
+      "normal25-field-review-proposal.json": "e45b6e4ed7d4c17fe3ed8dec43cacdc5958f3b573ad762d0e81aef6ff7af7cb6",
+      "held2-field-review-proposal.json": "b61728a12df01fa802e381e261f3421e737efed7e5b296d8e4548ea250ff4f46"
+    },
+    "root_common_template_deltas": []
+  },
+  "actual_source_scope": {
+    "source_groups": 27,
+    "CREATE_source_groups": 27,
+    "derived_cards": 27,
+    "HOLD_source_groups": 0,
+    "public_article_count": 0
+  },
+  "synthetic_owner_projection_sha256": "a5e6b497bf18781e71b1fc3577d0ca839b5650fbde7f187a943eb1325b4f8414",
+  "final_actual_inputs_bound": true,
+  "actual_final_inputs": {
+    "ledger_sha256": "5eb5d900e5f14a5a74a95e62ab034c66f3ef25b5fb4813faf2f126f63634ff9e",
+    "owner19_projection_sha256": "3bce0a4831d0c2fdfce19def0e33b4ceaf0480c2aedacbfb032adadaa8869478",
+    "cards": 27,
+    "media_bindings": 0,
+    "unique_native_originals": 0,
+    "gaps": 27
+  },
+  "fixture_limits": "Actual27 sealed fields/source27/old3365baseline and21 original files; synthetic27 UUID/Owner/frozenledger/publicJSON responses. Actual reviewed paging/projections/WebP decoder run against mock bytes; synthetic transparent logo expectedbody and synthetic opaque solidPNG native are confined to deleted tempdirs, not real model assets or original witnesses. No actual final Owner/publication/NET claim in default mode. Optional --require-actual-inputs validates root real frozen0orN scope only after actual proofs exist.",
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

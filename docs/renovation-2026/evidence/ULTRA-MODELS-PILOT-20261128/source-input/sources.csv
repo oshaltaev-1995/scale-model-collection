@@ -1,0 +1,14 @@
+﻿source_id,organisation,url,capture_method,scope,limitations,date_checked
+UNOMAG,UnoMag,https://unomag.ru/ultra_models,SEARCH_INDEX_FULL_LIST,29 listings (27 ordinary products + 2 marked used); source page open returned cache miss,Public retailer inventory; not original manufacturer packaging,2026-11-22
+MODELCAR_P1,Model-Car (page 1),https://model-car.ru/catalog/builders/ultra_models/,OPEN_FULL_PAGE,Catalog page 1; visible product entries and discount prefixes,Store prefixes uz- and -X1 need review,2026-11-22
+MODELCAR_P2,Model-Car (page 2),https://model-car.ru/catalog/builders/ultra_models/?PAGEN_1=2,OPEN_FULL_PAGE,Catalog page 2; visible standard articles and retailer codes,Store-specific entries mixed with regular releases,2026-11-22
+BECHET,Бечет,https://bechet.su/ultra_models_ultra_models/,SEARCH_INDEX_PARTIAL,UM43 article variants with dashes; several releases shown,Abbreviations from seller are search aliases only,2026-11-22
+RIT_MMZ3,Ritmonexx MMZ-4502,https://ritmonexx.ru/product/mmz-4502-93-goluboyseryy-28574,OPEN_SEARCH_PAGE,Archive product with code UM43-A003,"Archive product page, not original packaging",2026-11-22
+RIT_MTB1,Ritmonexx МТБ-82Д,https://ritmonexx.ru/product/trolleybus-gorodskoy-mtb-82d-proizvodstva-tushinskogo-aviazavoda-12918,OPEN_SEARCH_PAGE,Archive product with code UM43-A2.1,Dot vs slash is disputed supplier notation,2026-11-22
+RIT_MMZLIST,Ritmonexx historical mixed catalog,https://ritmonexx.ru/catalog/kollekcionnye-modeli-410%26_sm_au_%3DiVVJQR613QTFn6bH?page=3053,SEARCH_INDEX_PARTIAL,Three MMZ codes UM43-A001/2/3 shown together,Mixed broad category page; no full brand coverage,2026-11-22
+URAL,УралИгрушка,https://uraligrushka.ru/manufacturer/ultra-models/kollektsionnye-modeli/dirAsc,SEARCH_INDEX_FULL_LIST,25 items shown incl merchant codes,Retailer uses proprietary SKUs for many Ultra entries,2026-11-22
+MM93,ММ93,https://mm93.ru/ultra-models.html,SEARCH_INDEX_FULL_LIST,21 seller listings; code ultra-mod_ prefixed,Some colour/body claims conflict with other sources,2026-11-22
+GRUZPRESS,"Грузовик Пресс, 2012",https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/,OPEN_FULL_ARTICLE,"Contemporary independent Ultra/НАП brand background, three launch LAZ versions",No SKU claims; historical context only,2026-11-22
+MESHOOK,Мешок — Ultra tags,https://meshok.net/listing?ut%5B%5D=ULTRA+Models,SEARCH_INDEX_PARTIAL,Auction listing evidence for several serial codes,Not maker authentication; user wording may be arbitrary,2026-11-22
+MODELLUX,ModelLux,https://modellux.kiev.ua/ru/brands/ultra-models,SEARCH_INDEX_PARTIAL,"8 listings, some inconsistent subtype labels",Secondary listing only,2026-11-22
+MODELCAR_PHOTOTYPE,ModelCar.ru brand overview,https://model-car.ru/catalog/builders/ultra_models/,OPEN_FULL_PAGE,Historical brand and NAП relationship described by retailer,Do not merge Ultra SKU into НАП,2026-11-22

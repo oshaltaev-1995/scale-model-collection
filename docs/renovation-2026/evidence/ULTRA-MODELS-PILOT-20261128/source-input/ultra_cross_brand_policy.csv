@@ -1,0 +1,8 @@
+﻿other_brand,relationship,policy,source_id,source_url
+Наш Автопром (НАП),HISTORICAL_BUSINESS_LINK_NOT_SAME_RELEASE,Contemporary article calls Ultra a daughter project of НАП/Феран. Treat catalog manufacturer/brand separately; no SKU merging.,GRUZPRESS,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/
+ClassicBus,PROTOTYPE_OVERLAP,"Early LAZ 695/695B versus ClassicBus LAZ-695E and other vehicles: years, glazing and ventilation vary.",GRUZPRESS,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/
+СОВА,PROTOTYPE_OVERLAP,Trolleybus and bus categories may overlap; keep independently branded editions separate.,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/
+АИСТ / SSM,PROTOTYPE_OVERLAP,"ZIL-130, MMZ-4502 and MTB-82 miniatures may resemble other manufacturers but body/livery and brand identity differ.",MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/
+НГ / ЛОМО,PROTOTYPE_OVERLAP,YAG and historical trucks should not share illustration without exact chassis/body/variant check.,UNOMAG,https://unomag.ru/ultra_models
+UM43 (запчасти и транскиты),BRAND_NAME_COLLISION,Model-Car separately lists category UM43 parts/transkits. Do not import as Ultra Models ready-made releases.,MODELCAR_P1,https://model-car.ru/catalog/builders/ultra_models/
+ICV Models,UNRELATED_BRAND,ICV separate from Ultra despite both Russian collectible brands.,GRUZPRESS,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/

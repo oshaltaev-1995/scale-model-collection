@@ -1,0 +1,455 @@
+{
+  "original_trace_sha256": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+  "current_family_source_records": 19,
+  "exact_native_records": 14,
+  "distinct_native_SHA": 12,
+  "rows": [
+    {
+      "source_item_id": "0593abc8-dc29-4c8a-acdd-5a9e740b21bb",
+      "source_media_id": "570d5c88-739c-52b9-987e-0850f52d756d",
+      "source_title": "Яа-9 бортовой, зеленая ель",
+      "status": "NO_NATIVE_IN_BOUNDED_PRIOR_TRACE_POOL",
+      "native": {},
+      "literal_proof_hashes": []
+    },
+    {
+      "source_item_id": "1ddc6fbf-74c4-4a1a-8d79-3ef2966c2813",
+      "source_media_id": "38b85888-195b-5594-a4fc-857816efec8c",
+      "source_title": "Яа-7 бортовой, красный рубин",
+      "status": "NO_NATIVE_IN_BOUNDED_PRIOR_TRACE_POOL",
+      "native": {},
+      "literal_proof_hashes": []
+    },
+    {
+      "source_item_id": "20a3ac86-4e9e-485c-b982-32f8e812c6ef",
+      "source_media_id": "6671ee3b-7299-5953-a8d5-7e9e3f12d758",
+      "source_title": "ZIL-130 — “Olympics80”",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+        "byte_size": 922304,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "b46139406dea47b1f4d90a66f7af3b18d7f137bb1c6cf89c4282cc63d6dc539c",
+          "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "8e6bf978d46b812e140a4d53a2255307600bb382b81a9c6d724f5abd4036a95a",
+          "literal_fields_sha256": "9c728df354b43f0096730e6c5d2772143996b463e4eb8cb8338c47d221602341"
+        }
+      ]
+    },
+    {
+      "source_item_id": "2a225f56-d503-4d01-9d0a-c95d37824d03",
+      "source_media_id": "4ca916e8-a4c0-5c12-ab64-0e90a66180e5",
+      "source_title": "LuMZ-890B (ZiL-130)",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "2608ca38c9c3c93882ad6ea2c004153cd2af0ea82ed7d486039fbbb8d2aa11fb",
+        "byte_size": 983558,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "93557451cc14b1bf01bf4fb3c66fafbf0c508a9d987c5d654ccfd1e44e06b289",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "313e0dfb87985a30ca0cee28e18a81fc80fb8e2c61cffbf4221ffc72e4d6f0b3",
+          "literal_fields_sha256": "406feb20daa0a29aa1c1831e83974d1ed6186ee499e551013dd4dc4a0e3aa768"
+        }
+      ]
+    },
+    {
+      "source_item_id": "2bc0c993-f1d6-49a0-9617-6805256a2e33",
+      "source_media_id": "27968c27-15de-5811-8f1b-ea80e1ad4fd7",
+      "source_title": "ZiL-130",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+        "byte_size": 922304,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "93557451cc14b1bf01bf4fb3c66fafbf0c508a9d987c5d654ccfd1e44e06b289",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "e39decd37a6f908eb96a92515acc01f4a85e396750f3e9599c490d617481a372",
+          "literal_fields_sha256": "444584cdfdd420735a57ca61a0973900712b58ec86fcfcff655b99148e2b12bd"
+        }
+      ]
+    },
+    {
+      "source_item_id": "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+      "source_media_id": "eb478174-b5d2-55cf-9564-9aabce97cc00",
+      "source_title": "ZIL-130-76 flatbed truck",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "f62a0b9ded6e052e419bb5d21225504f91ef108d1413b096c34a66f3b083016c",
+        "byte_size": 922304,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+          "proof_kind": "RETAINED_COMPLETED_OWNER_UI_ORIGINAL_SHA_WITNESS_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "31f6a05eed4e550e4c0db902dc2f5d2843fd94b7edc3fdbd8c57da234f3412ea",
+          "literal_fields_sha256": "fd074ba7035a6c93c6b8b731174f5bcd157d503258f1b896a5daa700218abf8c"
+        }
+      ]
+    },
+    {
+      "source_item_id": "46c2cde1-e36e-4764-aaee-7bb72215eed2",
+      "source_media_id": "453e3e3d-a88d-53f2-9c70-c75784f28cd6",
+      "source_title": "ЯГ-10 бортовой с тентом, оливковый темный",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "c4fc0f971e9fc28ce2b0e59e07d21503cafae4a10f9697feab83e04951fd86e7",
+        "byte_size": 1604894,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": null,
+          "pointer_string_sha256": "48275569ab67249a20ec5d2fb832f7194181346bbf1f3f9b9622354e3f82e48d",
+          "literal_fields_sha256": "853d7d55055af401e6142b1e0761b73aec79d479d2693af91a6adf60bd7da657"
+        }
+      ]
+    },
+    {
+      "source_item_id": "5a898c11-e918-453c-9aee-157d8ab6b873",
+      "source_media_id": "e723f356-ed33-5ec5-ace9-f99e5301df78",
+      "source_title": "Яа-8 бортовой, красное вино",
+      "status": "NO_NATIVE_IN_BOUNDED_PRIOR_TRACE_POOL",
+      "native": {},
+      "literal_proof_hashes": []
+    },
+    {
+      "source_item_id": "5a8e5178-1bd5-4192-8653-c44cddd69f69",
+      "source_media_id": "d663d091-591f-5679-b0c6-443fe9e14eda",
+      "source_title": "АС-161 (ЗиЛ-130)",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "a30699d64f66a780b34e69a6a18074c0ad0f0b0f0c4cb12db396b9e2cd23d3b7",
+        "byte_size": 808810,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "27abe90dd05742c188faee7fb605c497503b3bdd3950d1454a40dd492f7ef041",
+          "literal_fields_sha256": "0a175411ce6c3791e9e653ce10f1ff0fdfa125ad5313939b51bfe307f3ac65f7"
+        }
+      ]
+    },
+    {
+      "source_item_id": "6035a513-fc3a-4159-a533-a2813f7d23e7",
+      "source_media_id": "366ba5ac-a9a8-55b6-a610-71318642dd51",
+      "source_title": "ЯГ-10 бортовой, серый агат",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "4c4c5b9f4456f74a4b16ba0097333cb76cd474f1acc9710ee0b6b4174ba84ddb",
+        "byte_size": 1606171,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": null,
+          "pointer_string_sha256": "36a5ae22db4e69a14a96a02857ac345d82eb705bf7d8347ece798c0fced8fe81",
+          "literal_fields_sha256": "b8b7aa75a60ba50904aec68ba0d7ca8848dbeb1ceab7e6f009459eaeb73a8020"
+        }
+      ]
+    },
+    {
+      "source_item_id": "62e5d4ae-2490-4f92-b3cd-954d59aa59a3",
+      "source_media_id": "dd6ee213-0270-58a2-a1dc-e5be4458ae89",
+      "source_title": "ЯГ-10 бортовой, оливковый темный",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "b2947f9eb949e861a91364bd1627f4ad2246cb9d136f11691484cdab5c7f8092",
+        "byte_size": 1605000,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": null,
+          "pointer_string_sha256": "44f667608c9f49156ecf5efe6a513e5d959ca690934460dc7b8f61af585a6932",
+          "literal_fields_sha256": "7156b3af1954333b207d4a556963b4d65c21d281b854e232c50ee4bbbbca5643"
+        }
+      ]
+    },
+    {
+      "source_item_id": "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+      "source_media_id": "8a213aa2-f119-5581-9d30-389ce73e93bd",
+      "source_title": "КО-003 (ЗИЛ-130) поливомоечный",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "4c88f7ee2c794074e3a5ea3129e08b54771ec79a04dfc724d782c3ce1c3e569f",
+        "byte_size": 763839,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "f438f5245e0ffc44acbb433a22eea3d43d89c7580cfc66dcecc3cce33b026266",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "1ceaa692a86ac2e2954b0a052ce484d89f180bccbeb629b23ae847b2997d3779",
+          "literal_fields_sha256": "d5c4742381baddaead1429e63505e138e614ce391f0adc487e8494659e449e94"
+        }
+      ]
+    },
+    {
+      "source_item_id": "74d3da50-1309-4951-96db-8d3538d0725b",
+      "source_media_id": "f3056d35-dd12-5305-8caa-dcab31cb55eb",
+      "source_title": "ЯГ-10 бортовой с тентом, оливковый светлый",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "6dc9f08294312dfbd3c043887a4e544b002b33e5939c393517fa6bf3fc683d6b",
+        "byte_size": 1701688,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": null,
+          "pointer_string_sha256": "1262f43284a716b6c2009e4aa2d40cf5dcf5e55d9e4603097a4251aed9ed249d",
+          "literal_fields_sha256": "71cffd95bbca6a69ef6ed1b8f3f1113b86e0d6d1b2c87e0266f88e838c84f677"
+        }
+      ]
+    },
+    {
+      "source_item_id": "84c68a3f-a9cc-4fa5-80a3-bb454c20f6e8",
+      "source_media_id": "84c391fc-ac29-528c-b504-0473571aa191",
+      "source_title": "Яа-4 бортовой, оливковый",
+      "status": "NO_NATIVE_IN_BOUNDED_PRIOR_TRACE_POOL",
+      "native": {},
+      "literal_proof_hashes": []
+    },
+    {
+      "source_item_id": "881a9059-370d-4f54-a892-3eb21ff0bb6b",
+      "source_media_id": "8e7e4599-ac0a-53fa-a644-3bf17ffe72a5",
+      "source_title": "ZiL-130 Fire Engine AC-40 (130) 63B",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "b9bb269bae42f4328628e9b88b553619b59165107215dca3aeb652ac702a6f4d",
+        "byte_size": 1046444,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "018195b9347b848a08b0aa3021ff5616c039cddaa17701bc41d332670fe11215",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "f5c94f4a626b5406624ae36893429796e168c0bab941a31d5b9f5b7ca66d48b0",
+          "literal_fields_sha256": "4c8c0a898b4f58a6cd6affd17151310b015c15c4d134b847c9d66ef63ed0b0ec"
+        }
+      ]
+    },
+    {
+      "source_item_id": "9de3f2b8-5f49-44ea-b957-cb23cd379e1a",
+      "source_media_id": "8bd2ccf2-a16b-5205-8f7b-376f51091231",
+      "source_title": "ЯГ-10 бортовой, оливковый светлый",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "de734244d61494848fa02b34ac34206160326ec3fc17aa2bbf04dc83a5dd3cf1",
+        "byte_size": 1523757,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "proof_kind": null,
+          "pointer_string_sha256": "74f08ba5634c9e2f0d39611ed3cf845d8f72e7b8aa8859c4723f63a800a4bddc",
+          "literal_fields_sha256": "32dd0628a9273e346598d7aa860880f022ba62dc53168b018ecbfdb45035a50e"
+        }
+      ]
+    },
+    {
+      "source_item_id": "ac602f2a-4ced-4e9f-ac03-37c9156a1b55",
+      "source_media_id": "2be8fdbf-98ed-59d8-8e9d-5e6fc4e39faa",
+      "source_title": "Яа-5 бортовой, лимонный желтый",
+      "status": "NO_NATIVE_IN_BOUNDED_PRIOR_TRACE_POOL",
+      "native": {},
+      "literal_proof_hashes": []
+    },
+    {
+      "source_item_id": "e8decfed-0183-4495-afd0-53b8113873a7",
+      "source_media_id": "71aeff64-1392-5fb6-9f28-07d75e1d4809",
+      "source_title": "ПСГ-160 (ЗиЛ-130)",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "e65f8e6ac663824140a17af234d9827e73588267e6cccbb32770f276c3d9b1a9",
+        "byte_size": 774122,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "657cf2afad2e89799f67a2631cdb093e9ac596ff79c34a66c50b262241d00968",
+          "literal_fields_sha256": "7fa86bef3f713e71f059f84afd3ec56c4114cbf145330ac933ed408b5ef00c0f"
+        }
+      ]
+    },
+    {
+      "source_item_id": "f7ab4e4a-0b9f-47f9-9651-ec9347bad975",
+      "source_media_id": "d1c0d272-b35a-5ee2-be57-d7d445746fbe",
+      "source_title": "ЗиЛ-130Г",
+      "status": "EXACT_CURRENT_RETAINED_PNG_LITERAL_LINEAGE_NOT_BODY_APPROVAL",
+      "native": {
+        "sha256": "de881d28680e1e1b5f1fb333ab9adefebb0a614c8d494cedcbdcae64f0b2077a",
+        "byte_size": 759793,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "lossless": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "master_gate": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "71dbb77de7dd818856204b2cf1bfbdaca71769ddc0ae9eade388b56e02d876ab",
+          "literal_fields_sha256": "9747069cc4e610ac6b92750759e115ab89e95db10db233cb03273c6b3daf62e8"
+        }
+      ]
+    }
+  ],
+  "limits": "Literal current/historical/native identity is not physical approval. Five related YaA originals unavailable in bounded pool; no broad search, image upconversion or native pixel copying."
+}

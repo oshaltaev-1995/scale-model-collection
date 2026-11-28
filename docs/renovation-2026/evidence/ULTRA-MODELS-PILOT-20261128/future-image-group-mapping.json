@@ -1,0 +1,398 @@
+{
+  "schema": "ULTRA_FINITE27_IMAGE_AUDIT_V1",
+  "status": "FINAL_ACTUAL27_UUID_BOUND",
+  "at_utc": "2026-11-28T03:28:58.099169+00:00",
+  "input_sha256": {
+    "preflight-public-catalogue.json": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "potential-existing-donor-index.json": "145ccbdedca0455bf2891bfe0e292d9d394f10400bf022e940aa7dd4e08bf18e",
+    "existing-native-source-trace-final.json": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+    "approved-existing-image-plan.json": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+    "root-media-visual-adoptions.json": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+    "root-full-late-zil130-native-review.json": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+    "root-full-remaining-native-proposals-review.json": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+    "normal-source-facts-only/normal25-photo-index.json": "2baa7d5ff604dae1d237b3dc4c81f7fb809c0feb89e78db929e9009668e3ebcd",
+    "hold-research/held2-photo-index.json": "538f60bc945029d2a254eff2c19fa075bbde6e4115f09125df6f745f51d99dc0",
+    "hold-research/door-angle-capture.json": "33867cf8ad7632fba3e185a03f446125caa469bcde2364ec4e0d0799891699e1",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "future-image-group-audit/source-paint-pairs-review.json": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5"
+  },
+  "counts": {
+    "source_candidates": 27,
+    "sealed_cards": 27,
+    "source_HOLD_not_in_queue": 0,
+    "approved_media_targets": 0,
+    "unique_approved_originals": 0,
+    "image_gaps": 27,
+    "gap_cards_planning": 24,
+    "gap_cards_body_review": 3,
+    "future_slots": 23,
+    "future_planning_slots": 21,
+    "future_body_review_slots": 2,
+    "shared_groups": 4,
+    "actual_UUIDs_bound": 27,
+    "unbound_UUIDs": 0,
+    "metadata_family_source_records": 19,
+    "exact_native_records": 14,
+    "unique_exact_SHA": 12
+  },
+  "production_mutations": false,
+  "generation_calls": 0,
+  "groups": [
+    {
+      "future_group_id": "ULTRA-FUTURE-001",
+      "candidate_ids": [
+        "ULTRA-CAND-001",
+        "ULTRA-CAND-002"
+      ],
+      "target_actual_uuids": [
+        "6e9bab21-a3af-4861-a349-2bcb8d70471b",
+        "7703fd08-264e-4104-a59c-d9d4160985f7"
+      ],
+      "prototype_models": [
+        "NATI-A"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Independently FULL reviewed ordinary paint pair; distinct release cards retained.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-002",
+      "candidate_ids": [
+        "ULTRA-CAND-016",
+        "ULTRA-CAND-017"
+      ],
+      "target_actual_uuids": [
+        "056a343e-e72c-4160-b461-97fab9d25551",
+        "cb15a036-26dc-47fe-bac8-1a105473e4d4"
+      ],
+      "prototype_models": [
+        "ZIL-130"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Independently FULL reviewed ordinary paint pair; distinct release cards retained.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-003",
+      "candidate_ids": [
+        "ULTRA-CAND-018",
+        "ULTRA-CAND-019"
+      ],
+      "target_actual_uuids": [
+        "edd933a4-ea8d-4cb6-abc3-b4cf479c95d4",
+        "6c2aec26-249e-4358-8ee5-83d0ff0eb18b"
+      ],
+      "prototype_models": [
+        "ZIL-130-76"
+      ],
+      "planning_status": "BODY_EQUIPMENT_REVIEW",
+      "basis": "Independently FULL reviewed ordinary paint pair; distinct release cards retained.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-004",
+      "candidate_ids": [
+        "ULTRA-CAND-003",
+        "ULTRA-CAND-004"
+      ],
+      "target_actual_uuids": [
+        "6d10b306-83d8-4566-af55-aeecb677e0c9",
+        "518b7902-6a97-493b-966e-2bff9c233169"
+      ],
+      "prototype_models": [
+        "MTB-82D"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Independently FULL reviewed ordinary paint pair; distinct release cards retained.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-005",
+      "candidate_ids": [
+        "ULTRA-CAND-005"
+      ],
+      "target_actual_uuids": [
+        "152c7148-ebf2-416b-962e-9bada3f12a6f"
+      ],
+      "prototype_models": [
+        "TBU-1"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-006",
+      "candidate_ids": [
+        "ULTRA-CAND-006"
+      ],
+      "target_actual_uuids": [
+        "aa1c735e-4526-4e48-b956-b1e03d385720"
+      ],
+      "prototype_models": [
+        "YaA-2"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-007",
+      "candidate_ids": [
+        "ULTRA-CAND-007"
+      ],
+      "target_actual_uuids": [
+        "9d475e58-e228-498f-b5f1-89b8582d1c57"
+      ],
+      "prototype_models": [
+        "YaA-2"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-008",
+      "candidate_ids": [
+        "ULTRA-CAND-008"
+      ],
+      "target_actual_uuids": [
+        "6cb920ac-c414-4884-883e-fc792199b86e"
+      ],
+      "prototype_models": [
+        "YaTB-3"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-009",
+      "candidate_ids": [
+        "ULTRA-CAND-009"
+      ],
+      "target_actual_uuids": [
+        "cdba81cb-ebdf-4fe4-9f23-10a4412eb22e"
+      ],
+      "prototype_models": [
+        "YaTB-3"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-010",
+      "candidate_ids": [
+        "ULTRA-CAND-010"
+      ],
+      "target_actual_uuids": [
+        "39784eaa-8499-4810-a35b-7507e642c8cc"
+      ],
+      "prototype_models": [
+        "YaG-5D"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-011",
+      "candidate_ids": [
+        "ULTRA-CAND-011"
+      ],
+      "target_actual_uuids": [
+        "ddf9e895-82f6-4f2f-a290-60a6a51a27c4"
+      ],
+      "prototype_models": [
+        "YaG-10D NATI"
+      ],
+      "planning_status": "BODY_EQUIPMENT_REVIEW",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-012",
+      "candidate_ids": [
+        "ULTRA-CAND-012"
+      ],
+      "target_actual_uuids": [
+        "487be851-928f-4dbf-9074-cda8c88b1597"
+      ],
+      "prototype_models": [
+        "YaG-12"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-013",
+      "candidate_ids": [
+        "ULTRA-CAND-013"
+      ],
+      "target_actual_uuids": [
+        "a9a15bb4-c9db-41f3-83a3-83ae2976d905"
+      ],
+      "prototype_models": [
+        "ZIL-MMZ-4502"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-014",
+      "candidate_ids": [
+        "ULTRA-CAND-014"
+      ],
+      "target_actual_uuids": [
+        "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f"
+      ],
+      "prototype_models": [
+        "ZIL-MMZ-4502"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-015",
+      "candidate_ids": [
+        "ULTRA-CAND-015"
+      ],
+      "target_actual_uuids": [
+        "0057f8c3-dbf1-45ac-9d67-e56ea0b09934"
+      ],
+      "prototype_models": [
+        "ZIL-MMZ-4502"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-016",
+      "candidate_ids": [
+        "ULTRA-CAND-020"
+      ],
+      "target_actual_uuids": [
+        "57f7f471-71bf-4ba0-9f4e-a2b5fa855550"
+      ],
+      "prototype_models": [
+        "LAZ-695"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-017",
+      "candidate_ids": [
+        "ULTRA-CAND-021"
+      ],
+      "target_actual_uuids": [
+        "727a67c7-9640-441f-b1b3-e32cb9c143eb"
+      ],
+      "prototype_models": [
+        "LAZ-695"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-018",
+      "candidate_ids": [
+        "ULTRA-CAND-022"
+      ],
+      "target_actual_uuids": [
+        "c878b7ec-ebf8-487e-a1ba-5175f5ea961a"
+      ],
+      "prototype_models": [
+        "LAZ-695"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-019",
+      "candidate_ids": [
+        "ULTRA-CAND-023"
+      ],
+      "target_actual_uuids": [
+        "1a06ae30-0886-4bff-afc6-39f60f0f02f7"
+      ],
+      "prototype_models": [
+        "LAZ-695"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-020",
+      "candidate_ids": [
+        "ULTRA-CAND-024"
+      ],
+      "target_actual_uuids": [
+        "18a6074d-2427-4497-9ec6-df0936be38f9"
+      ],
+      "prototype_models": [
+        "LAZ-695B"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-021",
+      "candidate_ids": [
+        "ULTRA-CAND-025"
+      ],
+      "target_actual_uuids": [
+        "9c9c2324-42d6-45a4-bef8-754e63d69e4d"
+      ],
+      "prototype_models": [
+        "LAZ-695B"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-022",
+      "candidate_ids": [
+        "ULTRA-CAND-026"
+      ],
+      "target_actual_uuids": [
+        "bba1b107-31d4-48ff-8c05-8dc8c432d984"
+      ],
+      "prototype_models": [
+        "LAZ-695B"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    },
+    {
+      "future_group_id": "ULTRA-FUTURE-023",
+      "candidate_ids": [
+        "ULTRA-CAND-027"
+      ],
+      "target_actual_uuids": [
+        "256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c"
+      ],
+      "prototype_models": [
+        "LAZ-695B"
+      ],
+      "planning_status": "FUTURE_IMAGE_PLANNING",
+      "basis": "Conservative singleton; no unproven shared-body assumption.",
+      "new_generation_allowed": false
+    }
+  ],
+  "root_policy": "Ordinary paint-only sharing requires saved physical proof and root planning adoption; no release merge or generation authorization."
+}

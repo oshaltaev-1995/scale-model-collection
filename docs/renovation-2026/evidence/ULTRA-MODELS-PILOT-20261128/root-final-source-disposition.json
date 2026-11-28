@@ -1,0 +1,122 @@
+{
+  "schema": "ULTRA_MODELS_ROOT_FINAL_SOURCE27_DISPOSITION_V1",
+  "status": "SEALED_ROOT_27CREATE_SOURCES_27CARDS_ZERO_HOLD",
+  "source_rows": 27,
+  "approved_candidate_ids": [
+    "ULTRA-CAND-001",
+    "ULTRA-CAND-002",
+    "ULTRA-CAND-003",
+    "ULTRA-CAND-004",
+    "ULTRA-CAND-005",
+    "ULTRA-CAND-006",
+    "ULTRA-CAND-007",
+    "ULTRA-CAND-008",
+    "ULTRA-CAND-009",
+    "ULTRA-CAND-010",
+    "ULTRA-CAND-011",
+    "ULTRA-CAND-012",
+    "ULTRA-CAND-013",
+    "ULTRA-CAND-014",
+    "ULTRA-CAND-015",
+    "ULTRA-CAND-016",
+    "ULTRA-CAND-017",
+    "ULTRA-CAND-018",
+    "ULTRA-CAND-019",
+    "ULTRA-CAND-020",
+    "ULTRA-CAND-021",
+    "ULTRA-CAND-022",
+    "ULTRA-CAND-023",
+    "ULTRA-CAND-024",
+    "ULTRA-CAND-025",
+    "ULTRA-CAND-026",
+    "ULTRA-CAND-027"
+  ],
+  "source_to_cards": {
+    "ULTRA-CAND-001": [
+      "ULTRA-CAND-001"
+    ],
+    "ULTRA-CAND-002": [
+      "ULTRA-CAND-002"
+    ],
+    "ULTRA-CAND-003": [
+      "ULTRA-CAND-003"
+    ],
+    "ULTRA-CAND-004": [
+      "ULTRA-CAND-004"
+    ],
+    "ULTRA-CAND-005": [
+      "ULTRA-CAND-005"
+    ],
+    "ULTRA-CAND-006": [
+      "ULTRA-CAND-006"
+    ],
+    "ULTRA-CAND-007": [
+      "ULTRA-CAND-007"
+    ],
+    "ULTRA-CAND-008": [
+      "ULTRA-CAND-008"
+    ],
+    "ULTRA-CAND-009": [
+      "ULTRA-CAND-009"
+    ],
+    "ULTRA-CAND-010": [
+      "ULTRA-CAND-010"
+    ],
+    "ULTRA-CAND-011": [
+      "ULTRA-CAND-011"
+    ],
+    "ULTRA-CAND-012": [
+      "ULTRA-CAND-012"
+    ],
+    "ULTRA-CAND-013": [
+      "ULTRA-CAND-013"
+    ],
+    "ULTRA-CAND-014": [
+      "ULTRA-CAND-014"
+    ],
+    "ULTRA-CAND-015": [
+      "ULTRA-CAND-015"
+    ],
+    "ULTRA-CAND-016": [
+      "ULTRA-CAND-016"
+    ],
+    "ULTRA-CAND-017": [
+      "ULTRA-CAND-017"
+    ],
+    "ULTRA-CAND-018": [
+      "ULTRA-CAND-018"
+    ],
+    "ULTRA-CAND-019": [
+      "ULTRA-CAND-019"
+    ],
+    "ULTRA-CAND-020": [
+      "ULTRA-CAND-020"
+    ],
+    "ULTRA-CAND-021": [
+      "ULTRA-CAND-021"
+    ],
+    "ULTRA-CAND-022": [
+      "ULTRA-CAND-022"
+    ],
+    "ULTRA-CAND-023": [
+      "ULTRA-CAND-023"
+    ],
+    "ULTRA-CAND-024": [
+      "ULTRA-CAND-024"
+    ],
+    "ULTRA-CAND-025": [
+      "ULTRA-CAND-025"
+    ],
+    "ULTRA-CAND-026": [
+      "ULTRA-CAND-026"
+    ],
+    "ULTRA-CAND-027": [
+      "ULTRA-CAND-027"
+    ]
+  },
+  "no_new_card_source_ids": [],
+  "actual_HOLD_count": 0,
+  "confirmed_aliases": [],
+  "all27_explained": true,
+  "historical_entire_production_count_claimed": false
+}

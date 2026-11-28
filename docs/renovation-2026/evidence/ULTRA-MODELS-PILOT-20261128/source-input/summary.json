@@ -1,0 +1,19 @@
+{
+  "dataset": "OMA VERSTAS / Ultra Models",
+  "date": "2026-11-22",
+  "state": "RESEARCH_ONLY",
+  "candidate_article_groups": 27,
+  "review": 25,
+  "hold": 2,
+  "observations": 109,
+  "sources": 13,
+  "variant_crosslinks": 14,
+  "merchant_code_aliases": 29,
+  "conflict_flags": 14,
+  "limitations": [
+    "No direct manufacturer/box verification",
+    "Not definitive complete manufacturer catalogue",
+    "No OMA DB access",
+    "No image rights verification"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS_ACTUAL_OWNER_ALL_STATES_SEARCH_NO_TARGET",
+  "at_utc": "2026-11-28T03:08:17.800184+00:00",
+  "observations": [
+    {
+      "entity": "manufacturers",
+      "query": "Ultra",
+      "count": 0
+    },
+    {
+      "entity": "series",
+      "query": "Ultra",
+      "count": 0
+    }
+  ],
+  "ordinary_authenticated_owner_UI": true,
+  "production_mutations": false
+}

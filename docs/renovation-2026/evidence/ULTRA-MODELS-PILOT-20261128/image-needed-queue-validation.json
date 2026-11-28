@@ -1,0 +1,58 @@
+{
+  "schema": "ULTRA_FINITE27_IMAGE_AUDIT_V1",
+  "status": "PASS_FINAL_ACTUAL27_UUID_BOUND",
+  "at_utc": "2026-11-28T03:28:58.099169+00:00",
+  "input_sha256": {
+    "preflight-public-catalogue.json": "9df36176c3bc8dbd6bce3b0d97ec78dcdc2dfebc45dc03289c286ae8a3c6b92f",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "potential-existing-donor-index.json": "145ccbdedca0455bf2891bfe0e292d9d394f10400bf022e940aa7dd4e08bf18e",
+    "existing-native-source-trace-final.json": "0af759ef2707f5f727dc59c969101914054d3f401e11999a3ef9bbcc5617b8b7",
+    "approved-existing-image-plan.json": "73d9de0bfef1323648094f78412866726bf86c4d2b60690e9a2d1a92271e53ff",
+    "root-media-visual-adoptions.json": "8f700ee288498694bc108473da817138244f91cf82b50e14115c3a633fc86c18",
+    "root-full-late-zil130-native-review.json": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+    "root-full-remaining-native-proposals-review.json": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+    "normal-source-facts-only/normal25-photo-index.json": "2baa7d5ff604dae1d237b3dc4c81f7fb809c0feb89e78db929e9009668e3ebcd",
+    "hold-research/held2-photo-index.json": "538f60bc945029d2a254eff2c19fa075bbde6e4115f09125df6f745f51d99dc0",
+    "hold-research/door-angle-capture.json": "33867cf8ad7632fba3e185a03f446125caa469bcde2364ec4e0d0799891699e1",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "future-image-group-audit/source-paint-pairs-review.json": "fda55b5dc6cb191ebcc36648e600584973dfcd6feae27ce78bb17f411c03f8f5"
+  },
+  "counts": {
+    "source_candidates": 27,
+    "sealed_cards": 27,
+    "source_HOLD_not_in_queue": 0,
+    "approved_media_targets": 0,
+    "unique_approved_originals": 0,
+    "image_gaps": 27,
+    "gap_cards_planning": 24,
+    "gap_cards_body_review": 3,
+    "future_slots": 23,
+    "future_planning_slots": 21,
+    "future_body_review_slots": 2,
+    "shared_groups": 4,
+    "actual_UUIDs_bound": 27,
+    "unbound_UUIDs": 0,
+    "metadata_family_source_records": 19,
+    "exact_native_records": 14,
+    "unique_exact_SHA": 12
+  },
+  "production_mutations": false,
+  "generation_calls": 0,
+  "outputs_sha256": {
+    "existing-media-audit-final.json": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c",
+    "future-image-group-mapping.json": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd",
+    "image-needed-queue.csv": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b"
+  },
+  "checks": {
+    "exact27_sealed_and_gap_sets": true,
+    "source_hold_excluded": true,
+    "actual_UUIDs_all_bound": true,
+    "zero_approved_and_actual_media": true,
+    "all_selected_source_photos_rehashed": true,
+    "protected_YATB008_009_distinct": true,
+    "early_late130_distinct": true,
+    "generated_CSV_UTF8_LF_no_BOM": true,
+    "no_generation_authorization": true
+  }
+}

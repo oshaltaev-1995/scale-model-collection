@@ -1,0 +1,11 @@
+{
+  "schema": "ULTRA_MODELS_ROOT_FINAL_MEDIA_ADOPTIONS_V1",
+  "status": "ROOT_ADOPTED_EXPLICIT_ZERO_EXISTING_IMAGES",
+  "at_utc": "2026-11-28T03:19:26.221180+00:00",
+  "adoptions": {},
+  "rejected_first_native_review_sha256": "3938c5337b4c27e8ed52bd259bd38b387f97168566f034fb35df4f9cd28eebd8",
+  "remaining_native_review_sha256": "4325870e2b3356a1dd0c07e950e8d92ef4f4990848b7220b0eec5387faa3b091",
+  "metadata_or_provenance_not_visual_approval": true,
+  "generation_calls": 0,
+  "new_generation_allowed": false
+}

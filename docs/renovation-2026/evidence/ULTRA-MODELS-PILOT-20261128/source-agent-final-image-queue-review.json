@@ -1,0 +1,131 @@
+{
+  "schema": "ULTRA_SOURCE_AGENT_FINAL_QUEUE_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_FINAL27_ACTUAL_UUID_FIELDS_GROUPS_ZERO_MEDIA_NO_NETWORK",
+  "at_utc": "2026-11-28T03:30:45.646001+00:00",
+  "input_sha256": {
+    "existing-media-audit-final.json": "96c46eedf212c2536c23bb28e28774f20b400149365ae55738c0da65194d242c",
+    "future-image-group-mapping.json": "a6fc3de043466136eba48bac052e7ef9dcb58c447d24ae97b97041c56666d7fd",
+    "image-needed-queue.csv": "270c0aa1b29468724ddf8348626889fef6dba637c329272108492a0c2db8142b",
+    "image-needed-queue-validation.json": "a074dbe6c63300c9366955adde53c097afee6f2b2e8607b8fad2f90ec8ff0630",
+    "sealed-final-fields.json": "f78ba61e97fb56710eee230e6f7695342efeac0a7f2a052425208af8dfdbebc1",
+    "root-final-source-disposition.json": "311b7a61a8a4b05399ce4ffb076a88b3a84baccf0368dc151542a5951de70a87",
+    "owner-final-readback.json": "65391602db1a31d9e7a0923e3b36a2232a764d5e07c6fee524e993ef4cd52b0e",
+    "production-mutation-ledger.json": "5eb5d900e5f14a5a74a95e62ab034c66f3ef25b5fb4813faf2f126f63634ff9e",
+    "source27-final-factual-review.json": "c089cbf0cd4bb3fb889688b3dcd665bb094944ffa0a4ba7a4f6843975ec81321"
+  },
+  "checks_passed": 22,
+  "checks": [
+    {
+      "check": "exact final requested output pins",
+      "PASS": true
+    },
+    {
+      "check": "all27 sealed cases exactly audit queue group ledger Owner candidates",
+      "PASS": true
+    },
+    {
+      "check": "all27 actual UUIDs unique and exact ledger Owner audit queue mapping",
+      "PASS": true
+    },
+    {
+      "check": "all27by19 auditfields exactly root sealed fields",
+      "PASS": true
+    },
+    {
+      "check": "queueexacttitlesprototypesNULLarticlescolours",
+      "PASS": true
+    },
+    {
+      "check": "source27 allCREATE noHOLD orfirmalias and one-to-one",
+      "PASS": true
+    },
+    {
+      "check": "ledger no media no generation all actually published",
+      "PASS": true
+    },
+    {
+      "check": "all27exactzero-media complement and non-generationpermission",
+      "PASS": true
+    },
+    {
+      "check": "all23groups exactdisjoint27partition actualUUIDvectors",
+      "PASS": true
+    },
+    {
+      "check": "only root adopted four sharedpairs",
+      "PASS": true
+    },
+    {
+      "check": "21planning2bodyreviewslotscover011and018019",
+      "PASS": true
+    },
+    {
+      "check": "008009differentdoorbodiesprotected",
+      "PASS": true
+    },
+    {
+      "check": "earlylate130protected",
+      "PASS": true
+    },
+    {
+      "check": "006007reviewnotforcedtogether",
+      "PASS": true
+    },
+    {
+      "check": "queue futuregroup IDs statuses match each exact mapping",
+      "PASS": true
+    },
+    {
+      "check": "allselectedfactualphotoSHA freshlychecked againstsource27 and queue bindings",
+      "PASS": true
+    },
+    {
+      "check": "actualOwner all27 publishedreadback nomismatches",
+      "PASS": true
+    },
+    {
+      "check": "independently recomputedOwner19 hashmatchesallactualwitnesses",
+      "PASS": true
+    },
+    {
+      "check": "currentinputpinsallcorrect",
+      "PASS": true
+    },
+    {
+      "check": "validationoutputs andchecks allpass",
+      "PASS": true
+    },
+    {
+      "check": "summariesequalactual27zero-media23slots",
+      "PASS": true
+    },
+    {
+      "check": "UTF8LF nohomepaths in finalqueueoutputs",
+      "PASS": true
+    }
+  ],
+  "counts": {
+    "actual_cards": 27,
+    "actual_model_images": 0,
+    "gaps": 27,
+    "future_groups": 23,
+    "planning_groups": 21,
+    "body_equipment_review_groups": 2,
+    "body_review_cards": 3,
+    "shared_groups": 4,
+    "factual_photo_references_rehashed": 58,
+    "distinct_photo_paths_rehashed": 58,
+    "distinct_photo_SHA256": 58
+  },
+  "independently_recomputed_Owner19_sha256": "3bce0a4831d0c2fdfce19def0e33b4ceaf0480c2aedacbfb032adadaa8869478",
+  "limits": [
+    "Bounded exactfinal27cohort/source/fields/UUID/zero-media complement and groups only; no repeated global native visual audit.",
+    "CurrentROOTN0 scope checked, not a proof no compatible image can ever exist.",
+    "23positions are conservative future work, not minimum generator calls or generation permission.",
+    "No anonymousNETPASS claimed before parent final capture."
+  ],
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "queue_source_inputs_changed": false,
+  "generation_calls": 0
+}

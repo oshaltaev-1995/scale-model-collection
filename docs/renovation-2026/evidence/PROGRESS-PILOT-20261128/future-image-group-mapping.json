@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-11-28T05:44:53.492804+00:00",
+  "baseline_sha256": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+  "sealed_fields_sha256": "2e5d92c012a9a794bbc7d1d0615f574d6934b291496df7eb5b2f0a5ebb853d62",
+  "owner19_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "owner_readback_file_sha256": "9e8ce6f317f8238c60a9a66ab42b17a55bf9f570c3e5fd9165e9322306b53eff",
+  "root_original_physical_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+  "accepted_media_bindings": 1,
+  "actual_published_media_bindings_at_build": 1,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "schema": "PROGRESS_ACTUAL_ONE_GAP_BODY_REVIEW_GROUP_V1",
+  "status": "CONSERVATIVE_PLANNING_NO_GENERATION_AUTHORIZATION",
+  "counts": {
+    "actual_gap_cards_after_accepted1": 1,
+    "groups": 1,
+    "planning_slots": 0,
+    "body_review_slots": 1
+  },
+  "groups": [
+    {
+      "group_id": "PROGRESS-FUTURE-001",
+      "candidate_ids": [
+        "PRG-C0002"
+      ],
+      "actual_target_UUIDs": [
+        "e1edb391-5311-4e92-809a-102bfde86d4c"
+      ],
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "reason": "Actual Gamas PHOTO04 shows the REAR three-quarter (red rear lamps, engine lid and central numberplate). Front and rear-side-intake equivalence to the retained native is not established. No front-grille mismatch is asserted; root has not accepted this reuse.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    }
+  ],
+  "limits": [
+    "Source3EXISTS and5HOLD do not enter this new-card image queue.",
+    "One review slot is not a minimum image count or generator-call budget."
+  ]
+}

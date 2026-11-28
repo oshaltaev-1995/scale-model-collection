@@ -1,0 +1,58 @@
+{
+  "schema": "PROGRESS_LEAN_VERIFIER_INDEPENDENT_STATIC_REVIEW_V1",
+  "status": "PASS_ROOT_SOLE_HTTP_GATE_DELTA_AWAIT_FINAL_BINDING",
+  "at_utc": "2026-11-28T05:34:31.666884+00:00",
+  "reviewer": "codex_footprint_audit",
+  "blockers": [],
+  "input_sha256": {
+    "verify_public_result.py": "1cfbcfe6c4368e1e1365f183cff15a3575601a38914d9046104ebde2cc1e33a9",
+    "capture_and_verify_public.py": "a264234516c7c920ad57f18d98132b881f5770808597686bf3bc8f3f9d6c4266",
+    "check_provisional_schema_offline.py": "4e57a2d3b67245a3bdd5e1b2673d71fe0b0358a412b7bbafac2f4a6758442f1c",
+    "verifier-input-contract-draft.md": "b0d0ecef372ea597594067559ed4de212bd4006ce811b84c61aa452c7ee7c0ca",
+    "provisional-schema-checks.json": "6bf38a8483d18ab104dd183db4cf6b3c38c1c357b9f382766cf05d6698410b72",
+    "source10-finite-factual-review.json": "24413e9306907c05631e50dad5362753d00f28349901cf36fb6d89d4141d1823",
+    "new2-field-review-proposal-unbound.json": "5eceb07e64f96eca00244f6488e340544302b5ddea83001bf3838aaee43848d5"
+  },
+  "resolved_blocker": {
+    "initial_adapter_sha256": "9dab1c45995d97fb07cf75384ae712d0cbef8d47457b665053f90a243fdf887d",
+    "problem": "Hardcoded ICV predecessor rejects required fresh post-NG catalogue after45 NG additions.",
+    "fix": "Only prior-capture path and error label changed to completed NG; reverse-normalized bytes equal fully read initial adapter. Contract now requires completed NG predecessor."
+  },
+  "static_findings": [
+    "All57 pure-framework lines,160 adapter lines, seven-check helper and contract read in priorreview; root subsequently enabled only the HTTP gate as separately normalized below. Actualfinal localbinding still required by adapter before transport.",
+    "Final Progress baseline must match completed NG RU/EN item/series projections and exact prior capture SHA. Expected3761items/1371primary refs if NG completes4 are expectations, not claimed actual Progress capture.",
+    "Exactly newPRG-C0001/0002 self-cards; existing0003/0004/0005 retain actual SovietRemakes UUIDs and entire RU snapshot metadata, maker03b4e264… and seriese259db9a…. First exact articleН-85-МГ retained. All old RUEN item projections separately preserved.",
+    "FiveHOLD create no card/image. Existing3 are not conflated with HOLD5. Source10 rawCSV and21 source-member hash checks do not execute archive validator.",
+    "Sealed2×19 permits only makerNULL→actual delta from proposal; complete Owner19 hash rederived from final UUID map; articles/dates/years/issue/series NULL.",
+    "Only PRG-C0001 VAZ eligible for explicit0..1 accepted generated native; current sourceUUID/media, unchanged opaque1536x1024 PNG, literal historical proofs/root adoption/actualtargetOwner originalSHA required.",
+    "Olditems/series/directknownmakers/genericlisting/lookups preserved; new RUEN details/list and freshgallery/detail WebP bodies decoded with metadata checks; expectedlogo body verified. Runtime/ledger/input/native stability precedes PASS.",
+    "Seven current author guards are honestly labelled provisionalschema-only/syntheticmaker/noactualOwner/nofulltransport. Peer inspected receipt without rerun or promotion to actual proof."
+  ],
+  "limits": [
+    "No HTTP, new tests, production, Git, ledger or author-file edits by peer.",
+    "Root must finish actualmedia/frozeninput binding and runtimeSHA pins before invoking actual capture; this code-gate review is not a NET or final local-input PASS.",
+    "This static framework acceptance is not actual Progress publication, Owner, media or NET proof."
+  ],
+  "reviewed_at_utc": "2026-11-28T05:44:48.650013+00:00",
+  "prior_review": {
+    "path": "review-history/capture-adapter-independent-review-d7e386161e94f6376ae9c26f74c99114b84b4dce162e8f610ce596f496fa98e0.json",
+    "sha256": "d7e386161e94f6376ae9c26f74c99114b84b4dce162e8f610ce596f496fa98e0"
+  },
+  "helper_delta_review": {
+    "status": "PASS_STATIC_ONLY",
+    "reverse_normalized_sha256": "c7004cbcbd944a94abee535bd51f4a64749f900d8136b284d5b43f3ec66ccaaf",
+    "changes": [
+      "Negative a.main guard forces FINAL_HTTP_REVIEWED=False in-memory, finally restores saved value; cannot accidentally send HTTP after root runtime gateTrue.",
+      "Provisional receipt now also reports exact helper SHA."
+    ],
+    "no_new_peer_tests_or_HTTP": true
+  },
+  "root_gate_delta": {
+    "status": "PASS_EXACT_SINGLE_BOOLEAN_ONLY",
+    "assignment": "FINAL_HTTP_REVIEWED False→True",
+    "reverse_normalized_sha256": "cf455651bf2f151533f1ea3a0baf2b7d7c4c1e38d58d862674a886a53de114a8",
+    "runtime_sha256": "a264234516c7c920ad57f18d98132b881f5770808597686bf3bc8f3f9d6c4266",
+    "framework_and_helper_unchanged": true,
+    "tests_or_HTTP_run_by_peer": false
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "PROGRESS_PRODUCTION_MUTATION_LEDGER_V1",
+  "status": "COMPLETE_VERIFIED",
+  "publication_scope_sealed": true,
+  "at_utc": "2026-11-28T05:45:49.369650+00:00",
+  "branch": "codex/progress-pilot-20261128",
+  "manufacturer": {
+    "id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+    "name": "Прогресс (Москва)",
+    "created_normal_UI": true,
+    "create_save_clicks": 1,
+    "publish_clicks": 1,
+    "published_status_observed": true
+  },
+  "logo": {
+    "operation_id": "65a89da6-323f-424e-9f58-e02c778bf60f",
+    "logo_id": "b43efd43-b870-4698-a067-c760386f4c11",
+    "state": "succeeded",
+    "source_original_sha256": "2dbc8242257f9a78d519f956fef16222758e9854b52029bc086d5e87375ed4ab",
+    "history_version_count": 1
+  },
+  "series_created": 0,
+  "generation_calls": 0,
+  "sealed_fields_sha256": "2e5d92c012a9a794bbc7d1d0615f574d6934b291496df7eb5b2f0a5ebb853d62",
+  "root_source_disposition_sha256": "8e76e1679ed783fab1548f407a98048615090530c4388c3a9372d8358bc44bd2",
+  "published_count": 2,
+  "items": [
+    {
+      "candidate_id": "PRG-C0001",
+      "id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "PRG-C0002",
+      "id": "e1edb391-5311-4e92-809a-102bfde86d4c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    }
+  ],
+  "media": {
+    "PRG-C0001": {
+      "target_item_id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "filechooser_setFiles_calls": 1,
+      "save_and_publish_clicks": 1,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "generation_calls": 0
+    }
+  },
+  "existing_preserved": {
+    "PRG-C0003": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+    "PRG-C0004": "c491e904-6034-466a-8a98-0d04e13af8ac",
+    "PRG-C0005": "0f14f98d-3fdb-4159-81c9-6c8211a08ba1"
+  },
+  "held_source_ids": [
+    "PRG-C0006",
+    "PRG-C0007",
+    "PRG-C0008",
+    "PRG-C0009",
+    "PRG-C0010"
+  ],
+  "completed_at_utc": "2026-11-28T05:47:01.198701+00:00",
+  "final_public_verification_sha256": "105585f31cb04829b20868690937dd1a288f1be4a42b08793e0ec1126d34c7c5",
+  "frozen_ledger_sha256": "4e95f9d29dc705a16d762a845e7f391bc2b9917d77b9110713a4b385af68eb23",
+  "original_complete_ledger_sha256": "2ada9803ef26307eab68e59db6e476324640e5215b9db18b40096313ea05e7f0"
+}

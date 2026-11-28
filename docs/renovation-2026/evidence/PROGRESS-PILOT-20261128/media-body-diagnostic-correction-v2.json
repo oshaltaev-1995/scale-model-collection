@@ -1,0 +1,37 @@
+{
+  "schema": "PROGRESS_ZAZ966_REAR_VIEW_DIAGNOSTIC_CORRECTION_V2",
+  "status": "CORRECTED_UNSUPPORTED_FRONT_MISMATCH_NO_NEW_BINDING",
+  "at_utc": "2026-11-28T05:16:01.730655+00:00",
+  "original_proposal_sha256": "03518a7dd325da863b3ac2ca1dfeb4b99092f67bc1b3f7967b14be53fbcd5b30",
+  "original_proposal_preserved_unchanged": true,
+  "candidate_id": "PRG-C0002",
+  "source_photo": {
+    "path": "source-facts-only/G43P-PHOTO04.native",
+    "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+    "actual_view": "REAR_THREE_QUARTER_WITH_OPEN_SIDE_DOOR",
+    "visible_identifiers": [
+      "Red rear lamps",
+      "Rear engine lid with vent sections",
+      "Central rear number-plate relief"
+    ]
+  },
+  "withdrawn_initial_claims": [
+    "The proposed comparison of source rear vent sections with the native front grille was unsupported.",
+    "The source photo does not demonstrate a materially different front grille."
+  ],
+  "corrected_verdict": "REVIEW_INSUFFICIENT_FRONT_AND_REAR_SIDE_INTAKE_EVIDENCE",
+  "corrected_limits": [
+    "Only the rear three-quarter source photograph is available in this bounded pass.",
+    "The native was viewed from the front. These different angles do not establish front-grille or rear-side-intake equivalence.",
+    "No wrong-front diagnosis, no adoption, no transformation, generation or additional search."
+  ],
+  "other_candidate": {
+    "candidate_id": "PRG-C0001",
+    "root_message_reports_VAZ2101_physical_adoption": true,
+    "authoritative_root_adoption_file_pending": true
+  },
+  "provisional_baseline_still_not_fresh_Progress": true,
+  "HTTP_requests": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

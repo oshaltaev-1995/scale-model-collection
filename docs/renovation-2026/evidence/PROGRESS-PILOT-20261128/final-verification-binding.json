@@ -1,0 +1,25 @@
+{
+  "schema": "PROGRESS_ROOT_FINAL_VERIFICATION_BINDING_V1",
+  "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+  "baseline_sha256": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+  "previous_completed_capture_sha256": "a2af452e6fa05bc1b7b8a111291a13de606eb52a9767aa6b0f82d3d0e3425d2c",
+  "framework_sha256": "1cfbcfe6c4368e1e1365f183cff15a3575601a38914d9046104ebde2cc1e33a9",
+  "capture_adapter_sha256": "a264234516c7c920ad57f18d98132b881f5770808597686bf3bc8f3f9d6c4266",
+  "root_field_amendments": [],
+  "media_receipts": [
+    {
+      "path": "media-actual-owner-receipts.json",
+      "candidate_ids": [
+        "PRG-C0001"
+      ]
+    }
+  ],
+  "expected_counts": {
+    "cards": 2,
+    "media_bindings": 1,
+    "unique_originals": 1,
+    "gaps": 1,
+    "existing_preserved": 3,
+    "HOLD": 5
+  }
+}

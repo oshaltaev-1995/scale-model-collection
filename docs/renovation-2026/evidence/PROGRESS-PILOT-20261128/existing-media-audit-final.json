@@ -1,0 +1,287 @@
+{
+  "at_utc": "2026-11-28T05:44:53.492804+00:00",
+  "baseline_sha256": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+  "sealed_fields_sha256": "2e5d92c012a9a794bbc7d1d0615f574d6934b291496df7eb5b2f0a5ebb853d62",
+  "owner19_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "owner_readback_file_sha256": "9e8ce6f317f8238c60a9a66ab42b17a55bf9f570c3e5fd9165e9322306b53eff",
+  "root_original_physical_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+  "accepted_media_bindings": 1,
+  "actual_published_media_bindings_at_build": 1,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "schema": "PROGRESS_ACTUAL_NEW2_FINITE_EXISTING_MEDIA_AUDIT_V1",
+  "status": "OWNER_NEW2_MATCHED_ROOT_ACCEPTED1_UPLOAD_AND_PUBLIC_NET_PENDING",
+  "approved_candidate_ids": [
+    "PRG-C0001"
+  ],
+  "gap_candidate_ids": [
+    "PRG-C0002"
+  ],
+  "existing_source_candidate_ids": [
+    "PRG-C0003",
+    "PRG-C0004",
+    "PRG-C0005"
+  ],
+  "held_source_candidate_ids": [
+    "PRG-C0006",
+    "PRG-C0007",
+    "PRG-C0008",
+    "PRG-C0009",
+    "PRG-C0010"
+  ],
+  "counts": {
+    "source_groups": 10,
+    "new_actual_card_UUIDs": 2,
+    "EXISTS_preserved_outside_new_media_scope": 3,
+    "source_HOLD_outside_queue": 5,
+    "root_accepted_media_bindings": 1,
+    "distinct_accepted_original_SHA": 1,
+    "actual_published_media_bindings_at_build": 1,
+    "expected_gaps_after_accepted1": 1,
+    "fresh_public_primary_refs": 1371,
+    "closest_native_originals_FULL_viewed_in_provisional_pass": 2,
+    "accepted_current_native_originals_and_literal_proofs_revalidated": 1,
+    "source_photos_assigned_new2_rehashed": 3,
+    "future_groups": 1,
+    "future_planning_slots": 0,
+    "future_body_REVIEW_slots": 1
+  },
+  "rows": [
+    {
+      "candidate_id": "PRG-C0001",
+      "target_actual_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "public_fields": {
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "name": "Прогресс (Москва) — ВАЗ-2101 «Жигули»",
+        "display_name_ru": "ВАЗ-2101 «Жигули»",
+        "display_name_en": "VAZ-2101 Zhiguli",
+        "description_ru": "Коллекционная модель «Прогресс» (Москва): ВАЗ-2101 «Жигули». Номинальный масштаб 1:43.",
+        "description_en": "Progress (Moscow) collectible model: VAZ-2101 Zhiguli. Nominal scale 1:43.",
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2101",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "ROOT_ACCEPTED_EXISTING_NATIVE_UPLOAD_PENDING",
+      "accepted_plan": {
+        "candidate_id": "PRG-C0001",
+        "target_actual_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+        "status": "ROOT_PHYSICAL_ACCEPTED_SOURCE_CURRENT_AND_ACTUAL_TARGET_BOUND",
+        "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+        "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+        "source_original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "upload_path": {
+          "local_provenance_basename": "A9-vaz-2101-red-owner-reference-candidate-1-normalized.png",
+          "original_path_string_sha256": "63204f5191e9b88d38e77ec3ff550214c6e1f14f7cdc21e51eec485a97641887",
+          "absolute_path_omitted": true
+        },
+        "byte_size": 1377762,
+        "selected_factual_photos": [
+          {
+            "path": "source-facts-only/G43P-PHOTO01.native",
+            "sha256": "bef7c3b27f70c6640aff94e0b0dbef09edad35cfde462fc20aa975332a4ce63b",
+            "image_url": "https://www.gamas43.com/Progress/data1/images/149.jpg",
+            "source_url": "https://www.gamas43.com/Progress/Progress.html",
+            "source_HTML_path": "shared-source-live/source-01.raw",
+            "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+            "personally_FULL_viewed_by_source_agent": true,
+            "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+            "photo_ordinal": 1,
+            "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+          },
+          {
+            "path": "source-facts-only/G43P-PHOTO02.native",
+            "sha256": "66c6c202a64bc3210e1c7562024c8cc394f40d95f5360d91e5716732cba63717",
+            "image_url": "https://www.gamas43.com/Progress/data1/images/150.jpg",
+            "source_url": "https://www.gamas43.com/Progress/Progress.html",
+            "source_HTML_path": "shared-source-live/source-01.raw",
+            "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+            "personally_FULL_viewed_by_source_agent": true,
+            "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+            "photo_ordinal": 2,
+            "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+          }
+        ],
+        "FULL_native_and_all_assigned_source_photos_viewed": true,
+        "visible_compatibility": [
+          "Ordinary four-door three-box VAZ2101 sedan, two axles, round headlamps, broad rectangular grille, divided front-door glazing and separate trunk.",
+          "No roof equipment, body extension or service livery is introduced."
+        ],
+        "limits": [
+          "Paint/weathering/openable toy doors and simplified moulding are not exact miniature replication.",
+          "Only cached first/second source angles; unseen rear/interior and concealed equipment not independently established.",
+          "Native has detailed bumper overriders, mirrors and wheel/trim execution; source toy miniatures are simplified. Root must judge body/window/grille equivalence, not duplicate moulding errors."
+        ],
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "rights_basis": "generated",
+        "new_generation_allowed": false,
+        "root_adoption": true,
+        "target_manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "root_original_physical_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+        "actual_upload_authorized": true,
+        "actual_owner_upload_complete": true,
+        "actual_new_media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+        "alt_text": "Иллюстрация базового автомобиля — ВАЗ-2101 «Жигули»",
+        "source_text_ru": "Повторно использован без изменений ранее опубликованный собственный оригинал OMA. Иллюстрация базового автомобиля; цвет и мелкие особенности игрушечной отливки могут отличаться от миниатюры. Основной кузов, остекление и оборудование приняты в конкретной проверке.",
+        "source_description": "Повторно использован без изменений ранее опубликованный собственный оригинал OMA. Иллюстрация базового автомобиля; цвет и мелкие особенности игрушечной отливки могут отличаться от миниатюры. Основной кузов, остекление и оборудование приняты в конкретной проверке.",
+        "expected_current_image_count_before_upload": 0
+      },
+      "actual_media": {
+        "target_item_id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+        "media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+        "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+        "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+        "original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "filechooser_setFiles_calls": 1,
+        "save_and_publish_clicks": 1,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "generation_calls": 0
+      },
+      "current_factual_evidence": {
+        "current_collector_page_url": "https://www.gamas43.com/Progress/Progress.html",
+        "current_source_HTML_path": "shared-source-live/source-01.raw",
+        "current_source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+        "selected_factual_photos": [
+          {
+            "path": "source-facts-only/G43P-PHOTO01.native",
+            "sha256": "bef7c3b27f70c6640aff94e0b0dbef09edad35cfde462fc20aa975332a4ce63b",
+            "image_url": "https://www.gamas43.com/Progress/data1/images/149.jpg",
+            "source_url": "https://www.gamas43.com/Progress/Progress.html",
+            "source_HTML_path": "shared-source-live/source-01.raw",
+            "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+            "personally_FULL_viewed_by_source_agent": true,
+            "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+            "photo_ordinal": 1,
+            "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+          },
+          {
+            "path": "source-facts-only/G43P-PHOTO02.native",
+            "sha256": "66c6c202a64bc3210e1c7562024c8cc394f40d95f5360d91e5716732cba63717",
+            "image_url": "https://www.gamas43.com/Progress/data1/images/150.jpg",
+            "source_url": "https://www.gamas43.com/Progress/Progress.html",
+            "source_HTML_path": "shared-source-live/source-01.raw",
+            "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+            "personally_FULL_viewed_by_source_agent": true,
+            "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+            "photo_ordinal": 2,
+            "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+          }
+        ],
+        "attribution_basis": "Collector comparative source explicitly distinguishes Progress from Mercury/Saratov/ATE1; no officialfactorydocument claimed.",
+        "nominal_scale_basis": "Current collector source describes its Progress miniature catalogue as1/43, plus provided historical43registry. Not independent measurement.",
+        "factual_body_review": "Real four-door VAZ-2101 miniature in two supplied Gamas photographs; second photo shows Zhiguli carton. Current source separately attributes Progress rather than Mercury or Saratov A9. Recommend one generic original-casting release, no colour/wheel/base expansion.",
+        "factory_article_authenticated_by_this_pass": false,
+        "material_is_source_claim_not_lab_analysis": true
+      },
+      "bounded_native_body_finding": {
+        "root_reason": "Ordinary4door2101sedan/ventwindows/roundheadlamps/widegrille coherent. Simplifiedtoycasting/openabledoors/colour/finebumpermirrorwheeltrim waivedbasevehicle.",
+        "limits": [
+          "Paint/weathering/openable toy doors and simplified moulding are not exact miniature replication.",
+          "Only cached first/second source angles; unseen rear/interior and concealed equipment not independently established.",
+          "Native has detailed bumper overriders, mirrors and wheel/trim execution; source toy miniatures are simplified. Root must judge body/window/grille equivalence, not duplicate moulding errors."
+        ]
+      },
+      "future_group_id": null,
+      "future_state": null,
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "PRG-C0002",
+      "target_actual_uuid": "e1edb391-5311-4e92-809a-102bfde86d4c",
+      "public_fields": {
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "name": "Прогресс (Москва) — ЗАЗ-966 «Запорожец»",
+        "display_name_ru": "ЗАЗ-966 «Запорожец»",
+        "display_name_en": "ZAZ-966 Zaporozhets",
+        "description_ru": "Коллекционная модель «Прогресс» (Москва): ЗАЗ-966 «Запорожец». Номинальный масштаб 1:43.",
+        "description_en": "Progress (Moscow) collectible model: ZAZ-966 Zaporozhets. Nominal scale 1:43.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-966",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "status": "BODY_EQUIPMENT_REVIEW_NOT_ADOPTED",
+      "accepted_plan": null,
+      "actual_media": null,
+      "current_factual_evidence": {
+        "current_collector_page_url": "https://www.gamas43.com/Progress/Progress.html",
+        "current_source_HTML_path": "shared-source-live/source-01.raw",
+        "current_source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+        "selected_factual_photos": [
+          {
+            "path": "source-facts-only/G43P-PHOTO04.native",
+            "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+            "image_url": "https://www.gamas43.com/Progress/data1/images/102.jpg",
+            "source_url": "https://www.gamas43.com/Progress/Progress.html",
+            "source_HTML_path": "shared-source-live/source-01.raw",
+            "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+            "personally_FULL_viewed_by_source_agent": true,
+            "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+            "photo_ordinal": 4,
+            "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+          }
+        ],
+        "attribution_basis": "Collector comparative source explicitly distinguishes Progress from Mercury/Saratov/ATE1; no officialfactorydocument claimed.",
+        "nominal_scale_basis": "Current collector source describes its Progress miniature catalogue as1/43, plus provided historical43registry. Not independent measurement.",
+        "factual_body_review": "Real ZAZ-966 miniature with opening front door and distinctive Progress casting in supplied Gamas photograph; source attributes Progress and nominal1:43. No automatic ZAZ-968 second identity or twelve issue cards from technical revisions.",
+        "factory_article_authenticated_by_this_pass": false,
+        "material_is_source_claim_not_lab_analysis": true
+      },
+      "bounded_native_body_finding": {
+        "corrected_verdict": "REVIEW_INSUFFICIENT_FRONT_AND_REAR_SIDE_INTAKE_EVIDENCE",
+        "source_photo": {
+          "path": "source-facts-only/G43P-PHOTO04.native",
+          "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+          "actual_view": "REAR_THREE_QUARTER_WITH_OPEN_SIDE_DOOR",
+          "visible_identifiers": [
+            "Red rear lamps",
+            "Rear engine lid with vent sections",
+            "Central rear number-plate relief"
+          ]
+        },
+        "corrected_limits": [
+          "Only the rear three-quarter source photograph is available in this bounded pass.",
+          "The native was viewed from the front. These different angles do not establish front-grille or rear-side-intake equivalence.",
+          "No wrong-front diagnosis, no adoption, no transformation, generation or additional search."
+        ]
+      },
+      "future_group_id": "PROGRESS-FUTURE-001",
+      "future_state": "BODY_EQUIPMENT_REVIEW",
+      "new_generation_allowed": false
+    }
+  ],
+  "diagnostic_correction_sha256": "9701f451e1f9e706bc8dd3b406d94f93e5b674376071653f23b64d4be2ad4bd1",
+  "limits": [
+    "Finite two closest retained-native comparisons, not an exhaustive visual review of1371 primary images.",
+    "C2 sourcePHOTO04 is REAR; insufficient cross-angle evidence, not a proven front-grille mismatch.",
+    "Accepted1 is not upload proof; actual root Owner media witness and final anonymous capture are separate.",
+    "Source photos are factual-only, never uploaded or used as generator inputs.",
+    "No additional release/card/series/article/date/colour expansion."
+  ]
+}

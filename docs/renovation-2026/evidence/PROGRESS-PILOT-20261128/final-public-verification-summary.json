@@ -1,0 +1,377 @@
+{
+  "schema": "PROGRESS_COMPLETED_FINAL_ANONYMOUS_SCOPE_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-28T05:45:50.165801+00:00",
+  "completed_at_utc": "2026-11-28T05:46:16.058820+00:00",
+  "new_item_count": 2,
+  "new_primary_media_count": 1,
+  "unique_native_originals": 1,
+  "remaining_image_gap_candidate_ids": [
+    "PRG-C0002"
+  ],
+  "logo_checks": [
+    {
+      "locale": "en",
+      "body": {
+        "at_utc": "2026-11-28T05:46:11.825464+00:00",
+        "http_status": 200,
+        "bytes": 55170,
+        "content_type": "image/webp",
+        "sha256": "575cb9224b6ea3da68cc1faf1ef120a5374590be136de826fec141b5758d669a",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "body": {
+        "at_utc": "2026-11-28T05:46:11.731280+00:00",
+        "http_status": 200,
+        "bytes": 55170,
+        "content_type": "image/webp",
+        "sha256": "575cb9224b6ea3da68cc1faf1ef120a5374590be136de826fec141b5758d669a",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  ],
+  "detail_checks": [
+    {
+      "locale": "en",
+      "candidate_id": "PRG-C0001",
+      "item_id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:46:15.196831+00:00",
+          "http_status": 200,
+          "bytes": 48582,
+          "content_type": "image/webp",
+          "sha256": "fa33cf19dec1ecb1737973288395bf1c87b3f55beb8b2bc25691ba009a64f109",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:46:15.960080+00:00",
+          "http_status": 200,
+          "bytes": 100832,
+          "content_type": "image/webp",
+          "sha256": "b63abfb9d824a80ce3057507a59ba1a15dd871656856cc48d1f34bf5eda5013e",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:46:14.245388+00:00",
+            "http_status": 200,
+            "bytes": 2017,
+            "content_type": "application/json",
+            "sha256": "10b702c47889e65adf8eb7e02bc30a7f68a1da94ea2c26d3e2ad25020f83a594",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=714fc65d-3b48-49fd-8eb8-e01c71bcbf27&q=VAZ-2101+Zhiguli&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-28T05:46:14.534209+00:00",
+            "http_status": 200,
+            "bytes": 2017,
+            "content_type": "application/json",
+            "sha256": "ff0c468d6c312bd39782176582bce09941abd1c156359f1118de13ca38f49157",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=714fc65d-3b48-49fd-8eb8-e01c71bcbf27&q=VAZ-2101+Zhiguli&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "PRG-C0001",
+      "item_id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:46:15.198193+00:00",
+          "http_status": 200,
+          "bytes": 48582,
+          "content_type": "image/webp",
+          "sha256": "fa33cf19dec1ecb1737973288395bf1c87b3f55beb8b2bc25691ba009a64f109",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:46:15.955952+00:00",
+          "http_status": 200,
+          "bytes": 100832,
+          "content_type": "image/webp",
+          "sha256": "b63abfb9d824a80ce3057507a59ba1a15dd871656856cc48d1f34bf5eda5013e",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:46:14.263607+00:00",
+            "http_status": 200,
+            "bytes": 2199,
+            "content_type": "application/json",
+            "sha256": "12ba0d0d8e2decdc55a16dff54a487e0ce5d01b1d5b3849edc7f3b7de1cc1e42",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=714fc65d-3b48-49fd-8eb8-e01c71bcbf27&q=%D0%92%D0%90%D0%97-2101+%C2%AB%D0%96%D0%B8%D0%B3%D1%83%D0%BB%D0%B8%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-28T05:46:14.544365+00:00",
+            "http_status": 200,
+            "bytes": 2199,
+            "content_type": "application/json",
+            "sha256": "bc7ed35a929fff01937fc1d58e534d8bdd6a2a306b815077e6587ff5b4967782",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=714fc65d-3b48-49fd-8eb8-e01c71bcbf27&q=%D0%92%D0%90%D0%97-2101+%C2%AB%D0%96%D0%B8%D0%B3%D1%83%D0%BB%D0%B8%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "PRG-C0002",
+      "item_id": "e1edb391-5311-4e92-809a-102bfde86d4c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "PRG-C0002",
+      "item_id": "e1edb391-5311-4e92-809a-102bfde86d4c",
+      "image_bodies": null
+    }
+  ],
+  "JSON_successful_GET_count": 158,
+  "decoded_image_body_count": 6,
+  "transient_transport_recoveries": [],
+  "input_pins": {
+    "approved-existing-image-plan.json": "a95707163b0bee24b9c64de59fadcc81435d6bcf9c4c53f8d41edd0220d07fb1",
+    "author-source-projection-recheck.json": "a3b0bec1fa5de4eb3dcb2ffffa52299154fd6f455c296e4a483b2ae654604a5f",
+    "build-finite-source10-and-drafts.py": "fd9c4f2234754f990c5530249bd5ddca5bc0f9e231b88f7cf115bc9539967bd9",
+    "build-provisional-two-native-proposals.py": "2e9c86883f3e4e589c43a7715f016e559c0d85c40284654bd3a225ee0ff59b37",
+    "capture-adapter-independent-review.json": "d3ca12dd56f7aec2c6dc122216e5c01aa9c5f21711f114c8389b84f08d5d7ad8",
+    "capture-observed-gamas-photos.py": "e3e3e517d11c85deb74c0d3ffe873c3981cc82bc936c11ea7f346e77460bd151",
+    "capture_and_verify_public.py": "a264234516c7c920ad57f18d98132b881f5770808597686bf3bc8f3f9d6c4266",
+    "capture_public_preflight.py": "da584d3e9a42eb2d75b742d8fb28567077afa6e812197532c1bc75b42b461154",
+    "check_provisional_schema_offline.py": "4e57a2d3b67245a3bdd5e1b2673d71fe0b0358a412b7bbafac2f4a6758442f1c",
+    "existing-media-audit-final.json": "752f38b64c433568322ae1950244c6925706dbc43becff827e87e74cb5953416",
+    "existing-native-source-trace-final.json": "493ea1cfbbec0bf481982b3245b1ecc61748897f284653050541f44fe1eecf6f",
+    "existing-native-source-trace-provisional.json": "2648621ecac34da08f8d89c03e0a02f46c82a8956bd2104c4a26ada5e77579b8",
+    "final-verification-binding.json": "e043ec28c0e822f28860f623c39e740548116674d9e5f6483f4320aad1b11868",
+    "future-image-group-mapping.json": "4b0db193a93dae261039fb4b99443d06ec8b97434150c1c372bb8a51e310d6e9",
+    "image-needed-queue-validation.json": "eb864351838a455e2567989df24d6a97e59ad83d4a636bb39f74bdf0d1c0d136",
+    "image-needed-queue.csv": "207b5aed8bf3af602fd28889e71bb4a4a27b9baa9b3d4e7d5d56e26c5325de0a",
+    "independent-icv-plan2-queue86-review.json": "37219ce1cdbe82e79f694812b8152b9587f0034c142b46bfffcf10a879440371",
+    "independent-ng45-final4-gap41-review.json": "37132c2b0eb746e4765ff32ebc1d8d6770577301ca0cbf922741bcc43b1df710",
+    "input-integrity.json": "1c44a92b7542b2a6ed1618906acb45e2356e18efceaa706c80e5b05eb848154f",
+    "logo-actual-owner-activation.json": "ac655248a65d994e4eafcb0dc1d0013f1823b1a292d12fa546d3311db40184b7",
+    "logo-actual-public-ru-en.json": "881cb00afa00ffb3c4099950295c65b807346bbae09e74e7d649cd3cdd942f1c",
+    "manufacturer-plan.json": "5ca5c8ab56f7f490161077fb297bba9d244c799441062644a768011caa97802d",
+    "media-actual-owner-receipts.json": "43c63080cc376c2315ad3d7bc593d6136cd3295aec7c167eab245b6ed851848f",
+    "media-body-diagnostic-correction-v2.json": "9701f451e1f9e706bc8dd3b406d94f93e5b674376071653f23b64d4be2ad4bd1",
+    "media-body-proposals-provisional.json": "03518a7dd325da863b3ac2ca1dfeb4b99092f67bc1b3f7967b14be53fbcd5b30",
+    "new2-field-review-proposal-unbound.json": "5eceb07e64f96eca00244f6488e340544302b5ddea83001bf3838aaee43848d5",
+    "own-logos-and-names-preflight.json": "2ac027d0366857801aa19c2e926fb9826469131aeca4a41a0f31a3dc69048a82",
+    "owner-final-readback.json": "9e8ce6f317f8238c60a9a66ab42b17a55bf9f570c3e5fd9165e9322306b53eff",
+    "owner-target-preflight.json": "4ca63a640075c41d0bed600483b7d3db6bd3e3c466ae40d7b76fc18d5c0a4d89",
+    "potential-existing-donor-index-provisional.json": "1216e2a94f0d6b5bb66ba12a73c08a606102dde63460490e7d8920d7c94a2211",
+    "preflight-public-catalogue.json": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+    "preflight-summary.json": "6126cd4c3a2ddb258e54414cf0406a329876de355ac3b623b276d2fb3a6a2325",
+    "provisional-schema-checks-before-NG-predecessor.json": "73e9a5cbc7214873079ab04138800746471af18896be9c144351008158bd57d8",
+    "provisional-schema-checks-before-safe-inmemory-gate.json": "60fdc3c48779f5a9ccad117b74605af0599d31266c68d385157166b062079b03",
+    "provisional-schema-checks-initial.json": "7c04a62cc754cd579d2d51085c3ab63230625e1ec8159a1cc7fa8a42b6297614",
+    "provisional-schema-checks.json": "6bf38a8483d18ab104dd183db4cf6b3c38c1c357b9f382766cf05d6698410b72",
+    "root-final-source-disposition.json": "8e76e1679ed783fab1548f407a98048615090530c4388c3a9372d8358bc44bd2",
+    "root-media-visual-adoptions.json": "189195b38388067aa8c071e219f2cf11ad06c0977e748ddbe2ac24a2c6624ce0",
+    "root-preliminary-progress-facts.json": "71c06ef5f4cf7286b5946d81eea0ab912175a781cdddc96aaa8c3b7d71382ec6",
+    "root-provisional-one-media-physical-adoption.json": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+    "sealed-final-fields.json": "2e5d92c012a9a794bbc7d1d0615f574d6934b291496df7eb5b2f0a5ebb853d62",
+    "sealed2-fields-independent-peer-review.json": "9134fb6506c47ba972c866d9a7031d741e1fee931b9cab0fc02f80f1d7bb5599",
+    "source10-and-six-drafts-independent-peer-review.json": "b0fda9d25e0be3904597242edb47ea75fffe42b2c6ec0ef82b70b0371eb88670",
+    "source10-and-six-report-drafts-validation.json": "da4e28b0db67c1f9d1da0bc61c71786aefcc0de17e47ccc188b5577f69b61c21",
+    "source10-finite-factual-review.json": "24413e9306907c05631e50dad5362753d00f28349901cf36fb6d89d4141d1823",
+    "structural-raw-snapshot-first-reader-assumption-failure.json": "cc2d42aa05f77f1e42ee7825667ab27c24414d91eb33cce72f5413ea37ec60c2",
+    "structural-raw-snapshot.json": "cc2d42aa05f77f1e42ee7825667ab27c24414d91eb33cce72f5413ea37ec60c2",
+    "structural-validation-first-reader-assumption-failure.json": "98e48fe9ad64492618f028f103b94760eacaf9f62b754e9e02454029ce985d98",
+    "structural-validation.json": "b3a986fef05ed659958a118ef978ee0e704fab03a7e68c863d03dc020fdac5ee",
+    "verifier-input-contract-draft.md": "b0d0ecef372ea597594067559ed4de212bd4006ce811b84c61aa452c7ee7c0ca",
+    "verify_public_result.py": "1cfbcfe6c4368e1e1365f183cff15a3575601a38914d9046104ebde2cc1e33a9",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/CODEX_TASK.md": "82d4d6783b4a729ec4c55b74fb02210c3476cdd86f6313f1d1a10aa8962c7ddf",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24.xlsx": "45849d6d61dab4eff2ccaf9877e5adbea2f485baec80847edb34acf5650f4f1d",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/README.md": "8d49bc502a4656d96ff760566a75a846a98f2a78abefe64b409bfe694025ff16",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/SHA256SUMS.txt": "0f05a614051f433a5fe90e5c31a9e43ffd2182054cd4fb81e3667529c3230169",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/SOURCE_CAPTURE_METHOD.md": "e29a4fef5cac06e96e897bd486ec3c40310d95101ade1deec656941ecfea6f86",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATE_DATASET.py": "009c82a4d2ebf65a10c4ba08261d2880183cc10cbdab68cda5a21cb93e3c8b25",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATION_REPORT.md": "2a56c186b4245bb725522bef4d4b98e4948abaa7176c15c96202161aa6273a5c",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_candidates.csv": "4f2fc3ea429decfa3a64ad20aab848e4f3f489f392ae9a11dcd5774d751a963d",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_candidates.jsonl": "667d10686c6b36bb7463a35b1a326ca7ee1403ea7f5cd32d8ff7f24a142a3434",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_crossbrand_policy.csv": "23ee1a0d69464eb11de6d5819bdbd07edfc077bc0b348c1f4b30b670d93750cd",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_dvigatel_not_progress.csv": "6665e6de6c58baaf98022d40e965b761654898f2831b77cc2af7bd7b05e6aa57",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_hold_candidates.csv": "7f494f319ad54ab805bb3ad15ce516cd9966c96eeab3949f8239ad2e4f422f45",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_identifiers.csv": "ed9e34f9b79534dcfa272f43dc336793717d14c8ead8675a25a85df5d4f5ac29",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_issues.csv": "8aefc1bca2d45b180290be00a8b9a7ff049f78d6a603a5a8ee1f46f1c12961da",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_observations.csv": "b6f1b3612ea5f2cf89ec51e5e12e86059fe25f3a1ef35d7504af2b9579cf368d",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_observations.jsonl": "efe7f8846106243ed846adaf664dd384271e9f0219b279f3fba90aa502add9a1",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_review_candidates.csv": "081f1d1585c52827883f72922126aab994f35a3c80fd0eb1d2e22389ea8a9347",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_scope_separate.csv": "6b37c05f48b2d2efd3705b0d8a8c50cf31e76d11af958a77434c846cb9fe76cb",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_variant_features.csv": "52ba3ba9da01b3ce2cf2431cde7c1d31f5f9b792ccef495dc0410a54c0be39ba",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/sources.csv": "c66fed461dcc52c643785c1385eeb57b668c4e370f50f231a3b0e12c35eaf32c",
+    "research-input/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/summary.json": "f964b5c046ec99a2e12a76b3ccc57c332c9b86c4c31c3e673ce447a885185085"
+  },
+  "owner19_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "runtime_sha256": "a264234516c7c920ad57f18d98132b881f5770808597686bf3bc8f3f9d6c4266",
+  "framework_sha256": "1cfbcfe6c4368e1e1365f183cff15a3575601a38914d9046104ebde2cc1e33a9",
+  "ledger_sha256_at_capture": "4e95f9d29dc705a16d762a845e7f391bc2b9917d77b9110713a4b385af68eb23",
+  "baseline_sha256": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+  "previous_completed_capture_sha256": "a2af452e6fa05bc1b7b8a111291a13de606eb52a9767aa6b0f82d3d0e3425d2c",
+  "existing_source_to_uuid": {
+    "PRG-C0005": "0f14f98d-3fdb-4159-81c9-6c8211a08ba1",
+    "PRG-C0004": "c491e904-6034-466a-8a98-0d04e13af8ac",
+    "PRG-C0003": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59"
+  },
+  "HOLD_source_ids": [
+    "PRG-C0006",
+    "PRG-C0007",
+    "PRG-C0008",
+    "PRG-C0009",
+    "PRG-C0010"
+  ],
+  "existing_remakes_preserved_without_manufacturer_or_series_reassignment": true,
+  "old_item_count": 3761,
+  "old_items_exact_RU_EN": true,
+  "old_known_maker_count": 30,
+  "old_known_makers_exact_RU_EN": true,
+  "old_series_count": 14,
+  "old_series_exact_RU_EN": true,
+  "generic_manufacturer_listing_count": 22,
+  "generation_calls": 0,
+  "original_SHA_evidence_scope": "PINNED_ROOT_OWNER_UI_WITNESS_NOT_ANONYMOUS_ORIGINAL_DOWNLOAD",
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "is_atomic_database_snapshot": false,
+  "original_full_capture_sha256": "105585f31cb04829b20868690937dd1a288f1be4a42b08793e0ec1126d34c7c5",
+  "global_items": 3763,
+  "global_primary_refs": 1372,
+  "raw_global_census_omitted": true
+}

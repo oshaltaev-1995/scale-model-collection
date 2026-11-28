@@ -1,0 +1,23 @@
+﻿variant_id,candidate_id,maker,source_variant_number,claimed_year_range,feature_description,feature_class,promote_to_catalogue_release,source_id,source_url
+PRG-V001,PRG-C0002,Прогресс,1,1974 (trial),"Early sample, metal floor/base, rounded body geometry, smooth metal wheels; NOT serially produced",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V002,PRG-C0002,Прогресс,2,1975–1976,Reworked body tooling; metal base and smooth wheels,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V003,PRG-C0002,Прогресс,3,1976,"Decorated flat metal wheel discs, narrow higher tires",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V004,PRG-C0002,Прогресс,4,1976–1977,"Plastic base; small 1r30k price, article placement has alternate cavities",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V005,PRG-C0002,Прогресс,5,1977–1978,Simplified inner door cards and handles,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V006,PRG-C0002,Прогресс,6,1978–1979,Further door-card simplification,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V007,PRG-C0002,Прогресс,7,1979–1981,Roman numerals on internal door parts,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V008,PRG-C0002,Прогресс,8,1981–1982,"Painted plastic Primula wheels, altered rear styling, Arabic numeral on door card",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V009,PRG-C0002,Прогресс,9,1982–1983,"Return to old rear insert, rounded tail lamp surround and larger license plate",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V010,PRG-C0002,Прогресс,10,1983,Short run without 1r30k molded price,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V011,PRG-C0002,Прогресс,11,1983,"All-metal components replaced by plastic, possible alternate base",TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V012,PRG-C0002,Прогресс,12,1983–1984,Older body variant with 1r30k large text on base,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V013,PRG-C0002,Прогресс,PACK-A,before ~1981,Multicolor box with variants by ink/print quality,PACKAGING_VARIANT,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V014,PRG-C0002,Прогресс,PACK-B,~1980+,Plain/standardized colored boxes with variations of ink/text,PACKAGING_VARIANT,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V015,PRG-C0001,Прогресс,WHEEL,~1988,Later wheel types differ; reported revised drive-train base details,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V016,PRG-C0001,Прогресс,BASE-MG,unknown,Molded МГ-085-01-3480; earlier base could differ,BASE_MARKING,NO_AUTOMATIC_RELEASE,LMCCP,https://lmccforum.lviv.ua/viewtopic.php?t=320
+PRG-V017,PRG-C0003,Прогресс,BASE-OLD,1979–1981,Early АРТ. Н-85-МГ; price 2r00k,BASE_MARKING,NO_AUTOMATIC_RELEASE,DRIVER2,https://mossarincotex.forumbb.ru/viewtopic.php?id=35
+PRG-V018,PRG-C0003,Прогресс,BASE-MG,~1981–1989,МГ-085-01-4878; price changes,BASE_MARKING,NO_AUTOMATIC_RELEASE,DRIVER2,https://mossarincotex.forumbb.ru/viewtopic.php?id=35
+PRG-V019,PRG-C0003,Прогресс,WHEEL-LATE,~1993+,Single-piece plastic wheels replacing detailed spoked ones,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,G43P,https://www.gamas43.com/Progress/Progress.htm
+PRG-V020,PRG-C0004,Прогресс,WHEEL-LATE,~1993+,Black or grey one-piece wheels,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,G43P,https://www.gamas43.com/Progress/Progress.htm
+PRG-V021,PRG-C0005,Прогресс,WHEEL-LATE,~1993+,Black or grey one-piece wheels,TOOLING_FEATURE,NO_AUTOMATIC_RELEASE,G43P,https://www.gamas43.com/Progress/Progress.htm
+PRG-V022,PRG-C0006,Прогресс,TRIAL-PLASTIC,1983,"About 3 plastic experimental samples, separate from metal batch",PROTOTYPE,NO_AUTOMATIC_RELEASE,DRIVER2,https://mossarincotex.forumbb.ru/viewtopic.php?id=35

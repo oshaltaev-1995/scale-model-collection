@@ -1,0 +1,13 @@
+{
+  "state": "succeeded",
+  "target_kind": "manufacturer",
+  "target_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+  "operation_id": "65a89da6-323f-424e-9f58-e02c778bf60f",
+  "logo_id": "b43efd43-b870-4698-a067-c760386f4c11",
+  "actual_owner_original_sha_verified": true,
+  "actual_owner_original_sha256": "2dbc8242257f9a78d519f956fef16222758e9854b52029bc086d5e87375ed4ab",
+  "history_version_count": 1,
+  "filechooser_setFiles_calls": 1,
+  "save_activate_clicks": 1,
+  "ordinary_UI_terminal_observed": true
+}

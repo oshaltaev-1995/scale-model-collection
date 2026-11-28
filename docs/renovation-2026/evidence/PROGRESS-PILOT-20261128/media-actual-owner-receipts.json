@@ -1,0 +1,24 @@
+{
+  "schema": "PROGRESS_ACTUAL1_OWNER_NATIVE_WITNESS_V1",
+  "at_utc": "2026-11-28T05:44:28.117950+00:00",
+  "ordinary_owner_UI": true,
+  "rows": {
+    "PRG-C0001": {
+      "target_item_id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "state": "published",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "filechooser_setFiles_calls": 1,
+      "save_and_publish_clicks": 1,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "generation_calls": 0
+    }
+  },
+  "raw_private_DTO_saved": false
+}

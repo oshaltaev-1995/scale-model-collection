@@ -1,0 +1,91 @@
+{
+  "schema": "OWN_LOGO_AND_NAMES_PREFLIGHT_V1",
+  "status": "PASS_OWN_RU_SHARED_SOURCE_AND_EXPECTED_BODY_NO_UPLOAD",
+  "at_utc": "2026-11-28T03:47:51.071053+00:00",
+  "dictionary_sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+  "dictionary_entry": null,
+  "name_ru": "Прогресс (Москва)",
+  "name_en": "Progress (Moscow)",
+  "name_limit": "Progress(Moscow) is editorial transliteration from suppliedhistoricalfactorydataset, notdictionaryassertion. ICV/NG names from provideddictionary; NG independentTRbrand distinctfromMODIMIOmagazine.",
+  "logo_policy_ru": "Собственный предоставленный RU PNG выбран как общий asset для RU/EN; EN отдельно проверен технически, не загружен. Все предоставленные логотипы пользователь подтвердил как сгенерированные специально для OMA VERSTAS.",
+  "producer_fact_limit_ru": "Не заявлены официальная ныне действующая компания, адрес, дата основания, материал, даты/тиражи миниатюр без доказательств. Названия редакторские, не утверждение экспортного брендбука.",
+  "source_assets": [
+    {
+      "locale_file": "ru",
+      "source_file": {
+        "local_provenance_basename": "прогресс.png",
+        "original_path_string_sha256": "d894534d16a88a01dbd4d2044ea412b1e5f75d0def3ba5589056392875366496",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "2dbc8242257f9a78d519f956fef16222758e9854b52029bc086d5e87375ed4ab",
+      "source_byte_size": 1110870,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": true,
+      "expected_logo_sha256": "575cb9224b6ea3da68cc1faf1ef120a5374590be136de826fec141b5758d669a",
+      "expected_logo_byte_size": 55170,
+      "expected_logo_dimensions": [
+        960,
+        640
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    },
+    {
+      "locale_file": "en",
+      "source_file": {
+        "local_provenance_basename": "progress.png",
+        "original_path_string_sha256": "b935e264b2c2bdc85a495bd673e12ade0df32cb921b3c73af1c46e3293266227",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "718c48e2b3618b7ba3f9bbaac02b6e330598c52c1027196b98f072ac32f2049d",
+      "source_byte_size": 1181594,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": false,
+      "expected_logo_sha256": "6b8edb325014a6780b70f161816c053cbab883075f57eae2a854dd0d13ca28c6",
+      "expected_logo_byte_size": 58262,
+      "expected_logo_dimensions": [
+        960,
+        640
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    }
+  ],
+  "selected_shared_source": "ru",
+  "processor_file": "backend/src/scale_model_collection/media_processing.py",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "processor_matches_prior_verified_deployed_2d7afe9": true,
+  "image_output_files_written": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

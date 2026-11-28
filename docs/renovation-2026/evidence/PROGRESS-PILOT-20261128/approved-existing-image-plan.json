@@ -1,0 +1,86 @@
+{
+  "at_utc": "2026-11-28T05:44:53.492804+00:00",
+  "baseline_sha256": "6f0e11d08cb54da689386e617fef110b02a84b592dda37a3fc6d1e674a061005",
+  "sealed_fields_sha256": "2e5d92c012a9a794bbc7d1d0615f574d6934b291496df7eb5b2f0a5ebb853d62",
+  "owner19_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "owner_readback_file_sha256": "9e8ce6f317f8238c60a9a66ab42b17a55bf9f570c3e5fd9165e9322306b53eff",
+  "root_original_physical_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+  "accepted_media_bindings": 1,
+  "actual_published_media_bindings_at_build": 1,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "schema": "PROGRESS_ACTUAL_NEW2_ROOT_ACCEPTED_NATIVE1_PLAN_V1",
+  "status": "ROOT_ACCEPTED_NATIVE1_FRESH_SOURCE_ACTUAL_TARGET_BOUND_UPLOAD_PENDING",
+  "target_candidates": [
+    "PRG-C0001"
+  ],
+  "unique_originals": 1,
+  "rows": [
+    {
+      "candidate_id": "PRG-C0001",
+      "target_actual_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "status": "ROOT_PHYSICAL_ACCEPTED_SOURCE_CURRENT_AND_ACTUAL_TARGET_BOUND",
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "source_original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "upload_path": {
+        "local_provenance_basename": "A9-vaz-2101-red-owner-reference-candidate-1-normalized.png",
+        "original_path_string_sha256": "63204f5191e9b88d38e77ec3ff550214c6e1f14f7cdc21e51eec485a97641887",
+        "absolute_path_omitted": true
+      },
+      "byte_size": 1377762,
+      "selected_factual_photos": [
+        {
+          "path": "source-facts-only/G43P-PHOTO01.native",
+          "sha256": "bef7c3b27f70c6640aff94e0b0dbef09edad35cfde462fc20aa975332a4ce63b",
+          "image_url": "https://www.gamas43.com/Progress/data1/images/149.jpg",
+          "source_url": "https://www.gamas43.com/Progress/Progress.html",
+          "source_HTML_path": "shared-source-live/source-01.raw",
+          "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+          "personally_FULL_viewed_by_source_agent": true,
+          "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+          "photo_ordinal": 1,
+          "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+        },
+        {
+          "path": "source-facts-only/G43P-PHOTO02.native",
+          "sha256": "66c6c202a64bc3210e1c7562024c8cc394f40d95f5360d91e5716732cba63717",
+          "image_url": "https://www.gamas43.com/Progress/data1/images/150.jpg",
+          "source_url": "https://www.gamas43.com/Progress/Progress.html",
+          "source_HTML_path": "shared-source-live/source-01.raw",
+          "source_HTML_sha256": "aaedd64964d8fc74db34014a74f85413f9aa49c9e78cfff2bcb5ec2c82c14d3b",
+          "personally_FULL_viewed_by_source_agent": true,
+          "source_pixels_facts_only_not_upload_asset_or_generator_input": true,
+          "photo_ordinal": 2,
+          "assignment_role": "ORIGINAL_RELEASE_FACTUAL_PROOF"
+        }
+      ],
+      "FULL_native_and_all_assigned_source_photos_viewed": true,
+      "visible_compatibility": [
+        "Ordinary four-door three-box VAZ2101 sedan, two axles, round headlamps, broad rectangular grille, divided front-door glazing and separate trunk.",
+        "No roof equipment, body extension or service livery is introduced."
+      ],
+      "limits": [
+        "Paint/weathering/openable toy doors and simplified moulding are not exact miniature replication.",
+        "Only cached first/second source angles; unseen rear/interior and concealed equipment not independently established.",
+        "Native has detailed bumper overriders, mirrors and wheel/trim execution; source toy miniatures are simplified. Root must judge body/window/grille equivalence, not duplicate moulding errors."
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "new_generation_allowed": false,
+      "root_adoption": true,
+      "target_manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "root_original_physical_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+      "actual_upload_authorized": true,
+      "actual_owner_upload_complete": true,
+      "actual_new_media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+      "alt_text": "Иллюстрация базового автомобиля — ВАЗ-2101 «Жигули»",
+      "source_text_ru": "Повторно использован без изменений ранее опубликованный собственный оригинал OMA. Иллюстрация базового автомобиля; цвет и мелкие особенности игрушечной отливки могут отличаться от миниатюры. Основной кузов, остекление и оборудование приняты в конкретной проверке.",
+      "source_description": "Повторно использован без изменений ранее опубликованный собственный оригинал OMA. Иллюстрация базового автомобиля; цвет и мелкие особенности игрушечной отливки могут отличаться от миниатюры. Основной кузов, остекление и оборудование приняты в конкретной проверке.",
+      "expected_current_image_count_before_upload": 0
+    }
+  ]
+}

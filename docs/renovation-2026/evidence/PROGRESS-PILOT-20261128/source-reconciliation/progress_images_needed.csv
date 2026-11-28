@@ -1,0 +1,3 @@
+candidate_id,display_name_ru,actual_target_UUID,image_status,source_media_UUID,source_native_SHA256,actual_published_media_UUID,foreign_source_photo_role,new_generation_allowed
+PRG-C0001,ВАЗ-2101 «Жигули»,97ae68ff-5fcf-46b2-9241-7c12b41490f7,ACTUAL_OWN_NATIVE_PUBLICLY_VERIFIED,b6a61c10-4e69-5aba-913a-4a2f65ab644c,61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52,d7f64ea4-ec1f-5d5c-a1e0-1891015ca645,FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT,false
+PRG-C0002,ЗАЗ-966 «Запорожец»,e1edb391-5311-4e92-809a-102bfde86d4c,ACTUAL_IMAGE_GAP_INSUFFICIENT_BODY_VIEW,,,,FACTS_ONLY_NOT_UPLOAD_OR_GENERATOR_INPUT,false

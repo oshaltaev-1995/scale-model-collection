@@ -1,0 +1,20 @@
+{
+  "schema": "PROGRESS_ROOT_PHYSICAL_PAIR_REVIEW_V1",
+  "at_utc": "2026-11-28T05:15:48.295476+00:00",
+  "adoptions": {
+    "PRG-C0001": {
+      "accepted_physical_pair": true,
+      "root_FULL_native_and_target01_viewed": true,
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "source_original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "reason": "Ordinary4door2101sedan/ventwindows/roundheadlamps/widegrille coherent. Simplifiedtoycasting/openabledoors/colour/finebumpermirrorwheeltrim waivedbasevehicle.",
+      "fresh_Progress_baseline_and_actual_targets_pending": true
+    }
+  },
+  "not_adopted": {
+    "PRG-C0002": "ActualGamasPHOTO04 is a REAR view (redtaillamps/enginehood/centralnumberplate), notfront. Do not call rearvents a mismatch to nativefrontgrille. Unseen front and rear-sideintake configuration insufficientlyestablished for adoption in thisfinitepass."
+  },
+  "new_generation_allowed": false,
+  "production_mutations": false
+}

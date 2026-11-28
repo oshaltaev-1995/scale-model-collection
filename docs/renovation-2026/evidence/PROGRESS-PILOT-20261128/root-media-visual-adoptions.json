@@ -1,0 +1,24 @@
+{
+  "schema": "PROGRESS_ROOT_PHYSICAL_ADOPTION_NORMALIZED_ACTUAL_TARGET_V1",
+  "status": "ROOT_FULL_PHYSICAL_ACCEPTANCE_NOT_UPLOAD_PROOF",
+  "at_utc": "2026-11-28T05:44:53.492804+00:00",
+  "original_root_adoption_sha256": "7720f74f05a1a03f0abc525aea4dbda8eb09c7f2b614a00f9fc139b1866319c1",
+  "normalization_only_no_new_physical_decisions": true,
+  "adoptions": {
+    "PRG-C0001": {
+      "accepted": true,
+      "target_actual_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "source_original_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "reason": "Ordinary4door2101sedan/ventwindows/roundheadlamps/widegrille coherent. Simplifiedtoycasting/openabledoors/colour/finebumpermirrorwheeltrim waivedbasevehicle.",
+      "new_generation_allowed": false
+    }
+  },
+  "not_adopted": {
+    "PRG-C0002": "Actual Gamas PHOTO04 shows the REAR three-quarter (red rear lamps, engine lid and central numberplate). Front and rear-side-intake equivalence to the retained native is not established. No front-grille mismatch is asserted; root has not accepted this reuse."
+  },
+  "diagnostic_correction_sha256": "9701f451e1f9e706bc8dd3b406d94f93e5b674376071653f23b64d4be2ad4bd1",
+  "generation_calls": 0,
+  "production_mutations": 0
+}

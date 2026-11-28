@@ -1,0 +1,33 @@
+{
+  "schema": "PROGRESS_ACCEPTED1_EXPECTED_GAP1_LOCAL_VALIDATION_V1",
+  "status": "PASS_ACTUAL_NEW2_OWNER_FIELDS_SOURCE_NATIVE_AND_EXPECTED_COMPLEMENT_NO_NET",
+  "at_utc": "2026-11-28T05:44:53.492804+00:00",
+  "actual_new_UUIDs": 2,
+  "root_accepted_media_bindings": 1,
+  "distinct_accepted_originals": 1,
+  "actual_published_media_bindings_at_build": 1,
+  "expected_gaps_after_accepted_upload": 1,
+  "groups": 1,
+  "planning": 0,
+  "body_review": 1,
+  "body_review_candidate_ids": [
+    "PRG-C0002"
+  ],
+  "actual2_Owner19_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "all3_newcard_factual_photo_SHA_revalidated": true,
+  "native1_literal_pointer_and_current_primary_binding_revalidated": true,
+  "existing3_and_HOLD5_excluded": true,
+  "source_article_Н85МГ_existing3_unchanged": true,
+  "queue_UTF8BOM_LF": true,
+  "pins": {
+    "approved-existing-image-plan.json": "a95707163b0bee24b9c64de59fadcc81435d6bcf9c4c53f8d41edd0220d07fb1",
+    "root-media-visual-adoptions.json": "189195b38388067aa8c071e219f2cf11ad06c0977e748ddbe2ac24a2c6624ce0",
+    "existing-native-source-trace-final.json": "493ea1cfbbec0bf481982b3245b1ecc61748897f284653050541f44fe1eecf6f",
+    "future-image-group-mapping.json": "4b0db193a93dae261039fb4b99443d06ec8b97434150c1c372bb8a51e310d6e9",
+    "existing-media-audit-final.json": "752f38b64c433568322ae1950244c6925706dbc43becff827e87e74cb5953416",
+    "image-needed-queue.csv": "207b5aed8bf3af602fd28889e71bb4a4a27b9baa9b3d4e7d5d56e26c5325de0a"
+  },
+  "network_requests": 0,
+  "production_mutations": 0,
+  "generation_calls": 0
+}

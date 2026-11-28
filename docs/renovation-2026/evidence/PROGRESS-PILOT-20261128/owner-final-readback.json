@@ -1,0 +1,41 @@
+{
+  "schema": "PROGRESS_ACTUAL_OWNER2_X19_READBACK_V1",
+  "status": "PASS_ACTUAL_AUTHENTICATED_OWNER19",
+  "at_utc": "2026-11-28T05:43:05.865779+00:00",
+  "actual_browser_authenticated_GET": true,
+  "actual_normal_browser_addressbar_readonly_GET": true,
+  "owner_GET_pages": 1,
+  "owner_GET_page_size": 100,
+  "owner_total": 2,
+  "all_published": true,
+  "checked_fields": [
+    "manufacturer_id",
+    "name",
+    "display_name_ru",
+    "display_name_en",
+    "description_ru",
+    "description_en",
+    "brand_id",
+    "scale_id",
+    "series_id",
+    "article_number",
+    "issue_number",
+    "prototype_model",
+    "colour_name",
+    "prototype_production_years",
+    "prototype_production_years_source",
+    "release_date",
+    "aliases",
+    "display_order",
+    "editorial_state"
+  ],
+  "exact_fields_checked": 2,
+  "mismatches": [],
+  "UUIDs": [
+    "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+    "e1edb391-5311-4e92-809a-102bfde86d4c"
+  ],
+  "actual_owner_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "expected_exact_sealed_plan_projection_sha256": "5de205b110c266cd1e37778455aa74abb704672a1ce5b967368c29d67a2d9843",
+  "raw_private_DTO_saved": false
+}

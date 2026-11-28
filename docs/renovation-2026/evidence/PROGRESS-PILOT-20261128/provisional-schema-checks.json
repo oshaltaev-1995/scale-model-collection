@@ -1,0 +1,46 @@
+{
+  "schema": "PROGRESS_SEVEN_PROVISIONAL_SCHEMA_CHECKS_V1",
+  "status": "PASS_PROVISIONAL_SCHEMA_ONLY",
+  "at_utc": "2026-11-28T05:40:13.255971+00:00",
+  "tests_passed": 7,
+  "tests": [
+    {
+      "check": "Two new, three unchanged existing and five HOLD source classes",
+      "result": "PASS_ACCEPTED"
+    },
+    {
+      "check": "Existing umbrella remake cannot create a new card",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "check": "HOLD cannot create a card",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "check": "Existing remake timestamp cannot drift",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "check": "Guessed or absent maker UUID refused",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "check": "Pure guard entry point refuses HTTP",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "check": "Unreviewed adapter gate refuses before any input/network access",
+      "result": "PASS_REJECTED"
+    }
+  ],
+  "test_helper_sha256": "4e57a2d3b67245a3bdd5e1b2673d71fe0b0358a412b7bbafac2f4a6758442f1c",
+  "framework_sha256": "1cfbcfe6c4368e1e1365f183cff15a3575601a38914d9046104ebde2cc1e33a9",
+  "adapter_sha256": "cf455651bf2f151533f1ea3a0baf2b7d7c4c1e38d58d862674a886a53de114a8",
+  "provisional_ICV_baseline_sha256": "a39cce371da15702297dde7d7f5a2607b503c0129a2eccfbf3743a8b7d124279",
+  "fresh_Progress_baseline_not_available": true,
+  "synthetic_maker_UUID_fixture": true,
+  "actual_Owner_or_publication_or_NET_claim": false,
+  "full_transport_mock_executed": false,
+  "HTTP_requests": 0,
+  "production_mutations": false
+}

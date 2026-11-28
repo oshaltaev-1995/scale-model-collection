@@ -1,0 +1,66 @@
+{
+  "schema": "PROGRESS_ROOT_SEALED2_FIELDS_V1",
+  "status": "SEALED_ROOT_REVIEWED_2_ORIGINAL_MODELS",
+  "at_utc": "2026-11-28T05:41:43.859730+00:00",
+  "proposal_sha256": {
+    "new2-field-review-proposal-unbound.json": "5eceb07e64f96eca00244f6488e340544302b5ddea83001bf3838aaee43848d5"
+  },
+  "root_common_template_deltas": [
+    {
+      "field": "manufacturer_id",
+      "old": null,
+      "new": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "reason": "Actual normalOwnerUI newfactorymanufacturer binding only."
+    }
+  ],
+  "items": [
+    {
+      "candidate_id": "PRG-C0001",
+      "fields": {
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "name": "Прогресс (Москва) — ВАЗ-2101 «Жигули»",
+        "display_name_ru": "ВАЗ-2101 «Жигули»",
+        "display_name_en": "VAZ-2101 Zhiguli",
+        "description_ru": "Коллекционная модель «Прогресс» (Москва): ВАЗ-2101 «Жигули». Номинальный масштаб 1:43.",
+        "description_en": "Progress (Moscow) collectible model: VAZ-2101 Zhiguli. Nominal scale 1:43.",
+        "brand_id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2101",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      }
+    },
+    {
+      "candidate_id": "PRG-C0002",
+      "fields": {
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "name": "Прогресс (Москва) — ЗАЗ-966 «Запорожец»",
+        "display_name_ru": "ЗАЗ-966 «Запорожец»",
+        "display_name_en": "ZAZ-966 Zaporozhets",
+        "description_ru": "Коллекционная модель «Прогресс» (Москва): ЗАЗ-966 «Запорожец». Номинальный масштаб 1:43.",
+        "description_en": "Progress (Moscow) collectible model: ZAZ-966 Zaporozhets. Nominal scale 1:43.",
+        "brand_id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-966",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      }
+    }
+  ]
+}

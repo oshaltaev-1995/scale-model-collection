@@ -1,0 +1,117 @@
+{
+  "schema": "SAFE_SOURCE_INTAKE_V1",
+  "status": "PASS_ZIP_CRC_PATH_NO_SYMLINK_RAW_EXTRACTION_ONLY",
+  "at_utc": "2026-11-28T03:39:18.330687+00:00",
+  "archive_basename": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24.zip",
+  "archive_sha256": "c655fabcace6e0f9573f3f7d6fe4e05cd45b2db5c8f33a2f51dbd107abbbb1db",
+  "archive_bytes": 81101,
+  "members": [
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/CODEX_TASK.md",
+      "bytes": 2791,
+      "sha256": "82d4d6783b4a729ec4c55b74fb02210c3476cdd86f6313f1d1a10aa8962c7ddf"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24.xlsx",
+      "bytes": 47824,
+      "sha256": "45849d6d61dab4eff2ccaf9877e5adbea2f485baec80847edb34acf5650f4f1d"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/README.md",
+      "bytes": 5318,
+      "sha256": "8d49bc502a4656d96ff760566a75a846a98f2a78abefe64b409bfe694025ff16"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/SHA256SUMS.txt",
+      "bytes": 1814,
+      "sha256": "0f05a614051f433a5fe90e5c31a9e43ffd2182054cd4fb81e3667529c3230169"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1245,
+      "sha256": "e29a4fef5cac06e96e897bd486ec3c40310d95101ade1deec656941ecfea6f86"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATE_DATASET.py",
+      "bytes": 1750,
+      "sha256": "009c82a4d2ebf65a10c4ba08261d2880183cc10cbdab68cda5a21cb93e3c8b25"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/VALIDATION_REPORT.md",
+      "bytes": 862,
+      "sha256": "2a56c186b4245bb725522bef4d4b98e4948abaa7176c15c96202161aa6273a5c"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_candidates.csv",
+      "bytes": 9664,
+      "sha256": "4f2fc3ea429decfa3a64ad20aab848e4f3f489f392ae9a11dcd5774d751a963d"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_candidates.jsonl",
+      "bytes": 14874,
+      "sha256": "667d10686c6b36bb7463a35b1a326ca7ee1403ea7f5cd32d8ff7f24a142a3434"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_crossbrand_policy.csv",
+      "bytes": 966,
+      "sha256": "23ee1a0d69464eb11de6d5819bdbd07edfc077bc0b348c1f4b30b670d93750cd"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_dvigatel_not_progress.csv",
+      "bytes": 1892,
+      "sha256": "6665e6de6c58baaf98022d40e965b761654898f2831b77cc2af7bd7b05e6aa57"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_hold_candidates.csv",
+      "bytes": 3432,
+      "sha256": "7f494f319ad54ab805bb3ad15ce516cd9966c96eeab3949f8239ad2e4f422f45"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_identifiers.csv",
+      "bytes": 2863,
+      "sha256": "ed9e34f9b79534dcfa272f43dc336793717d14c8ead8675a25a85df5d4f5ac29"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_issues.csv",
+      "bytes": 5079,
+      "sha256": "8aefc1bca2d45b180290be00a8b9a7ff049f78d6a603a5a8ee1f46f1c12961da"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_observations.csv",
+      "bytes": 12457,
+      "sha256": "b6f1b3612ea5f2cf89ec51e5e12e86059fe25f3a1ef35d7504af2b9579cf368d"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_observations.jsonl",
+      "bytes": 23401,
+      "sha256": "efe7f8846106243ed846adaf664dd384271e9f0219b279f3fba90aa502add9a1"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_review_candidates.csv",
+      "bytes": 6650,
+      "sha256": "081f1d1585c52827883f72922126aab994f35a3c80fd0eb1d2e22389ea8a9347"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_scope_separate.csv",
+      "bytes": 2412,
+      "sha256": "6b37c05f48b2d2efd3705b0d8a8c50cf31e76d11af958a77434c846cb9fe76cb"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/progress_variant_features.csv",
+      "bytes": 4473,
+      "sha256": "52ba3ba9da01b3ce2cf2431cde7c1d31f5f9b792ccef495dc0410a54c0be39ba"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/sources.csv",
+      "bytes": 4923,
+      "sha256": "c66fed461dcc52c643785c1385eeb57b668c4e370f50f231a3b0e12c35eaf32c"
+    },
+    {
+      "path": "PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24/summary.json",
+      "bytes": 648,
+      "sha256": "f964b5c046ec99a2e12a76b3ccc57c332c9b86c4c31c3e673ce447a885185085"
+    }
+  ],
+  "source_validator_executed": false,
+  "production_mutations": false
+}

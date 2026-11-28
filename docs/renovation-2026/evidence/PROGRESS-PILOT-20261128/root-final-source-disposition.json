@@ -1,0 +1,51 @@
+{
+  "schema": "PROGRESS_ROOT_SOURCE10_DISPOSITION_V1",
+  "status": "SEALED_2_CREATE_3_EXISTING_5_HOLD",
+  "source_rows": 10,
+  "approved_candidate_ids": [
+    "PRG-C0001",
+    "PRG-C0002"
+  ],
+  "hold_source_ids": [
+    "PRG-C0006",
+    "PRG-C0007",
+    "PRG-C0008",
+    "PRG-C0009",
+    "PRG-C0010"
+  ],
+  "no_new_card_source_ids": [
+    "PRG-C0003",
+    "PRG-C0004",
+    "PRG-C0005",
+    "PRG-C0006",
+    "PRG-C0007",
+    "PRG-C0008",
+    "PRG-C0009",
+    "PRG-C0010"
+  ],
+  "existing_source_to_uuid": {
+    "PRG-C0003": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+    "PRG-C0004": "c491e904-6034-466a-8a98-0d04e13af8ac",
+    "PRG-C0005": "0f14f98d-3fdb-4159-81c9-6c8211a08ba1"
+  },
+  "source_to_cards": {
+    "PRG-C0001": [
+      "PRG-C0001"
+    ],
+    "PRG-C0002": [
+      "PRG-C0002"
+    ],
+    "PRG-C0003": [],
+    "PRG-C0004": [],
+    "PRG-C0005": [],
+    "PRG-C0006": [],
+    "PRG-C0007": [],
+    "PRG-C0008": [],
+    "PRG-C0009": [],
+    "PRG-C0010": []
+  },
+  "actual_HOLD_count": 5,
+  "confirmed_aliases": [],
+  "source_review_sha256": "24413e9306907c05631e50dad5362753d00f28349901cf36fb6d89d4141d1823",
+  "existing_remakes_retained_under_umbrella": true
+}

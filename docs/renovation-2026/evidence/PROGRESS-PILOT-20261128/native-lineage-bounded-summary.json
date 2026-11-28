@@ -1,0 +1,31 @@
+{
+  "original_trace_sha256": "493ea1cfbbec0bf481982b3245b1ecc61748897f284653050541f44fe1eecf6f",
+  "rows": [
+    {
+      "source_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "source_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+      "native": {
+        "sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "byte_size": 1377762,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true
+      },
+      "proof_hashes": [
+        {
+          "original_file_sha256": "50323575bf7c4078763c47c57c530dc2d437bcf2d61a79e9ef1a682cc0b929b8",
+          "proof_kind": "RETAINED_RAW_REGISTERED_MEDIA_RECORD_TO_CURRENT_MEDIA_UUID",
+          "pointer_sha256": "5c54bdd3e57f591d2ae2d240d3c04ab7ed37a20d89243e43095ab69e69ef3822",
+          "literal_fields_sha256": "f92fac78b6f6c4c0b46b6e96c19448c57c6de41fe27a46ccfd02eb568c17d816"
+        }
+      ]
+    }
+  ],
+  "scope": "One retained original; actual original SHA is a pinned root Owner witness, not an anonymous original-object download."
+}

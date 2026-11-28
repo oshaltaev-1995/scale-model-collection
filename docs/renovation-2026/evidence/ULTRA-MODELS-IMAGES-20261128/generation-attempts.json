@@ -1,0 +1,1011 @@
+{
+  "count": 37,
+  "foreign_pixels": 0,
+  "external_raster_transforms": 0,
+  "rows": [
+    {
+      "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:43:52.662293+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1-receipt.json",
+      "receipt_sha256": "dd8421c1613dfd7765a372622b3c1ca5a378b3b1a0ee788de0b9ee64d52a3543",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "37a90c8d9f70ce3bf591934099ba3e0f1ece2a86107d530cb7c94dd4f50b2960",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: early LAZ-695 CITY panoramic single-deck bus. TWO axles, smooth rounded rear-engined body, sweeping divided front windscreen, rounded rear glazing and BLUE-TINTED CURVED ROOF-SIDE PANORAMA panes above the main side windows. Early front has broad horizontal LOWER GRILLE with small rectangular divisions and separate round headlamps.\nCRITICAL ROOF: central roof is SOLID, with front/rear raised hatch panels. DO NOT add the TWO extra small rectangular central glass skylights of the suburban LAZ-695. Preserve the curved blue roof-SIDE panorama panes; solid centre does not mean removing those side panes.\nTWO tall folding passenger doorways on far RIGHT side, one front and one rear. These are not on the driver's visible left side. No forward roof rack and no raised rear scoop of later 695B. Dark green lower/main body with cream roof and restrained silver horizontal trim, period dark steel wheels. No invented Festivalny lettering, signs, service markings or numbers.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nPreserve the EARLY PANORAMIC LAZ profile: swept divided curved front windscreen, slim metal frames, blue-tinted curved roof-SIDE glass and rounded rear glazing. No generic upright trolleybus cab, modern touring coach front, air-conditioner pod, orange roof markers, ladder or invented rack. The central-roof glass/hatches, right-side door count, rack and rear intake must follow this case exactly; ordinary colour or nickname never changes those facts.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1.png",
+      "master_sha256": "9dba86f25644b61f8d9d161046b104344eb2cd3c4324e55fc314a834e880eefe",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T17:01:55.857490+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2-receipt.json",
+      "receipt_sha256": "17098ce60bf2edd7345914a904a2843b59b042c71f0576361cf4827f5fa8468d",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "a6ff7042a7124aa3fa823ce4f2e6be431f94d34ad62eee413bb6a759e1af9967",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCRITICAL FRONT PANORAMIC GLASS TOPOLOGY CORRECTION:\nThe blue-tinted upper roof-SIDE panes must continue FORWARD around the curved front roof corners as DISTINCT TRANSPARENT BLUE GLASS EYEBROW/CORNER PANES immediately ABOVE and AROUND the main front windscreen. Replace the oversized SOLID PAINTED FOREHEAD CAP at the front with those curved GLASS panes and slim metal mullions. These are actual transparent glazing with depth/reflections and glimpses of interior, NOT a blue-painted roof patch. Do not stop the panoramic glass behind the driver.\nSHORTEN the overly TALL generic main front windscreen: retain its lower sill/front-body relationship, lower its upper boundary to make room for the separate curved upper-corner glass row. Keep the main windscreen and upper eyebrows visibly separate. Retain only a narrow central front roof/header strip where needed; no huge solid forehead or generic tall modern-coach front.\nPreserve the side-window rhythm, two axles, wheelbase/wheels, rounded rear, body palette/trim and all case-specific roof/door hardware described below. Passenger doors stay on far RIGHT side, not transplanted onto the driver's visible LEFT side. Complete vehicle and all equipment stay inside a slightly wider catalogue camera view, about70%canvas width (roughly x230..1306), true natural height/proportions. No distortion or cutaway.\nFRONT GRILLE CORRECTION: remove the tall stacked multi-row chrome lattice. Replace it with ONE SHALLOW HORIZONTAL BAND OF SMALL VERTICAL GRILLE CELLS across the front between/just below the round headlamps. It is a thin low strip of upright slots/cells, NOT multiple horizontal rows, NOT a large rectangular radiator grille. Preserve the two round headlamps and body identity; no extra lamps.\n\nTHIS CASE: early LAZ-695 CITY. Preserve SOLID CENTRAL ROOF with TWO solid hatch panels, NO extra central rectangular glass skylights. Preserve the curved transparent blue roof-SIDE and newly corrected forehead corner glazing. TWO folding passenger doors on the FAR RIGHT, front and rear. No roof rack, no later rear intake scoop. Preserve green/cream palette and existing trim. Do not substitute suburban single-door/central-skylight geometry.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1.png",
+          "sha256": "9dba86f25644b61f8d9d161046b104344eb2cd3c4324e55fc314a834e880eefe"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.png",
+      "master_sha256": "8453411d8a5b0142cccb3e249ea128b19b4871992440d748df944f97d7d37efd",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+      "attempt": "a3",
+      "at_utc": "2026-11-28T17:16:33.507895+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3-receipt.json",
+      "receipt_sha256": "cdeed3498457fe5dc7ee687e19fa7f0c415a2152a57c70c38c15c8ca2c8764a7",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.final-header-authority.actual-args.json",
+      "original_arguments_sha256": "82d30f9de3848340302449422b0861f89df36981f3682c8024ad37f2be8bec06",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nInput image 1 is the OWN previously generated full-size bus illustration and is the ONLY edit target and pixel input. Preserve the existing image almost exactly.\nMake one very localized correction ONLY to the central upper FRONT forehead, directly above the main split windshield: replace the narrow middle portion between the blue transparent wraparound upper corner panes with an OPAQUE solid body-colour route/header housing. The central solid housing must be visibly broader than a thin metal mullion and include a small blank opaque inset. It is a real painted opaque central header, not blue glass, not a thin divider. Add no lettering or route numbers.\nKeep the transparent blue curved panoramic CORNER glazing wrapping onto the forehead on BOTH sides of this central solid housing. Keep all the long side clerestory glass exactly as it is. Do not turn the whole upper forehead into a solid cap and do not turn the central solid header into transparent glass.\nLock all other geometry: current accepted main windshield height and lower edge, bus body proportions, window row, all doors, wheels and axles, front grille/badge, lamps, markers, paint, trim, materials, full-size realism, shadows, camera angle and complete vehicle framing.\nPreserve its solid central roof with exactly the existing two solid hatches and no extra central glass skylights, its green/cream paint, its shallow single band of vertical grille cells, and its two hidden far-right passenger entrances.\nOutput the same native 1536 x 1024 opaque PNG with the existing warm ivory studio background (#F3EAD8 appearance). Preserve nose left, visible driver-side long wall, complete bus and existing margins. No new equipment, no additional windows, no text, no watermark. Change ONLY the specified central FRONT upper header.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.png",
+          "sha256": "8453411d8a5b0142cccb3e249ea128b19b4871992440d748df944f97d7d37efd"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.png",
+      "master_sha256": "d3504e04fef4940c0cffb5dd970412bfec4c2b0800e7a4cb814864c806f4d6b6",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:42:53.955240+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1-receipt.json",
+      "receipt_sha256": "0d366beca992b8a808ddd579adbf3f16b42227f97244657679b64b4cceea5f66",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "6eee5d68a067d92561d9e671d54c28d22385c8f6a906dfebde000329b623a879",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: early LAZ-695 SUBURBAN panoramic single-deck bus. TWO axles, smooth rounded rear-engined body, sweeping divided curved front windscreen, rounded rear glass, a continuous row of curved BLUE-TINTED ROOF-SIDE PANORAMA panes above the main rectangular side windows. Early front face has a broad horizontal LOWER GRILLE with small rectangular divisions and two separate round headlamps.\nCRITICAL ROOF: TWO SMALL RECTANGULAR GLAZED SKYLIGHTS lie in the CENTRAL SOLID ROOF between front and rear raised solid hatch panels. These two extra central roof glass openings are separate from the curved blue roof-side glazing. Include them clearly enough to distinguish the suburban body from city LAZ-695.\nONLY ONE front passenger door on far RIGHT side, no rear folding city entrance. No roof rack, no raised rear scoop of the later touring/695B executions. Grey/silver body with dark navy-blue roof/lower sections and simple thin blue decorative side sweep. Period wheels with full hubcaps. No nickname, festival insignia, invented fleet text or modern air conditioner.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nPreserve the EARLY PANORAMIC LAZ profile: swept divided curved front windscreen, slim metal frames, blue-tinted curved roof-SIDE glass and rounded rear glazing. No generic upright trolleybus cab, modern touring coach front, air-conditioner pod, orange roof markers, ladder or invented rack. The central-roof glass/hatches, right-side door count, rack and rear intake must follow this case exactly; ordinary colour or nickname never changes those facts.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1.png",
+      "master_sha256": "6bfc6243738dc6104d24a0c3e36b15b671117d075b4e766f2506b8973b992d49",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T17:00:54.317867+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2-receipt.json",
+      "receipt_sha256": "c3c34bdd023da3327f25de9c41bd679a2335e2e55ecc758230cdc25119d5056c",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "2779075493ec93747467b9546129cb0b9a01832410f9b97327c503510268ecfb",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCRITICAL FRONT PANORAMIC GLASS TOPOLOGY CORRECTION:\nThe blue-tinted upper roof-SIDE panes must continue FORWARD around the curved front roof corners as DISTINCT TRANSPARENT BLUE GLASS EYEBROW/CORNER PANES immediately ABOVE and AROUND the main front windscreen. Replace the oversized SOLID PAINTED FOREHEAD CAP at the front with those curved GLASS panes and slim metal mullions. These are actual transparent glazing with depth/reflections and glimpses of interior, NOT a blue-painted roof patch. Do not stop the panoramic glass behind the driver.\nSHORTEN the overly TALL generic main front windscreen: retain its lower sill/front-body relationship, lower its upper boundary to make room for the separate curved upper-corner glass row. Keep the main windscreen and upper eyebrows visibly separate. Retain only a narrow central front roof/header strip where needed; no huge solid forehead or generic tall modern-coach front.\nPreserve the side-window rhythm, two axles, wheelbase/wheels, rounded rear, body palette/trim and all case-specific roof/door hardware described below. Passenger doors stay on far RIGHT side, not transplanted onto the driver's visible LEFT side. Complete vehicle and all equipment stay inside a slightly wider catalogue camera view, about70%canvas width (roughly x230..1306), true natural height/proportions. No distortion or cutaway.\nFRONT GRILLE CORRECTION: remove the tall stacked multi-row chrome lattice. Replace it with ONE SHALLOW HORIZONTAL BAND OF SMALL VERTICAL GRILLE CELLS across the front between/just below the round headlamps. It is a thin low strip of upright slots/cells, NOT multiple horizontal rows, NOT a large rectangular radiator grille. Preserve the two round headlamps and body identity; no extra lamps.\n\nTHIS CASE: early LAZ-695 SUBURBAN. Preserve TWO EXTRA SMALL CENTRAL ROOF GLAZED SKYLIGHTS between the front and rear solid hatch panels. They are separate from the curved roof-side/forehead panorama glass. ONE front passenger door on the FAR RIGHT, no rear city door. No roof rack and no raised rear intake scoop. Preserve grey/navy palette and restrained blue sweep. Do not change to the solid-centre city roof.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1.png",
+          "sha256": "6bfc6243738dc6104d24a0c3e36b15b671117d075b4e766f2506b8973b992d49"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.png",
+      "master_sha256": "b2937768c6bb574cf4a02568a836f27f6564652f4c3ef8419911db9192fb6c0d",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+      "attempt": "a3",
+      "at_utc": "2026-11-28T17:15:53.582286+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3-receipt.json",
+      "receipt_sha256": "50cfbe7bed59c92ad91ed2101df111258f0797ede28fe9c1efbce1b228ad56dd",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.final-header-authority.actual-args.json",
+      "original_arguments_sha256": "15beabb5cccf91ed7dcfb271a7ca8eed539fb7e95e8714c9eb446cbc04afa33c",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nInput image 1 is the OWN previously generated full-size bus illustration and is the ONLY edit target and pixel input. Preserve the existing image almost exactly.\nMake one very localized correction ONLY to the central upper FRONT forehead, directly above the main split windshield: replace the narrow middle portion between the blue transparent wraparound upper corner panes with an OPAQUE solid body-colour route/header housing. The central solid housing must be visibly broader than a thin metal mullion and include a small blank opaque inset. It is a real painted opaque central header, not blue glass, not a thin divider. Add no lettering or route numbers.\nKeep the transparent blue curved panoramic CORNER glazing wrapping onto the forehead on BOTH sides of this central solid housing. Keep all the long side clerestory glass exactly as it is. Do not turn the whole upper forehead into a solid cap and do not turn the central solid header into transparent glass.\nLock all other geometry: current accepted main windshield height and lower edge, bus body proportions, window row, all doors, wheels and axles, front grille/badge, lamps, markers, paint, trim, materials, full-size realism, shadows, camera angle and complete vehicle framing.\nPreserve its two small EXTRA transparent roof skylights between the existing front and rear solid hatches, its silver/blue paint, its shallow single band of vertical grille cells, and its single hidden far-right passenger entrance.\nOutput the same native 1536 x 1024 opaque PNG with the existing warm ivory studio background (#F3EAD8 appearance). Preserve nose left, visible driver-side long wall, complete bus and existing margins. No new equipment, no additional windows, no text, no watermark. Change ONLY the specified central FRONT upper header.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.png",
+          "sha256": "b2937768c6bb574cf4a02568a836f27f6564652f4c3ef8419911db9192fb6c0d"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.png",
+      "master_sha256": "1dd3e5825dee29954e0ef8d1ac76527e743a156c761fb9eff1e0e9459da39c17",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:45:47.840584+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1-receipt.json",
+      "receipt_sha256": "fa739577ba19d56a655141515d12137b4c3c89257f4b29dc1f24a85c8eefbd30",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "c8bc2769d80b750ff2be34cb96a87e43c3ffb4ae15aeb069cb7192c54337151c",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: LAZ-695B CITY panoramic bus, later smooth-front/intake execution. TWO axles, rounded rear-engined body, sweeping divided front windscreen, rounded rear glass, blue-tinted CURVED ROOF-SIDE PANORAMA panes above main windows. Smooth front panel with a small period triangular LAZ emblem and separate round headlamps. No broad early LAZ-695 lower grille.\nCRITICAL ROOF: a RAISED REAR AIR-INTAKE SCOOP at back, THREE modest SOLID RECTANGULAR ROOF HATCHES along the roof centre, and NO forward luggage rack/frame. No extra rectangular central glass skylights. This is not the touring single-door/rack version.\nTWO tall folding passenger doorways on far RIGHT side, front and rear. Keep near LEFT driver's side as the observed window/body rhythm without transplanting passenger folding doors onto it. Cream main body with red roof and lower skirt plus a restrained red side band, period steel wheels. No invented route/fleet number, modern rooftop box or service equipment.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nPreserve the EARLY PANORAMIC LAZ profile: swept divided curved front windscreen, slim metal frames, blue-tinted curved roof-SIDE glass and rounded rear glazing. No generic upright trolleybus cab, modern touring coach front, air-conditioner pod, orange roof markers, ladder or invented rack. The central-roof glass/hatches, right-side door count, rack and rear intake must follow this case exactly; ordinary colour or nickname never changes those facts.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1.png",
+      "master_sha256": "0c9d61a6818d30e43c9a3e3c80202ef4b9e30e9d4239fb723794767cdaeb73b1",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T17:03:52.304607+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2-receipt.json",
+      "receipt_sha256": "877fc262d4c30e3fbc904a257010d56066ab00a24f12183fe574dcd1e1c4b622",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "0e16459d3473fc1dd187175409d5d7003b12f671a9fb377488c23c07c2df947a",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCRITICAL FRONT PANORAMIC GLASS TOPOLOGY CORRECTION:\nThe blue-tinted upper roof-SIDE panes must continue FORWARD around the curved front roof corners as DISTINCT TRANSPARENT BLUE GLASS EYEBROW/CORNER PANES immediately ABOVE and AROUND the main front windscreen. Replace the oversized SOLID PAINTED FOREHEAD CAP at the front with those curved GLASS panes and slim metal mullions. These are actual transparent glazing with depth/reflections and glimpses of interior, NOT a blue-painted roof patch. Do not stop the panoramic glass behind the driver.\nSHORTEN the overly TALL generic main front windscreen: retain its lower sill/front-body relationship, lower its upper boundary to make room for the separate curved upper-corner glass row. Keep the main windscreen and upper eyebrows visibly separate. Retain only a narrow central front roof/header strip where needed; no huge solid forehead or generic tall modern-coach front.\nPreserve the side-window rhythm, two axles, wheelbase/wheels, rounded rear, body palette/trim and all case-specific roof/door hardware described below. Passenger doors stay on far RIGHT side, not transplanted onto the driver's visible LEFT side. Complete vehicle and all equipment stay inside a slightly wider catalogue camera view, about70%canvas width (roughly x230..1306), true natural height/proportions. No distortion or cutaway.\nSMOOTH FRONT AND MARKER CORRECTION: retain the smooth front panel with no early horizontal grille. Replace the red/down-pointing triangular crest with a SLIM BLUE UPWARD-POINTING STYLIZED Л-ARROW: apex UP, two slender legs down, open/light centre, not a solid red downward triangle or generic shield. No invented text inside. Replace the small rectangular grey marker lights below the round headlamps with SMALL ROUND AMBER marker lamps in their corresponding positions. No additional lights or roof lamps.\n\nTHIS CASE: LAZ-695B CITY. Preserve THREE SOLID RECTANGULAR CENTRAL ROOF HATCHES, the RAISED REAR AIR-INTAKE SCOOP and NO FORWARD ROOF RACK. TWO folding passenger doorways on the FAR RIGHT, front and rear. No extra central rectangular glass skylights. Keep cream/red palette and ordinary trim. Do not add the touring roof rack or change to its single-door geometry.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1.png",
+          "sha256": "0c9d61a6818d30e43c9a3e3c80202ef4b9e30e9d4239fb723794767cdaeb73b1"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.png",
+      "master_sha256": "c5b7cf8a38f4ad2f1680760f8730a631b146186098ed3038c81f77e3c502b843",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+      "attempt": "a3",
+      "at_utc": "2026-11-28T17:17:13.635051+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3-receipt.json",
+      "receipt_sha256": "566a098094a1e025fd60189f67d975e2186d9de8a2c7ea5b9656c4a09bf7f7f6",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.final-header-authority.actual-args.json",
+      "original_arguments_sha256": "d245a9264bdd4cd4a2fecd49772e5440308ee8eba3d0f8167f1f8dad4b53ef35",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nInput image 1 is the OWN previously generated full-size bus illustration and is the ONLY edit target and pixel input. Preserve the existing image almost exactly.\nMake one very localized correction ONLY to the central upper FRONT forehead, directly above the main split windshield: replace the narrow middle portion between the blue transparent wraparound upper corner panes with an OPAQUE solid body-colour route/header housing. The central solid housing must be visibly broader than a thin metal mullion and include a small blank opaque inset. It is a real painted opaque central header, not blue glass, not a thin divider. Add no lettering or route numbers.\nKeep the transparent blue curved panoramic CORNER glazing wrapping onto the forehead on BOTH sides of this central solid housing. Keep all the long side clerestory glass exactly as it is. Do not turn the whole upper forehead into a solid cap and do not turn the central solid header into transparent glass.\nLock all other geometry: current accepted main windshield height and lower edge, bus body proportions, window row, all doors, wheels and axles, front grille/badge, lamps, markers, paint, trim, materials, full-size realism, shadows, camera angle and complete vehicle framing.\nPreserve its three existing solid roof hatches and rear roof intake scoop with no touring rack, its cream/red paint, its smooth front with existing upward blue arrow badge and round amber markers, and its two hidden far-right passenger entrances.\nOutput the same native 1536 x 1024 opaque PNG with the existing warm ivory studio background (#F3EAD8 appearance). Preserve nose left, visible driver-side long wall, complete bus and existing margins. No new equipment, no additional windows, no text, no watermark. Change ONLY the specified central FRONT upper header.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.png",
+          "sha256": "c5b7cf8a38f4ad2f1680760f8730a631b146186098ed3038c81f77e3c502b843"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.png",
+      "master_sha256": "f23288b76b76f4f92924b4a24fae1035b046139990aa3d7f84b2711fc18cfe1a",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:44:46.565472+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-TOURING-RACK-a1-receipt.json",
+      "receipt_sha256": "49644e3579e80134264a0a9ab4e17932a8779d8ce37369144f9a717d6a12e487",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-TOURING-RACK-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "f93aedea29fdf419b2595ee618cfe7f5cd8b7ed6d1cb50236ee3b281eb7313b3",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: LAZ-695B TOURING panoramic bus, the Strela/Kometa-compatible geometry. TWO axles, rounded rear-engined body, large sweeping divided front windscreen, rounded rear glazing and blue-tinted CURVED ROOF-SIDE PANORAMA panes. The front is SMOOTH with a period triangular LAZ emblem and separate round headlamps; do NOT add the broad horizontal early LAZ-695 lower grille.\nCRITICAL EQUIPMENT: a shallow EMPTY RECTANGULAR ROOF RACK/FRAME sits over the FORWARD ROOF, with slim metal rails and supports. A RAISED REAR ROOF AIR-INTAKE SCOOP is present at the back. Preserve both; not a modern air conditioner or luggage load. Roof centre otherwise solid with modest vent/hatch details, no extra suburban central glass skylights.\nONLY ONE FRONT passenger door on the far RIGHT side; no rear folding city door. Cream/ivory main body and roof, blue lower skirt and restrained blue side sweep, period full hubcaps. No invented Strela/Kometa name text, route/fleet number, roof luggage or extra rack structure.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nPreserve the EARLY PANORAMIC LAZ profile: swept divided curved front windscreen, slim metal frames, blue-tinted curved roof-SIDE glass and rounded rear glazing. No generic upright trolleybus cab, modern touring coach front, air-conditioner pod, orange roof markers, ladder or invented rack. The central-roof glass/hatches, right-side door count, rack and rear intake must follow this case exactly; ordinary colour or nickname never changes those facts.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a1.png",
+      "master_sha256": "7c38b7a267fca9ddc5db8c647f9fa78f2955331f1db21b9776417a810c036b19",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T17:02:54.575659+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-TOURING-RACK-a2-receipt.json",
+      "receipt_sha256": "5521e2baa725767a743c96f874e630a2416114799a692337aeff0a04e04dfd0e",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "5b88cf7ffcf5d4176e161f98a9669e57de1f713da0c513c29a8d402c381d0b2e",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCRITICAL FRONT PANORAMIC GLASS TOPOLOGY CORRECTION:\nThe blue-tinted upper roof-SIDE panes must continue FORWARD around the curved front roof corners as DISTINCT TRANSPARENT BLUE GLASS EYEBROW/CORNER PANES immediately ABOVE and AROUND the main front windscreen. Replace the oversized SOLID PAINTED FOREHEAD CAP at the front with those curved GLASS panes and slim metal mullions. These are actual transparent glazing with depth/reflections and glimpses of interior, NOT a blue-painted roof patch. Do not stop the panoramic glass behind the driver.\nSHORTEN the overly TALL generic main front windscreen: retain its lower sill/front-body relationship, lower its upper boundary to make room for the separate curved upper-corner glass row. Keep the main windscreen and upper eyebrows visibly separate. Retain only a narrow central front roof/header strip where needed; no huge solid forehead or generic tall modern-coach front.\nPreserve the side-window rhythm, two axles, wheelbase/wheels, rounded rear, body palette/trim and all case-specific roof/door hardware described below. Passenger doors stay on far RIGHT side, not transplanted onto the driver's visible LEFT side. Complete vehicle and all equipment stay inside a slightly wider catalogue camera view, about70%canvas width (roughly x230..1306), true natural height/proportions. No distortion or cutaway.\nSMOOTH FRONT AND MARKER CORRECTION: retain the smooth front panel with no early horizontal grille. Replace the red/down-pointing triangular crest with a SLIM BLUE UPWARD-POINTING STYLIZED Л-ARROW: apex UP, two slender legs down, open/light centre, not a solid red downward triangle or generic shield. No invented text inside. Replace the small rectangular grey marker lights below the round headlamps with SMALL ROUND AMBER marker lamps in their corresponding positions. No additional lights or roof lamps.\n\nTHIS CASE: LAZ-695B TOURING. Preserve the shallow FORWARD ROOF RACK/FRAME and RAISED REAR AIR-INTAKE SCOOP, together with the existing modest solid roof hatch detail. ONE FRONT passenger door on the FAR RIGHT, no rear folding city door. No extra central rectangular glass skylights. Keep the cream/blue palette and existing ordinary side sweep, and preserve the smooth front. Do not remove the rack or change this into the three-hatch/two-door city version.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a1.png",
+          "sha256": "7c38b7a267fca9ddc5db8c647f9fa78f2955331f1db21b9776417a810c036b19"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.png",
+      "master_sha256": "3baedf0b44f05371ad86983b7e3224deb7c6d53f14eb7aa87960ac4b61d770d3",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-MTB82D",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:22:55.513864+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-MTB82D-a1-receipt.json",
+      "receipt_sha256": "43f3be015ca34e7794f465fec607c67d4009dbc2775e2c2e25a869c9fc45d65e",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-MTB82D-a1.actual-args.json",
+      "original_arguments_sha256": "54d556bd0cdc103c5c8faf5c328995c78eca13afcb23b0fcef79f36ddf7e2cfc",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: MTB-82D trolleybus. Two axles and a long single-deck rounded shell, modest rounded flat nose, divided front windscreen, two small round headlamps, thin bumper and period trim. A distinctive separate row of SMALL OVAL CLERESTORY WINDOWS runs above the larger rectangular side-window row; preserve this oval upper row, not a modern full-height window wall.\nTwo tall folding passenger entrances at front and rear on the far RIGHT side. Twin trolley poles pivot from paired roof bases, lying rearward stowed close above a long dark roof pad, supported by a rear cradle/frame; both complete pole tips visible within frame. Include restrained roof base/insulator hardware and rear ladder/frame consistent with a period trolleybus, not a pantograph or a third pole. No overhead wires, tracks or added electric equipment. Cream roof/window band and dark navy-blue lower body, dark wheels and understated chrome. Do not substitute a TBU-1 shell.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a1.png",
+      "master_sha256": "69bc8b070e6e583213b3ab2dd67de6dbbf1abff067478e9fe50357e5e37e427d",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-MTB82D",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T16:36:24.010795+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-MTB82D-a2-receipt.json",
+      "receipt_sha256": "30e44093a8e5e10cca951a2b5752762e7fd2257321cb37292352a574a08efd6b",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-MTB82D-a2.actual-args.json",
+      "original_arguments_sha256": "726b36c86c06bda9963ca9a2d913ae14bf464c5386e29849bc074646877aaf33",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nThe single input is our OWN generated bus/trolleybus illustration and is the EDIT TARGET. No third-party photograph is provided. Preserve the correct bus identity, axles, body length/wheelbase, wheels, palette, driver-side window row, own archival illustration style and uniform ivory #F3EAD8 backdrop except for the specifically named corrections.\nNative output exactly1536x1024 opaque PNG. Pull the virtual CAMERA BACK modestly: complete vehicle INCLUDING poles/equipment should fit roughly x230..1306 (about70%width), broad balanced margins, not a 77–79%width close-up. Preserve natural height and true full-size proportions rather than stretching to a percentage. Same nose LEFT/rear RIGHT, LEFT driver's side front-three-quarter, camera near headlamp height; soft restrained shadow, no scenery/horizon/gradient/captions/watermark. This is a native generation camera edit, not external crop/pad/resize/mirror/recolour.\n\nTARGETED MTB-82D CORRECTIONS:\n1. Completely REMOVE the ONE LARGE ARCHED blank destination housing above the front windscreen. Replace that structure with TWO SEPARATE SMALL HORIZONTAL OVAL destination-display housings, side by side, separated by a SMALL ROUND CENTRE BADGE. They are low compact oval panels in the front header, not one connected arch and not a large window. Keep their contents neutral/blank rather than invent route text.\n2. REMOVE the long almost-full-height ladder from the DRIVER'S REAR SIDE corner. Replace it with only a SHORT UPPER REAR roof-access ladder/frame on the REAR END face, curving over the roof edge and ending around the upper rear-window area. No ladder running down the driver's side to the bumper. Do NOT remove all rear ladder hardware: short upper rear access is required.\nPreserve the oval clerestory row above the main side windows, two axles, compact front/corner boundary and EXACTLY TWO stowed rearward trolley poles with their paired bases, pad and support cradle. Cream/blue paint and restrained period trim. No extra pole, large front pane housing, invented electrical appliance or new equipment. All pole tips remain in frame.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a1.png",
+          "sha256": "69bc8b070e6e583213b3ab2dd67de6dbbf1abff067478e9fe50357e5e37e427d"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a2.png",
+      "master_sha256": "1c375829c34a7bd0fcc9f0b20f9a5d52f64d3456c7e52489ae1a8363da17426b",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-NATI-A",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:22:01.850417+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a1-receipt.json",
+      "receipt_sha256": "f1a2f456e76b36130ba001c3c7f537b3959dc1a3bd27dc1d06f09d7cfdeb530b",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a1.actual-args.json",
+      "original_arguments_sha256": "8049104e615e4f582d8dd57a3012818efe1941d7fcd5766b3fe0faf050736538",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: NATI-A streamlined rear-engined single-deck bus. Two axles, rounded compact flat front, tall split front windscreen, two small round lamps low on the front panel, horizontal decorative bright trim and rounded integrated bumpers. Long row of rectangular side windows with slim horizontal opening divisions, rounded rear quarter glazing and a smoothly rounded roof/end silhouette. Long plain central roof inset/panel and modest forward roof vent detail. Rear engine grille and lower rear-corner ventilation are consistent with the rear-engined shell; no bonnet.\nTwo right-side passenger door openings, front and farther aft ahead of the rear axle, are part of this body; no folding passenger door on the near driver's side. Use a dark navy-blue lower body with cream roof and cream wheel-arch surrounds and fine restrained period trim. The paint and decorative route/header print are ordinary; omit readable route/fleet markings rather than invent them. Not a trolleybus: no poles, no overhead electrical hardware. No roof rack or panorama skylight row.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a1.png",
+      "master_sha256": "ea887ecf4784d4c575ffe5866da7533cbbaff593350a76117ba765c1ac40509d",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-NATI-A",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T16:35:36.997668+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a2-receipt.json",
+      "receipt_sha256": "9a54d419341b65eac8046680af300a94b6bc6592f7f761aa7a8e911567ec5017",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a2.actual-args.json",
+      "original_arguments_sha256": "ebb6b83bb7666a0579e1acabfe9ace97ed82636a1610704750cb32352b0f8171",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nThe single input is our OWN generated bus/trolleybus illustration and is the EDIT TARGET. No third-party photograph is provided. Preserve the correct bus identity, axles, body length/wheelbase, wheels, palette, driver-side window row, own archival illustration style and uniform ivory #F3EAD8 backdrop except for the specifically named corrections.\nNative output exactly1536x1024 opaque PNG. Pull the virtual CAMERA BACK modestly: complete vehicle INCLUDING poles/equipment should fit roughly x230..1306 (about70%width), broad balanced margins, not a 77–79%width close-up. Preserve natural height and true full-size proportions rather than stretching to a percentage. Same nose LEFT/rear RIGHT, LEFT driver's side front-three-quarter, camera near headlamp height; soft restrained shadow, no scenery/horizon/gradient/captions/watermark. This is a native generation camera edit, not external crop/pad/resize/mirror/recolour.\n\nTARGETED NATI-A CORRECTIONS:\n1. REMOVE the conspicuous RAISED FORWARD ROOF SCOOP with its large black mouth. Replace it with only SHALLOW LOUVRES/GILL SLITS in the FRONT HEADER/roof skin and a NARROW THIN RECTANGULAR destination/header treatment directly above the windscreen. A low flush/slightly raised shallow louvred patch is sufficient; absolutely no raised intake mouth, cowl or large scoop. Preserve the long plain central roof panel.\n2. Make the front windscreen plane MORE UPRIGHT AND FLATTER, with narrow upright frames and restrained corner transition. Remove the strong backward sweep and broad modern wraparound corner glazing. Reconstruct a period compact flat-front NATI-A boundary, not a generic later panoramic bus. Do not invent a numerical pane-count rule or add a passenger entrance to the driver's side.\nKeep the two small round front lamps, two axles, rounded rear-engined shell, side-window rhythm and rear-side ventilation. Dark navy lower body, cream roof/arches and restrained thin period bright trim. Do not enlarge or add heavy chrome bars. No new equipment, lettering, route number or geometry elsewhere.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a1.png",
+          "sha256": "ea887ecf4784d4c575ffe5866da7533cbbaff593350a76117ba765c1ac40509d"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a2.png",
+      "master_sha256": "cd3ec3f07cf61e4ac6904d82811ee6a9d02c7d4867006ad107be903d87f64dd1",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-NATI-A",
+      "attempt": "a3",
+      "at_utc": "2026-11-28T16:58:12.877943+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a3-receipt.json",
+      "receipt_sha256": "bb1b02a24dda11b9078abd8d320fbb2d26ee87b2ac87fc3230ea8344101151a2",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a3.seven-authority.actual-args.json",
+      "original_arguments_sha256": "a747829a3c7f30edbd55b71eb6839a2f90bab8b80ae55bf151f0653487f8dbee",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCHANGE ONLY THE HEIGHT OF THE TWO EXISTING ROUND FRONT HEADLAMPS. Move BOTH round headlamps UP from the lower-third of the lower front panel to its UPPER THIRD, close below the windscreen/upper front trim. Keep the original lamp diameter, horizontal spacing, round chrome housings and symmetric front placement. Remove their old low positions completely and restore plain navy painted metal there. There must still be EXACTLY TWO lamps, not two pairs. Position their centres in the upper part of the navy front panel, not near the bumper.\nEVERYTHING ELSE IS UNCHANGED: accepted upright flatter front, shallow louvres, narrow rectangular header, glazing divisions, roof and side windows, two axles, rear vents, cream/navy palette, thin bright trim, bumper, wheels, full bus size/framing and camera. Do not reframe, resize the bus, change the windscreen or add apparatus. Only the two lamp positions move.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a2.png",
+          "sha256": "cd3ec3f07cf61e4ac6904d82811ee6a9d02c7d4867006ad107be903d87f64dd1"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a3.png",
+      "master_sha256": "138f8a863a574da4c9b5b8f828cebaf8d27c2df7accd3a8908dba0bee5136e01",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-TBU1",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:23:49.018730+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-TBU1-a1-receipt.json",
+      "receipt_sha256": "453c6fe0a304e981913593eb11508a8c658d881561b3935cf71d14e9071269c7",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-TBU1-a1.actual-args.json",
+      "original_arguments_sha256": "b446b37db5de56f835fae3cf7b78575f4f32121cbb799a74f38df3cd21366d86",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: TBU-1 trolleybus, distinct from the MTB-82D. Long TWO-AXLE single-deck body with a broad gently curved wraparound front, tall divided front glazing continuing into corner glass, long tall rectangular main side windows. NO separate band of small oval clerestory windows above the main row. Rounded front and rear ends; two round low headlamps, simple bumper and thin horizontal period trim.\nTwo stowed rearward roof trolley poles, paired roof pivot bases/insulators, long dark roof pad and rear support frame; all poles/tips in frame. No pantograph or overhead catenary. Keep passenger entrances on far RIGHT side; do not invent exposed door leaves on the driver's left side. Yellow roof/window band and green lower body with restrained silver trim, period steel wheels. No invented service lettering or fleet number.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a1.png",
+      "master_sha256": "acae1dcdb947bb87939aa3469391546c9e48c21b06a9c938854179910154bc45",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-TBU1",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T16:37:09.245226+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-TBU1-a2-receipt.json",
+      "receipt_sha256": "4d3025364f05ac06fd6d09840ba8ecfd3905589e8a98f9063fb6c34c7ba7afdb",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-TBU1-a2.actual-args.json",
+      "original_arguments_sha256": "22966b8055f1b6e8d566a7c03e97fab2bb5b56c266a585db74e3bc9d88972956",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nThe single input is our OWN generated bus/trolleybus illustration and is the EDIT TARGET. No third-party photograph is provided. Preserve the correct bus identity, axles, body length/wheelbase, wheels, palette, driver-side window row, own archival illustration style and uniform ivory #F3EAD8 backdrop except for the specifically named corrections.\nNative output exactly1536x1024 opaque PNG. Pull the virtual CAMERA BACK modestly: complete vehicle INCLUDING poles/equipment should fit roughly x230..1306 (about70%width), broad balanced margins, not a 77–79%width close-up. Preserve natural height and true full-size proportions rather than stretching to a percentage. Same nose LEFT/rear RIGHT, LEFT driver's side front-three-quarter, camera near headlamp height; soft restrained shadow, no scenery/horizon/gradient/captions/watermark. This is a native generation camera edit, not external crop/pad/resize/mirror/recolour.\n\nTARGETED TBU-1 CORRECTIONS:\n1. Add TWO SMALL HORIZONTAL OVAL destination-display panels, separated by a SMALL ROUND CENTRE BADGE, immediately ABOVE THE FRONT WINDSCREEN in the front header. These are low compact surface housings, not a large central arch; no invented route lettering.\n2. REMOVE the TWO UNPROVED RAISED LUMPS on the FORWARD ROOF CENTRE just behind that header. Restore a LOW SMOOTH ROUNDED source-like roof surface there, with no invented horns, vents or beacons. Do not relocate the unwanted lumps elsewhere.\nPreserve the broad rounded TBU-1 front/corners and large main rectangular side windows; do not turn it into MTB-82D or add an oval clerestory row along the sides. EXACTLY TWO trolley poles and TWO axles; keep the current paired pole bases and rear cradle, body/window rhythm and yellow/green finish. Do not guess a numerical windscreen pane count, add doors to the driver's side, or add a ladder/extra appliance. Maintain a real full-size trolleybus.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a1.png",
+          "sha256": "acae1dcdb947bb87939aa3469391546c9e48c21b06a9c938854179910154bc45"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a2.png",
+      "master_sha256": "099979614f04307a28ee861b0fa3b6c314504238e57326be148308ea8201ad26",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:40:00.851569+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1-receipt.json",
+      "receipt_sha256": "bca7865a55b21b05c01da7211a60b8716a1d9341844f188d05ebd7d375df38e6",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "2aff478c77f04932b9f364de16077e8922b0fa4cdc98776e38cf8c5eeb99c176",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: YaA-2 Gigant long bonneted bus, RED/CREAM execution with a PROMINENT PROJECTING FRONT ROOF VISOR. THREE axles: one front axle and close rear tandem. Long low bonnet, upright rectangular radiator, separate curved front wings, two round lamps and simple bright front bumper. Long enclosed passenger body behind the driving position.\nMake the wide FORWARD ROOF VISOR distinct: roof/header projects over the front windscreen, with angular end cheeks/nameplate edge. This is not the flush-header blue YaA-2. Do NOT add the two exposed small forward roof vent caps of that other execution. Keep the long low raised roof monitor/vent farther aft. Rectangular side-window rhythm, large oval back window, TWO rear-mounted spare wheels side by side, not relocated to the side. Front and rear passenger entrances are on the far RIGHT side.\nRed lower body with cream window band, light grey roof and dark period wheels. No trolley poles, rack, military details, readable fleet number or invented exact model-year suffix.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nCRITICAL BONNET DETAIL: the visible HOOD SIDE panel must carry NARROW VERTICAL PARALLEL LOUVRE SLITS as a row of slim upright cuts. Do NOT copy the OWN Kat's three wide stacked HORIZONTAL louvre packages. Preserve the exact designated visor/forward-roof-vent execution of this case, the raised elongated centre roof monitor, THREE axles/rear tandem and TWO back-mounted spare wheels. No added rear-side passenger windows, extra axles or military fittings.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1.png",
+      "master_sha256": "62ce8b2c5fc21dd597310cd8355b9da33706f4fc9c9a51eaf059b6183eb5102d",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T16:59:02.046675+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2-receipt.json",
+      "receipt_sha256": "b6eef67cc6fb21ab964ae9e12475d8cc36ac014e4c2319383f4a15fbe024957a",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "eb07a750d640abfe71ce741f7240490d0b9d8bfe30ee75709050312533a1cf07",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCORRECT ONLY THE WRONG REAR PARTS ON THE VISIBLE LEFT SIDE AND THE OVERSIZED VISOR.\nREMOVE the large oval window from the LEFT SIDE rear body. Restore the uninterrupted normal row of RECTANGULAR SIDE WINDOWS through the left rear-quarter, with the same narrow vertical mullions and cream window band as the preceding bays. There is NO circular/oval side window.\nREMOVE BOTH spare wheels AND their brackets from the visible LEFT SIDE. Restore plain red lower side body panels and clean normal rear-quarter body silhouette there, no recesses or wheel supports.\nThe oval REAR window and two spare wheels belong ONLY on the vehicle's vertical BACK END FACE, which is hidden from this front-left angle. Do NOT move or expose hidden rear-face parts anywhere on the side, roof, door or fenders. It is correct not to see them in this viewpoint.\nREDUCE the huge box-like canopy over the windscreen to a MODEST FIXED PROJECTING ROOF BROW/visor following the compact roof line, with a shallow nameplate edge and restrained small end cheeks. It is still a projecting visor distinct from the flush-header blue version, but not a deep box, giant awning or truck fairing.\nPreserve THREE axles and rear tandem, the roof monitor, red/cream/grey palette, existing narrow VERTICAL hood-side slots, bonnet/radiator/headlamps, wheels and camera/framing. Do not add the blue version's two round forward roof vents or any new equipment.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1.png",
+          "sha256": "62ce8b2c5fc21dd597310cd8355b9da33706f4fc9c9a51eaf059b6183eb5102d"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.png",
+      "master_sha256": "4d8230f7d1564db254b1caa45673bc04e494aca1b14cbce4a7aa345f1bf43f80",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YAA2-SMOOTH-HEADER",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:39:05.993300+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1-receipt.json",
+      "receipt_sha256": "8c3830a15f2657b3bcb02643f410172abef84d9beb5fe3e1be6d9f2f6103b2dc",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "4be75dd2112cd7c25d7994bd5ec112a26e631692faea5d4056807e286a8e7bcb",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: YaA-2 Gigant long bonneted bus, the BLUE execution with SMOOTH NON-PROJECTING front roof header. THREE axles: one front axle and close rear tandem. A long short-height bonnet, upright rectangular radiator, separate curved front mudguards, two round lamps and simple bright bumper ahead of the enclosed long passenger body. Driver is behind the bonnet; not a cabover bus.\nThe broad roof front is close to flush over the windscreen, WITHOUT a large visor/nameplate overhang. TWO SMALL ROUND VENT CAPS are on the FORWARD ROOF. A long low raised roof monitor/vent with narrow side openings sits farther aft on the roof. Long row of rectangular passenger side windows. The rear has one large oval window and TWO spare wheels mounted side by side on the back, naturally mostly hidden at this front viewpoint; do not move spares to the side to expose them.\nTwo right-side passenger door openings, forward and rearward. Dark blue body and light grey roof, period pressed steel wheels. Preserve the long three-axle bus proportions. No projecting front visor, roof rack, trolley poles or invented military equipment.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nCRITICAL BONNET DETAIL: the visible HOOD SIDE panel must carry NARROW VERTICAL PARALLEL LOUVRE SLITS as a row of slim upright cuts. Do NOT copy the OWN Kat's three wide stacked HORIZONTAL louvre packages. Preserve the exact designated visor/forward-roof-vent execution of this case, the raised elongated centre roof monitor, THREE axles/rear tandem and TWO back-mounted spare wheels. No added rear-side passenger windows, extra axles or military fittings.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1.png",
+      "master_sha256": "15d98e7af1040341d3ab0bfa3e00d17196030f8880ab01b147c3ed93fac3a016",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YATB3-REAR-ENTRY",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:41:00.871964+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-REAR-ENTRY-a1-receipt.json",
+      "receipt_sha256": "62c34f84f650c25c1e7e3928ba8da02dfe444f0af77b85a9dc2712b8e82a25b6",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-REAR-ENTRY-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "1c3238b6d6443fbd103f327c7f90d8a48312474fdca686b2c8703b4144439946",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: YaTB-3 DOUBLE-DECKER TROLLEYBUS, the REAR-PASSENGER-ENTRY-ONLY configuration. Tall rounded two-storey shell, THREE axles with one front and a close rear tandem. Two complete rows/decks of rectangular windows, divided front windows on both levels and curved front corners. Two round front lamps low on the lower nose, thin horizontal lower trim/bumper.\nFar RIGHT passenger side has ONLY ONE REAR doorway/open-platform entrance BEHIND the rear tandem. There is NO forward passenger entrance beside the front axle: that right front lower side is closed/windowed. The normal small driver's door/window on the left is not a passenger entrance. No extra door opening on the near left side.\nTwin stowed rearward trolley poles on paired roof bases, support framework and long roof pad; both tips visible, no overhead wire or pantograph. Light blue body with cream roof and restrained cream horizontal bands/window accents. Normal full-size tall proportions, not a London modern bus, not an articulated bus. No invented route/fleet number or extra stair tower.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nFront is a period upright double-deck shell with divided rectangular glazing on both decks and restrained curved corners. Any destination-board detail is a small flat rectangular panel between levels, NOT a giant arched forehead window or a pair of MTB oval panels. No external staircase tower or modern London/AEC radiator. Preserve this case's EXACT right-side passenger entrance topology even where the driver's-side camera conceals it.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a1.png",
+      "master_sha256": "a8105b630da04748e994ab845460c167f56588a0c215b00ba3cb532d3ff9f17f",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YATB3-REAR-ENTRY",
+      "attempt": "a2",
+      "at_utc": "2026-11-28T16:59:59.476293+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-REAR-ENTRY-a2-receipt.json",
+      "receipt_sha256": "480ecb37f11c22cb85114f591517e3acc78e349d05ec7e6143986e5e98f42277",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-REAR-ENTRY-a2.seven-authority.actual-args.json",
+      "original_arguments_sha256": "d65cb8d0407d206509d3435c1b10491d06ff170f01f3d80ce6c933c933cb355e",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. The SINGLE input image is our OWN generated vehicle and is the EDIT TARGET. No third-party image is provided. Native output exactly1536x1024 opaque PNG. Preserve the own restrained full-size archival illustration style, uniform warm ivory #F3EAD8, soft contact shadow, nose LEFT/rear RIGHT, driver's LEFT side front-three-quarter at headlamp height. Do not add people, scenery, text, fleet numbers, watermarks, equipment or model-year claims. No external crop/pad/resize/recolour/mirror.\n\nCLOSE THE WRONG OPEN ENTRANCE/PLATFORM at the visible LEFT REAR lower-body corner. Fill that opening with the correct CLOSED DRIVER-SIDE REAR WALL: extend the normal lower-deck side-window row and closed blue body panel cleanly to the rear, consistent with the existing adjacent window/body rhythm. The LEFT rear corner must be enclosed, not an open doorway, stepwell or London-style open platform.\nThe ONLY passenger entrance is on the FAR RIGHT REAR side, hidden from this front-left view. Do NOT create a passenger entrance on the left, the rear-left corner or an exposed open rear platform. Do not force a hidden right-side entrance into view. Preserve the small normal front LEFT DRIVER'S door.\nKeep THREE axles/rear tandem, TWO complete decks/window rows, TWO trolley poles, current front/header, palette, body geometry, framing, wheelbase and wheels exactly. No other door/equipment additions or camera change.\n",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a1.png",
+          "sha256": "a8105b630da04748e994ab845460c167f56588a0c215b00ba3cb532d3ff9f17f"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a2.png",
+      "master_sha256": "3a5609dc2409cda9d55b7dd5c25b635b4bb6bf71f06d15c0a920d03f2e17df74",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-BUS-YATB3-TWO-ENTRY",
+      "attempt": "a1",
+      "at_utc": "2026-11-28T16:41:58.395103+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-TWO-ENTRY-a1-receipt.json",
+      "receipt_sha256": "b9020e1a73dbf93bdaf01f5b8a74ba319da4e30364820bd12fd617bbb05be669",
+      "original_arguments_path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-TWO-ENTRY-a1-revised-before-call.actual-args.json",
+      "original_arguments_sha256": "d19ce570e2864ee7ad807a23ad0cca5afe1e6859f7a59f27ec12e8ff7707fd5b",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY WIDE CATALOGUE VIEW: draw the entire vehicle AND every pole/rack/bumper within about the central70% of the1536-wide canvas, approximately x230..1306, leaving broad balanced ivory margins. Not an edge-filling close-up; do not exceed roughly73%width. Keep true full-size proportions/natural height. Native1536x1024 opaque PNG.\nUse case: historical-scene.\nAsset: one premium archival catalogue illustration of a REAL FULL-SIZE historical bus/trolleybus, not a diecast or plastic miniature.\nINPUT ROLE: the SINGLE provided OWN Katyusha illustration is STYLE/CAMERA/LIGHT/BACKGROUND REFERENCE ONLY. Never copy its truck, bonnet, grille, military identity, rocket launcher, axle arrangement or olive paint. No third-party photographic pixels are input.\nNative output EXACTLY1536x1024 opaque PNG, landscape3:2. Uniform museum ivory #F3EAD8 extending to every edge/corner, no gradient, vignette, horizon, road, floor texture or base. One restrained soft contact shadow.\nComplete vehicle in front THREE-QUARTER view, NOSE LEFT/rear RIGHT, LEFT DRIVER'S longitudinal side visible; camera around HEADLAMP height, natural moderate perspective, not an overhead toy view. All mirrors, poles, rack and bumpers inside frame. Leave broad balanced margins: WHOLE vehicle including any projecting equipment spans approximately x230..1306 (about70% width). Natural vehicle proportions take priority; do not enlarge a long low bus vertically to an arbitrary height. No cropping and no forced oversized foreground wheel.\nMuseum-quality realistic illustrative materials: thin painted metal, clear normal automotive glass, realistic rubber tyres, controlled period chrome and soft neutral archival studio light matching the OWN style anchor. No toy casting seams, mould flash, thick toy glazing, plastic axles, packaging, people, scenery, captions or watermarks. No invented registration, fleet/unit number, route board text or added service insignia. Doors/engine panels closed; no cutaway.\nDOOR SIDE RULE: passenger entrances described below belong on the vehicle's RIGHT side, opposite this camera. Do NOT transplant right-side passenger folding doors onto the near LEFT driver's side simply to display them. Retain the correct far-side structure naturally without drawing an impossible through-view. No extra axles or invented apparatus.\nSUBJECT: YaTB-3 DOUBLE-DECKER TROLLEYBUS, the TWO-PASSENGER-ENTRANCE configuration. Tall rounded two-storey shell, THREE axles: one front plus close rear tandem. Two full rows/decks of rectangular glazing, divided front glazing on both levels, curved front corners, two round lower front lamps and thin period bumper/trim.\nFar RIGHT passenger side has TWO separate entrances: a FORWARD doorway near the front axle/driving position and a REAR doorway behind the tandem. This structural forward opening distinguishes it from the rear-entry-only YaTB-3. Keep passenger door openings on the far right, not transplanted to the near left driver's side; no impossible cutaway. Normal small left driver door is not an additional passenger entrance.\nTwin stowed rearward trolley poles, paired roof pivot bases, support framework and long roof pad; all tips inside frame. Dark/medium blue body and roof with cream window bands and restrained trim, dark wheels. Do not substitute a single-deck bus, modern double-decker or rear-entry-only shell. No invented registration/fleet/route lettering.\n\nSTRICT FACTUAL INVARIANTS: no invented roof lamps, horns, beacons, ladders, high scoops or destination housings unless the SUBJECT specification explicitly requires that exact item. No generic MTB/TBU/modern bus front substituted for this body. No third-party source photograph is a conditioning input. No external raster transform. The OWN Kat input is only style/camera/light; its structural details are irrelevant.\nFront is a period upright double-deck shell with divided rectangular glazing on both decks and restrained curved corners. Any destination-board detail is a small flat rectangular panel between levels, NOT a giant arched forehead window or a pair of MTB oval panels. No external staircase tower or modern London/AEC radiator. Preserve this case's EXACT right-side passenger entrance topology even where the driver's-side camera conceals it.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-TWO-ENTRY-a1.png",
+      "master_sha256": "78998fbbd4c449f0edb8ccf968811d936dc8cba65b3865c323ea0152fcdfd891",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "PRODUCED_PENDING_ROOT_AND_INDEPENDENT_VISUAL_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:30:46.578714+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1-receipt.json",
+      "receipt_sha256": "7564c55d5a1cd70bddbb9c9339979fd6931c85991f42b9547747cd758420a2e4",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.arguments.json",
+      "original_arguments_sha256": "8bc44ee314ca346faba4b8094885185c683b89f64bd05b303a61b348ce780c02",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: ZIL-MMZ-4502 EARLY-FRONT short-wheelbase two-axle dump truck, light blue bonnet/cab, white grille fascia, dark green steel dump body. CRITICAL EARLY FRONT: each big ROUND HEADLAMP is in the UPPER position at an outer end of fascia, and its much smaller front indicator is DIRECTLY BELOW it. Never invert that order. Grille has broad early horizontal/oval openings. One continuous wide CURVED WINDSCREEN, NO central structural divider; two rectangular roof ventilation flaps. Dump body is a HIGH BOXY RECTANGULAR steel tub with visible VERTICAL external reinforcing ribs on side, a high ribbed front headboard immediately behind cab, and upper rear hinge ears. No smooth sloping bucket substitution. Short chassis, two axles, rear dual tyres, plain black bumper, no front winch.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.png",
+      "master_sha256": "58e2548a1777e6f91dfccadcc12a27676a2be4cfccd141b68fc830387d650a52",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+      "attempt": "v2",
+      "at_utc": "2026-11-28T16:43:08.116281+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2-receipt.json",
+      "receipt_sha256": "276adf57761b5ccc5b2da9501eb9e58a1220ba1d1efc9e1c36550714af337df6",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.actual-args.json",
+      "original_arguments_sha256": "2abb6d9c647ab939b12dd2e0d7437a0f5e5b71413355c9133c89f895564d07ef",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. This is a TARGETED CORRECTION of our OWN image1, not a new design. All input pixels are our own generated catalogue illustrations. Keep the vehicle identity, body and mechanical architecture except the explicitly listed corrections. Keep nose LEFT, rear RIGHT, driver side visible, front3quarter at headlamp-height, muted realistic full-size vehicle materials, warm seamless museum ivory #F3EAD8, soft contact shadow. No background scene, no text, no packaging/baseplate/watermark. Final output must be a native fully opaque PNG1536x1024. No external raster processing.\n\nInput1 is the OWN EARLY RIBBED MMZ DUMP TRUCK that must remain the subject. Image2 is another OWN illustration used ONLY as reference for early grille-hole geometry. Do not copy image2's flatbed cargo body, long chassis or headboard onto the dump truck.\nReplace the three uniformly huge oval grille holes on image1 with this precise early fascia hierarchy, matching ONLY image2 face architecture: ONE VERY THIN narrow black upper slot immediately below bonnet; MIDDLE ROW of several SHORT NARROW RECTANGULAR slots; TWO BROADER lower apertures divided by a CENTRAL VERTICAL BRIDGE. No three giant oval openings. Keep big round headlamps at the UPPER outer positions and SMALL front indicators BELOW them.\nClose BOTH raised roof vent flaps fully FLUSH with the cab roof: shallow closed rectangular panels, no raised scoops/roof boxes. Replace round mirror heads with period VERTICAL RECTANGULAR rear-view mirrors on thin standard arms. Keep one continuous curved windscreen with NO structural centre divider.\nPreserve input1 blue cab/white fascia, green HIGH RECTANGULAR VERTICALLY RIBBED dump tub, short two-axle dump chassis, rear tyre setup and upper rear hinge ears. No flatbed, smooth sloping bucket or winch substitution. Preserve balanced original about70–73percent width, fullvehicle margins, perspective, museum ivory background and light; no rescale/crop/flip. Only listed targeted corrections.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.png",
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.png",
+          "sha256": "58e2548a1777e6f91dfccadcc12a27676a2be4cfccd141b68fc830387d650a52"
+        },
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png",
+          "sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+      "master_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-MMZ4502-LATE-RIBBED",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:31:52.100775+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1-receipt.json",
+      "receipt_sha256": "2d3ba842d7ae457e070cccf06c6ef47913106be2ef80d4dce442bec5ea9bca8f",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.arguments.json",
+      "original_arguments_sha256": "474331a475829f49de24dbcbafa3d25506e47a558bbe9f7a3e824a15d300e148",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: ZIL-MMZ-4502 LATER-FRONT short-wheelbase two-axle dump truck, olive cab/bonnet, dark green ribbed dump body. CRITICAL LATER FRONT: a SMALL front amber indicator is at the UPPER position of each outer fascia end, and the LARGE ROUND HEADLAMP is immediately BELOW it. Grille has several narrow horizontal slots. One continuous wide CURVED WINDSCREEN, NO central structural divider; two rectangular roof ventilation flaps. Dump body is a HIGH BOXY RECTANGULAR steel tub with clear VERTICAL external reinforcing ribs on side, a high ribbed front headboard and upper rear hinge ears. This is NOT the smooth-sided sloping later bucket. Short chassis, two axles, rear dual tyres; no winch.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.png",
+      "master_sha256": "2468b9b9974ca106542097d7f4ea495f9e239b629a62d29862a32210c0d5d6c2",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-MMZ4502-LATE-SMOOTH",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:34:05.760094+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1-receipt.json",
+      "receipt_sha256": "e790c8f6f46191be75d1b16d913356443a07968c24f4af4b8b9d8ba7c00006ec",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.actual-args.json",
+      "original_arguments_sha256": "1128c010dd3b52221f54b638a056c293b35437a2b7175ae9ffa91c894620fd96",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: ZIL-MMZ-4502 LATER dump truck, medium blue bonnet/cab, white late grille fascia, plain light-grey steel dump bucket. CRITICAL FRONT: SMALL amber front indicators ABOVE LARGE ROUND HEADLAMPS at each outer end; several narrow horizontal grille slots. One continuous curved windshield WITHOUT central structural divider, two rectangular roof ventilation flaps. CRITICAL BUCKET: smooth/sloping steel side panels with a long horizontal shoulder/crease, tapered lower sides, high forward over-cab protective lip and upper rear hinge ears. There are NO VERTICAL SIDE REINFORCING RIBS like the older rectangular dump body. Short two-axle dump chassis, rear dual tyres, no winch.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.\nRoof clarification from actual inspected source: the TWO rectangular roof ventilation panels are CLOSED and nearly FLUSH with the curved roof, only a shallow rectangular seam/ridge. NOT raised/open scoops, NOT tall vents, no rooftop hardware. ",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.png",
+      "master_sha256": "df5f3397a3d3098d9a0099d4b01e5d95f3958a1d9481e97af7c666793036bb58",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG10D-CANVAS",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:28:30.703848+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG10D-CANVAS-v1-receipt.json",
+      "receipt_sha256": "df9ed618f3971bf750929a14749c08656799718bc02b44f20098690a1d9ccb45",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG10D-CANVAS-v1.arguments.json",
+      "original_arguments_sha256": "7be54ed83d7b93fdfbec25a1abed34a9008f4f4a1c4309109071010b45d55d90",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: YaG-10D NATI period bonneted THREE-AXLE cargo truck, front axle plus closely spaced rear tandem, not a four-axle YaG12. Tall upright radiator, long louvred diesel-truck bonnet, separate rounded front wings and two round headlights beside radiator. Short enclosed angular sand-coloured cab with dark roof and a clearly PROJECTING SUN VISOR above divided windshield. Long high-sided sand cargo platform with a LOW BROAD olive canvas canopy, shallow arch, broad folded panels and modest visible seams; canvas is NOT a tall near-semicircular military tent towering far above cab. Canvas present and cargo hidden. Period wheels and plausible full-size chassis.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v1.png",
+      "master_sha256": "6d27df77ac323aca7e9533dcc61d07d0f17f4eaa072090b58c394c713ed226d9",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG10D-CANVAS",
+      "attempt": "v2",
+      "at_utc": "2026-11-28T16:40:59.145469+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG10D-CANVAS-v2-receipt.json",
+      "receipt_sha256": "97746877b721810216ee82f032ee33846a27abd3c090ce3c2bb5cdde0e96ebc6",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG10D-CANVAS-v2.actual-args.json",
+      "original_arguments_sha256": "854bb2355926657158d49cfc46704096bb17fa6db13a4b4c68bfc3f0c0cfb9c2",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. This is a TARGETED CORRECTION of our OWN image1, not a new design. All input pixels are our own generated catalogue illustrations. Keep the vehicle identity, body and mechanical architecture except the explicitly listed corrections. Keep nose LEFT, rear RIGHT, driver side visible, front3quarter at headlamp-height, muted realistic full-size vehicle materials, warm seamless museum ivory #F3EAD8, soft contact shadow. No background scene, no text, no packaging/baseplate/watermark. Final output must be a native fully opaque PNG1536x1024. No external raster processing.\n\nREQUIRED bonnet correction: remove ALL horizontally stacked gill/louvre packages. Replace them with ONE LONG ROW of many NARROW VERTICAL louvre slots on the side of the bonnet. The long axis of EACH individual slot runs straight UP AND DOWN. It must be unmistakably upright narrow slits, NOT horizontal dashes in packages. Keep the existing bonnet silhouette and radiator.\nRaise only the rounded canopy crown so its highest point is visibly SLIGHTLY ABOVE the top of the dark CAB ROOF, as a LOW BROAD shallow arch, not a tall rounded military tent. Replace the deep adjustable braced visor with a SHORT FIXED modest projecting roof lip and NO diagonal brackets. Keep THREE axles, rear tandem, long cargo platform, sand cab and olive canvas.\nFRAMING correction by a wider CAMERA inside this native edit: move camera farther away while preserving actual vehicle geometry, until complete truck occupies about69–71percent of image WIDTH. Leave approximately220–240pixels or more clear ivory margin at BOTH left and right; do not keep80–85percent width from the input. Preserve all wheel/bumper edges and natural proportions; do not stretch or squish the truck. Re-render the wider scene natively, not a pasted/resized bitmap.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v1.png",
+          "sha256": "6d27df77ac323aca7e9533dcc61d07d0f17f4eaa072090b58c394c713ed226d9"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v2.png",
+      "master_sha256": "bff434545e2569a20dc882f2b092d9ba51724b7c8795aff5ad8fe78af71a06b7",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG12-OPEN",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:29:42.007757+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG12-OPEN-v1-receipt.json",
+      "receipt_sha256": "f738cbe53d312a77a05978e2a82affb7f692b872dbbed41241b0100c5e0fe3a0",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG12-OPEN-v1.arguments.json",
+      "original_arguments_sha256": "863b7603bfe4f963ccf393554a72c59e6663cbb56b494d6e7d4914e60096cbba",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: dark green YaG-12 experimental 8x8 period bonneted OPEN FLATBED truck. EXACTLY FOUR AXLES TOTAL: two closely spaced front axles beneath the extended front fenders and two rear axles; show four wheel positions on the visible driver side. Long louvred bonnet, tall upright radiator, round headlights beside it, angular short enclosed cab with divided front windshield and period projecting roof/visor. Plain high wooden-board cargo platform is completely OPEN with visible empty floor, NO canvas, NO hoops. Do not turn this into two-axle YaG5D or three-axle YaG10.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v1.png",
+      "master_sha256": "558c0d2ac31523dabd7f4d61626dde01a0d8d418e98abe71cd279d4823dc639e",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG12-OPEN",
+      "attempt": "v2",
+      "at_utc": "2026-11-28T16:41:54.873881+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG12-OPEN-v2-receipt.json",
+      "receipt_sha256": "bb4ffb25bceeb247a79e64e6df18cb47924cff3d60a6d3ebd1f7317a08dec39c",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG12-OPEN-v2.actual-args.json",
+      "original_arguments_sha256": "04b942cd641ce093fd61f1d67afde7553abf40b5507f64a602f693957eaf0192",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. This is a TARGETED CORRECTION of our OWN image1, not a new design. All input pixels are our own generated catalogue illustrations. Keep the vehicle identity, body and mechanical architecture except the explicitly listed corrections. Keep nose LEFT, rear RIGHT, driver side visible, front3quarter at headlamp-height, muted realistic full-size vehicle materials, warm seamless museum ivory #F3EAD8, soft contact shadow. No background scene, no text, no packaging/baseplate/watermark. Final output must be a native fully opaque PNG1536x1024. No external raster processing.\n\nREQUIRED bonnet correction: remove ALL horizontally stacked gill/louvre packages. Replace them with ONE LONG ROW of many NARROW VERTICAL louvre slots on the side of the bonnet. The long axis of EACH individual slot runs straight UP AND DOWN. It must be unmistakably upright narrow slits, NOT horizontal dashes in packages. Keep the existing bonnet silhouette and radiator.\nPreserve exactly FOUR AXLES, the two front wheel positions under the extended front fenders and rear tandem, OPEN low wooden cargo platform and empty visible floor. Do NOT add canvas. Preserve the cab/radiator/visor profile and dark green paint.\nFRAMING correction by a wider CAMERA inside this native edit: move camera farther away while preserving actual vehicle geometry, until complete truck occupies about69–71percent of image WIDTH. Leave approximately220–240pixels or more clear ivory margin at BOTH left and right; do not keep80–85percent width from the input. Preserve all wheel/bumper edges and natural proportions; do not stretch or squish the truck. Re-render the wider scene natively, not a pasted/resized bitmap.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v1.png",
+          "sha256": "558c0d2ac31523dabd7f4d61626dde01a0d8d418e98abe71cd279d4823dc639e"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v2.png",
+      "master_sha256": "b1f20df069197de7428623c5d7f91ab36db61abb2f7ba356360f2afb3ed07fa5",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG5D-CANVAS",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:27:10.784967+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG5D-CANVAS-v1-receipt.json",
+      "receipt_sha256": "88e39230e4ad5aa75c4480a20c57c4ef6d8dc99f031b59965c5df08a6e845396",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG5D-CANVAS-v1.arguments.json",
+      "original_arguments_sha256": "26efd2667945d3fdde3be3e792f1d8d53f8cef8c189ed2b0b470e582b2c8a889",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: YaG-5D Kodzhu period bonneted TWO-AXLE cargo truck, not YaG10 or a bus. Tall narrow upright dark radiator, long louvred bonnet, separate rounded front fenders, small round headlights at either side of radiator. Short enclosed angular cab with a distinctly projecting sun visor over a divided front windshield and dark flat cab roof. Yellow-sand cab/chassis with black fenders. Standard high-sided cargo platform behind cab carries a LOW BROAD brown canvas canopy, its shallow rounded roof just above cab and four broad rectangular stitched panel/flap outlines along visible side. Opaque canvas, NOT glazed windows, NOT open cargo bed. Preserve two axles only; period narrow tyres, realistic full-size mechanical construction.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v1.png",
+      "master_sha256": "1e11808724a0ad09e6af68eb668ee1fb68fa7d5d0a1d0847acf45f449df11cbf",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-YAG5D-CANVAS",
+      "attempt": "v2",
+      "at_utc": "2026-11-28T16:39:33.582001+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG5D-CANVAS-v2-receipt.json",
+      "receipt_sha256": "1d37f94f84ef0c2696055b8dceef9a7778ec78ed6202aa27419320625dafe8c6",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG5D-CANVAS-v2.actual-args.json",
+      "original_arguments_sha256": "f44c68d225a1d1d3007d0451bba5d2e33175d36cb950e784112cb906cdbf02ad",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. This is a TARGETED CORRECTION of our OWN image1, not a new design. All input pixels are our own generated catalogue illustrations. Keep the vehicle identity, body and mechanical architecture except the explicitly listed corrections. Keep nose LEFT, rear RIGHT, driver side visible, front3quarter at headlamp-height, muted realistic full-size vehicle materials, warm seamless museum ivory #F3EAD8, soft contact shadow. No background scene, no text, no packaging/baseplate/watermark. Final output must be a native fully opaque PNG1536x1024. No external raster processing.\n\nREQUIRED bonnet correction: remove ALL horizontally stacked gill/louvre packages. Replace them with ONE LONG ROW of many NARROW VERTICAL louvre slots on the side of the bonnet. The long axis of EACH individual slot runs straight UP AND DOWN. It must be unmistakably upright narrow slits, NOT horizontal dashes in packages. Keep the existing bonnet silhouette and radiator.\nReplace the deep tilted adjustable sun-awning and its diagonal support braces above the windshield with a SHORT FIXED NARROW ROOF LIP integral to the cab, close above glass. No hinges/brackets/diagonal braces. Keep exactly TWO axles, the brown LOW canvas with four opaque rectangular side-panel outlines, cargo platform, sand cab and black fenders.\nFRAMING correction by a wider CAMERA inside this native edit: move camera farther away while preserving actual vehicle geometry, until complete truck occupies about69–71percent of image WIDTH. Leave approximately220–240pixels or more clear ivory margin at BOTH left and right; do not keep80–85percent width from the input. Preserve all wheel/bumper edges and natural proportions; do not stretch or squish the truck. Re-render the wider scene natively, not a pasted/resized bitmap.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v1.png",
+          "sha256": "1e11808724a0ad09e6af68eb668ee1fb68fa7d5d0a1d0847acf45f449df11cbf"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v2.png",
+      "master_sha256": "c001369431b14a617b9529c1ce78f701d539cf6b914f551c2e4b175e554ae6da",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-ZIL130-EARLY-FLATBED",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:35:14.720948+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1-receipt.json",
+      "receipt_sha256": "0e4280486c017062f4bccae0a824e18ba37dfdb253d1ec8b4dfb689d8a630fd8",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.actual-args.json",
+      "original_arguments_sha256": "899068722e9ca0cf1b589b7e311ed391b0f07f98116c89cdba043db27f34daf4",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: ordinary standard-wheelbase ZIL-130 EARLY-FRONT OPEN FLATBED truck. Medium-blue cab and blue wooden-board cargo sides, white grille fascia, plain muted grey wheels. CRITICAL EARLY FRONT: LARGE ROUND HEADLAMPS ABOVE smaller front indicators, one pair at each end of fascia. CRITICAL EARLY GRILLE APERTURE HIERARCHY: ONE VERY THIN narrow black slot at the upper edge below the bonnet; a MIDDLE ROW of several SHORT NARROW RECTANGULAR slots; at the LOWER edge TWO BROADER horizontal openings separated by a central VERTICAL BRIDGE. It is NOT three uniform giant oval holes. Follow this hierarchy exactly with big headlamps ABOVE the small lower markers. One continuous wide curved windshield, ABSOLUTELY NO central vertical structural frame splitting front glass. Two rectangular roof ventilation flaps. Standard-length open empty wooden cargo platform with board lines, side hinges and normal headboard; NO canvas, NO tall slat extension, NO dump tub, NO long-wheelbase130G bed, NO special equipment/service marking. Two axles, rear dual tyres; no winch.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.\nRoof clarification from actual inspected source: the TWO rectangular roof ventilation panels are CLOSED and nearly FLUSH with the curved roof, only a shallow rectangular seam/ridge. NOT raised/open scoops, NOT tall vents, no rooftop hardware. ",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png",
+      "master_sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED",
+      "attempt": "v1",
+      "at_utc": "2026-11-28T16:36:33.108013+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1-receipt.json",
+      "receipt_sha256": "67ab44444ca99d0880d6eb7c9ae6d21cebe5bcd52c2f63d52725e4308a0e28bc",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.actual-args.json",
+      "original_arguments_sha256": "a65a8adf49cf3e05cb714803362113ea432c772674545643afa474a1a6bac867",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup. Asset type: a canonical catalogue prototype illustration of a FULL-SIZE historical vehicle, not a toy product photo.\nInput image1 is OUR OWN illustration used ONLY as a museum catalogue STYLE/LIGHTING/CAMERA reference. Completely replace its rocket truck subject with the vehicle specified below. Do not copy its weapons, extra axles, cab, protective shields or emblem. No foreign photographs are inputs.\nScene/style: restrained highly realistic full-size vehicle rendering, believable metal, rubber, wood/canvas where appropriate; immaculate but not plastic toy sheen. Plain uniform warm ivory #F3EAD8 seamless background, soft studio light and modest contact shadow; no scenery, horizon, vignette, people, baseplate, packaging, watermark or caption.\nComposition: landscape native PNG EXACTLY1536x1024, completely opaque. Nose points LEFT, rear RIGHT, driver side visible, FRONT THREE-QUARTER view at HEADLAMP HEIGHT. Entire vehicle/tyres/bumpers visible with generous margin. Vehicle about69–71percent canvas width, not oversized closeup and not tiny. Preserve natural vehicle proportions; do not stretch to force height. Match own style anchor's scale and quiet lighting.\n\nSubject: ordinary standard-wheelbase ZIL-130-76 LATER-FRONT OPEN FLATBED truck, medium-blue cab and cargo sides, white grille fascia, black wheels. CRITICAL LATE FRONT: SMALL amber front indicators ABOVE LARGE ROUND HEADLAMPS at both outer fascia ends, several narrow horizontal grille slots. One continuous wide curved windshield WITHOUT a central structural divider. Two rectangular roof ventilation flaps. Standard-length open empty wooden-board cargo platform with horizontal board lines and normal side hinges, NO canvas or tall slatted extension, NO dump body, NO elongated130G chassis, NO specialised equipment/service markings. Two axles, rear dual tyres, no winch.\nConstraints: full-size base_vehicle illustration, not a claim of precise hidden interior/engine hardware. Keep the explicitly stated body, axle count, canopy, fascia/lamps and glazing configuration. No extra axles, invented roof beacons, spare service equipment, fleet numbers, registration numbers or readable captions. Only ordinary paint choice is waived, not body/equipment. Render one vehicle only. Do not crop, mirror or digitally resize an existing raster: create the final native1536x1024 composition directly.\nRoof clarification from actual inspected source: the TWO rectangular roof ventilation panels are CLOSED and nearly FLUSH with the curved roof, only a shallow rectangular seam/ridge. NOT raised/open scoops, NOT tall vents, no rooftop hardware. ",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.png",
+      "master_sha256": "0e7c67413dc05298d2cf831e2fc51e57246eb8dc603ae45e847623203d9f2542",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "group_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED",
+      "attempt": "v2",
+      "at_utc": "2026-11-28T16:58:40.476388+00:00",
+      "receipt_path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2-receipt.json",
+      "receipt_sha256": "c495d7fad08ea52c32556ff9c84239bedffee9605dfbaed9a67ded454e3961d2",
+      "original_arguments_path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.actual-args.json",
+      "original_arguments_sha256": "8a7ce5b8afa9441ff8dc7cea5dcf9c36c5ca322cfca32105a15ca21c50dac149",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Asset type: canonical full-size historical vehicle catalogue illustration. Input image1 is OUR OWN generated ZIL-130-76 late-front flatbed v1 and is the EDIT TARGET, not a foreign photograph. Make only these precise corrections while preserving the truck identity and all compatible geometry.\n1. Replace BOTH rectangular amber upper front indicator lenses with small ROUND amber lenses at exactly the SAME positions ABOVE the large round headlamps. Keep the large lower headlamps in place and preserve their sizes/order; do not swap upper and lower lamps.\n2. Replace the round visible side mirror with a period VERTICAL RECTANGULAR mirror on its same arm, a modest narrow upright housing.\n3. Pull the camera back so the entire truck occupies about 69–71 percent of the 1536-pixel canvas width, with generous balanced left/right margin. This is a newly generated native camera composition, NOT digital raster resizing or cropping. Keep natural proportions and headlamp-height front three-quarter camera, nose LEFT and driver LEFT side visible.\nINVARIANTS: preserve continuous wide curved windscreen with NO structural centre divider; late-front fascia with existing narrow horizontal grille slots; two CLOSED nearly FLUSH rectangular roof ventilation panels; medium-blue cab and empty standard-length blue horizontal wooden-board cargo platform, side hinges and normal headboard; two axles with rear dual tyres; ordinary chassis/wheelbase, black tyres and wheels; no winch or service apparatus. Keep full vehicle/tyres/bumpers visible. Do NOT convert to dump truck, add canvas, long 130G bed, tall slats, roof hardware, beacons, captions or readable registration.\nStyle: retain restrained realistic museum full-size metal/wood/rubber rendering, uniform warm ivory #F3EAD8 seamless background, quiet soft studio lighting and modest contact shadow. No toy base, package, people, props, scene or watermark. Output one native opaque RGB PNG exactly 1536x1024. Do not distort the body to force height, mirror the truck or externally transform any raster.",
+        "referenced_image_paths": [
+          "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.png",
+          "sha256": "0e7c67413dc05298d2cf831e2fc51e57246eb8dc603ae45e847623203d9f2542"
+        }
+      ],
+      "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.png",
+      "master_sha256": "78bd64839e93a36018f35a26eb6c7693e3d90b1d111fd84a7c11e321e8c7bd08",
+      "native_original_byte_identical_rechecked": true,
+      "producer_status_chronological": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+      "one_builtin_call": true
+    }
+  ]
+}

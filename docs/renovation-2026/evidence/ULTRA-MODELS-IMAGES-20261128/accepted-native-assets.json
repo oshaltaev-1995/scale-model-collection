@@ -1,0 +1,372 @@
+{
+  "count": 19,
+  "generated": 19,
+  "existing_reuse": 0,
+  "rows": [
+    {
+      "asset_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3",
+      "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.png",
+      "sha256": "d3504e04fef4940c0cffb5dd970412bfec4c2b0800e7a4cb814864c806f4d6b6",
+      "targets": [
+        "1a06ae30-0886-4bff-afc6-39f60f0f02f7",
+        "c878b7ec-ebf8-487e-a1ba-5175f5ea961a"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Final central opaque route/header housing restored between BOTH transparent blue wraparound corner panes. Group-specific roof glass/hatches/intake, door/body generation and shallow grille or badge preserved. Root FULL native/source review and independent qualified PASS. Natural complete-bus framing accepted manually, no claim exact tiny casting/hidden mechanisms/fleet print. Ordinary paint ignored only within adopted body group.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-final-three-LAZ-native-acceptance.json",
+      "root_QA_sha256": "b64f9355fc4f1c1e0cd2f9448019c5b019cb5f0e94bfab830e91fbf46d36e192",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v3.json",
+      "independent_QA_sha256": "3ef42c17a87c1ac4418b9578d035bc06f650b24acd07349c71a0808d21d498e4"
+    },
+    {
+      "asset_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3",
+      "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.png",
+      "sha256": "1dd3e5825dee29954e0ef8d1ac76527e743a156c761fb9eff1e0e9459da39c17",
+      "targets": [
+        "57f7f471-71bf-4ba0-9f4e-a2b5fa855550",
+        "727a67c7-9640-441f-b1b3-e32cb9c143eb"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Final central opaque route/header housing restored between BOTH transparent blue wraparound corner panes. Group-specific roof glass/hatches/intake, door/body generation and shallow grille or badge preserved. Root FULL native/source review and independent qualified PASS. Natural complete-bus framing accepted manually, no claim exact tiny casting/hidden mechanisms/fleet print. Ordinary paint ignored only within adopted body group.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-final-three-LAZ-native-acceptance.json",
+      "root_QA_sha256": "b64f9355fc4f1c1e0cd2f9448019c5b019cb5f0e94bfab830e91fbf46d36e192",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v3.json",
+      "independent_QA_sha256": "941adff717cb630a807c4624be7e6d0c6ce7cd1297f22c11456007707afefd78"
+    },
+    {
+      "asset_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE-a3",
+      "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.png",
+      "sha256": "f23288b76b76f4f92924b4a24fae1035b046139990aa3d7f84b2711fc18cfe1a",
+      "targets": [
+        "256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c",
+        "bba1b107-31d4-48ff-8c05-8dc8c432d984"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Final central opaque route/header housing restored between BOTH transparent blue wraparound corner panes. Group-specific roof glass/hatches/intake, door/body generation and shallow grille or badge preserved. Root FULL native/source review and independent qualified PASS. Natural complete-bus framing accepted manually, no claim exact tiny casting/hidden mechanisms/fleet print. Ordinary paint ignored only within adopted body group.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-final-three-LAZ-native-acceptance.json",
+      "root_QA_sha256": "b64f9355fc4f1c1e0cd2f9448019c5b019cb5f0e94bfab830e91fbf46d36e192",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v3.json",
+      "independent_QA_sha256": "3a357d4032dea3ed151884525244e9d85f7a418206381b9c1853193fd15d7d6f"
+    },
+    {
+      "asset_id": "ULTRA-BUS-LAZ695B-TOURING-RACK-a2",
+      "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.png",
+      "sha256": "3baedf0b44f05371ad86983b7e3224deb7c6d53f14eb7aa87960ac4b61d770d3",
+      "targets": [
+        "18a6074d-2427-4497-9ec6-df0936be38f9",
+        "9c9c2324-42d6-45a4-bef8-754e63d69e4d"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Actual touring forehead is broadly glazed, unlike early/city central opaque header. Front roof rack/rear intake/single RIGHT door retained. 73.18% width accepted as balanced.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v2.json",
+      "independent_QA_sha256": "a2774d3c6c3fa11ff274c511169e8d1f228dca66530c599d4bc1e38cf4e7e212"
+    },
+    {
+      "asset_id": "ULTRA-BUS-MTB82D-a2",
+      "group_id": "ULTRA-BUS-MTB82D",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a2.png",
+      "sha256": "1c375829c34a7bd0fcc9f0b20f9a5d52f64d3456c7e52489ae1a8363da17426b",
+      "targets": [
+        "1346297f-fe74-4c3a-ace5-09c1413d23b4",
+        "453ddbeb-c67a-4476-bb12-30c2f1649617",
+        "4b3632ed-f36c-4916-bdc0-ea649559c93a",
+        "518b7902-6a97-493b-966e-2bff9c233169",
+        "6d10b306-83d8-4566-af55-aeecb677e0c9"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "MTB82Dbody,10upperovalbays,2ovalheaderpanels,2poles,2axles andshortupperrearladder reviewed. Roofpivotmechanics/hiddenpassengerdoorleafs/fleetpaint/number notexactminiaturehardware claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-first-two-native-acceptance.json",
+      "root_QA_sha256": "6654df67e8515e5be182d58743e01deb4dfdbfb4deed70fbae45123d3846ba29",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v2.json",
+      "independent_QA_sha256": "b9edf263b23cf152a6b7674902530e92299d079094a43c45436f54ad479655b4"
+    },
+    {
+      "asset_id": "ULTRA-BUS-NATI-A-a3",
+      "group_id": "ULTRA-BUS-NATI-A",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a3.png",
+      "sha256": "138f8a863a574da4c9b5b8f828cebaf8d27c2df7accd3a8908dba0bee5136e01",
+      "targets": [
+        "6e9bab21-a3af-4861-a349-2bcb8d70471b",
+        "7703fd08-264e-4104-a59c-d9d4160985f7"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. NATI upright body, shallow roof vent and raised round headlamps corrected; no unseen internals claimed.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v3.json",
+      "independent_QA_sha256": "ddaf22cbc3c1f99243e911db6afa586f3a8d3465a50f7a7ac78e269699397b7d"
+    },
+    {
+      "asset_id": "ULTRA-BUS-TBU1-a2",
+      "group_id": "ULTRA-BUS-TBU1",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a2.png",
+      "sha256": "099979614f04307a28ee861b0fa3b6c314504238e57326be148308ea8201ad26",
+      "targets": [
+        "152c7148-ebf2-416b-962e-9bada3f12a6f",
+        "91f9ebb6-6576-4357-8557-a7ac8733e665"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "TBU1largewindowbodywithoutMTBclerestory,2ovalheaderpanels,2poles,2axles andcleanforwardroof reviewed. Hiddenmechanics/doorleafdetails/ordinaryfleetcolour notexactminiaturehardware claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-first-two-native-acceptance.json",
+      "root_QA_sha256": "6654df67e8515e5be182d58743e01deb4dfdbfb4deed70fbae45123d3846ba29",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v2.json",
+      "independent_QA_sha256": "0e62285a2313ad1879037c56ef786b8c8f02057068b5cd70378cf073b229aee4"
+    },
+    {
+      "asset_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR-a2",
+      "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.png",
+      "sha256": "4d8230f7d1564db254b1caa45673bc04e494aca1b14cbce4a7aa345f1bf43f80",
+      "targets": [
+        "9d475e58-e228-498f-b5f1-89b8582d1c57"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Wrong left-side rear spares/oval window removed; normal side glazing restored. Three axles, modest projecting brow, roof monitor retained. 73.63% width accepted as balanced.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v2.json",
+      "independent_QA_sha256": "4c5df8f6018abdbcf3e26158f2f05dce2176f0ea24dade72b4bc65568a1ae5a7"
+    },
+    {
+      "asset_id": "ULTRA-BUS-YAA2-SMOOTH-HEADER-a1",
+      "group_id": "ULTRA-BUS-YAA2-SMOOTH-HEADER",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1.png",
+      "sha256": "15d98e7af1040341d3ab0bfa3e00d17196030f8880ab01b147c3ed93fac3a016",
+      "targets": [
+        "aa1c735e-4526-4e48-b956-b1e03d385720"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Natural long-bus proportions at about74% width accepted manually, rather than changing body to fit advisory box. Rear spares/window remain on unseen BACK face.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-SMOOTH-HEADER-v1.json",
+      "independent_QA_sha256": "84059ae1b387e56fffc5bd58715a391a544d937678b26aa936b3098a9d9da9a8"
+    },
+    {
+      "asset_id": "ULTRA-BUS-YATB3-REAR-ENTRY-a2",
+      "group_id": "ULTRA-BUS-YATB3-REAR-ENTRY",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a2.png",
+      "sha256": "3a5609dc2409cda9d55b7dd5c25b635b4bb6bf71f06d15c0a920d03f2e17df74",
+      "targets": [
+        "6cb920ac-c414-4884-883e-fc792199b86e"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Closed LEFT rear; only RIGHT rear entrance is hidden, not relocated to driver side. Two decks/three axles/two poles retained.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v2.json",
+      "independent_QA_sha256": "2f288f3fbcdcdd8e6a75d0d3940a0dae0e0dc35f399ca47788f5fe60e14fe11e"
+    },
+    {
+      "asset_id": "ULTRA-BUS-YATB3-TWO-ENTRY-a1",
+      "group_id": "ULTRA-BUS-YATB3-TWO-ENTRY",
+      "native_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-TWO-ENTRY-a1.png",
+      "sha256": "78998fbbd4c449f0edb8ccf968811d936dc8cba65b3865c323ea0152fcdfd891",
+      "targets": [
+        "cdba81cb-ebdf-4fe4-9f23-10a4412eb22e"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Closed LEFT side; two RIGHT passenger entries not falsely shown through the body. Three axles/two decks/two poles retained.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-TWO-ENTRY-v1.json",
+      "independent_QA_sha256": "d47f91475094a2acfe80ccdccb323e8cf9e77d50ccc9b3516f94d7cba8ca9e83"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2",
+      "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "targets": [
+        "8227becb-8337-433b-beef-c02e0edac1aa",
+        "a9a15bb4-c9db-41f3-83a3-83ae2976d905"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Early headlamps above markers and graded grille corrected; short two-axle frame/ribbed rectangular dump tub.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.json",
+      "independent_QA_sha256": "f5a18b79b33493de8442db552197388a1c77d950d3ea36d6e769788275f46d30"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1",
+      "group_id": "ULTRA-TRUCK-MMZ4502-LATE-RIBBED",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.png",
+      "sha256": "2468b9b9974ca106542097d7f4ea495f9e239b629a62d29862a32210c0d5d6c2",
+      "targets": [
+        "1ad69089-22a5-475c-97c0-1f808430b4dd",
+        "540f12f5-8792-4137-a723-d340319d5c7f",
+        "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Late front/short frame/ribbed dump tub confirmed for Ultra, SSM1126 and actual MODIMIO LG002 miniature photos7/8. Two existing roof vent flaps shown open instead of shut: accepted operating state of same hardware, not added equipment. Mirror/rib finishing remains generic.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.json",
+      "independent_QA_sha256": "219580916d4c0c1b3b10ad98c1a385005583a7561e771b875811d809ba60ee31"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1",
+      "group_id": "ULTRA-TRUCK-MMZ4502-LATE-SMOOTH",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.png",
+      "sha256": "df5f3397a3d3098d9a0099d4b01e5d95f3958a1d9481e97af7c666793036bb58",
+      "targets": [
+        "0057f8c3-dbf1-45ac-9d67-e56ea0b09934"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Distinct smooth/sloped dump tub with forehead overhang, not ribbed body. 75.39% width manually accepted, complete vehicle and clear margins.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.json",
+      "independent_QA_sha256": "b98eb20636fb20cef26d72f819baad78cda2e60c68c1c28687c5333cf52aa492"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-YAG10D-CANVAS-v2",
+      "group_id": "ULTRA-TRUCK-YAG10D-CANVAS",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v2.png",
+      "sha256": "bff434545e2569a20dc882f2b092d9ba51724b7c8795aff5ad8fe78af71a06b7",
+      "targets": [
+        "ddf9e895-82f6-4f2f-a290-60a6a51a27c4"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Vertical hood slots, three axles and canvas crown slightly above cab retained. Toy underbody cylinders and unseen engine details not individually reconstructed.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v2.json",
+      "independent_QA_sha256": "e7e9d0bce831367fd17e4a5955c57af4a9e8cb3256afb1075bda21810b561e74"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-YAG12-OPEN-v2",
+      "group_id": "ULTRA-TRUCK-YAG12-OPEN",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v2.png",
+      "sha256": "b1f20df069197de7428623c5d7f91ab36db61abb2f7ba356360f2afb3ed07fa5",
+      "targets": [
+        "487be851-928f-4dbf-9074-cda8c88b1597"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Four axles including paired front steering axles; vertical hood louvers and open flatbed. Not compatible by YAG prefix alone.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v2.json",
+      "independent_QA_sha256": "a66434595718115f30e41829e47444e8dbeb141f04342340a1d810c618ff4bc5"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-YAG5D-CANVAS-v2",
+      "group_id": "ULTRA-TRUCK-YAG5D-CANVAS",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v2.png",
+      "sha256": "c001369431b14a617b9529c1ce78f701d539cf6b914f551c2e4b175e554ae6da",
+      "targets": [
+        "39784eaa-8499-4810-a35b-7507e642c8cc"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Vertical hood louvers and short fixed cab visor corrected; two axles/low canvas retained.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v2.json",
+      "independent_QA_sha256": "447b0d027d3e94a3b015f55de4e386f5e0961a4268a8d876290a219e14a4e971"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1",
+      "group_id": "ULTRA-TRUCK-ZIL130-EARLY-FLATBED",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png",
+      "sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348",
+      "targets": [
+        "056a343e-e72c-4160-b461-97fab9d25551",
+        "0a28c3be-f0f5-4f25-a290-8abdd8435337",
+        "0d9142e0-57c8-44f1-9f3b-049db602b2de",
+        "41b875b6-20c1-42de-ace0-1036db2ae9a8",
+        "82bb0e3a-9847-40d8-a793-5145c0ebec7c",
+        "b07f7ae0-8c82-4eab-99f6-12e2a4209304",
+        "cb15a036-26dc-47fe-bac8-1a105473e4d4",
+        "d5544ac2-1961-4a01-8d63-915c6985122a"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Early front/continuous windscreen/standard two-axle open plank bed. Mirror and headboard fine details generic. 75.46% width manually accepted. AIST adoption anchored on clear early Rit BO001 photo; conflicting late A-model photo explicitly excluded as early geometry proof. ModelPro weathering not treated as different base body.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.json",
+      "independent_QA_sha256": "425b916f89a10a713480426ba029747355d3a5c9ce49d22d5ec33a3b5f197b11"
+    },
+    {
+      "asset_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2",
+      "group_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED",
+      "native_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.png",
+      "sha256": "78bd64839e93a36018f35a26eb6c7693e3d90b1d111fd84a7c11e321e8c7bd08",
+      "targets": [
+        "18c51a9b-11aa-41b2-a3ed-0be1d6a095e4",
+        "1c5d9898-eb6f-4b5f-b471-b73b3055a6f6",
+        "6c2aec26-249e-4358-8ee5-83d0ff0eb18b",
+        "edd933a4-ea8d-4cb6-abc3-b4cf479c95d4"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Base full-size vehicle illustration. Ordinary paint, fleet markings, exact miniature casting and hidden mechanisms are not asserted; opposite-side doors are factual scope checks, not claimed visible from the chosen driver-side camera. Round upper amber markers and rectangular mirror corrected. Complete naturally proportioned standard flatbed at63.41% width/46.29% height manually accepted; advisory occupancy is not a body/technical hard gate. No additional roof marker/fog-lamp DiP variants silently included.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "root_QA_path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "root_QA_sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "independent_QA_path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.json",
+      "independent_QA_sha256": "ef6d7deb63e06e5f557e7ce125c6e6ad64522a71fe6ba5597555f0791f8fdf41"
+    }
+  ]
+}

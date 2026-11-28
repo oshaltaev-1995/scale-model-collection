@@ -1,0 +1,62 @@
+{
+  "schema": "ULTRA_TEXT_EVIDENCE_MANIFEST_V1",
+  "builder_sha256": "513b1a42acf1eb102cb88f8c29c719fea562fe73fc3e601b90bd574e65960b05",
+  "binary_files_in_packet": 0,
+  "input_originals_unchanged": true,
+  "core_targets": 27,
+  "accepted_masters": 19,
+  "new_bindings": 42,
+  "actual_builtin_calls": 37,
+  "entries": [
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/README.md",
+      "sha256": "8794768bea5d3a47dc6146c07956caf35b9d27496f991ad77d94a973759387b1",
+      "bytes": 1166
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/accepted-native-assets.json",
+      "sha256": "5d8e8d45511f38a1da0e40134e144df481bc59469992fadd8073816799870dd4",
+      "bytes": 27956
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/actual-media-bindings.json",
+      "sha256": "f23b0aa25df745323b6a154189258ad54c672b4c53242847904a49c10aa2e528",
+      "bytes": 35385
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/final-public-verification-summary.json",
+      "sha256": "09b8aa837bb669d07c6392fa1404abb02d6e3c57013c038916cc86044c70ac74",
+      "bytes": 26540
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/generation-attempts.json",
+      "sha256": "0410b7657bd2914c7dfb07559cb640f5fa5d07dfad59d943fe86cd0f167540cf",
+      "bytes": 157527
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/independent-qa-history.json",
+      "sha256": "9591129bec5685b4f2103ad48114b179954b6b9c78cf5bdefc23d86a17ab90c8",
+      "bytes": 175225
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/initial-global-family-candidate-registry.csv",
+      "sha256": "0a9ef8aa42d989d0ecf461f39b324b3f8d8c28a5c498c0eaf28dbcd429239586",
+      "bytes": 59833
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/source-and-group-evidence.json",
+      "sha256": "1d99677c630d8b12eecb1bc50b6cc6a190960cd3660f4a7a5d8c24e15a3a39d4",
+      "bytes": 268262
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ULTRA-MODELS-IMAGES-20261128/source-pins.json",
+      "sha256": "59f7c2a90e2884054b2ef4c7fd231ccaa83c5182fe25ab5a95a32727796f9182",
+      "bytes": 48403
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-ULTRA-MODELS-IMAGE-CLOSEOUT.md",
+      "sha256": "53ab3849e12a6526d01c212f1ac7c57d65d7cf2e49a1f505b532474f5b123f30",
+      "bytes": 9238
+    }
+  ]
+}

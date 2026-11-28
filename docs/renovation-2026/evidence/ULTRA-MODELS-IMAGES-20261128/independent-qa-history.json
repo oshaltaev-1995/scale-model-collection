@@ -1,0 +1,3554 @@
+{
+  "qualification": "Chronological HOLD/REVIEW records retained; only final root decisions approve assets.",
+  "rows": [
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v1.json",
+      "sha256": "d81c83717347817874cbf42af7f8b3cbab7c95c7c4806622a7eb75a251e41b3e",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-022",
+          "ULTRA-CAND-023"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1.png",
+        "master_sha256": "9dba86f25644b61f8d9d161046b104344eb2cd3c4324e55fc314a834e880eefe",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual source upper-side panoramic glazing wraps FORWARD around the front roof corners onto the forehead immediately above the main windshield. Generated upper glazing stops behind the driver/front corner and is replaced forward by a broad SOLID rounded roof cap plus a substantially taller generic main windshield. This changes characteristic front glazing topology; it is not ordinary paint or small casting trim."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual early front has a shallow single horizontal band of small vertical grille cells near/below round lamps. Generated tall multi-row horizontal chrome lattice changes the early LAZ fascia. Keep the shallow band instead of a broad generic radiator grille."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Solid central roof, front/rear roof hatches and no added central glazed rectangles preserve the 022/023 distinction. Source opposite angles confirm two tall RIGHT folding doors; no left-side passenger entrance has been invented."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left bus, natural two-axle proportions, balanced full vehicle and roof equipment visibility, warm ivory museum rendering and soft contact shadow.",
+          "Good rendering and ordinary colour waiver do not resolve missing characteristic front glazing. Numeric framing metrics advisory only."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1569028,
+          "advisory_bbox": [
+            207,
+            272,
+            1342,
+            825
+          ],
+          "advisory_WH": [
+            0.7389322916666666,
+            0.5400390625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-022-PHOTO01.native",
+            "sha256": "883d2d50121a89af40fd9c220025eaa07239e4179a32521731aa4ad95bf16d16",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-022-OBSERVED-PHOTO02.native",
+            "sha256": "43a37b94a333c6e994ce2990e3b18b37fc65c8de16ae7fae2e8a182e20906416",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-023-PHOTO01.native",
+            "sha256": "c61ef20e1da14472622ccaf0b6897b256be1fc212a701fa67611d78748560f74",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-023-OBSERVED-PHOTO02.native",
+            "sha256": "b5c9ec9636d5c8e3e21bb7e4d4f19e2a2d1eaabbc873ef96279594b68b768940",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:50:17.120058+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v2.json",
+      "sha256": "dd1935dc370c6871048e67332ca20e1a0564b9f244b538a8d261e8a79926bec6",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-022",
+          "ULTRA-CAND-023"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.png",
+        "master_sha256": "8453411d8a5b0142cccb3e249ea128b19b4871992440d748df944f97d7d37efd",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "REVIEW_REMAINING_FRONT_HEADER_DIFFERENCE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Forward upper panoramic glazing and shortened distinct main windshield replace prior solid generic cap; tall horizontal multi-row grille replaced by shallow single band of small vertical cells."
+          },
+          {
+            "severity": "REVIEW",
+            "observation": "Transparent upper front is now broad across central forehead, whereas actual022/023 retain a solid central header/route panel between corner-wrap glazing. Source-specific central header is not fully reproduced; root to decide qualified base_vehicle acceptance or narrow further correction. No exact front-header PASS claimed."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "SOLID central roof with two solid hatches and NO pair of central glass skylights retained. Two axles and closed visible driver-left rear body remain; no roof rack or rear intake added."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Two RIGHT passenger folding doors are hidden in canonical left view, not independently verified from render. Minor frame, mirror, trim and interior/hidden chassis details remain full-size reconstruction qualifications."
+          }
+        ],
+        "style_findings": [
+          "Full nose-left natural coach silhouette, headlamp-height front-left camera, warm ivory and soft contact shadow.",
+          "Framing somewhat wider than central advisory target but all vehicle visible with margins; no numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1782101,
+          "advisory_bbox": [
+            205,
+            271,
+            1343,
+            825
+          ],
+          "advisory_WH": [
+            0.7408854166666666,
+            0.541015625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-022-PHOTO01.native",
+            "sha256": "883d2d50121a89af40fd9c220025eaa07239e4179a32521731aa4ad95bf16d16",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-022-OBSERVED-PHOTO02.native",
+            "sha256": "43a37b94a333c6e994ce2990e3b18b37fc65c8de16ae7fae2e8a182e20906416",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-023-PHOTO01.native",
+            "sha256": "c61ef20e1da14472622ccaf0b6897b256be1fc212a701fa67611d78748560f74",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-023-OBSERVED-PHOTO02.native",
+            "sha256": "b5c9ec9636d5c8e3e21bb7e4d4f19e2a2d1eaabbc873ef96279594b68b768940",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:03:03.434381+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v1.json",
+          "sha256": "d81c83717347817874cbf42af7f8b3cbab7c95c7c4806622a7eb75a251e41b3e",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v3.json",
+      "sha256": "3ef42c17a87c1ac4418b9578d035bc06f650b24acd07349c71a0808d21d498e4",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE",
+        "version": "a3",
+        "candidate_ids": [
+          "ULTRA-CAND-022",
+          "ULTRA-CAND-023"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.png",
+        "master_sha256": "d3504e04fef4940c0cffb5dd970412bfec4c2b0800e7a4cb814864c806f4d6b6",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Central upper-front solid body-colour route/header housing with blank opaque inset now divides the blue transparent curved corner wraps. The prior central-header difference is resolved without losing forward panoramic glazing."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Short main windshield, shallow single vertical-cell grille band, round headlamps, two axles and closed left rear side retained."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "SOLID central roof with front/rear solid hatches and NO extra central glazed rectangles retained. No touring rack or rear intake added."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Actual two RIGHT folding doors remain unseen. Small header/frame proportions, trim, mirror, interior and hidden machinery are qualified full-size reconstruction, not exact toycasting claims."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left coach, headlamp-height front-left camera, warm ivory, soft museum light and no clipping.",
+          "Broad prior framing retained, roughly74percent width with balanced margins; no strict numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1780688,
+          "advisory_bbox": [
+            205,
+            270,
+            1343,
+            825
+          ],
+          "advisory_WH": [
+            0.7408854166666666,
+            0.5419921875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-022-PHOTO01.native",
+            "sha256": "883d2d50121a89af40fd9c220025eaa07239e4179a32521731aa4ad95bf16d16",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-022",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-022-OBSERVED-PHOTO02.native",
+            "sha256": "43a37b94a333c6e994ce2990e3b18b37fc65c8de16ae7fae2e8a182e20906416",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-023-PHOTO01.native",
+            "sha256": "c61ef20e1da14472622ccaf0b6897b256be1fc212a701fa67611d78748560f74",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-023",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-023-OBSERVED-PHOTO02.native",
+            "sha256": "b5c9ec9636d5c8e3e21bb7e4d4f19e2a2d1eaabbc873ef96279594b68b768940",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331",
+          "root-final-three-header-corrections-authority.json": "4511e44ac3c1337219303f6d29a5b13d8acdbb95fdc3d06046416210a8bd0a21"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:17:50.553991+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v2.json",
+          "sha256": "dd1935dc370c6871048e67332ca20e1a0564b9f244b538a8d261e8a79926bec6",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v1.json",
+      "sha256": "a04ce61324f0eb5a8248dfff6660c525dff3a1edb0d0f39a61c3b89347ec678c",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-020",
+          "ULTRA-CAND-021"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1.png",
+        "master_sha256": "6bfc6243738dc6104d24a0c3e36b15b671117d075b4e766f2506b8973b992d49",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual source upper-side panoramic glazing wraps FORWARD around the front roof corners onto the forehead immediately above the main windshield. Generated upper glazing stops behind the driver/front corner and is replaced forward by a broad SOLID rounded roof cap plus a substantially taller generic main windshield. This changes characteristic front glazing topology; it is not ordinary paint or small casting trim."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual early front has a shallow single horizontal band of small vertical grille cells near/below round lamps. Generated tall multi-row horizontal chrome lattice changes the early LAZ fascia. Keep the shallow band instead of a broad generic radiator grille."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Two central rectangular glazed skylights between front/rear solid roof hatches are present; curved side skylight band and two-axle rounded body remain. Actual opposite angles establish one RIGHT front passenger door and no rear door; hidden side not independently established by this render."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left bus, natural two-axle proportions, balanced full vehicle and roof equipment visibility, warm ivory museum rendering and soft contact shadow.",
+          "Good rendering and ordinary colour waiver do not resolve missing characteristic front glazing. Numeric framing metrics advisory only."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1595057,
+          "advisory_bbox": [
+            187,
+            272,
+            1357,
+            806
+          ],
+          "advisory_WH": [
+            0.76171875,
+            0.521484375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-020-PHOTO01.native",
+            "sha256": "e9557f23cf65370e986f158556d28c2f3ac1d873bbde4e63d2fa52e19fefce80",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-020-OBSERVED-PHOTO02.native",
+            "sha256": "72028f9467bddd69a79072836ab5257ce65f8a5c16c0618dec04769a7bf90ce2",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-021-PHOTO01.native",
+            "sha256": "74e5d1a3b368e73575499d6adad9a13efd92941702fd66dd087807e0cdf2f28a",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-021-OBSERVED-PHOTO02.native",
+            "sha256": "a1b2d794056dc9f0654b15f0f2e30f00752a2acf6e65e1ccf098d235583b1e75",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:50:17.045818+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v2.json",
+      "sha256": "8963e97a5792fc0309417e88a87aa8c9809abf57b19a3fa70823558b014bf746",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-020",
+          "ULTRA-CAND-021"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.png",
+        "master_sha256": "b2937768c6bb574cf4a02568a836f27f6564652f4c3ef8419911db9192fb6c0d",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "REVIEW_REMAINING_FRONT_HEADER_DIFFERENCE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Forward curved upper glazing is now transparent with thin mullions and distinct shortened main windshield below, replacing prior solid generic front cap. Prior heavy multi-row grille replaced by one shallow band of narrow vertical cells."
+          },
+          {
+            "severity": "REVIEW",
+            "observation": "New upper glazing extends as two broad central-front panes across nearly the whole forehead. Actual020/021 have curved corner-wrap panes around a solid central header/route-panel area. Thus broad front family topology is improved but central header is still not faithfully established. Root should decide whether this is acceptable qualified base_vehicle or needs narrow further correction; no exact front-header PASS claimed."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Two central rectangular GLAZED roof skylights, front/rear solid hatches, curved side roof windows and two-axle coach silhouette retained; no roof rack or rear scoop introduced."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Actual one-front RIGHT passenger-door topology lies on hidden side. Interior, frame thickness, small trim and unseen mechanics remain qualified full-size reconstruction, not exact miniature-casting assertions."
+          }
+        ],
+        "style_findings": [
+          "Full nose-left bus, headlamp-height front-left view, warm ivory and soft museum lighting; no clipping or external raster modification.",
+          "Framing remains somewhat wide compared with central70percent target; clear margins and natural coach proportions, no numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1754777,
+          "advisory_bbox": [
+            186,
+            272,
+            1357,
+            806
+          ],
+          "advisory_WH": [
+            0.7623697916666666,
+            0.521484375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-020-PHOTO01.native",
+            "sha256": "e9557f23cf65370e986f158556d28c2f3ac1d873bbde4e63d2fa52e19fefce80",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-020-OBSERVED-PHOTO02.native",
+            "sha256": "72028f9467bddd69a79072836ab5257ce65f8a5c16c0618dec04769a7bf90ce2",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-021-PHOTO01.native",
+            "sha256": "74e5d1a3b368e73575499d6adad9a13efd92941702fd66dd087807e0cdf2f28a",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-021-OBSERVED-PHOTO02.native",
+            "sha256": "a1b2d794056dc9f0654b15f0f2e30f00752a2acf6e65e1ccf098d235583b1e75",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:02:22.629029+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v1.json",
+          "sha256": "a04ce61324f0eb5a8248dfff6660c525dff3a1edb0d0f39a61c3b89347ec678c",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v3.json",
+      "sha256": "941adff717cb630a807c4624be7e6d0c6ce7cd1297f22c11456007707afefd78",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS",
+        "version": "a3",
+        "candidate_ids": [
+          "ULTRA-CAND-020",
+          "ULTRA-CAND-021"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.png",
+        "master_sha256": "1dd3e5825dee29954e0ef8d1ac76527e743a156c761fb9eff1e0e9459da39c17",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Broad solid central forehead/header housing with blank opaque inset now interrupts front glazing; blue transparent corner-wrap panes remain on BOTH sides. Prior broad centre-glazing review is resolved without reverting to wholly solid front cap."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Short main windshield, shallow single horizontal band of vertical grille cells, round headlamps, two axles and panoramic upper-side glazing retained."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Two additional central GLAZED rectangular skylights between front and rear SOLID hatches retained; no touring rack or rear scoop added."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Actual one-front RIGHT passenger door is hidden; no exact unseen-door/interior/engine claim. Header dimensions, window frames, small trim and ordinary paint are qualified full-size reconstruction, not exact miniature mould fidelity."
+          }
+        ],
+        "style_findings": [
+          "Full nose-left coach, all roof apparatus visible, headlamp-height driver-left front three-quarter camera, warm ivory and restrained realistic museum light.",
+          "Prior broad framing preserved with clear margins; about76percent width is outside central advisory target, not claimed numeric PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1761491,
+          "advisory_bbox": [
+            186,
+            272,
+            1357,
+            806
+          ],
+          "advisory_WH": [
+            0.7623697916666666,
+            0.521484375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-020-PHOTO01.native",
+            "sha256": "e9557f23cf65370e986f158556d28c2f3ac1d873bbde4e63d2fa52e19fefce80",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-020",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-020-OBSERVED-PHOTO02.native",
+            "sha256": "72028f9467bddd69a79072836ab5257ce65f8a5c16c0618dec04769a7bf90ce2",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-021-PHOTO01.native",
+            "sha256": "74e5d1a3b368e73575499d6adad9a13efd92941702fd66dd087807e0cdf2f28a",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-021",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-021-OBSERVED-PHOTO02.native",
+            "sha256": "a1b2d794056dc9f0654b15f0f2e30f00752a2acf6e65e1ccf098d235583b1e75",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331",
+          "root-final-three-header-corrections-authority.json": "4511e44ac3c1337219303f6d29a5b13d8acdbb95fdc3d06046416210a8bd0a21"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:17:02.384397+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v2.json",
+          "sha256": "8963e97a5792fc0309417e88a87aa8c9809abf57b19a3fa70823558b014bf746",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v1.json",
+      "sha256": "c69355c6d299265d40a45c2d7554e9754402dd54d73a82de3c3d69eec53bae0d",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-026",
+          "ULTRA-CAND-027"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1.png",
+        "master_sha256": "0c9d61a6818d30e43c9a3e3c80202ef4b9e30e9d4239fb723794767cdaeb73b1",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual source upper-side panoramic glazing wraps FORWARD around the front roof corners onto the forehead immediately above the main windshield. Generated upper glazing stops behind the driver/front corner and is replaced forward by a broad SOLID rounded roof cap plus a substantially taller generic main windshield. This changes characteristic front glazing topology; it is not ordinary paint or small casting trim."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Smooth front/round lamps, raised rear roof intake, three solid roof hatches and NO roof rack preserve the city intake group. Actual opposite angles establish two RIGHT folding doors; visible LEFT side stays closed."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Front badge typography, marker trim, seating and hidden mechanical apparatus remain qualified full-size reconstruction, not exact toycasting claims."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left bus, natural two-axle proportions, balanced full vehicle and roof equipment visibility, warm ivory museum rendering and soft contact shadow.",
+          "Good rendering and ordinary colour waiver do not resolve missing characteristic front glazing. Numeric framing metrics advisory only."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1568146,
+          "advisory_bbox": [
+            201,
+            275,
+            1341,
+            833
+          ],
+          "advisory_WH": [
+            0.7421875,
+            0.544921875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-026-UNOMAG-PHOTO01.native",
+            "sha256": "4637577c65454164bd800b4bff378a949a54229714c9f14f1f7562e16126498b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-026-OBSERVED-PHOTO02.native",
+            "sha256": "7c3b0e17d42f0fc3ca316620f8b29c8cf0d30c205e5fce73969fa6b405598f7c",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-027-PHOTO01.native",
+            "sha256": "4ebc068abb201e1a9a277b9e31ed811fc67458b87eb4bf47dac50df41ce538fa",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-027-OBSERVED-PHOTO02.native",
+            "sha256": "3cbb2a5d1bd56c05e128e0558c4cd3fb68ff4df77239cf4fd5f7a315c44d8d13",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:50:17.259220+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v2.json",
+      "sha256": "aedf56d8d06b244fee6e2a3b058564bc1f2dd92db0adf521d11fe40de9456f16",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-026",
+          "ULTRA-CAND-027"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.png",
+        "master_sha256": "c5b7cf8a38f4ad2f1680760f8730a631b146186098ed3038c81f77e3c502b843",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "REVIEW_REMAINING_FRONT_HEADER_DIFFERENCE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Transparent curved forehead/corner panes and shorter main windscreen replace solid generic front cap. Upward blue front mark and ROUND amber lower marker lenses replace inverted badge/rectangular grey lamps."
+          },
+          {
+            "severity": "REVIEW",
+            "observation": "A narrow red solid divider now separates broad transparent front upper panes; actual026/027 have a broader solid central header/route-panel area between blue corner-wrap panes. Central header reproduction remains qualified rather than exact. Root to decide acceptance with recorded limitation or another narrow correction; no automatic extra call requested."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "THREE solid rectangular roof hatches, raised rear air intake and NO touring rack retained, as do two axles and rounded panoramic coach body. No early radiator grille added."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Actual two tall RIGHT folding passenger doors lie on hidden far side; not independently verified from this render. Intake grille internals, winged front mark fine detail, mirror, trim and hidden mechanics/interior are full-size reconstruction, not exact casting claims."
+          }
+        ],
+        "style_findings": [
+          "Whole vehicle and all roof equipment visible, nose-left front-left headlamp-height view, warm ivory and restrained realistic museum lighting.",
+          "Natural coach geometry and clear balanced margins; numeric width advisory, not semantic fidelity proof."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1773228,
+          "advisory_bbox": [
+            200,
+            278,
+            1342,
+            833
+          ],
+          "advisory_WH": [
+            0.7434895833333334,
+            0.5419921875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-026-UNOMAG-PHOTO01.native",
+            "sha256": "4637577c65454164bd800b4bff378a949a54229714c9f14f1f7562e16126498b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-026-OBSERVED-PHOTO02.native",
+            "sha256": "7c3b0e17d42f0fc3ca316620f8b29c8cf0d30c205e5fce73969fa6b405598f7c",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-027-PHOTO01.native",
+            "sha256": "4ebc068abb201e1a9a277b9e31ed811fc67458b87eb4bf47dac50df41ce538fa",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-027-OBSERVED-PHOTO02.native",
+            "sha256": "3cbb2a5d1bd56c05e128e0558c4cd3fb68ff4df77239cf4fd5f7a315c44d8d13",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:04:51.394643+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v1.json",
+          "sha256": "c69355c6d299265d40a45c2d7554e9754402dd54d73a82de3c3d69eec53bae0d",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v3.json",
+      "sha256": "3a357d4032dea3ed151884525244e9d85f7a418206381b9c1853193fd15d7d6f",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695B-CITY-INTAKE",
+        "version": "a3",
+        "candidate_ids": [
+          "ULTRA-CAND-026",
+          "ULTRA-CAND-027"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.png",
+        "master_sha256": "f23288b76b76f4f92924b4a24fae1035b046139990aa3d7f84b2711fc18cfe1a",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Broad opaque body-colour central front header housing with blank inset replaces the narrow red divider, between BOTH retained transparent blue upper-corner panes. Source-header topology review resolved."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Short main windshield, smooth lower fascia, upward blue arrow-like emblem, ROUND amber small lower markers and round main headlamps retained."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "THREE solid roof hatches plus raised rear air intake and NO touring rack retained. Two axles and closed driver-left rear side/body remain."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Two actual RIGHT folding passenger doors are hidden; no exact unseen-door/interior/engine claim. Header/frame proportions, emblem fine wing trim and intake internals remain qualified full-size reconstruction, not exact toycasting identity."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left coach and roof equipment visible, headlamp-height driver-left front three-quarter camera, restrained warm-ivory museum lighting.",
+          "Broad prior frame preserved with margins, about74percent width; no strict numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1754878,
+          "advisory_bbox": [
+            200,
+            277,
+            1342,
+            833
+          ],
+          "advisory_WH": [
+            0.7434895833333334,
+            0.54296875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-026-UNOMAG-PHOTO01.native",
+            "sha256": "4637577c65454164bd800b4bff378a949a54229714c9f14f1f7562e16126498b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-026",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-026-OBSERVED-PHOTO02.native",
+            "sha256": "7c3b0e17d42f0fc3ca316620f8b29c8cf0d30c205e5fce73969fa6b405598f7c",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-027-PHOTO01.native",
+            "sha256": "4ebc068abb201e1a9a277b9e31ed811fc67458b87eb4bf47dac50df41ce538fa",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-027",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-027-OBSERVED-PHOTO02.native",
+            "sha256": "3cbb2a5d1bd56c05e128e0558c4cd3fb68ff4df77239cf4fd5f7a315c44d8d13",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331",
+          "root-final-three-header-corrections-authority.json": "4511e44ac3c1337219303f6d29a5b13d8acdbb95fdc3d06046416210a8bd0a21"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:18:37.341337+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v2.json",
+          "sha256": "aedf56d8d06b244fee6e2a3b058564bc1f2dd92db0adf521d11fe40de9456f16",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v1.json",
+      "sha256": "ee04c4521fd5e6513e0b6a75b50a4dfd40d624e4025f86017459751d3113b407",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-024",
+          "ULTRA-CAND-025"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a1.png",
+        "master_sha256": "7c38b7a267fca9ddc5db8c647f9fa78f2955331f1db21b9776417a810c036b19",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual source upper-side panoramic glazing wraps FORWARD around the front roof corners onto the forehead immediately above the main windshield. Generated upper glazing stops behind the driver/front corner and is replaced forward by a broad SOLID rounded roof cap plus a substantially taller generic main windshield. This changes characteristic front glazing topology; it is not ordinary paint or small casting trim."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Smooth lower front with triangular LAZ emblem/round lamps, forward shallow roof rack and raised rear intake preserve the touring equipment group. It does not wrongly acquire the early multi-row grille."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Native rack railing/support detail and extra rear side ventilation are plausible reconstruction details, not claimed exact casting features. Actual RIGHT side has one front passenger door only; hidden side topology is not proven from this canonical view."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left bus, natural two-axle proportions, balanced full vehicle and roof equipment visibility, warm ivory museum rendering and soft contact shadow.",
+          "Good rendering and ordinary colour waiver do not resolve missing characteristic front glazing. Numeric framing metrics advisory only."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1506013,
+          "advisory_bbox": [
+            217,
+            259,
+            1341,
+            809
+          ],
+          "advisory_WH": [
+            0.7317708333333334,
+            0.537109375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-024",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-024-PHOTO01.native",
+            "sha256": "b8d3b7372c2de75753e21136ab00043ff3157b66e2e83d86c7199e4422ce29ef",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-024",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-024-OBSERVED-PHOTO02.native",
+            "sha256": "8c1620a3096776f68bdd8e7a1b13adb8e61dbfd0cb402c1419ea8e59ced6f0fd",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-025",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-025-PHOTO01.native",
+            "sha256": "12a1e399c7f79d004055c985d08034c510bec729f040e7c2a5a4c97c44d99aa6",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-025",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-025-OBSERVED-PHOTO02.native",
+            "sha256": "2bf54293434b1631b156f0ad1c22cf5681f11f100d072b8fc1233c81818fbd7b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:50:17.188943+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v2.json",
+      "sha256": "a2774d3c6c3fa11ff274c511169e8d1f228dca66530c599d4bc1e38cf4e7e212",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-024",
+          "ULTRA-CAND-025"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.png",
+        "master_sha256": "3baedf0b44f05371ad86983b7e3224deb7c6d53f14eb7aa87960ac4b61d770d3",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Curved transparent blue upper glazing wraps around front corners and across touring forehead, with shortened main windscreen below. This is consistent with024/025 actual touring photos: unlike route-header early groups, these have broad glazed upper front and no central printed header panel."
+          },
+          {
+            "severity": "RESOLVED",
+            "observation": "Front emblem is now slim upward blue arrow/Л shape; two small lower markers are ROUND amber, not rectangular grey lenses. Smooth front panel and round main headlamps retained."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Shallow forward roof rack, raised rear roof intake, solid intervening roof panels, two axles and rounded panoramic coach shell retained. No early front grille or city-only extra roof hatch set introduced."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "One front RIGHT passenger door remains hidden. Exact rack railing/supports, intake inner grille, trim/frame proportions and unseen engine/interior are qualified full-size reconstruction, not toycasting-copy fidelity."
+          }
+        ],
+        "style_findings": [
+          "Full vehicle and roof equipment visible, nose-left headlamp-height front-left view, natural coach proportions and restrained warm-ivory museum presentation.",
+          "Framing somewhat wider than central target but balanced with margins, no strict numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1765297,
+          "advisory_bbox": [
+            216,
+            259,
+            1340,
+            809
+          ],
+          "advisory_WH": [
+            0.7317708333333334,
+            0.537109375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "candidate_id": "ULTRA-CAND-024",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-024-PHOTO01.native",
+            "sha256": "b8d3b7372c2de75753e21136ab00043ff3157b66e2e83d86c7199e4422ce29ef",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-024",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-024-OBSERVED-PHOTO02.native",
+            "sha256": "8c1620a3096776f68bdd8e7a1b13adb8e61dbfd0cb402c1419ea8e59ced6f0fd",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-025",
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-025-PHOTO01.native",
+            "sha256": "12a1e399c7f79d004055c985d08034c510bec729f040e7c2a5a4c97c44d99aa6",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "candidate_id": "ULTRA-CAND-025",
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-025-OBSERVED-PHOTO02.native",
+            "sha256": "2bf54293434b1631b156f0ad1c22cf5681f11f100d072b8fc1233c81818fbd7b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-laz-opposite-angles-review.json": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:03:55.335010+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v1.json",
+          "sha256": "ee04c4521fd5e6513e0b6a75b50a4dfd40d624e4025f86017459751d3113b407",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v1.json",
+      "sha256": "3f6d71f9345666071a95f8c7090b038681a4d142dac70c9f614c1faa38e76422",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-MTB82D",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-003",
+          "ULTRA-CAND-004"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a1.png",
+        "master_sha256": "69bc8b070e6e583213b3ab2dd67de6dbbf1abff067478e9fe50357e5e37e427d",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_FRONT_HOUSING_AND_LADDER",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native replaces the TWO small separate oval destination-display housings plus small circular centre detail visible above the source windscreen with ONE large central arched blank housing. This changes front-header structure, not merely unreadable text.",
+            "correction": "Restore the two low separate oval housings and their centre separation; do not just add text to the one large arch."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Native shows a long ladder running almost the full left rear-side body height. Actual003/004 opposite-side/rear photos show a short upper-rear roof-access ladder/frame at the rear window/roof area, not this full-height left-side ladder.",
+            "correction": "Use the observed short upper REAR ladder/frame and preserve trolley apparatus; do not remove all rear roof access, because sourcePHOTO02 does show it."
+          },
+          {
+            "severity": "REVIEW",
+            "observation": "Native front and driver-corner panes are broader/more generic than the compact source front header/windscreen arrangement. Compare/reconstruct actual boundary shape with the destination-housing correction; no unsupported pane-count assertion."
+          }
+        ],
+        "compatible_visible_features": [
+          "Two axles, separate oval clerestory row and main window band present.",
+          "Two trolley poles with paired bases and rear support present.",
+          "Ordinary paint differences are not the HOLD basis."
+        ],
+        "style_findings": [
+          "Full vehicle unclipped and nose-left with restrained shadow and warm ivory; no text/watermark/scenery.",
+          "Advisory large width ~76.6%; geometry/equipment findings are the decisive HOLD, not ordinary colour or metrics alone."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1641272,
+          "advisory_bbox": [
+            186,
+            230,
+            1362,
+            841
+          ],
+          "advisory_WH": [
+            0.765625,
+            0.5966796875
+          ],
+          "native_sha256_recomputed": true,
+          "no_asset_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-003-PHOTO01.native",
+            "sha256": "182f26c4092070ac2b698ddba278503434b82257f80d7afb3065bb35d408212d",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-003-OBSERVED-PHOTO02.native",
+            "sha256": "abe1676c8e4fe28dadf3acba08c6da4cab0282900da41e155fd89ee79f69fd0b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-004-PHOTO01.native",
+            "sha256": "14bddc4f6c7bc173fb7f4e25b74b9535d23fac89120d6418ba75880c5b2ce47f",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-004-OBSERVED-PHOTO02.native",
+            "sha256": "9643620cd2677bedc155855b9daab6c6ccaa238347026355ea109f16e4826155",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limitations": [
+          "Visible fullsize prototype geometry is assessed; exact miniature casting, hidden rear/interior, mechanical internals and route print are not claimed.",
+          "No generation, transforms, HTTP, UI or production writes by this QA agent."
+        ],
+        "at_utc": "2026-11-28T16:26:07.735831+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v2.json",
+      "sha256": "b9edf263b23cf152a6b7674902530e92299d079094a43c45436f54ad479655b4",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-MTB82D",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-003",
+          "ULTRA-CAND-004"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a2.png",
+        "master_sha256": "1c375829c34a7bd0fcc9f0b20f9a5d52f64d3456c7e52489ae1a8363da17426b",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v1.json",
+          "sha256": "3f6d71f9345666071a95f8c7090b038681a4d142dac70c9f614c1faa38e76422",
+          "old_file_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Two separate oval header housings plus centre circular detail replace the erroneous singlelargearch."
+          },
+          {
+            "severity": "RESOLVED",
+            "observation": "The fullheightLEFTrear ladder is removed. A short upperrear ladder/frame remains as actually shown in sourcePHOTO02; preserving this rear access is correct."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Separate oval clerestory row and mainwindow band, twoaxle rounded body, paired trolley poles/bases and rear cradle agree. Upperovalrow count carefully compared: ten visible openings in native and actual source; no missing-bay blocker supported."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Insulator/pivot/stowage detail is rendered fullsize realism rather than a toycasting replica; no demonstrated newmajor apparatus. Unseen passenger-door/interior detail is not asserted."
+          }
+        ],
+        "compatible_visible_features": [
+          "Nose-left complete vehicle, revised broad margins and restrained museum style.",
+          "Ordinary paint/trim differences are waived."
+        ],
+        "style_findings": [
+          "Wholevehicle and equipment visible; nose-left driver-side orientation, warmivory museum presentation and restrained contactshadow.",
+          "Framing improved; metrics are advisory and not used as semantic approval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1530053,
+          "advisory_bbox": [
+            246,
+            255,
+            1292,
+            789
+          ],
+          "advisory_WH": [
+            0.6809895833333334,
+            0.521484375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-003-PHOTO01.native",
+            "sha256": "182f26c4092070ac2b698ddba278503434b82257f80d7afb3065bb35d408212d",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-003-OBSERVED-PHOTO02.native",
+            "sha256": "abe1676c8e4fe28dadf3acba08c6da4cab0282900da41e155fd89ee79f69fd0b",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-004-PHOTO01.native",
+            "sha256": "14bddc4f6c7bc173fb7f4e25b74b9535d23fac89120d6418ba75880c5b2ce47f",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-004-OBSERVED-PHOTO02.native",
+            "sha256": "9643620cd2677bedc155855b9daab6c6ccaa238347026355ea109f16e4826155",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Fullsizebase_vehicle scope, not exact toycasting/material/interior fidelity.",
+          "Root retains publication decision; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:43:02.077923+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v1.json",
+      "sha256": "a16ddce089deab02fc451889905af5519334bfec9454cd6282b0d6d196b80422",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-NATI-A",
+        "version": "a1",
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a1.png",
+        "master_sha256": "ea887ecf4784d4c575ffe5866da7533cbbaff593350a76117ba765c1ac40509d",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_BODY_FRONT_ROOF",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native has a conspicuous raised scoop with a large dark opening at the leading cab roof. Actual001/002 show only a small shallow louvred treatment on the front header, not this projecting scoop.",
+            "correction": "Restore the shallow front-header vent profile; keep main long central roof panel."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Native front/driver-corner windscreen is strongly swept and rounded with broad wraparound glass. The actual001/002 front/header and front window boundaries are appreciably more upright/flatter and narrowly framed.",
+            "correction": "Reconstruct actual upright segmented front and driver-corner glazing; avoid a generic later panoramic bus front.",
+            "qualification": "Do not simply count the adjacent driver-side window as a third frontal pane; the concern is actual front/corner geometry, not an unsupported pane-count label."
+          },
+          {
+            "severity": "REVIEW_SECONDARY",
+            "observation": "Native bumper chrome is heavy and three-bar compared with the source thin restrained bands. This is secondary to body/roof geometry, not a stand-alone colour/casting rejection."
+          }
+        ],
+        "compatible_visible_features": [
+          "Two axles and long rounded rear-engined single-deck shell.",
+          "Two round front lamps and driver-side window row; rear side ventilation area present.",
+          "Nose-left complete vehicle, restrained catalogue lighting and warm ivory backdrop."
+        ],
+        "style_findings": [
+          "Complete unclipped bus with balanced side margins, but large ~78.3%width advisory occupancy; revise only if root requests with semantic correction.",
+          "No scenery/text/watermark; geometry is the decisive HOLD, not ordinary paint/trim."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1552371,
+          "native_sha256_recomputed": true,
+          "no_asset_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-001-PHOTO01.native",
+            "sha256": "1b37c86cc3b8b006787bc4ca8c8772f7213dccbc7b977c899cafdf7de78b3c8e",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-001-OBSERVED-PHOTO02.native",
+            "sha256": "886d220abd1972533525eb84a7f912c34cc8fca8f680ed068cec60f5f7448d1f",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-002-PHOTO01.native",
+            "sha256": "5dc01a3d67b072029f9b1fdf19a2764aeb40e786c18710f67f5571b50f46830c",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-002-OBSERVED-PHOTO02.native",
+            "sha256": "8c611599d441693e052ec95841b77eb59340a841d7106b32e0c6b7dd6d1698a9",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "No claimed hidden passenger-door/interior fidelity from left-front native view.",
+          "No source pixels used as generation input by this QA agent; no generation or production actions."
+        ],
+        "at_utc": "2026-11-28T16:24:15.771062+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v2.json",
+      "sha256": "3da30f6e88c61aa57d5416287a709e4db28f4be619de380aa3df60cf1fe0d883",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-NATI-A",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-001",
+          "ULTRA-CAND-002"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a2.png",
+        "master_sha256": "cd3ec3f07cf61e4ac6904d82811ee6a9d02c7d4867006ad107be903d87f64dd1",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_HEADLAMP_VERTICAL_PLACEMENT",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v1.json",
+          "sha256": "a16ddce089deab02fc451889905af5519334bfec9454cd6282b0d6d196b80422",
+          "old_file_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "A2 restores upright/flatter front glazing/header, a shallow louvred front vent and broad catalogue margins; no large roof scoop remains."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Both actual001/002 put round front lamps in the UPPER part of the lower front panel, clearly well above the bumper and relatively near the windscreen lower trim. A2 lamps remain in the LOWER part close above the bumper. This is lamp mounting placement, not chrome thickness or colour.",
+            "correction": "Move the same two lamps upward to the source upper-panel relationship, keeping lamp type/body/axles and revised framing; do not invent extra lamps."
+          }
+        ],
+        "compatible_visible_features": [
+          "Twoaxle long rounded rearengine shell and sidewindow rhythm retained.",
+          "Not a newfront-pane-count diagnosis; drivercorner/window geometry now improved."
+        ],
+        "style_findings": [
+          "Wholevehicle and equipment visible; nose-left driver-side orientation, warmivory museum presentation and restrained contactshadow.",
+          "Framing improved; metrics are advisory and not used as semantic approval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1484562,
+          "advisory_bbox": [
+            275,
+            302,
+            1277,
+            789
+          ],
+          "advisory_WH": [
+            0.65234375,
+            0.4755859375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-001-PHOTO01.native",
+            "sha256": "1b37c86cc3b8b006787bc4ca8c8772f7213dccbc7b977c899cafdf7de78b3c8e",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-001-OBSERVED-PHOTO02.native",
+            "sha256": "886d220abd1972533525eb84a7f912c34cc8fca8f680ed068cec60f5f7448d1f",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-002-PHOTO01.native",
+            "sha256": "5dc01a3d67b072029f9b1fdf19a2764aeb40e786c18710f67f5571b50f46830c",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-002-OBSERVED-PHOTO02.native",
+            "sha256": "8c611599d441693e052ec95841b77eb59340a841d7106b32e0c6b7dd6d1698a9",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Fullsizebase_vehicle scope, not exact toycasting/material/interior fidelity.",
+          "Root retains publication decision; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:43:02.029578+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v3.json",
+      "sha256": "ddaf22cbc3c1f99243e911db6afa586f3a8d3465a50f7a7ac78e269699397b7d",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-NATI-A",
+        "version": "a3",
+        "candidate_ids": [
+          "ULTRA-CAND-001",
+          "ULTRA-CAND-002"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a3.png",
+        "master_sha256": "138f8a863a574da4c9b5b8f828cebaf8d27c2df7accd3a8908dba0bee5136e01",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v2.json",
+          "sha256": "3da30f6e88c61aa57d5416287a709e4db28f4be619de380aa3df60cf1fe0d883",
+          "old_file_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "The same two round front headlamps now sit in the upper part of the lower front panel, immediately below the windscreen lower trim and clearly well above the bumper. This resolves the specific a2 lamp-height blocker against both actual001/002."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Upright flatter divided front glazing, shallow header louvers, two axles, rounded rear-engined shell, side glazing rhythm, rear grille location and improved whole-vehicle framing remain coherent with the factual sources."
+          }
+        ],
+        "compatible_visible_features": [
+          "No extra front lamps or large projecting roof scoop introduced.",
+          "Full-size base-vehicle geometry retained; no exact miniature trim, printed route panel, chrome thickness or hidden engine claim."
+        ],
+        "style_findings": [
+          "Wholevehicle and equipment visible; nose-left driver-side orientation, warmivory museum presentation and restrained contactshadow.",
+          "Framing improved; metrics are advisory and not used as semantic approval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1649352,
+          "advisory_bbox": [
+            274,
+            302,
+            1277,
+            789
+          ],
+          "advisory_WH": [
+            0.6529947916666666,
+            0.4755859375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-001-PHOTO01.native",
+            "sha256": "1b37c86cc3b8b006787bc4ca8c8772f7213dccbc7b977c899cafdf7de78b3c8e",
+            "role": "FACTS_ONLY_NOT_CONDITIONING",
+            "independently_FULL_viewed_during_task": true,
+            "primary_rechecked_with_a3": true
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-001-OBSERVED-PHOTO02.native",
+            "sha256": "886d220abd1972533525eb84a7f912c34cc8fca8f680ed068cec60f5f7448d1f",
+            "role": "FACTS_ONLY_NOT_CONDITIONING",
+            "independently_FULL_viewed_during_task": true,
+            "primary_rechecked_with_a3": false
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-002-PHOTO01.native",
+            "sha256": "5dc01a3d67b072029f9b1fdf19a2764aeb40e786c18710f67f5571b50f46830c",
+            "role": "FACTS_ONLY_NOT_CONDITIONING",
+            "independently_FULL_viewed_during_task": true,
+            "primary_rechecked_with_a3": true
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-002-OBSERVED-PHOTO02.native",
+            "sha256": "8c611599d441693e052ec95841b77eb59340a841d7106b32e0c6b7dd6d1698a9",
+            "role": "FACTS_ONLY_NOT_CONDITIONING",
+            "independently_FULL_viewed_during_task": true,
+            "primary_rechecked_with_a3": false
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Root retains final adoption and production publication decision.",
+          "Source opposite sides were FULL viewed earlier in this same audit; both primary views were FULL rechecked with a3.",
+          "Fine chrome-strip thickness, fleet paint/markings, miniature casting/material and unseen mechanical details are not exact-execution claims.",
+          "No generation, HTTP, UI or production changes by QA agent."
+        ],
+        "at_utc": "2026-11-28T16:59:08.951067+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v1.json",
+      "sha256": "a99ab51f6d66d1a8e71f8d19874f65c0ba22d2f8b46c603b7d5dfc185d6416b1",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-TBU1",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-005"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a1.png",
+        "master_sha256": "acae1dcdb947bb87939aa3469391546c9e48c21b06a9c938854179910154bc45",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_FRONT_HEADER_ROOF_DETAIL",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Actual005 has two small oval destination-display housings over the front glazing; native lacks these front-header panels and instead adds two small central raised roof-top housings.",
+            "correction": "Restore actual two oval header housings and remove the unobserved central rooftop lumps; do not invent horns/beacons."
+          },
+          {
+            "severity": "REVIEW_BODY",
+            "observation": "Actual005 front/driver-corner glazing is broadly rounded/wraparound; native uses a generic rather flat regular rectangular front boundary. Correct from actual005 body profile, without copying miniature deformation.",
+            "qualification": "Only one available005 actual angle personallyFULL reviewed; no assertion of unseen passenger-door topology."
+          },
+          {
+            "severity": "REVIEW_EQUIPMENT",
+            "observation": "The long dark roof pad in native appears substantially broader/more roof-cover-like than source narrow rear pad; retain source paired bases/poles/cradle arrangement rather than generic heavy electrical deck."
+          }
+        ],
+        "compatible_visible_features": [
+          "Two axles, tall main side windows and absence of MTB ovalclerestory band agree.",
+          "Two roof poles and their rear support are present.",
+          "Nose-left/driver-side complete vehicle and neutral catalogue light retained."
+        ],
+        "style_findings": [
+          "Full vehicle unclipped and nose-left with restrained shadow and warm ivory; no text/watermark/scenery.",
+          "Advisory large width ~77.1%; geometry/equipment findings are the decisive HOLD, not ordinary colour or metrics alone."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1635504,
+          "advisory_bbox": [
+            182,
+            217,
+            1366,
+            868
+          ],
+          "advisory_WH": [
+            0.7708333333333334,
+            0.6357421875
+          ],
+          "native_sha256_recomputed": true,
+          "no_asset_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-005-PHOTO01.native",
+            "sha256": "e971b581bc4379a99a978fcb5c0e51f5c08b3eb474b1efd17783213ffa4c2e05",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limitations": [
+          "Visible fullsize prototype geometry is assessed; exact miniature casting, hidden rear/interior, mechanical internals and route print are not claimed.",
+          "No generation, transforms, HTTP, UI or production writes by this QA agent."
+        ],
+        "at_utc": "2026-11-28T16:26:07.779007+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v2.json",
+      "sha256": "0e62285a2313ad1879037c56ef786b8c8f02057068b5cd70378cf073b229aee4",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-TBU1",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-005"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a2.png",
+        "master_sha256": "099979614f04307a28ee861b0fa3b6c314504238e57326be148308ea8201ad26",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v1.json",
+          "sha256": "a99ab51f6d66d1a8e71f8d19874f65c0ba22d2f8b46c603b7d5dfc185d6416b1",
+          "old_file_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "A2 restores the two separate oval destination-header housings with centre circle and removes the two unobserved centralroof lumps."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Twoaxle longbody, broadfront glazing, tall main side windows WITHOUT MTBovalclerestory row, paired roof poles/bases and rear cradle are coherent with actual005."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Roof electrical hardware and glass perspective have realistic rendering differences, but no distinct additional large apparatus is established. Only actual005leftfront view was available; unseen passenger-door leaf arrangement is not claimed."
+          }
+        ],
+        "compatible_visible_features": [
+          "Complete nose-left/driver-side body and refined framing.",
+          "No added centralroof horn/beacon devices after correction."
+        ],
+        "style_findings": [
+          "Wholevehicle and equipment visible; nose-left driver-side orientation, warmivory museum presentation and restrained contactshadow.",
+          "Framing improved; metrics are advisory and not used as semantic approval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1463002,
+          "advisory_bbox": [
+            268,
+            247,
+            1282,
+            814
+          ],
+          "advisory_WH": [
+            0.66015625,
+            0.5537109375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-005-PHOTO01.native",
+            "sha256": "e971b581bc4379a99a978fcb5c0e51f5c08b3eb474b1efd17783213ffa4c2e05",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Fullsizebase_vehicle scope, not exact toycasting/material/interior fidelity.",
+          "Root retains publication decision; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:43:02.122835+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v1.json",
+      "sha256": "8bdb88767cf97c6f5589dbce5ff98331ebb337c3c1c7b90e31f53d3f62f5b4c5",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-007"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1.png",
+        "master_sha256": "62ce8b2c5fc21dd597310cd8355b9da33706f4fc9c9a51eaf059b6183eb5102d",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Oval REAR window and two side-by-side REAR spare wheels have been relocated to the visible LEFT SIDE, replacing regular side window/body bays. Both actual angles show these fittings on BACK only; left side is continuously windowed and closed."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Bonneted three-axle silhouette, projecting roof header and central elongated monitor are recognizable; no exposed pair of forward vent caps, preserving the 007/006 distinction."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Correction should restore regular left side to rear; hidden RIGHT passenger doors need not be exposed in canonical driver-left view. Ordinary paint, mirror trim and hidden mechanics are not exact casting claims."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left vehicle, driver-left front three-quarter view, warm ivory background and restrained contact shadow.",
+          "Framing is advisory; semantic HOLD cannot be cleared by good presentation."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1555921,
+          "advisory_bbox": [
+            188,
+            288,
+            1343,
+            808
+          ],
+          "advisory_WH": [
+            0.751953125,
+            0.5078125
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native",
+            "sha256": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-007-OBSERVED-PHOTO02.native",
+            "sha256": "3c8fbf1f8ec2a147c4532838b271a9e31b2f72f8bf6417021ce3538ed4e72a58",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:48:28.698638+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v2.json",
+      "sha256": "4c5df8f6018abdbcf3e26158f2f05dce2176f0ea24dade72b4bc65568a1ae5a7",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-007"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.png",
+        "master_sha256": "4d8230f7d1564db254b1caa45673bc04e494aca1b14cbce4a7aa345f1bf43f80",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Oval rear window and both spare wheels removed from visible LEFT side. Regular rectangular upper window row and plain closed lower body restored to rear; no false side spare-wheel platform remains."
+          },
+          {
+            "severity": "RESOLVED",
+            "observation": "Exaggerated box-like visor reduced to modest fixed projecting eyebrow; no support braces or exposed forward round vent caps added."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Three axles/rear tandem, upright narrow radiator/round lamps, vertical bonnet louvers and long central roof monitor retained. The source-specific projecting header remains distinct from 006 near-flush version."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Rear oval window/spares and two RIGHT passenger doors are hidden; no claim of verified hidden-face fidelity. Side-window frame/bay proportions, mirror, interior and minor full-size construction are qualified, not exact toycasting replication."
+          }
+        ],
+        "style_findings": [
+          "Whole nose-left bus, consistent headlamp-height driver-left view, restrained full-size museum realism, warm ivory and soft contact shadow.",
+          "Framing about74percent width remains balanced with margins, a little above central advisory target; no strict numeric framing PASS."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1767946,
+          "advisory_bbox": [
+            188,
+            288,
+            1319,
+            808
+          ],
+          "advisory_WH": [
+            0.736328125,
+            0.5078125
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native",
+            "sha256": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-007-OBSERVED-PHOTO02.native",
+            "sha256": "3c8fbf1f8ec2a147c4532838b271a9e31b2f72f8bf6417021ce3538ed4e72a58",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:59:51.121223+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v1.json",
+          "sha256": "8bdb88767cf97c6f5589dbce5ff98331ebb337c3c1c7b90e31f53d3f62f5b4c5",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-SMOOTH-HEADER-v1.json",
+      "sha256": "84059ae1b387e56fffc5bd58715a391a544d937678b26aa936b3098a9d9da9a8",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YAA2-SMOOTH-HEADER",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-006"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1.png",
+        "master_sha256": "15d98e7af1040341d3ab0bfa3e00d17196030f8880ab01b147c3ed93fac3a016",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "MATCH",
+            "observation": "Three axles with rear tandem, separate front wings, upright narrow vertical radiator, round separate headlamps and vertical hood louvers agree with actual miniature."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Near-flush leading roof header, two exposed forward circular vents and elongated central raised roof monitor preserve the 006 boundary against projecting-visor 007."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Visible driver-left side remains closed at rear. The source PHOTO02 places two passenger doors on RIGHT and paired spare wheels below an oval window on BACK; native does not incorrectly relocate these to visible left side."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Rear face and passenger-right doors are hidden in this view; their exact construction is not verified. Window framing, wheel finish, interior and hidden mechanical detailing are full-size reconstruction, not exact casting fidelity."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left vehicle, headlamp-height front three-quarter view, restrained realistic museum rendering, warm ivory and soft ground shadow.",
+          "Vehicle is slightly wider than the central framing target; balanced full silhouette and clear margins remain. No strict numeric framing PASS claimed."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1562137,
+          "advisory_bbox": [
+            192,
+            276,
+            1329,
+            812
+          ],
+          "advisory_WH": [
+            0.740234375,
+            0.5234375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-006-PHOTO01.native",
+            "sha256": "b7cb75c34c22d86dbd1bbc3818dbd802c91f31ce83d2d3fda1a81416a2892774",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-006-OBSERVED-PHOTO02.native",
+            "sha256": "94da7468217b43c1c524fe735c427f543466b983eb075c4d14a27b8d455f21b1",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:47:28.028021+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v1.json",
+      "sha256": "7e7b1300043273a49435087e75b34426ceced83a2e0e2849d21d9007dc217914",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YATB3-REAR-ENTRY",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-008"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a1.png",
+        "master_sha256": "a8105b630da04748e994ab845460c167f56588a0c215b00ba3cb532d3ff9f17f",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_MAJOR_BODY_ERROR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "An open entrance/platform appears at the visible LEFT rear corner. Source PHOTO01 shows LEFT rear body closed/windowed down to tail; opposite PHOTO02 confirms sole rear entrance on RIGHT. This is a major opening/side-placement error."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Three axles with rear tandem, double deck, divided front glazing, twin rearward trolley poles and long roof equipment base are coherent."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Roof insulator/pivot construction is interpreted full-size realism, not exact toy hardware; these fine details are not the blocker."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left vehicle, driver-left front three-quarter view, warm ivory background and restrained contact shadow.",
+          "Framing is advisory; semantic HOLD cannot be cleared by good presentation."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1649319,
+          "advisory_bbox": [
+            266,
+            183,
+            1275,
+            867
+          ],
+          "advisory_WH": [
+            0.6569010416666666,
+            0.66796875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-008-PHOTO01.native",
+            "sha256": "6198bb0bc4c131f920d1cd7d57b31cdb18f1189d9a94edaf2fe53735a2c859b3",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-008-UNOMAG-PHOTO02.native",
+            "sha256": "bbd91a409435e0f71d31be521f5e147d9eae926d06b55f91e74180d864570e62",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:48:28.766818+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v2.json",
+      "sha256": "2f288f3fbcdcdd8e6a75d0d3940a0dae0e0dc35f399ca47788f5fe60e14fe11e",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YATB3-REAR-ENTRY",
+        "version": "a2",
+        "candidate_ids": [
+          "ULTRA-CAND-008"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a2.png",
+        "master_sha256": "3a5609dc2409cda9d55b7dd5c25b635b4bb6bf71f06d15c0a920d03f2e17df74",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Wrong open LEFT rear platform removed. Closed lower-deck rear window and continuous lower side panels now extend to rear, matching actual LEFT side PHOTO01."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Three axles/rear tandem, two decks, broad divided front glazing, driver door and paired rearward trolley poles with long roof base remain intact. No extra left passenger opening introduced."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "The only passenger entrance on RIGHT REAR is hidden by canonical front-left view; no assertion that its unseen leaves or stairwell are verified. Pole pivots/insulators and cabin/interior are qualified full-size reconstruction rather than exact toy details."
+          }
+        ],
+        "style_findings": [
+          "Complete vehicle and both poles visible, natural tall double-decker proportions, front-left headlamp-height camera and nose left.",
+          "Warm ivory restrained museum rendering and soft contact shadow; no base or packaging. Framing metrics advisory."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1811105,
+          "advisory_bbox": [
+            266,
+            183,
+            1274,
+            868
+          ],
+          "advisory_WH": [
+            0.65625,
+            0.6689453125
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-008-PHOTO01.native",
+            "sha256": "6198bb0bc4c131f920d1cd7d57b31cdb18f1189d9a94edaf2fe53735a2c859b3",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-008-UNOMAG-PHOTO02.native",
+            "sha256": "bbd91a409435e0f71d31be521f5e147d9eae926d06b55f91e74180d864570e62",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+          "root-seven-bus-corrections-authority.json": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T17:00:28.054475+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v1.json",
+          "sha256": "7e7b1300043273a49435087e75b34426ceced83a2e0e2849d21d9007dc217914",
+          "old_file_preserved": true
+        }
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-TWO-ENTRY-v1.json",
+      "sha256": "d47f91475094a2acfe80ccdccb323e8cf9e77d50ccc9b3516f94d7cba8ca9e83",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-BUS-YATB3-TWO-ENTRY",
+        "version": "a1",
+        "candidate_ids": [
+          "ULTRA-CAND-009"
+        ],
+        "master_path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-TWO-ENTRY-a1.png",
+        "master_sha256": "78998fbbd4c449f0edb8ccf968811d936dc8cba65b3865c323ea0152fcdfd891",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "MATCH",
+            "observation": "Three axles/rear tandem, two window decks, divided broad front glazing, twin rearward trolley poles and long roof equipment base agree with actual specimen."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Visible driver-left rear body is closed/windowed, unlike erroneous 008 left entrance. Actual right-side source confirms front and rear passenger entries; those are hidden here, not incorrectly relocated."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Exact RIGHT-side entrance leaves and rear face are not inspectable in generated canonical angle. Pole bases/insulators/interior/trim are qualified full-size reconstruction; no separate actual back-side fidelity claim."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left vehicle and trolley equipment, balanced ivory museum presentation, natural double-decker proportions.",
+          "Framing metrics advisory; visible base-vehicle compatibility does not prove hidden side details."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1664072,
+          "advisory_bbox": [
+            248,
+            133,
+            1277,
+            899
+          ],
+          "advisory_WH": [
+            0.669921875,
+            0.748046875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-009-UNOMAG-PHOTO01.native",
+            "sha256": "dff98ddd05716473184c506a1684c1a1eac239ed29153dc7eef4c803357e3a68",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/hold-research/ULTRA-CAND-009-UNOMAG-PHOTO02.native",
+            "sha256": "b149b3457ea3dd0787cd056093f750cc817b78c6565480cbc90f7c3dc4df57be",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "input_pins": {
+          "bus-source-audit.json": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+          "root-bus-actual-reference-review.json": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+          "root-initial-group-adoption.json": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775"
+        },
+        "limits": [
+          "Ordinary colour differences waived; major body and equipment boundaries retained.",
+          "No generation, HTTP, UI or production writes by reviewer. Root decides publication."
+        ],
+        "at_utc": "2026-11-28T16:48:28.836131+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.json",
+      "sha256": "d8c980e65181d7b14db7024da793d5a5762746812f30bc950be436757d9dc127",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-013"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.png",
+        "master_sha256": "58e2548a1777e6f91dfccadcc12a27676a2be4cfccd141b68fc830387d650a52",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_GRILLE_ARCHITECTURE_AND_ROOF_COVERS",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native front grille is three similar giant continuous rounded oval holes. Actual013 has differentiated aperture hierarchy: narrow top slot, shorter narrow central slots, and two wider lower ports separated by a central bridge. Native replaces this distinctive front architecture with a generic three-slot grille.",
+            "correction": "Rebuild the major source grille aperture hierarchy; not a request to reproduce every miniature lamella/count."
+          },
+          {
+            "severity": "CORRECTABLE_SECONDARY",
+            "observation": "Native cab roof carries two prominent raised/open scoop-like boxes. Source013 shows two low closed flush rectangular hatch/vent covers, not large dark-mouth scoops.",
+            "correction": "Close/flatten the two roof covers to the observed low profile; retain roof/cab shape."
+          }
+        ],
+        "compatible_visible_features": [
+          "Early main headlamps ABOVE smaller lower indicators retained.",
+          "Continuous curved windshield, two-axle short tipper chassis and vertically ribbed rectangular dump body present.",
+          "Whole truck nose-left, appropriate realistic museum render and neutral shadow/background."
+        ],
+        "style_findings": [
+          "~72.9%width is near advisory upper edge, not the decisive HOLD.",
+          "Ordinary body/cab colours and fine casting/rib counts do not alone cause rejection."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1548997,
+          "advisory_bbox": [
+            207,
+            218,
+            1326,
+            852
+          ],
+          "advisory_WH": [
+            0.728515625,
+            0.619140625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-013-PHOTO01.native",
+            "sha256": "3451fdabd87a8ce6272c6008d0b85d265ebe50ba32b820148b830e34ce428472",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "No hidden dump mechanism/capacity/engine claim or exact toy-replication requirement.",
+          "No generation, HTTP, UI or production write."
+        ],
+        "at_utc": "2026-11-28T16:33:36.418336+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.json",
+      "sha256": "f5a18b79b33493de8442db552197388a1c77d950d3ea36d6e769788275f46d30",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+        "version": "v2",
+        "candidate_ids": [
+          "ULTRA-CAND-013"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+        "master_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.json",
+          "sha256": "d8c980e65181d7b14db7024da793d5a5762746812f30bc950be436757d9dc127",
+          "old_review_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Native now has narrow uppergrilleslot, separated short middle apertures and TWO broad lower ports with central bridge; erroneous threegiantoval front is corrected."
+          },
+          {
+            "severity": "RESOLVED",
+            "observation": "Two low closed roofcovers replace raised dark-mouth boxes."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Early large headlights ABOVE lower markers, continuous curvedscreen, shorttwoaxle tipperchassis and highverticalribbedbody agree with actual013."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Fine grilleslot count, dumpreinforcement count and tyrecasting are not exacttoy-fidelity promises. Major front/body execution preserved."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driverside vehicle; naturalproportions and restrained museum illumination/contactshadow.",
+          "Broad balancedmargins now present; advisory width 72.98%, no cropping. Metrics did not determine semanticapproval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1602529,
+          "advisory_bbox": [
+            206,
+            217,
+            1327,
+            852
+          ],
+          "advisory_WH": [
+            0.7298177083333334,
+            0.6201171875
+          ],
+          "native_sha256_recomputed": true,
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-013-PHOTO01.native",
+            "sha256": "3451fdabd87a8ce6272c6008d0b85d265ebe50ba32b820148b830e34ce428472",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Qualified visible fullsizebasevehiclebody; not exacttoycasting/material/hiddenengineering fidelity.",
+          "Root retains publication scope/adoption; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:47:30.704223+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.json",
+      "sha256": "219580916d4c0c1b3b10ad98c1a385005583a7561e771b875811d809ba60ee31",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-MMZ4502-LATE-RIBBED",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-014"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.png",
+        "master_sha256": "2468b9b9974ca106542097d7f4ea495f9e239b629a62d29862a32210c0d5d6c2",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "BODY_COMPATIBLE_REVIEW_MINOR_ROOF_VENT_STATE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "QUALIFIED_MATCH",
+            "observation": "Late front retains small upper indicators ABOVE large lower headlamps, a narrow upper grille slot and divided smaller middle/lower apertures. It does not repeat early native three-giant-oval wrong grille architecture. Fine slot proportions/casting details are not exact-miniature claims."
+          },
+          {
+            "severity": "QUALIFIED_MATCH",
+            "observation": "Continuous curved windscreen, twoaxle short dump chassis and high rectangular vertically ribbed tipper body match the observed major configuration."
+          },
+          {
+            "severity": "MINOR_STATE_REVIEW",
+            "observation": "Native shows the two existing roof ventilation covers partly raised; actual014 has them shut/flush. This can be a state of the same roof equipment rather than another prototype, but root should explicitly accept this state or request closure. No all-equipment-exact claim."
+          }
+        ],
+        "compatible_visible_features": [
+          "Latefront lamp order and normal cab/body/axle configuration preserved.",
+          "No tractor/tanker/long130G/smoothbucket substitution.",
+          "Nose-left wholevehicle museumstyle; ordinary paint/wheel finish differences waived."
+        ],
+        "style_findings": [
+          "~71.5%width within passenger advisory band and reasonable bus/truck framing; no clipping.",
+          "No scenery/text/watermark; restrained shadow and uniform-looking warmivory."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1753136,
+          "advisory_bbox": [
+            203,
+            250,
+            1301,
+            856
+          ],
+          "advisory_WH": [
+            0.71484375,
+            0.591796875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-014-PHOTO01.native",
+            "sha256": "563615a2f439bfab3dae76f4994a41eb4646c5f3b6dfb5b03e6056f93535c965",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "No exact count of reinforcing ribs/miniature mouldings or unseen dump engineering asserted.",
+          "No generation, HTTP, UI or production write by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:35:25.439441+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.json",
+      "sha256": "b98eb20636fb20cef26d72f819baad78cda2e60c68c1c28687c5333cf52aa492",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-MMZ4502-LATE-SMOOTH",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-015"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.png",
+        "master_sha256": "df5f3397a3d3098d9a0099d4b01e5d95f3958a1d9481e97af7c666793036bb58",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "MATCH",
+            "observation": "Late small indicators ABOVE large lower headlamps, differentiated narrow grille apertures, continuous curved windscreen and two closed low roof covers agree with selected actual015 configuration."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Twoaxle short tipper chassis and smooth sloping/folded-side dump bucket with no upright external vertical side ribs agree with015; no014ribbed-box substitution."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Exact small grille-aperture subdivisions, reinforcing folds, wheel/tread casting and hidden dump hydraulics are not asserted identical. Main model/body/equipment configuration is compatible under base_vehicle scope."
+          }
+        ],
+        "compatible_visible_features": [
+          "Complete nose-left driver-side truck, lowclosedroofcovers, smoothgrey tipper body and ordinarycab.",
+          "No added service equipment/roof beacon or wrong canvas/flatbed body."
+        ],
+        "style_findings": [
+          "~75.4%width is slightly above passenger advisory; whole truck has margins/no clipping, realisticproportions. Vehicle-type/framing exception is for root to accept; not an automatic identity failure.",
+          "Restrained museum rendering, warmivory and soft shadow; no text/scenery/watermark."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1565335,
+          "advisory_bbox": [
+            186,
+            217,
+            1344,
+            876
+          ],
+          "advisory_WH": [
+            0.75390625,
+            0.6435546875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-015-PHOTO01.native",
+            "sha256": "e7f59e6b5eca3d92cc21be486749104fbf3c657f7a148471c119d396316ca3f7",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Qualified visible fullsize prototype illustration only; root retains publication/adoption decision.",
+          "No generation, HTTP, UI or production writes."
+        ],
+        "at_utc": "2026-11-28T16:37:22.386134+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v1.json",
+      "sha256": "5fc4d2a5e9ed1d32ca86ba6e53bf56c843bec329ddba35e2e10c1de2c3e2f51a",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG10D-CANVAS",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-011"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v1.png",
+        "master_sha256": "6d27df77ac323aca7e9533dcc61d07d0f17f4eaa072090b58c394c713ed226d9",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_HOOD_AND_CANOPY_HEIGHT",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native bonnet-side ventilation consists of broad horizontal slats in multiple groups. Actual011 shows a dense long row of narrow vertical louvres.",
+            "correction": "Restore source vertical bonnet louvres, not generic horizontal truck slats."
+          },
+          {
+            "severity": "BLOCKER",
+            "observation": "Native canvas crown is LOWER than the cab roof. Actual011 canvas crown projects distinctly ABOVE the cab roof, with a broad low curved-top cargo enclosure. This is relative cargo-body height/configuration, not paint.",
+            "correction": "Raise and proportion the canvas/hoops to the observed relationship above cab roof while preserving threeaxle chassis and broad canopy shape."
+          },
+          {
+            "severity": "BODY_EQUIPMENT_REVIEW",
+            "observation": "Actual011 shows visible cylindrical lower cab/bed-side units; native replaces that visible zone with a large rectangular black box. The components are not labelled here, but no equivalence is demonstrated.",
+            "correction": "Retain observed side equipment silhouettes without inventing component function."
+          },
+          {
+            "severity": "REVIEW",
+            "observation": "Native uses coarse offroad-looking tyres and conspicuous deployed-visor supports; source has finer road-looking tyres and a short fixed roof lip. Tyre tread alone is not an automatic different-prototype rejection; body/hood findings are decisive."
+          }
+        ],
+        "compatible_visible_features": [
+          "Three axles with rear tandem, enclosed rectangular cab and projecting front lip, long cargo bed and covered loadspace.",
+          "Nose-left, complete truck, museum light/ivory background."
+        ],
+        "style_findings": [
+          "~80%width oversized advisory; preserve natural truck proportions when root requests framing change."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1672503,
+          "advisory_bbox": [
+            153,
+            258,
+            1387,
+            842
+          ],
+          "advisory_WH": [
+            0.8033854166666666,
+            0.5703125
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-011-PHOTO01.native",
+            "sha256": "df5d2a365bac1c2ed91d6c24902a6fa875b3f98bf988639ad8563d981f42dc0d",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Do not infer hidden engine/driveline or identify unlabeled cylinders by guess.",
+          "No generation, HTTP, UI or production writes."
+        ],
+        "at_utc": "2026-11-28T16:30:40.066690+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v2.json",
+      "sha256": "e7e9d0bce831367fd17e4a5955c57af4a9e8cb3256afb1075bda21810b561e74",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG10D-CANVAS",
+        "version": "v2",
+        "candidate_ids": [
+          "ULTRA-CAND-011"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v2.png",
+        "master_sha256": "bff434545e2569a20dc882f2b092d9ba51724b7c8795aff5ad8fe78af71a06b7",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v1.json",
+          "sha256": "5fc4d2a5e9ed1d32ca86ba6e53bf56c843bec329ddba35e2e10c1de2c3e2f51a",
+          "old_review_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Vertical bonnet louvres and short fixed front rooflip restored; canvascrown is no longer clearly belowcabroof as in v1. Broad curvedcanvas loadspace preserved."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Threeaxle reartandem closedcab coveredtruck configuration agrees. Lower nativecamera versus highquarter miniature reference changes apparent roofheight relation, so no unmeasured exactcanopydimension claim is made."
+          },
+          {
+            "severity": "LIMIT_RETAINED",
+            "observation": "The small lowercab/bedside component silhouettes noted in v1 remain not individually identified or exactly reconstructed. Qualified basebody approval does not assert the source toy cylinders, hidden engine or fuel-system implementation. Root may retain this explicit underbody-detail limit."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driverside vehicle; naturalproportions and restrained museum illumination/contactshadow.",
+          "Broad balancedmargins now present; advisory width 66.41%, no cropping. Metrics did not determine semanticapproval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1557618,
+          "advisory_bbox": [
+            251,
+            294,
+            1271,
+            765
+          ],
+          "advisory_WH": [
+            0.6640625,
+            0.4599609375
+          ],
+          "native_sha256_recomputed": true,
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-011-PHOTO01.native",
+            "sha256": "df5d2a365bac1c2ed91d6c24902a6fa875b3f98bf988639ad8563d981f42dc0d",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Qualified visible fullsizebasevehiclebody; not exacttoycasting/material/hiddenengineering fidelity.",
+          "Root retains publication scope/adoption; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:47:30.618985+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v1.json",
+      "sha256": "876ea89b1b291a2d64d3d25b9a35f79eb016a40f4a84d945afc8392980b083f6",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG12-OPEN",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-012"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v1.png",
+        "master_sha256": "558c0d2ac31523dabd7f4d61626dde01a0d8d418e98abe71cd279d4823dc639e",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_HOOD_AND_FRAMING",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native bonnet side again has multiple groups of broad HORIZONTAL louvres; actual012 has a long row of narrow VERTICAL louvres.",
+            "correction": "Restore the actual vertical-louvre hood side. Four-axle/open-body identity alone is insufficient."
+          }
+        ],
+        "compatible_visible_features": [
+          "Four axles, front pair plus rear tandem; no3axle substitution.",
+          "Open ordinary flatbed, simple upright closed cab/divided windscreen, two round front lamps and bonneted layout.",
+          "No canvas/body equipment from other YaG variants."
+        ],
+        "style_findings": [
+          "Native occupies ~85%width with narrow margins, a substantial framing review in this catalogue calibration. Entire vehicle remains visible; use a genuine wider rendering only if root authorises.",
+          "Natural vehicle proportions must remain unchanged; no external raster transform."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1674947,
+          "advisory_bbox": [
+            117,
+            275,
+            1425,
+            841
+          ],
+          "advisory_WH": [
+            0.8515625,
+            0.552734375
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-012-PHOTO01.native",
+            "sha256": "9aba67a6ce5321e0a982e0617745517d98c357ed3177d90dd93ceb83995a5dbd",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "No hidden transfer-case/8x8engineeringspecification or exact miniature plank/tyre-tread fidelity asserted.",
+          "No generation, HTTP, UI or production writes."
+        ],
+        "at_utc": "2026-11-28T16:31:52.058701+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v2.json",
+      "sha256": "a66434595718115f30e41829e47444e8dbeb141f04342340a1d810c618ff4bc5",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG12-OPEN",
+        "version": "v2",
+        "candidate_ids": [
+          "ULTRA-CAND-012"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v2.png",
+        "master_sha256": "b1f20df069197de7428623c5d7f91ab36db61abb2f7ba356360f2afb3ed07fa5",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v1.json",
+          "sha256": "876ea89b1b291a2d64d3d25b9a35f79eb016a40f4a84d945afc8392980b083f6",
+          "old_review_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Actual vertical bonnetlouvre pattern restored and framing pulledback without losing anywheel/equipment."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Fouraxle openflatbed/closedcab/dividedscreen/bonneted front arrangement agrees with actual012; no canvas or threeaxle substitution."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Radiator bar/mesh texture and tyre tread/woodgrain are illustrative detail, not exactminiature or hidden8x8engineering proof; no extra majorappliance depicted."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driverside vehicle; naturalproportions and restrained museum illumination/contactshadow.",
+          "Broad balancedmargins now present; advisory width 69.01%, no cropping. Metrics did not determine semanticapproval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1486956,
+          "advisory_bbox": [
+            241,
+            303,
+            1301,
+            760
+          ],
+          "advisory_WH": [
+            0.6901041666666666,
+            0.4462890625
+          ],
+          "native_sha256_recomputed": true,
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-012-PHOTO01.native",
+            "sha256": "9aba67a6ce5321e0a982e0617745517d98c357ed3177d90dd93ceb83995a5dbd",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Qualified visible fullsizebasevehiclebody; not exacttoycasting/material/hiddenengineering fidelity.",
+          "Root retains publication scope/adoption; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:47:30.660837+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v1.json",
+      "sha256": "4ccafd599d1f8402c1dbf47fa52b139d6e8d10c2fbc04fe0edec7e3a957147bf",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG5D-CANVAS",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-010"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v1.png",
+        "master_sha256": "1e11808724a0ad09e6af68eb668ee1fb68fa7d5d0a1d0847acf45f449df11cbf",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "HOLD_CORRECTABLE_HOOD_VENT_AND_VISOR",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "BLOCKER",
+            "observation": "Native bonnet has three groups of broad HORIZONTAL louvres. Actual010 has a long dense row of narrow VERTICAL bonnet-side louvres. This is a conspicuous hood/front execution difference, not colour or casting wear.",
+            "correction": "Use actual long vertical-louvre hood-side pattern while preserving YaG5D identity."
+          },
+          {
+            "severity": "BODY_EQUIPMENT_REVIEW",
+            "observation": "Native adds a broad deployed visor with conspicuous diagonal support brackets/stays. Actual010 shows a much shorter fixed roof/header lip, without those visible support stays.",
+            "correction": "Restore source short fixed projecting lip; avoid an invented large hinged external sunshade assembly."
+          }
+        ],
+        "compatible_visible_features": [
+          "Twoaxle longbonnet truck, simple rectangular enclosed cab and divided front windscreen.",
+          "Low broad brown cargo canvas with four rectangular sidepanels, ordinary low woodenbed and black front wings.",
+          "No wrong three/four-axle substitution; full vehicle nose-left, lighting/shadow museum-style."
+        ],
+        "style_findings": [
+          "~80%width is oversized advisory; whole truck is visible and natural proportions should not be distorted.",
+          "Semantic hood/visor correction is decisive; ordinary paint/white wheel rings are waived."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1957353,
+          "advisory_bbox": [
+            149,
+            257,
+            1384,
+            873
+          ],
+          "advisory_WH": [
+            0.8040364583333334,
+            0.6015625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-010-PHOTO01.native",
+            "sha256": "4b3b9c139480464877181dac1817986b41b089fd041dc8421228df90a109ccac",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "No hidden engine/chassis architecture or exact miniature construction claim.",
+          "No generation, HTTP, UI or production write by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:28:36.205038+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v2.json",
+      "sha256": "447b0d027d3e94a3b015f55de4e386f5e0961a4268a8d876290a219e14a4e971",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-YAG5D-CANVAS",
+        "version": "v2",
+        "candidate_ids": [
+          "ULTRA-CAND-010"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v2.png",
+        "master_sha256": "c001369431b14a617b9529c1ce78f701d539cf6b914f551c2e4b175e554ae6da",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v1.json",
+          "sha256": "4ccafd599d1f8402c1dbf47fa52b139d6e8d10c2fbc04fe0edec7e3a957147bf",
+          "old_review_preserved": true
+        },
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Long row of narrow VERTICAL bonnet louvres replaces wrong horizontal packets. Large deployed sunshade/stays are removed; a short fixed roof lip remains."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Twoaxle closedcab truck, four-panel brown covered loadspace, ordinary low woodenbed/front wings and dividedwindshield match actual010 major configuration."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Tyre tread, radiator mesh, fittings and exact miniature casting detail are not asserted identical; no additional major service equipment is present."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driverside vehicle; naturalproportions and restrained museum illumination/contactshadow.",
+          "Broad balancedmargins now present; advisory width 65.23%, no cropping. Metrics did not determine semanticapproval."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1487420,
+          "advisory_bbox": [
+            259,
+            298,
+            1261,
+            796
+          ],
+          "advisory_WH": [
+            0.65234375,
+            0.486328125
+          ],
+          "native_sha256_recomputed": true,
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-010-PHOTO01.native",
+            "sha256": "4b3b9c139480464877181dac1817986b41b089fd041dc8421228df90a109ccac",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Qualified visible fullsizebasevehiclebody; not exacttoycasting/material/hiddenengineering fidelity.",
+          "Root retains publication scope/adoption; no generation/HTTP/UI/productionwrites by QAagent."
+        ],
+        "at_utc": "2026-11-28T16:47:30.576641+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.json",
+      "sha256": "425b916f89a10a713480426ba029747355d3a5c9ce49d22d5ec33a3b5f197b11",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-ZIL130-EARLY-FLATBED",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-016",
+          "ULTRA-CAND-017"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png",
+        "master_sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "PASS_QUALIFIED_VISIBLE_BASE_VEHICLE",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "MATCH",
+            "observation": "Large mainheadlamps ABOVE smaller lower indicators, narrow longtopgrilleopening/shortmiddleports/two broadlowerports+centrebridge, continuous curved windscreen and closed low roofcovers agree with actual016/017."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Twoaxle ordinary standard openflatbed with no canvas/tractor/service appliance or demonstrated130Glongwheelbase substitution."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "The front headboard is somewhat taller than sideboards and the mirror is round versus source rectangular trim. These do not alone establish a different major body/prototype; exactboard/hinge/mirrorcasting is not promised. No load or cargo equipment added."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driver-side truck, museumstyle and softcontactshadow.",
+          "Advisory width 75.46%; no clipping, actualvehicleproportions retained. Metrics do not autoapprove identity."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1614268,
+          "advisory_bbox": [
+            194,
+            269,
+            1353,
+            854
+          ],
+          "advisory_WH": [
+            0.7545572916666666,
+            0.5712890625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-016-PHOTO01.native",
+            "sha256": "dd8b569d8f9e3216126863929ff85333b6c62ad0ae218b7f7fbbf63892e53f0d",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-017-PHOTO01.native",
+            "sha256": "20349b8d2bc95de05f3c7a72cbb5bd926b40bb29560d5850e08c08b1002a3902",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Only theseUltra physicalpairs assessed; crosscatalogue targets require independentphysicalsourceadoption.",
+          "No hiddenmechanical/engine/miniaturematerial claim or new generation/HTTP/UI/productionwrites."
+        ],
+        "at_utc": "2026-11-28T16:49:38.777210+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.json",
+      "sha256": "84316398e6bf363093547ab67247cc1eaa0ac26a9e05c17a61753dec1c86f572",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED",
+        "version": "v1",
+        "candidate_ids": [
+          "ULTRA-CAND-018",
+          "ULTRA-CAND-019"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.png",
+        "master_sha256": "0e7c67413dc05298d2cf831e2fc51e57246eb8dc603ae45e847623203d9f2542",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "BODY_COMPATIBLE_MINOR_MARKER_SHAPE_ROOT_REVIEW",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "MATCH",
+            "observation": "Late small indicators ABOVE mainlower headlamps, continuous frontglass/closed low roofcovers and ordinary twoaxle standardopenbed agree with actual018/019; noearlyfront/long130G/canvas substitution."
+          },
+          {
+            "severity": "MINOR_EXECUTION_REVIEW",
+            "observation": "Native upperamberindicator lenses are RECTANGULAR; actual018/019 show small ROUND lenses at the same upperfront locations. Root should explicitly accept this minorfrontlight execution forbase_vehicle or request a targeted round-lens correction. No modelyear/13080identity is inferred from lensshape."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Fine grille subdivisions, mirroroutline, board/hinge count and wheelfinish are illustrative rather than exacttoycasting claims."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driver-side truck, museumstyle and softcontactshadow.",
+          "Advisory width 79.43%; no clipping, actualvehicleproportions retained. Metrics do not autoapprove identity."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1576986,
+          "advisory_bbox": [
+            156,
+            264,
+            1376,
+            852
+          ],
+          "advisory_WH": [
+            0.7942708333333334,
+            0.57421875
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-018-PHOTO01.native",
+            "sha256": "c4af09c34f4b1829b6fd5110f10f627e96ab6227d7c70023d6fbcfcea3432291",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-019-PHOTO01.native",
+            "sha256": "cc500084046b5da6850af3ffff56185b267673d9d49d543eb78e88a076d4606a",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Only theseUltra physicalpairs assessed; crosscatalogue targets require independentphysicalsourceadoption.",
+          "No hiddenmechanical/engine/miniaturematerial claim or new generation/HTTP/UI/productionwrites."
+        ],
+        "at_utc": "2026-11-28T16:49:38.820080+00:00"
+      }
+    },
+    {
+      "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.json",
+      "sha256": "ef6d7deb63e06e5f557e7ce125c6e6ad64522a71fe6ba5597555f0791f8fdf41",
+      "content": {
+        "schema": "ULTRA_INDEPENDENT_NATIVE_QA_V1",
+        "group_id": "ULTRA-TRUCK-ZIL13076-LATE-FLATBED",
+        "version": "v2",
+        "candidate_ids": [
+          "ULTRA-CAND-018",
+          "ULTRA-CAND-019"
+        ],
+        "master_path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.png",
+        "master_sha256": "78bd64839e93a36018f35a26eb6c7693e3d90b1d111fd84a7c11e321e8c7bd08",
+        "master_independently_FULL_viewed_now": true,
+        "decision": "BODY_PASS_FRAMING_SMALL_ROOT_REVIEW",
+        "root_publication_adoption_not_claimed": true,
+        "semantic_findings": [
+          {
+            "severity": "RESOLVED",
+            "observation": "Both upper amber marker lenses are now round, retaining the correct late position above the large round headlamps. Vertical rectangular driver-side mirror also matches source outline more closely."
+          },
+          {
+            "severity": "MATCH",
+            "observation": "Continuous curved windscreen, closed low roof covers, two axles and standard ordinary open flatbed remain coherent with actual018/019; no long 130G/canvas/early-front substitution."
+          },
+          {
+            "severity": "LIMIT",
+            "observation": "Fine grille segmentation, board and hinge counts, tyre tread and clean paint are illustrative full-size base-vehicle execution rather than exact miniature casting claims."
+          }
+        ],
+        "style_findings": [
+          "Complete nose-left driver-side vehicle on ivory, natural proportions, no clipping or raster transform.",
+          "Vehicle is smaller than the 69% calibration: threshold bbox 63.41%W, slightly below 65% advisory floor. Body passes independently; framing needs explicit root acceptance rather than a numeric PASS. No additional generation is requested or performed by this QA agent."
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": [],
+          "EXIF_present": false,
+          "XMP_present": false,
+          "byte_size": 1411731,
+          "advisory_bbox": [
+            277,
+            306,
+            1251,
+            780
+          ],
+          "advisory_WH": [
+            0.6341145833333334,
+            0.462890625
+          ],
+          "no_pixel_mutation_by_qa": true
+        },
+        "source_factual_photos": [
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-018-PHOTO01.native",
+            "sha256": "c4af09c34f4b1829b6fd5110f10f627e96ab6227d7c70023d6fbcfcea3432291",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          },
+          {
+            "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-019-PHOTO01.native",
+            "sha256": "cc500084046b5da6850af3ffff56185b267673d9d49d543eb78e88a076d4606a",
+            "independently_FULL_viewed_now": true,
+            "role": "FACTS_ONLY_NOT_CONDITIONING"
+          }
+        ],
+        "own_style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "independently_FULL_viewed_now": true
+        },
+        "limits": [
+          "Only theseUltra physicalpairs assessed; crosscatalogue targets require independentphysicalsourceadoption.",
+          "No hiddenmechanical/engine/miniaturematerial claim or new generation/HTTP/UI/productionwrites."
+        ],
+        "at_utc": "2026-11-28T16:59:53.788199+00:00",
+        "supersedes_review_of_prior_master_only": {
+          "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.json",
+          "sha256": "84316398e6bf363093547ab67247cc1eaa0ac26a9e05c17a61753dec1c86f572",
+          "old_file_preserved": true
+        }
+      }
+    }
+  ]
+}

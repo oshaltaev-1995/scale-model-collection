@@ -1,0 +1,1067 @@
+[
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "58e2548a1777e6f91dfccadcc12a27676a2be4cfccd141b68fc830387d650a52",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "1e11808724a0ad09e6af68eb668ee1fb68fa7d5d0a1d0847acf45f449df11cbf",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "78bd64839e93a36018f35a26eb6c7693e3d90b1d111fd84a7c11e321e8c7bd08",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "6d27df77ac323aca7e9533dcc61d07d0f17f4eaa072090b58c394c713ed226d9",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "2468b9b9974ca106542097d7f4ea495f9e239b629a62d29862a32210c0d5d6c2",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "558c0d2ac31523dabd7f4d61626dde01a0d8d418e98abe71cd279d4823dc639e",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "b1f20df069197de7428623c5d7f91ab36db61abb2f7ba356360f2afb3ed07fa5",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "df5f3397a3d3098d9a0099d4b01e5d95f3958a1d9481e97af7c666793036bb58",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "c001369431b14a617b9529c1ce78f701d539cf6b914f551c2e4b175e554ae6da",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "bff434545e2569a20dc882f2b092d9ba51724b7c8795aff5ad8fe78af71a06b7",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "0e7c67413dc05298d2cf831e2fc51e57246eb8dc603ae45e847623203d9f2542",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "4d8230f7d1564db254b1caa45673bc04e494aca1b14cbce4a7aa345f1bf43f80",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "7c38b7a267fca9ddc5db8c647f9fa78f2955331f1db21b9776417a810c036b19",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "cd3ec3f07cf61e4ac6904d82811ee6a9d02c7d4867006ad107be903d87f64dd1",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "9dba86f25644b61f8d9d161046b104344eb2cd3c4324e55fc314a834e880eefe",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "8453411d8a5b0142cccb3e249ea128b19b4871992440d748df944f97d7d37efd",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "3a5609dc2409cda9d55b7dd5c25b635b4bb6bf71f06d15c0a920d03f2e17df74",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "d3504e04fef4940c0cffb5dd970412bfec4c2b0800e7a4cb814864c806f4d6b6",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "a8105b630da04748e994ab845460c167f56588a0c215b00ba3cb532d3ff9f17f",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "ea887ecf4784d4c575ffe5866da7533cbbaff593350a76117ba765c1ac40509d",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "69bc8b070e6e583213b3ab2dd67de6dbbf1abff067478e9fe50357e5e37e427d",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "099979614f04307a28ee861b0fa3b6c314504238e57326be148308ea8201ad26",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "acae1dcdb947bb87939aa3469391546c9e48c21b06a9c938854179910154bc45",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "c5b7cf8a38f4ad2f1680760f8730a631b146186098ed3038c81f77e3c502b843",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "62ce8b2c5fc21dd597310cd8355b9da33706f4fc9c9a51eaf059b6183eb5102d",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "6bfc6243738dc6104d24a0c3e36b15b671117d075b4e766f2506b8973b992d49",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "0c9d61a6818d30e43c9a3e3c80202ef4b9e30e9d4239fb723794767cdaeb73b1",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "3baedf0b44f05371ad86983b7e3224deb7c6d53f14eb7aa87960ac4b61d770d3",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "1dd3e5825dee29954e0ef8d1ac76527e743a156c761fb9eff1e0e9459da39c17",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "b2937768c6bb574cf4a02568a836f27f6564652f4c3ef8419911db9192fb6c0d",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "f23288b76b76f4f92924b4a24fae1035b046139990aa3d7f84b2711fc18cfe1a",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "78998fbbd4c449f0edb8ccf968811d936dc8cba65b3865c323ea0152fcdfd891",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "1c375829c34a7bd0fcc9f0b20f9a5d52f64d3456c7e52489ae1a8363da17426b",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "15d98e7af1040341d3ab0bfa3e00d17196030f8880ab01b147c3ed93fac3a016",
+    "copied_original_bytes": false
+  },
+  {
+    "kind": "BUILTIN_DEFAULT_ORIGINAL_OUTSIDE_REPOSITORY",
+    "sha256": "138f8a863a574da4c9b5b8f828cebaf8d27c2df7accd3a8908dba0bee5136e01",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/baseline-public-census.json",
+    "sha256": "b42aeefb61a2adf6e098bb1ea53c150399aedbbb1e38ec6cae651076f51ea9ad",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/build-text-evidence.py",
+    "sha256": "513b1a42acf1eb102cb88f8c29c719fea562fe73fc3e601b90bd574e65960b05",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1-revised-before-call.actual-args.json",
+    "sha256": "37a90c8d9f70ce3bf591934099ba3e0f1ece2a86107d530cb7c94dd4f50b2960",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.seven-authority.actual-args.json",
+    "sha256": "a6ff7042a7124aa3fa823ce4f2e6be431f94d34ad62eee413bb6a759e1af9967",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.final-header-authority.actual-args.json",
+    "sha256": "82d30f9de3848340302449422b0861f89df36981f3682c8024ad37f2be8bec06",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1-revised-before-call.actual-args.json",
+    "sha256": "6eee5d68a067d92561d9e671d54c28d22385c8f6a906dfebde000329b623a879",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.seven-authority.actual-args.json",
+    "sha256": "2779075493ec93747467b9546129cb0b9a01832410f9b97327c503510268ecfb",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.final-header-authority.actual-args.json",
+    "sha256": "15beabb5cccf91ed7dcfb271a7ca8eed539fb7e95e8714c9eb446cbc04afa33c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1-revised-before-call.actual-args.json",
+    "sha256": "c8bc2769d80b750ff2be34cb96a87e43c3ffb4ae15aeb069cb7192c54337151c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.seven-authority.actual-args.json",
+    "sha256": "0e16459d3473fc1dd187175409d5d7003b12f671a9fb377488c23c07c2df947a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.final-header-authority.actual-args.json",
+    "sha256": "d245a9264bdd4cd4a2fecd49772e5440308ee8eba3d0f8167f1f8dad4b53ef35",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-TOURING-RACK-a1-revised-before-call.actual-args.json",
+    "sha256": "f93aedea29fdf419b2595ee618cfe7f5cd8b7ed6d1cb50236ee3b281eb7313b3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.seven-authority.actual-args.json",
+    "sha256": "5b88cf7ffcf5d4176e161f98a9669e57de1f713da0c513c29a8d402c381d0b2e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-MTB82D-a1.actual-args.json",
+    "sha256": "54d556bd0cdc103c5c8faf5c328995c78eca13afcb23b0fcef79f36ddf7e2cfc",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-MTB82D-a2.actual-args.json",
+    "sha256": "726b36c86c06bda9963ca9a2d913ae14bf464c5386e29849bc074646877aaf33",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a1.actual-args.json",
+    "sha256": "8049104e615e4f582d8dd57a3012818efe1941d7fcd5766b3fe0faf050736538",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a2.actual-args.json",
+    "sha256": "ebb6b83bb7666a0579e1acabfe9ace97ed82636a1610704750cb32352b0f8171",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-NATI-A-a3.seven-authority.actual-args.json",
+    "sha256": "a747829a3c7f30edbd55b71eb6839a2f90bab8b80ae55bf151f0653487f8dbee",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-TBU1-a1.actual-args.json",
+    "sha256": "b446b37db5de56f835fae3cf7b78575f4f32121cbb799a74f38df3cd21366d86",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-TBU1-a2.actual-args.json",
+    "sha256": "22966b8055f1b6e8d566a7c03e97fab2bb5b56c266a585db74e3bc9d88972956",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1-revised-before-call.actual-args.json",
+    "sha256": "2aff478c77f04932b9f364de16077e8922b0fa4cdc98776e38cf8c5eeb99c176",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.seven-authority.actual-args.json",
+    "sha256": "eb07a750d640abfe71ce741f7240490d0b9d8bfe30ee75709050312533a1cf07",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1-revised-before-call.actual-args.json",
+    "sha256": "4be75dd2112cd7c25d7994bd5ec112a26e631692faea5d4056807e286a8e7bcb",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-REAR-ENTRY-a1-revised-before-call.actual-args.json",
+    "sha256": "1c3238b6d6443fbd103f327c7f90d8a48312474fdca686b2c8703b4144439946",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-REAR-ENTRY-a2.seven-authority.actual-args.json",
+    "sha256": "d65cb8d0407d206509d3435c1b10491d06ff170f01f3d80ce6c933c933cb355e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/arguments/ULTRA-BUS-YATB3-TWO-ENTRY-a1-revised-before-call.actual-args.json",
+    "sha256": "d19ce570e2864ee7ad807a23ad0cca5afe1e6859f7a59f27ec12e8ff7707fd5b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1.png",
+    "sha256": "9dba86f25644b61f8d9d161046b104344eb2cd3c4324e55fc314a834e880eefe",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2.png",
+    "sha256": "8453411d8a5b0142cccb3e249ea128b19b4871992440d748df944f97d7d37efd",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3.png",
+    "sha256": "d3504e04fef4940c0cffb5dd970412bfec4c2b0800e7a4cb814864c806f4d6b6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1.png",
+    "sha256": "6bfc6243738dc6104d24a0c3e36b15b671117d075b4e766f2506b8973b992d49",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2.png",
+    "sha256": "b2937768c6bb574cf4a02568a836f27f6564652f4c3ef8419911db9192fb6c0d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3.png",
+    "sha256": "1dd3e5825dee29954e0ef8d1ac76527e743a156c761fb9eff1e0e9459da39c17",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1.png",
+    "sha256": "0c9d61a6818d30e43c9a3e3c80202ef4b9e30e9d4239fb723794767cdaeb73b1",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2.png",
+    "sha256": "c5b7cf8a38f4ad2f1680760f8730a631b146186098ed3038c81f77e3c502b843",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3.png",
+    "sha256": "f23288b76b76f4f92924b4a24fae1035b046139990aa3d7f84b2711fc18cfe1a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a1.png",
+    "sha256": "7c38b7a267fca9ddc5db8c647f9fa78f2955331f1db21b9776417a810c036b19",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-LAZ695B-TOURING-RACK-a2.png",
+    "sha256": "3baedf0b44f05371ad86983b7e3224deb7c6d53f14eb7aa87960ac4b61d770d3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a1.png",
+    "sha256": "69bc8b070e6e583213b3ab2dd67de6dbbf1abff067478e9fe50357e5e37e427d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-MTB82D-a2.png",
+    "sha256": "1c375829c34a7bd0fcc9f0b20f9a5d52f64d3456c7e52489ae1a8363da17426b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a1.png",
+    "sha256": "ea887ecf4784d4c575ffe5866da7533cbbaff593350a76117ba765c1ac40509d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a2.png",
+    "sha256": "cd3ec3f07cf61e4ac6904d82811ee6a9d02c7d4867006ad107be903d87f64dd1",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-NATI-A-a3.png",
+    "sha256": "138f8a863a574da4c9b5b8f828cebaf8d27c2df7accd3a8908dba0bee5136e01",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a1.png",
+    "sha256": "acae1dcdb947bb87939aa3469391546c9e48c21b06a9c938854179910154bc45",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-TBU1-a2.png",
+    "sha256": "099979614f04307a28ee861b0fa3b6c314504238e57326be148308ea8201ad26",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1.png",
+    "sha256": "62ce8b2c5fc21dd597310cd8355b9da33706f4fc9c9a51eaf059b6183eb5102d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2.png",
+    "sha256": "4d8230f7d1564db254b1caa45673bc04e494aca1b14cbce4a7aa345f1bf43f80",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1.png",
+    "sha256": "15d98e7af1040341d3ab0bfa3e00d17196030f8880ab01b147c3ed93fac3a016",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a1.png",
+    "sha256": "a8105b630da04748e994ab845460c167f56588a0c215b00ba3cb532d3ff9f17f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-REAR-ENTRY-a2.png",
+    "sha256": "3a5609dc2409cda9d55b7dd5c25b635b4bb6bf71f06d15c0a920d03f2e17df74",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/masters/ULTRA-BUS-YATB3-TWO-ENTRY-a1.png",
+    "sha256": "78998fbbd4c449f0edb8ccf968811d936dc8cba65b3865c323ea0152fcdfd891",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a1-receipt.json",
+    "sha256": "dd8421c1613dfd7765a372622b3c1ca5a378b3b1a0ee788de0b9ee64d52a3543",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a2-receipt.json",
+    "sha256": "17098ce60bf2edd7345914a904a2843b59b042c71f0576361cf4827f5fa8468d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-a3-receipt.json",
+    "sha256": "cdeed3498457fe5dc7ee687e19fa7f0c415a2152a57c70c38c15c8ca2c8764a7",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a1-receipt.json",
+    "sha256": "0d366beca992b8a808ddd579adbf3f16b42227f97244657679b64b4cceea5f66",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a2-receipt.json",
+    "sha256": "c3c34bdd023da3327f25de9c41bd679a2335e2e55ecc758230cdc25119d5056c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-a3-receipt.json",
+    "sha256": "50cfbe7bed59c92ad91ed2101df111258f0797ede28fe9c1efbce1b228ad56dd",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a1-receipt.json",
+    "sha256": "fa739577ba19d56a655141515d12137b4c3c89257f4b29dc1f24a85c8eefbd30",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a2-receipt.json",
+    "sha256": "877fc262d4c30e3fbc904a257010d56066ab00a24f12183fe574dcd1e1c4b622",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-CITY-INTAKE-a3-receipt.json",
+    "sha256": "566a098094a1e025fd60189f67d975e2186d9de8a2c7ea5b9656c4a09bf7f7f6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-TOURING-RACK-a1-receipt.json",
+    "sha256": "49644e3579e80134264a0a9ab4e17932a8779d8ce37369144f9a717d6a12e487",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-LAZ695B-TOURING-RACK-a2-receipt.json",
+    "sha256": "5521e2baa725767a743c96f874e630a2416114799a692337aeff0a04e04dfd0e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-MTB82D-a1-receipt.json",
+    "sha256": "43f3be015ca34e7794f465fec607c67d4009dbc2775e2c2e25a869c9fc45d65e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-MTB82D-a2-receipt.json",
+    "sha256": "30e44093a8e5e10cca951a2b5752762e7fd2257321cb37292352a574a08efd6b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a1-receipt.json",
+    "sha256": "f1a2f456e76b36130ba001c3c7f537b3959dc1a3bd27dc1d06f09d7cfdeb530b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a2-receipt.json",
+    "sha256": "9a54d419341b65eac8046680af300a94b6bc6592f7f761aa7a8e911567ec5017",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-NATI-A-a3-receipt.json",
+    "sha256": "bb1b02a24dda11b9078abd8d320fbb2d26ee87b2ac87fc3230ea8344101151a2",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-TBU1-a1-receipt.json",
+    "sha256": "453c6fe0a304e981913593eb11508a8c658d881561b3935cf71d14e9071269c7",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-TBU1-a2-receipt.json",
+    "sha256": "4d3025364f05ac06fd6d09840ba8ecfd3905589e8a98f9063fb6c34c7ba7afdb",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-PROJECTING-VISOR-a1-receipt.json",
+    "sha256": "bca7865a55b21b05c01da7211a60b8716a1d9341844f188d05ebd7d375df38e6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-PROJECTING-VISOR-a2-receipt.json",
+    "sha256": "b6eef67cc6fb21ab964ae9e12475d8cc36ac014e4c2319383f4a15fbe024957a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YAA2-SMOOTH-HEADER-a1-receipt.json",
+    "sha256": "8c3830a15f2657b3bcb02643f410172abef84d9beb5fe3e1be6d9f2f6103b2dc",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-REAR-ENTRY-a1-receipt.json",
+    "sha256": "62c34f84f650c25c1e7e3928ba8da02dfe444f0af77b85a9dc2712b8e82a25b6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-REAR-ENTRY-a2-receipt.json",
+    "sha256": "480ecb37f11c22cb85114f591517e3acc78e349d05ec7e6143986e5e98f42277",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-generation/receipts/ULTRA-BUS-YATB3-TWO-ENTRY-a1-receipt.json",
+    "sha256": "b9020e1a73dbf93bdaf01f5b8a74ba319da4e30364820bd12fd617bbb05be669",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/bus-source-audit.json",
+    "sha256": "16f362ce1a3667c1bbeeed08cb7318e41c10a2bda2f8c29d37bbe4991862ddbe",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/extra-zil-flatbed-cross-source-review.json",
+    "sha256": "3cbbd2790730843e981248aa2bbaf92aa7d49eb2d0b0b67c19ed0d29619b9507",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/final-binding-contract.json",
+    "sha256": "0ceb0de20a3f2fac39b6a6b82dcd3911612b405f74d7989238e22aed6749c532",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/final-public-verification-actual.json",
+    "sha256": "a7ffd899736e962e9fe4097e0dd9066fd6415e657f9706902b352cb14ae69f42",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/global-crossmatch-proposal.json",
+    "sha256": "a0b5ed9ce8cfb08cb50e6f9745d25f8dd2d1c71954be6af53eeefa7560ba93f8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+    "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/production-mutation-ledger.json",
+    "sha256": "e21ab9666ba0dbc3479f7d62db7c4c0129e0f9692d32e6bd1e86714fe4e6fb86",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v1.json",
+    "sha256": "d81c83717347817874cbf42af7f8b3cbab7c95c7c4806622a7eb75a251e41b3e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v2.json",
+    "sha256": "dd1935dc370c6871048e67332ca20e1a0564b9f244b538a8d261e8a79926bec6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-CITY-SOLID-CENTRE-v3.json",
+    "sha256": "3ef42c17a87c1ac4418b9578d035bc06f650b24acd07349c71a0808d21d498e4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v1.json",
+    "sha256": "a04ce61324f0eb5a8248dfff6660c525dff3a1edb0d0f39a61c3b89347ec678c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v2.json",
+    "sha256": "8963e97a5792fc0309417e88a87aa8c9809abf57b19a3fa70823558b014bf746",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695-SUBURBAN-ROOF-SKYLIGHTS-v3.json",
+    "sha256": "941adff717cb630a807c4624be7e6d0c6ce7cd1297f22c11456007707afefd78",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v1.json",
+    "sha256": "c69355c6d299265d40a45c2d7554e9754402dd54d73a82de3c3d69eec53bae0d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v2.json",
+    "sha256": "aedf56d8d06b244fee6e2a3b058564bc1f2dd92db0adf521d11fe40de9456f16",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-CITY-INTAKE-v3.json",
+    "sha256": "3a357d4032dea3ed151884525244e9d85f7a418206381b9c1853193fd15d7d6f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v1.json",
+    "sha256": "ee04c4521fd5e6513e0b6a75b50a4dfd40d624e4025f86017459751d3113b407",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-LAZ695B-TOURING-RACK-v2.json",
+    "sha256": "a2774d3c6c3fa11ff274c511169e8d1f228dca66530c599d4bc1e38cf4e7e212",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v1.json",
+    "sha256": "3f6d71f9345666071a95f8c7090b038681a4d142dac70c9f614c1faa38e76422",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-MTB82D-v2.json",
+    "sha256": "b9edf263b23cf152a6b7674902530e92299d079094a43c45436f54ad479655b4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v1.json",
+    "sha256": "a16ddce089deab02fc451889905af5519334bfec9454cd6282b0d6d196b80422",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v2.json",
+    "sha256": "3da30f6e88c61aa57d5416287a709e4db28f4be619de380aa3df60cf1fe0d883",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-NATI-A-v3.json",
+    "sha256": "ddaf22cbc3c1f99243e911db6afa586f3a8d3465a50f7a7ac78e269699397b7d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v1.json",
+    "sha256": "a99ab51f6d66d1a8e71f8d19874f65c0ba22d2f8b46c603b7d5dfc185d6416b1",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-TBU1-v2.json",
+    "sha256": "0e62285a2313ad1879037c56ef786b8c8f02057068b5cd70378cf073b229aee4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v1.json",
+    "sha256": "8bdb88767cf97c6f5589dbce5ff98331ebb337c3c1c7b90e31f53d3f62f5b4c5",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-PROJECTING-VISOR-v2.json",
+    "sha256": "4c5df8f6018abdbcf3e26158f2f05dce2176f0ea24dade72b4bc65568a1ae5a7",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YAA2-SMOOTH-HEADER-v1.json",
+    "sha256": "84059ae1b387e56fffc5bd58715a391a544d937678b26aa936b3098a9d9da9a8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v1.json",
+    "sha256": "7e7b1300043273a49435087e75b34426ceced83a2e0e2849d21d9007dc217914",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-REAR-ENTRY-v2.json",
+    "sha256": "2f288f3fbcdcdd8e6a75d0d3940a0dae0e0dc35f399ca47788f5fe60e14fe11e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-BUS-YATB3-TWO-ENTRY-v1.json",
+    "sha256": "d47f91475094a2acfe80ccdccb323e8cf9e77d50ccc9b3516f94d7cba8ca9e83",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.json",
+    "sha256": "d8c980e65181d7b14db7024da793d5a5762746812f30bc950be436757d9dc127",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.json",
+    "sha256": "f5a18b79b33493de8442db552197388a1c77d950d3ea36d6e769788275f46d30",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.json",
+    "sha256": "219580916d4c0c1b3b10ad98c1a385005583a7561e771b875811d809ba60ee31",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.json",
+    "sha256": "b98eb20636fb20cef26d72f819baad78cda2e60c68c1c28687c5333cf52aa492",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v1.json",
+    "sha256": "5fc4d2a5e9ed1d32ca86ba6e53bf56c843bec329ddba35e2e10c1de2c3e2f51a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG10D-CANVAS-v2.json",
+    "sha256": "e7e9d0bce831367fd17e4a5955c57af4a9e8cb3256afb1075bda21810b561e74",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v1.json",
+    "sha256": "876ea89b1b291a2d64d3d25b9a35f79eb016a40f4a84d945afc8392980b083f6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG12-OPEN-v2.json",
+    "sha256": "a66434595718115f30e41829e47444e8dbeb141f04342340a1d810c618ff4bc5",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v1.json",
+    "sha256": "4ccafd599d1f8402c1dbf47fa52b139d6e8d10c2fbc04fe0edec7e3a957147bf",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-YAG5D-CANVAS-v2.json",
+    "sha256": "447b0d027d3e94a3b015f55de4e386f5e0961a4268a8d876290a219e14a4e971",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.json",
+    "sha256": "425b916f89a10a713480426ba029747355d3a5c9ce49d22d5ec33a3b5f197b11",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.json",
+    "sha256": "84316398e6bf363093547ab67247cc1eaa0ac26a9e05c17a61753dec1c86f572",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.json",
+    "sha256": "ef6d7deb63e06e5f557e7ce125c6e6ad64522a71fe6ba5597555f0791f8fdf41",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/remaining-global-cross-source-addendum.json",
+    "sha256": "534252f620ba517e44377f7028e50082ac61b10fa25470e6590995f4fad9e102",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-bus-actual-reference-review.json",
+    "sha256": "2debe6cf51ea892a906a54c115c6c28336280cf9754d3d4ed8fcdd0e2831daae",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-bus-first3-correction-authority.json",
+    "sha256": "33d202c2d734440090044d679362da67507262f66a9999d349c4db7163b943e0",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-final-three-LAZ-native-acceptance.json",
+    "sha256": "b64f9355fc4f1c1e0cd2f9448019c5b019cb5f0e94bfab830e91fbf46d36e192",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-final-three-header-corrections-authority.json",
+    "sha256": "4511e44ac3c1337219303f6d29a5b13d8acdbb95fdc3d06046416210a8bd0a21",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-first-two-native-acceptance.json",
+    "sha256": "6654df67e8515e5be182d58743e01deb4dfdbfb4deed70fbae45123d3846ba29",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-global-registry-adoption.json",
+    "sha256": "66be18da9c86bf25fc3c87ef333a20d5c5fc8a12048a4bba07b50184eb1e4518",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-initial-group-adoption.json",
+    "sha256": "3a7c682f9abe9f817351a3cab02dd62db431819e0af9c947e5d84c3e227f3775",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-late-flatbed-correction-authority.json",
+    "sha256": "3159a4ceeacf02a9a26c82002e36fc7009aa40c9c62824ac4bdbd8711c34bf93",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-laz-opposite-angles-review.json",
+    "sha256": "4f4982e3dc3385cdc60638a50b62eeb60174cf1e96adc7ea0f4390a0e3306c6f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-mmz-early-correction-authority.json",
+    "sha256": "a20b97f21860646fba2e031e1ab7f8272c2e9337b96fed8f4582db785bc0ef83",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+    "sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-seven-bus-corrections-authority.json",
+    "sha256": "7c0aed69fed41b5ae8d543b42a1bb98163ddf9906313df82aa2494cb63afd331",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-truck-actual-reference-review.json",
+    "sha256": "2ec16039cb504ffca8446a3e7de411722efc9d37a5f0d068f74a7133dfe1a5b6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-work-contract.json",
+    "sha256": "589f751d77b710321f59f4abf2faf6290c0f92613b2f2a1277527d2eedb0745e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/root-yag-first3-correction-authority.json",
+    "sha256": "7567ca22e906285d5b82eff75ba9f816640e13635014eab1bee252e48620a499",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.arguments.json",
+    "sha256": "8bc44ee314ca346faba4b8094885185c683b89f64bd05b303a61b348ce780c02",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.actual-args.json",
+    "sha256": "2abb6d9c647ab939b12dd2e0d7437a0f5e5b71413355c9133c89f895564d07ef",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.arguments.json",
+    "sha256": "474331a475829f49de24dbcbafa3d25506e47a558bbe9f7a3e824a15d300e148",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.actual-args.json",
+    "sha256": "1128c010dd3b52221f54b638a056c293b35437a2b7175ae9ffa91c894620fd96",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG10D-CANVAS-v1.arguments.json",
+    "sha256": "7be54ed83d7b93fdfbec25a1abed34a9008f4f4a1c4309109071010b45d55d90",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG10D-CANVAS-v2.actual-args.json",
+    "sha256": "854bb2355926657158d49cfc46704096bb17fa6db13a4b4c68bfc3f0c0cfb9c2",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG12-OPEN-v1.arguments.json",
+    "sha256": "863b7603bfe4f963ccf393554a72c59e6663cbb56b494d6e7d4914e60096cbba",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG12-OPEN-v2.actual-args.json",
+    "sha256": "04b942cd641ce093fd61f1d67afde7553abf40b5507f64a602f693957eaf0192",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG5D-CANVAS-v1.arguments.json",
+    "sha256": "26efd2667945d3fdde3be3e792f1d8d53f8cef8c189ed2b0b470e582b2c8a889",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-YAG5D-CANVAS-v2.actual-args.json",
+    "sha256": "f44c68d225a1d1d3007d0451bba5d2e33175d36cb950e784112cb906cdbf02ad",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.actual-args.json",
+    "sha256": "899068722e9ca0cf1b589b7e311ed391b0f07f98116c89cdba043db27f34daf4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.actual-args.json",
+    "sha256": "a65a8adf49cf3e05cb714803362113ea432c772674545643afa474a1a6bac867",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/arguments/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.actual-args.json",
+    "sha256": "8a7ce5b8afa9441ff8dc7cea5dcf9c36c5ca322cfca32105a15ca21c50dac149",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1.png",
+    "sha256": "58e2548a1777e6f91dfccadcc12a27676a2be4cfccd141b68fc830387d650a52",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+    "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1.png",
+    "sha256": "2468b9b9974ca106542097d7f4ea495f9e239b629a62d29862a32210c0d5d6c2",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1.png",
+    "sha256": "df5f3397a3d3098d9a0099d4b01e5d95f3958a1d9481e97af7c666793036bb58",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v1.png",
+    "sha256": "6d27df77ac323aca7e9533dcc61d07d0f17f4eaa072090b58c394c713ed226d9",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG10D-CANVAS-v2.png",
+    "sha256": "bff434545e2569a20dc882f2b092d9ba51724b7c8795aff5ad8fe78af71a06b7",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v1.png",
+    "sha256": "558c0d2ac31523dabd7f4d61626dde01a0d8d418e98abe71cd279d4823dc639e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG12-OPEN-v2.png",
+    "sha256": "b1f20df069197de7428623c5d7f91ab36db61abb2f7ba356360f2afb3ed07fa5",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v1.png",
+    "sha256": "1e11808724a0ad09e6af68eb668ee1fb68fa7d5d0a1d0847acf45f449df11cbf",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-YAG5D-CANVAS-v2.png",
+    "sha256": "c001369431b14a617b9529c1ce78f701d539cf6b914f551c2e4b175e554ae6da",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1.png",
+    "sha256": "b41bdf82ee74a11a28298e52b29cb55e206cbe02b2700b03b860231205788348",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1.png",
+    "sha256": "0e7c67413dc05298d2cf831e2fc51e57246eb8dc603ae45e847623203d9f2542",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2.png",
+    "sha256": "78bd64839e93a36018f35a26eb6c7693e3d90b1d111fd84a7c11e321e8c7bd08",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v1-receipt.json",
+    "sha256": "7564c55d5a1cd70bddbb9c9339979fd6931c85991f42b9547747cd758420a2e4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2-receipt.json",
+    "sha256": "276adf57761b5ccc5b2da9501eb9e58a1220ba1d1efc9e1c36550714af337df6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-LATE-RIBBED-v1-receipt.json",
+    "sha256": "2d3ba842d7ae457e070cccf06c6ef47913106be2ef80d4dce442bec5ea9bca8f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-MMZ4502-LATE-SMOOTH-v1-receipt.json",
+    "sha256": "e790c8f6f46191be75d1b16d913356443a07968c24f4af4b8b9d8ba7c00006ec",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG10D-CANVAS-v1-receipt.json",
+    "sha256": "df9ed618f3971bf750929a14749c08656799718bc02b44f20098690a1d9ccb45",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG10D-CANVAS-v2-receipt.json",
+    "sha256": "97746877b721810216ee82f032ee33846a27abd3c090ce3c2bb5cdde0e96ebc6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG12-OPEN-v1-receipt.json",
+    "sha256": "f738cbe53d312a77a05978e2a82affb7f692b872dbbed41241b0100c5e0fe3a0",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG12-OPEN-v2-receipt.json",
+    "sha256": "bb4ffb25bceeb247a79e64e6df18cb47924cff3d60a6d3ebd1f7317a08dec39c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG5D-CANVAS-v1-receipt.json",
+    "sha256": "88e39230e4ad5aa75c4480a20c57c4ef6d8dc99f031b59965c5df08a6e845396",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-YAG5D-CANVAS-v2-receipt.json",
+    "sha256": "1d37f94f84ef0c2696055b8dceef9a7778ec78ed6202aa27419320625dafe8c6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL130-EARLY-FLATBED-v1-receipt.json",
+    "sha256": "0e4280486c017062f4bccae0a824e18ba37dfdb253d1ec8b4dfb689d8a630fd8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v1-receipt.json",
+    "sha256": "67ab44444ca99d0880d6eb7c9ae6d21cebe5bcd52c2f63d52725e4308a0e28bc",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-generation/receipts/ULTRA-TRUCK-ZIL13076-LATE-FLATBED-v2-receipt.json",
+    "sha256": "c495d7fad08ea52c32556ff9c84239bedffee9605dfbaed9a67ded454e3961d2",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/truck-source-audit.json",
+    "sha256": "9660ea58fdd62ebaca575cd812a523b45d4f40140124098a55b906f9553fdfa2",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/ultra-models-images-20261128/verify-completed-image-batch.py",
+    "sha256": "fe9a58c9c28768ec65ce9742f8b7cc5e799a5ced8cf7c00651017a1d64360e08",
+    "copied_original_bytes": false
+  }
+]

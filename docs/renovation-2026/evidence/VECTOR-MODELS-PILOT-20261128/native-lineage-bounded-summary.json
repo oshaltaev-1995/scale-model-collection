@@ -1,0 +1,89 @@
+{
+  "original_trace_sha256": "1eb5ded3bca0a6db80275ac6b658adda14e4c2e505a12e7431930512fc41fe19",
+  "approved_current_sources": 3,
+  "distinct_native_SHA": 3,
+  "rows": [
+    {
+      "source_item_id": "196250a0-92a0-49a5-bd1b-6fb62e7e2b2e",
+      "source_media_id": "d675b041-abdd-5baa-956b-89e2fe7af73c",
+      "source_title": "IZH-2126 ODA",
+      "status": "EXACT_CURRENT_PUBLISHED_NATIVE_NOT_BODY_ADOPTION",
+      "native": {
+        "sha256": "6dcbb1a048276351a24fb13790332083df280f6e605d0633148c9139b7f369bf",
+        "byte_size": 968843,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "76e147c129f0b9d9567ee0708c1a75a145f2d2d1d9bb1e93e78d36c4c80979d8",
+          "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "33905ce039386c31240eccbc5c5b341dfce33a1dec30810f1ca5f332402d0b8b",
+          "literal_fields_sha256": "01dd726ebb4c6dc5d69c001042f939c3f8fd1b80690b904b568f365ccc753509"
+        }
+      ]
+    },
+    {
+      "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+      "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+      "source_title": "GAZ-M1",
+      "status": "EXACT_CURRENT_NATIVE_LITERAL_LINEAGE_NOT_BODY_ADOPTION",
+      "native": {
+        "sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+        "byte_size": 1084842,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "bf53a6a1af66057638f36821331d989cdbd86700c24f6f33add122ec35fb2244",
+          "proof_kind": "RETAINED_RAW_REGISTERED_MEDIA_RECORD_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "fed6f00865f9f3638059f1dc97b307d297d3a6fe8118c093bfdf0701b264c1ca",
+          "literal_fields_sha256": "51293bdb0a0620c2bc61143eae643ed901c179057312d157db5682dde6b43a24"
+        }
+      ]
+    },
+    {
+      "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+      "source_title": "GAZ-11-73",
+      "status": "EXACT_CURRENT_NATIVE_LITERAL_LINEAGE_NOT_BODY_ADOPTION",
+      "native": {
+        "sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+        "byte_size": 929511,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGB",
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true
+      },
+      "literal_proof_hashes": [
+        {
+          "original_file_sha256": "75c6ccd857e6e3e3cbae8c43de1e1270b34161757b1d0dad38a281a1617c3ba5",
+          "proof_kind": "RETAINED_RAW_REGISTERED_MEDIA_RECORD_TO_CURRENT_MEDIA_UUID",
+          "pointer_string_sha256": "71e0935633b35eac1fdcdfd695867de3f9428eedf5415a5f6c09a039edf3b9e7",
+          "literal_fields_sha256": "16095b6b0777903af39c961a8502bc1db8d03df6c798b55464fc37d3a0c80efd"
+        }
+      ]
+    }
+  ],
+  "limits": "Only three adopted current native PNGs.129 metadata family records are not129 resolved originals or visual approvals. No raw historical DTOs or image pixels copied."
+}

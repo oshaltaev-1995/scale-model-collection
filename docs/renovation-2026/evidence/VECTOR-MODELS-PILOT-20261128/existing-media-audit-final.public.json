@@ -1,0 +1,2632 @@
+{
+  "schema": "VECTOR_FINITE325_MEDIA_AUDIT_V1",
+  "status": "FINAL_ALL236_ACTUAL_UUIDS_BOUND_MEDIA_PLAN_NOT_PUBLICATION_WITNESS",
+  "at_utc": "2026-11-28T04:41:41.340710+00:00",
+  "baseline_sha256": "84a3881857e8b360d6c28b39fd70f9acb7bb085a2dd237265d62ef47140b9df7",
+  "sealed_fields_sha256": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+  "source325_sha256": "7cd2a90a4fadf87a24ee3ccdcd95ba9ae4d3bcd6aa9dbd303299bd255151168a",
+  "prefilter_v2_sha256": "71abfab53903fae77e8691b0bd1384c3352b5e721db9b603a2e12f906c03759c",
+  "root_adoptions_sha256": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df",
+  "counts": {
+    "research_sources": 325,
+    "approved_cards": 236,
+    "HOLD_sources_excluded_from_queue": 89,
+    "root_adopted_bindings": 3,
+    "unique_approved_originals": 3,
+    "planned_image_gaps": 233,
+    "actual_UUIDs_available": 236,
+    "actual_published_media_in_current_ledger": 0,
+    "metadata_family_lead_source_rows": 122,
+    "distinct_current_illustrated_family_records": 129
+  },
+  "coverage_limits": [
+    "Whole3392 current name/prototype/alias metadata considered via explicit family patterns;122 source rows have129 distinct current illustrated family records. These are family/chassis leads, not129 FULL visual approvals.",
+    "Three first proposed/current literal PNGs were root-deferred; Oda/M1/11-73 three exact current PNGs were root-adopted after FULL views. Additional bounded RAF/GAZ body comparisons explicitly recorded without exhaustive native resolution.",
+    "Actual source physical-photo captures belong to source factual review; cached photos are not assets or generator input. No1362-image exhaustive pairwise physical audit claimed.",
+    "No generation, editing, upconversion, old-card repair, prototype-only auto-binding or minimum233 generator-call claim. Named service equipment is preserved."
+  ],
+  "generation_calls": 0,
+  "production_mutations_by_builder": false,
+  "rows": [
+    {
+      "candidate_id": "VM-CAND-0001",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0002",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0003",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0004",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0005",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0006",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0007",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0008",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0009",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0010",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0011",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0012",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "30eec507-7dde-4d99-8773-37e5691904aa",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0013",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0014",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "86bc29a0-e83a-4b73-b82c-d415e59135ae",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0015",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "539661fe-5682-4334-b0e7-435a87593205",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0016",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "99f0366d-8820-4338-b21d-5cb66f8651ad",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0017",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "9942e173-006c-4d65-9a58-c12abcf82f60",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0018",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4a226809-f797-4812-aea2-ffe6e80855a3",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0019",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "1090209d-fce7-44b8-9184-4b3b678b4cb9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0020",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8e59f8e5-bb75-4c14-ab9c-7b87f6eb6e55",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0021",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4959fd60-834e-4fa7-af90-bb0c072f0a5e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0022",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8d904c7b-8c6c-4c5a-82b8-ba8e02941c4e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0023",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "07bdde2a-0559-48fb-ab6c-d3cfc3521a6f",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0024",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0025",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "9fca3ae7-a4f8-491e-97b2-f60fc368ac20",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0026",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0027",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f13cb366-8890-4a83-b831-e4a2f10aa683",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0028",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0029",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "2feaacb4-86ef-42ac-a627-9923fd78b207",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0030",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0031",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0032",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "53da44bb-959b-4e00-8f8f-074323243baf",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0033",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "fa0db120-b016-4ded-a277-70eaf8d50e21",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0034",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "05ab4da3-0e28-48ad-bb6a-d1f1c0e76697",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0035",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0036",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Exact current source code/model-index conflict5292.20 versus5252.20 remains unresolved after root FULL; source photo is real but narrow index not established.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0037",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0038",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0039",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 26
+    },
+    {
+      "candidate_id": "VM-CAND-0040",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c43f8d04-ddc5-4e7a-8840-ec5f1f1b2f70",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0041",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact underscore-suffixedproduct/actualmodel recovered. Normal0040 ROOTadopted actualPZ43Ruta19; secondexecution for PZ43_0 notproven. POSSIBLE_OVERLAP, not factoryalias.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0042",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ba758855-d787-4e60-a4a3-a76583d984dc",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 14
+    },
+    {
+      "candidate_id": "VM-CAND-0043",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "9ed8ae2e-4daf-4da0-a51b-71394c21aebe",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 14
+    },
+    {
+      "candidate_id": "VM-CAND-0044",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "16ee9fb4-e726-49ba-85c3-da3f998e53e4",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 14
+    },
+    {
+      "candidate_id": "VM-CAND-0045",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "45bd1f94-e117-4cb6-8b94-0516d76a86d5",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0046",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8965a1f6-fd60-4698-a411-a20e898d1df1",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0047",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c9a6ec66-3cae-4272-a722-aef04c320dfc",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0048",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "18a58053-f453-4bbf-ba8b-f97715c13f89",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 14
+    },
+    {
+      "candidate_id": "VM-CAND-0049",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "34f73965-239b-4388-bf3e-6ca223541afd",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 6
+    },
+    {
+      "candidate_id": "VM-CAND-0050",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "32504526-0c61-4c1b-80d6-904b7a3be25b",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 6
+    },
+    {
+      "candidate_id": "VM-CAND-0051",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0052",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0053",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0054",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0c44909f-8990-42bc-8d20-0e16cfbc048d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0055",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0056",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "90e39bbd-ab40-404a-830c-ae94316aa1c7",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0057",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0058",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e500c88e-f7c4-40ad-b94e-8d986d16dae7",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0059",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f9922ea5-8970-43ce-89cc-1180f73fc875",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0060",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "41d81921-e697-4926-bcfd-9f324cb19188",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0061",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "72d074a7-a1b5-4c7f-acc7-55f21d778449",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0062",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "310d298d-ce76-46de-9cac-d03bf4d72875",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0063",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0064",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "aee728af-68b6-4f57-8212-93aac8cbf203",
+      "image_audit_status": "NO_APPROVED_IMAGE",
+      "reason": "Bounded compared current native has roof skylights/window layout different from actual narrow-window RAF977D; no title-only reuse.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0065",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "876084bf-24cd-4db6-8fe3-42064693155f",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0066",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "772ee729-5914-4fd9-a044-e652148b57dd",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0067",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "adec81b3-b583-4f6c-a15d-b153a4f0fb74",
+      "image_audit_status": "NO_APPROVED_IMAGE",
+      "reason": "Bounded compared RAF977DM native has three broad side windows versus actual many narrow windows; another RAF977D comparison has roof skylights.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0068",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8b516ffa-04eb-49d9-ac3a-297348d48eda",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0069",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "71eb323f-137c-446e-b6df-5ec681be6b0e",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0070",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7979c542-a2ae-48be-bbed-87a6185f4d8b",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0071",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0072",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0073",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e13af5d2-7034-4d83-85c3-9c76c5fe43fa",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0074",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a5877ef5-7371-4587-a804-8cd795cc9099",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0075",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "5b9feeee-a588-4e46-8ab0-3ad99bd2f0aa",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0076",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "76ac5a25-b012-4adf-a44f-03a4917660e8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0077",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0078",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f4544749-e2c5-4c04-993c-8ace01aebe7c",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0079",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c272d21a-c5b2-4f0e-b80b-ed3dd8ca217e",
+      "image_audit_status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: actual horizontal grille and roof ribbing differ from proposed native vertical grille/roof execution; technical-service lettering alone was not the blocker.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0080",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4dd83bca-5833-44cb-be88-b4b6d9cba657",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0081",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a1e525d1-bab9-4a7b-a378-6f1b0cf70dc0",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0082",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6eb378b9-2496-4fa3-9c08-285b892a00ce",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0083",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "85967ac1-d9cd-47e7-b1e3-b65b3026dec2",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0084",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "177848fc-0cc8-4165-873f-a08e5e136c0b",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0085",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8b42435d-ca69-4256-9312-0686222f0c30",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0086",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0087",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "05db1d3b-14f2-4d05-9393-a879b1524f55",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0088",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f32e5e78-ee00-4ca2-9ec3-ff05d0ace240",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0089",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b961e629-3335-4b99-a19f-d5a792cf604b",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0090",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7e21096b-2f8e-474f-8a0a-3e7834fcdb00",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0091",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c6638a4f-ec14-478b-887f-25e14fecdef7",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0092",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c3aa6cdd-b444-4e16-a1f4-9fc019933900",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0093",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactcurrentV3-05modelphoto recovered; same northernPAZ description as092 insufficient to prove a secondrelease orfirmalias.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0094",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "07313c81-348d-4f9a-a6cc-6e927505a990",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0095",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b7ae0c40-cc09-4632-91fa-cc88b9f635a0",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0096",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "53f8633d-8671-4602-90b6-3886e5dd3b2e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0097",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "87e40941-72ba-4862-8f66-62e02e2e76e3",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0098",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f65371d9-2031-4ea1-afa7-8ab6d76f24ee",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0099",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "3bdfe64a-f261-44df-b96e-6ff404695bfb",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0100",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e608f2ff-3346-4155-afc9-41d83baee520",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0101",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "80183a0e-e3d5-416e-bda2-a420901d10e9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0102",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "9e354455-4c89-471f-bdc8-1255524d4184",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0103",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "3a1b6ead-359e-4686-8b61-3b146a094814",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0104",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0105",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "99d58ae1-0706-4016-8367-e3c1f7f60f6e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0106",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bfb79862-28d8-4368-8d07-7fe7da1d1956",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0107",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "cae221e2-12c7-4b54-931e-b0c57ffdfde9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0108",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "3ddcec33-fa58-4c65-b3c4-e047479c2731",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0109",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "99bdbcbc-4693-497a-8c26-56c277c49835",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0110",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "cd985bc8-fa1e-4e3c-816b-0d2765641017",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0111",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ce7c5218-ac90-4b0f-8b52-fe97663181a8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0112",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ac4bdec4-45a0-4104-be9b-69695e36050f",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0113",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "25e43a6b-87db-47fd-b0c0-851ec3b445be",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0114",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "d8377f8a-9078-4cc0-af9b-3c89c337faa9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0115",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "48184aa2-b785-4081-abac-27eee9973b53",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0116",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "65355cfd-7a0a-405b-86d7-d4fd18063396",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0117",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "90e41644-6004-433a-b71d-1adc0883f368",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0118",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "077eaf5c-a3cf-4876-a5a8-9b121a4e6ea8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0119",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "408ae08b-021d-40e4-acd9-21ace5eb56d2",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0120",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "70e60d02-cead-4f6b-84b5-9af3eaf7760c",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0121",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "253cb691-0c41-4bc6-82bb-b69e51c5cd62",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0122",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c3eb0c64-c70d-4894-8873-7b051e357701",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0123",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ca6f305e-a415-414a-b00f-c727cc448332",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0124",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "cbcd419d-8af6-4993-b87c-b677d6c499d1",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0125",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "fc5b35d8-c10d-4f96-a734-97ba962601ef",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0126",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "abb64dc0-ee8e-416b-8466-d5d06d0a76e9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0127",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6dfd7fe5-5b2d-4039-a235-d9a2ca74c948",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0128",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c213449d-75ac-4015-8c8c-00c8a2fda9b9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0129",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e7deff55-4ea4-4c31-9e90-61cac7b18faf",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0130",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "14e5377a-80c1-4334-af22-c138ec50be03",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0131",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "42274add-3b29-44f2-a2ac-6e5df7816a06",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0132",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "aaf225e4-7624-4e9c-8833-b38ae9536c82",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0133",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "3c952469-b883-435f-a6ae-7cff9957f058",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0134",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-disproductphoto or factoryeditionproof. Condition/discountsuffix not enough foranothercard; unavailabledoesnotmeannevermade.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0135",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7f2585b2-bd0d-4c44-9f9f-2ff80738a01a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0136",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "1b0ce1cf-3619-4c8c-95df-fe18917fdb8a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0137",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f6afab43-4864-4492-88cc-3f28ed25e69d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0138",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "af19c019-74a1-4c27-9602-ce0afe83265c",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0139",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "f6e49176-6130-449a-9db5-2a1f275d5c1a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0140",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "dd061b23-9c01-4b10-ab31-a2f087794011",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0141",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "372ad0bd-711c-4c73-9afe-527a7afafbf3",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0142",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8ee2d730-284a-4cdf-ac39-cf811870f6c7",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0143",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6256bd94-37aa-46c4-8bdd-9daabc727baf",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0144",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "cf3808b5-195d-4346-887c-9bb525bed43d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0145",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "2235c7de-d566-43c5-a5da-a8456ab634d5",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0146",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0147",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e35574ac-591a-494a-a4d2-d79e32614bae",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0148",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ccb27384-a8c7-482f-ba1c-042e227d0650",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0149",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7c01e5e9-0baa-450d-8bc6-c897262a622c",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0150",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "fbc1e16b-4368-41d4-a9eb-83b42ebb002e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0151",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "99f4b2d1-adf6-4c9c-b197-bce0c76f62eb",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0152",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0b514d14-b926-495d-aaf8-75f3663d3b37",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0153",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "47109162-82dd-4bea-892e-64ca5be730f0",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0154",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b5e695a8-bbd3-4aef-bd66-f541f7dae3e9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0155",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "830d0e00-6d4d-42ff-81d7-40eab4a8e6be",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0156",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "65d58a2c-d0a4-4df9-9dba-581125196121",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0157",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "787f29a6-0359-45c3-8f6c-aae9e7c21543",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0158",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e41771ec-1272-4223-8177-9b56193da938",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0159",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8c96ecad-fb0c-4620-9618-2750dbef2124",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0160",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8de72047-ea09-4f66-a710-d1c5a2376d80",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0161",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0162",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ca19ae21-0033-4cb1-bedd-46139a254301",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0163",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c8b7a589-23d7-4bc1-b942-dd0b6cb68ef7",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0164",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "29ed334d-e217-4fcb-b987-e38a3cde27e9",
+      "image_audit_status": "NO_APPROVED_IMAGE",
+      "reason": "Actual raised metal tipping box is not established by visually compared native ordinary wooden flatbed; no chassis-only reuse.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0165",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c08c508a-e497-4692-8600-ac971481efe1",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0166",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0167",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "108b81f8-0e36-447b-b898-7b4def986b4c",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0168",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6cea59ea-0b0c-451a-86a8-89968a1df680",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0169",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "06ceb079-ae62-4a04-9a24-c1a588ae8456",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0170",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0171",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "5a9545a9-7a4f-4636-9793-b95b291f75cd",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0172",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6bd5e833-1e58-4181-a459-f635620f9d3e",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0173",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4ed65704-68e1-498c-9797-803aff9f471d",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0174",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0175",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0176",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b5e0bf4a-016e-4c13-840c-dd5bc9a57f87",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0177",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "d317eff3-5303-4da7-b3b3-c0a395ba6042",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0178",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "71847471-feaa-4eb8-814c-a7cc1142a7e2",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0179",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "af89901d-c820-4a71-9f73-e1439e76d864",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0180",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6301cf0d-3738-43d0-a58a-07dda2c9eac3",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0181",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "2ccc5e3d-e70a-4266-ad8e-56ddfa79c388",
+      "image_audit_status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: actual projecting refrigeration unit above cab differs from native integrated/flush box-front plant.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0182",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c8f9f881-dd01-4777-9e78-b53dd90759dc",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0183",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "dff57f21-c7a7-4357-a4f3-4d16b546c385",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0184",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "cab4313d-4c90-4928-aab1-2f1fa6a18fa3",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0185",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7733e1aa-1275-47f8-9f42-13fc956abd18",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0186",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "521419e0-857b-44b7-8259-7fdb3156f54d",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0187",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "38477c12-faaa-4c64-aa77-3bd7403595d0",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0188",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "db752f37-4da7-462e-9546-5be9e81e77ab",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0189",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "39c88f48-ada6-4e7d-b5ec-7ec36eb46b1a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0190",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "22038970-9866-447e-9bf7-b1a86e18f457",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0191",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c5838542-8595-44c7-b772-9cc74c49a9af",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0192",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0193",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e18e333a-3d01-46bc-80e6-dc9559fd0b6d",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0194",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8c6454f7-8171-4c2f-90c0-3ba3650f2054",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0195",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "d1c4bf81-998b-4acf-ad93-48eb8a28eb56",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0196",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0fea27ec-61be-44d5-84bf-5323084b80d4",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0197",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "89899630-e6c2-4bba-adf1-7a25c10a279f",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0198",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c95218c4-42f2-468c-b6b5-1d7fec99f77d",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0199",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c36a0d0b-a32a-4535-bfeb-a2df9f5f195b",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0200",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "33f22e1a-4b93-4458-b85a-1738687d7956",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0201",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bd6e3c99-6d3d-453f-8dd4-7cafa2b2fb67",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0202",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "27bc3c91-e93e-4dec-8afd-c0e8d57d0b4b",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0203",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8a6da8c9-40d8-4a97-bbfc-9547103f3320",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0204",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0264ada2-accb-465f-9d54-ae5fa1f8de85",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0205",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4dcad399-60be-45f7-b097-575cdf7fe442",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0206",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0207",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "68492190-3666-459c-9583-3e8cb1655b2e",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0208",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ca97ebb9-2e92-4dc3-8eb1-663486085858",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0209",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b54e38f0-6d91-4445-aaee-40c247cbc93f",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0210",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0736485d-8d65-408e-9c74-b598d94a9461",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 8
+    },
+    {
+      "candidate_id": "VM-CAND-0211",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "901126bb-6568-4aba-a0aa-4e12df402718",
+      "image_audit_status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: native central windshield divider versus apparently continuous dark target glazing; equivalence not proven.",
+      "metadata_family_lead_count": 8
+    },
+    {
+      "candidate_id": "VM-CAND-0212",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6c140962-2194-4575-bc35-426d90141dd3",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0213",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a466bcd8-6c34-4c4e-b2ba-53cafc2d958a",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0214",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "fba285fc-df16-4985-84ed-b20954393ae9",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0215",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "484ed0b1-ba54-406b-9ae8-fec27427176a",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0216",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "c640fd5c-db6c-445c-b4ef-0c0eeefde410",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0217",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "64f7c388-de4a-427e-b0bc-bfbb1b0f178d",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0218",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a0383c6d-4a2e-4969-990b-0724832fb879",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0219",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bc2d264e-46f9-458d-ad43-4be4f098ec9e",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 8
+    },
+    {
+      "candidate_id": "VM-CAND-0220",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e0021bfc-b4ac-47e8-98c6-dacbe5440482",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0221",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "340f8f2c-babc-4d79-99a4-c7aad1ca7226",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0222",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ee1605b3-d541-4980-8693-aa3d0d3d5917",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0223",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8889034a-8bc6-4f54-8a25-7e6605e3eb88",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0224",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b682ccd7-38a1-44ca-b2f4-5bbdc251c5f2",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0225",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "3911a8ba-9a5f-4d3f-a171-5b4a3a4eb7b9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0226",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "22a5255e-6c42-40a7-bb62-812a0ed439e8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0227",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "2346bf19-e8a0-42ff-a327-8278c35c1880",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0228",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "d5272125-2d7c-4d7f-bbce-8aba7326719a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0229",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "49a87c65-195c-4224-8f9d-89a4b8d6391d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0230",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6a572a80-e054-4e52-a220-f43be4e42d67",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0231",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "06ddcf1d-b388-4e60-8819-3e22ad078273",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0232",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "84d77d6e-c444-44a6-9209-cbad33797f41",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0233",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8f5fff40-57fb-46d2-8ee3-41da45bd051a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0234",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "da01a6be-38e2-4fa1-997a-ddf0eddcdf1a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0235",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e7d25341-128c-4112-a635-df1707f32b17",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0236",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b57b33b5-1a3c-4657-9836-f07d5f1647a8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0237",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ed14e033-6220-4688-a294-437160af3b05",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0238",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0239",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0240",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0241",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0242",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0243",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0244",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0245",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0246",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0247",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0248",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0249",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 5
+    },
+    {
+      "candidate_id": "VM-CAND-0250",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0251",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "16abde17-8421-441e-be55-1876d76a2f0d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0252",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "73f6e8ae-28fd-45a8-a8c9-402fd41b72b3",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0253",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ec87262a-b16e-4ece-a2b3-b6682a61a6b8",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0254",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "61474750-7af9-4deb-b704-509ddf22597f",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0255",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ecf06b4a-1938-49f8-9f2c-16840da9d5bc",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0256",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e5aa37f7-2265-4ca6-b8b8-5a349331dc16",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0257",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0258",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0259",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0260",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bdcc96e1-d387-4fd0-a06f-eff9825b4ae9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0261",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "8d709ce0-e8c4-4a06-8df4-d3a6d9763917",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0262",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0263",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "741b2a29-abf7-4bad-8d39-36d41debd253",
+      "image_audit_status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason": "Root FULL actual counterpart and exact retained original accepted as base_vehicle with recorded limits.",
+      "metadata_family_lead_count": 3
+    },
+    {
+      "candidate_id": "VM-CAND-0264",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ec0672cc-379f-4ba5-9170-ab4bf5e1de70",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0265",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "fee2f017-0c52-4c31-8c94-1f473d3c609c",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0266",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "1d7dcb8b-7219-46b8-bc2b-36f85e569db6",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0267",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "19245712-9a1b-47b6-b6ab-c03c41c0ae68",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0268",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ecbb021c-8904-4c06-b19d-c64b5a9b3911",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0269",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "6aafb81a-3d7f-4bfd-93af-6ef365034507",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0270",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactcurrentVZ31schoolbusphoto recovered; VZ21actual268 exists but separateexecution/identity notproven. Possibleoverlap only, notalias.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0271",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "431a797b-4e5b-450a-8f24-8a23ff9af702",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0272",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0fdc5c4b-0564-4b72-8754-832f9c5975d6",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0273",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "1ffa9ebc-bf63-4582-8e80-c462aac6b908",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0274",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a63eda3a-8cfb-4f3b-af3f-016542ac548b",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0275",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "ad61844e-28a8-4103-a560-0b542cdab545",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0276",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7ddfc411-698d-444c-9cb4-f5cc620e344a",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0277",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "5f555f2d-450c-48fd-aaca-cdd8f9d4a4af",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0278",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "a3c8b6fd-d5b1-46cf-96b6-3aa8e888e926",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0279",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "e2e525be-88ff-4a75-856b-ceb2779b55e9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0280",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactcurrentv6-53/O3174-4-4actualphoto recovered. OtherO317doorlayouts do not establish thisbodyconfiguration.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0281",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4063ddc5-4d53-4f54-8bc7-86916343d05d",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0282",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Casefoldlead uppercaseV7-10 isactualbonnetedTA1 bus, not originallowercasev7-10BerlietPHL. ROOTconfirmsHOLD; possibleTA1normal153overlap not factoryalias or secondTA1card.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0283",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "4bb5d49c-cd7d-4bda-b029-759c620ba35e",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0284",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "eaf1c230-98d1-4284-8919-79bccdcd89f3",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0285",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "b6c342bd-90be-421b-b2df-a708eb93391b",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0286",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "df80c001-6ecc-4a12-a527-7b14f89118ff",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 3
+    },
+    {
+      "candidate_id": "VM-CAND-0287",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "9fe3d23e-4866-46d6-9b46-3f4b02a9249e",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0288",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "ExactCyrillicР1-80GZTM56refrigerator currentmodelphoto absent; otherGZTMbody or kit not exactreleaseproof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0289",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "ExactCyrillicР1-81GZTM56agitationbus currentmodelphoto absent; otherGZTMbody not exactreleaseproof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0290",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "5aefedac-676c-4296-af3c-64141703f59b",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0291",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "5d3f35fb-3323-4708-91c9-51eeafa17839",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0292",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "74d034d7-cb51-4777-9540-f502f4176086",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0293",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "ExactUAZ456+749wholetrain currentphoto absent; otherUAZtrains/solo bodies do not prove thiscompleteVectorproduct.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0294",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "2ed74b0f-b9e1-4d83-a3a9-d15e98166f75",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0295",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "78435624-4774-4bda-a2a1-21e890dfa1f4",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0296",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "20b92435-21ad-490b-b069-c5155089f1c9",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0297",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0838264a-509d-4bfa-8103-854841a5b86c",
+      "image_audit_status": "NO_CURRENT_FAMILY_NATIVE_LEAD",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0298",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "bff1ea8b-815d-4bc5-b737-2f5e7753c2d5",
+      "image_audit_status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason": "Root FULL actual counterpart and exact retained original accepted as base_vehicle with recorded limits.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0299",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "87293520-649d-4766-a735-c40b21ce6de9",
+      "image_audit_status": "ROOT_ADOPTED_EXISTING_NATIVE",
+      "reason": "Root FULL actual counterpart and exact retained original accepted as base_vehicle with recorded limits.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0300",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "0e0a5f81-ba60-42eb-b2df-9ca3f834ccf0",
+      "image_audit_status": "NO_APPROVED_IMAGE",
+      "reason": "Actual ORUD sedan has projecting roof spotlight; ordinary11-73 source lacks this external equipment. Service markings also not promised.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0301",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0302",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0303",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "K7-35GAZ55 ready-vs-kit unresolved: no currentexactproduct/assembledphoto. Kprefix alone neitherproveskit norfinishedrelease.",
+      "metadata_family_lead_count": 3
+    },
+    {
+      "candidate_id": "VM-CAND-0304",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0305",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactV6-51-5actualproductphoto recovered. RetailO325claim versus actualO317V6-51 remains unresolved; do not merge orcreatefromnumericprefix.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0306",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactV6-51-4actualproductphoto recovered. O325/O317 codefamily collision unresolved; nofirmalias.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0307",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exactV6-51-3actualproductphoto recovered. O325/O317 codefamily collision unresolved; nofirmalias.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0308",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 6
+    },
+    {
+      "candidate_id": "VM-CAND-0309",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0310",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0311",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0312",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0313",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0314",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "7f4a850a-4711-462a-b937-18799c446755",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0315",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0316",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0317",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 9
+    },
+    {
+      "candidate_id": "VM-CAND-0318",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0319",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0320",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+      "metadata_family_lead_count": 4
+    },
+    {
+      "candidate_id": "VM-CAND-0321",
+      "root_source_disposition": "CREATE",
+      "target_actual_uuid": "801d0bd9-f143-421c-a7be-425f6098a8c9",
+      "image_audit_status": "METADATA_FAMILY_LEAD_NO_ADOPTION",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "metadata_family_lead_count": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0322",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-33kitdocumented, not proof offinishedfactoryrelease.",
+      "metadata_family_lead_count": 2
+    },
+    {
+      "candidate_id": "VM-CAND-0323",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-01kitdocumented, not proof offinishedfactoryrelease.",
+      "metadata_family_lead_count": 0
+    },
+    {
+      "candidate_id": "VM-CAND-0324",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-32kitdocumented, not proof offinishedfactoryrelease.",
+      "metadata_family_lead_count": 7
+    },
+    {
+      "candidate_id": "VM-CAND-0325",
+      "root_source_disposition": "HOLD",
+      "target_actual_uuid": null,
+      "image_audit_status": "SOURCE_HOLD_NOT_IMAGE_QUEUE",
+      "reason": "Explicit archivalunassembledKITnot eligible for currentfinished-modelmethod; missingliveК2-95doesnotbecome finishedmodel. No nevermadeclaim.",
+      "metadata_family_lead_count": 3
+    }
+  ]
+}

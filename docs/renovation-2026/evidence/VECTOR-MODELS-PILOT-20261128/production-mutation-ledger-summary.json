@@ -1,0 +1,2102 @@
+{
+  "schema": "VECTOR_MODELS_PRODUCTION_MUTATION_LEDGER_V1",
+  "status": "COMPLETE_VERIFIED",
+  "publication_scope_sealed": true,
+  "at_utc": "2026-11-28T04:53:17.664598+00:00",
+  "branch": "codex/vector-models-pilot-20261128",
+  "manufacturer": {
+    "id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+    "name": "Vector Models",
+    "created_normal_UI": true,
+    "create_save_clicks": 1,
+    "publish_clicks": 1,
+    "published_status_observed": true
+  },
+  "logo": {
+    "operation_id": "8369ea62-1f56-4194-aedd-4e68a071c119",
+    "logo_id": "2154c717-2370-4ceb-bee4-7d82bd399456",
+    "state": "succeeded",
+    "source_original_sha256": "48219401a86ec99cfea1b8578db1ad534d1405e42dea4ae28d5f97fe26bdc99b",
+    "history_version_count": 1
+  },
+  "series_created": 0,
+  "generation_calls": 0,
+  "sealed_fields_sha256": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+  "root_source_disposition_sha256": "6f1bc8b19d5a1faaea49a603b0f43c772385cff2ea4c4d07f4a3237663836bdb",
+  "published_count": 236,
+  "items": [
+    {
+      "candidate_id": "VM-CAND-0012",
+      "id": "30eec507-7dde-4d99-8773-37e5691904aa",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0014",
+      "id": "86bc29a0-e83a-4b73-b82c-d415e59135ae",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0015",
+      "id": "539661fe-5682-4334-b0e7-435a87593205",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0016",
+      "id": "99f0366d-8820-4338-b21d-5cb66f8651ad",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0017",
+      "id": "9942e173-006c-4d65-9a58-c12abcf82f60",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0018",
+      "id": "4a226809-f797-4812-aea2-ffe6e80855a3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0019",
+      "id": "1090209d-fce7-44b8-9184-4b3b678b4cb9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0020",
+      "id": "8e59f8e5-bb75-4c14-ab9c-7b87f6eb6e55",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0021",
+      "id": "4959fd60-834e-4fa7-af90-bb0c072f0a5e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0022",
+      "id": "8d904c7b-8c6c-4c5a-82b8-ba8e02941c4e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0023",
+      "id": "07bdde2a-0559-48fb-ab6c-d3cfc3521a6f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0025",
+      "id": "9fca3ae7-a4f8-491e-97b2-f60fc368ac20",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0027",
+      "id": "f13cb366-8890-4a83-b831-e4a2f10aa683",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0029",
+      "id": "2feaacb4-86ef-42ac-a627-9923fd78b207",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0032",
+      "id": "53da44bb-959b-4e00-8f8f-074323243baf",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0033",
+      "id": "fa0db120-b016-4ded-a277-70eaf8d50e21",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0034",
+      "id": "05ab4da3-0e28-48ad-bb6a-d1f1c0e76697",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0038",
+      "id": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0040",
+      "id": "c43f8d04-ddc5-4e7a-8840-ec5f1f1b2f70",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0042",
+      "id": "ba758855-d787-4e60-a4a3-a76583d984dc",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0043",
+      "id": "9ed8ae2e-4daf-4da0-a51b-71394c21aebe",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0044",
+      "id": "16ee9fb4-e726-49ba-85c3-da3f998e53e4",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0045",
+      "id": "45bd1f94-e117-4cb6-8b94-0516d76a86d5",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0046",
+      "id": "8965a1f6-fd60-4698-a411-a20e898d1df1",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0047",
+      "id": "c9a6ec66-3cae-4272-a722-aef04c320dfc",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0048",
+      "id": "18a58053-f453-4bbf-ba8b-f97715c13f89",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0049",
+      "id": "34f73965-239b-4388-bf3e-6ca223541afd",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0050",
+      "id": "32504526-0c61-4c1b-80d6-904b7a3be25b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0054",
+      "id": "0c44909f-8990-42bc-8d20-0e16cfbc048d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0056",
+      "id": "90e39bbd-ab40-404a-830c-ae94316aa1c7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0058",
+      "id": "e500c88e-f7c4-40ad-b94e-8d986d16dae7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0059",
+      "id": "f9922ea5-8970-43ce-89cc-1180f73fc875",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0060",
+      "id": "41d81921-e697-4926-bcfd-9f324cb19188",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0061",
+      "id": "72d074a7-a1b5-4c7f-acc7-55f21d778449",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0062",
+      "id": "310d298d-ce76-46de-9cac-d03bf4d72875",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0064",
+      "id": "aee728af-68b6-4f57-8212-93aac8cbf203",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0065",
+      "id": "876084bf-24cd-4db6-8fe3-42064693155f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0066",
+      "id": "772ee729-5914-4fd9-a044-e652148b57dd",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0067",
+      "id": "adec81b3-b583-4f6c-a15d-b153a4f0fb74",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0068",
+      "id": "8b516ffa-04eb-49d9-ac3a-297348d48eda",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0069",
+      "id": "71eb323f-137c-446e-b6df-5ec681be6b0e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0070",
+      "id": "7979c542-a2ae-48be-bbed-87a6185f4d8b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0073",
+      "id": "e13af5d2-7034-4d83-85c3-9c76c5fe43fa",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0074",
+      "id": "a5877ef5-7371-4587-a804-8cd795cc9099",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0075",
+      "id": "5b9feeee-a588-4e46-8ab0-3ad99bd2f0aa",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0076",
+      "id": "76ac5a25-b012-4adf-a44f-03a4917660e8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0078",
+      "id": "f4544749-e2c5-4c04-993c-8ace01aebe7c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0079",
+      "id": "c272d21a-c5b2-4f0e-b80b-ed3dd8ca217e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0080",
+      "id": "4dd83bca-5833-44cb-be88-b4b6d9cba657",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0081",
+      "id": "a1e525d1-bab9-4a7b-a378-6f1b0cf70dc0",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0082",
+      "id": "6eb378b9-2496-4fa3-9c08-285b892a00ce",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0083",
+      "id": "85967ac1-d9cd-47e7-b1e3-b65b3026dec2",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0084",
+      "id": "177848fc-0cc8-4165-873f-a08e5e136c0b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0085",
+      "id": "8b42435d-ca69-4256-9312-0686222f0c30",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0087",
+      "id": "05db1d3b-14f2-4d05-9393-a879b1524f55",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0088",
+      "id": "f32e5e78-ee00-4ca2-9ec3-ff05d0ace240",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0089",
+      "id": "b961e629-3335-4b99-a19f-d5a792cf604b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0090",
+      "id": "7e21096b-2f8e-474f-8a0a-3e7834fcdb00",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0091",
+      "id": "c6638a4f-ec14-478b-887f-25e14fecdef7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0092",
+      "id": "c3aa6cdd-b444-4e16-a1f4-9fc019933900",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0094",
+      "id": "07313c81-348d-4f9a-a6cc-6e927505a990",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0095",
+      "id": "b7ae0c40-cc09-4632-91fa-cc88b9f635a0",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0096",
+      "id": "53f8633d-8671-4602-90b6-3886e5dd3b2e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0097",
+      "id": "87e40941-72ba-4862-8f66-62e02e2e76e3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0098",
+      "id": "f65371d9-2031-4ea1-afa7-8ab6d76f24ee",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0099",
+      "id": "3bdfe64a-f261-44df-b96e-6ff404695bfb",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0100",
+      "id": "e608f2ff-3346-4155-afc9-41d83baee520",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0101",
+      "id": "80183a0e-e3d5-416e-bda2-a420901d10e9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0102",
+      "id": "9e354455-4c89-471f-bdc8-1255524d4184",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0103",
+      "id": "3a1b6ead-359e-4686-8b61-3b146a094814",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0105",
+      "id": "99d58ae1-0706-4016-8367-e3c1f7f60f6e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0106",
+      "id": "bfb79862-28d8-4368-8d07-7fe7da1d1956",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0107",
+      "id": "cae221e2-12c7-4b54-931e-b0c57ffdfde9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0108",
+      "id": "3ddcec33-fa58-4c65-b3c4-e047479c2731",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0109",
+      "id": "99bdbcbc-4693-497a-8c26-56c277c49835",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0110",
+      "id": "cd985bc8-fa1e-4e3c-816b-0d2765641017",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0111",
+      "id": "ce7c5218-ac90-4b0f-8b52-fe97663181a8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0112",
+      "id": "ac4bdec4-45a0-4104-be9b-69695e36050f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0113",
+      "id": "25e43a6b-87db-47fd-b0c0-851ec3b445be",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0114",
+      "id": "d8377f8a-9078-4cc0-af9b-3c89c337faa9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0115",
+      "id": "48184aa2-b785-4081-abac-27eee9973b53",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0116",
+      "id": "65355cfd-7a0a-405b-86d7-d4fd18063396",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0117",
+      "id": "90e41644-6004-433a-b71d-1adc0883f368",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0118",
+      "id": "077eaf5c-a3cf-4876-a5a8-9b121a4e6ea8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0119",
+      "id": "408ae08b-021d-40e4-acd9-21ace5eb56d2",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0120",
+      "id": "70e60d02-cead-4f6b-84b5-9af3eaf7760c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0121",
+      "id": "253cb691-0c41-4bc6-82bb-b69e51c5cd62",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0122",
+      "id": "c3eb0c64-c70d-4894-8873-7b051e357701",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0123",
+      "id": "ca6f305e-a415-414a-b00f-c727cc448332",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0124",
+      "id": "cbcd419d-8af6-4993-b87c-b677d6c499d1",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0125",
+      "id": "fc5b35d8-c10d-4f96-a734-97ba962601ef",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0126",
+      "id": "abb64dc0-ee8e-416b-8466-d5d06d0a76e9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0127",
+      "id": "6dfd7fe5-5b2d-4039-a235-d9a2ca74c948",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0128",
+      "id": "c213449d-75ac-4015-8c8c-00c8a2fda9b9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0129",
+      "id": "e7deff55-4ea4-4c31-9e90-61cac7b18faf",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0130",
+      "id": "14e5377a-80c1-4334-af22-c138ec50be03",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0131",
+      "id": "42274add-3b29-44f2-a2ac-6e5df7816a06",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0132",
+      "id": "aaf225e4-7624-4e9c-8833-b38ae9536c82",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0133",
+      "id": "3c952469-b883-435f-a6ae-7cff9957f058",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0135",
+      "id": "7f2585b2-bd0d-4c44-9f9f-2ff80738a01a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0136",
+      "id": "1b0ce1cf-3619-4c8c-95df-fe18917fdb8a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0137",
+      "id": "f6afab43-4864-4492-88cc-3f28ed25e69d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0138",
+      "id": "af19c019-74a1-4c27-9602-ce0afe83265c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0139",
+      "id": "f6e49176-6130-449a-9db5-2a1f275d5c1a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0140",
+      "id": "dd061b23-9c01-4b10-ab31-a2f087794011",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0141",
+      "id": "372ad0bd-711c-4c73-9afe-527a7afafbf3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0142",
+      "id": "8ee2d730-284a-4cdf-ac39-cf811870f6c7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0143",
+      "id": "6256bd94-37aa-46c4-8bdd-9daabc727baf",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0144",
+      "id": "cf3808b5-195d-4346-887c-9bb525bed43d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0145",
+      "id": "2235c7de-d566-43c5-a5da-a8456ab634d5",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0147",
+      "id": "e35574ac-591a-494a-a4d2-d79e32614bae",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0148",
+      "id": "ccb27384-a8c7-482f-ba1c-042e227d0650",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0149",
+      "id": "7c01e5e9-0baa-450d-8bc6-c897262a622c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0150",
+      "id": "fbc1e16b-4368-41d4-a9eb-83b42ebb002e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0151",
+      "id": "99f4b2d1-adf6-4c9c-b197-bce0c76f62eb",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0152",
+      "id": "0b514d14-b926-495d-aaf8-75f3663d3b37",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0153",
+      "id": "47109162-82dd-4bea-892e-64ca5be730f0",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0154",
+      "id": "b5e695a8-bbd3-4aef-bd66-f541f7dae3e9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0155",
+      "id": "830d0e00-6d4d-42ff-81d7-40eab4a8e6be",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0156",
+      "id": "65d58a2c-d0a4-4df9-9dba-581125196121",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0157",
+      "id": "787f29a6-0359-45c3-8f6c-aae9e7c21543",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0158",
+      "id": "e41771ec-1272-4223-8177-9b56193da938",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0159",
+      "id": "8c96ecad-fb0c-4620-9618-2750dbef2124",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0160",
+      "id": "8de72047-ea09-4f66-a710-d1c5a2376d80",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0162",
+      "id": "ca19ae21-0033-4cb1-bedd-46139a254301",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0163",
+      "id": "c8b7a589-23d7-4bc1-b942-dd0b6cb68ef7",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0164",
+      "id": "29ed334d-e217-4fcb-b987-e38a3cde27e9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0165",
+      "id": "c08c508a-e497-4692-8600-ac971481efe1",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0167",
+      "id": "108b81f8-0e36-447b-b898-7b4def986b4c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0168",
+      "id": "6cea59ea-0b0c-451a-86a8-89968a1df680",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0169",
+      "id": "06ceb079-ae62-4a04-9a24-c1a588ae8456",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0171",
+      "id": "5a9545a9-7a4f-4636-9793-b95b291f75cd",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0172",
+      "id": "6bd5e833-1e58-4181-a459-f635620f9d3e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0173",
+      "id": "4ed65704-68e1-498c-9797-803aff9f471d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0176",
+      "id": "b5e0bf4a-016e-4c13-840c-dd5bc9a57f87",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0177",
+      "id": "d317eff3-5303-4da7-b3b3-c0a395ba6042",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0178",
+      "id": "71847471-feaa-4eb8-814c-a7cc1142a7e2",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0179",
+      "id": "af89901d-c820-4a71-9f73-e1439e76d864",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0180",
+      "id": "6301cf0d-3738-43d0-a58a-07dda2c9eac3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0181",
+      "id": "2ccc5e3d-e70a-4266-ad8e-56ddfa79c388",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0182",
+      "id": "c8f9f881-dd01-4777-9e78-b53dd90759dc",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0183",
+      "id": "dff57f21-c7a7-4357-a4f3-4d16b546c385",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0184",
+      "id": "cab4313d-4c90-4928-aab1-2f1fa6a18fa3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0185",
+      "id": "7733e1aa-1275-47f8-9f42-13fc956abd18",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0186",
+      "id": "521419e0-857b-44b7-8259-7fdb3156f54d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0187",
+      "id": "38477c12-faaa-4c64-aa77-3bd7403595d0",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0188",
+      "id": "db752f37-4da7-462e-9546-5be9e81e77ab",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0189",
+      "id": "39c88f48-ada6-4e7d-b5ec-7ec36eb46b1a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0190",
+      "id": "22038970-9866-447e-9bf7-b1a86e18f457",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0191",
+      "id": "c5838542-8595-44c7-b772-9cc74c49a9af",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0193",
+      "id": "e18e333a-3d01-46bc-80e6-dc9559fd0b6d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0194",
+      "id": "8c6454f7-8171-4c2f-90c0-3ba3650f2054",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0195",
+      "id": "d1c4bf81-998b-4acf-ad93-48eb8a28eb56",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0196",
+      "id": "0fea27ec-61be-44d5-84bf-5323084b80d4",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0197",
+      "id": "89899630-e6c2-4bba-adf1-7a25c10a279f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0198",
+      "id": "c95218c4-42f2-468c-b6b5-1d7fec99f77d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0199",
+      "id": "c36a0d0b-a32a-4535-bfeb-a2df9f5f195b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0200",
+      "id": "33f22e1a-4b93-4458-b85a-1738687d7956",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0201",
+      "id": "bd6e3c99-6d3d-453f-8dd4-7cafa2b2fb67",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0202",
+      "id": "27bc3c91-e93e-4dec-8afd-c0e8d57d0b4b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0203",
+      "id": "8a6da8c9-40d8-4a97-bbfc-9547103f3320",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0204",
+      "id": "0264ada2-accb-465f-9d54-ae5fa1f8de85",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0205",
+      "id": "4dcad399-60be-45f7-b097-575cdf7fe442",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0207",
+      "id": "68492190-3666-459c-9583-3e8cb1655b2e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0208",
+      "id": "ca97ebb9-2e92-4dc3-8eb1-663486085858",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0209",
+      "id": "b54e38f0-6d91-4445-aaee-40c247cbc93f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0210",
+      "id": "0736485d-8d65-408e-9c74-b598d94a9461",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0211",
+      "id": "901126bb-6568-4aba-a0aa-4e12df402718",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0212",
+      "id": "6c140962-2194-4575-bc35-426d90141dd3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0213",
+      "id": "a466bcd8-6c34-4c4e-b2ba-53cafc2d958a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0214",
+      "id": "fba285fc-df16-4985-84ed-b20954393ae9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0215",
+      "id": "484ed0b1-ba54-406b-9ae8-fec27427176a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0216",
+      "id": "c640fd5c-db6c-445c-b4ef-0c0eeefde410",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0217",
+      "id": "64f7c388-de4a-427e-b0bc-bfbb1b0f178d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0218",
+      "id": "a0383c6d-4a2e-4969-990b-0724832fb879",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0219",
+      "id": "bc2d264e-46f9-458d-ad43-4be4f098ec9e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0220",
+      "id": "e0021bfc-b4ac-47e8-98c6-dacbe5440482",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0221",
+      "id": "340f8f2c-babc-4d79-99a4-c7aad1ca7226",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0222",
+      "id": "ee1605b3-d541-4980-8693-aa3d0d3d5917",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0223",
+      "id": "8889034a-8bc6-4f54-8a25-7e6605e3eb88",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0224",
+      "id": "b682ccd7-38a1-44ca-b2f4-5bbdc251c5f2",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0225",
+      "id": "3911a8ba-9a5f-4d3f-a171-5b4a3a4eb7b9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0226",
+      "id": "22a5255e-6c42-40a7-bb62-812a0ed439e8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0227",
+      "id": "2346bf19-e8a0-42ff-a327-8278c35c1880",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0228",
+      "id": "d5272125-2d7c-4d7f-bbce-8aba7326719a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0229",
+      "id": "49a87c65-195c-4224-8f9d-89a4b8d6391d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0230",
+      "id": "6a572a80-e054-4e52-a220-f43be4e42d67",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0231",
+      "id": "06ddcf1d-b388-4e60-8819-3e22ad078273",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0232",
+      "id": "84d77d6e-c444-44a6-9209-cbad33797f41",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0233",
+      "id": "8f5fff40-57fb-46d2-8ee3-41da45bd051a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0234",
+      "id": "da01a6be-38e2-4fa1-997a-ddf0eddcdf1a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0235",
+      "id": "e7d25341-128c-4112-a635-df1707f32b17",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0236",
+      "id": "b57b33b5-1a3c-4657-9836-f07d5f1647a8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0237",
+      "id": "ed14e033-6220-4688-a294-437160af3b05",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0251",
+      "id": "16abde17-8421-441e-be55-1876d76a2f0d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0252",
+      "id": "73f6e8ae-28fd-45a8-a8c9-402fd41b72b3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0253",
+      "id": "ec87262a-b16e-4ece-a2b3-b6682a61a6b8",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0254",
+      "id": "61474750-7af9-4deb-b704-509ddf22597f",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0255",
+      "id": "ecf06b4a-1938-49f8-9f2c-16840da9d5bc",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0256",
+      "id": "e5aa37f7-2265-4ca6-b8b8-5a349331dc16",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0260",
+      "id": "bdcc96e1-d387-4fd0-a06f-eff9825b4ae9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0261",
+      "id": "8d709ce0-e8c4-4a06-8df4-d3a6d9763917",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0263",
+      "id": "741b2a29-abf7-4bad-8d39-36d41debd253",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0264",
+      "id": "ec0672cc-379f-4ba5-9170-ab4bf5e1de70",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0265",
+      "id": "fee2f017-0c52-4c31-8c94-1f473d3c609c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0266",
+      "id": "1d7dcb8b-7219-46b8-bc2b-36f85e569db6",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0267",
+      "id": "19245712-9a1b-47b6-b6ab-c03c41c0ae68",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0268",
+      "id": "ecbb021c-8904-4c06-b19d-c64b5a9b3911",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0269",
+      "id": "6aafb81a-3d7f-4bfd-93af-6ef365034507",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0271",
+      "id": "431a797b-4e5b-450a-8f24-8a23ff9af702",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0272",
+      "id": "0fdc5c4b-0564-4b72-8754-832f9c5975d6",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0273",
+      "id": "1ffa9ebc-bf63-4582-8e80-c462aac6b908",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0274",
+      "id": "a63eda3a-8cfb-4f3b-af3f-016542ac548b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0275",
+      "id": "ad61844e-28a8-4103-a560-0b542cdab545",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0276",
+      "id": "7ddfc411-698d-444c-9cb4-f5cc620e344a",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0277",
+      "id": "5f555f2d-450c-48fd-aaca-cdd8f9d4a4af",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0278",
+      "id": "a3c8b6fd-d5b1-46cf-96b6-3aa8e888e926",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0279",
+      "id": "e2e525be-88ff-4a75-856b-ceb2779b55e9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0281",
+      "id": "4063ddc5-4d53-4f54-8bc7-86916343d05d",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0283",
+      "id": "4bb5d49c-cd7d-4bda-b029-759c620ba35e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0284",
+      "id": "eaf1c230-98d1-4284-8919-79bccdcd89f3",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0285",
+      "id": "b6c342bd-90be-421b-b2df-a708eb93391b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0286",
+      "id": "df80c001-6ecc-4a12-a527-7b14f89118ff",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0287",
+      "id": "9fe3d23e-4866-46d6-9b46-3f4b02a9249e",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0290",
+      "id": "5aefedac-676c-4296-af3c-64141703f59b",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0291",
+      "id": "5d3f35fb-3323-4708-91c9-51eeafa17839",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0292",
+      "id": "74d034d7-cb51-4777-9540-f502f4176086",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0294",
+      "id": "2ed74b0f-b9e1-4d83-a3a9-d15e98166f75",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0295",
+      "id": "78435624-4774-4bda-a2a1-21e890dfa1f4",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0296",
+      "id": "20b92435-21ad-490b-b069-c5155089f1c9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0297",
+      "id": "0838264a-509d-4bfa-8103-854841a5b86c",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0298",
+      "id": "bff1ea8b-815d-4bc5-b737-2f5e7753c2d5",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0299",
+      "id": "87293520-649d-4766-a735-c40b21ce6de9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0300",
+      "id": "0e0a5f81-ba60-42eb-b2df-9ca3f834ccf0",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0314",
+      "id": "7f4a850a-4711-462a-b937-18799c446755",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    },
+    {
+      "candidate_id": "VM-CAND-0321",
+      "id": "801d0bd9-f143-421c-a7be-425f6098a8c9",
+      "published_status_observed": true,
+      "save_clicks": 1,
+      "publish_initiations": 1,
+      "publish_confirmations": 1
+    }
+  ],
+  "media": {
+    "VM-CAND-0263": {
+      "target_item_id": "741b2a29-abf7-4bad-8d39-36d41debd253",
+      "media_id": "f66accf2-ccf7-55d1-a9c7-e57a819d3640",
+      "source_item_id": "196250a0-92a0-49a5-bd1b-6fb62e7e2b2e",
+      "source_media_id": "d675b041-abdd-5baa-956b-89e2fe7af73c",
+      "original_sha256": "6dcbb1a048276351a24fb13790332083df280f6e605d0633148c9139b7f369bf",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "state": "published",
+      "filechooser_setFiles_calls": 1,
+      "save_and_publish_clicks": 1,
+      "publication_blockers_observed": 0,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation": false
+    },
+    "VM-CAND-0298": {
+      "target_item_id": "bff1ea8b-815d-4bc5-b737-2f5e7753c2d5",
+      "media_id": "07cf4b70-c82c-5d29-b0f3-ad2ed1e11c55",
+      "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+      "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+      "original_sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "state": "published",
+      "filechooser_setFiles_calls": 1,
+      "save_and_publish_clicks": 1,
+      "publication_blockers_observed": 0,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation": false
+    },
+    "VM-CAND-0299": {
+      "target_item_id": "87293520-649d-4766-a735-c40b21ce6de9",
+      "media_id": "a4337be0-fff0-5e21-a9f2-e038652df6aa",
+      "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+      "original_sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+      "published_status_observed": true,
+      "actual_owner_original_sha_witness": true,
+      "state": "published",
+      "filechooser_setFiles_calls": 1,
+      "save_and_publish_clicks": 1,
+      "publication_blockers_observed": 0,
+      "rights_basis": "generated",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation": false,
+      "actual_chooser_source_basename": "normalized-19-4a40f078f491.png",
+      "identical_bytes_alternate_retained_path": true
+    }
+  },
+  "UI_recovery_notes": [
+    "Before any Vector card Save, CUA idle resets lost only runtime/empty form; normal UI showed empty unsaved form. No duplicate creates. First publish status wait reported timeout despite visible status; immediate DOM read confirmed published, no repeat save/publish.",
+    "0187 and0191 publish status waits reported timeout despitevisibleterminal; freshDOMplusactualURL confirmed eachpublished, no repeatcreate/save/publish. 0191handledsafewrapper."
+  ],
+  "actual_owner_readback_sha256": "e2dc06b7983aef9d9baec9d69449dc74616bbc96bef26ccc3d4e49c2e09a5549",
+  "completed_at_utc": "2026-11-28T04:55:08.147442+00:00",
+  "final_public_verification_sha256": "7731c82b49fcb0c087b1bf276a7dc247ae8148a8805b916ec73c83480d167780",
+  "frozen_ledger_sha256": "051e37e28b8285de22c3af406df2fd1a9f411ccb3a65d3d374ccebe3737e8371",
+  "final_public_counts": {
+    "new_items": 236,
+    "new_images": 3,
+    "remaining_image_gaps": 233,
+    "JSON_GET": 626,
+    "image_body_GET": 14,
+    "global_items": 3628,
+    "global_primary_media_references": 1365
+  },
+  "original_complete_ledger_sha256": "c56bbf739bf6c9637bd2b6da83f3d7654dcc09a84c0dd6d434c09b40b0e4706c",
+  "frozen_input_sha256": {
+    "append-ui-receipt.py": "0a181e6a564a3e5f8abcdecd0b238ebaf9ebb15231fc8f06c5a81c8bde0ba3c9",
+    "approved-existing-image-plan-initial.json": "eac903f6271a818682b20be036dcc83e3e79f813c68707723aa5ae10d8f786d2",
+    "approved-existing-image-plan.json": "c61a6b097a450b57a8eedae30f51dfe233c2fb7f8f205dbd7b2e432d384c98ca",
+    "build-curated-final.py": "67fcf6e5024699fa5c438eb3e88a46b12a821083273f503c61be979a51d588b7",
+    "build-existing-native-prefilter-v2.py": "6d4f1b8effee7c59a9cc4882597201210e06eb020787a3816b652abc9a727327",
+    "build-existing-native-prefilter.py": "2322ba8556a397ab0c3392acadf19bcabcc9b6ecdcd5905b445b35acbf7a4769",
+    "build-final-media-audit.py": "12f8407f79e5c698faa5f269a96e3e3caad767d5e6fbd9116b2de7fc1895e0a7",
+    "build-first-native-proposals.py": "263eb98336468514fa75a19f43c4929ae44217b4d41129b16c06f4c8ca58e1fe",
+    "build-m1-1173-proposals.py": "1199a3d14407565dcd199c05cafdd52b10c97a799230324ad4cdb7a2d38e7d6b",
+    "build-normal203-proposals.py": "f0f272cc8379566c4e7cef2e068b914a5a799b07199b2bca976ceb44773d290a",
+    "build-source325-and-report-drafts.py": "6052e64bc0f044ca545a6e06989109adc9b1123d6795c4eb4e96e78c25bca0e8",
+    "build_held50_recommendations.py": "2c2cde9dcad4ff89f56c0a9cf9eb307529f32adc98ae65f112ca0a32dceab7a4",
+    "capture-adapter-independent-review.json": "12571edaeb6efc806c35a4736422aac841b8c1914bb4494f727abe9f204bcfc7",
+    "capture-normal-matched-products.py": "c247a48552929a7c58db54b856f76dbe34fb5091bd511dd2cb7dfa5a8e287a39",
+    "capture-observed-current-index.py": "918d0062c311d1ad0fc4fae24767e8004c0b9f1b834ad3a52d60ff751230da47",
+    "capture-shared-provided-sources.py": "a6fd89e574e83a03877624b584a3c15a11874e6362952f600e99df5638c06f20",
+    "capture_and_verify_public.py": "6b1106d83941d846bb44c281c3d8d049be4afcc207aafe311f112cd4c73f41a5",
+    "capture_held_observed_products.py": "1ef1f1034c349def34c2ede6578e01dc17975e8e28929682c810ee89a19747e4",
+    "capture_public_preflight.py": "96b00aae67ad459cd26c28cef4d4df3b569c3d9eca98dedcb1e1c8abedbbe62a",
+    "crosslinks18-finite-review.json": "5182a4bb095a4bd589204526ebd007808eb3e54c56715d680be11ca6efa4b293",
+    "curator-independent-static-peer-review.json": "0a1ea2d8aa0509c6b00c1d715536b038ca1e3bf47db5ecb44fc90970788af5d9",
+    "existing-media-audit-final.json": "7461bdc158b2cafeaecd267a287ec3f834043d631b07c972103f2df7ba93ed09",
+    "existing-media-audit-initial.json": "74ab080cdf630f79fd1f6e80c4fd7ee72cb93e9e3b7c3deffe4d73d34091ef43",
+    "existing-native-source-trace-final.json": "1eb5ded3bca0a6db80275ac6b658adda14e4c2e505a12e7431930512fc41fe19",
+    "existing-native-source-trace-part01.json": "ead2edcb665409290357a982544c23ac51382b2e33e2bd1ffb99fa8f4f6f78ae",
+    "existing-native-source-trace-part02-oda.json": "43b32d93d9d06f71dfe694789d4b657b89109c0456ff1b76f910e3d171aae392",
+    "existing-native-source-trace-part03-m1-1173.json": "96ee9a6fc3f9ac56ae9bea09ef0c2865c9ef437282c7594c3522abf975a9aca1",
+    "final236-source-peer-review.json": "7340f9ad1ddacef39a80bef432d5ceb8dfeb81ef3a8c87e89c426b82c57769c8",
+    "future-image-group-mapping.json": "ae74eb4aec10961b75ffc78bb834102ff0c5ee8f95448d48a1ccde90272f8e59",
+    "future-image-policy-adoption.json": "7e84eb7c4097cfa0eb66b5b37c47181b68fa302dc9cb6ab3de23a79ee42a8870",
+    "held33-field-review-proposal-v2.json": "42691eff1f1472dba153dbbeac9f81ebdce958f59711283df64ffba4cef21628",
+    "held33-field-review-proposal-v3.json": "d68bbdc03105bd38ae2fdc6ba5499275a5b7f7b5c893dd070f7d3cb0fbf7da38",
+    "held33-field-review-proposal.json": "be4067bdee209265f62ca30577005458210c643b84579e3a079c3417b6db3d20",
+    "held50-final-factual-review-v2.json": "25002192b65571122042850e17d059d63304a8d062e91d12045a5b2f55c7a95d",
+    "held50-final-factual-review-v3.json": "93dfd35b0992eaacb4f990d40a2a48bba138acde7b5405e1e51a1c24c89496df",
+    "held50-final-factual-review.json": "946db8f104197eadd90414042d3aac1623b2999de2dd9d8dbe521ca21026e0af",
+    "held50-source-work-partitions.json": "1788e93cd2e533418af0c78fcbf9c0c0b86701e2a7356ea365f1f810214bceb4",
+    "image-needed-queue-validation.json": "880ecc5883e9828528e72a7339ba4ba18371b27ac49eb42912d92617df8b8774",
+    "image-needed-queue.csv": "71ca30bd2b606529284ce790b7ab9941ec892a0f39b6f8cc271c4f468321f0e8",
+    "independent_structural_reader.py": "bb065b2b800a6d622c4026899c9d18e507b39c8d8face01bb8b06c0e69a928d6",
+    "input-integrity.json": "aeb7a48be22e8d5bf1289086cb40f140f75a41b57fa1940a9d7ecfc2ec75b181",
+    "logo-actual-owner-activation.json": "026f894d8b8532ba25bbee909a9e23d7100f4e92e96933667a144e201cf42af4",
+    "logo-actual-public-ru-en.json": "5799238a0a1ce0304083d3f4fb667e9f692395ee90da0b0c8ed8ca5e6d40fa02",
+    "logo-target-preflight.json": "53462b55d0ed1324a6f5112009efa85db8b69914b85e7900e63e336c093afe68",
+    "manufacturer-plan.json": "43f093145c1016954a942380b4037391cd506fcd5d6a20769371edf2f6f549d7",
+    "media-actual-owner-receipts.json": "a03275dae1129d6d7bd838ed69f63cf155f88046b8f8f3066efc77aada841993",
+    "media-body-proposal-oda-part02.json": "36759a98d094995e843b837c3505a6e6ad1b1833340d5564cd5c1417c3601f32",
+    "media-body-proposals-part01.json": "c3a25e3dc1672323101340a2b18b5e6103e3059a0d62f8257723435c94914810",
+    "media-body-proposals-part03-m1-1173.json": "8c6ecdf0945d8881c52b5e29c5c9bcce0c6753eacc388cc70cc8d355afb9527b",
+    "normal157-bread-van-collision-review.json": "4a3879160010ca2a8cedc65d739487c3b29486d2dd2ada8c7cfa27ceb6926bb2",
+    "normal203-and-held33-independent-peer-review.json": "6ead26cd4cb0abad3da808cdf1deefe487480f87de9cceb847db2e99a1ca1875",
+    "normal203-field-review-proposal.json": "494e696e873016672216299bd1258a66d4232417472dd96eea966a2eeb3f33b2",
+    "normal275-final-factual-review.json": "cdf9c19e69f07be0e155523ac5e605d09e49e65d535416e02d7cfaf74e8c7e78",
+    "normal9-root-review-current-body-proposal.json": "95f48b703b134802b64f04d50e46f9e009dccbdf43e5816641d71b838c4a43e3",
+    "own-logos-and-names-preflight.json": "8c682d2f5dc09624857ff7415837fa1c5a672ada970c7a09b8bb05600f5faad2",
+    "owner-final-readback.json": "e2dc06b7983aef9d9baec9d69449dc74616bbc96bef26ccc3d4e49c2e09a5549",
+    "owner-target-preflight.json": "4c93aa9d8af5f5c61d34b8e0c70851131cc19779ed6c84711d248aa700a29cad",
+    "potential-existing-donor-index-v2.json": "71abfab53903fae77e8691b0bd1384c3352b5e721db9b603a2e12f906c03759c",
+    "potential-existing-donor-index.json": "704b96693d054d3d39f91c71f54cde4ae5e905c5e9575ea100d3d3ac01b96db3",
+    "preflight-own-logo.py": "e3dbcd98478fda1e24e6946b5d317ec93121f6993a7aa7129b4c64e6d50ac962",
+    "preflight-public-catalogue.json": "84a3881857e8b360d6c28b39fd70f9acb7bb085a2dd237265d62ef47140b9df7",
+    "preflight-summary.json": "2b56e87ea9151f3b81d38c67b824ce9aad1533a6607347e17d9c7be0c99c939a",
+    "recover-normal-single-image-layout.py": "53928997e3060144ed2806a7d0805c7c07464e804298caffd6a02db3db0192b5",
+    "root-final-source-disposition.json": "6f1bc8b19d5a1faaea49a603b0f43c772385cff2ea4c4d07f4a3237663836bdb",
+    "root-first4-media-physical-review.json": "1425826c8ccfa90fe14b6433775450f36d2f2d23f003e7dd1429719d88796e2e",
+    "root-held-special-physical-adoptions.json": "630d6b4f075773f894daca9eca678ef19d635649c612569a8024d26d65ba9dc0",
+    "root-media-visual-adoptions.json": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df",
+    "root-normal9-physical-adoptions-final.json": "d7d680988079ead4a7a6127ea8b5949e39e800d0f59bb45f7b0d3738cb77ebff",
+    "root-normal9-physical-adoptions-initial.json": "3cc59de82e10484270922cd93da87270bbad889a136de594db2cf4dd9e742d13",
+    "root-seal-fields.py": "3667a1e03d7a8fd39ad4a7af029c221a78d1b7250429a5d52262793280a32af8",
+    "root-ui-compact236.json": "3200cc219c3ea96f0b486af04760bd0c53ab9c6e30d4c4c2ed5386db0df807e5",
+    "root-work-contract.json": "5fc4b485f505d913837abdfd9e6fc7c305a8e891d3d7c86fe0d3ada9d054803a",
+    "sealed-final-fields.json": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+    "source-agent-final-image-queue-review.json": "bbb976eb2253bb58dfd696631bf3f533332fcd8a672700e80d7fca134870861d",
+    "source-key-and-header-schema.json": "747be1a59a8307c1357575c6f1f7dcc8e9e47352c934b435c2c042aa4fc24640",
+    "source325-and-report-drafts-local-verification.json": "af10d505a67cccc15ac4d6e55a0cb31636a1217ac06a197253c7af77e0d1d93d",
+    "source325-and-report-drafts-validation.json": "717e0252f568645b8b431a12ed72a3c8d4a0f2ff3c7f19001d4d94e193e267b8",
+    "source325-and-six-drafts-independent-review.json": "99b0703ed0b0b81cff49b2fe4cd60ad38e6787dc740f4944868537577ea820b5",
+    "source325-final-factual-review.json": "7cd2a90a4fadf87a24ee3ccdcd95ba9ae4d3bcd6aa9dbd303299bd255151168a",
+    "structural-raw-snapshot.json": "eed6e09d2bf5de7511a13c2ccf408d824e77a2e708a2db3b99ff094303ed0eda",
+    "structural-validation.json": "ad59ae367259b8ad2299da963a752c803612101261491a4eeeb4caba0b45cc55",
+    "test_final_guards_offline.py": "46a4f4e2ea35a674b5d60a89bf19a5f48f17f600f5471a659a6343c2331cafac",
+    "test_initial_pure_guards_offline.py": "6eaca4a74fe0cdd2a54bfb217a00a5c1517c6f078c90fa383f4c031334adf26f",
+    "verifier-initial-pure-offline-guards.json": "bf19a8f936f4f4282de395d755202304f667cfb9944a132e80dd3f8a6184c167",
+    "verify_public_result.py": "547ec6fa56443edf9232c636d01dc416fa486976e6dded35e03a12d14db874aa",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md": "72f7d72be1c039a19f45781acc55e1a8daa8e7b95221c4623211536ad7be63df",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md": "b703cba40f60696b94d7278382546b671ac63294b80504179d99e467f7639d01",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt": "b5c1de655b4b0a485cf17964a6c59b2621348f823c42015866930847b8df28aa",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md": "330a3daaa179dc21fff7e8988fa5baf2dc742986b416b87f627e07e921aa0a56",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py": "4be48eae095ed69a3ed1421ed18a48fb29ae06b1d27f5cab64bf0eaa8ae4d7dd",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md": "2369f69e5c14f1473134357303c812a660b7a62edb63fd086edaefa5afd189bf",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "29f93dce0468c022a76c935a3a9cd429da0c6e8522e9c9a6fc235effe13d42ef",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_main.txt": "53b6c84829a357392b977abe2edff8f8b33125cc2a7582c16b7cdedd1753331c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_secondary.txt": "325a05252b4618987d6ff6108722272911cc3b0bf5b8b381743023aba9ce9fdd",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json": "46a40f5144ba816c21645c19b28f61a3b5721a17f830247e56af5bce6eee4e0f",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv": "082ea343e7a5297e0af569ebb5c6911fd24b8c64ebb1a0d32c6770c9e6522f10",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json": "706beddcff2e1d94ad407ad0a805e50bc5acaec501c560ab3234927ad5ca9e4d",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.csv": "828d28da0e9cc1ad365b679da193cc3518b0607d41432c19950aca1d6afca889",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.jsonl": "651d6d7290f265ded4602525f12c4cddc155f815582499712c07ca703a1b9b30",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_catalogue_page_coverage.csv": "a819545adfa55070513af22afd39b00e5a678351c2d02d764f53687277324402",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_code_variant_crosslinks.csv": "e3aae31ed973037c777c2e0d25acf5bd439228994b31453b08e816b031ba55ad",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_conversions_separate.csv": "8145b3552c0148540cdfb2a7ced01642ac2fafe389f839851ec66dbb32172e6a",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_cross_brand_reconciliation.csv": "56c18cf3a8817374ac7000af470d9b881d2a45b7efda79608129b5b48dc2841c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_candidates.csv": "788238ae2a3f99e556c30a2170ab7876c333d057ecfad89d7f434ecb2ac4ede6",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_queue.csv": "57470ea549639a626c33b1b1bf522ceccb39ce6bf38f8e4cfa80e1d13f263228",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_kits_separate.csv": "cc822a32f6cef285070ef56c9014af08e5f9f8f160657b29c3c951ec433f100c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_merchant_identifiers.csv": "bd7436eede8d574d16e74fc7a7f3222773782dc3b501ae4fad572a15c47071cb",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.csv": "879163e15b2fe601249516d755027fbec43c23c4bab2e1166a7a61c99f5c929b",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.jsonl": "8ac4c7d854d58e15b650cc7ac0d981f01e51b956f2c840fbecb54eec5fb52f4a",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_review_candidates.csv": "7a39683fe5283d6e1fcb482633993042aba84f269c02ecc74c9e892ea9800297"
+  }
+}

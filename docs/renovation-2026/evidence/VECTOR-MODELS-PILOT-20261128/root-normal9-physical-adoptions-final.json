@@ -1,0 +1,150 @@
+{
+  "status": "ROOT_FULL_REVIEW_EIGHT_ACCEPT_ONE_INDEX_HOLD",
+  "at_utc": "2026-11-28T03:49:10.021324+00:00",
+  "proposal_sha256": "95f48b703b134802b64f04d50e46f9e009dccbdf43e5816641d71b838c4a43e3",
+  "rows": [
+    {
+      "candidate_id": "VM-CAND-0036",
+      "raw_source_code_unchanged": "P9-21",
+      "old_raw_title": "Автобус 5292.20 городской низкопольный, Москва",
+      "current_body_title": "Ликинский автобус 5252.20 для Москвы",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "d585645bf4be47609f94074cb093e7559f6b5eb4f652f31cb5d999b34fa1c34b",
+      "source_html_sha256": "0de6b2fb14be9b18739d8b09d16a155ea6bcaa46b867af2c57eb26b001fe7844",
+      "decision": "HOLD_INDEX_CONFLICT",
+      "adopted_fields": {},
+      "reason": "Current5252.20/raw5292.20indices conflict; actualbodyalone doesnotresolveindex, declineunverifiedretailindexcorrection."
+    },
+    {
+      "candidate_id": "VM-CAND-0038",
+      "raw_source_code_unchanged": "PZ-41",
+      "old_raw_title": "ФАИ-М бронеавтомобиль",
+      "current_body_title": "24 А-948, пикап открытый",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "71318f95529e784627d293865d4e4223e68a69feebed6500fd9c48d051fa580b",
+      "source_html_sha256": "71067f049c928bf25f11887f3cc3db8cd13e8b85099724041c751aa6a02fb2b6",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "ГАЗ-24 А-948, открытый пикап",
+        "proposed_display_name_en": "GAZ-24 A-948 open pickup",
+        "proposed_prototype_model": "GAZ-24 A-948"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0040",
+      "raw_source_code_unchanged": "PZ-43",
+      "old_raw_title": "ГАЗ-3110 «Самотлор-НН» скорая помощь",
+      "current_body_title": "а ббаА-19, аМаАбббббаКаА",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "7a5432cf850d70e2885732f3fed83346d86e939e3e5ba3fbec25df9e5338bd91",
+      "source_html_sha256": "25ca33fd65bdbd2fb5c5b1fbca69a25fd851268313f7e3a4aada8dd8bf6b6f0f",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "Рута-19, маршрутное такси",
+        "proposed_display_name_en": "Ruta-19 minibus",
+        "proposed_prototype_model": "Ruta-19"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0062",
+      "raw_source_code_unchanged": "V2-53",
+      "old_raw_title": "РАФ-10Е «Люкс» с багажником",
+      "current_body_title": "РАФ 10И скорая помощь (1-цв)",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "b99bf0239368e476cc2a829ae9eec4aa3de713de3e0f168eb2ea37720683586d",
+      "source_html_sha256": "1a08465260a587f46e8ed60bfc3fecb62cc9169cc8c899c864c5a33d0f436d6c",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "РАФ-10И, скорая помощь",
+        "proposed_display_name_en": "RAF-10I ambulance",
+        "proposed_prototype_model": "RAF-10I"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0099",
+      "raw_source_code_unchanged": "V3-12",
+      "old_raw_title": "ЗиС-129 городской автобус",
+      "current_body_title": "ПАЗ 750 пассажирский прицеп/ 61 г.",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "77f4992f3a4b706fac4a2d7a685b070deeb703cfe76d94867b15be6d3c2f029c",
+      "source_html_sha256": "afe99542f44af353056119665e2327a0e36885d11bca0912c526c2f9dd6cee3c",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "ПАЗ-750, пассажирский прицеп",
+        "proposed_display_name_en": "PAZ-750 passenger trailer",
+        "proposed_prototype_model": "PAZ-750"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0122",
+      "raw_source_code_unchanged": "V3-35",
+      "old_raw_title": "ЛАЗ АС-5 пожарный штаб",
+      "current_body_title": "ЛАЗ 699 \"Карпаты-2\"",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "15ab716643024812cbb635b3aa38e0afe82c5c63e0c588d847cb10d4d4fa774e",
+      "source_html_sha256": "a65b685d5e9b3f32b464b3abda5e223b4180a10d5fbb22c1de33a3c25eaff8cf",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "ЛАЗ-699 «Карпаты-2», туристический автобус",
+        "proposed_display_name_en": "LAZ-699 Karpaty-2 touring coach",
+        "proposed_prototype_model": "LAZ-699"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0157",
+      "raw_source_code_unchanged": "V4-13.1",
+      "old_raw_title": "ГЗСА-661 фургон «Одежда»",
+      "current_body_title": "ПАЗ 657 \"Хлеб\" после ремонта",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "f1c00af38ef087b4a93a1aea713e5acf2f1738595da27eb6677cbdd4e2903c7a",
+      "source_html_sha256": "5205eb3747b14973f2cb4097ea35f879429f9426c31219bf998c79b790c8d372",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "ПАЗ-657, хлебный фургон",
+        "proposed_display_name_en": "PAZ-657 bread van",
+        "proposed_prototype_model": "PAZ-657"
+      },
+      "reason": "ActualintegratedroundedbreadvanmatchescurrentVector43miniature. Finiteall325/currentheldmatchcollisioncheck findsnoothersame657;0165KHA2-57and0201GAZ52separatecabs/bodies. Afterrepair retainedonlyaudit and doesnotcreateextraedition."
+    },
+    {
+      "candidate_id": "VM-CAND-0227",
+      "raw_source_code_unchanged": "V5-21",
+      "old_raw_title": "Ikarus 250 с кондиционером бело-голубой",
+      "current_body_title": "Икарус-ИФА 211 (сл. кость - охра)",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "14659f77df375458259020466e505a3c0c39a9eaf2d42bf74dae9d38ca1d287c",
+      "source_html_sha256": "1ba64e385c6cce84952e0a5688d903acd3ba6b573aad16db0129dcba235aef6d",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "Икарус-ИФА 211, автобус",
+        "proposed_display_name_en": "Ikarus-IFA 211 bus",
+        "proposed_prototype_model": "Ikarus-IFA 211"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    },
+    {
+      "candidate_id": "VM-CAND-0269",
+      "raw_source_code_unchanged": "VZ-24",
+      "old_raw_title": "БАЗ-2216 «Дельфин» пожарный",
+      "current_body_title": "Рута СПВ-16 (33021) маршрутное такси",
+      "root_FULL_personally_viewed": true,
+      "photo_sha256": "d4c005b4201bf24dc325274d29f392e88e30ce127d2f9bca2f34e9ee447bb832",
+      "source_html_sha256": "3d434dc4c91ab1dd365ca56c5e07c2fcb502155928b56fdb75aaf47f400821bf",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "adopted_fields": {
+        "proposed_display_name_ru": "Рута СПВ-16, маршрутное такси",
+        "proposed_display_name_en": "Ruta SPV-16 minibus",
+        "proposed_prototype_model": "Ruta SPV-16"
+      },
+      "reason": "ActualVector43 product/miniature physicallysupports narrowedcurrenttitle; priorrawhypothesis preserved as contradicted source claim, no canonicalfactoryalias/SKU/date."
+    }
+  ],
+  "root_generation_calls": 0,
+  "third_party_photos_uploaded": 0,
+  "normal157_collision_review_sha256": "4a3879160010ca2a8cedc65d739487c3b29486d2dd2ada8c7cfa27ceb6926bb2"
+}

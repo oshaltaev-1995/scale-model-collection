@@ -1,0 +1,31 @@
+{
+  "status": "ROOT_FINITE_PHYSICAL_SCOPE_DECISIONS",
+  "at_utc": "2026-11-28T03:51:13.915074+00:00",
+  "input_held_current_capture_sha256": "0d59a58042bd5f20aed1e382940be4d8284b86b4a282f1636a8d1c6792e5ac20",
+  "root_FULL_paths_viewed": [
+    "held50-research/VM-CAND-0070-RIT-01-PHOTO01.native",
+    "held50-research/VM-CAND-0298-RIT-01-PHOTO01.native",
+    "held50-research/VM-CAND-0298-RIT-02-PHOTO01.native"
+  ],
+  "rows": [
+    {
+      "source_candidate_id": "VM-CAND-0070",
+      "decision": "ACCEPT_CURRENT_NARROW_PHYSICAL_MODEL",
+      "identity": "RAF-979 passenger trailer, Aeroflot",
+      "basis": "ActualownVector43productphoto shows orange open-passengertrailerwithtowhitch, roofandopenentries,Aeroflotmarks. OldRAWRAF10breadretainedascontradictedhypothesis,noSKU/aliasproof."
+    },
+    {
+      "source_candidate_id": "VM-CAND-0282",
+      "decision": "HOLD_CODECASE_PROTOTYPE_COLLISION_AND_POSSIBLE_EXISTING_SOURCE_SUPPORT",
+      "basis": "Rawlowercasev7-10Berliet vs currentuppercaseV7-10TA1; currentTA1overlapsnormal153. No extraTA1card or factoryalias fromcasefoldcode."
+    },
+    {
+      "source_candidate_id": "VM-CAND-0298",
+      "decision": "ACCEPT_BLACK_CIVIL_M1_ANCHOR_ONLY_NO_DERIVED_ORUD_CARD",
+      "basis": "ActualblackVector43M1supportsanchor. DistinctORUDroofsearchlightminiatureexistsandwasFULLviewed, but its individualsource/listing scale is absent. Do not infer43fromsharedР2-30; retainORUDevidencepending, neverclaimnotmade."
+    }
+  ],
+  "no_extra_candidate_rows_or_factory_aliases": true,
+  "new_generation_calls": 0,
+  "production_writes": 0
+}

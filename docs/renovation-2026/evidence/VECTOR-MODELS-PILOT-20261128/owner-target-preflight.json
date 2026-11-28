@@ -1,0 +1,13 @@
+{
+  "status": "PASS_NORMAL_OWNER_ALL_STATES_UI_NO_TARGET",
+  "manufacturer_searches": {
+    "Vector": 0,
+    "Вектор": 0
+  },
+  "series_searches": {
+    "Vector": 0
+  },
+  "target_manufacturer_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+  "one_create_one_save_one_publish": true,
+  "published_UI_terminal_observed": true
+}

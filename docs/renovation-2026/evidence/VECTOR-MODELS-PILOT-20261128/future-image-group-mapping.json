@@ -1,0 +1,3043 @@
+{
+  "schema": "VECTOR_CONSERVATIVE233_INITIAL_SINGLETON_PLANNING_V1",
+  "counts": {
+    "cards": 236,
+    "adopted_bindings": 3,
+    "gaps": 233,
+    "planning_slots": 230,
+    "body_review_slots": 3
+  },
+  "groups": [
+    {
+      "group_id": "VECTOR-IMAGE-0012",
+      "candidate_ids": [
+        "VM-CAND-0012"
+      ],
+      "target_actual_uuids": [
+        "30eec507-7dde-4d99-8773-37e5691904aa"
+      ],
+      "prototype_model": "LK-2",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0014",
+      "candidate_ids": [
+        "VM-CAND-0014"
+      ],
+      "target_actual_uuids": [
+        "86bc29a0-e83a-4b73-b82c-d415e59135ae"
+      ],
+      "prototype_model": "UAZ-456 with LuMZ-NAMI refrigerated semitrailer",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0015",
+      "candidate_ids": [
+        "VM-CAND-0015"
+      ],
+      "target_actual_uuids": [
+        "539661fe-5682-4334-b0e7-435a87593205"
+      ],
+      "prototype_model": "GAZ-M1 Udarnik",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0016",
+      "candidate_ids": [
+        "VM-CAND-0016"
+      ],
+      "target_actual_uuids": [
+        "99f0366d-8820-4338-b21d-5cb66f8651ad"
+      ],
+      "prototype_model": "GAZ-25",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0017",
+      "candidate_ids": [
+        "VM-CAND-0017"
+      ],
+      "target_actual_uuids": [
+        "9942e173-006c-4d65-9a58-c12abcf82f60"
+      ],
+      "prototype_model": "BA-21",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0018",
+      "candidate_ids": [
+        "VM-CAND-0018"
+      ],
+      "target_actual_uuids": [
+        "4a226809-f797-4812-aea2-ffe6e80855a3"
+      ],
+      "prototype_model": "GAZ-M73",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0019",
+      "candidate_ids": [
+        "VM-CAND-0019"
+      ],
+      "target_actual_uuids": [
+        "1090209d-fce7-44b8-9184-4b3b678b4cb9"
+      ],
+      "prototype_model": "GAZ-M73",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0020",
+      "candidate_ids": [
+        "VM-CAND-0020"
+      ],
+      "target_actual_uuids": [
+        "8e59f8e5-bb75-4c14-ab9c-7b87f6eb6e55"
+      ],
+      "prototype_model": "ErAZ-762VP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0021",
+      "candidate_ids": [
+        "VM-CAND-0021"
+      ],
+      "target_actual_uuids": [
+        "4959fd60-834e-4fa7-af90-bb0c072f0a5e"
+      ],
+      "prototype_model": "GAZ-AA",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0022",
+      "candidate_ids": [
+        "VM-CAND-0022"
+      ],
+      "target_actual_uuids": [
+        "8d904c7b-8c6c-4c5a-82b8-ba8e02941c4e"
+      ],
+      "prototype_model": "BZ-38",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0023",
+      "candidate_ids": [
+        "VM-CAND-0023"
+      ],
+      "target_actual_uuids": [
+        "07bdde2a-0559-48fb-ab6c-d3cfc3521a6f"
+      ],
+      "prototype_model": "GAZ-AA Krasnaya Etna",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0025",
+      "candidate_ids": [
+        "VM-CAND-0025"
+      ],
+      "target_actual_uuids": [
+        "9fca3ae7-a4f8-491e-97b2-f60fc368ac20"
+      ],
+      "prototype_model": "TA-11",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0027",
+      "candidate_ids": [
+        "VM-CAND-0027"
+      ],
+      "target_actual_uuids": [
+        "f13cb366-8890-4a83-b831-e4a2f10aa683"
+      ],
+      "prototype_model": "VNII-TE",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0029",
+      "candidate_ids": [
+        "VM-CAND-0029"
+      ],
+      "target_actual_uuids": [
+        "2feaacb4-86ef-42ac-a627-9923fd78b207"
+      ],
+      "prototype_model": "ATUL AL-2",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0032",
+      "candidate_ids": [
+        "VM-CAND-0032"
+      ],
+      "target_actual_uuids": [
+        "53da44bb-959b-4e00-8f8f-074323243baf"
+      ],
+      "prototype_model": "ATUL L-I",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0033",
+      "candidate_ids": [
+        "VM-CAND-0033"
+      ],
+      "target_actual_uuids": [
+        "fa0db120-b016-4ded-a277-70eaf8d50e21"
+      ],
+      "prototype_model": "ATUL L-I",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0034",
+      "candidate_ids": [
+        "VM-CAND-0034"
+      ],
+      "target_actual_uuids": [
+        "05ab4da3-0e28-48ad-bb6a-d1f1c0e76697"
+      ],
+      "prototype_model": "ATUL L-1",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0038",
+      "candidate_ids": [
+        "VM-CAND-0038"
+      ],
+      "target_actual_uuids": [
+        "bf53bd9a-bd96-48c3-9f46-2707689469ba"
+      ],
+      "prototype_model": "GAZ-24 A-948",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0040",
+      "candidate_ids": [
+        "VM-CAND-0040"
+      ],
+      "target_actual_uuids": [
+        "c43f8d04-ddc5-4e7a-8840-ec5f1f1b2f70"
+      ],
+      "prototype_model": "Ruta-19",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0042",
+      "candidate_ids": [
+        "VM-CAND-0042"
+      ],
+      "target_actual_uuids": [
+        "ba758855-d787-4e60-a4a3-a76583d984dc"
+      ],
+      "prototype_model": "Moskvich-400",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0043",
+      "candidate_ids": [
+        "VM-CAND-0043"
+      ],
+      "target_actual_uuids": [
+        "9ed8ae2e-4daf-4da0-a51b-71394c21aebe"
+      ],
+      "prototype_model": "Moskvich-400",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0044",
+      "candidate_ids": [
+        "VM-CAND-0044"
+      ],
+      "target_actual_uuids": [
+        "16ee9fb4-e726-49ba-85c3-da3f998e53e4"
+      ],
+      "prototype_model": "Moskvich-400",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0045",
+      "candidate_ids": [
+        "VM-CAND-0045"
+      ],
+      "target_actual_uuids": [
+        "45bd1f94-e117-4cb6-8b94-0516d76a86d5"
+      ],
+      "prototype_model": "Moskvich APA-7",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0046",
+      "candidate_ids": [
+        "VM-CAND-0046"
+      ],
+      "target_actual_uuids": [
+        "8965a1f6-fd60-4698-a411-a20e898d1df1"
+      ],
+      "prototype_model": "Moskvich APA-7",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0047",
+      "candidate_ids": [
+        "VM-CAND-0047"
+      ],
+      "target_actual_uuids": [
+        "c9a6ec66-3cae-4272-a722-aef04c320dfc"
+      ],
+      "prototype_model": "Moskvich APA-7",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0048",
+      "candidate_ids": [
+        "VM-CAND-0048"
+      ],
+      "target_actual_uuids": [
+        "18a58053-f453-4bbf-ba8b-f97715c13f89"
+      ],
+      "prototype_model": "Moskvich-400-421",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0049",
+      "candidate_ids": [
+        "VM-CAND-0049"
+      ],
+      "target_actual_uuids": [
+        "34f73965-239b-4388-bf3e-6ca223541afd"
+      ],
+      "prototype_model": "Moskvich-403E-424E",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0050",
+      "candidate_ids": [
+        "VM-CAND-0050"
+      ],
+      "target_actual_uuids": [
+        "32504526-0c61-4c1b-80d6-904b7a3be25b"
+      ],
+      "prototype_model": "Moskvich-403E-424E",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0054",
+      "candidate_ids": [
+        "VM-CAND-0054"
+      ],
+      "target_actual_uuids": [
+        "0c44909f-8990-42bc-8d20-0e16cfbc048d"
+      ],
+      "prototype_model": "ART-TA6",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0056",
+      "candidate_ids": [
+        "VM-CAND-0056"
+      ],
+      "target_actual_uuids": [
+        "90e39bbd-ab40-404a-830c-ae94316aa1c7"
+      ],
+      "prototype_model": "ART-TA9S",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0058",
+      "candidate_ids": [
+        "VM-CAND-0058"
+      ],
+      "target_actual_uuids": [
+        "e500c88e-f7c4-40ad-b94e-8d986d16dae7"
+      ],
+      "prototype_model": "UAZ-915B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0059",
+      "candidate_ids": [
+        "VM-CAND-0059"
+      ],
+      "target_actual_uuids": [
+        "f9922ea5-8970-43ce-89cc-1180f73fc875"
+      ],
+      "prototype_model": "RAF-10K",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0060",
+      "candidate_ids": [
+        "VM-CAND-0060"
+      ],
+      "target_actual_uuids": [
+        "41d81921-e697-4926-bcfd-9f324cb19188"
+      ],
+      "prototype_model": "RAF-10D",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0061",
+      "candidate_ids": [
+        "VM-CAND-0061"
+      ],
+      "target_actual_uuids": [
+        "72d074a7-a1b5-4c7f-acc7-55f21d778449"
+      ],
+      "prototype_model": "RAF-10E",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0062",
+      "candidate_ids": [
+        "VM-CAND-0062"
+      ],
+      "target_actual_uuids": [
+        "310d298d-ce76-46de-9cac-d03bf4d72875"
+      ],
+      "prototype_model": "RAF-10I",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0064",
+      "candidate_ids": [
+        "VM-CAND-0064"
+      ],
+      "target_actual_uuids": [
+        "aee728af-68b6-4f57-8212-93aac8cbf203"
+      ],
+      "prototype_model": "RAF-977D",
+      "status": "PLANNING",
+      "reason": "Bounded compared current native has roof skylights/window layout different from actual narrow-window RAF977D; no title-only reuse.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0065",
+      "candidate_ids": [
+        "VM-CAND-0065"
+      ],
+      "target_actual_uuids": [
+        "876084bf-24cd-4db6-8fe3-42064693155f"
+      ],
+      "prototype_model": "RAF-977I",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0066",
+      "candidate_ids": [
+        "VM-CAND-0066"
+      ],
+      "target_actual_uuids": [
+        "772ee729-5914-4fd9-a044-e652148b57dd"
+      ],
+      "prototype_model": "RAF-977E",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0067",
+      "candidate_ids": [
+        "VM-CAND-0067"
+      ],
+      "target_actual_uuids": [
+        "adec81b3-b583-4f6c-a15d-b153a4f0fb74"
+      ],
+      "prototype_model": "RAF-977DM",
+      "status": "PLANNING",
+      "reason": "Bounded compared RAF977DM native has three broad side windows versus actual many narrow windows; another RAF977D comparison has roof skylights.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0068",
+      "candidate_ids": [
+        "VM-CAND-0068"
+      ],
+      "target_actual_uuids": [
+        "8b516ffa-04eb-49d9-ac3a-297348d48eda"
+      ],
+      "prototype_model": "RAF-977IM",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0069",
+      "candidate_ids": [
+        "VM-CAND-0069"
+      ],
+      "target_actual_uuids": [
+        "71eb323f-137c-446e-b6df-5ec681be6b0e"
+      ],
+      "prototype_model": "RAF-977K",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0070",
+      "candidate_ids": [
+        "VM-CAND-0070"
+      ],
+      "target_actual_uuids": [
+        "7979c542-a2ae-48be-bbed-87a6185f4d8b"
+      ],
+      "prototype_model": "RAF-979",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0073",
+      "candidate_ids": [
+        "VM-CAND-0073"
+      ],
+      "target_actual_uuids": [
+        "e13af5d2-7034-4d83-85c3-9c76c5fe43fa"
+      ],
+      "prototype_model": "RAF-10",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0074",
+      "candidate_ids": [
+        "VM-CAND-0074"
+      ],
+      "target_actual_uuids": [
+        "a5877ef5-7371-4587-a804-8cd795cc9099"
+      ],
+      "prototype_model": "RAF-10",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0075",
+      "candidate_ids": [
+        "VM-CAND-0075"
+      ],
+      "target_actual_uuids": [
+        "5b9feeee-a588-4e46-8ab0-3ad99bd2f0aa"
+      ],
+      "prototype_model": "RAF-978",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0076",
+      "candidate_ids": [
+        "VM-CAND-0076"
+      ],
+      "target_actual_uuids": [
+        "76ac5a25-b012-4adf-a44f-03a4917660e8"
+      ],
+      "prototype_model": "ErAZ-763",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0078",
+      "candidate_ids": [
+        "VM-CAND-0078"
+      ],
+      "target_actual_uuids": [
+        "f4544749-e2c5-4c04-993c-8ace01aebe7c"
+      ],
+      "prototype_model": "RAF-977",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0079",
+      "candidate_ids": [
+        "VM-CAND-0079"
+      ],
+      "target_actual_uuids": [
+        "c272d21a-c5b2-4f0e-b80b-ed3dd8ca217e"
+      ],
+      "prototype_model": "ErAZ-762V",
+      "status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: actual horizontal grille and roof ribbing differ from proposed native vertical grille/roof execution; technical-service lettering alone was not the blocker.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0080",
+      "candidate_ids": [
+        "VM-CAND-0080"
+      ],
+      "target_actual_uuids": [
+        "4dd83bca-5833-44cb-be88-b4b6d9cba657"
+      ],
+      "prototype_model": "ErAZ-762VGP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0081",
+      "candidate_ids": [
+        "VM-CAND-0081"
+      ],
+      "target_actual_uuids": [
+        "a1e525d1-bab9-4a7b-a378-6f1b0cf70dc0"
+      ],
+      "prototype_model": "ErAZ-762VGP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0082",
+      "candidate_ids": [
+        "VM-CAND-0082"
+      ],
+      "target_actual_uuids": [
+        "6eb378b9-2496-4fa3-9c08-285b892a00ce"
+      ],
+      "prototype_model": "ErAZ-762VDP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0083",
+      "candidate_ids": [
+        "VM-CAND-0083"
+      ],
+      "target_actual_uuids": [
+        "85967ac1-d9cd-47e7-b1e3-b65b3026dec2"
+      ],
+      "prototype_model": "ErAZ-762VDP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0084",
+      "candidate_ids": [
+        "VM-CAND-0084"
+      ],
+      "target_actual_uuids": [
+        "177848fc-0cc8-4165-873f-a08e5e136c0b"
+      ],
+      "prototype_model": "ErAZ-762VP",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0085",
+      "candidate_ids": [
+        "VM-CAND-0085"
+      ],
+      "target_actual_uuids": [
+        "8b42435d-ca69-4256-9312-0686222f0c30"
+      ],
+      "prototype_model": "PAZ-652",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0087",
+      "candidate_ids": [
+        "VM-CAND-0087"
+      ],
+      "target_actual_uuids": [
+        "05db1d3b-14f2-4d05-9393-a879b1524f55"
+      ],
+      "prototype_model": "PAZ-652B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0088",
+      "candidate_ids": [
+        "VM-CAND-0088"
+      ],
+      "target_actual_uuids": [
+        "f32e5e78-ee00-4ca2-9ec3-ff05d0ace240"
+      ],
+      "prototype_model": "PAZ-652B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0089",
+      "candidate_ids": [
+        "VM-CAND-0089"
+      ],
+      "target_actual_uuids": [
+        "b961e629-3335-4b99-a19f-d5a792cf604b"
+      ],
+      "prototype_model": "PAZ-672",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0090",
+      "candidate_ids": [
+        "VM-CAND-0090"
+      ],
+      "target_actual_uuids": [
+        "7e21096b-2f8e-474f-8a0a-3e7834fcdb00"
+      ],
+      "prototype_model": "PAZ-672",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0091",
+      "candidate_ids": [
+        "VM-CAND-0091"
+      ],
+      "target_actual_uuids": [
+        "c6638a4f-ec14-478b-887f-25e14fecdef7"
+      ],
+      "prototype_model": "PAZ-672M",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0092",
+      "candidate_ids": [
+        "VM-CAND-0092"
+      ],
+      "target_actual_uuids": [
+        "c3aa6cdd-b444-4e16-a1f4-9fc019933900"
+      ],
+      "prototype_model": "PAZ-672MS",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0094",
+      "candidate_ids": [
+        "VM-CAND-0094"
+      ],
+      "target_actual_uuids": [
+        "07313c81-348d-4f9a-a6cc-6e927505a990"
+      ],
+      "prototype_model": "PAZ-672MG",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0095",
+      "candidate_ids": [
+        "VM-CAND-0095"
+      ],
+      "target_actual_uuids": [
+        "b7ae0c40-cc09-4632-91fa-cc88b9f635a0"
+      ],
+      "prototype_model": "PVS-4 (PAZ-672)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0096",
+      "candidate_ids": [
+        "VM-CAND-0096"
+      ],
+      "target_actual_uuids": [
+        "53f8633d-8671-4602-90b6-3886e5dd3b2e"
+      ],
+      "prototype_model": "PAZ-3201",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0097",
+      "candidate_ids": [
+        "VM-CAND-0097"
+      ],
+      "target_actual_uuids": [
+        "87e40941-72ba-4862-8f66-62e02e2e76e3"
+      ],
+      "prototype_model": "PAZ-3742",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0098",
+      "candidate_ids": [
+        "VM-CAND-0098"
+      ],
+      "target_actual_uuids": [
+        "f65371d9-2031-4ea1-afa7-8ab6d76f24ee"
+      ],
+      "prototype_model": "BakAZ-37421-11",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0099",
+      "candidate_ids": [
+        "VM-CAND-0099"
+      ],
+      "target_actual_uuids": [
+        "3bdfe64a-f261-44df-b96e-6ff404695bfb"
+      ],
+      "prototype_model": "PAZ-750",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0100",
+      "candidate_ids": [
+        "VM-CAND-0100"
+      ],
+      "target_actual_uuids": [
+        "e608f2ff-3346-4155-afc9-41d83baee520"
+      ],
+      "prototype_model": "ZIS-154",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0101",
+      "candidate_ids": [
+        "VM-CAND-0101"
+      ],
+      "target_actual_uuids": [
+        "80183a0e-e3d5-416e-bda2-a420901d10e9"
+      ],
+      "prototype_model": "ZIS-155",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0102",
+      "candidate_ids": [
+        "VM-CAND-0102"
+      ],
+      "target_actual_uuids": [
+        "9e354455-4c89-471f-bdc8-1255524d4184"
+      ],
+      "prototype_model": "ZIS-155",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0103",
+      "candidate_ids": [
+        "VM-CAND-0103"
+      ],
+      "target_actual_uuids": [
+        "3a1b6ead-359e-4686-8b61-3b146a094814"
+      ],
+      "prototype_model": "ZIS-155",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0105",
+      "candidate_ids": [
+        "VM-CAND-0105"
+      ],
+      "target_actual_uuids": [
+        "99d58ae1-0706-4016-8367-e3c1f7f60f6e"
+      ],
+      "prototype_model": "ZIL-155M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0106",
+      "candidate_ids": [
+        "VM-CAND-0106"
+      ],
+      "target_actual_uuids": [
+        "bfb79862-28d8-4368-8d07-7fe7da1d1956"
+      ],
+      "prototype_model": "ZIL-158",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0107",
+      "candidate_ids": [
+        "VM-CAND-0107"
+      ],
+      "target_actual_uuids": [
+        "cae221e2-12c7-4b54-931e-b0c57ffdfde9"
+      ],
+      "prototype_model": "ZIL-158",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0108",
+      "candidate_ids": [
+        "VM-CAND-0108"
+      ],
+      "target_actual_uuids": [
+        "3ddcec33-fa58-4c65-b3c4-e047479c2731"
+      ],
+      "prototype_model": "ZIL-158A",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0109",
+      "candidate_ids": [
+        "VM-CAND-0109"
+      ],
+      "target_actual_uuids": [
+        "99bdbcbc-4693-497a-8c26-56c277c49835"
+      ],
+      "prototype_model": "LiAZ-158V",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0110",
+      "candidate_ids": [
+        "VM-CAND-0110"
+      ],
+      "target_actual_uuids": [
+        "cd985bc8-fa1e-4e3c-816b-0d2765641017"
+      ],
+      "prototype_model": "LiAZ-158V",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0111",
+      "candidate_ids": [
+        "VM-CAND-0111"
+      ],
+      "target_actual_uuids": [
+        "ce7c5218-ac90-4b0f-8b52-fe97663181a8"
+      ],
+      "prototype_model": "LiAZ-158G",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0112",
+      "candidate_ids": [
+        "VM-CAND-0112"
+      ],
+      "target_actual_uuids": [
+        "ac4bdec4-45a0-4104-be9b-69695e36050f"
+      ],
+      "prototype_model": "LiAZ-158D",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0113",
+      "candidate_ids": [
+        "VM-CAND-0113"
+      ],
+      "target_actual_uuids": [
+        "25e43a6b-87db-47fd-b0c0-851ec3b445be"
+      ],
+      "prototype_model": "LiAZ-158M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0114",
+      "candidate_ids": [
+        "VM-CAND-0114"
+      ],
+      "target_actual_uuids": [
+        "d8377f8a-9078-4cc0-af9b-3c89c337faa9"
+      ],
+      "prototype_model": "PVS-1 (158)",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0115",
+      "candidate_ids": [
+        "VM-CAND-0115"
+      ],
+      "target_actual_uuids": [
+        "48184aa2-b785-4081-abac-27eee9973b53"
+      ],
+      "prototype_model": "LAZ-692",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0116",
+      "candidate_ids": [
+        "VM-CAND-0116"
+      ],
+      "target_actual_uuids": [
+        "65355cfd-7a0a-405b-86d7-d4fd18063396"
+      ],
+      "prototype_model": "LAZ-695M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0117",
+      "candidate_ids": [
+        "VM-CAND-0117"
+      ],
+      "target_actual_uuids": [
+        "90e41644-6004-433a-b71d-1adc0883f368"
+      ],
+      "prototype_model": "LAZ-695M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0118",
+      "candidate_ids": [
+        "VM-CAND-0118"
+      ],
+      "target_actual_uuids": [
+        "077eaf5c-a3cf-4876-a5a8-9b121a4e6ea8"
+      ],
+      "prototype_model": "LAZ-697M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0119",
+      "candidate_ids": [
+        "VM-CAND-0119"
+      ],
+      "target_actual_uuids": [
+        "408ae08b-021d-40e4-acd9-21ace5eb56d2"
+      ],
+      "prototype_model": "LAZ-697M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0120",
+      "candidate_ids": [
+        "VM-CAND-0120"
+      ],
+      "target_actual_uuids": [
+        "70e60d02-cead-4f6b-84b5-9af3eaf7760c"
+      ],
+      "prototype_model": "LAZ-695N",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0121",
+      "candidate_ids": [
+        "VM-CAND-0121"
+      ],
+      "target_actual_uuids": [
+        "253cb691-0c41-4bc6-82bb-b69e51c5cd62"
+      ],
+      "prototype_model": "LAZ-697N",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0122",
+      "candidate_ids": [
+        "VM-CAND-0122"
+      ],
+      "target_actual_uuids": [
+        "c3eb0c64-c70d-4894-8873-7b051e357701"
+      ],
+      "prototype_model": "LAZ-699",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0123",
+      "candidate_ids": [
+        "VM-CAND-0123"
+      ],
+      "target_actual_uuids": [
+        "ca6f305e-a415-414a-b00f-c727cc448332"
+      ],
+      "prototype_model": "LAZ-699B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0124",
+      "candidate_ids": [
+        "VM-CAND-0124"
+      ],
+      "target_actual_uuids": [
+        "cbcd419d-8af6-4993-b87c-b677d6c499d1"
+      ],
+      "prototype_model": "LAZ-699N",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0125",
+      "candidate_ids": [
+        "VM-CAND-0125"
+      ],
+      "target_actual_uuids": [
+        "fc5b35d8-c10d-4f96-a734-97ba962601ef"
+      ],
+      "prototype_model": "LAZ-699R",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0126",
+      "candidate_ids": [
+        "VM-CAND-0126"
+      ],
+      "target_actual_uuids": [
+        "abb64dc0-ee8e-416b-8466-d5d06d0a76e9"
+      ],
+      "prototype_model": "LAZ-699P",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0127",
+      "candidate_ids": [
+        "VM-CAND-0127"
+      ],
+      "target_actual_uuids": [
+        "6dfd7fe5-5b2d-4039-a235-d9a2ca74c948"
+      ],
+      "prototype_model": "LAZ-699I",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0128",
+      "candidate_ids": [
+        "VM-CAND-0128"
+      ],
+      "target_actual_uuids": [
+        "c213449d-75ac-4015-8c8c-00c8a2fda9b9"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0129",
+      "candidate_ids": [
+        "VM-CAND-0129"
+      ],
+      "target_actual_uuids": [
+        "e7deff55-4ea4-4c31-9e90-61cac7b18faf"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0130",
+      "candidate_ids": [
+        "VM-CAND-0130"
+      ],
+      "target_actual_uuids": [
+        "14e5377a-80c1-4334-af22-c138ec50be03"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0131",
+      "candidate_ids": [
+        "VM-CAND-0131"
+      ],
+      "target_actual_uuids": [
+        "42274add-3b29-44f2-a2ac-6e5df7816a06"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0132",
+      "candidate_ids": [
+        "VM-CAND-0132"
+      ],
+      "target_actual_uuids": [
+        "aaf225e4-7624-4e9c-8833-b38ae9536c82"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0133",
+      "candidate_ids": [
+        "VM-CAND-0133"
+      ],
+      "target_actual_uuids": [
+        "3c952469-b883-435f-a6ae-7cff9957f058"
+      ],
+      "prototype_model": "LiAZ-677",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0135",
+      "candidate_ids": [
+        "VM-CAND-0135"
+      ],
+      "target_actual_uuids": [
+        "7f2585b2-bd0d-4c44-9f9f-2ff80738a01a"
+      ],
+      "prototype_model": "LiAZ-677B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0136",
+      "candidate_ids": [
+        "VM-CAND-0136"
+      ],
+      "target_actual_uuids": [
+        "1b0ce1cf-3619-4c8c-95df-fe18917fdb8a"
+      ],
+      "prototype_model": "LiAZ-677V",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0137",
+      "candidate_ids": [
+        "VM-CAND-0137"
+      ],
+      "target_actual_uuids": [
+        "f6afab43-4864-4492-88cc-3f28ed25e69d"
+      ],
+      "prototype_model": "LiAZ-677M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0138",
+      "candidate_ids": [
+        "VM-CAND-0138"
+      ],
+      "target_actual_uuids": [
+        "af19c019-74a1-4c27-9602-ce0afe83265c"
+      ],
+      "prototype_model": "LiAZ-677M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0139",
+      "candidate_ids": [
+        "VM-CAND-0139"
+      ],
+      "target_actual_uuids": [
+        "f6e49176-6130-449a-9db5-2a1f275d5c1a"
+      ],
+      "prototype_model": "LiAZ-677M",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0140",
+      "candidate_ids": [
+        "VM-CAND-0140"
+      ],
+      "target_actual_uuids": [
+        "dd061b23-9c01-4b10-ab31-a2f087794011"
+      ],
+      "prototype_model": "LiAZ-677MG",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0141",
+      "candidate_ids": [
+        "VM-CAND-0141"
+      ],
+      "target_actual_uuids": [
+        "372ad0bd-711c-4c73-9afe-527a7afafbf3"
+      ],
+      "prototype_model": "LiAZ-677MB",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0142",
+      "candidate_ids": [
+        "VM-CAND-0142"
+      ],
+      "target_actual_uuids": [
+        "8ee2d730-284a-4cdf-ac39-cf811870f6c7"
+      ],
+      "prototype_model": "LiAZ-677MP",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0143",
+      "candidate_ids": [
+        "VM-CAND-0143"
+      ],
+      "target_actual_uuids": [
+        "6256bd94-37aa-46c4-8bdd-9daabc727baf"
+      ],
+      "prototype_model": "LiAZ-5930 PTS-CT",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0144",
+      "candidate_ids": [
+        "VM-CAND-0144"
+      ],
+      "target_actual_uuids": [
+        "cf3808b5-195d-4346-887c-9bb525bed43d"
+      ],
+      "prototype_model": "PAZ-32053-60",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0145",
+      "candidate_ids": [
+        "VM-CAND-0145"
+      ],
+      "target_actual_uuids": [
+        "2235c7de-d566-43c5-a5da-a8456ab634d5"
+      ],
+      "prototype_model": "VMK-30331 (PAZ-4234)",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0147",
+      "candidate_ids": [
+        "VM-CAND-0147"
+      ],
+      "target_actual_uuids": [
+        "e35574ac-591a-494a-a4d2-d79e32614bae"
+      ],
+      "prototype_model": "ZIS-129",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0148",
+      "candidate_ids": [
+        "VM-CAND-0148"
+      ],
+      "target_actual_uuids": [
+        "ccb27384-a8c7-482f-ba1c-042e227d0650"
+      ],
+      "prototype_model": "NAMI-053",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0149",
+      "candidate_ids": [
+        "VM-CAND-0149"
+      ],
+      "target_actual_uuids": [
+        "7c01e5e9-0baa-450d-8bc6-c897262a622c"
+      ],
+      "prototype_model": "GAZ-56",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0150",
+      "candidate_ids": [
+        "VM-CAND-0150"
+      ],
+      "target_actual_uuids": [
+        "fbc1e16b-4368-41d4-a9eb-83b42ebb002e"
+      ],
+      "prototype_model": "TsARM Ritsa",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0151",
+      "candidate_ids": [
+        "VM-CAND-0151"
+      ],
+      "target_actual_uuids": [
+        "99f4b2d1-adf6-4c9c-b197-bce0c76f62eb"
+      ],
+      "prototype_model": "TsARM Sochi",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0152",
+      "candidate_ids": [
+        "VM-CAND-0152"
+      ],
+      "target_actual_uuids": [
+        "0b514d14-b926-495d-aaf8-75f3663d3b37"
+      ],
+      "prototype_model": "ART-TA3",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0153",
+      "candidate_ids": [
+        "VM-CAND-0153"
+      ],
+      "target_actual_uuids": [
+        "47109162-82dd-4bea-892e-64ca5be730f0"
+      ],
+      "prototype_model": "ART-TA1",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0154",
+      "candidate_ids": [
+        "VM-CAND-0154"
+      ],
+      "target_actual_uuids": [
+        "b5e695a8-bbd3-4aef-bd66-f541f7dae3e9"
+      ],
+      "prototype_model": "ART-TA1",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0155",
+      "candidate_ids": [
+        "VM-CAND-0155"
+      ],
+      "target_actual_uuids": [
+        "830d0e00-6d4d-42ff-81d7-40eab4a8e6be"
+      ],
+      "prototype_model": "GZA-651",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0156",
+      "candidate_ids": [
+        "VM-CAND-0156"
+      ],
+      "target_actual_uuids": [
+        "65d58a2c-d0a4-4df9-9dba-581125196121"
+      ],
+      "prototype_model": "PAZ-651V",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0157",
+      "candidate_ids": [
+        "VM-CAND-0157"
+      ],
+      "target_actual_uuids": [
+        "787f29a6-0359-45c3-8f6c-aae9e7c21543"
+      ],
+      "prototype_model": "PAZ-657",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0158",
+      "candidate_ids": [
+        "VM-CAND-0158"
+      ],
+      "target_actual_uuids": [
+        "e41771ec-1272-4223-8177-9b56193da938"
+      ],
+      "prototype_model": "PAZ-659",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0159",
+      "candidate_ids": [
+        "VM-CAND-0159"
+      ],
+      "target_actual_uuids": [
+        "8c96ecad-fb0c-4620-9618-2750dbef2124"
+      ],
+      "prototype_model": "PKDL",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0160",
+      "candidate_ids": [
+        "VM-CAND-0160"
+      ],
+      "target_actual_uuids": [
+        "8de72047-ea09-4f66-a710-d1c5a2376d80"
+      ],
+      "prototype_model": "PAZ-671",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0162",
+      "candidate_ids": [
+        "VM-CAND-0162"
+      ],
+      "target_actual_uuids": [
+        "ca19ae21-0033-4cb1-bedd-46139a254301"
+      ],
+      "prototype_model": "GAZ-51",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0163",
+      "candidate_ids": [
+        "VM-CAND-0163"
+      ],
+      "target_actual_uuids": [
+        "c8b7a589-23d7-4bc1-b942-dd0b6cb68ef7"
+      ],
+      "prototype_model": "GAZ-93",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0164",
+      "candidate_ids": [
+        "VM-CAND-0164"
+      ],
+      "target_actual_uuids": [
+        "29ed334d-e217-4fcb-b987-e38a3cde27e9"
+      ],
+      "prototype_model": "GAZ-93B",
+      "status": "PLANNING",
+      "reason": "Actual raised metal tipping box is not established by visually compared native ordinary wooden flatbed; no chassis-only reuse.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0165",
+      "candidate_ids": [
+        "VM-CAND-0165"
+      ],
+      "target_actual_uuids": [
+        "c08c508a-e497-4692-8600-ac971481efe1"
+      ],
+      "prototype_model": "KHA-2-57",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0167",
+      "candidate_ids": [
+        "VM-CAND-0167"
+      ],
+      "target_actual_uuids": [
+        "108b81f8-0e36-447b-b898-7b4def986b4c"
+      ],
+      "prototype_model": "MS-4 (GAZ-93M)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0168",
+      "candidate_ids": [
+        "VM-CAND-0168"
+      ],
+      "target_actual_uuids": [
+        "6cea59ea-0b0c-451a-86a8-89968a1df680"
+      ],
+      "prototype_model": "AS-3 (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0169",
+      "candidate_ids": [
+        "VM-CAND-0169"
+      ],
+      "target_actual_uuids": [
+        "06ceb079-ae62-4a04-9a24-c1a588ae8456"
+      ],
+      "prototype_model": "ATZ-2.2 (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0171",
+      "candidate_ids": [
+        "VM-CAND-0171"
+      ],
+      "target_actual_uuids": [
+        "5a9545a9-7a4f-4636-9793-b95b291f75cd"
+      ],
+      "prototype_model": "PU-20-52",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0172",
+      "candidate_ids": [
+        "VM-CAND-0172"
+      ],
+      "target_actual_uuids": [
+        "6bd5e833-1e58-4181-a459-f635620f9d3e"
+      ],
+      "prototype_model": "K-2.5-1E (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0173",
+      "candidate_ids": [
+        "VM-CAND-0173"
+      ],
+      "target_actual_uuids": [
+        "4ed65704-68e1-498c-9797-803aff9f471d"
+      ],
+      "prototype_model": "GAZ-51P with PAZ-744 semitrailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0176",
+      "candidate_ids": [
+        "VM-CAND-0176"
+      ],
+      "target_actual_uuids": [
+        "b5e0bf4a-016e-4c13-840c-dd5bc9a57f87"
+      ],
+      "prototype_model": "AM-3 (GAZ-51)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0177",
+      "candidate_ids": [
+        "VM-CAND-0177"
+      ],
+      "target_actual_uuids": [
+        "d317eff3-5303-4da7-b3b3-c0a395ba6042"
+      ],
+      "prototype_model": "GZA-653",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0178",
+      "candidate_ids": [
+        "VM-CAND-0178"
+      ],
+      "target_actual_uuids": [
+        "71847471-feaa-4eb8-814c-a7cc1142a7e2"
+      ],
+      "prototype_model": "GZTM-954 (GAZ-52)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0179",
+      "candidate_ids": [
+        "VM-CAND-0179"
+      ],
+      "target_actual_uuids": [
+        "af89901d-c820-4a71-9f73-e1439e76d864"
+      ],
+      "prototype_model": "GZTM-954 (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0180",
+      "candidate_ids": [
+        "VM-CAND-0180"
+      ],
+      "target_actual_uuids": [
+        "6301cf0d-3738-43d0-a58a-07dda2c9eac3"
+      ],
+      "prototype_model": "ATsU-20 (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0181",
+      "candidate_ids": [
+        "VM-CAND-0181"
+      ],
+      "target_actual_uuids": [
+        "2ccc5e3d-e70a-4266-ad8e-56ddfa79c388"
+      ],
+      "prototype_model": "1ACh (GAZ-51A)",
+      "status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: actual projecting refrigeration unit above cab differs from native integrated/flush box-front plant.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0182",
+      "candidate_ids": [
+        "VM-CAND-0182"
+      ],
+      "target_actual_uuids": [
+        "c8f9f881-dd01-4777-9e78-b53dd90759dc"
+      ],
+      "prototype_model": "PMG-5",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0183",
+      "candidate_ids": [
+        "VM-CAND-0183"
+      ],
+      "target_actual_uuids": [
+        "dff57f21-c7a7-4357-a4f3-4d16b546c385"
+      ],
+      "prototype_model": "GAZ-51A",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0184",
+      "candidate_ids": [
+        "VM-CAND-0184"
+      ],
+      "target_actual_uuids": [
+        "cab4313d-4c90-4928-aab1-2f1fa6a18fa3"
+      ],
+      "prototype_model": "MZ-51M",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0185",
+      "candidate_ids": [
+        "VM-CAND-0185"
+      ],
+      "target_actual_uuids": [
+        "7733e1aa-1275-47f8-9f42-13fc956abd18"
+      ],
+      "prototype_model": "ATsPT-1.9 (GAZ-51A)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0186",
+      "candidate_ids": [
+        "VM-CAND-0186"
+      ],
+      "target_actual_uuids": [
+        "521419e0-857b-44b7-8259-7fdb3156f54d"
+      ],
+      "prototype_model": "ASM-3",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0187",
+      "candidate_ids": [
+        "VM-CAND-0187"
+      ],
+      "target_actual_uuids": [
+        "38477c12-faaa-4c64-aa77-3bd7403595d0"
+      ],
+      "prototype_model": "GAZ-51V",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0188",
+      "candidate_ids": [
+        "VM-CAND-0188"
+      ],
+      "target_actual_uuids": [
+        "db752f37-4da7-462e-9546-5be9e81e77ab"
+      ],
+      "prototype_model": "AR-63-1.6",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0189",
+      "candidate_ids": [
+        "VM-CAND-0189"
+      ],
+      "target_actual_uuids": [
+        "39c88f48-ada6-4e7d-b5ec-7ec36eb46b1a"
+      ],
+      "prototype_model": "ASh-51-1",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0190",
+      "candidate_ids": [
+        "VM-CAND-0190"
+      ],
+      "target_actual_uuids": [
+        "22038970-9866-447e-9bf7-b1a86e18f457"
+      ],
+      "prototype_model": "GAZ-51 TLF-15",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0191",
+      "candidate_ids": [
+        "VM-CAND-0191"
+      ],
+      "target_actual_uuids": [
+        "c5838542-8595-44c7-b772-9cc74c49a9af"
+      ],
+      "prototype_model": "APG-14",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0193",
+      "candidate_ids": [
+        "VM-CAND-0193"
+      ],
+      "target_actual_uuids": [
+        "e18e333a-3d01-46bc-80e6-dc9559fd0b6d"
+      ],
+      "prototype_model": "GAZ-51A with 1AP trailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0194",
+      "candidate_ids": [
+        "VM-CAND-0194"
+      ],
+      "target_actual_uuids": [
+        "8c6454f7-8171-4c2f-90c0-3ba3650f2054"
+      ],
+      "prototype_model": "GTK-32",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0195",
+      "candidate_ids": [
+        "VM-CAND-0195"
+      ],
+      "target_actual_uuids": [
+        "d1c4bf81-998b-4acf-ad93-48eb8a28eb56"
+      ],
+      "prototype_model": "ATsU-20 (GAZ-63)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0196",
+      "candidate_ids": [
+        "VM-CAND-0196"
+      ],
+      "target_actual_uuids": [
+        "0fea27ec-61be-44d5-84bf-5323084b80d4"
+      ],
+      "prototype_model": "GAZ-63A",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0197",
+      "candidate_ids": [
+        "VM-CAND-0197"
+      ],
+      "target_actual_uuids": [
+        "89899630-e6c2-4bba-adf1-7a25c10a279f"
+      ],
+      "prototype_model": "GAZ-51P with A402 semitrailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0198",
+      "candidate_ids": [
+        "VM-CAND-0198"
+      ],
+      "target_actual_uuids": [
+        "c95218c4-42f2-468c-b6b5-1d7fec99f77d"
+      ],
+      "prototype_model": "GAZ-51P with 1RZ trailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0199",
+      "candidate_ids": [
+        "VM-CAND-0199"
+      ],
+      "target_actual_uuids": [
+        "c36a0d0b-a32a-4535-bfeb-a2df9f5f195b"
+      ],
+      "prototype_model": "AGTA-51",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0200",
+      "candidate_ids": [
+        "VM-CAND-0200"
+      ],
+      "target_actual_uuids": [
+        "33f22e1a-4b93-4458-b85a-1738687d7956"
+      ],
+      "prototype_model": "PU-20 (GAZ-52-04)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0201",
+      "candidate_ids": [
+        "VM-CAND-0201"
+      ],
+      "target_actual_uuids": [
+        "bd6e3c99-6d3d-453f-8dd4-7cafa2b2fb67"
+      ],
+      "prototype_model": "GZSA-3704",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0202",
+      "candidate_ids": [
+        "VM-CAND-0202"
+      ],
+      "target_actual_uuids": [
+        "27bc3c91-e93e-4dec-8afd-c0e8d57d0b4b"
+      ],
+      "prototype_model": "ATsZhR-53",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0203",
+      "candidate_ids": [
+        "VM-CAND-0203"
+      ],
+      "target_actual_uuids": [
+        "8a6da8c9-40d8-4a97-bbfc-9547103f3320"
+      ],
+      "prototype_model": "GAZ-52-04",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0204",
+      "candidate_ids": [
+        "VM-CAND-0204"
+      ],
+      "target_actual_uuids": [
+        "0264ada2-accb-465f-9d54-ae5fa1f8de85"
+      ],
+      "prototype_model": "ALG-18",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0205",
+      "candidate_ids": [
+        "VM-CAND-0205"
+      ],
+      "target_actual_uuids": [
+        "4dcad399-60be-45f7-b097-575cdf7fe442"
+      ],
+      "prototype_model": "GAZ-52-04",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0207",
+      "candidate_ids": [
+        "VM-CAND-0207"
+      ],
+      "target_actual_uuids": [
+        "68492190-3666-459c-9583-3e8cb1655b2e"
+      ],
+      "prototype_model": "1ACh (GAZ-52)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0208",
+      "candidate_ids": [
+        "VM-CAND-0208"
+      ],
+      "target_actual_uuids": [
+        "ca97ebb9-2e92-4dc3-8eb1-663486085858"
+      ],
+      "prototype_model": "GAZ-3503",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0209",
+      "candidate_ids": [
+        "VM-CAND-0209"
+      ],
+      "target_actual_uuids": [
+        "b54e38f0-6d91-4445-aaee-40c247cbc93f"
+      ],
+      "prototype_model": "GZTM-954 (GAZ-52-04)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0210",
+      "candidate_ids": [
+        "VM-CAND-0210"
+      ],
+      "target_actual_uuids": [
+        "0736485d-8d65-408e-9c74-b598d94a9461"
+      ],
+      "prototype_model": "GAZ-53A",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0211",
+      "candidate_ids": [
+        "VM-CAND-0211"
+      ],
+      "target_actual_uuids": [
+        "901126bb-6568-4aba-a0aa-4e12df402718"
+      ],
+      "prototype_model": "GAZ-53F",
+      "status": "BODY_CONFIG_REVIEW",
+      "reason": "Root deferred: native central windshield divider versus apparently continuous dark target glazing; equivalence not proven.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0212",
+      "candidate_ids": [
+        "VM-CAND-0212"
+      ],
+      "target_actual_uuids": [
+        "6c140962-2194-4575-bc35-426d90141dd3"
+      ],
+      "prototype_model": "GAZ-52-06 with A402 semitrailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0213",
+      "candidate_ids": [
+        "VM-CAND-0213"
+      ],
+      "target_actual_uuids": [
+        "a466bcd8-6c34-4c4e-b2ba-53cafc2d958a"
+      ],
+      "prototype_model": "GAZ-52-04 with 1RZ trailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0214",
+      "candidate_ids": [
+        "VM-CAND-0214"
+      ],
+      "target_actual_uuids": [
+        "fba285fc-df16-4985-84ed-b20954393ae9"
+      ],
+      "prototype_model": "GAZ-52-04 with 1AP trailer",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0215",
+      "candidate_ids": [
+        "VM-CAND-0215"
+      ],
+      "target_actual_uuids": [
+        "484ed0b1-ba54-406b-9ae8-fec27427176a"
+      ],
+      "prototype_model": "ATZ-2.4 (GAZ-52-01)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0216",
+      "candidate_ids": [
+        "VM-CAND-0216"
+      ],
+      "target_actual_uuids": [
+        "c640fd5c-db6c-445c-b4ef-0c0eeefde410"
+      ],
+      "prototype_model": "ATsPT-2.1 (GAZ-52)",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0217",
+      "candidate_ids": [
+        "VM-CAND-0217"
+      ],
+      "target_actual_uuids": [
+        "64f7c388-de4a-427e-b0bc-bfbb1b0f178d"
+      ],
+      "prototype_model": "GTK-40 A659",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0218",
+      "candidate_ids": [
+        "VM-CAND-0218"
+      ],
+      "target_actual_uuids": [
+        "a0383c6d-4a2e-4969-990b-0724832fb879"
+      ],
+      "prototype_model": "ATs-30(53A)-106G",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0219",
+      "candidate_ids": [
+        "VM-CAND-0219"
+      ],
+      "target_actual_uuids": [
+        "bc2d264e-46f9-458d-ad43-4be4f098ec9e"
+      ],
+      "prototype_model": "KO-502",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0220",
+      "candidate_ids": [
+        "VM-CAND-0220"
+      ],
+      "target_actual_uuids": [
+        "e0021bfc-b4ac-47e8-98c6-dacbe5440482"
+      ],
+      "prototype_model": "Ikarus 55 Luxe",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0221",
+      "candidate_ids": [
+        "VM-CAND-0221"
+      ],
+      "target_actual_uuids": [
+        "340f8f2c-babc-4d79-99a4-c7aad1ca7226"
+      ],
+      "prototype_model": "Ikarus 55",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0222",
+      "candidate_ids": [
+        "VM-CAND-0222"
+      ],
+      "target_actual_uuids": [
+        "ee1605b3-d541-4980-8693-aa3d0d3d5917"
+      ],
+      "prototype_model": "Ikarus 66",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0223",
+      "candidate_ids": [
+        "VM-CAND-0223"
+      ],
+      "target_actual_uuids": [
+        "8889034a-8bc6-4f54-8a25-7e6605e3eb88"
+      ],
+      "prototype_model": "Ikarus 556",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0224",
+      "candidate_ids": [
+        "VM-CAND-0224"
+      ],
+      "target_actual_uuids": [
+        "b682ccd7-38a1-44ca-b2f4-5bbdc251c5f2"
+      ],
+      "prototype_model": "Ikarus 556",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0225",
+      "candidate_ids": [
+        "VM-CAND-0225"
+      ],
+      "target_actual_uuids": [
+        "3911a8ba-9a5f-4d3f-a171-5b4a3a4eb7b9"
+      ],
+      "prototype_model": "Ikarus 180",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0226",
+      "candidate_ids": [
+        "VM-CAND-0226"
+      ],
+      "target_actual_uuids": [
+        "22a5255e-6c42-40a7-bb62-812a0ed439e8"
+      ],
+      "prototype_model": "Ikarus 250.00",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0227",
+      "candidate_ids": [
+        "VM-CAND-0227"
+      ],
+      "target_actual_uuids": [
+        "2346bf19-e8a0-42ff-a327-8278c35c1880"
+      ],
+      "prototype_model": "Ikarus-IFA 211",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0228",
+      "candidate_ids": [
+        "VM-CAND-0228"
+      ],
+      "target_actual_uuids": [
+        "d5272125-2d7c-4d7f-bbce-8aba7326719a"
+      ],
+      "prototype_model": "Ikarus 250.58",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0229",
+      "candidate_ids": [
+        "VM-CAND-0229"
+      ],
+      "target_actual_uuids": [
+        "49a87c65-195c-4224-8f9d-89a4b8d6391d"
+      ],
+      "prototype_model": "Ikarus 250.59",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0230",
+      "candidate_ids": [
+        "VM-CAND-0230"
+      ],
+      "target_actual_uuids": [
+        "6a572a80-e054-4e52-a220-f43be4e42d67"
+      ],
+      "prototype_model": "Ikarus 255",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0231",
+      "candidate_ids": [
+        "VM-CAND-0231"
+      ],
+      "target_actual_uuids": [
+        "06ddcf1d-b388-4e60-8819-3e22ad078273"
+      ],
+      "prototype_model": "Ikarus 256.54",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0232",
+      "candidate_ids": [
+        "VM-CAND-0232"
+      ],
+      "target_actual_uuids": [
+        "84d77d6e-c444-44a6-9209-cbad33797f41"
+      ],
+      "prototype_model": "Ikarus 256.75",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0233",
+      "candidate_ids": [
+        "VM-CAND-0233"
+      ],
+      "target_actual_uuids": [
+        "8f5fff40-57fb-46d2-8ee3-41da45bd051a"
+      ],
+      "prototype_model": "Ikarus 260.00",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0234",
+      "candidate_ids": [
+        "VM-CAND-0234"
+      ],
+      "target_actual_uuids": [
+        "da01a6be-38e2-4fa1-997a-ddf0eddcdf1a"
+      ],
+      "prototype_model": "Ikarus 260.18",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0235",
+      "candidate_ids": [
+        "VM-CAND-0235"
+      ],
+      "target_actual_uuids": [
+        "e7d25341-128c-4112-a635-df1707f32b17"
+      ],
+      "prototype_model": "Ikarus 260.18",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0236",
+      "candidate_ids": [
+        "VM-CAND-0236"
+      ],
+      "target_actual_uuids": [
+        "b57b33b5-1a3c-4657-9836-f07d5f1647a8"
+      ],
+      "prototype_model": "Ikarus 260.50",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0237",
+      "candidate_ids": [
+        "VM-CAND-0237"
+      ],
+      "target_actual_uuids": [
+        "ed14e033-6220-4688-a294-437160af3b05"
+      ],
+      "prototype_model": "Ikarus 260.37",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0251",
+      "candidate_ids": [
+        "VM-CAND-0251"
+      ],
+      "target_actual_uuids": [
+        "16abde17-8421-441e-be55-1876d76a2f0d"
+      ],
+      "prototype_model": "LiAZ-6213.20",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0252",
+      "candidate_ids": [
+        "VM-CAND-0252"
+      ],
+      "target_actual_uuids": [
+        "73f6e8ae-28fd-45a8-a8c9-402fd41b72b3"
+      ],
+      "prototype_model": "Bogdan A-061",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0253",
+      "candidate_ids": [
+        "VM-CAND-0253"
+      ],
+      "target_actual_uuids": [
+        "ec87262a-b16e-4ece-a2b3-b6682a61a6b8"
+      ],
+      "prototype_model": "Bogdan A-091",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0254",
+      "candidate_ids": [
+        "VM-CAND-0254"
+      ],
+      "target_actual_uuids": [
+        "61474750-7af9-4deb-b704-509ddf22597f"
+      ],
+      "prototype_model": "Bogdan A-091-2",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0255",
+      "candidate_ids": [
+        "VM-CAND-0255"
+      ],
+      "target_actual_uuids": [
+        "ecf06b4a-1938-49f8-9f2c-16840da9d5bc"
+      ],
+      "prototype_model": "Bogdan A-091-S",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0256",
+      "candidate_ids": [
+        "VM-CAND-0256"
+      ],
+      "target_actual_uuids": [
+        "e5aa37f7-2265-4ca6-b8b8-5a349331dc16"
+      ],
+      "prototype_model": "Bogdan A-092",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0260",
+      "candidate_ids": [
+        "VM-CAND-0260"
+      ],
+      "target_actual_uuids": [
+        "bdcc96e1-d387-4fd0-a06f-eff9825b4ae9"
+      ],
+      "prototype_model": "Anto-Rus Ruslan",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0261",
+      "candidate_ids": [
+        "VM-CAND-0261"
+      ],
+      "target_actual_uuids": [
+        "8d709ce0-e8c4-4a06-8df4-d3a6d9763917"
+      ],
+      "prototype_model": "GolAZ-ZIL-4242",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0264",
+      "candidate_ids": [
+        "VM-CAND-0264"
+      ],
+      "target_actual_uuids": [
+        "ec0672cc-379f-4ba5-9170-ab4bf5e1de70"
+      ],
+      "prototype_model": "IZH-2717",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0265",
+      "candidate_ids": [
+        "VM-CAND-0265"
+      ],
+      "target_actual_uuids": [
+        "fee2f017-0c52-4c31-8c94-1f473d3c609c"
+      ],
+      "prototype_model": "IZH-2717-90",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0266",
+      "candidate_ids": [
+        "VM-CAND-0266"
+      ],
+      "target_actual_uuids": [
+        "1d7dcb8b-7219-46b8-bc2b-36f85e569db6"
+      ],
+      "prototype_model": "IZH-LuAZ-2717-90",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0267",
+      "candidate_ids": [
+        "VM-CAND-0267"
+      ],
+      "target_actual_uuids": [
+        "19245712-9a1b-47b6-b6ab-c03c41c0ae68"
+      ],
+      "prototype_model": "BAZ-2215",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0268",
+      "candidate_ids": [
+        "VM-CAND-0268"
+      ],
+      "target_actual_uuids": [
+        "ecbb021c-8904-4c06-b19d-c64b5a9b3911"
+      ],
+      "prototype_model": "BAZ-2215",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0269",
+      "candidate_ids": [
+        "VM-CAND-0269"
+      ],
+      "target_actual_uuids": [
+        "6aafb81a-3d7f-4bfd-93af-6ef365034507"
+      ],
+      "prototype_model": "Ruta SPV-16",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0271",
+      "candidate_ids": [
+        "VM-CAND-0271"
+      ],
+      "target_actual_uuids": [
+        "431a797b-4e5b-450a-8f24-8a23ff9af702"
+      ],
+      "prototype_model": "ZiU-9B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0272",
+      "candidate_ids": [
+        "VM-CAND-0272"
+      ],
+      "target_actual_uuids": [
+        "0fdc5c4b-0564-4b72-8754-832f9c5975d6"
+      ],
+      "prototype_model": "ZiU-682V.00",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0273",
+      "candidate_ids": [
+        "VM-CAND-0273"
+      ],
+      "target_actual_uuids": [
+        "1ffa9ebc-bf63-4582-8e80-c462aac6b908"
+      ],
+      "prototype_model": "ZiU-683B",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0274",
+      "candidate_ids": [
+        "VM-CAND-0274"
+      ],
+      "target_actual_uuids": [
+        "a63eda3a-8cfb-4f3b-af3f-016542ac548b"
+      ],
+      "prototype_model": "Tatra T3",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0275",
+      "candidate_ids": [
+        "VM-CAND-0275"
+      ],
+      "target_actual_uuids": [
+        "ad61844e-28a8-4103-a560-0b542cdab545"
+      ],
+      "prototype_model": "LAZ-52522",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0276",
+      "candidate_ids": [
+        "VM-CAND-0276"
+      ],
+      "target_actual_uuids": [
+        "7ddfc411-698d-444c-9cb4-f5cc620e344a"
+      ],
+      "prototype_model": "LAZ-52523",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0277",
+      "candidate_ids": [
+        "VM-CAND-0277"
+      ],
+      "target_actual_uuids": [
+        "5f555f2d-450c-48fd-aaca-cdd8f9d4a4af"
+      ],
+      "prototype_model": "Mercedes-Benz O 317",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0278",
+      "candidate_ids": [
+        "VM-CAND-0278"
+      ],
+      "target_actual_uuids": [
+        "a3c8b6fd-d5b1-46cf-96b6-3aa8e888e926"
+      ],
+      "prototype_model": "Mercedes-Benz O 317",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0279",
+      "candidate_ids": [
+        "VM-CAND-0279"
+      ],
+      "target_actual_uuids": [
+        "e2e525be-88ff-4a75-856b-ceb2779b55e9"
+      ],
+      "prototype_model": "Mercedes-Benz O 317",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0281",
+      "candidate_ids": [
+        "VM-CAND-0281"
+      ],
+      "target_actual_uuids": [
+        "4063ddc5-4d53-4f54-8bc7-86916343d05d"
+      ],
+      "prototype_model": "Mercedes-Benz O 317K",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0283",
+      "candidate_ids": [
+        "VM-CAND-0283"
+      ],
+      "target_actual_uuids": [
+        "4bb5d49c-cd7d-4bda-b029-759c620ba35e"
+      ],
+      "prototype_model": "GAZ-03-30",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0284",
+      "candidate_ids": [
+        "VM-CAND-0284"
+      ],
+      "target_actual_uuids": [
+        "eaf1c230-98d1-4284-8919-79bccdcd89f3"
+      ],
+      "prototype_model": "GAZ-03-33",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0285",
+      "candidate_ids": [
+        "VM-CAND-0285"
+      ],
+      "target_actual_uuids": [
+        "b6c342bd-90be-421b-b2df-a708eb93391b"
+      ],
+      "prototype_model": "GAZ-03-32",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0286",
+      "candidate_ids": [
+        "VM-CAND-0286"
+      ],
+      "target_actual_uuids": [
+        "df80c001-6ecc-4a12-a527-7b14f89118ff"
+      ],
+      "prototype_model": "GAZ-55",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0287",
+      "candidate_ids": [
+        "VM-CAND-0287"
+      ],
+      "target_actual_uuids": [
+        "9fe3d23e-4866-46d6-9b46-3f4b02a9249e"
+      ],
+      "prototype_model": "GZTM-56",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0290",
+      "candidate_ids": [
+        "VM-CAND-0290"
+      ],
+      "target_actual_uuids": [
+        "5aefedac-676c-4296-af3c-64141703f59b"
+      ],
+      "prototype_model": "Start",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0291",
+      "candidate_ids": [
+        "VM-CAND-0291"
+      ],
+      "target_actual_uuids": [
+        "5d3f35fb-3323-4708-91c9-51eeafa17839"
+      ],
+      "prototype_model": "Start",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0292",
+      "candidate_ids": [
+        "VM-CAND-0292"
+      ],
+      "target_actual_uuids": [
+        "74d034d7-cb51-4777-9540-f502f4176086"
+      ],
+      "prototype_model": "Start-Lux",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0294",
+      "candidate_ids": [
+        "VM-CAND-0294"
+      ],
+      "target_actual_uuids": [
+        "2ed74b0f-b9e1-4d83-a3a9-d15e98166f75"
+      ],
+      "prototype_model": "UAZ-457",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0295",
+      "candidate_ids": [
+        "VM-CAND-0295"
+      ],
+      "target_actual_uuids": [
+        "78435624-4774-4bda-a2a1-21e890dfa1f4"
+      ],
+      "prototype_model": "GAZ-19",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0296",
+      "candidate_ids": [
+        "VM-CAND-0296"
+      ],
+      "target_actual_uuids": [
+        "20b92435-21ad-490b-b069-c5155089f1c9"
+      ],
+      "prototype_model": "GAZ-19",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0297",
+      "candidate_ids": [
+        "VM-CAND-0297"
+      ],
+      "target_actual_uuids": [
+        "0838264a-509d-4bfa-8103-854841a5b86c"
+      ],
+      "prototype_model": "ANP-20 with TsRP-20",
+      "status": "PLANNING",
+      "reason": "No current illustrated source found by this bounded explicit family/name/prototype/alias prefilter. Not proof no possible asset exists.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0300",
+      "candidate_ids": [
+        "VM-CAND-0300"
+      ],
+      "target_actual_uuids": [
+        "0e0a5f81-ba60-42eb-b2df-9ca3f834ccf0"
+      ],
+      "prototype_model": "GAZ-11-73",
+      "status": "PLANNING",
+      "reason": "Actual ORUD sedan has projecting roof spotlight; ordinary11-73 source lacks this external equipment. Service markings also not promised.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0314",
+      "candidate_ids": [
+        "VM-CAND-0314"
+      ],
+      "target_actual_uuids": [
+        "7f4a850a-4711-462a-b937-18799c446755"
+      ],
+      "prototype_model": "RAF-977P",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    },
+    {
+      "group_id": "VECTOR-IMAGE-0321",
+      "candidate_ids": [
+        "VM-CAND-0321"
+      ],
+      "target_actual_uuids": [
+        "801d0bd9-f143-421c-a7be-425f6098a8c9"
+      ],
+      "prototype_model": "GAZ-93B",
+      "status": "PLANNING",
+      "reason": "Name/prototype/alias family candidate exists; exact visible body/equipment not adopted. This is not a positive visual approval.",
+      "new_generation_allowed": false
+    }
+  ],
+  "policy": "Initial conservative singletons; not a proven minimum, generator calls or new image authorization. Further future sharing needs actual body/equipment proof and root adoption.",
+  "generation_calls": 0
+}

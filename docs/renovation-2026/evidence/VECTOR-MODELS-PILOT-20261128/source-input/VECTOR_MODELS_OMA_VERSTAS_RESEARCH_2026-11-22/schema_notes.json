@@ -1,0 +1,28 @@
+{
+  "identifier_policy": {
+    "catalogue_code_raw": "Verbatim visual code from a named store listing, including non-ASCII lookalikes and case",
+    "catalogue_code_ascii_search_hint": "For matching/search ONLY; must not overwrite code_raw or be considered official SKU",
+    "manufacturer_article_verified": "Empty until verified manufacturer packaging/certifiable primary evidence",
+    "candidate_id": "Dataset-local investigation identifier, never production UUID",
+    "model_name_research": "Short normalized title; not proof of exact prototype or precise livery",
+    "research_status": "REVIEW = catalogue mention, HOLD = identity/format ambiguity or kit requiring separate policy",
+    "model_format": "READY_OR_UNVERIFIED vs CONVERSION vs KIT. READY_OR_UNVERIFIED does not prove factory finished stock",
+    "scope_review": "Subject to product-scope decision (Poland, Hungary, West, Ukraine, tram, armour, tractors)"
+  },
+  "identity_gates": [
+    "brand",
+    "manufacturer carton",
+    "model code",
+    "scale",
+    "body",
+    "variant/colour",
+    "service marks",
+    "factory provenance",
+    "rights-managed media"
+  ],
+  "safety": [
+    "NO DB mutation",
+    "NO image scraping/copying",
+    "No assumption that two model names are identical releases"
+  ]
+}

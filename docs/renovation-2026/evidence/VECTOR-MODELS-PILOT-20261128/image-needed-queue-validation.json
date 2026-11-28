@@ -1,0 +1,26 @@
+{
+  "schema": "VECTOR_IMAGE_QUEUE_ACTUAL_UUID_VALIDATION_V1",
+  "status": "PASS_LOCAL_ACTUAL236_COMPLEMENT_ONLY",
+  "counts": {
+    "cards": 236,
+    "adopted_bindings": 3,
+    "gaps": 233,
+    "planning_slots": 230,
+    "body_review_slots": 3
+  },
+  "actual_ledger_item_count": 236,
+  "actual_media_count_at_build": 0,
+  "pins": {
+    "existing-media-audit-final.json": "7461bdc158b2cafeaecd267a287ec3f834043d631b07c972103f2df7ba93ed09",
+    "approved-existing-image-plan.json": "c61a6b097a450b57a8eedae30f51dfe233c2fb7f8f205dbd7b2e432d384c98ca",
+    "existing-native-source-trace-final.json": "1eb5ded3bca0a6db80275ac6b658adda14e4c2e505a12e7431930512fc41fe19",
+    "image-needed-queue.csv": "71ca30bd2b606529284ce790b7ab9941ec892a0f39b6f8cc271c4f468321f0e8",
+    "future-image-group-mapping.json": "ae74eb4aec10961b75ffc78bb834102ff0c5ee8f95448d48a1ccde90272f8e59",
+    "sealed-final-fields.json": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+    "root-media-visual-adoptions.json": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df"
+  },
+  "gaps_exact_set": true,
+  "all233_unique_actual_UUIDs": true,
+  "public_media_completion_not_claimed": true,
+  "generation_calls": 0
+}

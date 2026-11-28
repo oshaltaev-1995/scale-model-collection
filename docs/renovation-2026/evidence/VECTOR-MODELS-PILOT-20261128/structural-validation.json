@@ -1,0 +1,69 @@
+{
+  "schema": "VECTOR_MODELS_INDEPENDENT_STRUCTURAL_VALIDATION_V1",
+  "status": "PASS_WITH_DOCUMENTED_RESEARCH_LIMITS",
+  "at_utc": "2026-11-28T03:33:10.973980+00:00",
+  "reader_sha256": "bb065b2b800a6d622c4026899c9d18e507b39c8d8face01bb8b06c0e69a928d6",
+  "archive_sha256": "9d34c7c813b0ad2b8f1d2ae1fc4dff8993a89d261cab13d088f312e4595adb5f",
+  "input_integrity_sha256": "aeb7a48be22e8d5bf1289086cb40f140f75a41b57fa1940a9d7ecfc2ec75b181",
+  "source_files": 25,
+  "manifest_entries_verified": 24,
+  "counts": {
+    "candidate_code_groups": 325,
+    "review": 275,
+    "hold": 50,
+    "observations": 330,
+    "kits": 4,
+    "conversions": 2,
+    "merchant_only_excluded": 4,
+    "crosslinks": 18,
+    "sources_total": 16,
+    "mch_pages_total": 9,
+    "mch_pages_with_transcribed_rows": 6,
+    "main_source_rows": 300,
+    "additional_observations": 30,
+    "candidate_observations": 326,
+    "merchant_observations": 4,
+    "XLSX_sheets": 11,
+    "XLSX_formulas": 0,
+    "nonASCII_code_rows": 22,
+    "ascii_search_hint_collisions": 0
+  },
+  "checks": 1096,
+  "checks_passed": 1096,
+  "failed_checks": [],
+  "warnings": [
+    {
+      "kind": "research_codes_not_factory_articles",
+      "detail": "325 code hypotheses are not325finished factory releases. Publicarticles/date/year/series remainNULL under current rootcontract."
+    },
+    {
+      "kind": "historical_incomplete_coverage",
+      "detail": "Historical300rows on1/3/4/5/6/8; page1searchsnippet only.2/7/9 unavailable. No current or lifetimecompleteness claim."
+    },
+    {
+      "kind": "literal_nonASCII_case_punctuation",
+      "detail": "Cyrillic Р/К, lowercasev, dots/underscores/slashes are preserved. ASCIIhint is search-only."
+    },
+    {
+      "kind": "merchant_rows_not_candidates",
+      "detail": "330observations include326candidate-observations+4merchant excluded rows; four kits remain subsetof50HOLD, notadditional cards."
+    },
+    {
+      "kind": "source_labels_not_independent_origins",
+      "detail": "Source_count counts registry IDs; MCHpages and MiniKolesopages are not independent factory origins."
+    },
+    {
+      "kind": "archival_standstill_superseded_scope_current",
+      "detail": "Current user/root production authorization supersedes historical readonlyphase. Factualgates retained; fourunassembledkitsremainHOLD. Foreign/tram/tractor/armour allowed afteractualevidence; no automatic scopeban."
+    }
+  ],
+  "original_validator_static_read_only": {
+    "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py",
+    "sha256": "4be48eae095ed69a3ed1421ed18a48fb29ae06b1d27f5cab64bf0eaa8ae4d7dd",
+    "observed_actions": "2143B top-level CSV/JSONL read/assert/print; JSONL onlylen check/nonemptyfirstfield, no OOXML or SHAmanifest check. Textread only, neverimported/executed."
+  },
+  "archive_source_code_executed": false,
+  "workbook_modified_or_recalculated": false,
+  "network_requests": 0,
+  "production_mutations": 0
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "VECTOR_ROOT_FUTURE_IMAGE_POLICY_V1",
+  "status": "ROOT_ADOPTED_CONSERVATIVE_SINGLETON_PLANNING",
+  "at_utc": "2026-11-28T04:53:17.664598+00:00",
+  "review_sha256": "bbb976eb2253bb58dfd696631bf3f533332fcd8a672700e80d7fca134870861d",
+  "counts": {
+    "gap_cards": 233,
+    "conservative_slots": 233,
+    "planning_slots": 230,
+    "body_review_slots": 3
+  },
+  "body_review_candidates": [
+    "VM-CAND-0079",
+    "VM-CAND-0181",
+    "VM-CAND-0211"
+  ],
+  "limits": [
+    "Ordinary paint differences may be waived; no current extra physical-body equivalence inferred.",
+    "Singleton slots are a conservative starting plan, not proven minimum originals or generator calls.",
+    "Only root-adopted3 current native illustrations may be reused now. No new generation."
+  ],
+  "new_generation_allowed": false,
+  "generation_calls": 0,
+  "production_mutations": false
+}

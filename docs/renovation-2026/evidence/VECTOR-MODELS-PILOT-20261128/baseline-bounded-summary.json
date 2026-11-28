@@ -1,0 +1,13 @@
+{
+  "original_baseline_sha256": "84a3881857e8b360d6c28b39fd70f9acb7bb085a2dd237265d62ef47140b9df7",
+  "items": 3392,
+  "primary_media_refs": 1362,
+  "known_makers": 27,
+  "generic_listing_count": 18,
+  "series": 14,
+  "brands": 50,
+  "scales": 1,
+  "started_at_utc": "2026-11-28T03:32:54.242991+00:00",
+  "completed_at_utc": "2026-11-28T03:33:15.104655+00:00",
+  "raw_global_census_omitted": true
+}

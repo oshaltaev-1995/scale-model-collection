@@ -1,0 +1,147 @@
+{
+  "schema": "VECTOR_THREE_APPROVED_EXISTING_IMAGE_PLAN_V1",
+  "status": "ACTUAL_TARGET_UUIDS_BOUND",
+  "target_candidates": [
+    "VM-CAND-0263",
+    "VM-CAND-0298",
+    "VM-CAND-0299"
+  ],
+  "unique_originals": 3,
+  "rows": [
+    {
+      "candidate_id": "VM-CAND-0263",
+      "source_item_id": "196250a0-92a0-49a5-bd1b-6fb62e7e2b2e",
+      "source_media_id": "d675b041-abdd-5baa-956b-89e2fe7af73c",
+      "source_original_sha256": "6dcbb1a048276351a24fb13790332083df280f6e605d0633148c9139b7f369bf",
+      "upload_path": {
+        "local_provenance_basename": "21-master-v1.png",
+        "original_path_string_sha256": "75273f6bfd175ff6410e84a6b1cd2a456db746d26258f4fa6b4174782e070e17",
+        "absolute_path_omitted": true
+      },
+      "byte_size": 968843,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "new_generation_allowed": false,
+      "target_actual_uuid": "741b2a29-abf7-4bad-8d39-36d41debd253",
+      "source_factual_photo": {
+        "path": "normal-source-facts-only/VM-CAND-0263-PHOTO01.native",
+        "sha256": "3688b68498dddb30ed6b5285e84a38539d8f97e8bddb14ffa06951811f749473",
+        "image_url": "https://ritmonexx.ru/images/cache/main/800x600/izh-2126-oda-hetchbek-zhyoltyy-9017.jpg?90476bfecb3354dc884f5eaa182b376e",
+        "status": 200,
+        "bytes": 24964,
+        "dimensions": [
+          800,
+          600
+        ],
+        "format": "JPEG",
+        "visual_classification": "PENDING_PERSONAL_REVIEW"
+      },
+      "limits": [
+        "Target black bumpers vs native painted yellow bumper/fine lower-intake depiction require root base-vehicle judgment; ordinary paint is waived, not arbitrary body kits.",
+        "Wheel finish/moulding, mirrors, tiny trim and exact miniature casting proportions are not promised.",
+        "Single first target angle only; unseen rear trim/equipment not independently compared."
+      ],
+      "root_adoption": {
+        "accepted": true,
+        "source_item_id": "196250a0-92a0-49a5-bd1b-6fb62e7e2b2e",
+        "source_media_id": "d675b041-abdd-5baa-956b-89e2fe7af73c",
+        "source_original_sha256": "6dcbb1a048276351a24fb13790332083df280f6e605d0633148c9139b7f369bf",
+        "root_FULL_target_and_native_viewed": true,
+        "reason": "Ordinary five-door Oda body/headlamps/grille/glazing coherent; bumperpaint/wheels/fine lowertrim acceptedbasevehicle, noextendedbodykitshown.",
+        "ordinary_colour_waiver": true,
+        "hidden_angles_not_independently_checked": true,
+        "no_source_photo_upload_or_generation": true
+      },
+      "initial_proposal_limits_preserved_chronologically": true
+    },
+    {
+      "candidate_id": "VM-CAND-0298",
+      "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+      "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+      "source_original_sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+      "upload_path": {
+        "local_provenance_basename": "NAP-GAZM1-black-AL34-exact.png",
+        "original_path_string_sha256": "0836514ff40cac6d67f962635e8f2b835a9848c32145ad93a53837f4b3907e3e",
+        "absolute_path_omitted": true
+      },
+      "byte_size": 1084842,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "new_generation_allowed": false,
+      "target_actual_uuid": "bff1ea8b-815d-4bc5-b737-2f5e7753c2d5",
+      "source_factual_photo": {
+        "path": "held50-research/VM-CAND-0298-RIT-01-PHOTO01.native",
+        "sha256": "e0f7fe2cb0559b2e9c009d7d1c42a54743ad5411e07930ad89198f990c06e87e",
+        "dimensions": [
+          640,
+          480
+        ]
+      },
+      "limits": [
+        "No hidden rear/interior/powertrain equivalence asserted from the single ordinary model angle.",
+        "Fine casting, wiper/mirror/bumper trim and tyre finish are not exact miniature replication."
+      ],
+      "root_adoption": {
+        "accepted": true,
+        "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+        "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+        "source_original_sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+        "root_FULL_target_and_native_viewed": true,
+        "reason": "Ordinary M1 four-door sedan/cab/glazing/fenders/tallverticalgrille compatible; finish/wheeldetail/miniaturecasting proportions notexactreplication.",
+        "ordinary_colour_waiver": true,
+        "hidden_angles_not_independently_checked": true,
+        "no_source_photo_upload_or_generation": true
+      },
+      "initial_proposal_limits_preserved_chronologically": true
+    },
+    {
+      "candidate_id": "VM-CAND-0299",
+      "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+      "source_original_sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+      "upload_path": {
+        "local_provenance_basename": "NAP-GAZ1173-black-AL19-exact.png",
+        "original_path_string_sha256": "3a01de33cc8a8dabe549d9aee9968d16a9640f26f08d252086c240a062670a19",
+        "absolute_path_omitted": true
+      },
+      "byte_size": 929511,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "new_generation_allowed": false,
+      "target_actual_uuid": "87293520-649d-4766-a735-c40b21ce6de9",
+      "source_factual_photo": {
+        "path": "held50-research/VM-CAND-0299-RIT-01-PHOTO01.native",
+        "sha256": "e393621b38108c8b4d76e8a665d7d59c53c73640353223512b3b812bbbf82db0",
+        "dimensions": [
+          640,
+          480
+        ]
+      },
+      "limits": [
+        "No hidden rear/interior/powertrain equivalence asserted from the single ordinary model angle.",
+        "Fine casting, wiper/mirror/bumper trim and tyre finish are not exact miniature replication.",
+        "Native has prominent bumper overriders; target ordinary miniature front bumper appears plain. Root must explicitly judge this minor trim before acceptance."
+      ],
+      "root_adoption": {
+        "accepted": true,
+        "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+        "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+        "source_original_sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+        "root_FULL_target_and_native_viewed": true,
+        "reason": "Extended11-73nose/horizontalgrille/fourdoorbody compatible; bumperoverriders/wheelfinish/smallhoodtrim allowedbasevehicle details; noORUDsearchlight representation.",
+        "ordinary_colour_waiver": true,
+        "hidden_angles_not_independently_checked": true,
+        "no_source_photo_upload_or_generation": true
+      },
+      "initial_proposal_limits_preserved_chronologically": true
+    }
+  ],
+  "root_visual_adoption_sha256": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df",
+  "native_trace_sha256": "1eb5ded3bca0a6db80275ac6b658adda14e4c2e505a12e7431930512fc41fe19",
+  "no_transforms": true,
+  "generation_calls": 0,
+  "production_mutations_by_builder": false
+}

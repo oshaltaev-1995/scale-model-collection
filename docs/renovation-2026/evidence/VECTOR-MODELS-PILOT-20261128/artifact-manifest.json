@@ -1,0 +1,650 @@
+{
+  "schema": "VECTOR_MODELS_BOUNDED_TEXT_MANIFEST_V1",
+  "status": "PASS_ACTUAL236_MEDIA3_GAPS233_COMPLETE",
+  "builder_sha256": "67fcf6e5024699fa5c438eb3e88a46b12a821083273f503c61be979a51d588b7",
+  "at_utc": "2026-11-28T04:55:20.787144+00:00",
+  "counts": {
+    "source_groups": 325,
+    "published_cards": 236,
+    "actual_media": 3,
+    "unique_originals": 3,
+    "gaps": 233,
+    "HOLD": 89,
+    "future_groups": 233,
+    "future_planning": 230,
+    "future_review_groups": 3,
+    "source_text_members": 23
+  },
+  "original_inputs_sha256": {
+    "append-ui-receipt.py": "0a181e6a564a3e5f8abcdecd0b238ebaf9ebb15231fc8f06c5a81c8bde0ba3c9",
+    "approved-existing-image-plan-initial.json": "eac903f6271a818682b20be036dcc83e3e79f813c68707723aa5ae10d8f786d2",
+    "approved-existing-image-plan.json": "c61a6b097a450b57a8eedae30f51dfe233c2fb7f8f205dbd7b2e432d384c98ca",
+    "build-curated-final.py": "67fcf6e5024699fa5c438eb3e88a46b12a821083273f503c61be979a51d588b7",
+    "build-existing-native-prefilter-v2.py": "6d4f1b8effee7c59a9cc4882597201210e06eb020787a3816b652abc9a727327",
+    "build-existing-native-prefilter.py": "2322ba8556a397ab0c3392acadf19bcabcc9b6ecdcd5905b445b35acbf7a4769",
+    "build-final-media-audit.py": "12f8407f79e5c698faa5f269a96e3e3caad767d5e6fbd9116b2de7fc1895e0a7",
+    "build-first-native-proposals.py": "263eb98336468514fa75a19f43c4929ae44217b4d41129b16c06f4c8ca58e1fe",
+    "build-m1-1173-proposals.py": "1199a3d14407565dcd199c05cafdd52b10c97a799230324ad4cdb7a2d38e7d6b",
+    "build-normal203-proposals.py": "f0f272cc8379566c4e7cef2e068b914a5a799b07199b2bca976ceb44773d290a",
+    "build-source325-and-report-drafts.py": "6052e64bc0f044ca545a6e06989109adc9b1123d6795c4eb4e96e78c25bca0e8",
+    "build_held50_recommendations.py": "2c2cde9dcad4ff89f56c0a9cf9eb307529f32adc98ae65f112ca0a32dceab7a4",
+    "capture-adapter-independent-review.json": "12571edaeb6efc806c35a4736422aac841b8c1914bb4494f727abe9f204bcfc7",
+    "capture-normal-matched-products.py": "c247a48552929a7c58db54b856f76dbe34fb5091bd511dd2cb7dfa5a8e287a39",
+    "capture-observed-current-index.py": "918d0062c311d1ad0fc4fae24767e8004c0b9f1b834ad3a52d60ff751230da47",
+    "capture-shared-provided-sources.py": "a6fd89e574e83a03877624b584a3c15a11874e6362952f600e99df5638c06f20",
+    "capture_and_verify_public.py": "6b1106d83941d846bb44c281c3d8d049be4afcc207aafe311f112cd4c73f41a5",
+    "capture_held_observed_products.py": "1ef1f1034c349def34c2ede6578e01dc17975e8e28929682c810ee89a19747e4",
+    "capture_public_preflight.py": "96b00aae67ad459cd26c28cef4d4df3b569c3d9eca98dedcb1e1c8abedbbe62a",
+    "crosslinks18-finite-review.json": "5182a4bb095a4bd589204526ebd007808eb3e54c56715d680be11ca6efa4b293",
+    "curator-independent-static-peer-review.json": "0a1ea2d8aa0509c6b00c1d715536b038ca1e3bf47db5ecb44fc90970788af5d9",
+    "existing-media-audit-final.json": "7461bdc158b2cafeaecd267a287ec3f834043d631b07c972103f2df7ba93ed09",
+    "existing-media-audit-initial.json": "74ab080cdf630f79fd1f6e80c4fd7ee72cb93e9e3b7c3deffe4d73d34091ef43",
+    "existing-native-source-trace-final.json": "1eb5ded3bca0a6db80275ac6b658adda14e4c2e505a12e7431930512fc41fe19",
+    "existing-native-source-trace-part01.json": "ead2edcb665409290357a982544c23ac51382b2e33e2bd1ffb99fa8f4f6f78ae",
+    "existing-native-source-trace-part02-oda.json": "43b32d93d9d06f71dfe694789d4b657b89109c0456ff1b76f910e3d171aae392",
+    "existing-native-source-trace-part03-m1-1173.json": "96ee9a6fc3f9ac56ae9bea09ef0c2865c9ef437282c7594c3522abf975a9aca1",
+    "final236-source-peer-review.json": "7340f9ad1ddacef39a80bef432d5ceb8dfeb81ef3a8c87e89c426b82c57769c8",
+    "future-image-group-mapping.json": "ae74eb4aec10961b75ffc78bb834102ff0c5ee8f95448d48a1ccde90272f8e59",
+    "future-image-policy-adoption.json": "7e84eb7c4097cfa0eb66b5b37c47181b68fa302dc9cb6ab3de23a79ee42a8870",
+    "held33-field-review-proposal-v2.json": "42691eff1f1472dba153dbbeac9f81ebdce958f59711283df64ffba4cef21628",
+    "held33-field-review-proposal-v3.json": "d68bbdc03105bd38ae2fdc6ba5499275a5b7f7b5c893dd070f7d3cb0fbf7da38",
+    "held33-field-review-proposal.json": "be4067bdee209265f62ca30577005458210c643b84579e3a079c3417b6db3d20",
+    "held50-final-factual-review-v2.json": "25002192b65571122042850e17d059d63304a8d062e91d12045a5b2f55c7a95d",
+    "held50-final-factual-review-v3.json": "93dfd35b0992eaacb4f990d40a2a48bba138acde7b5405e1e51a1c24c89496df",
+    "held50-final-factual-review.json": "946db8f104197eadd90414042d3aac1623b2999de2dd9d8dbe521ca21026e0af",
+    "held50-source-work-partitions.json": "1788e93cd2e533418af0c78fcbf9c0c0b86701e2a7356ea365f1f810214bceb4",
+    "image-needed-queue-validation.json": "880ecc5883e9828528e72a7339ba4ba18371b27ac49eb42912d92617df8b8774",
+    "image-needed-queue.csv": "71ca30bd2b606529284ce790b7ab9941ec892a0f39b6f8cc271c4f468321f0e8",
+    "independent_structural_reader.py": "bb065b2b800a6d622c4026899c9d18e507b39c8d8face01bb8b06c0e69a928d6",
+    "input-integrity.json": "aeb7a48be22e8d5bf1289086cb40f140f75a41b57fa1940a9d7ecfc2ec75b181",
+    "logo-actual-owner-activation.json": "026f894d8b8532ba25bbee909a9e23d7100f4e92e96933667a144e201cf42af4",
+    "logo-actual-public-ru-en.json": "5799238a0a1ce0304083d3f4fb667e9f692395ee90da0b0c8ed8ca5e6d40fa02",
+    "logo-target-preflight.json": "53462b55d0ed1324a6f5112009efa85db8b69914b85e7900e63e336c093afe68",
+    "manufacturer-plan.json": "43f093145c1016954a942380b4037391cd506fcd5d6a20769371edf2f6f549d7",
+    "media-actual-owner-receipts.json": "a03275dae1129d6d7bd838ed69f63cf155f88046b8f8f3066efc77aada841993",
+    "media-body-proposal-oda-part02.json": "36759a98d094995e843b837c3505a6e6ad1b1833340d5564cd5c1417c3601f32",
+    "media-body-proposals-part01.json": "c3a25e3dc1672323101340a2b18b5e6103e3059a0d62f8257723435c94914810",
+    "media-body-proposals-part03-m1-1173.json": "8c6ecdf0945d8881c52b5e29c5c9bcce0c6753eacc388cc70cc8d355afb9527b",
+    "normal157-bread-van-collision-review.json": "4a3879160010ca2a8cedc65d739487c3b29486d2dd2ada8c7cfa27ceb6926bb2",
+    "normal203-and-held33-independent-peer-review.json": "6ead26cd4cb0abad3da808cdf1deefe487480f87de9cceb847db2e99a1ca1875",
+    "normal203-field-review-proposal.json": "494e696e873016672216299bd1258a66d4232417472dd96eea966a2eeb3f33b2",
+    "normal275-final-factual-review.json": "cdf9c19e69f07be0e155523ac5e605d09e49e65d535416e02d7cfaf74e8c7e78",
+    "normal9-root-review-current-body-proposal.json": "95f48b703b134802b64f04d50e46f9e009dccbdf43e5816641d71b838c4a43e3",
+    "own-logos-and-names-preflight.json": "8c682d2f5dc09624857ff7415837fa1c5a672ada970c7a09b8bb05600f5faad2",
+    "owner-final-readback.json": "e2dc06b7983aef9d9baec9d69449dc74616bbc96bef26ccc3d4e49c2e09a5549",
+    "owner-target-preflight.json": "4c93aa9d8af5f5c61d34b8e0c70851131cc19779ed6c84711d248aa700a29cad",
+    "potential-existing-donor-index-v2.json": "71abfab53903fae77e8691b0bd1384c3352b5e721db9b603a2e12f906c03759c",
+    "potential-existing-donor-index.json": "704b96693d054d3d39f91c71f54cde4ae5e905c5e9575ea100d3d3ac01b96db3",
+    "preflight-own-logo.py": "e3dbcd98478fda1e24e6946b5d317ec93121f6993a7aa7129b4c64e6d50ac962",
+    "preflight-public-catalogue.json": "84a3881857e8b360d6c28b39fd70f9acb7bb085a2dd237265d62ef47140b9df7",
+    "preflight-summary.json": "2b56e87ea9151f3b81d38c67b824ce9aad1533a6607347e17d9c7be0c99c939a",
+    "recover-normal-single-image-layout.py": "53928997e3060144ed2806a7d0805c7c07464e804298caffd6a02db3db0192b5",
+    "root-final-source-disposition.json": "6f1bc8b19d5a1faaea49a603b0f43c772385cff2ea4c4d07f4a3237663836bdb",
+    "root-first4-media-physical-review.json": "1425826c8ccfa90fe14b6433775450f36d2f2d23f003e7dd1429719d88796e2e",
+    "root-held-special-physical-adoptions.json": "630d6b4f075773f894daca9eca678ef19d635649c612569a8024d26d65ba9dc0",
+    "root-media-visual-adoptions.json": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df",
+    "root-normal9-physical-adoptions-final.json": "d7d680988079ead4a7a6127ea8b5949e39e800d0f59bb45f7b0d3738cb77ebff",
+    "root-normal9-physical-adoptions-initial.json": "3cc59de82e10484270922cd93da87270bbad889a136de594db2cf4dd9e742d13",
+    "root-seal-fields.py": "3667a1e03d7a8fd39ad4a7af029c221a78d1b7250429a5d52262793280a32af8",
+    "root-ui-compact236.json": "3200cc219c3ea96f0b486af04760bd0c53ab9c6e30d4c4c2ed5386db0df807e5",
+    "root-work-contract.json": "5fc4b485f505d913837abdfd9e6fc7c305a8e891d3d7c86fe0d3ada9d054803a",
+    "sealed-final-fields.json": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+    "source-agent-final-image-queue-review.json": "bbb976eb2253bb58dfd696631bf3f533332fcd8a672700e80d7fca134870861d",
+    "source-key-and-header-schema.json": "747be1a59a8307c1357575c6f1f7dcc8e9e47352c934b435c2c042aa4fc24640",
+    "source325-and-report-drafts-local-verification.json": "af10d505a67cccc15ac4d6e55a0cb31636a1217ac06a197253c7af77e0d1d93d",
+    "source325-and-report-drafts-validation.json": "717e0252f568645b8b431a12ed72a3c8d4a0f2ff3c7f19001d4d94e193e267b8",
+    "source325-and-six-drafts-independent-review.json": "99b0703ed0b0b81cff49b2fe4cd60ad38e6787dc740f4944868537577ea820b5",
+    "source325-final-factual-review.json": "7cd2a90a4fadf87a24ee3ccdcd95ba9ae4d3bcd6aa9dbd303299bd255151168a",
+    "structural-raw-snapshot.json": "eed6e09d2bf5de7511a13c2ccf408d824e77a2e708a2db3b99ff094303ed0eda",
+    "structural-validation.json": "ad59ae367259b8ad2299da963a752c803612101261491a4eeeb4caba0b45cc55",
+    "test_final_guards_offline.py": "46a4f4e2ea35a674b5d60a89bf19a5f48f17f600f5471a659a6343c2331cafac",
+    "test_initial_pure_guards_offline.py": "6eaca4a74fe0cdd2a54bfb217a00a5c1517c6f078c90fa383f4c031334adf26f",
+    "verifier-initial-pure-offline-guards.json": "bf19a8f936f4f4282de395d755202304f667cfb9944a132e80dd3f8a6184c167",
+    "verify_public_result.py": "547ec6fa56443edf9232c636d01dc416fa486976e6dded35e03a12d14db874aa",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md": "72f7d72be1c039a19f45781acc55e1a8daa8e7b95221c4623211536ad7be63df",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md": "b703cba40f60696b94d7278382546b671ac63294b80504179d99e467f7639d01",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt": "b5c1de655b4b0a485cf17964a6c59b2621348f823c42015866930847b8df28aa",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md": "330a3daaa179dc21fff7e8988fa5baf2dc742986b416b87f627e07e921aa0a56",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py": "4be48eae095ed69a3ed1421ed18a48fb29ae06b1d27f5cab64bf0eaa8ae4d7dd",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md": "2369f69e5c14f1473134357303c812a660b7a62edb63fd086edaefa5afd189bf",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "29f93dce0468c022a76c935a3a9cd429da0c6e8522e9c9a6fc235effe13d42ef",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_main.txt": "53b6c84829a357392b977abe2edff8f8b33125cc2a7582c16b7cdedd1753331c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_secondary.txt": "325a05252b4618987d6ff6108722272911cc3b0bf5b8b381743023aba9ce9fdd",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json": "46a40f5144ba816c21645c19b28f61a3b5721a17f830247e56af5bce6eee4e0f",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv": "082ea343e7a5297e0af569ebb5c6911fd24b8c64ebb1a0d32c6770c9e6522f10",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json": "706beddcff2e1d94ad407ad0a805e50bc5acaec501c560ab3234927ad5ca9e4d",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.csv": "828d28da0e9cc1ad365b679da193cc3518b0607d41432c19950aca1d6afca889",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.jsonl": "651d6d7290f265ded4602525f12c4cddc155f815582499712c07ca703a1b9b30",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_catalogue_page_coverage.csv": "a819545adfa55070513af22afd39b00e5a678351c2d02d764f53687277324402",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_code_variant_crosslinks.csv": "e3aae31ed973037c777c2e0d25acf5bd439228994b31453b08e816b031ba55ad",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_conversions_separate.csv": "8145b3552c0148540cdfb2a7ced01642ac2fafe389f839851ec66dbb32172e6a",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_cross_brand_reconciliation.csv": "56c18cf3a8817374ac7000af470d9b881d2a45b7efda79608129b5b48dc2841c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_candidates.csv": "788238ae2a3f99e556c30a2170ab7876c333d057ecfad89d7f434ecb2ac4ede6",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_queue.csv": "57470ea549639a626c33b1b1bf522ceccb39ce6bf38f8e4cfa80e1d13f263228",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_kits_separate.csv": "cc822a32f6cef285070ef56c9014af08e5f9f8f160657b29c3c951ec433f100c",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_merchant_identifiers.csv": "bd7436eede8d574d16e74fc7a7f3222773782dc3b501ae4fad572a15c47071cb",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.csv": "879163e15b2fe601249516d755027fbec43c23c4bab2e1166a7a61c99f5c929b",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.jsonl": "8ac4c7d854d58e15b650cc7ac0d981f01e51b956f2c840fbecb54eec5fb52f4a",
+    "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_review_candidates.csv": "7a39683fe5283d6e1fcb482633993042aba84f269c02ecc74c9e892ea9800297",
+    "production-mutation-ledger.json": "c56bbf739bf6c9637bd2b6da83f3d7654dcc09a84c0dd6d434c09b40b0e4706c",
+    "production-mutation-ledger-frozen.json": "051e37e28b8285de22c3af406df2fd1a9f411ccb3a65d3d374ccebe3737e8371",
+    "final-public-verification-actual.json": "7731c82b49fcb0c087b1bf276a7dc247ae8148a8805b916ec73c83480d167780",
+    "verifier-offline-guards.json": "e1ac5c4cf6b6a349a2c0e7840f117daa73bc8c96d3197211e60ce2624706facd"
+  },
+  "derived_session_redactions": [],
+  "not_standalone_replay_kit": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/.gitattributes",
+      "bytes": 78,
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "role": "Preserve source/runtime bytes; generated CSV LF"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/README.md",
+      "bytes": 964,
+      "sha256": "b1f78543d27ef381ed7e6f2ce278601057755d7af2cb002524dd321d6dc1c428",
+      "role": "Scope and replay limits"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/approved-existing-image-plan.json",
+      "bytes": 7196,
+      "sha256": "eb1b52a7cffc2df1cf732eb6b426cf5fd53bdf3a7813a12e2077d7ee0c6147b8",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "approved-existing-image-plan.json",
+      "original_input_sha256": "c61a6b097a450b57a8eedae30f51dfe233c2fb7f8f205dbd7b2e432d384c98ca"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/baseline-bounded-summary.json",
+      "bytes": 399,
+      "sha256": "0ab92baa9ab5586fb5d888c20545e88875cde709ff4633c1b1712e1c3a6bac15",
+      "role": "Actual baseline hash/counts without unrelated global rows"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/capture-adapter-independent-review.json",
+      "bytes": 2398,
+      "sha256": "12571edaeb6efc806c35a4736422aac841b8c1914bb4494f727abe9f204bcfc7",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "capture-adapter-independent-review.json",
+      "original_input_sha256": "12571edaeb6efc806c35a4736422aac841b8c1914bb4494f727abe9f204bcfc7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/capture_and_verify_public.py",
+      "bytes": 12567,
+      "sha256": "6b1106d83941d846bb44c281c3d8d049be4afcc207aafe311f112cd4c73f41a5",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "6b1106d83941d846bb44c281c3d8d049be4afcc207aafe311f112cd4c73f41a5"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/existing-media-audit-final.public.json",
+      "bytes": 134432,
+      "sha256": "96f953ecad6c04719aab35145acd71e153b67e7634edfc560c1daa4c98d3c083",
+      "role": "Finite325 disposition and media reasons; large factual metadata retained separately",
+      "original_input": "existing-media-audit-final.json",
+      "original_input_sha256": "7461bdc158b2cafeaecd267a287ec3f834043d631b07c972103f2df7ba93ed09"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/final-public-verification-summary.json",
+      "bytes": 110993,
+      "sha256": "26796b0758705aa5018a16e0c62ab9eb228a7bc7c07626462a1eca390e3514f6",
+      "role": "Actual public/runtime/frozen/Owner/decoded body proof coupling"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/future-image-group-mapping.json",
+      "bytes": 106178,
+      "sha256": "ae74eb4aec10961b75ffc78bb834102ff0c5ee8f95448d48a1ccde90272f8e59",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "future-image-group-mapping.json",
+      "original_input_sha256": "ae74eb4aec10961b75ffc78bb834102ff0c5ee8f95448d48a1ccde90272f8e59"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/future-image-policy-adoption.json",
+      "bytes": 880,
+      "sha256": "7e84eb7c4097cfa0eb66b5b37c47181b68fa302dc9cb6ab3de23a79ee42a8870",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "future-image-policy-adoption.json",
+      "original_input_sha256": "7e84eb7c4097cfa0eb66b5b37c47181b68fa302dc9cb6ab3de23a79ee42a8870"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/image-needed-queue-validation.json",
+      "bytes": 1217,
+      "sha256": "880ecc5883e9828528e72a7339ba4ba18371b27ac49eb42912d92617df8b8774",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "image-needed-queue-validation.json",
+      "original_input_sha256": "880ecc5883e9828528e72a7339ba4ba18371b27ac49eb42912d92617df8b8774"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/image-needed-queue.csv",
+      "bytes": 66026,
+      "sha256": "71ca30bd2b606529284ce790b7ab9941ec892a0f39b6f8cc271c4f468321f0e8",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "71ca30bd2b606529284ce790b7ab9941ec892a0f39b6f8cc271c4f468321f0e8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/input-integrity.json",
+      "bytes": 5574,
+      "sha256": "aeb7a48be22e8d5bf1289086cb40f140f75a41b57fa1940a9d7ecfc2ec75b181",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "aeb7a48be22e8d5bf1289086cb40f140f75a41b57fa1940a9d7ecfc2ec75b181"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/logo-actual-owner-activation.json",
+      "bytes": 1397,
+      "sha256": "026f894d8b8532ba25bbee909a9e23d7100f4e92e96933667a144e201cf42af4",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "026f894d8b8532ba25bbee909a9e23d7100f4e92e96933667a144e201cf42af4"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/logo-actual-public-ru-en.json",
+      "bytes": 3945,
+      "sha256": "5799238a0a1ce0304083d3f4fb667e9f692395ee90da0b0c8ed8ca5e6d40fa02",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "5799238a0a1ce0304083d3f4fb667e9f692395ee90da0b0c8ed8ca5e6d40fa02"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/manufacturer-plan.json",
+      "bytes": 801,
+      "sha256": "43f093145c1016954a942380b4037391cd506fcd5d6a20769371edf2f6f549d7",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "43f093145c1016954a942380b4037391cd506fcd5d6a20769371edf2f6f549d7"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/native-lineage-bounded-summary.json",
+      "bytes": 3463,
+      "sha256": "5a646e2257e1f68db30b7a9ae370a9eef2fbfd257c41505c7701d06169d9d32f",
+      "role": "Exact retained original identity summaries; literal proof hashes"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/own-logos-and-names-preflight.json",
+      "bytes": 4860,
+      "sha256": "b228878621eb42770b95847a7f1f3fd5196f3bc70726216f2f7af18c3a01241f",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "8c682d2f5dc09624857ff7415837fa1c5a672ada970c7a09b8bb05600f5faad2"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/owner-final-readback.json",
+      "bytes": 25841,
+      "sha256": "e2dc06b7983aef9d9baec9d69449dc74616bbc96bef26ccc3d4e49c2e09a5549",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "e2dc06b7983aef9d9baec9d69449dc74616bbc96bef26ccc3d4e49c2e09a5549"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/owner-target-preflight.json",
+      "bytes": 330,
+      "sha256": "4c93aa9d8af5f5c61d34b8e0c70851131cc19779ed6c84711d248aa700a29cad",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "owner-target-preflight.json",
+      "original_input_sha256": "4c93aa9d8af5f5c61d34b8e0c70851131cc19779ed6c84711d248aa700a29cad"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/production-mutation-ledger-summary.json",
+      "bytes": 73000,
+      "sha256": "86c8c760e8f053310d82542f8ad3a3d4d94c145282e49792aa2ad38cf1002b0a",
+      "role": "Actual COMPLETE236/3 closeout and publication chronology"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/root-final-source-disposition.json",
+      "bytes": 97225,
+      "sha256": "6f1bc8b19d5a1faaea49a603b0f43c772385cff2ea4c4d07f4a3237663836bdb",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "6f1bc8b19d5a1faaea49a603b0f43c772385cff2ea4c4d07f4a3237663836bdb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/root-held-special-physical-adoptions.json",
+      "bytes": 1588,
+      "sha256": "630d6b4f075773f894daca9eca678ef19d635649c612569a8024d26d65ba9dc0",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "root-held-special-physical-adoptions.json",
+      "original_input_sha256": "630d6b4f075773f894daca9eca678ef19d635649c612569a8024d26d65ba9dc0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/root-media-visual-adoptions.json",
+      "bytes": 2473,
+      "sha256": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "b8c886b0598af7fb652a3132e1669cb4342731bc65363dfe4ee761a09ca4e0df"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/root-normal9-physical-adoptions-final.json",
+      "bytes": 8827,
+      "sha256": "d7d680988079ead4a7a6127ea8b5949e39e800d0f59bb45f7b0d3738cb77ebff",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "root-normal9-physical-adoptions-final.json",
+      "original_input_sha256": "d7d680988079ead4a7a6127ea8b5949e39e800d0f59bb45f7b0d3738cb77ebff"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/sealed-final-fields.json",
+      "bytes": 270724,
+      "sha256": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "78c93e9dd0b45d3fb8b15809b6188634ef3d03abd48c9c425ab341cac9dbf90e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/selected236-factual-source-evidence.json",
+      "bytes": 1096536,
+      "sha256": "3f2c5c56b2460ef2a5082e6c19013f8a29cdc41c5b163e7d9af43dbf25aeff4c",
+      "role": "Per-card physical/identity/product/photo hash metadata; no HTML or foreign pixels",
+      "original_input": "source325-final-factual-review.json",
+      "original_input_sha256": "7cd2a90a4fadf87a24ee3ccdcd95ba9ae4d3bcd6aa9dbd303299bd255151168a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-agent-final-image-queue-review.json",
+      "bytes": 2887,
+      "sha256": "bbb976eb2253bb58dfd696631bf3f533332fcd8a672700e80d7fca134870861d",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "source-agent-final-image-queue-review.json",
+      "original_input_sha256": "bbb976eb2253bb58dfd696631bf3f533332fcd8a672700e80d7fca134870861d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "bytes": 4803,
+      "sha256": "72f7d72be1c039a19f45781acc55e1a8daa8e7b95221c4623211536ad7be63df",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "original_input_sha256": "72f7d72be1c039a19f45781acc55e1a8daa8e7b95221c4623211536ad7be63df"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "bytes": 4205,
+      "sha256": "b703cba40f60696b94d7278382546b671ac63294b80504179d99e467f7639d01",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "original_input_sha256": "b703cba40f60696b94d7278382546b671ac63294b80504179d99e467f7639d01"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "bytes": 2208,
+      "sha256": "b5c1de655b4b0a485cf17964a6c59b2621348f823c42015866930847b8df28aa",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "original_input_sha256": "b5c1de655b4b0a485cf17964a6c59b2621348f823c42015866930847b8df28aa"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1692,
+      "sha256": "330a3daaa179dc21fff7e8988fa5baf2dc742986b416b87f627e07e921aa0a56",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "330a3daaa179dc21fff7e8988fa5baf2dc742986b416b87f627e07e921aa0a56"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "bytes": 751,
+      "sha256": "2369f69e5c14f1473134357303c812a660b7a62edb63fd086edaefa5afd189bf",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "original_input_sha256": "2369f69e5c14f1473134357303c812a660b7a62edb63fd086edaefa5afd189bf"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_main.txt",
+      "bytes": 17152,
+      "sha256": "53b6c84829a357392b977abe2edff8f8b33125cc2a7582c16b7cdedd1753331c",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_main.txt",
+      "original_input_sha256": "53b6c84829a357392b977abe2edff8f8b33125cc2a7582c16b7cdedd1753331c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_secondary.txt",
+      "bytes": 4750,
+      "sha256": "325a05252b4618987d6ff6108722272911cc3b0bf5b8b381743023aba9ce9fdd",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_secondary.txt",
+      "original_input_sha256": "325a05252b4618987d6ff6108722272911cc3b0bf5b8b381743023aba9ce9fdd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "bytes": 1276,
+      "sha256": "46a40f5144ba816c21645c19b28f61a3b5721a17f830247e56af5bce6eee4e0f",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "original_input_sha256": "46a40f5144ba816c21645c19b28f61a3b5721a17f830247e56af5bce6eee4e0f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "bytes": 2999,
+      "sha256": "082ea343e7a5297e0af569ebb5c6911fd24b8c64ebb1a0d32c6770c9e6522f10",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "original_input_sha256": "082ea343e7a5297e0af569ebb5c6911fd24b8c64ebb1a0d32c6770c9e6522f10"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "bytes": 836,
+      "sha256": "706beddcff2e1d94ad407ad0a805e50bc5acaec501c560ab3234927ad5ca9e4d",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "original_input_sha256": "706beddcff2e1d94ad407ad0a805e50bc5acaec501c560ab3234927ad5ca9e4d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.csv",
+      "bytes": 117644,
+      "sha256": "828d28da0e9cc1ad365b679da193cc3518b0607d41432c19950aca1d6afca889",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.csv",
+      "original_input_sha256": "828d28da0e9cc1ad365b679da193cc3518b0607d41432c19950aca1d6afca889"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.jsonl",
+      "bytes": 289388,
+      "sha256": "651d6d7290f265ded4602525f12c4cddc155f815582499712c07ca703a1b9b30",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.jsonl",
+      "original_input_sha256": "651d6d7290f265ded4602525f12c4cddc155f815582499712c07ca703a1b9b30"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_catalogue_page_coverage.csv",
+      "bytes": 916,
+      "sha256": "a819545adfa55070513af22afd39b00e5a678351c2d02d764f53687277324402",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_catalogue_page_coverage.csv",
+      "original_input_sha256": "a819545adfa55070513af22afd39b00e5a678351c2d02d764f53687277324402"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_code_variant_crosslinks.csv",
+      "bytes": 2534,
+      "sha256": "e3aae31ed973037c777c2e0d25acf5bd439228994b31453b08e816b031ba55ad",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_code_variant_crosslinks.csv",
+      "original_input_sha256": "e3aae31ed973037c777c2e0d25acf5bd439228994b31453b08e816b031ba55ad"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_conversions_separate.csv",
+      "bytes": 1386,
+      "sha256": "8145b3552c0148540cdfb2a7ced01642ac2fafe389f839851ec66dbb32172e6a",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_conversions_separate.csv",
+      "original_input_sha256": "8145b3552c0148540cdfb2a7ced01642ac2fafe389f839851ec66dbb32172e6a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_cross_brand_reconciliation.csv",
+      "bytes": 1667,
+      "sha256": "56c18cf3a8817374ac7000af470d9b881d2a45b7efda79608129b5b48dc2841c",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_cross_brand_reconciliation.csv",
+      "original_input_sha256": "56c18cf3a8817374ac7000af470d9b881d2a45b7efda79608129b5b48dc2841c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_candidates.csv",
+      "bytes": 22402,
+      "sha256": "788238ae2a3f99e556c30a2170ab7876c333d057ecfad89d7f434ecb2ac4ede6",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_candidates.csv",
+      "original_input_sha256": "788238ae2a3f99e556c30a2170ab7876c333d057ecfad89d7f434ecb2ac4ede6"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_queue.csv",
+      "bytes": 17738,
+      "sha256": "57470ea549639a626c33b1b1bf522ceccb39ce6bf38f8e4cfa80e1d13f263228",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_queue.csv",
+      "original_input_sha256": "57470ea549639a626c33b1b1bf522ceccb39ce6bf38f8e4cfa80e1d13f263228"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_kits_separate.csv",
+      "bytes": 2951,
+      "sha256": "cc822a32f6cef285070ef56c9014af08e5f9f8f160657b29c3c951ec433f100c",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_kits_separate.csv",
+      "original_input_sha256": "cc822a32f6cef285070ef56c9014af08e5f9f8f160657b29c3c951ec433f100c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_merchant_identifiers.csv",
+      "bytes": 828,
+      "sha256": "bd7436eede8d574d16e74fc7a7f3222773782dc3b501ae4fad572a15c47071cb",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_merchant_identifiers.csv",
+      "original_input_sha256": "bd7436eede8d574d16e74fc7a7f3222773782dc3b501ae4fad572a15c47071cb"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.csv",
+      "bytes": 90073,
+      "sha256": "879163e15b2fe601249516d755027fbec43c23c4bab2e1166a7a61c99f5c929b",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.csv",
+      "original_input_sha256": "879163e15b2fe601249516d755027fbec43c23c4bab2e1166a7a61c99f5c929b"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.jsonl",
+      "bytes": 185423,
+      "sha256": "8ac4c7d854d58e15b650cc7ac0d981f01e51b956f2c840fbecb54eec5fb52f4a",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.jsonl",
+      "original_input_sha256": "8ac4c7d854d58e15b650cc7ac0d981f01e51b956f2c840fbecb54eec5fb52f4a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_review_candidates.csv",
+      "bytes": 95642,
+      "sha256": "7a39683fe5283d6e1fcb482633993042aba84f269c02ecc74c9e892ea9800297",
+      "role": "Text derivative; raw SHA retained; session values redacted only if present",
+      "original_input": "research-input/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_review_candidates.csv",
+      "original_input_sha256": "7a39683fe5283d6e1fcb482633993042aba84f269c02ecc74c9e892ea9800297"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/REPORT.md",
+      "bytes": 8200,
+      "sha256": "c8a385a30190d9de5acea846eb84191e9b13a02ec8e777b831726ad59db9cdaa",
+      "role": "Actual sixth source report"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/vector_media_readiness.csv",
+      "bytes": 44316,
+      "sha256": "9e96a0ab6977d5d0252ac07fa04b53fc59129942200dbe6e4dfa48c080756240",
+      "role": "Actual public-verified report derivative; draft SHA retained",
+      "original_input": "report-proposal/vector_media_readiness.csv",
+      "original_input_sha256": "d0e319c857fb3fb0a1fb3e13a496800b391fb03b854f01fb90affc4a6b0fc367"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/vector_oma_reconciliation.csv",
+      "bytes": 163932,
+      "sha256": "17fef13b2e2db5b0bcb91d214d2d1ac5975e0b755457c6a42372c3dcf5002683",
+      "role": "Actual public-verified report derivative; draft SHA retained",
+      "original_input": "report-proposal/vector_oma_reconciliation.csv",
+      "original_input_sha256": "d6bb9510408858a0da4c759596a844e100a8f8dc48b4d6e8fa86bb23e7b22357"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/vector_scope_decisions_needed.md",
+      "bytes": 1805,
+      "sha256": "238214618b136caf86567c16f54bf729066449ed5371bbe2bc649cc9d1c3af98",
+      "role": "Actual final source report derivative; draft SHA retained",
+      "original_input": "report-proposal/vector_scope_decisions_needed.md",
+      "original_input_sha256": "cd564296585a4cd249b3a9bbc07a4b01a655e830903a3bc3fb3aeec052f53168"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/vector_sources_unavailable.md",
+      "bytes": 2789,
+      "sha256": "0f567e0489572ff44276b0189fe87ef649f8b6f99a4dfcdf5b58321b32aeb2fc",
+      "role": "Actual final source report derivative; draft SHA retained",
+      "original_input": "report-proposal/vector_sources_unavailable.md",
+      "original_input_sha256": "0f567e0489572ff44276b0189fe87ef649f8b6f99a4dfcdf5b58321b32aeb2fc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/vector_variants_and_collisions.csv",
+      "bytes": 7275,
+      "sha256": "66b5cda83a5a0425d09d155e7f6f7af8b208fd791f5e280099f6ac42635a3d60",
+      "role": "Actual public-verified report derivative; draft SHA retained",
+      "original_input": "report-proposal/vector_variants_and_collisions.csv",
+      "original_input_sha256": "64ab4738b6a7296d19a41aff8888f50e35d32ab9abe592702455291cfb33b3ae"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/structural-validation.json",
+      "bytes": 2943,
+      "sha256": "ad59ae367259b8ad2299da963a752c803612101261491a4eeeb4caba0b45cc55",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "ad59ae367259b8ad2299da963a752c803612101261491a4eeeb4caba0b45cc55"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/test_final_guards_offline.py",
+      "bytes": 25065,
+      "sha256": "46a4f4e2ea35a674b5d60a89bf19a5f48f17f600f5471a659a6343c2331cafac",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "46a4f4e2ea35a674b5d60a89bf19a5f48f17f600f5471a659a6343c2331cafac"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/verification-helpers/aist-verify_public_result.py",
+      "bytes": 52663,
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "role": "Exact imported public transport/image helper; original ignored inputs still needed"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/verifier-offline-guards.json",
+      "bytes": 7509,
+      "sha256": "e1ac5c4cf6b6a349a2c0e7840f117daa73bc8c96d3197211e60ce2624706facd",
+      "role": "Curated JSON metadata; provenance paths summarized; original SHA retained",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "e1ac5c4cf6b6a349a2c0e7840f117daa73bc8c96d3197211e60ce2624706facd"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/verify_public_result.py",
+      "bytes": 19801,
+      "sha256": "547ec6fa56443edf9232c636d01dc416fa486976e6dded35e03a12d14db874aa",
+      "role": "Exact final reviewed runtime/test code",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "547ec6fa56443edf9232c636d01dc416fa486976e6dded35e03a12d14db874aa"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-VECTOR-MODELS-PRODUCTION-IMPORT.md",
+      "bytes": 8238,
+      "sha256": "fdaef780b6631950772452cfbc95eeb568789534edf4a3f69f70017d4f9e6766",
+      "role": "Actual final main report"
+    }
+  ],
+  "post_build_editorial_corrections": {
+    "original_builder_manifest_sha256": "b7882d8ee8aa03e4b44fc447d4825f4be50562463e5fd2696e43a997a2cf25a6",
+    "original_builder_sha256": "67fcf6e5024699fa5c438eb3e88a46b12a821083273f503c61be979a51d588b7",
+    "at_utc": "2026-11-28T04:56:44.086390+00:00",
+    "reason": "Report/README typography only, no verification or data changes; one builder execution preserved.",
+    "changes": [
+      {
+        "path": "docs/renovation-2026/reports/2026-11-28-VECTOR-MODELS-PRODUCTION-IMPORT.md",
+        "original_sha256": "f70993a42435b7c2a4805f15af52b46276f510c529865193cf4bb5315fee28a2",
+        "derived_sha256": "fdaef780b6631950772452cfbc95eeb568789534edf4a3f69f70017d4f9e6766",
+        "reason": "Whitespace and normal model nomenclature; all counts, hashes, scope and limitations unchanged."
+      },
+      {
+        "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/source-reconciliation/REPORT.md",
+        "original_sha256": "6c88760e80ec4f8ddedb60da8404f59db73d4a1f5080454de099564cacd90f0c",
+        "derived_sha256": "c8a385a30190d9de5acea846eb84191e9b13a02ec8e777b831726ad59db9cdaa",
+        "reason": "Whitespace and normal model nomenclature; all counts, hashes, scope and limitations unchanged."
+      },
+      {
+        "path": "docs/renovation-2026/evidence/VECTOR-MODELS-PILOT-20261128/README.md",
+        "original_sha256": "e12286e6e7d9deb10577f48b51a37e9c35c37a6cd76a0bba4da031aee5bef03f",
+        "derived_sha256": "b1f78543d27ef381ed7e6f2ce278601057755d7af2cb002524dd321d6dc1c428",
+        "reason": "Whitespace/readability only; same scope and replay limitations."
+      }
+    ]
+  }
+}

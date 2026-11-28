@@ -1,0 +1,44 @@
+{
+  "schema": "VECTOR_FULL_STATIC_PEER_REVIEW_V1",
+  "status": "PASS_UNBOUND_FRAMEWORK_ADAPTER_AND_OFFLINE_GUARDS",
+  "at_utc": "2026-11-28T04:35:03.558266+00:00",
+  "input_sha256": {
+    "verify_public_result.py": "547ec6fa56443edf9232c636d01dc416fa486976e6dded35e03a12d14db874aa",
+    "capture_and_verify_public.py": "6b1106d83941d846bb44c281c3d8d049be4afcc207aafe311f112cd4c73f41a5",
+    "test_final_guards_offline.py": "46a4f4e2ea35a674b5d60a89bf19a5f48f17f600f5471a659a6343c2331cafac"
+  },
+  "reviewed_guard_receipt": {
+    "path": "verifier-offline-guards.json",
+    "sha256": "35769f9ce6670e0f6afb271dc75ff0f29bceafbd6f3a8360e2acc7a6f5de7a26",
+    "tests_passed": 34,
+    "actual_final_inputs_bound": false
+  },
+  "read_scope": {
+    "entire_framework_adapter_test_read": true,
+    "AST_parsed_three": true,
+    "independent_NET_executed": false,
+    "independent_offline_test_rerun": false
+  },
+  "coverage_review": [
+    "Literal325sourcepartition/236sealed19fieldcards/89HOLD; exactpinnedproposalreconstruction.",
+    "FrozenpublisheduniqueUUIDscope and independentlyrecomputedOwner19sortedUUIDvector.",
+    "Old3392RUENstablefields/timestamps/media; generic18listingseparatefrom27knowndirectmakers;14oldseries+lookups.",
+    "ZeroorNcompleteexactmedia/currentbaseline/sourceoriginalSHA/rootvisualadoption;literalraw/Owner/eventproofs andemptyRFC6901rootpointer.",
+    "Exactretained1536x1024opaquePNG,noEXIF/XMP,before/endbyteandproofrehash;noWebPupconversion.",
+    "Freshgallery exactmediaID/dim/contentkind/granularity; actualWebP960x640/1536x1024decoder; colourwaiverdoesnotwaiveequipment.",
+    "LogoRUENexpectedbody and actualOwneroriginal/operationhistory;bothlocalesallnewdetails.",
+    "Finalcode/ledger/allinputpinsstablebeforePASSwrite;25nestedoriginals;noauth/APIwrites/generation.",
+    "Default34guards explicitlyactualsource/syntheticpublicOwnerUUIDtransport0/N1,notactualNET."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "JITgalleryrefreshreceipts initiallyomittedfromtop-levelcount",
+      "initial_adapter_sha256": "f35701d0104f9fa6843263ac7b3dc5f18f85231639c2c239d97d0c05d0da5bbb",
+      "resolution": "Currentmainthreadextendsreceiptsoncewithnestedgrant_refresh_receipts;fullmockassertsallJSONfetchcallsminusimagesexactlyequalreceipts."
+    }
+  ],
+  "blockers": [],
+  "production_mutations": 0,
+  "network_requests": 0,
+  "actual_public_PASS_claim": false
+}

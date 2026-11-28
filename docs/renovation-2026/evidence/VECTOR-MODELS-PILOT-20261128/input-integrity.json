@@ -1,0 +1,137 @@
+{
+  "status": "PASS_SAFE_ARCHIVE_INTAKE_CRC_READ",
+  "at_utc": "2026-11-28T03:30:13.801953+00:00",
+  "source_archive": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+  "archive_bytes": 145225,
+  "archive_sha256": "9d34c7c813b0ad2b8f1d2ae1fc4dff8993a89d261cab13d088f312e4595adb5f",
+  "members": [
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "bytes": 4803,
+      "sha256": "72f7d72be1c039a19f45781acc55e1a8daa8e7b95221c4623211536ad7be63df"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "bytes": 4205,
+      "sha256": "b703cba40f60696b94d7278382546b671ac63294b80504179d99e467f7639d01"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "bytes": 2208,
+      "sha256": "b5c1de655b4b0a485cf17964a6c59b2621348f823c42015866930847b8df28aa"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1692,
+      "sha256": "330a3daaa179dc21fff7e8988fa5baf2dc742986b416b87f627e07e921aa0a56"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py",
+      "bytes": 2143,
+      "sha256": "4be48eae095ed69a3ed1421ed18a48fb29ae06b1d27f5cab64bf0eaa8ae4d7dd"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "bytes": 751,
+      "sha256": "2369f69e5c14f1473134357303c812a660b7a62edb63fd086edaefa5afd189bf"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx",
+      "bytes": 65936,
+      "sha256": "29f93dce0468c022a76c935a3a9cd429da0c6e8522e9c9a6fc235effe13d42ef"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_main.txt",
+      "bytes": 17152,
+      "sha256": "53b6c84829a357392b977abe2edff8f8b33125cc2a7582c16b7cdedd1753331c"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/research_transcription_secondary.txt",
+      "bytes": 4750,
+      "sha256": "325a05252b4618987d6ff6108722272911cc3b0bf5b8b381743023aba9ce9fdd"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "bytes": 1276,
+      "sha256": "46a40f5144ba816c21645c19b28f61a3b5721a17f830247e56af5bce6eee4e0f"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "bytes": 2999,
+      "sha256": "082ea343e7a5297e0af569ebb5c6911fd24b8c64ebb1a0d32c6770c9e6522f10"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "bytes": 836,
+      "sha256": "706beddcff2e1d94ad407ad0a805e50bc5acaec501c560ab3234927ad5ca9e4d"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.csv",
+      "bytes": 117644,
+      "sha256": "828d28da0e9cc1ad365b679da193cc3518b0607d41432c19950aca1d6afca889"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_candidates.jsonl",
+      "bytes": 289388,
+      "sha256": "651d6d7290f265ded4602525f12c4cddc155f815582499712c07ca703a1b9b30"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_catalogue_page_coverage.csv",
+      "bytes": 916,
+      "sha256": "a819545adfa55070513af22afd39b00e5a678351c2d02d764f53687277324402"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_code_variant_crosslinks.csv",
+      "bytes": 2534,
+      "sha256": "e3aae31ed973037c777c2e0d25acf5bd439228994b31453b08e816b031ba55ad"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_conversions_separate.csv",
+      "bytes": 1386,
+      "sha256": "8145b3552c0148540cdfb2a7ced01642ac2fafe389f839851ec66dbb32172e6a"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_cross_brand_reconciliation.csv",
+      "bytes": 1667,
+      "sha256": "56c18cf3a8817374ac7000af470d9b881d2a45b7efda79608129b5b48dc2841c"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_candidates.csv",
+      "bytes": 22402,
+      "sha256": "788238ae2a3f99e556c30a2170ab7876c333d057ecfad89d7f434ecb2ac4ede6"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_hold_queue.csv",
+      "bytes": 17738,
+      "sha256": "57470ea549639a626c33b1b1bf522ceccb39ce6bf38f8e4cfa80e1d13f263228"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_kits_separate.csv",
+      "bytes": 2951,
+      "sha256": "cc822a32f6cef285070ef56c9014af08e5f9f8f160657b29c3c951ec433f100c"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_merchant_identifiers.csv",
+      "bytes": 828,
+      "sha256": "bd7436eede8d574d16e74fc7a7f3222773782dc3b501ae4fad572a15c47071cb"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.csv",
+      "bytes": 90073,
+      "sha256": "879163e15b2fe601249516d755027fbec43c23c4bab2e1166a7a61c99f5c929b"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_observations.jsonl",
+      "bytes": 185423,
+      "sha256": "8ac4c7d854d58e15b650cc7ac0d981f01e51b956f2c840fbecb54eec5fb52f4a"
+    },
+    {
+      "path": "VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/vector_review_candidates.csv",
+      "bytes": 95642,
+      "sha256": "7a39683fe5283d6e1fcb482633993042aba84f269c02ecc74c9e892ea9800297"
+    }
+  ],
+  "source_code_executed": false,
+  "production_mutations": false,
+  "stage": "research_input_not_production_authority"
+}

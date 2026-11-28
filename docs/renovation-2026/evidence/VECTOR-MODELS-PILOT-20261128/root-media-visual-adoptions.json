@@ -1,0 +1,46 @@
+{
+  "status": "ROOT_FINAL_THREE_PHYSICAL_ADOPTIONS",
+  "at_utc": "2026-11-28T04:27:29.089803+00:00",
+  "input_sha256": {
+    "media-body-proposal-oda-part02.json": "36759a98d094995e843b837c3505a6e6ad1b1833340d5564cd5c1417c3601f32",
+    "media-body-proposals-part03-m1-1173.json": "8c6ecdf0945d8881c52b5e29c5c9bcce0c6753eacc388cc70cc8d355afb9527b"
+  },
+  "adoptions": {
+    "VM-CAND-0263": {
+      "accepted": true,
+      "source_item_id": "196250a0-92a0-49a5-bd1b-6fb62e7e2b2e",
+      "source_media_id": "d675b041-abdd-5baa-956b-89e2fe7af73c",
+      "source_original_sha256": "6dcbb1a048276351a24fb13790332083df280f6e605d0633148c9139b7f369bf",
+      "root_FULL_target_and_native_viewed": true,
+      "reason": "Ordinary five-door Oda body/headlamps/grille/glazing coherent; bumperpaint/wheels/fine lowertrim acceptedbasevehicle, noextendedbodykitshown.",
+      "ordinary_colour_waiver": true,
+      "hidden_angles_not_independently_checked": true,
+      "no_source_photo_upload_or_generation": true
+    },
+    "VM-CAND-0298": {
+      "accepted": true,
+      "source_item_id": "b8dc70ea-171a-4a1d-8fe8-2a7d390f9112",
+      "source_media_id": "e1923d02-a85f-5c43-9ea6-4e3ae51a188b",
+      "source_original_sha256": "a891d2c0350acbaefc3b31f58c07a1665354548262e9b3fffe21e01231bcfb20",
+      "root_FULL_target_and_native_viewed": true,
+      "reason": "Ordinary M1 four-door sedan/cab/glazing/fenders/tallverticalgrille compatible; finish/wheeldetail/miniaturecasting proportions notexactreplication.",
+      "ordinary_colour_waiver": true,
+      "hidden_angles_not_independently_checked": true,
+      "no_source_photo_upload_or_generation": true
+    },
+    "VM-CAND-0299": {
+      "accepted": true,
+      "source_item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "source_media_id": "e6111a0a-311a-52e2-a2f4-42b76a0b78ee",
+      "source_original_sha256": "af296327eee35d09a550b3fd83615c2f28ac2f1afdb7e4a1d9083e9a89b1ac12",
+      "root_FULL_target_and_native_viewed": true,
+      "reason": "Extended11-73nose/horizontalgrille/fourdoorbody compatible; bumperoverriders/wheelfinish/smallhoodtrim allowedbasevehicle details; noORUDsearchlight representation.",
+      "ordinary_colour_waiver": true,
+      "hidden_angles_not_independently_checked": true,
+      "no_source_photo_upload_or_generation": true
+    }
+  },
+  "first_three_deferred_review_sha256": "1425826c8ccfa90fe14b6433775450f36d2f2d23f003e7dd1429719d88796e2e",
+  "generation_calls": 0,
+  "production_writes": 0
+}

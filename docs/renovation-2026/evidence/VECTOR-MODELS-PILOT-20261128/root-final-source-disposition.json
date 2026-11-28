@@ -1,0 +1,1565 @@
+{
+  "schema": "VECTOR_MODELS_ROOT_SOURCE_DISPOSITION_V1",
+  "status": "ROOT_FINAL_325_SOURCES_236_CREATE_89_HOLD_NO_ALIASES",
+  "source_rows": 325,
+  "approved_candidate_ids": [
+    "VM-CAND-0012",
+    "VM-CAND-0014",
+    "VM-CAND-0015",
+    "VM-CAND-0016",
+    "VM-CAND-0017",
+    "VM-CAND-0018",
+    "VM-CAND-0019",
+    "VM-CAND-0020",
+    "VM-CAND-0021",
+    "VM-CAND-0022",
+    "VM-CAND-0023",
+    "VM-CAND-0025",
+    "VM-CAND-0027",
+    "VM-CAND-0029",
+    "VM-CAND-0032",
+    "VM-CAND-0033",
+    "VM-CAND-0034",
+    "VM-CAND-0038",
+    "VM-CAND-0040",
+    "VM-CAND-0042",
+    "VM-CAND-0043",
+    "VM-CAND-0044",
+    "VM-CAND-0045",
+    "VM-CAND-0046",
+    "VM-CAND-0047",
+    "VM-CAND-0048",
+    "VM-CAND-0049",
+    "VM-CAND-0050",
+    "VM-CAND-0054",
+    "VM-CAND-0056",
+    "VM-CAND-0058",
+    "VM-CAND-0059",
+    "VM-CAND-0060",
+    "VM-CAND-0061",
+    "VM-CAND-0062",
+    "VM-CAND-0064",
+    "VM-CAND-0065",
+    "VM-CAND-0066",
+    "VM-CAND-0067",
+    "VM-CAND-0068",
+    "VM-CAND-0069",
+    "VM-CAND-0070",
+    "VM-CAND-0073",
+    "VM-CAND-0074",
+    "VM-CAND-0075",
+    "VM-CAND-0076",
+    "VM-CAND-0078",
+    "VM-CAND-0079",
+    "VM-CAND-0080",
+    "VM-CAND-0081",
+    "VM-CAND-0082",
+    "VM-CAND-0083",
+    "VM-CAND-0084",
+    "VM-CAND-0085",
+    "VM-CAND-0087",
+    "VM-CAND-0088",
+    "VM-CAND-0089",
+    "VM-CAND-0090",
+    "VM-CAND-0091",
+    "VM-CAND-0092",
+    "VM-CAND-0094",
+    "VM-CAND-0095",
+    "VM-CAND-0096",
+    "VM-CAND-0097",
+    "VM-CAND-0098",
+    "VM-CAND-0099",
+    "VM-CAND-0100",
+    "VM-CAND-0101",
+    "VM-CAND-0102",
+    "VM-CAND-0103",
+    "VM-CAND-0105",
+    "VM-CAND-0106",
+    "VM-CAND-0107",
+    "VM-CAND-0108",
+    "VM-CAND-0109",
+    "VM-CAND-0110",
+    "VM-CAND-0111",
+    "VM-CAND-0112",
+    "VM-CAND-0113",
+    "VM-CAND-0114",
+    "VM-CAND-0115",
+    "VM-CAND-0116",
+    "VM-CAND-0117",
+    "VM-CAND-0118",
+    "VM-CAND-0119",
+    "VM-CAND-0120",
+    "VM-CAND-0121",
+    "VM-CAND-0122",
+    "VM-CAND-0123",
+    "VM-CAND-0124",
+    "VM-CAND-0125",
+    "VM-CAND-0126",
+    "VM-CAND-0127",
+    "VM-CAND-0128",
+    "VM-CAND-0129",
+    "VM-CAND-0130",
+    "VM-CAND-0131",
+    "VM-CAND-0132",
+    "VM-CAND-0133",
+    "VM-CAND-0135",
+    "VM-CAND-0136",
+    "VM-CAND-0137",
+    "VM-CAND-0138",
+    "VM-CAND-0139",
+    "VM-CAND-0140",
+    "VM-CAND-0141",
+    "VM-CAND-0142",
+    "VM-CAND-0143",
+    "VM-CAND-0144",
+    "VM-CAND-0145",
+    "VM-CAND-0147",
+    "VM-CAND-0148",
+    "VM-CAND-0149",
+    "VM-CAND-0150",
+    "VM-CAND-0151",
+    "VM-CAND-0152",
+    "VM-CAND-0153",
+    "VM-CAND-0154",
+    "VM-CAND-0155",
+    "VM-CAND-0156",
+    "VM-CAND-0157",
+    "VM-CAND-0158",
+    "VM-CAND-0159",
+    "VM-CAND-0160",
+    "VM-CAND-0162",
+    "VM-CAND-0163",
+    "VM-CAND-0164",
+    "VM-CAND-0165",
+    "VM-CAND-0167",
+    "VM-CAND-0168",
+    "VM-CAND-0169",
+    "VM-CAND-0171",
+    "VM-CAND-0172",
+    "VM-CAND-0173",
+    "VM-CAND-0176",
+    "VM-CAND-0177",
+    "VM-CAND-0178",
+    "VM-CAND-0179",
+    "VM-CAND-0180",
+    "VM-CAND-0181",
+    "VM-CAND-0182",
+    "VM-CAND-0183",
+    "VM-CAND-0184",
+    "VM-CAND-0185",
+    "VM-CAND-0186",
+    "VM-CAND-0187",
+    "VM-CAND-0188",
+    "VM-CAND-0189",
+    "VM-CAND-0190",
+    "VM-CAND-0191",
+    "VM-CAND-0193",
+    "VM-CAND-0194",
+    "VM-CAND-0195",
+    "VM-CAND-0196",
+    "VM-CAND-0197",
+    "VM-CAND-0198",
+    "VM-CAND-0199",
+    "VM-CAND-0200",
+    "VM-CAND-0201",
+    "VM-CAND-0202",
+    "VM-CAND-0203",
+    "VM-CAND-0204",
+    "VM-CAND-0205",
+    "VM-CAND-0207",
+    "VM-CAND-0208",
+    "VM-CAND-0209",
+    "VM-CAND-0210",
+    "VM-CAND-0211",
+    "VM-CAND-0212",
+    "VM-CAND-0213",
+    "VM-CAND-0214",
+    "VM-CAND-0215",
+    "VM-CAND-0216",
+    "VM-CAND-0217",
+    "VM-CAND-0218",
+    "VM-CAND-0219",
+    "VM-CAND-0220",
+    "VM-CAND-0221",
+    "VM-CAND-0222",
+    "VM-CAND-0223",
+    "VM-CAND-0224",
+    "VM-CAND-0225",
+    "VM-CAND-0226",
+    "VM-CAND-0227",
+    "VM-CAND-0228",
+    "VM-CAND-0229",
+    "VM-CAND-0230",
+    "VM-CAND-0231",
+    "VM-CAND-0232",
+    "VM-CAND-0233",
+    "VM-CAND-0234",
+    "VM-CAND-0235",
+    "VM-CAND-0236",
+    "VM-CAND-0237",
+    "VM-CAND-0251",
+    "VM-CAND-0252",
+    "VM-CAND-0253",
+    "VM-CAND-0254",
+    "VM-CAND-0255",
+    "VM-CAND-0256",
+    "VM-CAND-0260",
+    "VM-CAND-0261",
+    "VM-CAND-0263",
+    "VM-CAND-0264",
+    "VM-CAND-0265",
+    "VM-CAND-0266",
+    "VM-CAND-0267",
+    "VM-CAND-0268",
+    "VM-CAND-0269",
+    "VM-CAND-0271",
+    "VM-CAND-0272",
+    "VM-CAND-0273",
+    "VM-CAND-0274",
+    "VM-CAND-0275",
+    "VM-CAND-0276",
+    "VM-CAND-0277",
+    "VM-CAND-0278",
+    "VM-CAND-0279",
+    "VM-CAND-0281",
+    "VM-CAND-0283",
+    "VM-CAND-0284",
+    "VM-CAND-0285",
+    "VM-CAND-0286",
+    "VM-CAND-0287",
+    "VM-CAND-0290",
+    "VM-CAND-0291",
+    "VM-CAND-0292",
+    "VM-CAND-0294",
+    "VM-CAND-0295",
+    "VM-CAND-0296",
+    "VM-CAND-0297",
+    "VM-CAND-0298",
+    "VM-CAND-0299",
+    "VM-CAND-0300",
+    "VM-CAND-0314",
+    "VM-CAND-0321"
+  ],
+  "hold_source_ids": [
+    "VM-CAND-0001",
+    "VM-CAND-0002",
+    "VM-CAND-0003",
+    "VM-CAND-0004",
+    "VM-CAND-0005",
+    "VM-CAND-0006",
+    "VM-CAND-0007",
+    "VM-CAND-0008",
+    "VM-CAND-0009",
+    "VM-CAND-0010",
+    "VM-CAND-0011",
+    "VM-CAND-0013",
+    "VM-CAND-0024",
+    "VM-CAND-0026",
+    "VM-CAND-0028",
+    "VM-CAND-0030",
+    "VM-CAND-0031",
+    "VM-CAND-0035",
+    "VM-CAND-0036",
+    "VM-CAND-0037",
+    "VM-CAND-0039",
+    "VM-CAND-0041",
+    "VM-CAND-0051",
+    "VM-CAND-0052",
+    "VM-CAND-0053",
+    "VM-CAND-0055",
+    "VM-CAND-0057",
+    "VM-CAND-0063",
+    "VM-CAND-0071",
+    "VM-CAND-0072",
+    "VM-CAND-0077",
+    "VM-CAND-0086",
+    "VM-CAND-0093",
+    "VM-CAND-0104",
+    "VM-CAND-0134",
+    "VM-CAND-0146",
+    "VM-CAND-0161",
+    "VM-CAND-0166",
+    "VM-CAND-0170",
+    "VM-CAND-0174",
+    "VM-CAND-0175",
+    "VM-CAND-0192",
+    "VM-CAND-0206",
+    "VM-CAND-0238",
+    "VM-CAND-0239",
+    "VM-CAND-0240",
+    "VM-CAND-0241",
+    "VM-CAND-0242",
+    "VM-CAND-0243",
+    "VM-CAND-0244",
+    "VM-CAND-0245",
+    "VM-CAND-0246",
+    "VM-CAND-0247",
+    "VM-CAND-0248",
+    "VM-CAND-0249",
+    "VM-CAND-0250",
+    "VM-CAND-0257",
+    "VM-CAND-0258",
+    "VM-CAND-0259",
+    "VM-CAND-0262",
+    "VM-CAND-0270",
+    "VM-CAND-0280",
+    "VM-CAND-0282",
+    "VM-CAND-0288",
+    "VM-CAND-0289",
+    "VM-CAND-0293",
+    "VM-CAND-0301",
+    "VM-CAND-0302",
+    "VM-CAND-0303",
+    "VM-CAND-0304",
+    "VM-CAND-0305",
+    "VM-CAND-0306",
+    "VM-CAND-0307",
+    "VM-CAND-0308",
+    "VM-CAND-0309",
+    "VM-CAND-0310",
+    "VM-CAND-0311",
+    "VM-CAND-0312",
+    "VM-CAND-0313",
+    "VM-CAND-0315",
+    "VM-CAND-0316",
+    "VM-CAND-0317",
+    "VM-CAND-0318",
+    "VM-CAND-0319",
+    "VM-CAND-0320",
+    "VM-CAND-0322",
+    "VM-CAND-0323",
+    "VM-CAND-0324",
+    "VM-CAND-0325"
+  ],
+  "no_new_card_source_ids": [
+    "VM-CAND-0001",
+    "VM-CAND-0002",
+    "VM-CAND-0003",
+    "VM-CAND-0004",
+    "VM-CAND-0005",
+    "VM-CAND-0006",
+    "VM-CAND-0007",
+    "VM-CAND-0008",
+    "VM-CAND-0009",
+    "VM-CAND-0010",
+    "VM-CAND-0011",
+    "VM-CAND-0013",
+    "VM-CAND-0024",
+    "VM-CAND-0026",
+    "VM-CAND-0028",
+    "VM-CAND-0030",
+    "VM-CAND-0031",
+    "VM-CAND-0035",
+    "VM-CAND-0036",
+    "VM-CAND-0037",
+    "VM-CAND-0039",
+    "VM-CAND-0041",
+    "VM-CAND-0051",
+    "VM-CAND-0052",
+    "VM-CAND-0053",
+    "VM-CAND-0055",
+    "VM-CAND-0057",
+    "VM-CAND-0063",
+    "VM-CAND-0071",
+    "VM-CAND-0072",
+    "VM-CAND-0077",
+    "VM-CAND-0086",
+    "VM-CAND-0093",
+    "VM-CAND-0104",
+    "VM-CAND-0134",
+    "VM-CAND-0146",
+    "VM-CAND-0161",
+    "VM-CAND-0166",
+    "VM-CAND-0170",
+    "VM-CAND-0174",
+    "VM-CAND-0175",
+    "VM-CAND-0192",
+    "VM-CAND-0206",
+    "VM-CAND-0238",
+    "VM-CAND-0239",
+    "VM-CAND-0240",
+    "VM-CAND-0241",
+    "VM-CAND-0242",
+    "VM-CAND-0243",
+    "VM-CAND-0244",
+    "VM-CAND-0245",
+    "VM-CAND-0246",
+    "VM-CAND-0247",
+    "VM-CAND-0248",
+    "VM-CAND-0249",
+    "VM-CAND-0250",
+    "VM-CAND-0257",
+    "VM-CAND-0258",
+    "VM-CAND-0259",
+    "VM-CAND-0262",
+    "VM-CAND-0270",
+    "VM-CAND-0280",
+    "VM-CAND-0282",
+    "VM-CAND-0288",
+    "VM-CAND-0289",
+    "VM-CAND-0293",
+    "VM-CAND-0301",
+    "VM-CAND-0302",
+    "VM-CAND-0303",
+    "VM-CAND-0304",
+    "VM-CAND-0305",
+    "VM-CAND-0306",
+    "VM-CAND-0307",
+    "VM-CAND-0308",
+    "VM-CAND-0309",
+    "VM-CAND-0310",
+    "VM-CAND-0311",
+    "VM-CAND-0312",
+    "VM-CAND-0313",
+    "VM-CAND-0315",
+    "VM-CAND-0316",
+    "VM-CAND-0317",
+    "VM-CAND-0318",
+    "VM-CAND-0319",
+    "VM-CAND-0320",
+    "VM-CAND-0322",
+    "VM-CAND-0323",
+    "VM-CAND-0324",
+    "VM-CAND-0325"
+  ],
+  "actual_HOLD_count": 89,
+  "source_to_cards": {
+    "VM-CAND-0001": [],
+    "VM-CAND-0002": [],
+    "VM-CAND-0003": [],
+    "VM-CAND-0004": [],
+    "VM-CAND-0005": [],
+    "VM-CAND-0006": [],
+    "VM-CAND-0007": [],
+    "VM-CAND-0008": [],
+    "VM-CAND-0009": [],
+    "VM-CAND-0010": [],
+    "VM-CAND-0011": [],
+    "VM-CAND-0012": [
+      "VM-CAND-0012"
+    ],
+    "VM-CAND-0013": [],
+    "VM-CAND-0014": [
+      "VM-CAND-0014"
+    ],
+    "VM-CAND-0015": [
+      "VM-CAND-0015"
+    ],
+    "VM-CAND-0016": [
+      "VM-CAND-0016"
+    ],
+    "VM-CAND-0017": [
+      "VM-CAND-0017"
+    ],
+    "VM-CAND-0018": [
+      "VM-CAND-0018"
+    ],
+    "VM-CAND-0019": [
+      "VM-CAND-0019"
+    ],
+    "VM-CAND-0020": [
+      "VM-CAND-0020"
+    ],
+    "VM-CAND-0021": [
+      "VM-CAND-0021"
+    ],
+    "VM-CAND-0022": [
+      "VM-CAND-0022"
+    ],
+    "VM-CAND-0023": [
+      "VM-CAND-0023"
+    ],
+    "VM-CAND-0024": [],
+    "VM-CAND-0025": [
+      "VM-CAND-0025"
+    ],
+    "VM-CAND-0026": [],
+    "VM-CAND-0027": [
+      "VM-CAND-0027"
+    ],
+    "VM-CAND-0028": [],
+    "VM-CAND-0029": [
+      "VM-CAND-0029"
+    ],
+    "VM-CAND-0030": [],
+    "VM-CAND-0031": [],
+    "VM-CAND-0032": [
+      "VM-CAND-0032"
+    ],
+    "VM-CAND-0033": [
+      "VM-CAND-0033"
+    ],
+    "VM-CAND-0034": [
+      "VM-CAND-0034"
+    ],
+    "VM-CAND-0035": [],
+    "VM-CAND-0036": [],
+    "VM-CAND-0037": [],
+    "VM-CAND-0038": [
+      "VM-CAND-0038"
+    ],
+    "VM-CAND-0039": [],
+    "VM-CAND-0040": [
+      "VM-CAND-0040"
+    ],
+    "VM-CAND-0041": [],
+    "VM-CAND-0042": [
+      "VM-CAND-0042"
+    ],
+    "VM-CAND-0043": [
+      "VM-CAND-0043"
+    ],
+    "VM-CAND-0044": [
+      "VM-CAND-0044"
+    ],
+    "VM-CAND-0045": [
+      "VM-CAND-0045"
+    ],
+    "VM-CAND-0046": [
+      "VM-CAND-0046"
+    ],
+    "VM-CAND-0047": [
+      "VM-CAND-0047"
+    ],
+    "VM-CAND-0048": [
+      "VM-CAND-0048"
+    ],
+    "VM-CAND-0049": [
+      "VM-CAND-0049"
+    ],
+    "VM-CAND-0050": [
+      "VM-CAND-0050"
+    ],
+    "VM-CAND-0051": [],
+    "VM-CAND-0052": [],
+    "VM-CAND-0053": [],
+    "VM-CAND-0054": [
+      "VM-CAND-0054"
+    ],
+    "VM-CAND-0055": [],
+    "VM-CAND-0056": [
+      "VM-CAND-0056"
+    ],
+    "VM-CAND-0057": [],
+    "VM-CAND-0058": [
+      "VM-CAND-0058"
+    ],
+    "VM-CAND-0059": [
+      "VM-CAND-0059"
+    ],
+    "VM-CAND-0060": [
+      "VM-CAND-0060"
+    ],
+    "VM-CAND-0061": [
+      "VM-CAND-0061"
+    ],
+    "VM-CAND-0062": [
+      "VM-CAND-0062"
+    ],
+    "VM-CAND-0063": [],
+    "VM-CAND-0064": [
+      "VM-CAND-0064"
+    ],
+    "VM-CAND-0065": [
+      "VM-CAND-0065"
+    ],
+    "VM-CAND-0066": [
+      "VM-CAND-0066"
+    ],
+    "VM-CAND-0067": [
+      "VM-CAND-0067"
+    ],
+    "VM-CAND-0068": [
+      "VM-CAND-0068"
+    ],
+    "VM-CAND-0069": [
+      "VM-CAND-0069"
+    ],
+    "VM-CAND-0070": [
+      "VM-CAND-0070"
+    ],
+    "VM-CAND-0071": [],
+    "VM-CAND-0072": [],
+    "VM-CAND-0073": [
+      "VM-CAND-0073"
+    ],
+    "VM-CAND-0074": [
+      "VM-CAND-0074"
+    ],
+    "VM-CAND-0075": [
+      "VM-CAND-0075"
+    ],
+    "VM-CAND-0076": [
+      "VM-CAND-0076"
+    ],
+    "VM-CAND-0077": [],
+    "VM-CAND-0078": [
+      "VM-CAND-0078"
+    ],
+    "VM-CAND-0079": [
+      "VM-CAND-0079"
+    ],
+    "VM-CAND-0080": [
+      "VM-CAND-0080"
+    ],
+    "VM-CAND-0081": [
+      "VM-CAND-0081"
+    ],
+    "VM-CAND-0082": [
+      "VM-CAND-0082"
+    ],
+    "VM-CAND-0083": [
+      "VM-CAND-0083"
+    ],
+    "VM-CAND-0084": [
+      "VM-CAND-0084"
+    ],
+    "VM-CAND-0085": [
+      "VM-CAND-0085"
+    ],
+    "VM-CAND-0086": [],
+    "VM-CAND-0087": [
+      "VM-CAND-0087"
+    ],
+    "VM-CAND-0088": [
+      "VM-CAND-0088"
+    ],
+    "VM-CAND-0089": [
+      "VM-CAND-0089"
+    ],
+    "VM-CAND-0090": [
+      "VM-CAND-0090"
+    ],
+    "VM-CAND-0091": [
+      "VM-CAND-0091"
+    ],
+    "VM-CAND-0092": [
+      "VM-CAND-0092"
+    ],
+    "VM-CAND-0093": [],
+    "VM-CAND-0094": [
+      "VM-CAND-0094"
+    ],
+    "VM-CAND-0095": [
+      "VM-CAND-0095"
+    ],
+    "VM-CAND-0096": [
+      "VM-CAND-0096"
+    ],
+    "VM-CAND-0097": [
+      "VM-CAND-0097"
+    ],
+    "VM-CAND-0098": [
+      "VM-CAND-0098"
+    ],
+    "VM-CAND-0099": [
+      "VM-CAND-0099"
+    ],
+    "VM-CAND-0100": [
+      "VM-CAND-0100"
+    ],
+    "VM-CAND-0101": [
+      "VM-CAND-0101"
+    ],
+    "VM-CAND-0102": [
+      "VM-CAND-0102"
+    ],
+    "VM-CAND-0103": [
+      "VM-CAND-0103"
+    ],
+    "VM-CAND-0104": [],
+    "VM-CAND-0105": [
+      "VM-CAND-0105"
+    ],
+    "VM-CAND-0106": [
+      "VM-CAND-0106"
+    ],
+    "VM-CAND-0107": [
+      "VM-CAND-0107"
+    ],
+    "VM-CAND-0108": [
+      "VM-CAND-0108"
+    ],
+    "VM-CAND-0109": [
+      "VM-CAND-0109"
+    ],
+    "VM-CAND-0110": [
+      "VM-CAND-0110"
+    ],
+    "VM-CAND-0111": [
+      "VM-CAND-0111"
+    ],
+    "VM-CAND-0112": [
+      "VM-CAND-0112"
+    ],
+    "VM-CAND-0113": [
+      "VM-CAND-0113"
+    ],
+    "VM-CAND-0114": [
+      "VM-CAND-0114"
+    ],
+    "VM-CAND-0115": [
+      "VM-CAND-0115"
+    ],
+    "VM-CAND-0116": [
+      "VM-CAND-0116"
+    ],
+    "VM-CAND-0117": [
+      "VM-CAND-0117"
+    ],
+    "VM-CAND-0118": [
+      "VM-CAND-0118"
+    ],
+    "VM-CAND-0119": [
+      "VM-CAND-0119"
+    ],
+    "VM-CAND-0120": [
+      "VM-CAND-0120"
+    ],
+    "VM-CAND-0121": [
+      "VM-CAND-0121"
+    ],
+    "VM-CAND-0122": [
+      "VM-CAND-0122"
+    ],
+    "VM-CAND-0123": [
+      "VM-CAND-0123"
+    ],
+    "VM-CAND-0124": [
+      "VM-CAND-0124"
+    ],
+    "VM-CAND-0125": [
+      "VM-CAND-0125"
+    ],
+    "VM-CAND-0126": [
+      "VM-CAND-0126"
+    ],
+    "VM-CAND-0127": [
+      "VM-CAND-0127"
+    ],
+    "VM-CAND-0128": [
+      "VM-CAND-0128"
+    ],
+    "VM-CAND-0129": [
+      "VM-CAND-0129"
+    ],
+    "VM-CAND-0130": [
+      "VM-CAND-0130"
+    ],
+    "VM-CAND-0131": [
+      "VM-CAND-0131"
+    ],
+    "VM-CAND-0132": [
+      "VM-CAND-0132"
+    ],
+    "VM-CAND-0133": [
+      "VM-CAND-0133"
+    ],
+    "VM-CAND-0134": [],
+    "VM-CAND-0135": [
+      "VM-CAND-0135"
+    ],
+    "VM-CAND-0136": [
+      "VM-CAND-0136"
+    ],
+    "VM-CAND-0137": [
+      "VM-CAND-0137"
+    ],
+    "VM-CAND-0138": [
+      "VM-CAND-0138"
+    ],
+    "VM-CAND-0139": [
+      "VM-CAND-0139"
+    ],
+    "VM-CAND-0140": [
+      "VM-CAND-0140"
+    ],
+    "VM-CAND-0141": [
+      "VM-CAND-0141"
+    ],
+    "VM-CAND-0142": [
+      "VM-CAND-0142"
+    ],
+    "VM-CAND-0143": [
+      "VM-CAND-0143"
+    ],
+    "VM-CAND-0144": [
+      "VM-CAND-0144"
+    ],
+    "VM-CAND-0145": [
+      "VM-CAND-0145"
+    ],
+    "VM-CAND-0146": [],
+    "VM-CAND-0147": [
+      "VM-CAND-0147"
+    ],
+    "VM-CAND-0148": [
+      "VM-CAND-0148"
+    ],
+    "VM-CAND-0149": [
+      "VM-CAND-0149"
+    ],
+    "VM-CAND-0150": [
+      "VM-CAND-0150"
+    ],
+    "VM-CAND-0151": [
+      "VM-CAND-0151"
+    ],
+    "VM-CAND-0152": [
+      "VM-CAND-0152"
+    ],
+    "VM-CAND-0153": [
+      "VM-CAND-0153"
+    ],
+    "VM-CAND-0154": [
+      "VM-CAND-0154"
+    ],
+    "VM-CAND-0155": [
+      "VM-CAND-0155"
+    ],
+    "VM-CAND-0156": [
+      "VM-CAND-0156"
+    ],
+    "VM-CAND-0157": [
+      "VM-CAND-0157"
+    ],
+    "VM-CAND-0158": [
+      "VM-CAND-0158"
+    ],
+    "VM-CAND-0159": [
+      "VM-CAND-0159"
+    ],
+    "VM-CAND-0160": [
+      "VM-CAND-0160"
+    ],
+    "VM-CAND-0161": [],
+    "VM-CAND-0162": [
+      "VM-CAND-0162"
+    ],
+    "VM-CAND-0163": [
+      "VM-CAND-0163"
+    ],
+    "VM-CAND-0164": [
+      "VM-CAND-0164"
+    ],
+    "VM-CAND-0165": [
+      "VM-CAND-0165"
+    ],
+    "VM-CAND-0166": [],
+    "VM-CAND-0167": [
+      "VM-CAND-0167"
+    ],
+    "VM-CAND-0168": [
+      "VM-CAND-0168"
+    ],
+    "VM-CAND-0169": [
+      "VM-CAND-0169"
+    ],
+    "VM-CAND-0170": [],
+    "VM-CAND-0171": [
+      "VM-CAND-0171"
+    ],
+    "VM-CAND-0172": [
+      "VM-CAND-0172"
+    ],
+    "VM-CAND-0173": [
+      "VM-CAND-0173"
+    ],
+    "VM-CAND-0174": [],
+    "VM-CAND-0175": [],
+    "VM-CAND-0176": [
+      "VM-CAND-0176"
+    ],
+    "VM-CAND-0177": [
+      "VM-CAND-0177"
+    ],
+    "VM-CAND-0178": [
+      "VM-CAND-0178"
+    ],
+    "VM-CAND-0179": [
+      "VM-CAND-0179"
+    ],
+    "VM-CAND-0180": [
+      "VM-CAND-0180"
+    ],
+    "VM-CAND-0181": [
+      "VM-CAND-0181"
+    ],
+    "VM-CAND-0182": [
+      "VM-CAND-0182"
+    ],
+    "VM-CAND-0183": [
+      "VM-CAND-0183"
+    ],
+    "VM-CAND-0184": [
+      "VM-CAND-0184"
+    ],
+    "VM-CAND-0185": [
+      "VM-CAND-0185"
+    ],
+    "VM-CAND-0186": [
+      "VM-CAND-0186"
+    ],
+    "VM-CAND-0187": [
+      "VM-CAND-0187"
+    ],
+    "VM-CAND-0188": [
+      "VM-CAND-0188"
+    ],
+    "VM-CAND-0189": [
+      "VM-CAND-0189"
+    ],
+    "VM-CAND-0190": [
+      "VM-CAND-0190"
+    ],
+    "VM-CAND-0191": [
+      "VM-CAND-0191"
+    ],
+    "VM-CAND-0192": [],
+    "VM-CAND-0193": [
+      "VM-CAND-0193"
+    ],
+    "VM-CAND-0194": [
+      "VM-CAND-0194"
+    ],
+    "VM-CAND-0195": [
+      "VM-CAND-0195"
+    ],
+    "VM-CAND-0196": [
+      "VM-CAND-0196"
+    ],
+    "VM-CAND-0197": [
+      "VM-CAND-0197"
+    ],
+    "VM-CAND-0198": [
+      "VM-CAND-0198"
+    ],
+    "VM-CAND-0199": [
+      "VM-CAND-0199"
+    ],
+    "VM-CAND-0200": [
+      "VM-CAND-0200"
+    ],
+    "VM-CAND-0201": [
+      "VM-CAND-0201"
+    ],
+    "VM-CAND-0202": [
+      "VM-CAND-0202"
+    ],
+    "VM-CAND-0203": [
+      "VM-CAND-0203"
+    ],
+    "VM-CAND-0204": [
+      "VM-CAND-0204"
+    ],
+    "VM-CAND-0205": [
+      "VM-CAND-0205"
+    ],
+    "VM-CAND-0206": [],
+    "VM-CAND-0207": [
+      "VM-CAND-0207"
+    ],
+    "VM-CAND-0208": [
+      "VM-CAND-0208"
+    ],
+    "VM-CAND-0209": [
+      "VM-CAND-0209"
+    ],
+    "VM-CAND-0210": [
+      "VM-CAND-0210"
+    ],
+    "VM-CAND-0211": [
+      "VM-CAND-0211"
+    ],
+    "VM-CAND-0212": [
+      "VM-CAND-0212"
+    ],
+    "VM-CAND-0213": [
+      "VM-CAND-0213"
+    ],
+    "VM-CAND-0214": [
+      "VM-CAND-0214"
+    ],
+    "VM-CAND-0215": [
+      "VM-CAND-0215"
+    ],
+    "VM-CAND-0216": [
+      "VM-CAND-0216"
+    ],
+    "VM-CAND-0217": [
+      "VM-CAND-0217"
+    ],
+    "VM-CAND-0218": [
+      "VM-CAND-0218"
+    ],
+    "VM-CAND-0219": [
+      "VM-CAND-0219"
+    ],
+    "VM-CAND-0220": [
+      "VM-CAND-0220"
+    ],
+    "VM-CAND-0221": [
+      "VM-CAND-0221"
+    ],
+    "VM-CAND-0222": [
+      "VM-CAND-0222"
+    ],
+    "VM-CAND-0223": [
+      "VM-CAND-0223"
+    ],
+    "VM-CAND-0224": [
+      "VM-CAND-0224"
+    ],
+    "VM-CAND-0225": [
+      "VM-CAND-0225"
+    ],
+    "VM-CAND-0226": [
+      "VM-CAND-0226"
+    ],
+    "VM-CAND-0227": [
+      "VM-CAND-0227"
+    ],
+    "VM-CAND-0228": [
+      "VM-CAND-0228"
+    ],
+    "VM-CAND-0229": [
+      "VM-CAND-0229"
+    ],
+    "VM-CAND-0230": [
+      "VM-CAND-0230"
+    ],
+    "VM-CAND-0231": [
+      "VM-CAND-0231"
+    ],
+    "VM-CAND-0232": [
+      "VM-CAND-0232"
+    ],
+    "VM-CAND-0233": [
+      "VM-CAND-0233"
+    ],
+    "VM-CAND-0234": [
+      "VM-CAND-0234"
+    ],
+    "VM-CAND-0235": [
+      "VM-CAND-0235"
+    ],
+    "VM-CAND-0236": [
+      "VM-CAND-0236"
+    ],
+    "VM-CAND-0237": [
+      "VM-CAND-0237"
+    ],
+    "VM-CAND-0238": [],
+    "VM-CAND-0239": [],
+    "VM-CAND-0240": [],
+    "VM-CAND-0241": [],
+    "VM-CAND-0242": [],
+    "VM-CAND-0243": [],
+    "VM-CAND-0244": [],
+    "VM-CAND-0245": [],
+    "VM-CAND-0246": [],
+    "VM-CAND-0247": [],
+    "VM-CAND-0248": [],
+    "VM-CAND-0249": [],
+    "VM-CAND-0250": [],
+    "VM-CAND-0251": [
+      "VM-CAND-0251"
+    ],
+    "VM-CAND-0252": [
+      "VM-CAND-0252"
+    ],
+    "VM-CAND-0253": [
+      "VM-CAND-0253"
+    ],
+    "VM-CAND-0254": [
+      "VM-CAND-0254"
+    ],
+    "VM-CAND-0255": [
+      "VM-CAND-0255"
+    ],
+    "VM-CAND-0256": [
+      "VM-CAND-0256"
+    ],
+    "VM-CAND-0257": [],
+    "VM-CAND-0258": [],
+    "VM-CAND-0259": [],
+    "VM-CAND-0260": [
+      "VM-CAND-0260"
+    ],
+    "VM-CAND-0261": [
+      "VM-CAND-0261"
+    ],
+    "VM-CAND-0262": [],
+    "VM-CAND-0263": [
+      "VM-CAND-0263"
+    ],
+    "VM-CAND-0264": [
+      "VM-CAND-0264"
+    ],
+    "VM-CAND-0265": [
+      "VM-CAND-0265"
+    ],
+    "VM-CAND-0266": [
+      "VM-CAND-0266"
+    ],
+    "VM-CAND-0267": [
+      "VM-CAND-0267"
+    ],
+    "VM-CAND-0268": [
+      "VM-CAND-0268"
+    ],
+    "VM-CAND-0269": [
+      "VM-CAND-0269"
+    ],
+    "VM-CAND-0270": [],
+    "VM-CAND-0271": [
+      "VM-CAND-0271"
+    ],
+    "VM-CAND-0272": [
+      "VM-CAND-0272"
+    ],
+    "VM-CAND-0273": [
+      "VM-CAND-0273"
+    ],
+    "VM-CAND-0274": [
+      "VM-CAND-0274"
+    ],
+    "VM-CAND-0275": [
+      "VM-CAND-0275"
+    ],
+    "VM-CAND-0276": [
+      "VM-CAND-0276"
+    ],
+    "VM-CAND-0277": [
+      "VM-CAND-0277"
+    ],
+    "VM-CAND-0278": [
+      "VM-CAND-0278"
+    ],
+    "VM-CAND-0279": [
+      "VM-CAND-0279"
+    ],
+    "VM-CAND-0280": [],
+    "VM-CAND-0281": [
+      "VM-CAND-0281"
+    ],
+    "VM-CAND-0282": [],
+    "VM-CAND-0283": [
+      "VM-CAND-0283"
+    ],
+    "VM-CAND-0284": [
+      "VM-CAND-0284"
+    ],
+    "VM-CAND-0285": [
+      "VM-CAND-0285"
+    ],
+    "VM-CAND-0286": [
+      "VM-CAND-0286"
+    ],
+    "VM-CAND-0287": [
+      "VM-CAND-0287"
+    ],
+    "VM-CAND-0288": [],
+    "VM-CAND-0289": [],
+    "VM-CAND-0290": [
+      "VM-CAND-0290"
+    ],
+    "VM-CAND-0291": [
+      "VM-CAND-0291"
+    ],
+    "VM-CAND-0292": [
+      "VM-CAND-0292"
+    ],
+    "VM-CAND-0293": [],
+    "VM-CAND-0294": [
+      "VM-CAND-0294"
+    ],
+    "VM-CAND-0295": [
+      "VM-CAND-0295"
+    ],
+    "VM-CAND-0296": [
+      "VM-CAND-0296"
+    ],
+    "VM-CAND-0297": [
+      "VM-CAND-0297"
+    ],
+    "VM-CAND-0298": [
+      "VM-CAND-0298"
+    ],
+    "VM-CAND-0299": [
+      "VM-CAND-0299"
+    ],
+    "VM-CAND-0300": [
+      "VM-CAND-0300"
+    ],
+    "VM-CAND-0301": [],
+    "VM-CAND-0302": [],
+    "VM-CAND-0303": [],
+    "VM-CAND-0304": [],
+    "VM-CAND-0305": [],
+    "VM-CAND-0306": [],
+    "VM-CAND-0307": [],
+    "VM-CAND-0308": [],
+    "VM-CAND-0309": [],
+    "VM-CAND-0310": [],
+    "VM-CAND-0311": [],
+    "VM-CAND-0312": [],
+    "VM-CAND-0313": [],
+    "VM-CAND-0314": [
+      "VM-CAND-0314"
+    ],
+    "VM-CAND-0315": [],
+    "VM-CAND-0316": [],
+    "VM-CAND-0317": [],
+    "VM-CAND-0318": [],
+    "VM-CAND-0319": [],
+    "VM-CAND-0320": [],
+    "VM-CAND-0321": [
+      "VM-CAND-0321"
+    ],
+    "VM-CAND-0322": [],
+    "VM-CAND-0323": [],
+    "VM-CAND-0324": [],
+    "VM-CAND-0325": []
+  },
+  "confirmed_aliases": {},
+  "all325_explained": true,
+  "reasons": {
+    "VM-CAND-0001": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0002": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0003": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0004": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0005": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0006": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0007": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0008": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0009": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0010": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0011": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0013": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0014": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0015": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0016": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0017": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0018": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0019": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0020": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0021": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0022": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0023": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0024": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0025": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0026": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0027": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0028": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0029": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0030": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0031": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0032": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0033": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0034": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0035": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0036": "Exact current source code/model-index conflict5292.20 versus5252.20 remains unresolved after root FULL; source photo is real but narrow index not established.",
+    "VM-CAND-0037": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0038": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0039": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0040": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0042": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0043": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0044": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0045": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0046": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0047": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0048": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0049": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0050": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0051": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0052": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0053": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0054": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0055": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0056": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0057": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0058": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0059": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0060": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0061": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0062": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0063": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0064": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0065": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0066": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0067": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0068": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0069": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0071": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0072": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0073": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0074": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0075": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0076": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0077": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0078": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0079": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0080": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0081": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0082": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0083": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0084": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0085": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0086": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0087": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0088": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0089": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0090": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0091": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0094": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0095": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0096": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0097": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0098": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0099": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0100": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0101": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0102": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0103": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0104": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0105": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0106": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0107": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0108": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0109": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0111": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0112": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0113": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0114": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0115": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0116": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0118": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0120": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0121": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0122": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0123": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0124": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0125": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0126": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0127": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0128": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0129": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0131": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0135": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0136": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0137": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0140": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0141": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0142": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0143": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0144": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0145": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0146": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0147": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0148": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0149": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0150": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0151": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0152": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0153": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0154": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0155": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0156": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0157": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0158": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0159": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0160": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0161": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0162": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0163": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0164": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0165": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0166": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0167": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0168": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0169": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0170": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0171": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0172": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0173": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0174": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0175": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0176": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0177": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0178": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0179": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0180": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0181": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0182": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0183": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0184": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0185": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0186": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0187": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0188": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0189": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0190": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0191": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0192": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0193": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0194": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0195": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0196": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0197": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0198": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0199": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0200": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0201": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0202": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0203": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0204": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0205": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0206": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0207": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0208": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0209": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0210": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0211": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0212": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0213": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0214": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0215": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0216": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0217": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0218": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0219": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0220": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0221": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0222": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0223": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0224": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0225": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0226": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0227": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0228": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0229": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0230": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0231": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0232": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0233": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0234": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0235": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0236": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0237": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0238": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0239": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0240": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0241": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0242": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0243": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0244": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0245": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0246": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0247": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0248": "No actual source miniature photograph recovered in the finite current pass; access failure is not evidence the model never existed.",
+    "VM-CAND-0249": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0250": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0252": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0253": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0254": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0255": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0256": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0257": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0258": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0259": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0260": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0261": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0262": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0263": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0264": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0265": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0267": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0269": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0271": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0272": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0273": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0274": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0275": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0276": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0301": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0302": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0304": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0308": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0309": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0310": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0311": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0312": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0313": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0314": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0315": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0316": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0317": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0318": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0319": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0320": "No exact-punctuation current target-code lead in the bounded observed index; cached collector title alone is insufficient actual-miniature/provenance proof.",
+    "VM-CAND-0321": "Current individual product/source brand and nominalscale bound; actual miniature body personally inspected; public identity narrowed to reviewed current presentation. Root-specific prototype correction approvals bound where applicable.",
+    "VM-CAND-0012": "Current exact P1-01 retailproduct explicitly LK-2/Vector/43 and actual front+rear miniature. Old MCH English LK-1 text is a documented conflicting caption; current Russian LK-2 corroborates archive Russian label. No factoryarticle inferred.",
+    "VM-CAND-0041": "No exact underscore-suffixedproduct/actualmodel recovered. Normal0040 ROOTadopted actualPZ43Ruta19; secondexecution for PZ43_0 notproven. POSSIBLE_OVERLAP, not factoryalias.",
+    "VM-CAND-0070": "ROOT FULL adopted current individuallylisted RAF979 orange Aeroflot passenger trailer. Original RAF10 breadvan claim remains unresolved rawhypothesis, not asserted public. No factoryalias or wholetrain inferred from solo trailer.",
+    "VM-CAND-0092": "Actual red/white northernPAZ bus visibly carries СЕВЕРНЫЙ; Vector/43 on exactproductpage. Other V3-05 bucket has no actualspecificspecimen, not a provedalias.",
+    "VM-CAND-0093": "No exactcurrentV3-05modelphoto recovered; same northernPAZ description as092 insufficient to prove a secondrelease orfirmalias.",
+    "VM-CAND-0110": "Actual white/blue158V differs from normal109 red/white presentation (paircontact3); current exactproduct code and scale43. No year inferred from61/66 labels. ROOTadopted currentLikino namingLiAZ158V/brandNULL, originalZILclaim remains onlyrawaudit.",
+    "VM-CAND-0117": "Two samecode productrecords have same white/green LAZ body and rearplate44-84; no extra card from lighter photographic shade. Distinct from normal116 turquoise/white execution, paircontact4.",
+    "VM-CAND-0119": "Actualred/silver Tourist with ЭКСКУРСИЯ side lettering, distinct from normal118 yellow/white graphics. Both original suffixes preserved only as researchcodes.",
+    "VM-CAND-0130": "Actual cream/beige and blue LiAZ677 finishedpresentation, distinct from normal129 cream/maroon frontpattern and red executions132/133.",
+    "VM-CAND-0132": "Actual beige/red LiAZ677 has redwaiststripe beneath windows and redfrontstripe; personally FULL compared normal129 which lacks this waiststripe and has different lowerfrontpaint pattern. UTF8 metadata reparse fixes decoderguess, not sourcebytes.",
+    "VM-CAND-0133": "Actual orange LiAZ677 finishedpresentation, no year typed. Unavailable -dis row remainsHOLD instead of automatically discountalias.",
+    "VM-CAND-0134": "No exact-disproductphoto or factoryeditionproof. Condition/discountsuffix not enough foranothercard; unavailabledoesnotmeannevermade.",
+    "VM-CAND-0138": "Actual red upperbody/white lowerbody LiAZ677M distinct from normal137 orangebody/whitedoors and held139 whitebody/orangelower. Omit disputed city/suburban qualifier from publicname.",
+    "VM-CAND-0139": "Actual whiteupper/orangelower LiAZ677M distinct from normal137 orangebody/whitepassengerdoors. No reliance on colourshade alone.",
+    "VM-CAND-0251": "Current exactVector43product names6213.20; actual articulated miniature front/rear captured. OriginalMCH Russian6213.20 versus English6213.10 both retained; current title supports public.20 rather than inventing factoryarticle.",
+    "VM-CAND-0266": "ExactcurrentVector43product repeats IZH-LuAZ2717-90 name and actualwhite/red ambulancevan. Public retains documented compoundlabel, no engine/chassis origin inferred; ambiguous compoundbrand leftNULL.",
+    "VM-CAND-0268": "Actual yellowschoolminibus with ШКОЛЬНЫЙ markings; current exactVector43product and independent indexedMiniKoleso sameVZ21 corroboration. Other VZ31notprovedsecondrelease, no firmalias.",
+    "VM-CAND-0270": "No exactcurrentVZ31schoolbusphoto recovered; VZ21actual268 exists but separateexecution/identity notproven. Possibleoverlap only, notalias.",
+    "VM-CAND-0277": "Current Vector foreignmodels43product and actualbonnetlessMercedesO317 miniature; manufacturer’sstore-code case differs only asdiscovery. Doorlayout2-0-2 fromexactcurrenttitle, not a factoryarticle.",
+    "VM-CAND-0278": "Two currentV6-51 entries show sameyellowDeutscheBundespost O317 layout with front/middleentrances; one target, no extra from camera/lighting. No automatic O325 suffix merge.",
+    "VM-CAND-0279": "Actual ivoryVolksbank O317 with front/middle/rearentrances; currentlabel2-4-4/Vector43. Distinct visible doorconfiguration from278.",
+    "VM-CAND-0280": "No exactcurrentv6-53/O3174-4-4actualphoto recovered. OtherO317doorlayouts do not establish thisbodyconfiguration.",
+    "VM-CAND-0281": "CurrentVectorforeign43product explicitly shortenedO317K and actualgreen/cream miniature. No foreigngeography exclusion or inventeddate.",
+    "VM-CAND-0282": "Casefoldlead uppercaseV7-10 isactualbonnetedTA1 bus, not originallowercasev7-10BerlietPHL. ROOTconfirmsHOLD; possibleTA1normal153overlap not factoryalias or secondTA1card.",
+    "VM-CAND-0283": "Actual oliveGAZ0330 medicalbus with redcrosses front/side/roof; exact CyrillicР code preserved, Vector43confirmed.",
+    "VM-CAND-0284": "Actual navyGAZ0333 militiabus with redstripe/redwheels/МИЛИЦИЯ. Cyrilliccode alone not a factualHOLD.",
+    "VM-CAND-0285": "Actual whiteGAZ0332 medicalbus withredcross and медпомощь markings; currentVector43title andbody coherent.",
+    "VM-CAND-0286": "Actual creamGAZ55 enclosedambulance withgreyroof/redcrosses; currentVector43product distinct from0330/0332busbodies.",
+    "VM-CAND-0287": "Actual yellow/blueGZTM56 closedvan with ПРОМТОВАРЫ lettering; currentVector43match. Not mapped to kit products of sameprototype.",
+    "VM-CAND-0288": "ExactCyrillicР1-80GZTM56refrigerator currentmodelphoto absent; otherGZTMbody or kit not exactreleaseproof.",
+    "VM-CAND-0289": "ExactCyrillicР1-81GZTM56agitationbus currentmodelphoto absent; otherGZTMbody not exactreleaseproof.",
+    "VM-CAND-0290": "Actual blue/beigeStart miniature atPHOTO01; lastPHOTO03 is fullsize showvehicle and explicitlyexcluded. Vector43currentproduct matchedliteralCyrilliccode.",
+    "VM-CAND-0291": "Two current records depict redroof route-taximiniatures; no separatelyauthenticatednumber or unequivocaladditionalrelease claimed. Keepone narrowMoscowroute-taxi anchor, colourNULL, bothobservationsretained.",
+    "VM-CAND-0292": "Actual cream/redStartLux miniature, currentVector43 product namesVDNKh. Do not infer year from1963retailerlabel.",
+    "VM-CAND-0293": "ExactUAZ456+749wholetrain currentphoto absent; otherUAZtrains/solo bodies do not prove thiscompleteVectorproduct.",
+    "VM-CAND-0294": "First currentproduct and originalcandidate agreeUAZ457; actualgreen dumpminiature. Last historicalblackwhitephoto isFULLSIZEreference excluded. Second455-labelledgrey/greencab presentation retained as unresolved subsidiaryobservation, no newderivedrelease.",
+    "VM-CAND-0295": "Actual bluepostalGAZ19 van with ПОЧТА lettering and windowguards; exact currentVector43 product. No mechanical4x2claim inferred beyondsource name.",
+    "VM-CAND-0296": "Actual cream/maroonGAZ19 enclosedvan withoutpostalmarkings; currentVector43documented, distinctpayloadnotinvented.",
+    "VM-CAND-0297": "Actual ANP20 vehicle coupled to TsRP20 trailer photographed asone currentVector43product. One completewholetraincard, no phantomcomponent cards.",
+    "VM-CAND-0298": "First currentproduct blackcivilGAZM1 explicitVector43 anchor. SecondORUDM1 hasactualroofsearchlight/photos butnominalscaleabsent inpage+listing; ROOTallowsblackonly/no derivedORUDcard, not a nevermadeclaim.",
+    "VM-CAND-0299": "ActualblackGAZ1173 sedan withdifferentfrontgrille fromM1 and currentVector43 product. Cyrilliccodepreserved.",
+    "VM-CAND-0300": "Actual GAZ1173 ORUD sedan withredstripe/redwheels/roofsearchlight, currentVector43product; distinct from298civilM1 and299civil1173.",
+    "VM-CAND-0303": "K7-35GAZ55 ready-vs-kit unresolved: no currentexactproduct/assembledphoto. Kprefix alone neitherproveskit norfinishedrelease.",
+    "VM-CAND-0305": "No exactV6-51-5actualproductphoto recovered. RetailO325claim versus actualO317V6-51 remains unresolved; do not merge orcreatefromnumericprefix.",
+    "VM-CAND-0306": "No exactV6-51-4actualproductphoto recovered. O325/O317 codefamily collision unresolved; nofirmalias.",
+    "VM-CAND-0307": "No exactV6-51-3actualproductphoto recovered. O325/O317 codefamily collision unresolved; nofirmalias.",
+    "VM-CAND-0322": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-33kitdocumented, not proof offinishedfactoryrelease.",
+    "VM-CAND-0323": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-01kitdocumented, not proof offinishedfactoryrelease.",
+    "VM-CAND-0324": "Explicit unassembledKITnot eligible for currentfinished-modelmethod; liveRitК2-32kitdocumented, not proof offinishedfactoryrelease.",
+    "VM-CAND-0325": "Explicit archivalunassembledKITnot eligible for currentfinished-modelmethod; missingliveК2-95doesnotbecome finishedmodel. No nevermadeclaim."
+  },
+  "source_fact_pins": {
+    "normal275-final-factual-review.json": "cdf9c19e69f07be0e155523ac5e605d09e49e65d535416e02d7cfaf74e8c7e78",
+    "held50-final-factual-review-v3.json": "93dfd35b0992eaacb4f990d40a2a48bba138acde7b5405e1e51a1c24c89496df"
+  },
+  "original_source_unchanged": true,
+  "kits_HOLD_source_ids": [
+    "VM-CAND-0322",
+    "VM-CAND-0323",
+    "VM-CAND-0324",
+    "VM-CAND-0325"
+  ]
+}

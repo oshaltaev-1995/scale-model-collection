@@ -1,0 +1,29 @@
+{
+  "brand": "Vector Models",
+  "research_date": "2026-11-22",
+  "research_only": true,
+  "publication_allowed": false,
+  "main_source_rows": 300,
+  "additional_observations": 30,
+  "observations": 330,
+  "candidate_code_groups": 325,
+  "review": 275,
+  "hold": 50,
+  "kits": 4,
+  "conversions": 2,
+  "merchant_only_excluded": 4,
+  "crosslinks": 18,
+  "sources_total": 16,
+  "mch_pages_total": 9,
+  "mch_pages_with_transcribed_rows": 6,
+  "mch_pages_unavailable": [
+    2,
+    7,
+    9
+  ],
+  "mch_page_1_capture": "search snippet only (50 items), not a full-page fetch",
+  "actual_factory_articles_verified_from_box": 0,
+  "oma_database_checked": false,
+  "image_rights_cleared": false,
+  "disclaimer": "These are catalogue-code groups, not net-new OMA models; no official packaging verification and incomplete source page coverage."
+}

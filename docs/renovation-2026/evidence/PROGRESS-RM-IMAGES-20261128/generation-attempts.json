@@ -1,0 +1,650 @@
+{
+  "count": 23,
+  "foreign_pixels": 0,
+  "external_raster_transforms": 0,
+  "rows": [
+    {
+      "attempt_id": "fiat1100r-sedan-v1",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v1-receipt.json",
+      "receipt_sha256": "588405a35580ab13b546d05a2bfc58834413e7efd8e0a0ca4a0acf63ad41593e",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-initial-generation-arguments.json",
+      "original_arguments_sha256": "4b64e36496ebaf9e234d9bc256c88b3a81f4dd4f64587c75ca1eeae92217c9da",
+      "argument_member_key": "fiat1100r-sedan-v1",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene. Asset type: premium museum-catalogue vehicle illustration.\nGenerate a NEW illustration of the real full-size historical road vehicle described below, never a toy, plastic casting, die-cast model or photograph of a miniature.\nInput Image 1 is an OWN generated style anchor ONLY: borrow its restrained museum rendering, studio light and warm ivory presentation. Do NOT borrow its truck, rocket launcher, military equipment, proportions, green colour, body shape or lettering. No other image is an input.\nCanonical visual standard: catalogue-illustration-visual-standard-v2; checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.\nOutput exactly 1536 x 1024 pixels, 3:2 landscape, native high quality opaque PNG. The canvas is uniformly warm museum ivory #F3EAD8, including every corner; no gradient, vignette, horizon, floor texture, scenery, display base or road. One soft realistic restrained contact shadow only.\nCamera: front three-quarter, approximately headlamp height, front/nose on the LEFT of the canvas and rear on the RIGHT, the LEFT DRIVER'S longitudinal side visible. Natural perspective, no wide-angle distortion, no mirror image.\nFraming: exactly one complete vehicle, visually centred, balanced margins, all bumpers, wheels and mirrors entirely visible. Passenger-car target about 69% of total canvas width (65–73% advisory band). Preserve true length, width, roof height and wheelbase proportions; never make a low coupe taller to meet a height percentage. No close crop.\nRendering: precise premium museum-catalogue illustration of a real vehicle, restrained realistic surfaces, neutral archival studio lighting, clean period paint, controlled chrome, no cinematic reflections, no excessive gloss, no HDR. Tyres and wheels have authentic real-car scale. No humans, accessories, captions, watermarks, floating labels, graphic border, readable numberplate text, toy seams or exposed miniature screws. All doors, bonnet and luggage openings closed. Depict no plastic, toy packaging, opening toy mechanism or casting deformation.\n\nSubject: an original 1966–1969 Fiat 1100 R four-door three-box saloon, left-hand drive, restrained pale ivory factory paint, authentic period steel wheels and small chrome hubcaps. FOUR normal side doors total, two on each side, with both visible door seams and handles correctly placed on the driver's side. Separate bonnet, upright cabin and short distinct boot. TWO round headlamps total, one at each outer end of the broad rectangular fine horizontal front grille; small front indicators below, slender chrome bumper. Modest almost vertical windscreen, period quarterlights, narrow upright C-pillars with small dark vertical ventilation grilles behind the rear side windows. Genuine compact sedan proportions, modest narrow tyres, flat straight bonnet and subtle period side trim.\nVariant guards: specifically Fiat 1100 R, NOT 1100 D, Fiat 125 or 125p, Lada/VAZ, Fiat 124, 1500, estate, taxi or racing car. No extra headlamp pairs, no black plastic modern grille, no oversized wheels, no exaggerated toy tailfins or lumpy plastic surfaces.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v1.png",
+      "master_sha256": "981b2c7d574873d40f74c6a9cfcc6e41e8ea3d5b11b401e229a38d79f0d3d7af",
+      "at_utc": "2026-11-28T14:38:53.829714+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "fiat1100r-sedan-v2",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v2-receipt.json",
+      "receipt_sha256": "d475d906b453fc1c024f09ed76e1fed9c2a043f1368a41dd41a80eb8724fdcf5",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-fiat1100r-sedan-v2-edit-arguments.json",
+      "original_arguments_sha256": "f65e3a5278c29ed8d981b850e061a68de5e6ba83588ca06fdbdb31a9dac2fdde",
+      "argument_member_key": "fiat1100r-sedan-v2",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY CAMERA CORRECTION: complete car body fits approximately x=230..1306 on the 1536-pixel-wide canvas, leaving about 230 pixels empty on EACH side, about 70% width. Draw a genuine wider-camera catalogue view with balanced breathing room. Do not let the car fill 80–90% width again.\nUse case: precise-object-edit. Image1 is our OWN generated Fiat 1100 R FOUR-DOOR THREE-BOX SALOON: two visible side doors with their two handles, separate boot, pale ivory paint, two round headlamps, horizontal grille and narrow dark C-pillar vents, period steel wheels and chrome hubcaps v1 and is the edit target. Image2 is our OWN Kat style reference only.\nPreserve Image1 vehicle identity and ALL its body geometry, glazing/door layout, lamps, grille, bumpers, trim, wheel geometry, colour and restrained illustration lighting. Change only framing by moving the virtual camera farther back. Preserve headlamp-height front three-quarter viewpoint: nose/front on LEFT, rear on RIGHT, driver's LEFT longitudinal side visible. Keep real full-size-car proportions, never stretch the vehicle to a numerical height target; natural height follows the wider camera. All windows/doors/bonnet/boot remain closed and every bumper, tyre and mirror must remain visible.\nOutput exactly1536x1024 opaque PNG, 3:2 landscape. Uniform warm museum ivory #F3EAD8 all the way to all corners, no gradient/vignette/horizon/floor texture or scenery. One soft restrained realistic contact shadow. Premium museum-catalogue historical illustration, not toy. Do not borrow any truck, green paint, military detail or rocket equipment from Image2. No extra body parts, doors or lamps, no captions, watermark or readable registration text. Do not redesign/recolour or horizontally flip the vehicle. Strictly the same real car in a wider view.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v1.png",
+          "sha256": "981b2c7d574873d40f74c6a9cfcc6e41e8ea3d5b11b401e229a38d79f0d3d7af"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v2.png",
+      "master_sha256": "32a7adf67d946babb0ed282a89b1b20d6291e204cd67060d8be09bcbccf8007f",
+      "at_utc": "2026-11-28T14:42:20.713222+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "fiat1100r-sedan-v3",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v3-receipt.json",
+      "receipt_sha256": "a99c554668d7040548059908d37ab37feb754f8b83c1839a8955abb99610600d",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-primula-fiat-v3-framing-arguments.json",
+      "original_arguments_sha256": "182643389e153b1bd8a987f3a5f7863d1340918c4b60c9f1f190880ac24e5f82",
+      "argument_member_key": "fiat1100r-sedan-v3",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Image1 is our OWN generated Fiat1100 R four-door three-box saloon, TWO doors visible on driver side, C-pillar vents v2 and is the ONLY input image. Its body identity and museum style are already correct.\nMake ONE precisely bounded framing change: rerender this SAME real car about10–12% LARGER LINEARLY than it is in Image1, on the SAME1536x1024 canvas. The complete vehicle should span approximately x=245 to x=1290, about67–70% of full canvas width, with its same optical centre and broad balanced side margins. The present car spans about x=300..1240 and is too small. Slightly closer virtual camera/optical zoom ONLY; preserve exactly the same headlamp-height angle, nose on LEFT/rear on RIGHT/driver's LEFT side visible. Natural height scales proportionally, not stretched to56%. Keep every bumper, wheel and mirror within frame.\nDo NOT redesign anything: preserve all body geometry/proportions, wheelbase, roof, glazing divisions, doors/handles, lamps, grille, bumpers, trim, wheels/tyres, paint, interior, shadow direction, restrained realistic museum-catalogue lighting and surface detail. Preserve real full-size vehicle geometry, no toy distortions, no changed model or variant. All doors/bonnet/hatch/boot remain closed. No extra objects, people, plates text, captions or watermark.\nGenerate native opaque PNG exactly1536x1024, uniform warm museum ivory #F3EAD8 background. Same restrained contact shadow, no scenery/gradient/horizon/vignette/floor texture. This is an image-generation framing edit, not an external raster resize/crop/padding operation. Change ONLY the apparent vehicle size within the unchanged canvas by the requested modest10–12%, never back to80–85%width.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v2.png",
+          "sha256": "32a7adf67d946babb0ed282a89b1b20d6291e204cd67060d8be09bcbccf8007f"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v3.png",
+      "master_sha256": "7036792e09bccea7b90cd7abe27cd62ab1b0678a350fb501fc68b5e5eacfe66e",
+      "at_utc": "2026-11-28T14:54:51.282421+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "mistral-3700-coupe-v1",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/mistral-3700-coupe-v1-receipt.json",
+      "receipt_sha256": "8592c4ff0822b7d2635e1b6a50d24bc99a6f1961c0cf520dd2dad43487cf46a7",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-initial-generation-arguments.json",
+      "original_arguments_sha256": "4b64e36496ebaf9e234d9bc256c88b3a81f4dd4f64587c75ca1eeae92217c9da",
+      "argument_member_key": "mistral-3700-coupe-v1",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene. Asset type: premium museum-catalogue vehicle illustration.\nGenerate a NEW illustration of the real full-size historical road vehicle described below, never a toy, plastic casting, die-cast model or photograph of a miniature.\nInput Image 1 is an OWN generated style anchor ONLY: borrow its restrained museum rendering, studio light and warm ivory presentation. Do NOT borrow its truck, rocket launcher, military equipment, proportions, green colour, body shape or lettering. No other image is an input.\nCanonical visual standard: catalogue-illustration-visual-standard-v2; checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.\nOutput exactly 1536 x 1024 pixels, 3:2 landscape, native high quality opaque PNG. The canvas is uniformly warm museum ivory #F3EAD8, including every corner; no gradient, vignette, horizon, floor texture, scenery, display base or road. One soft realistic restrained contact shadow only.\nCamera: front three-quarter, approximately headlamp height, front/nose on the LEFT of the canvas and rear on the RIGHT, the LEFT DRIVER'S longitudinal side visible. Natural perspective, no wide-angle distortion, no mirror image.\nFraming: exactly one complete vehicle, visually centred, balanced margins, all bumpers, wheels and mirrors entirely visible. Passenger-car target about 69% of total canvas width (65–73% advisory band). Preserve true length, width, roof height and wheelbase proportions; never make a low coupe taller to meet a height percentage. No close crop.\nRendering: precise premium museum-catalogue illustration of a real vehicle, restrained realistic surfaces, neutral archival studio lighting, clean period paint, controlled chrome, no cinematic reflections, no excessive gloss, no HDR. Tyres and wheels have authentic real-car scale. No humans, accessories, captions, watermarks, floating labels, graphic border, readable numberplate text, toy seams or exposed miniature screws. All doors, bonnet and luggage openings closed. Depict no plastic, toy packaging, opening toy mechanism or casting deformation.\n\nSubject: a mid-1960s Maserati Mistral 3700 closed two-seat two-door fastback coupe, Frua body, left-hand drive, in restrained period red with slender chrome details and period wire-spoke wheels. Correct long low bonnet, low rounded roof, sloping large rear glass and compact fastback tail. TWO round protruding headlamps total, one prominent circular lamp at each outer front corner; a narrow low grille opening beneath the leading bonnet edge, small centred Maserati trident only if legible and natural. Modest original bonnet air scoop. Broad low curved windscreen, one long side door per side with period side quarter glass. Preserve the real Mistral's flowing low beltline and elegant body proportions.\nVariant guards: closed Mistral fastback, NOT Mistral Spyder, Sebring, Ghibli, Ferrari, modern Maserati, four-headlamp car or generic sports coupe. No convertible roof, modern alloys, racing graphics, huge air intakes or exaggerated toy headlight pods.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v1.png",
+      "master_sha256": "cc183cfa1e7d0c5a1d6ac0874f9176a07163240e7fe9d1770a23dd7b1ed84538",
+      "at_utc": "2026-11-28T14:37:13.807590+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "mistral-3700-coupe-v2",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/mistral-3700-coupe-v2-receipt.json",
+      "receipt_sha256": "69eb43015d9786e55d5a6ec25388fd3b14f550ba5b584982820d980e8447a12b",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-mistral-v2-edit-arguments.json",
+      "original_arguments_sha256": "6c0d0a6a69ec3b7175bac7acebf0a8a855ed40159ccc968c5c44a28f565afa1d",
+      "argument_member_key": "mistral-3700-coupe-v2",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Asset: museum catalogue master, native opaque PNG 1536 x 1024.\nImage 1 is our OWN generated Maserati Mistral 3700 closed coupe v1, the edit target. Image 2 is our OWN Kat style reference only.\nMake ONE targeted framing correction to Image 1: genuinely move the virtual camera farther back while retaining the same headlamp-height front three-quarter orientation, nose on the left and driver's left side visible. Retain the exact Mistral identity, all body geometry, long low closed fastback proportions, two protruding round headlamps, bonnet scoop, red paint, chrome trim, wire wheels, window layout, lighting and realistic surface style. Change only how much empty background surrounds the car. No other redesign or identity change.\nOutput remains exactly 1536 x 1024 landscape, opaque PNG. Fit the COMPLETE vehicle itself approximately from x=230 to x=1306, giving about 230 pixels of clear breathing room on BOTH left and right, about 70% canvas width. The low coupe keeps its NATURAL height around 45–50% of canvas, not stretched to 56%. Visually centre the complete vehicle and its restrained contact shadow. Show every bumper, tyre and mirror. Uniform warm museum ivory #F3EAD8 extends to all edges and corners; no gradient, horizon, floor texture, pedestal, scenery, text or border. One soft restrained realistic contact shadow only. This is a genuine wider camera view, not a clipped vehicle and not distorted proportions. Do not add military or truck details from Image 2. Do not add/remove doors, windows, lamps, trim or equipment. No watermarks or readable registration characters.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v1.png",
+          "sha256": "cc183cfa1e7d0c5a1d6ac0874f9176a07163240e7fe9d1770a23dd7b1ed84538"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v2.png",
+      "master_sha256": "8ab44668b351abee17732fe3ccf0a44166f2b519376271e9e786cefcba527505",
+      "at_utc": "2026-11-28T14:40:19.178035+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "primula-3door-v1",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v1-receipt.json",
+      "receipt_sha256": "b24c177bca2fc1229c09835248d204a38cfdd84202518f91f2fed38227648869",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-initial-generation-arguments.json",
+      "original_arguments_sha256": "4b64e36496ebaf9e234d9bc256c88b3a81f4dd4f64587c75ca1eeae92217c9da",
+      "argument_member_key": "primula-3door-v1",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: historical-scene. Asset type: premium museum-catalogue vehicle illustration.\nGenerate a NEW illustration of the real full-size historical road vehicle described below, never a toy, plastic casting, die-cast model or photograph of a miniature.\nInput Image 1 is an OWN generated style anchor ONLY: borrow its restrained museum rendering, studio light and warm ivory presentation. Do NOT borrow its truck, rocket launcher, military equipment, proportions, green colour, body shape or lettering. No other image is an input.\nCanonical visual standard: catalogue-illustration-visual-standard-v2; checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.\nOutput exactly 1536 x 1024 pixels, 3:2 landscape, native high quality opaque PNG. The canvas is uniformly warm museum ivory #F3EAD8, including every corner; no gradient, vignette, horizon, floor texture, scenery, display base or road. One soft realistic restrained contact shadow only.\nCamera: front three-quarter, approximately headlamp height, front/nose on the LEFT of the canvas and rear on the RIGHT, the LEFT DRIVER'S longitudinal side visible. Natural perspective, no wide-angle distortion, no mirror image.\nFraming: exactly one complete vehicle, visually centred, balanced margins, all bumpers, wheels and mirrors entirely visible. Passenger-car target about 69% of total canvas width (65–73% advisory band). Preserve true length, width, roof height and wheelbase proportions; never make a low coupe taller to meet a height percentage. No close crop.\nRendering: precise premium museum-catalogue illustration of a real vehicle, restrained realistic surfaces, neutral archival studio lighting, clean period paint, controlled chrome, no cinematic reflections, no excessive gloss, no HDR. Tyres and wheels have authentic real-car scale. No humans, accessories, captions, watermarks, floating labels, graphic border, readable numberplate text, toy seams or exposed miniature screws. All doors, bonnet and luggage openings closed. Depict no plastic, toy packaging, opening toy mechanism or casting deformation.\n\nSubject: an original mid-1960s Autobianchi Primula THREE-DOOR HATCHBACK, left-hand drive, restrained factory cream-white paint, period steel wheels with simple chrome hubcaps and slender chrome bumpers. Upright compact hatchback body, TWO side doors total, one per side, PLUS a distinct rear liftgate: this is the three-door hatch, with a near-upright rear and short rear overhang. A long single front side door on the visible driver's side, small front quarterlight, a separate rear side quarter window, upright greenhouse, modest shallow bonnet. TWO round headlamps total set into the front corners with a broad modest horizontal grille between them; compact front indicators. Authentic original modest wheel sizes and narrow tyres. Preserve the real car's crisp upper-body lines, not a flattened or warped toy casting.\nVariant guards: this is the upright ordinary Primula hatchback, NOT the separate Primula Coupe, NOT five-door or four-side-door Primula, NOT Fiat 128, Autobianchi A112, Fiat 127 or a modern hatchback. Do not add rear side doors, a coupe fastback roof, toy opening-door gaps, rear fins or modern wheels.",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v1.png",
+      "master_sha256": "58dec96c9dcfbd4aa596605fdb8baa8bc2bcb886bf4873a3e2f5e9d6ed6d52e8",
+      "at_utc": "2026-11-28T14:38:13.444718+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "primula-3door-v2",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v2-receipt.json",
+      "receipt_sha256": "802bd9069f76b69b709d5af7813bea2b02e61b75ea6c3780a86ed377fddb5ebf",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-primula-3door-v2-edit-arguments.json",
+      "original_arguments_sha256": "46c28149c56df4efc1dc1ada6c899f8e69b6d18e95a7c28317b780e55d8694f4",
+      "argument_member_key": "primula-3door-v2",
+      "arguments_derived_relative_paths": {
+        "prompt": "MANDATORY CAMERA CORRECTION: complete car body fits approximately x=230..1306 on the 1536-pixel-wide canvas, leaving about 230 pixels empty on EACH side, about 70% width. Draw a genuine wider-camera catalogue view with balanced breathing room. Do not let the car fill 80–90% width again.\nUse case: precise-object-edit. Image1 is our OWN generated Autobianchi Primula ordinary upright THREE-DOOR HATCH: two side doors total plus rear liftgate, NOT Primula Coupe, cream-white paint, two round front lamps, small quarterlight and rear side quarterwindow, period steel wheels and chrome hubcaps v1 and is the edit target. Image2 is our OWN Kat style reference only.\nPreserve Image1 vehicle identity and ALL its body geometry, glazing/door layout, lamps, grille, bumpers, trim, wheel geometry, colour and restrained illustration lighting. Change only framing by moving the virtual camera farther back. Preserve headlamp-height front three-quarter viewpoint: nose/front on LEFT, rear on RIGHT, driver's LEFT longitudinal side visible. Keep real full-size-car proportions, never stretch the vehicle to a numerical height target; natural height follows the wider camera. All windows/doors/bonnet/boot remain closed and every bumper, tyre and mirror must remain visible.\nOutput exactly1536x1024 opaque PNG, 3:2 landscape. Uniform warm museum ivory #F3EAD8 all the way to all corners, no gradient/vignette/horizon/floor texture or scenery. One soft restrained realistic contact shadow. Premium museum-catalogue historical illustration, not toy. Do not borrow any truck, green paint, military detail or rocket equipment from Image2. No extra body parts, doors or lamps, no captions, watermark or readable registration text. Do not redesign/recolour or horizontally flip the vehicle. Strictly the same real car in a wider view.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v1.png",
+          "sha256": "58dec96c9dcfbd4aa596605fdb8baa8bc2bcb886bf4873a3e2f5e9d6ed6d52e8"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v2.png",
+      "master_sha256": "90e6d1567691bab1b2577d8d96b0f4258cb3759d906bcf1b263af924b12b1e1a",
+      "at_utc": "2026-11-28T14:42:20.681319+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "primula-3door-v3",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v3-receipt.json",
+      "receipt_sha256": "43eab785029661eda4a4b5969dde0c7b6982189f19f1c5b538739fd4f3aaa438",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/sealed-primula-fiat-v3-framing-arguments.json",
+      "original_arguments_sha256": "182643389e153b1bd8a987f3a5f7863d1340918c4b60c9f1f190880ac24e5f82",
+      "argument_member_key": "primula-3door-v3",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Image1 is our OWN generated Autobianchi Primula ordinary upright three-door hatchback, TWO side doors total plus rear hatch, NOT Primula Coupe v2 and is the ONLY input image. Its body identity and museum style are already correct.\nMake ONE precisely bounded framing change: rerender this SAME real car about10–12% LARGER LINEARLY than it is in Image1, on the SAME1536x1024 canvas. The complete vehicle should span approximately x=245 to x=1290, about67–70% of full canvas width, with its same optical centre and broad balanced side margins. The present car spans about x=300..1240 and is too small. Slightly closer virtual camera/optical zoom ONLY; preserve exactly the same headlamp-height angle, nose on LEFT/rear on RIGHT/driver's LEFT side visible. Natural height scales proportionally, not stretched to56%. Keep every bumper, wheel and mirror within frame.\nDo NOT redesign anything: preserve all body geometry/proportions, wheelbase, roof, glazing divisions, doors/handles, lamps, grille, bumpers, trim, wheels/tyres, paint, interior, shadow direction, restrained realistic museum-catalogue lighting and surface detail. Preserve real full-size vehicle geometry, no toy distortions, no changed model or variant. All doors/bonnet/hatch/boot remain closed. No extra objects, people, plates text, captions or watermark.\nGenerate native opaque PNG exactly1536x1024, uniform warm museum ivory #F3EAD8 background. Same restrained contact shadow, no scenery/gradient/horizon/vignette/floor texture. This is an image-generation framing edit, not an external raster resize/crop/padding operation. Change ONLY the apparent vehicle size within the unchanged canvas by the requested modest10–12%, never back to80–85%width.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v2.png",
+          "sha256": "90e6d1567691bab1b2577d8d96b0f4258cb3759d906bcf1b263af924b12b1e1a"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v3.png",
+      "master_sha256": "b9fc44f37b1fcf313508c1957bc50003928275ad64758cf2152c95417dc73849",
+      "at_utc": "2026-11-28T14:54:51.230635+00:00",
+      "producer_status_chronological": "GENERATED_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C006-v1",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/RM-C006-GAZ66-civil-flatbed-a2-receipt.json",
+      "receipt_sha256": "7071bd6fd79bb6b9e4a3d5546cb7d543f31ffea7512d29676d0b4d16b9e80cde",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/sealed-two-gaz-roof-edits-arguments.json",
+      "original_arguments_sha256": "6d63fc8576787e1eed76236738a6f6881590564ca6ed08b0aba1a68bebdfe6fe",
+      "argument_member_key": "RM-C006",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Image1 is our OWN generated GAZ66 EDIT TARGET. Image2 is our OWN Kat museum-style anchor only. Preserve Image1 exactly except the following tiny correction.\nREMOVE ONLY the TWO small amber roof marker lamp assemblies at the FRONT UPPER CORNERS of the cab ROOF, above the windshield: the little amber domes at approximately (380,273) and (638,267) on this1536x1024 image. Restore ordinary olive painted metal at those two tiny roof locations. Preserve the original ribbed roof surface, rib lines, contour and gutter; no amber lamps anywhere on the roof.\nCRITICAL: KEEP the TWO CORRECT round amber FRONT-PANEL indicators mounted BELOW the windshield and ABOVE the main round headlamps, approximately (329,476) and (588,477). Those front-panel amber lamps MUST NOT be removed, recoloured or moved. Also keep both round main headlamps unchanged.\nEverything else is invariant: exact cab shape, divided windshield, wipers, doors, mirrors, grille, bumper/winch/cable/rollers, tow eyes, chassis, axles, tyres/wheels, spare wheel, platform/bed OR tanker and every tank hatch/rail/storage box, olive paint, tiny wear, geometry, all shadows and lighting. Keep the same real vehicle, identical nose-left front three-quarter headlamp-height perspective, identical framing around68%width with complete vehicle in frame, and the same restrained museum-catalogue rendering. Do not move the camera, crop, resize, stretch, mirror, redraw the vehicle or alter equipment. Do not add any Kat truck/rocket elements from Image2. No text/captions/watermarks.\nOutput native opaque PNG exactly1536x1024, no transparency, uniform museum ivory #F3EAD8. The ONLY visible change is disappearance of the TWO CAB-ROOF amber marker lamps, with smooth continuation of the originally ribbed painted roof.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+          "sha256": "3ca512971a4445fa34a76eec2ac8f60d7122b7cceda6bd49992a61bb3970e5e8"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+      "master_sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae",
+      "at_utc": "2026-11-28T14:47:15.972833+00:00",
+      "producer_status_chronological": "AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C012-v1",
+      "receipt_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/RM-C012-GAZ66-civil-rounded-tanker-a2-receipt.json",
+      "receipt_sha256": "0fc18559c30cfd9fc3316916fe62ab8178dd926b4f4aacb96f69de8046a99838",
+      "original_arguments_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/sealed-two-gaz-roof-edits-arguments.json",
+      "original_arguments_sha256": "6d63fc8576787e1eed76236738a6f6881590564ca6ed08b0aba1a68bebdfe6fe",
+      "argument_member_key": "RM-C012",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Image1 is our OWN generated GAZ66 EDIT TARGET. Image2 is our OWN Kat museum-style anchor only. Preserve Image1 exactly except the following tiny correction.\nREMOVE ONLY the TWO small amber roof marker lamp assemblies at the FRONT UPPER CORNERS of the cab ROOF, above the windshield: the little amber domes at approximately (380,273) and (638,267) on this1536x1024 image. Restore ordinary olive painted metal at those two tiny roof locations. Preserve the original ribbed roof surface, rib lines, contour and gutter; no amber lamps anywhere on the roof.\nCRITICAL: KEEP the TWO CORRECT round amber FRONT-PANEL indicators mounted BELOW the windshield and ABOVE the main round headlamps, approximately (329,476) and (588,477). Those front-panel amber lamps MUST NOT be removed, recoloured or moved. Also keep both round main headlamps unchanged.\nEverything else is invariant: exact cab shape, divided windshield, wipers, doors, mirrors, grille, bumper/winch/cable/rollers, tow eyes, chassis, axles, tyres/wheels, spare wheel, platform/bed OR tanker and every tank hatch/rail/storage box, olive paint, tiny wear, geometry, all shadows and lighting. Keep the same real vehicle, identical nose-left front three-quarter headlamp-height perspective, identical framing around68%width with complete vehicle in frame, and the same restrained museum-catalogue rendering. Do not move the camera, crop, resize, stretch, mirror, redraw the vehicle or alter equipment. Do not add any Kat truck/rocket elements from Image2. No text/captions/watermarks.\nOutput native opaque PNG exactly1536x1024, no transparency, uniform museum ivory #F3EAD8. The ONLY visible change is disappearance of the TWO CAB-ROOF amber marker lamps, with smooth continuation of the originally ribbed painted roof.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/masters/RM-C012-GAZ66-civil-rounded-tanker-a1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/masters/RM-C012-GAZ66-civil-rounded-tanker-a1.png",
+          "sha256": "555debfc545e2d0d7f884e690dba02526c3d6c7ae63664b091f0c6ff7bb0bfd3"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+      "master_sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829",
+      "at_utc": "2026-11-28T14:48:41.226651+00:00",
+      "producer_status_chronological": "AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C001-v2",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C001-corrective-v2-generation-receipt.json",
+      "receipt_sha256": "38d9a0dde7368d7473af5af30b3968b40a2ed6148381265057592742ed48cc17",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C001.corrective-v2.actual-args.json",
+      "original_arguments_sha256": "4547ec3f1a9d0c93a457ebe1df86c0377fe6a4f3104bb58d2c8f22957ff9c9e6",
+      "argument_member_key": "RM-C001",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nImage 1 is our OWN generated UAZ-452D civil flatbed v1 and is the edit target. Image 2 is our OWN Katyusha illustration, a CAMERA/LIGHT/STYLE reference ONLY, not a vehicle identity reference. No third-party images are supplied.\nCorrect the compact cab and platform proportions of image 1 while preserving its UAZ front identity, round headlights, low dark grille, divided front windscreen, olive cab colour, light grey-beige wooden low-sided platform, realistic full-size materials and two-axle/four-single-wheel arrangement.\n\nCRITICAL CAB CORRECTION: this UAZ-452D has a SHORT TWO-SEAT cab. On the visible DRIVER'S SIDE there is ONLY the side door's main window with its normal small front vent/quarter pane. REMOVE THE ENTIRE EXTRA WINDOW BEHIND THE DOOR and REMOVE THE CAB EXTENSION that contains it. The vertical REAR WALL of the cab must stand IMMEDIATELY BEHIND THE DOOR, just after the door's trailing edge. There is no rear side quarter window, no second row of seats, no crew-cab section and no side body panel continuing behind the door. This is not a double-cab or shortened passenger van.\nThe TWO rear cab windows belong ONLY on the VERTICAL BACK WALL, facing the cargo platform. They must never appear as additional side windows. They may be mostly invisible at this front-three-quarter camera angle; do NOT expose them by adding side glazing or cutting the cab open.\nUse the space released by shortening the cab for a correspondingly LONGER LOW OPEN WOODEN PLATFORM, about half of the full vehicle's length, matching a compact full-size UAZ-452D rather than a short toy bed. Keep low solid timber sideboards, simple thin hinges/latches, one closed low tailgate and an empty open top. No upper rails, hoops, canvas, load, people or added equipment.\n\nFRAMING CORRECTION: generate the final native composition with a slightly wider camera view and more ivory margin. Whole vehicle should span approximately x=230 through x=1306 on a 1536-wide canvas (about 70% width), rather than the approximately 76% width of image 1. Preserve the natural nose-LEFT front-three-quarter viewpoint with driver's side visible and camera around headlamp height. Full-size geometry takes priority over a precise box. Keep complete mirrors and wheels in frame, soft contact shadow and uniform warm ivory #F3EAD8 background. No floor line or scenery.\nOutput exactly 1536x1024, opaque PNG. This is a newly generated native edit; do not crop, pad, resize, mirror or recolour a finished raster. No packaging, miniature diecast details, captions, watermarks or invented registration/insignia. Do not inherit any Katyusha bonnet, chassis, launcher, axle count or military identity from image 2.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v1.png",
+          "sha256": "e982d0234647ec43c3665555c6209578ccdf5de338b9bf1dcad08f86101b273a"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v2.png",
+      "master_sha256": "bd0a233a555f80992f496c5c344884522d2421e3513570f0e114ee077cbd2f55",
+      "at_utc": "2026-11-28T14:43:13.825842+00:00",
+      "producer_status_chronological": "ROOT_AUTHORIZED_CORRECTIVE_OUTPUT_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C001-v1",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C001-generation-receipt.json",
+      "receipt_sha256": "b174c1667435e286408241bca0863e3274fceac9857102cf914e5c8d9ff8babb",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C001.actual-args.json",
+      "original_arguments_sha256": "f4bf72327fa23c154bb8d34a3fb4f9bb7287b2a88f3af5d3c2714a1de36c1c6a",
+      "argument_member_key": "RM-C001",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup.\nCreate one archival catalogue illustration of a REAL FULL-SIZE Soviet UAZ-452D vehicle, not a toy or scale model.\nINPUT IMAGE ROLE: the single provided OWN Katyusha image is a reference for illustration style, camera, framing, light and background ONLY. Do NOT inherit its long bonnet, grille, military identity, third axle, rocket launcher, weathering or equipment. No third-party photographic pixels are supplied or permitted as conditioning input.\nOutput exactly 1536 by 1024 pixels, opaque PNG, landscape 3:2. Uniform warm ivory #F3EAD8 backdrop; no horizon, scenery, gradient or floor line. Only a soft restrained contact shadow.\nOne whole vehicle, nose LEFT, rear RIGHT, driver's side longitudinal face visible in front three-quarter view. Natural perspective, camera approximately at headlamp height. All wheels, mirrors and equipment fully within frame. Aim for 69–72% canvas width and roughly 50–56% height, but real vehicle proportions have priority over occupancy.\nRealistic archival automotive illustration, clean readable surfaces and soft neutral light matching the OWN style reference. Correct full-size proportions, realistic rubber tyres, thin sheet metal, glass, wood and fittings. No diecast seam, mould flash, thick toy glazing, oversized wheels, pedestal, packaging, background objects, people, captions, watermarks, invented licence plates or invented markings.\nCommon chassis: short compact forward-control two-seat UAZ-452D cab, cab over the front axle, rounded roof and front corners, near-vertical broad divided windscreen, short side door and front quarter glazing, round headlamps and small circular sidelights, low dark front grille, simple dark bumper. TWO axles, FOUR single wheels. No long hood, no extra axle, no modern UAZ styling. TWO separate rectangular rear cab windows, not one broad rear window; depict their separation naturally where the angle allows, never cut the cab away to expose them.\n\nSPECIFIC BODY — LOW OPEN FLATBED: separate short cab and short low-sided wooden cargo platform behind it. The platform has low solid horizontal timber sideboards, simple hinges/latches and a low tailgate, with an OPEN EMPTY top. The sideboards are substantially lower than a tall military metal platform. Keep the short ordinary UAZ wheelbase and modest rear overhang. Plain olive/khaki cab, natural pale grey-beige painted wooden bed, dark chassis and ordinary pressed-steel wheels. No canvas, hoops, high upper rails, enclosed box, fire equipment or service insignia. Do not turn it into a UAZ-33036 long-wheelbase truck or integral UAZ-452 van.\nRender a plausible real full-size vehicle from these facts; do not reproduce miniature casting exaggerations. Hidden underbody fittings are restrained and not presented as identifying equipment.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v1.png",
+      "master_sha256": "e982d0234647ec43c3665555c6209578ccdf5de338b9bf1dcad08f86101b273a",
+      "at_utc": "2026-11-28T14:39:50.563329+00:00",
+      "producer_status_chronological": "GENERATED_INITIAL_CANDIDATE_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C003-v1",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C003-generation-receipt.json",
+      "receipt_sha256": "390c42c610a24acc09b7690d9ff11b1deec91cf77ad349a04b4c8b277cfb2736",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C003.actual-args.json",
+      "original_arguments_sha256": "7003db70083e4d3a0d2916745e97362af9abc660223098ea7c27699747043d0e",
+      "argument_member_key": "RM-C003",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup.\nCreate one archival catalogue illustration of a REAL FULL-SIZE Soviet UAZ-452D vehicle, not a toy or scale model.\nINPUT IMAGE ROLE: the single provided OWN Katyusha image is a reference for illustration style, camera, framing, light and background ONLY. Do NOT inherit its long bonnet, grille, military identity, third axle, rocket launcher, weathering or equipment. No third-party photographic pixels are supplied or permitted as conditioning input.\nOutput exactly 1536 by 1024 pixels, opaque PNG, landscape 3:2. Uniform warm ivory #F3EAD8 backdrop; no horizon, scenery, gradient or floor line. Only a soft restrained contact shadow.\nOne whole vehicle, nose LEFT, rear RIGHT, driver's side longitudinal face visible in front three-quarter view. Natural perspective, camera approximately at headlamp height. All wheels, mirrors and equipment fully within frame. Aim for 69–72% canvas width and roughly 50–56% height, but real vehicle proportions have priority over occupancy.\nRealistic archival automotive illustration, clean readable surfaces and soft neutral light matching the OWN style reference. Correct full-size proportions, realistic rubber tyres, thin sheet metal, glass, wood and fittings. No diecast seam, mould flash, thick toy glazing, oversized wheels, pedestal, packaging, background objects, people, captions, watermarks, invented licence plates or invented markings.\nCommon chassis: short compact forward-control two-seat UAZ-452D cab, cab over the front axle, rounded roof and front corners, near-vertical broad divided windscreen, short side door and front quarter glazing, round headlamps and small circular sidelights, low dark front grille, simple dark bumper. TWO axles, FOUR single wheels. No long hood, no extra axle, no modern UAZ styling. TWO separate rectangular rear cab windows, not one broad rear window; depict their separation naturally where the angle allows, never cut the cab away to expose them.\n\nSPECIFIC BODY — SEPARATE ROUNDED-ROOF CARGO BOX: retain the short UAZ-452D cab, with a visibly separate cargo box immediately BEHIND the cab. The cargo box is taller than the cab and has straight plain UNGLAZED vertical side walls and a smoothly ARCHED/BARREL-ROUNDED ROOF across its width. Its body remains rectangular below the roof curve. Include thin perimeter seams, simple edge trim and two closed rear doors with a central vertical seam where naturally visible. It is a compact truck-mounted closed cargo box, not an integral passenger van. No side windows, no passenger seats, no canvas or hoops, no side service hatch, no roof rack, no refrigeration unit or invented commercial lettering.\nYellow cab, plain olive cargo box, dark chassis and wheels. The cab-to-box boundary and the box's higher rounded roof must be clearly readable. Do not turn the whole body into a stretched UAZ Bukhanka bus, modern UAZ, Kubanets bus or integral fire van. No unsupported equipment or exact body index.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+      "master_sha256": "4d3158864811cc46e88ce168f10bcd22a180880c93bf2cc60bc343de09a62721",
+      "at_utc": "2026-11-28T14:40:39.027200+00:00",
+      "producer_status_chronological": "GENERATED_INITIAL_CANDIDATE_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C005-v2",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-corrective-v2-generation-receipt.json",
+      "receipt_sha256": "ec90fc1e33ded37e7a71b2afe7f6409c803118c7efe028b390ca7ea82eb7b67b",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.corrective-v2.actual-args.json",
+      "original_arguments_sha256": "27d9b7733a243cfc9a808c2030e942f12905981ae4d006f98cf192e46067b6bf",
+      "argument_member_key": "RM-C005",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nIMAGE ROLES: Image 1 is our OWN C005 fire-vehicle v1, the EDIT TARGET. Image 2 is our OWN C003 box truck, a SHORT CAB SHAPE REFERENCE ONLY: use its compact two-seat cab length and side glazing arrangement, but do NOT copy its yellow colour, box body or cargo roof. Image 3 is our OWN Katyusha, STYLE/CAMERA/LIGHT reference ONLY: do not copy its long bonnet, military identity, launcher or axle arrangement. No third-party photograph is supplied.\n\nMake precisely two body corrections to the red UAZ-452D fire vehicle in image 1, with a wider native camera framing:\n1. SHORTEN THE CAB. Remove the entire extra rear SIDE window and the entire cab extension behind the side door. Match the compact SHORT TWO-SEAT cab length of image 2. The cab's vertical BACK WALL must be IMMEDIATELY BEHIND THE DOOR'S REAR EDGE. Each side has only the normal door main window and small front vent/quarter pane. NO rear side quarter window, no rear row, no extra pillar/glass behind the door. Two small windows may exist on the vertical BACK wall only, never as additional side glazing. Do not force them into view.\n2. MOVE THE SINGLE WATER MONITOR OFF THE CAB ROOF AND ONTO THE REAR FIRE DECK. The red cab roof must be entirely CLEAR and unoccupied, with no monitor base, bracket or pipe touching it. Fit one elevated vertical pedestal bolted to the FRONT END OF THE REAR FIRE-EQUIPMENT DECK immediately BEHIND the cab's back wall. This pedestal starts at the deck floor, visibly separate from the roof, and rises just behind the cab to carry one swivelling water monitor whose barrel is above roof height and points forward over the cab. Its base belongs to the cargo/fire platform, NOT the roof. Keep the base and support mechanically readable at the deck's front corner so it cannot be mistaken for a roof mount.\n\nKeep the image-1 red open diamond-plate upper deck, thin continuous safety railings, low red side/tool compartments, one modest horizontal red cylinder on the deck and a modest hose connection. The monitor must be ONE plausible fire water nozzle/barrel with a compact mechanical swivel/yoke, NOT twin barrels, weapons, a V-shaped toy fork or a rocket launcher. No invented plumbing nest. Red cab/body, dark chassis, ordinary small pressed-steel wheels and four single tyres on two axles. Plain red finish: no station numbers, unit graphics, apparatus index, flashing lightbar or invented lettering. Preserve correct round headlamps, compact UAZ front grille and divided windscreen. Real full-size automotive engineering and proportions, not toy casting or oversized wheels. Do not introduce an enclosed van or a tanker body.\n\nNative output: exactly 1536 x 1024 pixels, opaque PNG. WIDER CAMERA composition with broad margins: whole vehicle INCLUDING THE MONITOR BARREL roughly fits x=230 to x=1306 (about 70% canvas width); do not fill 76% or more. Maintain full-size proportions rather than distorting to a box. Nose LEFT, rear RIGHT, front-three-quarter with DRIVER'S SIDE visible, camera near headlamp height, whole vehicle and all equipment inside frame. Uniform warm ivory #F3EAD8, no gradient, horizon, scenery or floor line; soft restrained contact shadow and archival lighting. No raster resize, padding, cropping, recolouring or mirroring. No packaging, pedestal, people, watermark or captions.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v1.png",
+          "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v1.png",
+          "sha256": "f3437f1ebb94f65c124f339c00b60e0fab111bf7851c2bc85e40311f1366b4ab"
+        },
+        {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+          "sha256": "4d3158864811cc46e88ce168f10bcd22a180880c93bf2cc60bc343de09a62721"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v2.png",
+      "master_sha256": "b765aa4e3d25a7fcc2fd8ff179beb59c210cbe7d50c25ab124860c15dc420acc",
+      "at_utc": "2026-11-28T14:45:44.232907+00:00",
+      "producer_status_chronological": "ROOT_AUTHORIZED_CORRECTIVE_OUTPUT_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C005-v3",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-corrective-v3-generation-receipt.json",
+      "receipt_sha256": "55308ac76e304c4c5e5f8161941c7f1c318ec1681336378188e591e5b039cc5f",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.corrective-v3.actual-args.json",
+      "original_arguments_sha256": "a173972b6753593264b7a62b9a86ce44e27d700778533d1a47706ac140b00125",
+      "argument_member_key": "RM-C005",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit.\nThe SINGLE input image is our OWN C005-v2 generated illustration and is the EDIT TARGET. No external photograph is supplied. Make only the targeted equipment/surface corrections below; preserve the correct short two-seat UAZ-452D cab, absence of any extra rear SIDE window, wheelbase, wheels, plain red body colour, nose-left driver's-side front-three-quarter camera, light, ivory background and current approximately 68% vehicle-width framing.\n\nTARGETED CORRECTIONS:\nA. REMOVE the conspicuous round hose coupling/outlet from the visible DRIVER'S SIDE of the rear fire body. There must be NO round hose connection anywhere on this visible side. The factual rear hose connection belongs only on the REAR end face, which need not be visible from this front-three-quarter angle; do not wrap it around onto the side.\nB. REMOVE all rectangular latched cabinet-door divisions, hinges, handles, latches and small side doors from the visible red fire-body side. Replace that side surface with one plain red sheet-metal panel reinforced by EXACTLY THREE LONG HORIZONTAL STIFFENING RIBS, one above another, extending along the side. These ribs are integral shallow structural pressings; no cupboard doors or handles between them. Preserve the rear wheel opening and existing underbody geometry.\nC. LOWER the monitor's tall vertical pedestal by approximately 20–25%, so the ONE water monitor's barrel is only just ABOVE the cab roof rather than on a very tall tower. Keep the pedestal base bolted to the FRONT END OF THE REAR FIRE DECK immediately BEHIND the cab, completely separate from the cab roof. The red cab roof remains clear and unoccupied. Preserve ONE mechanically plausible swivelling water nozzle/barrel pointing forward over the cab, not twin arms, twin cannons, a weapon or a toy fork. Do not introduce new hoses, pumps or apparatus identity.\n\nPreserve the open equipment deck with its continuous LOW thin guardrail and small horizontal red cylinder. Keep the short cab rear wall immediately behind its door; no rear row of seats, no additional SIDE window, no crew-cab extension. Do not alter the grille, headlamps, tyres, axles, wheelbase, compact vehicle identity or body arrangement. Plain red finish, no invented station numbers, suffix, appliance index, lights, sirens or lettering.\n\nRetain the current broad margins and full-size vehicle proportions. Whole vehicle and entire monitor remain in frame at the current size and perspective, not zoomed larger. Native output exactly 1536x1024, opaque PNG, uniform warm ivory #F3EAD8, soft archival light and restrained contact shadow. No raster resize, crop, padding, recolouring, mirroring or added scenery. Do not copy any miniature casting artefacts: this depicts a real full-size vehicle.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v2.png",
+          "sha256": "b765aa4e3d25a7fcc2fd8ff179beb59c210cbe7d50c25ab124860c15dc420acc"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v3.png",
+      "master_sha256": "4e756c71290bde079c57e8a86bf675d9e23f2948f8b5f9479b4a81b38b45c718",
+      "at_utc": "2026-11-28T14:54:20.054051+00:00",
+      "producer_status_chronological": "ROOT_AUTHORIZED_FINAL_PRECISE_EDIT_OUTPUT_AWAITING_ROOT_AND_PEER_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C005-v1",
+      "receipt_path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-generation-receipt.json",
+      "receipt_sha256": "69ef9f9f8af8b4dbf5341d9538e367fe5406cfa5bcd11ad2ee8d90c5f7e7288f",
+      "original_arguments_path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.actual-args.json",
+      "original_arguments_sha256": "ccabf51b5f68fbb6258fab929ac554828c51113ecab94b912307903b5d24a732",
+      "argument_member_key": "RM-C005",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: product-mockup.\nCreate one archival catalogue illustration of a REAL FULL-SIZE Soviet UAZ-452D vehicle, not a toy or scale model.\nINPUT IMAGE ROLE: the single provided OWN Katyusha image is a reference for illustration style, camera, framing, light and background ONLY. Do NOT inherit its long bonnet, grille, military identity, third axle, rocket launcher, weathering or equipment. No third-party photographic pixels are supplied or permitted as conditioning input.\nOutput exactly 1536 by 1024 pixels, opaque PNG, landscape 3:2. Uniform warm ivory #F3EAD8 backdrop; no horizon, scenery, gradient or floor line. Only a soft restrained contact shadow.\nOne whole vehicle, nose LEFT, rear RIGHT, driver's side longitudinal face visible in front three-quarter view. Natural perspective, camera approximately at headlamp height. All wheels, mirrors and equipment fully within frame. Aim for 69–72% canvas width and roughly 50–56% height, but real vehicle proportions have priority over occupancy.\nRealistic archival automotive illustration, clean readable surfaces and soft neutral light matching the OWN style reference. Correct full-size proportions, realistic rubber tyres, thin sheet metal, glass, wood and fittings. No diecast seam, mould flash, thick toy glazing, oversized wheels, pedestal, packaging, background objects, people, captions, watermarks, invented licence plates or invented markings.\nCommon chassis: short compact forward-control two-seat UAZ-452D cab, cab over the front axle, rounded roof and front corners, near-vertical broad divided windscreen, short side door and front quarter glazing, round headlamps and small circular sidelights, low dark front grille, simple dark bumper. TWO axles, FOUR single wheels. No long hood, no extra axle, no modern UAZ styling. TWO separate rectangular rear cab windows, not one broad rear window; depict their separation naturally where the angle allows, never cut the cab away to expose them.\n\nSPECIFIC BODY — OPEN FIRE-EQUIPMENT DECK AND ONE ELEVATED MONITOR: a red UAZ-452D fire vehicle with a separate short OPEN fire-equipment platform behind the cab. Low enclosed red side/tool compartments under a diamond-plate upper working deck. Thin continuous metal safety railings around the upper deck, mechanically plausible brackets and one modest horizontal red cylindrical equipment vessel on the deck.\nInstall ONE single mechanically plausible water monitor/nozzle on a swivelling pedestal immediately behind and ABOVE the cab. Its single nozzle points forward over the cab. Show a realistic single discharge barrel and compact support/yoke, NOT a toy V-shaped fork, NOT twin cannons, NOT a rocket launcher, NOT an antiaircraft gun. Keep the monitor's elevation within a plausible compact firefighting apparatus silhouette. Include one modest hose connection on the compartment body, without a nest of invented plumbing.\nRed cab and equipment body, dark chassis, ordinary small pressed-steel wheels, restrained metallic rails. No enclosed full-height van, no large rectangular box, no exposed large tanker barrel, no aerial ladder, no roof lightbar, no siren cluster, no crew, no hoses spread on ground, no station numbers or apparatus suffix. The exact historical apparatus designation is not asserted. Keep deck, railings and single monitor distinct and legible while translating miniature simplifications into plausible full-size engineering.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v1.png",
+      "master_sha256": "f3437f1ebb94f65c124f339c00b60e0fab111bf7851c2bc85e40311f1366b4ab",
+      "at_utc": "2026-11-28T14:41:36.824778+00:00",
+      "producer_status_chronological": "GENERATED_INITIAL_CANDIDATE_AWAITING_ROOT_QA",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C006-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C006-a1-native-receipt.json",
+      "receipt_sha256": "7ef583e412f62b183a490024c237c843929a80619292357709d1f983fbec3d26",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C006-a1b-arguments.json",
+      "original_arguments_sha256": "04bf24e16fb023009894a3f0d9f7fed4f6018a001e8f95900e9408759d2985df",
+      "argument_member_key": "RM-C006",
+      "arguments_derived_relative_paths": {
+        "prompt": "COMPOSITION IS MANDATORY: On the native1536x1024 canvas, put the ENTIRE complete vehicle inside approximatelyx230..1306 with at least220pixels of uniform ivory margin on BOTH left and right. Vehicle width about1076pixels (~70%). Do not fill80–90percent of the frame. Use a genuinely wider camera distance and retain normal full-size proportions; do not stretch or squash. Match the vehicle occupancy of Image1, the approved own Katyusha anchor. The final vehicle must have broad balanced breathing room.\n\nCreate one archival catalogue illustration of a real FULL-SIZE vehicle, not a scale model or toy. Apply the separately supplied OWN Katyusha illustration only to camera, lighting, framing, background and rendering style; do not borrow its truck shape, chassis, launcher, markings or equipment. No third-party image may be used as conditioning input. Use the factual geometry specification below rather than copying miniature moulding artefacts.\nCanvas: exactly 1536 x 1024 pixels, opaque PNG, 3:2. Uniform warm ivory background #F3EAD8, no horizon, scenery, gradient, floor line or pedestal. Whole vehicle in front three-quarter view, nose pointing left, rear right, driver's longitudinal side visible. Camera around headlamp height, natural perspective, complete mirrors and equipment inside frame. Soft neutral archival light, restrained soft contact shadow. Correct full-size automotive proportions, realistic materials and tyres; no diecast seams, toy wheels, packaging or miniature base. No captions, watermarks, logos unrelated to the stated vehicle or invented registration numbers.\n\nVehicle: a plain civilian Soviet GAZ-66 cabover 4x4 open flatbed truck. Short two-seat cab with a divided windscreen and two separate rear cab windows. Two axles, four single off-road wheels. Fit the clearly visible FRONT WINCH and its projecting roller/fairlead assembly; this is not the non-winch retained illustration. Use normal full-size wheel and suspension proportions.\nBehind the cab is a high-sided wooden cargo platform: solid lower board sections, upright stakes and two open horizontal upper rails. The empty platform is open at the top. No canvas, bows, load, figures or crane. A vertical spare wheel sits in the cab-to-bed gap on one lateral side, with a utility box on the opposite side; show only what the chosen natural angle reveals, do not duplicate the spare on both sides. Plain olive/khaki civilian finish, ordinary dark chassis and wheels. No UN letters, Aeroflot emblem, emergency livery or military insignia.\nDo not replace the cargo platform with a low metal drop-side body, tanker, box van or rocket launcher. Do not enlarge model casting ridges or copy mould seams. Hidden mechanical details should be restrained and mechanically plausible, not invented as identifying equipment.\n\nFraming calibration: render the complete truck at approximately69–72 percent of canvas width and approximately50–55 percent of canvas height, optically centred. Leave broad balanced ivory breathing room around every bumper, mirror, tyre and rear corner. Retain correct actual cab/bed/chassis proportions; never distort the truck to hit percentages. Output one native PNG exactly1536x1024.\n",
+        "referenced_image_paths": [
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+      "master_sha256": "3ca512971a4445fa34a76eec2ac8f60d7122b7cceda6bd49992a61bb3970e5e8",
+      "at_utc": "2026-11-28T14:39:39.498298+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C008-TANKER-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C008-TANKER-a1-native-receipt.json",
+      "receipt_sha256": "b719117b8b66825333aae7981c2cf426bb2e4517c2b807c706f9d298d5e5b9ac",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C008-TANKER-a1-arguments.json",
+      "original_arguments_sha256": "a34c82ca4d477aec9c0b816f9584b19e7843790d39ed44ae3cc9839c837d5439",
+      "argument_member_key": "RM-C008-TANKER",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Make ONE white UN-livery variant of our OWN GAZ-66 rounded tanker Image1. CHANGE ONLY PAINT/LIVERY: white cab, white front bumper, white low rounded tank and lower side equipment cabinets, white wheel rims, dark rubber/chassis. Put simple light-blue/cyan uppercase letters \"UN\" on the visible cab door and the cab roof. No extra wording or insignia. Preserve the low rounded/elliptical tank, single dominant top filler hatch plus small vent, cabinet silhouette/rear-wheel cutouts, spare behind cab, winch and all chassis geometry. Do not substitute a rectangular firefighting body or an exposed tall cylindrical tank.\nINVARIANTS: Image1 is our OWN generated and inspected illustration, supplied as the edit target. Preserve its vehicle geometry, short cab, divided windscreen, ordinary door/window layout, mirrors, FRONT WINCH and projecting roller fairlead, front amber signal lamps ABOVE round main headlamps, two axles/four single wheels, spare-wheel position and normal full-size proportions. Do NOT add roof marker lamps, beacons, people, equipment, captions, watermarks, registration or fleet numbers. Preserve framing and viewpoint: native1536x1024 opaque PNG, entire vehicle about68–70percent canvas width, noseLEFT/rearRIGHT/driver-side longitudinal flank visible at moderate headlamp-height front three-quarter. No crop/pad/mirror/resize of completed raster. Background visually uniform warm museum ivory #F3EAD8, neutral archival studio rendering and one restrained soft contact shadow. Preserve broad balanced ivory margins. This is a realistic FULL-SIZE prototype illustration, never a diecast miniature/toy/casting or packaging photograph. No third-party pixels are supplied.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+          "sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C008-TANKER-GAZ66-UN-rounded-tanker-a1.png",
+      "master_sha256": "d54e01637ec114b34a510ebe03fbc4d0b151b5bd682c67bbbdf56118e5e27eda",
+      "at_utc": "2026-11-28T14:55:36.226830+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C008-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C008-a1-native-receipt.json",
+      "receipt_sha256": "e5a20117bc1482ad0df65f27f4802a2ad908d290228daf707aa495519c65bf41",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C008-a1-arguments.json",
+      "original_arguments_sha256": "4466585a598116392942f4a30a08e7390e0f8c044595f24aefd06c1b6d85a7c4",
+      "argument_member_key": "RM-C008",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Make ONE livery variant of our OWN GAZ-66 open wooden high-sided flatbed Image1. CHANGE ONLY the PAINT/LIVERY: white cab, white front bumper, white cargo platform with its two open upper rails and white wheel rims. Keep rubber black and the chassis dark. Put the simple letters \"UN\" in clear light-blue/cyan capitals on the visible cab door and on the cab roof, matching the miniature's documented UN configuration. No extra wording or insignia. Keep every body part and the empty OPEN cargo bed unchanged, including winch/rollers, spare and high side stakes. Do not turn it into a covered truck, tanker or box van.\nINVARIANTS: Image1 is our OWN generated and inspected illustration, supplied as the edit target. Preserve its vehicle geometry, short cab, divided windscreen, ordinary door/window layout, mirrors, FRONT WINCH and projecting roller fairlead, front amber signal lamps ABOVE round main headlamps, two axles/four single wheels, spare-wheel position and normal full-size proportions. Do NOT add roof marker lamps, beacons, people, equipment, captions, watermarks, registration or fleet numbers. Preserve framing and viewpoint: native1536x1024 opaque PNG, entire vehicle about68–70percent canvas width, noseLEFT/rearRIGHT/driver-side longitudinal flank visible at moderate headlamp-height front three-quarter. No crop/pad/mirror/resize of completed raster. Background visually uniform warm museum ivory #F3EAD8, neutral archival studio rendering and one restrained soft contact shadow. Preserve broad balanced ivory margins. This is a realistic FULL-SIZE prototype illustration, never a diecast miniature/toy/casting or packaging photograph. No third-party pixels are supplied.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+          "sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C008-GAZ66-UN-flatbed-a1.png",
+      "master_sha256": "c218d277e8fb67c54c1182e90be927206872dfaa6952c65a4bf5582baf2e3f4e",
+      "at_utc": "2026-11-28T14:54:31.699521+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C012-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C012-a1-native-receipt.json",
+      "receipt_sha256": "702e42fc800cc1633407081280dcd356b5bfb2b7641455949a41f25c3a36f979",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C012-a1-arguments.json",
+      "original_arguments_sha256": "cff0fd1cb017e2bf0911878d7d2650514824251b030efbbc7b4b4272da2f3d2a",
+      "argument_member_key": "RM-C012",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Produce ONE new full-size GAZ-66 tank-truck catalogue illustration from our OWN generated Image1. Image1 is our own GAZ-66 civil flatbed master; preserve its short cab, front fascia, divided windscreen, mirrors, visible FRONT WINCH and projecting roller fairlead, two-axle four-single-wheel chassis, natural perspective, full-size proportions, restrained olive paint and lighting. Image2 is our OWN approved Katyusha camera/background/style anchor ONLY, not the truck identity.\n\nCHANGE ONLY THE CARGO SUPERSTRUCTURE: Replace the open wooden stake-sided platform of Image1 with the documented low ROUNDED/ELLIPTICAL tanker body. The tank lies longitudinally behind the separate cab, with smoothly curved top and rounded ends. Its top is LOWER than the cab roof, roughly at the cab lower-window/upper-door level; it must not become a tall cylindrical semi-trailer tank. One large circular filler hatch and one small vent on top. Continuous low rectangular equipment cabinets run along the lower tank sides for its full length, with proper cut-outs around the rear wheels and a slender upper edge rail. A single vertical spare wheel remains in the gap between cab and tank, only on its actual lateral side. Preserve the compact full-size GAZ-66 wheelbase and overall length; two axles, four single tyres. The tank occupies approximately the same cargo length as the old platform. No wooden sideboards remain. Do not add unproved pump racks, giant hose reels, ladders, visible cabinet contents, apparatus labels or capacities. This is NOT the separate tall rectangular firefighting equipment body.\n\nFinish: plain restrained olive/khaki tank and cab, dark chassis/wheels, no UN/Aeroflot/fire service graphics, no registration numbers, no captions/watermarks. This is a realistic full-size illustrative vehicle, never a miniature, diecast casting, plastic toy or a vehicle on a base.\n\nMANDATORY COMPOSITION: exact native1536x1024 opaque PNG, 3:2. Preserve the scale of Image1: entire vehicle approximatelyx230..1306 (~70%canvas width), broad uniform ivory margins on both sides. Never fill80–90% of the frame. Genuine front three-quarter camera at headlamp height, noseLEFT/rearRIGHT/driver longitudinal side visible. Retain all mirrors, winch rollers, bumpers and tyres. Uniform warm museum ivory #F3EAD8; no horizon, scenery, floor texture, gradient or vignette. One restrained soft contact shadow. Neutral archival studio rendering, no HDR/cinematic contrast/excessive gloss. Do not crop, pad, mirror, distort or externally resize the finished raster.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+          "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+          "sha256": "3ca512971a4445fa34a76eec2ac8f60d7122b7cceda6bd49992a61bb3970e5e8"
+        },
+        {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C012-GAZ66-civil-rounded-tanker-a1.png",
+      "master_sha256": "555debfc545e2d0d7f884e690dba02526c3d6c7ae63664b091f0c6ff7bb0bfd3",
+      "at_utc": "2026-11-28T14:42:19.248047+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C013-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C013-a1-native-receipt.json",
+      "receipt_sha256": "07a6b834a1cf8adecdd5f2232ea0fbebd39808387213ecbde2afd0a4decf350e",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C013-a1-arguments.json",
+      "original_arguments_sha256": "c65460bd90d5f6ba10e5e464d34ff17b0627a6300432e8dda252826fcbf82257",
+      "argument_member_key": "RM-C013",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Make ONE documented Aeroflot-livery variant of our OWN GAZ-66 rounded tanker Image1. CHANGE ONLY PAINT/LIVERY. Paint cab, front body and tank/equipment cabinets warm yellow, wheel rims pale ivory, tyres/chassis dark. Across the visible tank side add a clean broad WHITE longitudinal band. On that band place BLUE Cyrillic lettering exactly \"ОГНЕОПАСНО\" on the upper line and \"АЭРОФЛОТ\" below. At the front of the band, a restrained blue historic Aeroflot winged emblem with small blue text \"Soviet Airlines\" beneath it, as the documented miniature's livery; no other logos or serials. Keep the same low rounded tank/end shape, dominant filler hatch and small vent, low side equipment cabinets/rear wheel cutouts, spare, cab/chassis, winch, camera and scale. The design is an illustrative configuration based on the miniature, not a claim of a photographed historical fleet specimen. No UN letters, fire insignia, extra hose reels or apparatus labels.\nINVARIANTS: Image1 is our OWN generated and inspected illustration, supplied as the edit target. Preserve its vehicle geometry, short cab, divided windscreen, ordinary door/window layout, mirrors, FRONT WINCH and projecting roller fairlead, front amber signal lamps ABOVE round main headlamps, two axles/four single wheels, spare-wheel position and normal full-size proportions. Do NOT add roof marker lamps, beacons, people, equipment, captions, watermarks, registration or fleet numbers. Preserve framing and viewpoint: native1536x1024 opaque PNG, entire vehicle about68–70percent canvas width, noseLEFT/rearRIGHT/driver-side longitudinal flank visible at moderate headlamp-height front three-quarter. No crop/pad/mirror/resize of completed raster. Background visually uniform warm museum ivory #F3EAD8, neutral archival studio rendering and one restrained soft contact shadow. Preserve broad balanced ivory margins. This is a realistic FULL-SIZE prototype illustration, never a diecast miniature/toy/casting or packaging photograph. No third-party pixels are supplied.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+          "sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C013-GAZ66-Aeroflot-rounded-tanker-a1.png",
+      "master_sha256": "34807998a59c56bcc27696cbf869cdbeaf4d4c2268fa8c6c90ee7f55f8d42a34",
+      "at_utc": "2026-11-28T14:56:37.948299+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C014-a1",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C014-a1-native-receipt.json",
+      "receipt_sha256": "9bbce22fbf0a53be7d1a2d82e9b63b01c5a537844a5ede6198dc8d5f69e975ef",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C014-a1-arguments.json",
+      "original_arguments_sha256": "48b2e6945adaa75b2bb9426069f074e8cb20d58c8edbd7dc6e5ed3dc248ef838",
+      "argument_member_key": "RM-C014",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Make ONE GAZ-66 red firefighting tank/equipment vehicle, using our OWN Image1 short-cab/chassis/winch as the identity anchor. REPLACE ONLY THE WOODEN CARGO PLATFORM with a separate RED RECTANGULAR, BOX-LIKE firefighting body. The long body has high plain flat red sidewalls, a flat rear section and a RECESSED/OPEN UPPER WELL between the top side edges. Inside that recessed well is a lower rounded tank/filler element with a circular filler hatch. The overall outside silhouette must remain rectangular and box-like: NOT the low exposed rounded/elliptical tanker used in other cases. The top edges have low longitudinal ribs/strips, not a tall roof ladder rack. Keep the vertical spare behind the cab. Paint cab/body red, rims pale ivory and chassis dark. Plain restrained red side panels with discreet construction seams; no invented station numbers, apparatus indexes or extra lettering. Do not invent external side hoses, large ladder/tube racks, a roof beacon, water cannon, exposed pump panels, chrome reels or a second crew cab. Do not infer an unproved AC-30 suffix. Preserve all other cab/chassis/winch proportions, lighting, scale and viewpoint of Image1.\nINVARIANTS: Image1 is our OWN generated and inspected illustration, supplied as the edit target. Preserve its vehicle geometry, short cab, divided windscreen, ordinary door/window layout, mirrors, FRONT WINCH and projecting roller fairlead, front amber signal lamps ABOVE round main headlamps, two axles/four single wheels, spare-wheel position and normal full-size proportions. Do NOT add roof marker lamps, beacons, people, equipment, captions, watermarks, registration or fleet numbers. Preserve framing and viewpoint: native1536x1024 opaque PNG, entire vehicle about68–70percent canvas width, noseLEFT/rearRIGHT/driver-side longitudinal flank visible at moderate headlamp-height front three-quarter. No crop/pad/mirror/resize of completed raster. Background visually uniform warm museum ivory #F3EAD8, neutral archival studio rendering and one restrained soft contact shadow. Preserve broad balanced ivory margins. This is a realistic FULL-SIZE prototype illustration, never a diecast miniature/toy/casting or packaging photograph. No third-party pixels are supplied.\n",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+          "sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a1.png",
+      "master_sha256": "cdd1d07a3ce72ee10c3d30211386e079632af77368e85b0910de203851fd6d48",
+      "at_utc": "2026-11-28T14:58:16.281813+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    },
+    {
+      "attempt_id": "RM-C014-a2",
+      "receipt_path": "work/progress-rm-images-20261128/receipts/RM-C014-a2-native-receipt.json",
+      "receipt_sha256": "7076e4b138d9260bfa9b048d7368555a51b394186f80662ea57b46e19e638649",
+      "original_arguments_path": "work/progress-rm-images-20261128/sealed-prompts/RM-C014-a2-arguments.json",
+      "original_arguments_sha256": "5d505f5881bcfd73bf1ad61b467d6df615b216feae5b289c18030784140f61f6",
+      "argument_member_key": "RM-C014",
+      "arguments_derived_relative_paths": {
+        "prompt": "Use case: precise-object-edit. Edit our OWN GAZ-66 red rectangular firefighting vehicle in Image1. Preserve the entire cab, absence of roof markers, front-panel amber lights, mirrors, front winch/roller fairlead, spare, chassis, four single tyres/two axles, red/ivory palette, lighting, camera and native framing.\nMake EXACTLY TWO BODY CORRECTIONS to the RED REAR EQUIPMENT BODY:\n1. LOWER SIDE SKIRT WITH REAR WHEEL ARCH: extend the red body sidewalls downward so the side skirt overlaps the upper part of the rear-wheel height. Form the documented generous curved/polygonal wheel-arch cutout around the rear tyre. The sidewall bottom edge must no longer be one straight high line entirely above the wheel. Keep the rear wheel and axle exactly in their current place; form an arch in the BODY, never deform the tyre. Keep the red side panels otherwise plain, with only restrained existing seams, no new hose outlets or cabinet hardware.\n2. REAR TOP COVER: cover approximately the REARMOST quarter-to-third of the equipment body's upper well with a flat red metal deck/cover. Leave the FORWARD majority of the recessed/open upper well visibly open, containing the existing lower rounded tank/filler element and circular filler hatch. Rear is on canvasRIGHT. The well must not remain open from front to rear. Preserve the low longitudinal strips/top edges, no ladder rack, external side hoses, beacon, water cannon or added lettering.\nOutput ONE native opaque PNG EXACTLY1536x1024, no crop/pad/mirror/resize or other external pixel transformation. Keep the whole vehicle nearx230..1306 (~70%canvas width), noseLEFT/rearRIGHT, headlamp-height front three-quarter showing driver's longitudinal side; balanced ivory breathing room. Uniform warm museum ivory #F3EAD8, soft contact shadow, restrained realistic full-size catalogue rendering. No miniature/packaging/base, no invented index/capacity or station number.",
+        "referenced_image_paths": [
+          "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a1.png"
+        ],
+        "transparent_background": false
+      },
+      "conditioning_inputs": [
+        {
+          "path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a1.png",
+          "sha256": "cdd1d07a3ce72ee10c3d30211386e079632af77368e85b0910de203851fd6d48"
+        }
+      ],
+      "master_path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a2.png",
+      "master_sha256": "3b021a73b7b09cff9f8264997002c7e28a2a2ba4fda54cb81072c656bd22dcad",
+      "at_utc": "2026-11-28T15:01:40.513924+00:00",
+      "producer_status_chronological": "PRODUCED_PENDING_INDEPENDENT_QA_AND_ROOT_ACCEPTANCE",
+      "one_builtin_call": true
+    }
+  ]
+}

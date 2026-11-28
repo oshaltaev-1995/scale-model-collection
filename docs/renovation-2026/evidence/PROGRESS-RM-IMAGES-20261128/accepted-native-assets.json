@@ -1,0 +1,248 @@
+{
+  "count": 13,
+  "generated": 12,
+  "existing_reuse": 1,
+  "rows": [
+    {
+      "asset_id": "PRM-ZAZ966-BASE",
+      "native_path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+      "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+      "new_target_ids": [
+        "e1edb391-5311-4e92-809a-102bfde86d4c"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_ILLUSTRATION",
+      "scope_limits": [
+        "Confirmed ordinary two-door ZAZ966 body and target identity",
+        "Rear source view does not contradict native front grille; historical front-mismatch statement withdrawn",
+        "Ordinary colour and toy casting simplifications ignored under Owner direction",
+        "Not asserting complete unseen-side miniature fidelity"
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+      "source_media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+      "historical_source_proof_sha256": "9ff48725a1dedd7e413006dc3b342808a112d885a21383bd465384b6534aff5e",
+      "historical_source_literal_pointer": "/media/43",
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-existing-zaz-progress-adoption-review.json",
+      "independent_QA_sha256": "a85bf807a2ba7b7ab8af60c7be79d0d96a0a63058bc4d5c555abe15732a377c5"
+    },
+    {
+      "asset_id": "PRM-MISTRAL-3700-COUPE-v2",
+      "native_path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v2.png",
+      "sha256": "8ab44668b351abee17732fe3ccf0a44166f2b519376271e9e786cefcba527505",
+      "new_target_ids": [
+        "62290954-823e-4419-8504-44f5bd4bee6a",
+        "cd8fdf87-8730-41ee-ad9f-8411aeca3c59"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE",
+      "scope_limits": "Ordinary paint and miniature casting trim differ. Closed two-door Mistral coupe, not Spyder. Hidden rear/interior exact miniature fidelity not asserted.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-mistral-v2-uaz-c003-native-qa.json",
+      "independent_QA_sha256": "a06b51fed79961aad435ec601feaa92ab8d21b846e1e8e3b53d4949f4d930113"
+    },
+    {
+      "asset_id": "RM-C003-UAZ452D-BOX-v1",
+      "native_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+      "sha256": "4d3158864811cc46e88ce168f10bcd22a180880c93bf2cc60bc343de09a62721",
+      "new_target_ids": [
+        "1467eabd-e644-4fb6-aad4-a4aa8794a952"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE",
+      "scope_limits": "Short UAZ452D cab, separate rounded-roof unglazed cargo box. Hidden mounting/interior and an exact apparatus index not independently established. No integral passenger van substitution.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-mistral-v2-uaz-c003-native-qa.json",
+      "independent_QA_sha256": "a06b51fed79961aad435ec601feaa92ab8d21b846e1e8e3b53d4949f4d930113"
+    },
+    {
+      "asset_id": "PRM-PRIMULA-3DOOR-v3",
+      "native_path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v3.png",
+      "sha256": "b9fc44f37b1fcf313508c1957bc50003928275ad64758cf2152c95417dc73849",
+      "new_target_ids": [
+        "b0355f60-20c4-4557-bc22-a576795b4325",
+        "c491e904-6034-466a-8a98-0d04e13af8ac"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Upright three-door hatchback; Primula Coupe excluded; miniature frames/trim and ordinary colour may differ.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-progress-primula-fiat-v3-native-qa.json",
+      "independent_QA_sha256": "0de39e83ecfce6857bda3e977064ee4c22ded142cb47a80930a05900b7f008f1"
+    },
+    {
+      "asset_id": "PRM-FIAT1100R-v3",
+      "native_path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v3.png",
+      "sha256": "7036792e09bccea7b90cd7abe27cd62ab1b0678a350fb501fc68b5e5eacfe66e",
+      "new_target_ids": [
+        "0f14f98d-3fdb-4159-81c9-6c8211a08ba1"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Four-door sedan with C-pillar vents; manual framing accepted at about74 percent width, slightly above advisory band, complete and balanced. Not numeric-band PASS.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-progress-primula-fiat-v3-native-qa.json",
+      "independent_QA_sha256": "0de39e83ecfce6857bda3e977064ee4c22ded142cb47a80930a05900b7f008f1"
+    },
+    {
+      "asset_id": "RM-C001-UAZ452D-FLATBED-v2",
+      "native_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v2.png",
+      "sha256": "bd0a233a555f80992f496c5c344884522d2421e3513570f0e114ee077cbd2f55",
+      "new_target_ids": [
+        "268680c2-83d5-4b8f-b952-e5605e9e41cf"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Short cab and low open platform; no invented sleeper-side window. About75 percent width accepted by manual balanced complete-frame review; numeric advisory not claimed.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-uaz-c001-native-v2-qa.json",
+      "independent_QA_sha256": "b515dfd7a3c1db85e9f224ed6326a0ef0eeeb5df62b017407fa2aec8c1b85317"
+    },
+    {
+      "asset_id": "RM-C005-UAZ452D-MONITOR-v3",
+      "native_path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v3.png",
+      "sha256": "4e756c71290bde079c57e8a86bf675d9e23f2948f8b5f9479b4a81b38b45c718",
+      "new_target_ids": [
+        "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Short cab, ribbed fire deck, guardrails, small horizontal cylinder and one water monitor on a deck pedestal behind the cab. Generic monitor mechanics, hidden plumbing and exact AS65 apparatus suffix unproved.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-c005-v3-c008-a1-native-qa.json",
+      "independent_QA_sha256": "75be0fca34cf11cc7d864be6e546bda88fcfc63c0faf67f71328bb69b10f3bb3"
+    },
+    {
+      "asset_id": "RM-C006-GAZ66-FLATBED-a2",
+      "native_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+      "sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae",
+      "new_target_ids": [
+        "8c339428-1955-454c-8d79-a538be30c49f"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "High wooden platform with two open upper rails and front winch. Unproved roof-marker pair removed; proper front-panel amber lamps retained.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-gaz-c006-c012-a2-native-qa.json",
+      "independent_QA_sha256": "21884deaf84206cccc442e3005471c7474cc1edebd8484eeaf71186b5fc3f7b8"
+    },
+    {
+      "asset_id": "RM-C008-GAZ66-UN-FLATBED-a1",
+      "native_path": "work/progress-rm-images-20261128/masters/RM-C008-GAZ66-UN-flatbed-a1.png",
+      "sha256": "c218d277e8fb67c54c1182e90be927206872dfaa6952c65a4bf5582baf2e3f4e",
+      "new_target_ids": [
+        "4df833d8-c60a-481d-ad2a-889e92ee4d9e"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "White high-sided open truck with cyan UN door/roof markings; no roof markers; front winch retained. Based on miniature livery, not asserting a photographed historical fleet specimen.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-c005-v3-c008-a1-native-qa.json",
+      "independent_QA_sha256": "75be0fca34cf11cc7d864be6e546bda88fcfc63c0faf67f71328bb69b10f3bb3"
+    },
+    {
+      "asset_id": "RM-C012-GAZ66-ROUND-TANK-a2",
+      "native_path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+      "sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829",
+      "new_target_ids": [
+        "9adc6f2c-601f-4bb3-afc2-ea04fb36b805"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Low rounded tank, filler hatch/vent, front winch/spare and low side-cabinet silhouette agree. Cabinet latches/rail construction are illustrative full-size realism, not source-confirmed exact miniature hardware. No precise MZ suffix/capacity/hidden pump claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-gaz-c006-c012-a2-native-qa.json",
+      "independent_QA_sha256": "21884deaf84206cccc442e3005471c7474cc1edebd8484eeaf71186b5fc3f7b8"
+    },
+    {
+      "asset_id": "RM-C008T-GAZ66-UN-TANK-a1",
+      "native_path": "work/progress-rm-images-20261128/masters/RM-C008-TANKER-GAZ66-UN-rounded-tanker-a1.png",
+      "sha256": "d54e01637ec114b34a510ebe03fbc4d0b151b5bd682c67bbbdf56118e5e27eda",
+      "new_target_ids": [
+        "0a6341c5-538b-4eb3-9eb3-d501e6abd987"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Same qualified rounded body in white/cyan UN livery. Side hardware realism remains qualified; no exact historical UN fleet or capacity claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-c008-un-tanker-a1-native-qa.json",
+      "independent_QA_sha256": "10d6fa4635850a19b120d16222700ca4653a86ffe9bf5d277a3a3ba647f8ac2a"
+    },
+    {
+      "asset_id": "RM-C013-GAZ66-AEROFLOT-TANK-a1",
+      "native_path": "work/progress-rm-images-20261128/masters/RM-C013-GAZ66-Aeroflot-rounded-tanker-a1.png",
+      "sha256": "34807998a59c56bcc27696cbf869cdbeaf4d4c2268fa8c6c90ee7f55f8d42a34",
+      "new_target_ids": [
+        "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Same qualified rounded body in documented yellow/white/blue miniature Aeroflot livery. Legible OГНЕОПАСНО/АЭРОФЛОТ/Soviet Airlines and winged emblem. No photographed historical fleet or exact cabinet-hardware claim.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-c013-c014-final-native-qa.json",
+      "independent_QA_sha256": "ed32750338948615ffbe8fa0ed7c95956f720ba387ae2085633382974432e49d"
+    },
+    {
+      "asset_id": "RM-C014-GAZ66-RECT-FIRE-a2",
+      "native_path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a2.png",
+      "sha256": "3b021a73b7b09cff9f8264997002c7e28a2a2ba4fda54cb81072c656bd22dcad",
+      "new_target_ids": [
+        "998b60cc-77db-439d-8dad-bc83dfc5410c"
+      ],
+      "root_decision": "ACCEPT_BASE_VEHICLE_WITH_RECORDED_LIMITS",
+      "scope_limits": "Separate red rectangular firefighting body with lower rear wheel-arch cutout, rear top cover and forward open well/circular filler. No unproved AC30 apparatus suffix, hidden pump or capacity claimed.",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "source_item_id": null,
+      "source_media_id": null,
+      "historical_source_proof_sha256": null,
+      "historical_source_literal_pointer": null,
+      "independent_QA_path": "work/progress-rm-images-20261128/independent-c014-corrected-a2-native-qa.json",
+      "independent_QA_sha256": "e86d3bd57702c92c86597e5322ddac849229a494e85204d97fdd814ee0f2ce90"
+    }
+  ]
+}

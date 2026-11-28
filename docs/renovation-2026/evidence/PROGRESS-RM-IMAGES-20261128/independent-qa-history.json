@@ -1,0 +1,1385 @@
+{
+  "qualification": "Chronological HOLD entries are retained, not blanket final acceptance.",
+  "rows": [
+    {
+      "path": "work/progress-rm-images-20261128/independent-c005-v3-c008-a1-native-qa.json",
+      "sha256": "75be0fca34cf11cc7d864be6e546bda88fcfc63c0faf67f71328bb69b10f3bb3",
+      "content": {
+        "schema": "INDEPENDENT_RM_C005V3_C008A1_NATIVE_QA_V1",
+        "at_utc": "2026-11-28T14:55:38.127455+00:00",
+        "status": "PASS_FOR_ROOT_ADOPTION_REVIEW",
+        "rows": [
+          {
+            "candidate_id": "RM-C005",
+            "native": {
+              "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v3.png",
+              "sha256": "4e756c71290bde079c57e8a86bf675d9e23f2948f8b5f9479b4a81b38b45c718",
+              "byte_size": 1547476
+            },
+            "personally_FULL_viewed_native": true,
+            "source_photos_personally_FULL_viewed": [
+              {
+                "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-03.native",
+                "sha256": "a8e9938b28d268b141d76b51696c31c3f480ab8746235c4b2d9704bcb7a7ba0c",
+                "byte_size": 197277
+              },
+              {
+                "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-05.native",
+                "sha256": "a5a4aa15eb929912ea39852fc30b4cf82753ffa906ba16dcc6402d0ae3f7231b",
+                "byte_size": 209782
+              }
+            ],
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "style": "PASS_COHERENT_WITH_OWN_KAT_STYLE_ANCHOR",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "findings": [
+              "Substantive prior v2 side-equipment concerns resolved: conspicuous side coupling and latches removed, three long horizontal side ribs restored.",
+              "Monitor pedestal visibly lowered; short cab, rear deck, railing, upright monitor and small horizontal cylinder remain coherent.",
+              "Red fire finish preserved; no invented station/appartus index markings.",
+              "Monitor barrel/valves/generic mechanical hardware are qualified realistic interpretation; not exact toy casting or AS65 technical-layout proof."
+            ]
+          },
+          {
+            "candidate_id": "RM-C008",
+            "native": {
+              "path": "work/progress-rm-images-20261128/masters/RM-C008-GAZ66-UN-flatbed-a1.png",
+              "sha256": "c218d277e8fb67c54c1182e90be927206872dfaa6952c65a4bf5582baf2e3f4e",
+              "byte_size": 1528881
+            },
+            "personally_FULL_viewed_native": true,
+            "source_photos_personally_FULL_viewed": [
+              {
+                "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-01.native",
+                "sha256": "91c1b72b5bf6c270a2aeefd125d26ff9d9cf2dc088e8678dc05aefbbbc5d30df",
+                "byte_size": 210269
+              }
+            ],
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "style": "PASS_COHERENT_WITH_OWN_KAT_STYLE_ANCHOR",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "findings": [
+              "Preserves accepted C006a2 short-cab/high open platform/two upper rails/front winch/roller layout.",
+              "No roof amber marker lamps reintroduced; front amber above headlights retained.",
+              "White cab/platform/wheels and cyan UN text on roof/door agree actual source S07-01.",
+              "No assertion of full-size real UN service/fleet provenance or exact hidden miniature detail."
+            ]
+          }
+        ],
+        "supersedes_only_c005_v2_body_hold": "Earlier independent-uaz-c005-native-v2-qa.json remains chronological; v3 resolves stated substantive side-body findings.",
+        "source_photos_facts_only_not_generator_inputs": true,
+        "root_adoption_required": true,
+        "production_writes": 0,
+        "network_calls": 0,
+        "pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-c008-un-tanker-a1-native-qa.json",
+      "sha256": "10d6fa4635850a19b120d16222700ca4653a86ffe9bf5d277a3a3ba647f8ac2a",
+      "content": {
+        "schema": "INDEPENDENT_RM_UN_TANKER_A1_NATIVE_QA_V1",
+        "at_utc": "2026-11-28T14:56:59.602456+00:00",
+        "status": "PASS_QUALIFIED_BASE_VEHICLE_FOR_ROOT_ADOPTION",
+        "target_actual_uuid": "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+        "native": {
+          "path": "work/progress-rm-images-20261128/masters/RM-C008-TANKER-GAZ66-UN-rounded-tanker-a1.png",
+          "sha256": "d54e01637ec114b34a510ebe03fbc4d0b151b5bd682c67bbbdf56118e5e27eda",
+          "byte_size": 1485994
+        },
+        "personally_FULL_viewed_actual_native": true,
+        "source_photos_personally_FULL_viewed": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-01.native",
+            "sha256": "6f1041e5bdfde3616eaf81422fed134799ec9849a159c1e6a83dd6c987250a09",
+            "byte_size": 318530
+          }
+        ],
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "body": "PASS_QUALIFIED_BASE_VEHICLE",
+        "style": "PASS",
+        "framing": "PASS_COMPLETE_BALANCED",
+        "findings": [
+          "Same short cab, front winch, upright spare behind cab and rounded long tanker architecture as reviewed C012a2.",
+          "One dominant top hatch and small vent; white body and cyan UN door/roof markings agree visible target miniature.",
+          "No amber roof markers reintroduced; retained front indicators above headlights."
+        ],
+        "qualification": "C012a2 side-compartment hardware/rail remains realistic generic base_vehicle interpretation rather than exact simplified toy detail. No hidden apparatus layout, actual full-size UN fleet service or exact toy-casting fidelity asserted.",
+        "root_adoption_required": true,
+        "source_photos_facts_only_not_generator_inputs": true,
+        "production_writes": 0,
+        "network_calls": 0,
+        "pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-c013-c014-final-native-qa.json",
+      "sha256": "ed32750338948615ffbe8fa0ed7c95956f720ba387ae2085633382974432e49d",
+      "content": {
+        "schema": "INDEPENDENT_RM_FINAL_C013_C014_NATIVE_QA_V1",
+        "at_utc": "2026-11-28T14:59:25.661237+00:00",
+        "status": "C013_PASS_C014_EXPLICIT_ROOT_SCOPE_DECISION_REQUIRED",
+        "rows": [
+          {
+            "candidate_id": "RM-C013",
+            "native": {
+              "path": "work/progress-rm-images-20261128/masters/RM-C013-GAZ66-Aeroflot-rounded-tanker-a1.png",
+              "sha256": "34807998a59c56bcc27696cbf869cdbeaf4d4c2268fa8c6c90ee7f55f8d42a34",
+              "byte_size": 1755802
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "actual_source_photo_personally_FULL_viewed": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-13-01.native",
+              "sha256": "16ac84d93ab7f3e4d1a37c075f3602b463bff546c8fe30b42d5ef0e72a029449",
+              "byte_size": 309780
+            },
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "style": "PASS",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "root_adoption_required": true,
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "status": "PASS_FOR_ROOT_ADOPTION_REVIEW",
+            "findings": [
+              "C012a2 rounded tank/front winch/upright spare/single dominant hatch and small vent architecture retained.",
+              "Yellow body, white side band, blue Cyrillic ОГНЕОПАСНО and АЭРОФЛОТ, winged emblem and correctly readable Soviet Airlines agree source basic graphic execution.",
+              "No roof markers, invented station/fleet number or actual historical full-size service claim."
+            ],
+            "qualification": "Generic side compartment hardware is the same recorded base_vehicle realism interpretation as C012a2, not independently authenticated exact miniature hardware."
+          },
+          {
+            "candidate_id": "RM-C014",
+            "native": {
+              "path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a1.png",
+              "sha256": "cdd1d07a3ce72ee10c3d30211386e079632af77368e85b0910de203851fd6d48",
+              "byte_size": 1683658
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "actual_source_photo_personally_FULL_viewed": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-03.native",
+              "sha256": "8eec00469c12cdd61e691c13061505959255de8e12c2d772e7155879f426ecfc",
+              "byte_size": 254077
+            },
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "style": "PASS",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "root_adoption_required": true,
+            "body": "BASIC_RECTANGULAR_FIRE_ARCHITECTURE_AGREES_TWO_VISIBLE_LAYOUT_QUALIFICATIONS",
+            "status": "ROOT_EXPLICIT_SCOPE_DECISION_REQUIRED_BEFORE_UPLOAD",
+            "agreements": [
+              "Red rectangular body with recessed upper region and circular hatch; no external elevated hose/ladder rack, roof beacon or invented service index.",
+              "Short GAZ66 cab, front amber above headlamps, front winch retained; source supports this basic family."
+            ],
+            "visible_qualifications": [
+              {
+                "source": "AH19-03 shows a flat rear upper cover over roughly rear third of body, with a recessed forward well.",
+                "native": "Native reads a long well open across almost the entire upper body; rear covered deck portion not clearly represented."
+              },
+              {
+                "source": "AH19-03 side body descends to a cutout around the rear wheel.",
+                "native": "Native rectangular side has a straight high lower edge above wheel, without the same side-body wheel arch cutout."
+              }
+            ],
+            "recommendation": "Root FULL comparison and explicit base_vehicle/body scope decision. No automatic additional generation or production adoption by reviewer.",
+            "limits": "Not a demand for exact toy-casting or all hidden apparatus fidelity; these are visible outline/top-layout qualifications, not unseen hardware."
+          }
+        ],
+        "source_photos_facts_only_not_generator_inputs": true,
+        "my_generation_calls": 0,
+        "my_production_writes": 0,
+        "my_network_calls": 0,
+        "my_pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-c014-corrected-a2-native-qa.json",
+      "sha256": "e86d3bd57702c92c86597e5322ddac849229a494e85204d97fdd814ee0f2ce90",
+      "content": {
+        "schema": "INDEPENDENT_RM_C014_CORRECTED_A2_NATIVE_QA_V1",
+        "at_utc": "2026-11-28T15:02:18.352680+00:00",
+        "status": "PASS_QUALIFIED_BASE_VEHICLE_FOR_ROOT_ADOPTION",
+        "native": {
+          "path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a2.png",
+          "sha256": "3b021a73b7b09cff9f8264997002c7e28a2a2ba4fda54cb81072c656bd22dcad",
+          "byte_size": 1501724
+        },
+        "personally_FULL_viewed_actual_native": true,
+        "source_photo_personally_FULL_viewed": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-03.native",
+          "sha256": "8eec00469c12cdd61e691c13061505959255de8e12c2d772e7155879f426ecfc",
+          "byte_size": 254077
+        },
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "body": "PASS_QUALIFIED_BASE_VEHICLE",
+        "style": "PASS",
+        "framing": "PASS_COMPLETE_BALANCED",
+        "resolved_a1_findings": [
+          "Side panels now descend around visible rear wheel-arch cutout, replacing a1 high straight box lower edge.",
+          "Rear upper flat cover is present above roughly rear quarter/third, with forward recessed open well and circular hatch."
+        ],
+        "preserved_agreements": [
+          "Red rectangular special body, short cab, upright spare/front winch and correct front amber above round headlights.",
+          "No added external raised hose/ladder rack, roof beacon, service number or claimed exact apparatus suffix."
+        ],
+        "limits": [
+          "Generic mechanical trim and exact toy casting dimensions are not independently authenticated; review is at explicitly qualified base_vehicle level.",
+          "No unseen rear apparatus/interior or full historical modification fidelity claim."
+        ],
+        "prior_receipt_preserved": "independent-c013-c014-final-native-qa.json remains chronological; this a2 resolves both stated C014 visible layout qualifications.",
+        "root_adoption_required": true,
+        "source_photos_facts_only_not_generator_inputs": true,
+        "my_generation_calls": 0,
+        "my_production_writes": 0,
+        "my_network_calls": 0,
+        "my_pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-existing-zaz-progress-adoption-review.json",
+      "sha256": "a85bf807a2ba7b7ab8af60c7be79d0d96a0a63058bc4d5c555abe15732a377c5",
+      "content": {
+        "schema": "INDEPENDENT_EXISTING_ZAZ_PROGRESS_ADOPTION_REVIEW_V1",
+        "at_utc": "2026-11-28T14:48:03.272033+00:00",
+        "status": "PASS_BOUNDED_LOCAL_RECEIPT_AND_BASE_VEHICLE_REVIEW",
+        "input_pins": [
+          {
+            "path": "work/progress-rm-images-20261128/baseline-public-census.json",
+            "sha256": "394f0e0deeb6c82354e1259fdc1592bf2cbb1fb317ebb4acab52a0c0991773c8",
+            "byte_size": 8160568
+          },
+          {
+            "path": "work/progress-rm-images-20261128/root-progress-group-adoption.json",
+            "sha256": "ef22b311efccfccbcd0147c95ccfd080c5342e9d16d0f2ad8133c66a39214d84",
+            "byte_size": 3684
+          },
+          {
+            "path": "work/progress-rm-images-20261128/receipts/ZAZ966-existing-actual-owner-ui.json",
+            "sha256": "de0c6200462853f0d7ccdfa8353a639f88a09ddf391414af73aa7389a09d6fad",
+            "byte_size": 835
+          }
+        ],
+        "native": {
+          "path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+          "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+          "byte_size": 693320
+        },
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true
+        },
+        "source_facts_photo": {
+          "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO04.native",
+          "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+          "byte_size": 100380
+        },
+        "personally_FULL_viewed_native_and_source": true,
+        "target_actual_uuid": "e1edb391-5311-4e92-809a-102bfde86d4c",
+        "actual_new_media_uuid_from_root_UI_receipt": "88f408c5-55ab-557a-b548-f9e7d5fb9aff",
+        "findings": [
+          "Target had no primary image at the fresh baseline.",
+          "Actual own nativeSHA agrees adopted input and root terminal Owner UI receipt originalSHA; content prototype_illustration/base_vehicle.",
+          "Native is ordinary two-door ZAZ966 with round front lamps and characteristic side intake; source Progress04 rear view does not contradict front grille.",
+          "Earlier alleged front mismatch has been withdrawn; do not infer hidden front facts from rear-only source.",
+          "Ordinary colour/toy detail simplification explicitly root accepted at base_vehicle granularity.",
+          "Root receipt records one chooser/one save, public RU1536×1024 loaded; this is Owner witness evidence, not my independent anonymous HTTP body retrieval."
+        ],
+        "historical_source_proof_pin_only": {
+          "sha256": "9ff48725a1dedd7e413006dc3b342808a112d885a21383bd465384b6534aff5e",
+          "pointer": "/media/43",
+          "raw_private_content_copied": false
+        },
+        "preserve_existing_primary_images": true,
+        "my_HTTP_calls": 0,
+        "my_production_writes": 0,
+        "new_generation_for_this_asset": false,
+        "limits": "Not a claim of exact unseen-side miniature/casting fidelity or a new anonymous final-public verification."
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-gaz-c006-c012-a2-native-qa.json",
+      "sha256": "21884deaf84206cccc442e3005471c7474cc1edebd8484eeaf71186b5fc3f7b8",
+      "content": {
+        "schema": "INDEPENDENT_GAZ_TWO_A2_NATIVE_QA_V1",
+        "at_utc": "2026-11-28T14:49:54.781037+00:00",
+        "status": "C006_PASS_C012_QUALIFIED_PASS_ROOT_SCOPE_REQUIRED",
+        "rows": [
+          {
+            "candidate_id": "RM-C006",
+            "native": {
+              "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+              "sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae",
+              "byte_size": 1488990
+            },
+            "actual_source_photo_FULL_viewed": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+              "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+              "byte_size": 447320
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "roof_correction": "PASS; both amber roof-corner lamps removed; front-panel amber ABOVE headlights retained, matching source.",
+            "style": "PASS_COHERENT_WITH_PREVIOUSLY_FULL_VIEWED_KAT_ANCHOR",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "base_body_status": "QUALIFIED_PASS_FOR_ROOT_ADOPTION",
+            "production_adoption_by_reviewer": false,
+            "body_agreements": [
+              "Short cab, high open slatted platform with two upper rails, exposed front winch/roller, single tyres and upright spare."
+            ],
+            "previous_roof_hold_resolved": true
+          },
+          {
+            "candidate_id": "RM-C012",
+            "native": {
+              "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+              "sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829",
+              "byte_size": 1508058
+            },
+            "actual_source_photo_FULL_viewed": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+              "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+              "byte_size": 230747
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "roof_correction": "PASS; both amber roof-corner lamps removed; front-panel amber ABOVE headlights retained, matching source.",
+            "style": "PASS_COHERENT_WITH_PREVIOUSLY_FULL_VIEWED_KAT_ANCHOR",
+            "framing": "PASS_COMPLETE_BALANCED",
+            "base_body_status": "QUALIFIED_PASS_FOR_ROOT_ADOPTION",
+            "production_adoption_by_reviewer": false,
+            "body_agreements": [
+              "Rounded long tank, one dominant top hatch plus small vent, large upright spare behind cab, side skirt/wheel cutout and front winch."
+            ],
+            "qualification_for_root_scope": "Native side skirt is divided into latched compartments and has raised longitudinal rail; actual simplified AH25 source establishes a plain side skirt/low longitudinal strip. Exact compartment hardware is not source-confirmed. Root must scope this as realistic base_vehicle interpretation, not exact casting/equipment proof."
+          }
+        ],
+        "facts_only_photos_not_generator_inputs": true,
+        "root_adoption_required": true,
+        "no_unseen_equipment_fidelity_claim": true,
+        "production_writes": 0,
+        "pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-global-index-check.json",
+      "sha256": "268671aacf4584dec48ca885df5d430c5c63f08018145f066bde1e2cb3ab9835",
+      "content": {
+        "schema": "GLOBAL_INITIAL_GAP_INDEX_INDEPENDENT_LOCAL_CHECK_V1",
+        "status": "PASS_METADATA_PLANNING_ONLY",
+        "at_utc": "2026-11-28T14:33:21.215787+00:00",
+        "input_sha256": {
+          "global-crossmatch.json": "6abb69c2796f2bd3f58030b4a627194fbcfa56da5779c46ebe5f858a95068f71",
+          "baseline-public-census.json": "394f0e0deeb6c82354e1259fdc1592bf2cbb1fb317ebb4acab52a0c0991773c8"
+        },
+        "findings": {
+          "all_gap_UUIDs_exact_once": 2391,
+          "all_initial_body_group_members_exact_once": 2391,
+          "fresh_public_baseline_exact_previous_RU_EN": "PASS_FRESH_ROOT_BASELINE_EXACT_PREVIOUS_RU_EN",
+          "multi_card_metadata_groups": 157,
+          "cards_in_multi_card_metadata_groups": 366,
+          "seed_core_gap_targets": 13,
+          "conditional_additional_empty_seed_leads": 12,
+          "root_already_illustrated_VAZ_preserved": true,
+          "root_visual_adoptions_or_generation_claimed": false
+        },
+        "limits": [
+          "Same reviewer local consistency receipt, not independent public recapture or2391visualQA.",
+          "Globalindex is candidate grouping; root must accept exactphysicalsubgroups and never overwrite existingprimaryimage.",
+          "No production/network/Git/image-generation or raster changes."
+        ]
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-mistral-v1-qa.json",
+      "sha256": "900ee7cc04ca1f759e7bdd3e411de96d56ac8ff606a3021ec494be88d2ec690c",
+      "content": {
+        "at_utc": "2026-11-28T14:43:49.507934+00:00",
+        "reviewer": "codex_footprint_audit",
+        "scope": "Read-only independent local native/source/style comparison; no HTTP, generation, transformation, production or asset adoption.",
+        "source_photos_used_as_generation_inputs": false,
+        "root_adoption_required": true,
+        "schema": "INDEPENDENT_PROGRESS_MISTRAL_NATIVE_QA_V1",
+        "native": {
+          "path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v1.png",
+          "sha256": "cc183cfa1e7d0c5a1d6ac0874f9176a07163240e7fe9d1770a23dd7b1ed84538",
+          "byte_size": 1580564
+        },
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "personally_FULL_viewed_sources": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO07.native",
+            "sha256": "2ccc606cbb335f1d648b014aa32ca956c0c21fcb205b7381e2d944d8dbdf16eb",
+            "byte_size": 105778
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-05.native",
+            "sha256": "71b620bffb19681e87542e4d43e6dcb16807338682cf59f8b67fc791fcf3b103",
+            "byte_size": 57227
+          },
+          {
+            "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+            "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+            "byte_size": 1566753
+          }
+        ],
+        "technical_status": "PASS",
+        "body_status": "QUALIFIED_PASS_BASE_VEHICLE",
+        "style_status": "PASS",
+        "body_agreements": [
+          "Closed low two-door fastback coupe, not Spyder",
+          "Long bonnet, round front headlamps, side vent behind front wheel and coupe quarter-window silhouette coherent with reviewed actual plastic/metal specimens"
+        ],
+        "framing_status": "HOLD",
+        "advisory_segmentation": {
+          "method": "max RGB absolute distance from #F3EAD8 >42; advisory silhouette including possible shadow, not semantic vehicle segmentation",
+          "bbox": [
+            105,
+            287,
+            1436,
+            803
+          ],
+          "width_percent": 86.6536,
+          "height_percent": 50.3906
+        },
+        "recommendation": "Native wider-camera edit preserving exact vehicle geometry and complete frame; no raster resize. At 69 percent width the same low-coupe aspect gives about40 percent height; do not distort the body to force advisory56 percent height.",
+        "overall_status": "HOLD_FRAMING_ONLY"
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-mistral-v2-uaz-c003-native-qa.json",
+      "sha256": "a06b51fed79961aad435ec601feaa92ab8d21b846e1e8e3b53d4949f4d930113",
+      "content": {
+        "schema": "INDEPENDENT_NATIVE_QA_MISTRAL_V2_UAZ_BOX_V1",
+        "at_utc": "2026-11-28T14:45:51.303345+00:00",
+        "status": "PASS_FOR_ROOT_ADOPTION_REVIEW",
+        "review_scope": "Actual native PNG FULL visual review with source miniatures as facts-only and own Kat style anchor; no production, generation or transformation.",
+        "style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "byte_size": 1566753
+        },
+        "rows": [
+          {
+            "case": "Mistral-v2",
+            "native": {
+              "path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v2.png",
+              "sha256": "8ab44668b351abee17732fe3ccf0a44166f2b519376271e9e786cefcba527505",
+              "byte_size": 1330998
+            },
+            "checks": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": [],
+              "advisory_bbox": [
+                263,
+                352,
+                1277,
+                738
+              ],
+              "advisory_width_percent": 66.02,
+              "advisory_height_percent": 37.7,
+              "advisory_method": "max RGB difference from ivory #F3EAD8 >42; manual FULL framing assessment controls, not exact semantic segmentation"
+            },
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "style": "PASS",
+            "framing": "PASS",
+            "concrete_findings": [
+              "Closed low two-door fastback, round front lamps, long bonnet and side vents retained; not Spyder.",
+              "Wider camera resolves v1 oversized occupancy without apparent body stretch.",
+              "Low height is natural to the coupe; advisory56 percent height is not forced at the expense of proportions."
+            ],
+            "source_photos": [
+              {
+                "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO07.native",
+                "sha256": "2ccc606cbb335f1d648b014aa32ca956c0c21fcb205b7381e2d944d8dbdf16eb",
+                "byte_size": 105778
+              },
+              {
+                "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-05.native",
+                "sha256": "71b620bffb19681e87542e4d43e6dcb16807338682cf59f8b67fc791fcf3b103",
+                "byte_size": 57227
+              }
+            ],
+            "candidate_targets": [
+              "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+              "62290954-823e-4419-8504-44f5bd4bee6a"
+            ]
+          },
+          {
+            "case": "RM-C003-v1",
+            "native": {
+              "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+              "sha256": "4d3158864811cc46e88ce168f10bcd22a180880c93bf2cc60bc343de09a62721",
+              "byte_size": 1534579
+            },
+            "checks": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": [],
+              "advisory_bbox": [
+                224,
+                200,
+                1286,
+                864
+              ],
+              "advisory_width_percent": 69.14,
+              "advisory_height_percent": 64.84,
+              "advisory_method": "max RGB difference from ivory #F3EAD8 >42; manual FULL framing assessment controls, not exact semantic segmentation"
+            },
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "style": "PASS",
+            "framing": "PASS",
+            "concrete_findings": [
+              "Short separate UAZ cab, plain separate tall rectangular cargo box with arched roof, wheelbase/layout agree available AH31-03.",
+              "Not an integral452V van; no invented service text, monitor or other equipment.",
+              "Available AH31-03 angle substantiates side/rear box and cab proportions; no claim of exact unseen front/undercarriage casting fidelity."
+            ],
+            "source_photos": [
+              {
+                "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-03.native",
+                "sha256": "32dc722ef4b7125c71e6027a7fbc6a7f0fe7af5b83931cfd4e75bcd2098101cb",
+                "byte_size": 1010067
+              }
+            ],
+            "candidate_targets": [
+              "1467eabd-e644-4fb6-aad4-a4aa8794a952"
+            ]
+          }
+        ],
+        "root_adoption_required": true,
+        "foreign_photo_pixels_used_as_inputs": false,
+        "production_writes": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-progress-metal-crosspair-review.json",
+      "sha256": "50596a8cc208866161144b25c4328bfb04b22bce5a26880ea85328a725a72966",
+      "content": {
+        "schema": "PROGRESS_SEED_AND_METAL_CROSSPAIR_INDEPENDENT_FULL_REVIEW_V1",
+        "status": "QUALIFIED_BASE_VEHICLE_PAIR_ACCEPTANCE_NOT_NEW_MASTER_QA_OR_PRODUCTION_ADOPTION",
+        "at_utc": "2026-11-28T14:36:55.281607+00:00",
+        "reviewer": "codex_footprint_audit",
+        "input_sha256": {
+          "root-progress-group-adoption.json": "ef22b311efccfccbcd0147c95ccfd080c5342e9d16d0f2ad8133c66a39214d84",
+          "receipts/ZAZ966-existing-actual-owner-ui.json": "de0c6200462853f0d7ccdfa8353a639f88a09ddf391414af73aa7389a09d6fad",
+          "visual_standard_document": "ce2a3222c0a7e05777d7cdeb7e6d5ca6eeb7e5babc6d40b7e9158092685a5e7c"
+        },
+        "FULL_evidence": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO07.native",
+            "sha256": "2ccc606cbb335f1d648b014aa32ca956c0c21fcb205b7381e2d944d8dbdf16eb",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-01.native",
+            "sha256": "d87a53d2bfffa8acb83a07c2680f3a6becdf9d5425bf9e3489b350ede0cf9b1e",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-05.native",
+            "sha256": "71b620bffb19681e87542e4d43e6dcb16807338682cf59f8b67fc791fcf3b103",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO05.native",
+            "sha256": "64bf307a0b7e050d5ce8f66dd099b4ef75b03b237c311ea2b24b6b52602a2e61",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-07.native",
+            "sha256": "bc171ae0cbfc7be3b342df3d53380ce0634a90492cb8e3115c610d47d5575879",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-08.native",
+            "sha256": "bb3978fdd3095ddde497f20a881cddc39ebb8e9bbcb6a703d8ce0b8639f295da",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-14.native",
+            "sha256": "2f5089d52c0f81d4fb960087761933042c40ca0ac78aa2a17c3a3a06c6608707",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-15.native",
+            "sha256": "54ed05699d6dfe4e7760560a8b77724d0303897d3adfe69dce1b0134fcc78097",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          },
+          {
+            "path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+            "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+            "personally_FULL_viewed": true,
+            "role": "OWN_ACCEPTED_PNG"
+          },
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO04.native",
+            "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+            "personally_FULL_viewed": true,
+            "role": "THIRDPARTY_FACTS_ONLY_NEVER_GENERATION_OR_UPLOAD_INPUT"
+          }
+        ],
+        "pair_reviews": [
+          {
+            "group": "MISTRAL3700COUPE",
+            "target_UUIDs": [
+              "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+              "62290954-823e-4419-8504-44f5bd4bee6a"
+            ],
+            "decision": "COMPATIBLE_FOR_SHARED_REAL_PROTOTYPE_BASE_ILLUSTRATION_SUBJECT_TO_ACTUAL_MASTER_QA_AND_ROOT_ADOPTION",
+            "FULL_body_images": [
+              "G43P-PHOTO07.native",
+              "post-209-05.native"
+            ],
+            "identity_only_underside": "post-209-01.native",
+            "observed_agreement": [
+              "Closed low two-side-door fastback coupe with sloping glazed rear; not a Spyder/open body.",
+              "Long low bonnet, high round single lamps on both front corners, matching side-quarter window and low shoulder/arch proportions.",
+              "Vented area behind front wheel/door-front line and basic bumper position coherent."
+            ],
+            "differences_and_limits": [
+              "Metal green versus plastic red, wheel/hub finish, moulded versus separate lamps and bumper finishes; source underbody/roof/window-frame casting detail not promised by base_vehicle.",
+              "No claim both manufacturers share a casting or identical rear fittings. Opposite side and full real-car fascia detail require the actual generated master review."
+            ]
+          },
+          {
+            "group": "PRIMULA_UPRIGHT_3DOOR",
+            "target_UUIDs": [
+              "c491e904-6034-466a-8a98-0d04e13af8ac",
+              "b0355f60-20c4-4557-bc22-a576795b4325"
+            ],
+            "decision": "COMPATIBLE_FOR_SHARED_UPRIGHT_THREE_DOOR_BASE_ILLUSTRATION_SUBJECT_TO_ACTUAL_MASTER_QA_AND_ROOT_ADOPTION",
+            "FULL_body_images": [
+              "G43P-PHOTO05.native",
+              "post-149-07.native",
+              "post-149-08.native",
+              "post-149-15.native"
+            ],
+            "box_context_only": "post-149-14.native",
+            "observed_agreement": [
+              "Two long side doors plus rear hatch; no extra rear side-door shutline in metal red or green examples.",
+              "Same upright cabin/roof, rear-quarter glazing and steep hatch opening, compact short overhangs and arch positions.",
+              "Metal front views have two round lamps and rectangular central grille, coherent basic frontal family; Progress photo05 is rear three-quarter and cannot independently certify its unseen grille."
+            ],
+            "differences_and_limits": [
+              "Early red metal specimen has distinct door-window perimeter frames; later green metal and pink plastic simplify/omit movable-door frames. This is recorded casting/execution detail, not proof of a four-door shell.",
+              "Wheel/hub finish, separate yellow lamp pieces, grille and bumper representation vary. Root must explicitly accept real-base interpretation; not exact miniature trim."
+            ],
+            "excluded_different_body_UUID": "3cb97c3f-7e17-4fba-8bfd-0ecd9f39809b",
+            "excluded_reason": "Separate Primula Coupe, not the upright hatchback group."
+          }
+        ],
+        "ZAZ966_existing_review": {
+          "decision": "NO_BODY_CONTRADICTION_TO_ROOT_SCOPED_BASE_VEHICLE_ADOPTION",
+          "target_UUID": "e1edb391-5311-4e92-809a-102bfde86d4c",
+          "new_media_UUID_root_receipt": "88f408c5-55ab-557a-b548-f9e7d5fb9aff",
+          "native_SHA256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+          "observed_native": "Ordinary two-door saloon, upright greenhouse, two round front lamps, side intake behind door; noseleft and driver-side visible on complete opaque1536x1024 native.",
+          "target_photo_scope": "PHOTO04 is a rear three-quarter toy specimen with two side doors and upright roof/cabin; front grille is not visible. It cannot support the withdrawn alleged front-grille mismatch.",
+          "limitations": [
+            "Accepted root body/colour/toycasting interpretation, not unseen-side/front fidelity independently established from a rear photo.",
+            "Root onechooser/onepublish/OwnerSHA/publicRUloaded claims are read from hashed root receipt; peer did not make production or anonymous GET."
+          ]
+        },
+        "new_master_publication_conditions": [
+          "Actual newly generated master must independently pass technical/visualstandard+body review; no blanket approval of unseen output.",
+          "Root final adoption of exact target list before uploads; preserve all existing primary media.",
+          "No factory/prototype/brand/material records merged; one real-prototype image may serve distinct proven miniatures."
+        ],
+        "production_mutations": 0,
+        "HTTP_requests": 0,
+        "generation_calls": 0,
+        "no_source_pixels_transferred_to_generator_or_public_asset": true
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-progress-primula-fiat-v3-native-qa.json",
+      "sha256": "0de39e83ecfce6857bda3e977064ee4c22ded142cb47a80930a05900b7f008f1",
+      "content": {
+        "schema": "INDEPENDENT_PROGRESS_PRIMULA_FIAT_FINAL_V3_QA_V1",
+        "at_utc": "2026-11-28T14:56:37.324100+00:00",
+        "status": "PASS_FOR_ROOT_ADOPTION_REVIEW",
+        "rows": [
+          {
+            "case": "PRIMULA-3DOOR-V3",
+            "native": {
+              "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v3.png",
+              "sha256": "b9fc44f37b1fcf313508c1957bc50003928275ad64758cf2152c95417dc73849",
+              "byte_size": 1474959
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "source_photos_personally_FULL_viewed": [
+              {
+                "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO05.native",
+                "sha256": "64bf307a0b7e050d5ce8f66dd099b4ef75b03b237c311ea2b24b6b52602a2e61",
+                "byte_size": 98340
+              },
+              {
+                "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-08.native",
+                "sha256": "bb3978fdd3095ddde497f20a881cddc39ebb8e9bbcb6a703d8ce0b8639f295da",
+                "byte_size": 76824
+              },
+              {
+                "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-15.native",
+                "sha256": "54ed05699d6dfe4e7760560a8b77724d0303897d3adfe69dce1b0134fcc78097",
+                "byte_size": 95326
+              }
+            ],
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "style": "PASS",
+            "manual_framing": "PASS_COMPLETE_BALANCED",
+            "advisory_threshold_bbox": [
+              220,
+              282,
+              1334,
+              800
+            ],
+            "advisory_width_percent": 72.53,
+            "advisory_height_percent": 50.59,
+            "numeric_band_compliance_claim": false,
+            "findings": [
+              "Upright compact hatchback with two long side doors plus rear hatch, rear quarter window and steep rear profile; not separate Primula Coupe.",
+              "Round front lamps/rectangular grille coherent with metal specimen front views; Progress rear view alone is not used to assert unseen front.",
+              "Natural body proportions, complete bumpers/tyres, balanced close framing and museum ivory style."
+            ],
+            "qualified_candidate_targets_for_root_adoption": [
+              "c491e904-6034-466a-8a98-0d04e13af8ac",
+              "b0355f60-20c4-4557-bc22-a576795b4325"
+            ]
+          },
+          {
+            "case": "FIAT1100R-SEDAN-V3",
+            "native": {
+              "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v3.png",
+              "sha256": "7036792e09bccea7b90cd7abe27cd62ab1b0678a350fb501fc68b5e5eacfe66e",
+              "byte_size": 1419793
+            },
+            "personally_FULL_viewed_actual_native": true,
+            "source_photos_personally_FULL_viewed": [
+              {
+                "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO06.native",
+                "sha256": "713939ce1b11f8970b8d3a86b33d3673fe73750031240aaf48d77b17bc421988",
+                "byte_size": 94900
+              }
+            ],
+            "technical": {
+              "format": "PNG",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGB",
+              "opaque": true,
+              "metadata_keys": []
+            },
+            "body": "PASS_QUALIFIED_BASE_VEHICLE",
+            "style": "PASS",
+            "manual_framing": "PASS_COMPLETE_BALANCED",
+            "advisory_threshold_bbox": [
+              203,
+              285,
+              1339,
+              807
+            ],
+            "advisory_width_percent": 73.96,
+            "advisory_height_percent": 50.98,
+            "numeric_band_compliance_claim": false,
+            "findings": [
+              "Four-side-door three-box saloon, round front lamps, rectangular grille and distinctive C-pillar vents agree yellow actual Progress model.",
+              "Ordinary colour/wheel/casting simplification permitted; not a claim of exact miniature hardware.",
+              "Slightly beyond advisory width upper band remains balanced and complete with adequate surrounding ivory; no distortion needed to force a numerical target."
+            ],
+            "qualified_candidate_targets_for_root_adoption": [
+              "0f14f98d-3fdb-4159-81c9-6c8211a08ba1"
+            ]
+          }
+        ],
+        "style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "byte_size": 1566753
+        },
+        "metal_crosspair_qualification_receipt": {
+          "path": "work/progress-rm-images-20261128/independent-progress-metal-crosspair-review.json",
+          "sha256": "50596a8cc208866161144b25c4328bfb04b22bce5a26880ea85328a725a72966",
+          "byte_size": 8025
+        },
+        "limits": [
+          "This is manual actual-native QA, not a claim all hidden source/model/casting details are identical.",
+          "No claim of pixel-identical editing delta to prior v2; current v3 body checked directly against actual source specimens.",
+          "Advisory threshold segmentation is not exact semantic vehicle measurement."
+        ],
+        "source_photos_facts_only_not_generator_inputs": true,
+        "root_adoption_required": true,
+        "production_writes": 0,
+        "network_calls": 0,
+        "pixel_transforms": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-rm-c006-native-a1-qa.json",
+      "sha256": "85b6e184344561a53ab8edbe2aa43f786317c5e754c73db02b10229456b30b04",
+      "content": {
+        "at_utc": "2026-11-28T14:43:49.507934+00:00",
+        "reviewer": "codex_footprint_audit",
+        "scope": "Read-only independent local native/source/style comparison; no HTTP, generation, transformation, production or asset adoption.",
+        "source_photos_used_as_generation_inputs": false,
+        "root_adoption_required": true,
+        "schema": "INDEPENDENT_RM_C006_NATIVE_QA_V1",
+        "native": {
+          "path": "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+          "sha256": "3ca512971a4445fa34a76eec2ac8f60d7122b7cceda6bd49992a61bb3970e5e8",
+          "byte_size": 1589078
+        },
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "personally_FULL_viewed": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+            "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+            "byte_size": 447320
+          },
+          {
+            "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+            "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+            "byte_size": 1566753
+          }
+        ],
+        "target_actual_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+        "technical_status": "PASS",
+        "style_status": "PASS",
+        "framing_status": "PASS",
+        "framing_root_metric_not_independently_segmented": {
+          "bbox": [
+            254,
+            243,
+            1303,
+            827
+          ],
+          "width_percent": 68.29,
+          "height_percent": 57.03
+        },
+        "body_agreements": [
+          "Cab-over short GAZ-66 cab, split windshield, round headlights with amber indicators above",
+          "Open high platform with two open upper horizontal rails, four single road wheels, exposed front winch and roller fairlead",
+          "Plain civil olive finish and no invented service markings",
+          "Complete vehicle, nose left/driver side visible; museum ivory background/soft contact shadow coherent with own style anchor"
+        ],
+        "concrete_factual_delta": {
+          "finding": "Generated a1 has two amber roof-corner marker lamps; actual AH-21-02 miniature roof shows ribs and no such lamps. These are distinct from the front amber indicators which do agree.",
+          "recommendation": "HOLD before upload until root explicitly accepts these as full-size base_vehicle/toy-omission interpretation or removes these two lamps in a native edit.",
+          "not_claimed": "No unseen rear/interior or exact casting fidelity."
+        },
+        "overall_status": "QUALIFIED_HOLD_ROOF_MARKERS_ONLY"
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-rm-conditional-crosspairs-review.json",
+      "sha256": "fc080633f3e88819ed0c418680f08bb5dff4b08ef530c1dd67dd0ebecefbce5d",
+      "content": {
+        "schema": "INDEPENDENT_RM_CONDITIONAL_CROSSPAIRS_REVIEW_V1",
+        "at_utc": "2026-11-28T14:45:00.459979+00:00",
+        "baseline_sha256": "394f0e0deeb6c82354e1259fdc1592bf2cbb1fb317ebb4acab52a0c0991773c8",
+        "global_crossmatch_sha256": "6abb69c2796f2bd3f58030b4a627194fbcfa56da5779c46ebe5f858a95068f71",
+        "scope": "All10 additional RM-related empty-card leads from the prior metadata index; these source comparisons are finite, not global physical census. Two additional Progress metal leads reviewed separately.",
+        "source_photos_facts_only": true,
+        "source_photos_generation_inputs": false,
+        "production_adoptions": 0,
+        "root_adoption_required": true,
+        "summary": {
+          "rm_conditional_leads_FULL_reviewed": 10,
+          "flatbed_root_FULL_candidates": 3,
+          "different_tanker_body_rejections": 3,
+          "fire_rack_equipment_not_accepted": 4,
+          "automatic_shared_master_acceptances": 0
+        },
+        "rows": [
+          {
+            "target_actual_uuid": "7731bb50-7b78-4c63-b207-ff0726f55815",
+            "source_code_audit_only": "SSM1186",
+            "core_comparator_actual_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+            "target_photo": {
+              "path": "work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1186.jpg",
+              "sha256": "f73fa2053904aa8703348050b2298997f840f5675cc0e12b507bf9b6d55b6349",
+              "bytes": 186982,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+              "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+              "bytes": 447320,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "CONDITIONAL_ROOT_FULL_REVIEW_REQUIRED",
+            "agreement": "Short cab-over GAZ66 and high open slatted platform; overall family is close.",
+            "differences_or_limits": [
+              "Target photo shows three orange roof markers; RM AH-21-02 has none. Ordinary colour waiver does not decide lamp equipment.",
+              "Exposed front winch/bumper and platform board/rail detail must be explicitly matched, not inferred from chassis. No claim target lacks winch where partly hidden."
+            ],
+            "root_ready_visual_review_priority": "HIGH; three targets worth direct side-by-side review, no automatic shared master.",
+            "additional_policy_limit": null
+          },
+          {
+            "target_actual_uuid": "a5041125-c900-434d-99e4-572aecf9c478",
+            "source_code_audit_only": "SSM1007",
+            "core_comparator_actual_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+            "target_photo": {
+              "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1007-official-photo.jpeg",
+              "sha256": "c6d9ed8c12070514e273cdb81e6ef83887d5c863ab6777b59ee9d1de613ae1a4",
+              "bytes": 82629,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+              "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+              "bytes": 447320,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "CONDITIONAL_ROOT_FULL_REVIEW_REQUIRED",
+            "agreement": "Short cab-over GAZ66 and high open slatted platform; overall family is close.",
+            "differences_or_limits": [
+              "Target photo shows three orange roof markers; RM AH-21-02 has none. Ordinary colour waiver does not decide lamp equipment.",
+              "Exposed front winch/bumper and platform board/rail detail must be explicitly matched, not inferred from chassis. No claim target lacks winch where partly hidden."
+            ],
+            "root_ready_visual_review_priority": "HIGH; three targets worth direct side-by-side review, no automatic shared master.",
+            "additional_policy_limit": null
+          },
+          {
+            "target_actual_uuid": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+            "source_code_audit_only": "NG-TR1038",
+            "core_comparator_actual_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+            "target_photo": {
+              "path": "work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1038-PHOTO01.native",
+              "sha256": "c2f87e2f2821f982771305408ba1aac77c033faff43cdb87760b3bd884b08dba",
+              "bytes": 34130,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+              "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+              "bytes": 447320,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "CONDITIONAL_ROOT_FULL_REVIEW_REQUIRED",
+            "agreement": "Short cab-over GAZ66 and high open slatted platform; overall family is close.",
+            "differences_or_limits": [
+              "Target photo shows three orange roof markers; RM AH-21-02 has none. Ordinary colour waiver does not decide lamp equipment.",
+              "Exposed front winch/bumper and platform board/rail detail must be explicitly matched, not inferred from chassis. No claim target lacks winch where partly hidden."
+            ],
+            "root_ready_visual_review_priority": "HIGH; three targets worth direct side-by-side review, no automatic shared master.",
+            "additional_policy_limit": "NG VDV emblem is service marking; its omission needs scoped root decision."
+          },
+          {
+            "target_actual_uuid": "1895d95f-46f1-497a-9635-61617f5d2423",
+            "source_code_audit_only": "0080MP",
+            "core_comparator_actual_uuid": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+            "target_photo": {
+              "path": "work/modelpro-pilot-20261127/normal-source-facts-only/modelpro-0080mp-official-75873-photo01.native",
+              "sha256": "2b1f0e29ac0c83be545b8bea3a67374e0d36b59379af40e26468fe0b57033259",
+              "bytes": 181113,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+              "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+              "bytes": 230747,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "REJECT_SAME_MASTER_WITH_RM_ROUND_TANK",
+            "reason": "Two separate top filler hatches on an exposed cylindrical milk tank mounted on a flat platform; unlike RM single dominant hatch and integrated rounded tank/side enclosure with large upright spare behind cab.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "30c044c9-0e33-41e7-8aa2-b16a2bd61c01",
+            "source_code_audit_only": "0078MP",
+            "core_comparator_actual_uuid": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+            "target_photo": {
+              "path": "work/modelpro-pilot-20261127/normal-source-facts-only/modelpro-0078mp-official-76671-photo01.native",
+              "sha256": "3349a5bb0644a8f7450a3f9563a9b40be8492652e47c16fd0bf0a39627ddee8c",
+              "bytes": 182034,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+              "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+              "bytes": 230747,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "REJECT_SAME_MASTER_WITH_RM_ROUND_TANK",
+            "reason": "Prominent rectangular hose/tool side enclosure, long top rail, different top hatch and spare layout versus RM rounded tank body.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "eb6bae31-55c1-46d4-a572-b4e0920556cf",
+            "source_code_audit_only": "0087MP",
+            "core_comparator_actual_uuid": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+            "target_photo": {
+              "path": "work/modelpro-pilot-20261127/normal-source-facts-only/modelpro-0087mp-official-77822-photo01.native",
+              "sha256": "d1cac09a35347fe846bdd99e3f57ad1a9df0e61cdfe814098b449111a10da1f8",
+              "bytes": 155698,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+              "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+              "bytes": 230747,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "REJECT_SAME_MASTER_WITH_RM_ROUND_TANK",
+            "reason": "Weathered TZ2-66 still has the rectangular side enclosure/top rail arrangement, not RM rounded tank and large upright spare layout.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "3ae336d2-ff94-46de-b78c-e31914be9665",
+            "source_code_audit_only": "SSM1199",
+            "core_comparator_actual_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+            "target_photo": {
+              "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1199-official-photo.jpeg",
+              "sha256": "11fec9962e2f95c9f34ee306792e1d576830c8f9065ceba7f9d0fbbdd542e48c",
+              "bytes": 158090,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-02.native",
+              "sha256": "c3e759fd657047e2fe26163d0002e20dd9a982ed9af503289bb6d0966ab9b6c4",
+              "bytes": 225666,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "NOT_ACCEPTED_WITH_RM_RECTANGULAR_FIRE_BODY",
+            "reason": "Target has a large raised longitudinal ladder/tube rack above the tank and external side hoses; RM actual AH-19-02 shows a deep open upper recess with low molded longitudinal top rails and no equivalent elevated rack. Distinct physical equipment cannot be waived as ordinary colour.",
+            "qualification": "Toy simplification versus a shared historical apparatus is not resolved from these views; do not force apparatus146/184 identity or add target equipment to RM without source/root decision.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "a0a425c3-d0dc-4e9e-adb6-6faa3099140a",
+            "source_code_audit_only": "SSM1200",
+            "core_comparator_actual_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+            "target_photo": {
+              "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1200-official-photo.jpg",
+              "sha256": "cbf27fb12b76dda76bb93e68f18e68fe960dcb039a35aaec6d46423e16804b23",
+              "bytes": 182389,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-02.native",
+              "sha256": "c3e759fd657047e2fe26163d0002e20dd9a982ed9af503289bb6d0966ab9b6c4",
+              "bytes": 225666,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "NOT_ACCEPTED_WITH_RM_RECTANGULAR_FIRE_BODY",
+            "reason": "Target has a large raised longitudinal ladder/tube rack above the tank and external side hoses; RM actual AH-19-02 shows a deep open upper recess with low molded longitudinal top rails and no equivalent elevated rack. Distinct physical equipment cannot be waived as ordinary colour.",
+            "qualification": "Toy simplification versus a shared historical apparatus is not resolved from these views; do not force apparatus146/184 identity or add target equipment to RM without source/root decision.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "32dcb786-f452-4648-b5d4-cac0407c9cdb",
+            "source_code_audit_only": "SSM1201",
+            "core_comparator_actual_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+            "target_photo": {
+              "path": "work/ssm-pilot-20261127/source-photo-facts-only/SSM1201-official-photo.jpeg",
+              "sha256": "bb6a14a9a707ee878304f66a989db7fdf309c34f8ce61101031a9d3ac9618083",
+              "bytes": 147033,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-02.native",
+              "sha256": "c3e759fd657047e2fe26163d0002e20dd9a982ed9af503289bb6d0966ab9b6c4",
+              "bytes": 225666,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "NOT_ACCEPTED_WITH_RM_RECTANGULAR_FIRE_BODY",
+            "reason": "Target has a large raised longitudinal ladder/tube rack above the tank and external side hoses; RM actual AH-19-02 shows a deep open upper recess with low molded longitudinal top rails and no equivalent elevated rack. Distinct physical equipment cannot be waived as ordinary colour.",
+            "qualification": "Toy simplification versus a shared historical apparatus is not resolved from these views; do not force apparatus146/184 identity or add target equipment to RM without source/root decision.",
+            "ordinary_colour_waiver_sufficient": false
+          },
+          {
+            "target_actual_uuid": "db606ece-ee7e-4d9d-be5b-87cb4a46a9ce",
+            "source_code_audit_only": "MODIMIO-LG019",
+            "core_comparator_actual_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+            "target_photo": {
+              "path": "work/modimio-pilot-20261127/source-photo-facts-only/LG019-official-model.native",
+              "sha256": "28bb8aa3e1126f4f4ba9919d3740ad7e1169344670226ad749fd7da9ba86c3bf",
+              "bytes": 22296,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "core_photo": {
+              "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-02.native",
+              "sha256": "c3e759fd657047e2fe26163d0002e20dd9a982ed9af503289bb6d0966ab9b6c4",
+              "bytes": 225666,
+              "personally_FULL_viewed": true,
+              "facts_only_not_generation_input": true
+            },
+            "decision": "NOT_ACCEPTED_WITH_RM_RECTANGULAR_FIRE_BODY",
+            "reason": "Target has a large raised longitudinal ladder/tube rack above the tank and external side hoses; RM actual AH-19-02 shows a deep open upper recess with low molded longitudinal top rails and no equivalent elevated rack. Distinct physical equipment cannot be waived as ordinary colour.",
+            "qualification": "Toy simplification versus a shared historical apparatus is not resolved from these views; do not force apparatus146/184 identity or add target equipment to RM without source/root decision.",
+            "ordinary_colour_waiver_sufficient": false
+          }
+        ],
+        "within_lead_groups_for_future_planning_only": [
+          "ModelPro0078MP/0087MP appear the same TZ2-66 body with ordinary/weathered finish; this does not authorize sharing with RM or waive weathering/service scope automatically.",
+          "SSM1199/1200/1201 share the raised-rack fire-body architecture; station graphics and service markings remain scoped. MODIMIO LG019 has similar raised-rack architecture but two blue roof beacons versus SSM roof markers; not an automatically identical execution."
+        ],
+        "no_existing_primary_images_may_be_overwritten": true
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-uaz-c001-native-v2-qa.json",
+      "sha256": "b515dfd7a3c1db85e9f224ed6326a0ef0eeeb5df62b017407fa2aec8c1b85317",
+      "content": {
+        "schema": "INDEPENDENT_RM_C001_NATIVE_V2_QA_V1",
+        "at_utc": "2026-11-28T14:46:44.696030+00:00",
+        "status": "PASS_QUALIFIED_BASE_VEHICLE_FOR_ROOT_ADOPTION",
+        "native": {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v2.png",
+          "sha256": "bd0a233a555f80992f496c5c344884522d2421e3513570f0e114ee077cbd2f55",
+          "byte_size": 1578814
+        },
+        "technical": {
+          "format": "PNG",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "manual_FULL_viewed": true,
+        "actual_source_photos_FULL_viewed": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-27-03.native",
+            "sha256": "fce0fe292d55b43e90c546ad397ad93089b201f9299c3ea6392eb2ccfb79116d",
+            "byte_size": 212677
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-27-05.native",
+            "sha256": "efa19d7ce9b441901c289550eed6ace361c29c6bd63b04b2b3bf4a6601a9a407",
+            "byte_size": 198072
+          }
+        ],
+        "excluded_as_body_proof": "AH-27-02 is underside only; inspected but not used to assert cab/platform shape.",
+        "style_anchor": {
+          "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+          "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+          "byte_size": 1566753
+        },
+        "agreements": [
+          "Short separate two-side-door cab, no extended rear-quarter/sleeper segment",
+          "Low open platform, wheelbase and four single-wheel layout broadly coherent",
+          "Round front headlights with amber indicators below agree source",
+          "No service markings/equipment added; ordinary colour waiver scoped civil"
+        ],
+        "limits": [
+          "Exact hidden rear-window and casting/undercarriage fidelity are not asserted from the through-cab native view.",
+          "Advisory silhouette measurement includes shadow/edge threshold; manual balanced framing assessment controls."
+        ],
+        "advisory_bbox": [
+          196,
+          231,
+          1349,
+          843
+        ],
+        "advisory_width_percent": 75.07,
+        "advisory_height_percent": 59.77,
+        "framing": "PASS_COMPLETE_BALANCED; slightly beyond advisory width band is not a hard rejection for this truck framing.",
+        "style": "PASS",
+        "target_actual_uuid": "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+        "root_adoption_required": true,
+        "foreign_photo_generator_inputs": false,
+        "production_writes": 0
+      }
+    },
+    {
+      "path": "work/progress-rm-images-20261128/independent-uaz-c005-native-v2-qa.json",
+      "sha256": "5292487ff2fecfe2ab0a09aece78ce7dffd31d6a9beaddfa11d352aefcc7a655",
+      "content": {
+        "schema": "INDEPENDENT_RM_C005_NATIVE_V2_QUALIFIED_QA_V1",
+        "at_utc": "2026-11-28T14:47:24.882489+00:00",
+        "native": {
+          "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v2.png",
+          "sha256": "b765aa4e3d25a7fcc2fd8ff179beb59c210cbe7d50c25ab124860c15dc420acc",
+          "byte_size": 1555590
+        },
+        "technical": {
+          "format": "PNG",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "metadata_keys": []
+        },
+        "personally_FULL_viewed": true,
+        "source_photos_personally_FULL_viewed": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-03.native",
+            "sha256": "a8e9938b28d268b141d76b51696c31c3f480ab8746235c4b2d9704bcb7a7ba0c",
+            "byte_size": 197277
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-05.native",
+            "sha256": "a5a4aa15eb929912ea39852fc30b4cf82753ffa906ba16dcc6402d0ae3f7231b",
+            "byte_size": 209782
+          }
+        ],
+        "style": "PASS",
+        "framing": "PASS_COMPLETE",
+        "cab_and_general_layout": "Qualified agreement: short cab; red separate deck-body with rails, upright monitor and small horizontal cylinder behind it.",
+        "status": "HOLD_FOR_ROOT_EQUIPMENT_INTERPRETATION",
+        "concrete_findings": [
+          "Source body has three long horizontal side ribs; native replaces these with smooth compartment doors and latches not established by actual model.",
+          "Native adds conspicuous coupling on visible driver side; AH39-03 proves a rear coupling, not that side placement.",
+          "Native monitor column appears substantially taller relative to cab than source; perspective and toy simplification limit exact dimensional inference."
+        ],
+        "limits": [
+          "No historical AS65 suffix or exact hidden hydraulic layout is asserted.",
+          "Do not treat a full-size realistic illustration as an exact toy reproduction, but do not silently invent visible equipment under ordinary-colour waiver."
+        ],
+        "recommendation": "Root FULL source/native comparison and explicit qualified base_vehicle interpretation or native correction of substantive body/equipment differences before upload.",
+        "root_adoption_required": true,
+        "production_writes": 0,
+        "foreign_photo_generation_inputs": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "PROGRESS_RM_TEXT_EVIDENCE_MANIFEST_V1",
+  "builder_sha256": "61daa64ed84bc60088b27a0e738934c8076aa470ef523c571d42a6e8121bbe4e",
+  "input_originals_unchanged": true,
+  "binary_files_in_packet": 0,
+  "generation_calls": 23,
+  "entries": [
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/README.md",
+      "sha256": "a5381999bd3f9203c2e8e622aa6ee6f5ace36fc8356638ba05aaade9831977ed",
+      "bytes": 784
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/accepted-native-assets.json",
+      "sha256": "8c0982cc0dafc47a8d061d430511d64ea8353cb9f7e08278a009d6d309a7495d",
+      "bytes": 14365
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/actual-media-bindings.json",
+      "sha256": "a9daac74a82fed2782ef8d82088d77ec55c61df2bb063617a62ce7b6b920073b",
+      "bytes": 13356
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/final-public-verification-summary.json",
+      "sha256": "05838724e8a3083dd31f86a2ec5a41d4e8c2400eeec75f96e71163146b0df480",
+      "bytes": 3171
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/generation-attempts.json",
+      "sha256": "da0464e8597867480f091fe42619d911c993f808fb0e5982d5e58117a4e36555",
+      "bytes": 91612
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/independent-qa-history.json",
+      "sha256": "52053636b751ebee46ea7c05f5ad902989ee49bc31ed01adbefc74556b9b1c5b",
+      "bytes": 73217
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/initial-global-gap-registry.csv",
+      "sha256": "7d4bd87d85af9a8b22a2d6ae2eacc41fbea03dd8dd43b5c0d5fd4026e92a1e23",
+      "bytes": 703846
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/source-and-group-evidence.json",
+      "sha256": "7e0a5f597c9c2e4fd9deb1a3f3a8f9467029ed925d2a13960546b0aa122205b3",
+      "bytes": 99427
+    },
+    {
+      "path": "docs/renovation-2026/evidence/PROGRESS-RM-IMAGES-20261128/source-pins.json",
+      "sha256": "3e46e06198b10db35f9c4aca822aa1c07b64b4c9d7ab5f0aecda06aa70601244",
+      "bytes": 20893
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-PROGRESS-RUSSKAYA-MINIATYURA-IMAGE-CLOSEOUT.md",
+      "sha256": "2ddb1ece4c69d16ac9c7ccfe293d840c2c203b175c516a0518e257ebbbbfafd6",
+      "bytes": 8069
+    }
+  ]
+}

@@ -1,0 +1,2101 @@
+{
+  "root-work-contract.json": {
+    "schema": "PROGRESS_RM_ILLUSTRATION_SCOPE_V1",
+    "at_utc": "2026-11-28T14:26:55.798629+00:00",
+    "scope": "14 confirmed records; group compatible records globally before generation; no ordinary-colour split",
+    "authorization": "User 2026-11-28: close Progress and Russkaya Miniatyura images on production; reuse and generate where necessary; include global intersections first",
+    "baseline_source": "work/progress-pilot-20261128/final-public-verification-actual.json",
+    "baseline_sha256": "105585f31cb04829b20868690937dd1a288f1be4a42b08793e0ec1126d34c7c5",
+    "baseline_census_items": 3763,
+    "baseline_census_primary_media": 1372,
+    "target_count": 14,
+    "initial_image_gaps": 13,
+    "targets": [
+      {
+        "id": "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+        "name": "ГАЗ-66, цистерна ООН",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:25.853832Z",
+        "updated_at": "2026-11-27T19:20:26.308092Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "0f14f98d-3fdb-4159-81c9-6c8211a08ba1",
+        "name": "Fiat 1100R — пластик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Fiat 1100R",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T18:46:24.898087Z",
+        "updated_at": "2026-11-27T18:46:25.342254Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "manufacturer_name": "Советские ремейки",
+        "aliases": [],
+        "brand": {
+          "id": "d9e08adb-61f2-4992-9b57-7b33f6438815",
+          "name": "FIAT"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": {
+          "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "name": "Советские ремейки"
+        },
+        "primary_image": null
+      },
+      {
+        "id": "1467eabd-e644-4fb6-aad4-a4aa8794a952",
+        "name": "УАЗ-452Д с кузовом-фургоном",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-452D",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:09.213559Z",
+        "updated_at": "2026-11-27T19:20:09.667358Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+          "name": "УАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+        "name": "УАЗ-452Д, бортовой автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-452D",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:19:47.128217Z",
+        "updated_at": "2026-11-27T19:19:47.560167Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+          "name": "УАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+        "name": "ГАЗ-66, бортовой автомобиль ООН",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:18.483215Z",
+        "updated_at": "2026-11-27T19:20:18.932461Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "8c339428-1955-454c-8d79-a538be30c49f",
+        "name": "ГАЗ-66, бортовой автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:15.454298Z",
+        "updated_at": "2026-11-27T19:20:15.948982Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+        "name": "ВАЗ-2101 «Жигули»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2101",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:42:25.612538Z",
+        "updated_at": "2026-11-28T05:42:26.432955Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "manufacturer_name": "Прогресс (Москва)",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Прогресс (Москва) ВАЗ-2101 «Жигули»",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      },
+      {
+        "id": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+        "name": "ГАЗ-66, пожарная автоцистерна",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:35.378059Z",
+        "updated_at": "2026-11-27T19:20:35.796866Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+        "name": "ГАЗ-66, автоцистерна",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:28.955717Z",
+        "updated_at": "2026-11-27T19:20:29.414503Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a",
+        "name": "УАЗ-452Д, пожарный автомобиль с лафетным стволом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-452D",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:12.315839Z",
+        "updated_at": "2026-11-27T19:20:12.810797Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "ece7df8c-6c5a-4373-8962-af3cebc8fce8",
+          "name": "УАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "c491e904-6034-466a-8a98-0d04e13af8ac",
+        "name": "Autobianchi Primula — «Прогресс», пластик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Autobianchi Primula",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T18:41:06.956182Z",
+        "updated_at": "2026-11-27T18:41:07.391179Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "manufacturer_name": "Советские ремейки",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": {
+          "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "name": "Советские ремейки"
+        },
+        "primary_image": null
+      },
+      {
+        "id": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+        "name": "Maserati Mistral 3700 Coupé — «Прогресс», пластик",
+        "article_number": "Н-85-МГ",
+        "issue_number": null,
+        "prototype_model": "Maserati Mistral 3700 Coupé",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T18:29:11.282535Z",
+        "updated_at": "2026-11-27T18:29:11.616865Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+        "manufacturer_name": "Советские ремейки",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": {
+          "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+          "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+          "name": "Советские ремейки"
+        },
+        "primary_image": null
+      },
+      {
+        "id": "e1edb391-5311-4e92-809a-102bfde86d4c",
+        "name": "ЗАЗ-966 «Запорожец»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZAZ-966",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:42:29.424961Z",
+        "updated_at": "2026-11-28T05:42:30.256980Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+        "manufacturer_name": "Прогресс (Москва)",
+        "aliases": [],
+        "brand": {
+          "id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+          "name": "ЗАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      },
+      {
+        "id": "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e",
+        "name": "ГАЗ-66, топливозаправщик «Аэрофлот»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-27T19:20:32.047747Z",
+        "updated_at": "2026-11-27T19:20:32.855568Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+        "manufacturer_name": "Русская миниатюра",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    ],
+    "constraints": [
+      "ordinary Owner browser UI production writes only",
+      "no catalogue-card creation/merge/movement in this image task",
+      "existing source and native assets immutable",
+      "group before generation with exact body/equipment acceptance",
+      "canonical visual standard v2; native opaque PNG 1536x1024; no raster crop/resize/mirror/recolour",
+      "preserve historical HOLD; no automatic experimental-release admission",
+      "one accepted master may map to multiple independently verified card targets",
+      "record generation calls, unique masters and card bindings separately"
+    ]
+  },
+  "root-progress-group-adoption.json": {
+    "schema": "PROGRESS_FIRST_GLOBAL_GROUP_ADOPTION_V1",
+    "status": "ROOT_GROUPING_APPROVED_BEFORE_ANY_GENERATION_OR_MEDIA_WRITE",
+    "baseline_sha256": "394f0e0deeb6c82354e1259fdc1592bf2cbb1fb317ebb4acab52a0c0991773c8",
+    "all_current_records_searched": 3763,
+    "groups": [
+      {
+        "group_id": "PRM-ZAZ966-BASE",
+        "prototype": "ZAZ-966 ordinary two-door sedan",
+        "action": "REUSE_EXISTING",
+        "accepted_empty_targets": [
+          "e1edb391-5311-4e92-809a-102bfde86d4c"
+        ],
+        "existing_same_master_targets": [
+          "5d900c93-7b55-454d-adb0-21f6188f25b5",
+          "776394e9-7b18-4bde-bc61-5a48d78e0cfc"
+        ],
+        "native_path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+        "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+        "source_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+        "source_media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+        "source_evidence_sha256": "9ff48725a1dedd7e413006dc3b342808a112d885a21383bd465384b6534aff5e",
+        "source_pointer": "/media/43",
+        "root_FULL_viewed_native_and_target_miniature": true,
+        "root_decision": "ACCEPT_BASE_VEHICLE_ILLUSTRATION",
+        "acceptance_basis": [
+          "Confirmed ordinary two-door ZAZ966 body and target identity",
+          "Rear source view does not contradict native front grille; historical front-mismatch statement withdrawn",
+          "Ordinary colour and toy casting simplifications ignored under Owner direction",
+          "Not asserting complete unseen-side miniature fidelity"
+        ],
+        "not_968A": true,
+        "new_generation_required": false
+      },
+      {
+        "group_id": "PRM-MISTRAL-3700-COUPE",
+        "prototype": "Maserati Mistral 3700 Coupé",
+        "action": "GENERATE_NEW_NATIVE",
+        "seed_targets": [
+          "cd8fdf87-8730-41ee-ad9f-8411aeca3c59"
+        ],
+        "same_body_cross_targets_pending_final_visual_adoption": [
+          "62290954-823e-4419-8504-44f5bd4bee6a"
+        ],
+        "confirmed_body": "Closed low two-door fastback coupe, not Spyder; front round headlamps",
+        "no_existing_illustration_in_full_current_family": true
+      },
+      {
+        "group_id": "PRM-PRIMULA-3DOOR",
+        "prototype": "Autobianchi Primula 3-door hatchback",
+        "action": "GENERATE_NEW_NATIVE",
+        "seed_targets": [
+          "c491e904-6034-466a-8a98-0d04e13af8ac"
+        ],
+        "same_body_cross_targets_pending_final_visual_adoption": [
+          "b0355f60-20c4-4557-bc22-a576795b4325"
+        ],
+        "excluded_different_body_targets": [
+          "3cb97c3f-7e17-4fba-8bfd-0ecd9f39809b"
+        ],
+        "confirmed_body": "Upright two side doors plus rear hatch, NOT Primula Coupé",
+        "no_existing_illustration_in_full_current_family": true
+      },
+      {
+        "group_id": "PRM-FIAT1100R-SEDAN",
+        "prototype": "Fiat 1100R four-door sedan",
+        "action": "GENERATE_NEW_NATIVE",
+        "seed_targets": [
+          "0f14f98d-3fdb-4159-81c9-6c8211a08ba1"
+        ],
+        "same_body_cross_targets_pending_final_visual_adoption": [],
+        "confirmed_body": "Four-door three-box saloon, round front lamps, narrow upright C-pillar vents",
+        "no_existing_illustration_in_full_current_family": true
+      }
+    ],
+    "source_photos_facts_only_not_generation_input": true,
+    "preserve_existing_public_media": true,
+    "ordinary_colour_waiver": true,
+    "special_body_equipment_retained": true,
+    "generation_calls_so_far": 0,
+    "media_writes_so_far": 0
+  },
+  "root-rm-group-adoption.json": {
+    "schema": "ROOT_RM_GROUP_AND_RENDER_ADOPTION_V1",
+    "status": "APPROVED_NINE_RENDER_CASES_BEFORE_RM_GENERATION",
+    "at_utc": "2026-11-28T14:37:15.296169+00:00",
+    "source_dossier_sha256": "eb7ecbd50fb809087478fcd13544b99115260ae1a752c459a4905d4be70c4f86",
+    "global_crossmatch_sha256": "6abb69c2796f2bd3f58030b4a627194fbcfa56da5779c46ebe5f858a95068f71",
+    "geometry_group_count": 6,
+    "render_case_count": 9,
+    "root_FULL_primary_miniature_review_for_all9": true,
+    "case_to_target": [
+      {
+        "candidate_id": "RM-C001",
+        "actual_item_uuid": "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+        "geometry_group_id": "RM-GEO-UAZ-FLATBED",
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain civil finish; no invented service insignia."
+      },
+      {
+        "candidate_id": "RM-C003",
+        "actual_item_uuid": "1467eabd-e644-4fb6-aad4-a4aa8794a952",
+        "geometry_group_id": "RM-GEO-UAZ-BOX",
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain separate closed cargo box; no invented service lettering."
+      },
+      {
+        "candidate_id": "RM-C005",
+        "actual_item_uuid": "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a",
+        "geometry_group_id": "RM-GEO-UAZ-MONITOR",
+        "livery_policy": "FIRE_EQUIPMENT_REQUIRED",
+        "render_livery_requirements": "Red firefighting execution and monitor equipment; no invented station numbers."
+      },
+      {
+        "candidate_id": "RM-C006",
+        "actual_item_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+        "geometry_group_id": "RM-GEO-GAZ-FLATBED-WINCH",
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain civil olive/khaki; no UN or Aeroflot markings."
+      },
+      {
+        "candidate_id": "RM-C008",
+        "actual_item_uuid": "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+        "geometry_group_id": "RM-GEO-GAZ-FLATBED-WINCH",
+        "livery_policy": "UN_LIVERY_REQUIRED",
+        "render_livery_requirements": "White cab and cargo body, blue UN letters as observed; do not share plain civil image without explicit later qualification."
+      },
+      {
+        "candidate_id": "RM-C008-TANKER",
+        "actual_item_uuid": "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "livery_policy": "UN_LIVERY_REQUIRED",
+        "render_livery_requirements": "White rounded tanker with blue UN lettering; separate render from civil and Aeroflot."
+      },
+      {
+        "candidate_id": "RM-C012",
+        "actual_item_uuid": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain olive/khaki rounded tanker; no UN/Aeroflot/fire department graphics."
+      },
+      {
+        "candidate_id": "RM-C013",
+        "actual_item_uuid": "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "livery_policy": "AEROFLOT_LIVERY_REQUIRED",
+        "render_livery_requirements": "Yellow tanker with white longitudinal band and blue Aeroflot/emblem/flammmable warning as observed. No invented registration or fleet number."
+      },
+      {
+        "candidate_id": "RM-C014",
+        "actual_item_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+        "geometry_group_id": "RM-GEO-GAZ-RECT-FIRE",
+        "livery_policy": "FIRE_EQUIPMENT_REQUIRED",
+        "render_livery_requirements": "Red rectangular firefighting body; no invented apparatus index or station number."
+      }
+    ],
+    "cross_catalogue_seed_partitions": [
+      {
+        "seed_family": "UAZ452D-FLATBED",
+        "core_target_ids": [
+          "268680c2-83d5-4b8f-b952-e5605e9e41cf"
+        ],
+        "conditional_additional_empty_targets": [],
+        "existing_illustrated_donor_records": [
+          "316549c6-296b-560a-8613-aa5716a8410d",
+          "868bfc3e-444d-4935-a56a-568b1cf7e014"
+        ],
+        "all_target_metadata": [
+          {
+            "id": "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+            "name_ru": "УАЗ-452Д, бортовой автомобиль",
+            "name_en": "UAZ-452D flatbed truck",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "UAZ-452D",
+            "primary_image": null
+          },
+          {
+            "id": "316549c6-296b-560a-8613-aa5716a8410d",
+            "name_ru": "УАЗ-452Д",
+            "name_en": "UAZ-452D",
+            "manufacturer": "DeAgostini",
+            "prototype": "УАЗ-452Д",
+            "primary_image": {
+              "media_id": "ee15ef49-0078-5aad-9125-5466384d1e86",
+              "media_type": "image/webp",
+              "width": 960,
+              "height": 640,
+              "view_type": null,
+              "content_kind": "prototype_illustration",
+              "prototype_granularity": "exact_modification",
+              "alt_text": "DeAgostini УАЗ-452Д",
+              "attribution_required": false,
+              "public_attribution": null
+            }
+          },
+          {
+            "id": "868bfc3e-444d-4935-a56a-568b1cf7e014",
+            "name_ru": "УАЗ-452Д",
+            "name_en": "UAZ-452D",
+            "manufacturer": "DeAgostini",
+            "prototype": null,
+            "primary_image": {
+              "media_id": "d2b34d50-0968-5968-ae16-51d9dfe6e7e8",
+              "media_type": "image/webp",
+              "width": 960,
+              "height": 640,
+              "view_type": null,
+              "content_kind": "prototype_illustration",
+              "prototype_granularity": "exact_modification",
+              "alt_text": "DeAgostini УАЗ-452Д",
+              "attribution_required": false,
+              "public_attribution": null
+            }
+          }
+        ],
+        "required_visual_review": "Two current452D donor records; compare cab/headlamps/front indicator position, platform/cover/wheelbase. Do not assume two originals.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      },
+      {
+        "seed_family": "UAZ452D-BOX",
+        "core_target_ids": [
+          "1467eabd-e644-4fb6-aad4-a4aa8794a952"
+        ],
+        "conditional_additional_empty_targets": [],
+        "existing_illustrated_donor_records": [],
+        "all_target_metadata": [
+          {
+            "id": "1467eabd-e644-4fb6-aad4-a4aa8794a952",
+            "name_ru": "УАЗ-452Д с кузовом-фургоном",
+            "name_en": "UAZ-452D with box body",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "UAZ-452D",
+            "primary_image": null
+          }
+        ],
+        "required_visual_review": "Separate cab plus cargo box is not integral452V/A minibus/ambulance or3303 mobileTV body.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      },
+      {
+        "seed_family": "UAZ452D-MONITOR",
+        "core_target_ids": [
+          "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a"
+        ],
+        "conditional_additional_empty_targets": [],
+        "existing_illustrated_donor_records": [],
+        "all_target_metadata": [
+          {
+            "id": "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a",
+            "name_ru": "УАЗ-452Д, пожарный автомобиль с лафетным стволом",
+            "name_en": "UAZ-452D fire appliance with monitor",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "UAZ-452D",
+            "primary_image": null
+          }
+        ],
+        "required_visual_review": "Physical fire monitor/equipment retained. MiniGrad452V firevan not interchangeable by colour.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      },
+      {
+        "seed_family": "GAZ66-FLATBED",
+        "core_target_ids": [
+          "8c339428-1955-454c-8d79-a538be30c49f",
+          "4df833d8-c60a-481d-ad2a-889e92ee4d9e"
+        ],
+        "conditional_additional_empty_targets": [
+          "7731bb50-7b78-4c63-b207-ff0726f55815",
+          "a5041125-c900-434d-99e4-572aecf9c478",
+          "53b00a67-6b4a-4f19-a6e0-b018937eb8f8"
+        ],
+        "existing_illustrated_donor_records": [
+          "2edad608-ae01-40d8-9813-f21a63bdd9f0"
+        ],
+        "all_target_metadata": [
+          {
+            "id": "8c339428-1955-454c-8d79-a538be30c49f",
+            "name_ru": "ГАЗ-66, бортовой автомобиль",
+            "name_en": "GAZ-66 flatbed truck",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+            "name_ru": "ГАЗ-66, бортовой автомобиль ООН",
+            "name_en": "GAZ-66 UN flatbed truck",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+            "name_ru": "ГАЗ-66, бортовой грузовик",
+            "name_en": "GAZ-66 flatbed truck",
+            "manufacturer": "Start Scale Models (SSM)",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "a5041125-c900-434d-99e4-572aecf9c478",
+            "name_ru": "ГАЗ-66-12, бортовой грузовик, хаки",
+            "name_en": "GAZ-66-12 flatbed truck, khaki",
+            "manufacturer": "Start Scale Models (SSM)",
+            "prototype": "GAZ-66-12",
+            "primary_image": null
+          },
+          {
+            "id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+            "name_ru": "ГАЗ-66, бортовой грузовик с эмблемой ВДВ",
+            "name_en": "GAZ-66 flatbed truck with airborne forces emblem",
+            "manufacturer": "Наши Грузовики",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "2edad608-ae01-40d8-9813-f21a63bdd9f0",
+            "name_ru": "ГАЗ-66",
+            "name_en": "ГАЗ-66",
+            "manufacturer": "DeAgostini",
+            "prototype": null,
+            "primary_image": {
+              "media_id": "021f579e-bbc3-584e-a3de-b13fb5877019",
+              "media_type": "image/webp",
+              "width": 960,
+              "height": 640,
+              "view_type": null,
+              "content_kind": "prototype_illustration",
+              "prototype_granularity": "exact_modification",
+              "alt_text": "DeAgostini ГАЗ-66",
+              "attribution_required": false,
+              "public_attribution": null
+            }
+          }
+        ],
+        "required_visual_review": "Compare platform/cover/hoops, cabfront, sparewheel/winch and66-12 differences. Names alone do not prove open versus canvas. UN/VDV marking waiver needs scoped root decision.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      },
+      {
+        "seed_family": "GAZ66-TANKER",
+        "core_target_ids": [
+          "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+          "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+          "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e"
+        ],
+        "conditional_additional_empty_targets": [
+          "1895d95f-46f1-497a-9635-61617f5d2423",
+          "30c044c9-0e33-41e7-8aa2-b16a2bd61c01",
+          "eb6bae31-55c1-46d4-a572-b4e0920556cf"
+        ],
+        "existing_illustrated_donor_records": [],
+        "all_target_metadata": [
+          {
+            "id": "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+            "name_ru": "ГАЗ-66, цистерна ООН",
+            "name_en": "GAZ-66 UN tank truck",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+            "name_ru": "ГАЗ-66, автоцистерна",
+            "name_en": "GAZ-66 tank truck",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e",
+            "name_ru": "ГАЗ-66, топливозаправщик «Аэрофлот»",
+            "name_en": "GAZ-66 Aeroflot fuel tanker",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "1895d95f-46f1-497a-9635-61617f5d2423",
+            "name_ru": "Автомобиль-цистерна АВЦ-1,7 (66)",
+            "name_en": "AVTs-1.7 tank truck on 66 chassis",
+            "manufacturer": "ModelPro",
+            "prototype": "AVTs-1.7 (66)",
+            "primary_image": null
+          },
+          {
+            "id": "30c044c9-0e33-41e7-8aa2-b16a2bd61c01",
+            "name_ru": "ТЗ-2-66, хаки",
+            "name_en": "TZ-2-66 fuel tanker, khaki",
+            "manufacturer": "ModelPro",
+            "prototype": "TZ-2-66",
+            "primary_image": null
+          },
+          {
+            "id": "eb6bae31-55c1-46d4-a572-b4e0920556cf",
+            "name_ru": "ТЗ-2-66 (со следами эксплуатации)",
+            "name_en": "TZ-2-66 fuel tanker, weathered finish",
+            "manufacturer": "ModelPro",
+            "prototype": "TZ-2-66",
+            "primary_image": null
+          }
+        ],
+        "required_visual_review": "RMthree may share only after tank/end shape/hatches/pump/hose/sparewheel proof. ModelProAVTs1.7 andTZ2-66 are conditional leads, not automatically the same tanker body.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      },
+      {
+        "seed_family": "GAZ66-FIRE-TANKER",
+        "core_target_ids": [
+          "998b60cc-77db-439d-8dad-bc83dfc5410c"
+        ],
+        "conditional_additional_empty_targets": [
+          "32dcb786-f452-4648-b5d4-cac0407c9cdb",
+          "3ae336d2-ff94-46de-b78c-e31914be9665",
+          "a0a425c3-d0dc-4e9e-adb6-6faa3099140a",
+          "db606ece-ee7e-4d9d-be5b-87cb4a46a9ce"
+        ],
+        "existing_illustrated_donor_records": [],
+        "all_target_metadata": [
+          {
+            "id": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+            "name_ru": "ГАЗ-66, пожарная автоцистерна",
+            "name_en": "GAZ-66 fire tanker",
+            "manufacturer": "Русская миниатюра",
+            "prototype": "GAZ-66",
+            "primary_image": null
+          },
+          {
+            "id": "32dcb786-f452-4648-b5d4-cac0407c9cdb",
+            "name_ru": "ГАЗ-66 АЦ-30, пожарная автоцистерна с белыми полосами",
+            "name_en": "GAZ-66 ATs-30 fire tanker with white stripes",
+            "manufacturer": "Start Scale Models (SSM)",
+            "prototype": "GAZ-66 ATs-30",
+            "primary_image": null
+          },
+          {
+            "id": "3ae336d2-ff94-46de-b78c-e31914be9665",
+            "name_ru": "ГАЗ-66 АЦ-30, пожарная автоцистерна",
+            "name_en": "GAZ-66 ATs-30 fire tanker",
+            "manufacturer": "Start Scale Models (SSM)",
+            "prototype": "GAZ-66 ATs-30",
+            "primary_image": null
+          },
+          {
+            "id": "a0a425c3-d0dc-4e9e-adb6-6faa3099140a",
+            "name_ru": "ГАЗ-66 АЦ-30, пожарная автоцистерна №33, Кашин",
+            "name_en": "GAZ-66 ATs-30 fire tanker No.33, Kashin",
+            "manufacturer": "Start Scale Models (SSM)",
+            "prototype": "GAZ-66 ATs-30",
+            "primary_image": null
+          },
+          {
+            "id": "db606ece-ee7e-4d9d-be5b-87cb4a46a9ce",
+            "name_ru": "АЦ-30(66)-146",
+            "name_en": "ATs-30(66)-146",
+            "manufacturer": "MODIMIO",
+            "prototype": "ATs-30(66)-146",
+            "primary_image": null
+          }
+        ],
+        "required_visual_review": "SSM ATs30 andMOD146 need actual comparison against RM historical184claim: crew-cab doors/windows, tank/toolbody/hoses/roof ladder/pump. 146/184 not merged from chassis name.",
+        "status": "PROPOSED_PARTITIONS_ROOT_VISUAL_ACCEPTANCE_REQUIRED",
+        "one_master_for_entire_row_is_NOT_approved": true
+      }
+    ],
+    "cross_target_status": "CONDITIONAL_UNTIL_SOURCE_AND_NATIVE_BODY_REVIEW",
+    "constraints": [
+      "No ordinary-colour split, retain explicit UN/Aeroflot service markings",
+      "No automatic reuse across van/flatbed/monitor/roundtank/rectangular fire body",
+      "Full-size realistic illustrative vehicle; no toy casting errors",
+      "Exact unseen historical apparatus suffixes, hidden pumps/interiors and real UN/Aeroflot fleet existence not asserted",
+      "Miniature photos facts-only, input pixels only OWN approved style anchor/own earlier produced master",
+      "Native opaque PNG1536x1024; no postgeneration pixel transforms",
+      "Root must inspect actual native and technical QA before any upload"
+    ]
+  },
+  "rm-reference-audit.json": {
+    "schema": "rm-reference-audit-v1",
+    "status": "DRAFT_FACTUAL_DOSSIER_READY_FOR_ROOT_PROMPT_REVIEW_NO_GENERATION",
+    "created_at_utc": "2026-11-28T14:35:49.665042+00:00",
+    "scope": {
+      "published_cards": 9,
+      "geometry_groups": 6,
+      "render_livery_cases": 9,
+      "new_generation_calls_by_author": 0,
+      "foreign_images_submitted": 0,
+      "full_viewed_saved_miniature_photos": 17
+    },
+    "inputs": [
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/publication-field-proposal9-v2.json",
+        "sha256": "02278cb49ab0e4eb3ceb64c9a5912c74dfdd17e6d1735d6f84460f8aa022f618"
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source15-final-factual-review-v2.json",
+        "sha256": "b065e31ea0f25fd496d1264b5b9452bad5684e055102a8ed07e036921bf8ee2f"
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/sealed-final-fields.json",
+        "sha256": "aeb1208f158e50a39091fa78dd623a6321db2bea90a4734948b564bcf2d2004e"
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/existing-media-audit-final.json",
+        "sha256": "a740e6d607e15c5c8cab8c8bdd891f6ca7754f1c3295e1f5b2afaf34baf9acb6"
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/root-full-visual-adoption-source-record.json",
+        "sha256": "332cfdd0ff7f7aba360e530ee331fc7a36a572b13b2075b8c4a368b358fc6ea2"
+      }
+    ],
+    "visual_contract": {
+      "path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "ce2a3222c0a7e05777d7cdeb7e6d5ca6eeb7e5babc6d40b7e9158092685a5e7c",
+      "version": "catalogue-illustration-visual-standard-v2",
+      "style_anchor": "ROOT_WILL_BIND_OWN_KATYUSHA_ONLY_CAMERA_LIGHT_STYLE_NOT_VEHICLE_IDENTITY"
+    },
+    "paint_policy_exact_ru": "Обычный цвет игнорируется. Для UN/Aeroflot требуется соответствующая специальная ливрея; кузов и внешнее оборудование сохраняют значение. Отличия исполнения миниатюры не автоматически приравнены к изменениям реального прототипа; сомнения отмечены REVIEW.",
+    "geometry_groups": [
+      {
+        "id": "RM-GEO-UAZ-FLATBED",
+        "members": [
+          "RM-C001"
+        ],
+        "body_facts": [
+          "Separate short UAZ-452D cab and low open cargo platform.",
+          "Two separate rear cab windows; low sideboards, two axles, single wheels."
+        ],
+        "unknowns": [
+          "Exact hidden platform mounts and underside."
+        ],
+        "prototype_reference_ids": [
+          "UAZ_PERIOD"
+        ]
+      },
+      {
+        "id": "RM-GEO-UAZ-BOX",
+        "members": [
+          "RM-C003"
+        ],
+        "body_facts": [
+          "Separate short UAZ-452D cab ahead of a taller closed rectangular cargo box.",
+          "Smoothly arched/rounded box roof; unglazed side panels; two rear doors with central vertical seam.",
+          "This is not an integral UAZ-452V van or bus."
+        ],
+        "unknowns": [
+          "No independent visually inspected full-size source for the exact rounded-roof box; hidden mounts and internal layout unknown."
+        ],
+        "prototype_reference_ids": [
+          "UAZ_PERIOD",
+          "UAZ_BOX_ARCHIVE"
+        ]
+      },
+      {
+        "id": "RM-GEO-UAZ-MONITOR",
+        "members": [
+          "RM-C005"
+        ],
+        "body_facts": [
+          "Short UAZ-452D cab, open fire-equipment deck with low enclosed side/tool compartments.",
+          "Continuous deck guardrails, rear hose coupling, horizontal cylinder and elevated monitor/pedestal immediately behind and above cab.",
+          "Apparatus is open; not an integral fire van or ordinary flatbed."
+        ],
+        "unknowns": [
+          "Exact full-size apparatus designation AS-65(452D)-111 not established.",
+          "Miniature fork/twin-arm simplification must not be converted into two invented water cannons; real monitor engineering needs root review.",
+          "Pump/valve plumbing, flow rating, hose length and hidden far-side equipment unproved."
+        ],
+        "prototype_reference_ids": [
+          "UAZ_PERIOD"
+        ]
+      },
+      {
+        "id": "RM-GEO-GAZ-FLATBED-WINCH",
+        "members": [
+          "RM-C006",
+          "RM-C008"
+        ],
+        "body_facts": [
+          "Short GAZ-66 cabover cab, divided windscreen, two separate rear cab windows, two axles and four single off-road wheels.",
+          "Front winch with projecting fairlead/roller assembly is mandatory.",
+          "High wooden cargo sidewalls: solid lower board sections and two open horizontal upper rails/stakes; open empty bed, no canvas.",
+          "Vertical spare behind cab on one lateral side; utility box on the other. Civil and UN photos show matching body topology."
+        ],
+        "unknowns": [
+          "Precise hidden winch routing and spare mounting dimensions not measured.",
+          "Do not copy oversized model tyres, mould seams or crude toy hardware."
+        ],
+        "prototype_reference_ids": [
+          "GAZ_MUSEUM"
+        ]
+      },
+      {
+        "id": "RM-GEO-GAZ-ROUND-TANK",
+        "members": [
+          "RM-C012",
+          "RM-C008-TANKER",
+          "RM-C013"
+        ],
+        "body_facts": [
+          "GAZ-66 cabover chassis with front winch.",
+          "Low rounded/elliptical tank behind cab, one large circular filler hatch and a smaller vent.",
+          "Continuous low side equipment cabinets along tank length, rear wheel cut-outs and a narrow upper edge rail.",
+          "Vertical spare in cab-to-tank gap. Three livery cases share visible tank/cabinet topology.",
+          "Not the rectangular firefighting body, not a separate tank trailer, not a plain exposed cylinder without side cabinets."
+        ],
+        "unknowns": [
+          "MZ-66 exact apparatus designation and capacity not independently proved for RM miniature.",
+          "Hidden pumps, internal hoses and cabinet contents unproved.",
+          "Full-size UN/Aeroflot fleet execution not independently photographed in this bounded pass."
+        ],
+        "prototype_reference_ids": [
+          "GAZ_MUSEUM",
+          "ROUND_TANK"
+        ]
+      },
+      {
+        "id": "RM-GEO-GAZ-RECT-FIRE",
+        "members": [
+          "RM-C014"
+        ],
+        "body_facts": [
+          "GAZ-66 cabover cab with a separate red rectangular firefighting equipment body.",
+          "Tall flat upper sidewalls enclose an open/recessed upper well with a rounded filler/tank element within it.",
+          "The overall silhouette is box-like, unlike the low exposed rounded tank used by C012/C013/UN tanker."
+        ],
+        "unknowns": [
+          "Exact AC-30(66)-184 designation unproved for this RM body; do not substitute AC-30(66)-146.",
+          "Rear fittings and hidden hose/pump arrangements not fully established."
+        ],
+        "prototype_reference_ids": [
+          "GAZ_MUSEUM",
+          "RECT_FIRE"
+        ]
+      }
+    ],
+    "render_cases": [
+      {
+        "candidate_id": "RM-C001",
+        "actual_item_uuid": "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+        "source_record_id": "RM-C001",
+        "public_name_ru": "УАЗ-452Д, бортовой автомобиль",
+        "public_name_en": "UAZ-452D flatbed truck",
+        "geometry_group_id": "RM-GEO-UAZ-FLATBED",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-27-01.native",
+          "sha256": "2828d422d691b09730181d8e2c211beea8a77b93bfb669921dd35b716dd44dba",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-27-01.native",
+            "sha256": "2828d422d691b09730181d8e2c211beea8a77b93bfb669921dd35b716dd44dba",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "Separate short UAZ-452D cab and low open cargo platform.",
+          "Two separate rear cab windows; low sideboards, two axles, single wheels."
+        ],
+        "geometry_unknowns": [
+          "Exact hidden platform mounts and underside."
+        ],
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain civil finish; no invented service insignia.",
+        "prototype_references": [
+          {
+            "url": "https://www.zr.ru/archive/zr/1963/01/novoie-siemieistvo-uaz",
+            "kind": "Original period technical article in publisher archive",
+            "access": "PAGE_TEXT_READ",
+            "supports": "UAZ-452D cab/chassis and three drop-side cargo platform; not exact firefighting equipment or box dimensions.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C003",
+        "actual_item_uuid": "1467eabd-e644-4fb6-aad4-a4aa8794a952",
+        "source_record_id": "RM-C003",
+        "public_name_ru": "УАЗ-452Д с кузовом-фургоном",
+        "public_name_en": "UAZ-452D with box body",
+        "geometry_group_id": "RM-GEO-UAZ-BOX",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-01.native",
+          "sha256": "c4638f635d05298b1fab6494e2334c32e1c0eaaef4583d100097d22134707b94",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-01.native",
+            "sha256": "c4638f635d05298b1fab6494e2334c32e1c0eaaef4583d100097d22134707b94",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-03.native",
+            "sha256": "32dc722ef4b7125c71e6027a7fbc6a7f0fe7af5b83931cfd4e75bcd2098101cb",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "Separate short UAZ-452D cab ahead of a taller closed rectangular cargo box.",
+          "Smoothly arched/rounded box roof; unglazed side panels; two rear doors with central vertical seam.",
+          "This is not an integral UAZ-452V van or bus."
+        ],
+        "geometry_unknowns": [
+          "No independent visually inspected full-size source for the exact rounded-roof box; hidden mounts and internal layout unknown."
+        ],
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain separate closed cargo box; no invented service lettering.",
+        "prototype_references": [
+          {
+            "url": "https://www.zr.ru/archive/zr/1963/01/novoie-siemieistvo-uaz",
+            "kind": "Original period technical article in publisher archive",
+            "access": "PAGE_TEXT_READ",
+            "supports": "UAZ-452D cab/chassis and three drop-side cargo platform; not exact firefighting equipment or box dimensions.",
+            "external_image_full_viewed": false
+          },
+          {
+            "url": "https://mail.rgantd.ru/vystavki/archive-ntd/razdel-3.htm",
+            "kind": "Russian State Archive technical-document exhibition",
+            "access": "SEARCH_INDEX_CAPTION_ONLY_OPEN_TIMEOUT",
+            "supports": "Caption identifies UAZ-452D confectionery-delivery van; archival item F.82/R-833, op.5-1, d.483, l.108, fig.216. Exact RM rounded-roof body match not visually established.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C005",
+        "actual_item_uuid": "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a",
+        "source_record_id": "RM-C005",
+        "public_name_ru": "УАЗ-452Д, пожарный автомобиль с лафетным стволом",
+        "public_name_en": "UAZ-452D fire appliance with monitor",
+        "geometry_group_id": "RM-GEO-UAZ-MONITOR",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-01.native",
+          "sha256": "f02fc50dbe6b9412e6466639d6e1f801e51fcfa5ba9134cabe5718fa12786b18",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-01.native",
+            "sha256": "f02fc50dbe6b9412e6466639d6e1f801e51fcfa5ba9134cabe5718fa12786b18",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-04.native",
+            "sha256": "0e0572ca8a94a29b44fb717453e0e921ab5d3c011faa0691dc306217c596691c",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "Short UAZ-452D cab, open fire-equipment deck with low enclosed side/tool compartments.",
+          "Continuous deck guardrails, rear hose coupling, horizontal cylinder and elevated monitor/pedestal immediately behind and above cab.",
+          "Apparatus is open; not an integral fire van or ordinary flatbed."
+        ],
+        "geometry_unknowns": [
+          "Exact full-size apparatus designation AS-65(452D)-111 not established.",
+          "Miniature fork/twin-arm simplification must not be converted into two invented water cannons; real monitor engineering needs root review.",
+          "Pump/valve plumbing, flow rating, hose length and hidden far-side equipment unproved."
+        ],
+        "livery_policy": "FIRE_EQUIPMENT_REQUIRED",
+        "render_livery_requirements": "Red firefighting execution and monitor equipment; no invented station numbers.",
+        "prototype_references": [
+          {
+            "url": "https://www.zr.ru/archive/zr/1963/01/novoie-siemieistvo-uaz",
+            "kind": "Original period technical article in publisher archive",
+            "access": "PAGE_TEXT_READ",
+            "supports": "UAZ-452D cab/chassis and three drop-side cargo platform; not exact firefighting equipment or box dimensions.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C006",
+        "actual_item_uuid": "8c339428-1955-454c-8d79-a538be30c49f",
+        "source_record_id": "RM-C006",
+        "public_name_ru": "ГАЗ-66, бортовой автомобиль",
+        "public_name_en": "GAZ-66 flatbed truck",
+        "geometry_group_id": "RM-GEO-GAZ-FLATBED-WINCH",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+          "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-01.native",
+            "sha256": "529b340f04f9059335a9ed9a640d3e779f3f69d72df65b8d9691c51949664bcb",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+            "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-04.native",
+            "sha256": "c4286aec2d2ab7a591429e6d1fe2cdd7138bb0d112c231c3f2ab0c9d3a967b10",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "Short GAZ-66 cabover cab, divided windscreen, two separate rear cab windows, two axles and four single off-road wheels.",
+          "Front winch with projecting fairlead/roller assembly is mandatory.",
+          "High wooden cargo sidewalls: solid lower board sections and two open horizontal upper rails/stakes; open empty bed, no canvas.",
+          "Vertical spare behind cab on one lateral side; utility box on the other. Civil and UN photos show matching body topology."
+        ],
+        "geometry_unknowns": [
+          "Precise hidden winch routing and spare mounting dimensions not measured.",
+          "Do not copy oversized model tyres, mould seams or crude toy hardware."
+        ],
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain civil olive/khaki; no UN or Aeroflot markings.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C008",
+        "actual_item_uuid": "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+        "source_record_id": "RM-C008",
+        "public_name_ru": "ГАЗ-66, бортовой автомобиль ООН",
+        "public_name_en": "GAZ-66 UN flatbed truck",
+        "geometry_group_id": "RM-GEO-GAZ-FLATBED-WINCH",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-01.native",
+          "sha256": "91c1b72b5bf6c270a2aeefd125d26ff9d9cf2dc088e8678dc05aefbbbc5d30df",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-01.native",
+            "sha256": "91c1b72b5bf6c270a2aeefd125d26ff9d9cf2dc088e8678dc05aefbbbc5d30df",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-03.native",
+            "sha256": "8f07d5aab89136532cf59ad33be34d96f9363309de18970694bb3be9f6fb11d5",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-04.native",
+            "sha256": "79a3fb4e4a570f10877c89551c563b4c315eb1f5285f2269068e41bf2334aba6",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "Short GAZ-66 cabover cab, divided windscreen, two separate rear cab windows, two axles and four single off-road wheels.",
+          "Front winch with projecting fairlead/roller assembly is mandatory.",
+          "High wooden cargo sidewalls: solid lower board sections and two open horizontal upper rails/stakes; open empty bed, no canvas.",
+          "Vertical spare behind cab on one lateral side; utility box on the other. Civil and UN photos show matching body topology."
+        ],
+        "geometry_unknowns": [
+          "Precise hidden winch routing and spare mounting dimensions not measured.",
+          "Do not copy oversized model tyres, mould seams or crude toy hardware."
+        ],
+        "livery_policy": "UN_LIVERY_REQUIRED",
+        "render_livery_requirements": "White cab and cargo body, blue UN letters as observed; do not share plain civil image without explicit later qualification.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C008-TANKER",
+        "actual_item_uuid": "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+        "source_record_id": "RM-C008",
+        "public_name_ru": "ГАЗ-66, цистерна ООН",
+        "public_name_en": "GAZ-66 UN tank truck",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-01.native",
+          "sha256": "6f1041e5bdfde3616eaf81422fed134799ec9849a159c1e6a83dd6c987250a09",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-01.native",
+            "sha256": "6f1041e5bdfde3616eaf81422fed134799ec9849a159c1e6a83dd6c987250a09",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-03.native",
+            "sha256": "86ad16690b88481067528d676e56bafb18115a99f90b1ffd712e2fc524cb50c3",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "GAZ-66 cabover chassis with front winch.",
+          "Low rounded/elliptical tank behind cab, one large circular filler hatch and a smaller vent.",
+          "Continuous low side equipment cabinets along tank length, rear wheel cut-outs and a narrow upper edge rail.",
+          "Vertical spare in cab-to-tank gap. Three livery cases share visible tank/cabinet topology.",
+          "Not the rectangular firefighting body, not a separate tank trailer, not a plain exposed cylinder without side cabinets."
+        ],
+        "geometry_unknowns": [
+          "MZ-66 exact apparatus designation and capacity not independently proved for RM miniature.",
+          "Hidden pumps, internal hoses and cabinet contents unproved.",
+          "Full-size UN/Aeroflot fleet execution not independently photographed in this bounded pass."
+        ],
+        "livery_policy": "UN_LIVERY_REQUIRED",
+        "render_livery_requirements": "White rounded tanker with blue UN lettering; separate render from civil and Aeroflot.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          },
+          {
+            "url": "https://lori.ru/58647216",
+            "opposite_angle_url": "https://lori.ru/58647201",
+            "kind": "Original photographer Andrey Malyshev, Patriot Museum, 21 June 2023",
+            "access": "PAGE_AND_PHOTO_CAPTION_READ_PREVIEW_NOT_ACCESSIBLE",
+            "supports": "Actual full-size MZ-66 on GAZ-66 front-left/rear-left reference captions. Exact RM tank apparatus index, volume, plumbing and Aeroflot/UN prototype livery not established by this source.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C012",
+        "actual_item_uuid": "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+        "source_record_id": "RM-C012",
+        "public_name_ru": "ГАЗ-66, автоцистерна",
+        "public_name_en": "GAZ-66 tank truck",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+          "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+            "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          },
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-03.native",
+            "sha256": "4dd83ad920bb1d180df868404e021aff904428337163f0c0a13c254e379cada4",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "GAZ-66 cabover chassis with front winch.",
+          "Low rounded/elliptical tank behind cab, one large circular filler hatch and a smaller vent.",
+          "Continuous low side equipment cabinets along tank length, rear wheel cut-outs and a narrow upper edge rail.",
+          "Vertical spare in cab-to-tank gap. Three livery cases share visible tank/cabinet topology.",
+          "Not the rectangular firefighting body, not a separate tank trailer, not a plain exposed cylinder without side cabinets."
+        ],
+        "geometry_unknowns": [
+          "MZ-66 exact apparatus designation and capacity not independently proved for RM miniature.",
+          "Hidden pumps, internal hoses and cabinet contents unproved.",
+          "Full-size UN/Aeroflot fleet execution not independently photographed in this bounded pass."
+        ],
+        "livery_policy": "CIVIL_ORDINARY_COLOUR_WAIVED",
+        "render_livery_requirements": "Plain olive/khaki rounded tanker; no UN/Aeroflot/fire department graphics.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          },
+          {
+            "url": "https://lori.ru/58647216",
+            "opposite_angle_url": "https://lori.ru/58647201",
+            "kind": "Original photographer Andrey Malyshev, Patriot Museum, 21 June 2023",
+            "access": "PAGE_AND_PHOTO_CAPTION_READ_PREVIEW_NOT_ACCESSIBLE",
+            "supports": "Actual full-size MZ-66 on GAZ-66 front-left/rear-left reference captions. Exact RM tank apparatus index, volume, plumbing and Aeroflot/UN prototype livery not established by this source.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C013",
+        "actual_item_uuid": "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e",
+        "source_record_id": "RM-C013",
+        "public_name_ru": "ГАЗ-66, топливозаправщик «Аэрофлот»",
+        "public_name_en": "GAZ-66 Aeroflot fuel tanker",
+        "geometry_group_id": "RM-GEO-GAZ-ROUND-TANK",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S08-01.native",
+          "sha256": "ba7e2acac8eb9efe07a1049da2544fd1731c8bb6aeaa288ab823502d031de12a",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S08-01.native",
+            "sha256": "ba7e2acac8eb9efe07a1049da2544fd1731c8bb6aeaa288ab823502d031de12a",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "GAZ-66 cabover chassis with front winch.",
+          "Low rounded/elliptical tank behind cab, one large circular filler hatch and a smaller vent.",
+          "Continuous low side equipment cabinets along tank length, rear wheel cut-outs and a narrow upper edge rail.",
+          "Vertical spare in cab-to-tank gap. Three livery cases share visible tank/cabinet topology.",
+          "Not the rectangular firefighting body, not a separate tank trailer, not a plain exposed cylinder without side cabinets."
+        ],
+        "geometry_unknowns": [
+          "MZ-66 exact apparatus designation and capacity not independently proved for RM miniature.",
+          "Hidden pumps, internal hoses and cabinet contents unproved.",
+          "Full-size UN/Aeroflot fleet execution not independently photographed in this bounded pass."
+        ],
+        "livery_policy": "AEROFLOT_LIVERY_REQUIRED",
+        "render_livery_requirements": "Yellow tanker with white longitudinal band and blue Aeroflot/emblem/flammmable warning as observed. No invented registration or fleet number.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          },
+          {
+            "url": "https://lori.ru/58647216",
+            "opposite_angle_url": "https://lori.ru/58647201",
+            "kind": "Original photographer Andrey Malyshev, Patriot Museum, 21 June 2023",
+            "access": "PAGE_AND_PHOTO_CAPTION_READ_PREVIEW_NOT_ACCESSIBLE",
+            "supports": "Actual full-size MZ-66 on GAZ-66 front-left/rear-left reference captions. Exact RM tank apparatus index, volume, plumbing and Aeroflot/UN prototype livery not established by this source.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      },
+      {
+        "candidate_id": "RM-C014",
+        "actual_item_uuid": "998b60cc-77db-439d-8dad-bc83dfc5410c",
+        "source_record_id": "RM-C014",
+        "public_name_ru": "ГАЗ-66, пожарная автоцистерна",
+        "public_name_en": "GAZ-66 fire tanker",
+        "geometry_group_id": "RM-GEO-GAZ-RECT-FIRE",
+        "primary_miniature_photo": {
+          "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-03.native",
+          "sha256": "8eec00469c12cdd61e691c13061505959255de8e12c2d772e7155879f426ecfc",
+          "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+          "full_personally_viewed": true,
+          "submitted_to_generator": false
+        },
+        "full_viewed_evidence": [
+          {
+            "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-03.native",
+            "sha256": "8eec00469c12cdd61e691c13061505959255de8e12c2d772e7155879f426ecfc",
+            "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+            "full_personally_viewed": true,
+            "submitted_to_generator": false
+          }
+        ],
+        "body_dossier": [
+          "GAZ-66 cabover cab with a separate red rectangular firefighting equipment body.",
+          "Tall flat upper sidewalls enclose an open/recessed upper well with a rounded filler/tank element within it.",
+          "The overall silhouette is box-like, unlike the low exposed rounded tank used by C012/C013/UN tanker."
+        ],
+        "geometry_unknowns": [
+          "Exact AC-30(66)-184 designation unproved for this RM body; do not substitute AC-30(66)-146.",
+          "Rear fittings and hidden hose/pump arrangements not fully established."
+        ],
+        "livery_policy": "FIRE_EQUIPMENT_REQUIRED",
+        "render_livery_requirements": "Red rectangular firefighting body; no invented apparatus index or station number.",
+        "prototype_references": [
+          {
+            "url": "https://www.kskdivniy.ru/museum/eksponaty/gaz-66/",
+            "kind": "Museum own exhibit page",
+            "access": "PAGE_TEXT_READ_IMAGE_URL_OBSERVED",
+            "observed_image_url": "https://www.kskdivniy.ru/userfiles/528_gaz_66.jpg",
+            "supports": "Full-size GAZ-66 cabover 4x4, two-axle chassis, platform, availability of front winch. Target is open platform, not optional canvas.",
+            "external_image_full_viewed": false
+          },
+          {
+            "url": "https://fototruck.org/photo/1222/",
+            "kind": "Original photographer Sergey Yakunin, photograph dated 6 September 2009",
+            "access": "SEARCH_INDEX_METADATA_ONLY_DIRECT_403",
+            "supports": "Caption identifies AC-30(66)-184 fire vehicle. Image was unavailable; exact RM body-to-index link remains unproved. Do not use caption as geometry proof.",
+            "external_image_full_viewed": false
+          }
+        ],
+        "render_case_distinct": true,
+        "foreign_pixels_submitted": false
+      }
+    ],
+    "old_native_rejections": {
+      "RM-C001": "AH27 has two rear cab windows and low platform; retained e365 has one broad rear window and higher metal body. Not merely colour.",
+      "RM-C003": "No compatible separate rounded-roof box; flatbed, long canvas UAZ-33036, integral UAZ van or Kubanets bus is not the target.",
+      "RM-C005": "Open monitor deck and guardrails differ from flatbed and integral UAZ-452V fire van.",
+      "RM-C006": "Retained 40-master-v1.png has no front winch; actual AH21/AH23 has front winch and projecting fairlead.",
+      "RM-C008": "Same winch mismatch plus missing UN livery in retained 40-master-v1.png.",
+      "RM-C008-TANKER": "No approved round tanker with UN livery; flatbed/AS3902 rescue box is incompatible.",
+      "RM-C012": "No approved low rounded tanker with side cabinets; flatbed/rescue box incompatible.",
+      "RM-C013": "Rounded tanker and Aeroflot livery required; rectangular firebody incompatible.",
+      "RM-C014": "Rectangular firebody; not rounded MZ-like tanker and not AC-30(66)-146."
+    },
+    "full_viewed_local_photographs": [
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-27-01.native",
+        "sha256": "2828d422d691b09730181d8e2c211beea8a77b93bfb669921dd35b716dd44dba",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-01.native",
+        "sha256": "c4638f635d05298b1fab6494e2334c32e1c0eaaef4583d100097d22134707b94",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-01.native",
+        "sha256": "f02fc50dbe6b9412e6466639d6e1f801e51fcfa5ba9134cabe5718fa12786b18",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-01.native",
+        "sha256": "529b340f04f9059335a9ed9a640d3e779f3f69d72df65b8d9691c51949664bcb",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-01.native",
+        "sha256": "91c1b72b5bf6c270a2aeefd125d26ff9d9cf2dc088e8678dc05aefbbbc5d30df",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-01.native",
+        "sha256": "6f1041e5bdfde3616eaf81422fed134799ec9849a159c1e6a83dd6c987250a09",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-01.native",
+        "sha256": "7ed07121fa259a383d123a4ecd87f0b01bd0cb92e7edd680332eb80f488533ba",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S08-01.native",
+        "sha256": "ba7e2acac8eb9efe07a1049da2544fd1731c8bb6aeaa288ab823502d031de12a",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-19-03.native",
+        "sha256": "8eec00469c12cdd61e691c13061505959255de8e12c2d772e7155879f426ecfc",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-02.native",
+        "sha256": "3f478881bfa61cced15cc4cbcb30a1f68645d86b46ffaba0e3f41778dcf4da1d",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-03.native",
+        "sha256": "8f07d5aab89136532cf59ad33be34d96f9363309de18970694bb3be9f6fb11d5",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-31-03.native",
+        "sha256": "32dc722ef4b7125c71e6027a7fbc6a7f0fe7af5b83931cfd4e75bcd2098101cb",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-39-04.native",
+        "sha256": "0e0572ca8a94a29b44fb717453e0e921ab5d3c011faa0691dc306217c596691c",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-21-04.native",
+        "sha256": "c4286aec2d2ab7a591429e6d1fe2cdd7138bb0d112c231c3f2ab0c9d3a967b10",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/S07-04.native",
+        "sha256": "79a3fb4e4a570f10877c89551c563b4c315eb1f5285f2269068e41bf2334aba6",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-25-03.native",
+        "sha256": "4dd83ad920bb1d180df868404e021aff904428337163f0c0a13c254e379cada4",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      },
+      {
+        "path": "work/russkaya-miniatyura-pilot-20261127/source-photos-facts-only/AH-15-03.native",
+        "sha256": "86ad16690b88481067528d676e56bafb18115a99f90b1ffd712e2fc524cb50c3",
+        "role": "FACTS_ONLY_MINIATURE_PHOTOGRAPH",
+        "full_personally_viewed": true,
+        "submitted_to_generator": false
+      }
+    ],
+    "prototype_reference_access_limit": "External reference page/caption metadata is distinguished from image inspection. No external full-size photograph was FULL visually inspected in this bounded pass. Exact UAZ fire apparatus and separate box geometry remain based on FULL miniature photographs, with period chassis context only. Reference URLs do not grant conditioning rights.",
+    "full_size_translation_rule": "Miniatures establish configuration and livery facts, not dimensions or a mandate to copy simplified moulding. Render real full-size engineering and normal proportions; do not invent unseen identifying equipment or assert unproved apparatus suffixes.",
+    "reuse_limit": "Geometry sharing does not merge cards or authorize one UN/Aeroflot-labelled file for civil cards. Nine separately qualified render/livery cases are proposed; six groups are not a minimum call budget.",
+    "first_three_prompt_drafts": [
+      {
+        "path": "work/progress-rm-images-20261128/rm-prompt-drafts/01-RM-C006-GAZ66-civil-flatbed.txt",
+        "sha256": "474ae23f525e1418464301d7e18851675f1865dff816cee1a9af6d7889ea674b",
+        "candidate_id": "RM-C006",
+        "status": "DRAFT_FOR_ROOT_REVIEW_NOT_GENERATED"
+      },
+      {
+        "path": "work/progress-rm-images-20261128/rm-prompt-drafts/02-RM-C008-GAZ66-UN-flatbed.txt",
+        "sha256": "bb351e5c98ec18e38d9e1e34d7e704d09b442b98f0e0210a2332fc8fbfd09def",
+        "candidate_id": "RM-C008",
+        "status": "DRAFT_FOR_ROOT_REVIEW_NOT_GENERATED"
+      },
+      {
+        "path": "work/progress-rm-images-20261128/rm-prompt-drafts/03-RM-C012-GAZ66-civil-rounded-tanker.txt",
+        "sha256": "53aa6040bbbdd59cf7742ff47a29d35adb71f8a6501edfbe76c91af301ec268e",
+        "candidate_id": "RM-C012",
+        "status": "DRAFT_FOR_ROOT_REVIEW_NOT_GENERATED"
+      }
+    ],
+    "author_permissions": {
+      "production_writes": false,
+      "old_source_mutation": false,
+      "git_writes": false,
+      "generation": false
+    },
+    "remaining_root_review": [
+      "Approve prompt wording and exact own style-anchor file before generation.",
+      "Verify generated major body, winch/monitor, side cabinets and livery against each case.",
+      "Treat hidden apparatus details as unknown; reject invented equipment or erroneous historical index."
+    ]
+  },
+  "progress-reference-audit.json": {
+    "schema": "PROGRESS_FIVE_REFERENCE_AND_NATIVE_AUDIT_V1",
+    "at_utc": "2026-11-28T14:45:19.504130+00:00",
+    "baseline": {
+      "path": "work/progress-pilot-20261128/final-public-verification-actual.json",
+      "sha256": "105585f31cb04829b20868690937dd1a288f1be4a42b08793e0ec1126d34c7c5",
+      "items": 3763,
+      "primary_images": 1372
+    },
+    "root_current_group_adoption": {
+      "path": "work/progress-rm-images-20261128/root-progress-group-adoption.json",
+      "sha256": "ef22b311efccfccbcd0147c95ccfd080c5342e9d16d0f2ad8133c66a39214d84"
+    },
+    "scope": "5confirmed Progress-associated records; existing metadata exact-name/prototype family pass, finite retained-original/physical review; not3763pairwiseFULLvisualQA",
+    "rows": [
+      {
+        "target_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+        "prototype": "VAZ-2101",
+        "status": "EXISTING_PROGRESS_IMAGE_PRESENT_AT_BASELINE",
+        "primary_image": {
+          "media_id": "d7f64ea4-ec1f-5d5c-a1e0-1891015ca645",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Прогресс (Москва) VAZ-2101 Zhiguli",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "new_generation_needed": false
+      },
+      {
+        "target_uuid": "e1edb391-5311-4e92-809a-102bfde86d4c",
+        "prototype": "ZAZ-966 ordinary two-door sedan",
+        "status": "EXISTING_ORIGINAL_QUALIFIED_AND_ROOT_ADOPTED_IN_NEW_TASK",
+        "native": {
+          "path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+          "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG",
+          "personally_FULL_viewed": true
+        },
+        "factual_photos": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO04.native",
+            "sha256": "b71d20081234d7ffd0b94648003fa65b67696de78cb370cd7ce3683339dc297b",
+            "url": "https://www.gamas43.com/Progress/data1/images/102.jpg",
+            "personally_FULL_viewed": true,
+            "view_role": "REAR three-quarter, never front",
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "literal_source_proof": {
+          "sha256": "9ff48725a1dedd7e413006dc3b342808a112d885a21383bd465384b6534aff5e",
+          "json_pointer": "/media/43",
+          "fields": {
+            "id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+            "catalogue_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+            "original_target_catalogue_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+            "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+            "byte_size": 693320,
+            "width": 1536,
+            "height": 1024,
+            "original_filename": "issue-36-v3.png",
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "processing_status": "approved",
+            "original_registered": true,
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null
+          }
+        },
+        "existing_secondary_registration": {
+          "path": "work/ist-models-pilot-20261126/production-mutation-ledger.json",
+          "sha256": "95139798353cbe5c845185e209e0fdb70e4eff8528673c4f093c1730d4a96311",
+          "json_pointer": "/media/IST028",
+          "fields": {
+            "article": "IST028",
+            "item_id": "776394e9-7b18-4bde-bc61-5a48d78e0cfc",
+            "media_id": "9b83f476-b93d-511f-9b22-9eef3b044154",
+            "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+            "state": "published",
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "base_vehicle",
+            "rights_basis": "generated",
+            "source_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+            "source_media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+            "source_original_sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+            "transforms": [],
+            "new_generation": false,
+            "owner_server_original_sha_verified": true,
+            "readback": "Actual CUA Owner UI published region + technical model/media UUID + exact SHA"
+          }
+        },
+        "current_exact966_donors": [
+          {
+            "source_item_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+            "media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59"
+          },
+          {
+            "source_item_id": "776394e9-7b18-4bde-bc61-5a48d78e0cfc",
+            "media_id": "9b83f476-b93d-511f-9b22-9eef3b044154"
+          }
+        ],
+        "unique_original_sha256_count": 1,
+        "facts": [
+          "Target PHOTO04 is rear three-quarter, recognised by red rear lamps, rear engine lid vents and central rear plate relief.",
+          "Earlier front-grille mismatch diagnosis was false and is explicitly withdrawn by preserved v2 correction.",
+          "Ordinary two-door body, roof and rear quarter glazing/side intake arrangement are compatible with existing AL966 at base_vehicle scope.",
+          "Do not substitute NAP968A or infer exact unseen miniature details."
+        ],
+        "diagnostic_correction": {
+          "path": "work/progress-pilot-20261128/media-body-diagnostic-correction-v2.json",
+          "sha256": "9701f451e1f9e706bc8dd3b406d94f93e5b674376071653f23b64d4be2ad4bd1"
+        },
+        "new_generation_needed": false,
+        "bounded_front_reference_attempt": {
+          "status": "NO_EXTRA_FRONT_PHOTO_PHYSICALLY_CONFIRMED",
+          "known_exact_source_url": "https://unomag.ru/ussr004-mc-zaz-966-amp-quot-zaporozhec-amp-quot---z-d-progress",
+          "access": "403 at bounded read; no guessed photo URLs",
+          "body_approval_does_not_claim_full360toy_fidelity": true
+        }
+      },
+      {
+        "target_uuid": "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+        "prototype": "Maserati Mistral3700 closed coupe",
+        "status": "NEW_GENERATION_GROUP_ROOT_ADOPTED; GENERATED_V2_AWAITING_QA",
+        "factual_photos": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO07.native",
+            "sha256": "2ccc606cbb335f1d648b014aa32ca956c0c21fcb205b7381e2d944d8dbdf16eb",
+            "url": "https://www.gamas43.com/Progress/data1/images/201.jpg",
+            "personally_FULL_viewed": true,
+            "view_role": "actual Progress plastic Mistral closed coupe",
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "fullsize_fact_urls": [
+          "https://www.maserati.com/global/en/brand/maserati-classic-cars/gran-turismo/mistral"
+        ],
+        "facts": [
+          "Frua closed two-door two-seater fastback; long low bonnet and roof; two round protruding headlights.",
+          "Not Spyder, Sebring, Ghibli or four-lamp sports car.",
+          "Official Maserati record verifies 3.7/3694cc variant and closed fastback body; no hidden mechanical illustration claim."
+        ],
+        "existing_exact_primary_count": 0,
+        "cross_targets_pending_adoption": [
+          "62290954-823e-4419-8504-44f5bd4bee6a"
+        ],
+        "generation_receipt": {
+          "path": "work/progress-rm-images-20261128/progress-generation/mistral-3700-coupe-v2-receipt.json",
+          "sha256": "69eb43015d9786e55d5a6ec25388fd3b14f550ba5b584982820d980e8447a12b"
+        }
+      },
+      {
+        "target_uuid": "c491e904-6034-466a-8a98-0d04e13af8ac",
+        "prototype": "Autobianchi Primula upright three-door hatchback",
+        "status": "NEW_GENERATION_GROUP_ROOT_ADOPTED; GENERATED_V2_AWAITING_QA",
+        "factual_photos": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO05.native",
+            "sha256": "64bf307a0b7e050d5ce8f66dd099b4ef75b03b237c311ea2b24b6b52602a2e61",
+            "url": "https://www.gamas43.com/Progress/data1/images/202.jpg",
+            "personally_FULL_viewed": true,
+            "view_role": "actual Progress plastic Primula, rear three-quarter with open hatch",
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "fullsize_fact_urls": [
+          "https://www.autobianchi.org/veicoli-costruiti/primula/",
+          "https://historicdb.fia.com/car/autobianchi-primula-109"
+        ],
+        "facts": [
+          "Two side doors total plus rear liftgate: ordinary3door hatch.",
+          "Separate rear side quarter window and upright rear; not PrimulaCoupe and not5door.",
+          "Miniature deformation and opening toy gaps must not drive fullsize geometry."
+        ],
+        "existing_exact_primary_count": 0,
+        "cross_targets_pending_adoption": [
+          "b0355f60-20c4-4557-bc22-a576795b4325"
+        ],
+        "excluded_different_body": [
+          "3cb97c3f-7e17-4fba-8bfd-0ecd9f39809b"
+        ],
+        "generation_receipt": {
+          "path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v2-receipt.json",
+          "sha256": "802bd9069f76b69b709d5af7813bea2b02e61b75ea6c3780a86ed377fddb5ebf"
+        }
+      },
+      {
+        "target_uuid": "0f14f98d-3fdb-4159-81c9-6c8211a08ba1",
+        "prototype": "Fiat1100R four-door three-box sedan",
+        "status": "NEW_GENERATION_GROUP_ROOT_ADOPTED; GENERATED_V2_AWAITING_QA",
+        "factual_photos": [
+          {
+            "path": "work/progress-pilot-20261128/source-facts-only/G43P-PHOTO06.native",
+            "sha256": "713939ce1b11f8970b8d3a86b33d3673fe73750031240aaf48d77b17bc421988",
+            "url": "https://www.gamas43.com/Progress/data1/images/200.jpg",
+            "personally_FULL_viewed": true,
+            "view_role": "actual Progress plastic Fiat1100R four-door sedan",
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "fullsize_fact_urls": [
+          "https://historicdb.fia.com/car/fiat-1100-r",
+          "https://historicdb.fia.com/sites/default/files/car_attachment/1601069401/homologation_form_number_5100_group_1.pdf"
+        ],
+        "facts": [
+          "Four side doors, upright cabin with separate boot, two round front headlamps in horizontal grille.",
+          "Narrow dark C-pillar vents behind rear side windows.",
+          "Not Fiat1100D/124/125/125p or VAZ; FIA5100 identifies original1100R, homologated1966."
+        ],
+        "existing_exact_primary_count": 0,
+        "generation_receipt": {
+          "path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v2-receipt.json",
+          "sha256": "d475d906b453fc1c024f09ed76e1fed9c2a043f1368a41dd41a80eb8724fdcf5"
+        }
+      }
+    ],
+    "related_NAP968A_records_NOT966": [
+      {
+        "source_item_id": "34cd3f3a-7c76-45af-a0e1-4c63f45bd7f3",
+        "media_id": "74ffe21d-c22c-5e17-a170-3255de3970c4",
+        "prototype": "ZAZ968A",
+        "original_sha256": "c73e95919fba5a0b49c9d43beebd9d7131d07220d796aefadfa6b2e74ab3417b",
+        "literal_pointer": "/rows/513/media/0"
+      },
+      {
+        "source_item_id": "f829ad29-fa19-4ee9-a4a6-7ac66e851e2a",
+        "media_id": "7decffee-d25f-55e8-be0e-f83bde5a9aa9",
+        "prototype": "ZAZ968A",
+        "original_sha256": "5d7f4eb7bfae9ab0fd68d61236435be71774b59c0add3dd9c81673d255b6bb8a",
+        "literal_pointer": "/rows/514/media/0"
+      }
+    ],
+    "NAP_native_paths": "Not resolved in bounded pass; these are wrong modification for966 and not selected inputs. No upconversion or title-only approval.",
+    "metal_cross_body_review": [
+      {
+        "target_uuid": "62290954-823e-4419-8504-44f5bd4bee6a",
+        "public_name": "Maserati Mistral 3700 Coupé — ATE-1, metal",
+        "primary_at_baseline": null,
+        "factual_photos": [
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-01.native",
+            "sha256": "d87a53d2bfffa8acb83a07c2680f3a6becdf9d5425bf9e3489b350ede0cf9b1e",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-209-05.native",
+            "sha256": "71b620bffb19681e87542e4d43e6dcb16807338682cf59f8b67fc791fcf3b103",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "facts": [
+          "Actual metal underside names Mistral coupe/ATE/1:43; body is closed low two-side-door fastback with two round lamps, long bonnet and rear quarter glass.",
+          "Colour, miniature material/casting and wheels do not establish a different full-size body.",
+          "Matches Progress07 at base_vehicle scope; proposed cross-binding still requires root visual adoption."
+        ],
+        "source_scope": {
+          "path": "work/soviet-remakes-pilot-20261127/source78-final-factual-review-v3.json",
+          "sha256": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e"
+        },
+        "recommendation": "LIKELY_COMPATIBLE_BASE_VEHICLE_CROSS_BINDING_ROOT_ADOPTION_REQUIRED"
+      },
+      {
+        "target_uuid": "b0355f60-20c4-4557-bc22-a576795b4325",
+        "public_name": "Autobianchi Primula — ATE-1, metal",
+        "primary_at_baseline": null,
+        "factual_photos": [
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-07.native",
+            "sha256": "bc171ae0cbfc7be3b342df3d53380ce0634a90492cb8e3115c610d47d5575879",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-08.native",
+            "sha256": "bb3978fdd3095ddde497f20a881cddc39ebb8e9bbcb6a703d8ce0b8639f295da",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-10.native",
+            "sha256": "0b94df53c29ae86d54070f26d7197b73989e4c08bcf3ea287faa5d57d2a259e8",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-13.native",
+            "sha256": "11bd973bb0687d5eef4b8bb97ab8d55fd763f61da251cf34ac71fb9d1cb0c590",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          },
+          {
+            "path": "work/soviet-remakes-pilot-20261127/blog-photos-facts-only/post-149-18.native",
+            "sha256": "dc79fd57c56907d033cff9a6d1a0ac72a2e7d236cec0f8169c8f810fa1822655",
+            "personally_FULL_viewed": true,
+            "pixels_used_for_generation_conditioning": false
+          }
+        ],
+        "facts": [
+          "Selected photos bound by Soviet REM049 to ATE metal execution; actual upright hatch has one side door per side plus rear liftgate and separate rear side quarter glass.",
+          "Round lamps and ordinary grille/bonnet body agree with Progress05; minor casting/windowframe differences do not change base prototype.",
+          "Separate Primula Coupe3cb97c3f is excluded.",
+          "Proposed cross-binding still requires root visual adoption."
+        ],
+        "source_scope": {
+          "path": "work/soviet-remakes-pilot-20261127/source78-final-factual-review-v3.json",
+          "sha256": "f50b44d49a96e03094b381780109bbdb8c830cf91165aa67ace72902241be18e"
+        },
+        "recommendation": "LIKELY_COMPATIBLE_BASE_VEHICLE_CROSS_BINDING_ROOT_ADOPTION_REQUIRED"
+      }
+    ],
+    "generation_summary": {
+      "path": "work/progress-rm-images-20261128/progress-generation/generation-six-call-technical-summary.json",
+      "sha256": "7103a0ab30b6afb703cdf1a1ffc8ce1fb7104c2bedd01ff4f84dc54d7f99d73d"
+    },
+    "total_builtin_generation_calls": 6,
+    "foreign_pixels_as_conditioning": 0,
+    "own_style_input": {
+      "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+      "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467"
+    },
+    "all_generated_versions_preserved": true,
+    "production_mutations_by_this_agent": 0,
+    "git_mutations_by_this_agent": 0,
+    "producer_generation_is_not_independent_root_QA_acceptance": true
+  }
+}

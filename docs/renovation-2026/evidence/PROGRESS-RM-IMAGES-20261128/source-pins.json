@@ -1,0 +1,467 @@
+[
+  {
+    "path": "artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+    "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/build-text-evidence.py",
+    "sha256": "61daa64ed84bc60088b27a0e738934c8076aa470ef523c571d42a6e8121bbe4e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/final-public-verification-actual.json",
+    "sha256": "05121d4e934214b33ad3c73c01cf4da3ea2df769aa8f6cf495c15c74d45c58cb",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/global-crossmatch.json",
+    "sha256": "6abb69c2796f2bd3f58030b4a627194fbcfa56da5779c46ebe5f858a95068f71",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-c005-v3-c008-a1-native-qa.json",
+    "sha256": "75be0fca34cf11cc7d864be6e546bda88fcfc63c0faf67f71328bb69b10f3bb3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-c008-un-tanker-a1-native-qa.json",
+    "sha256": "10d6fa4635850a19b120d16222700ca4653a86ffe9bf5d277a3a3ba647f8ac2a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-c013-c014-final-native-qa.json",
+    "sha256": "ed32750338948615ffbe8fa0ed7c95956f720ba387ae2085633382974432e49d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-c014-corrected-a2-native-qa.json",
+    "sha256": "e86d3bd57702c92c86597e5322ddac849229a494e85204d97fdd814ee0f2ce90",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-existing-zaz-progress-adoption-review.json",
+    "sha256": "a85bf807a2ba7b7ab8af60c7be79d0d96a0a63058bc4d5c555abe15732a377c5",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-gaz-c006-c012-a2-native-qa.json",
+    "sha256": "21884deaf84206cccc442e3005471c7474cc1edebd8484eeaf71186b5fc3f7b8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-global-index-check.json",
+    "sha256": "268671aacf4584dec48ca885df5d430c5c63f08018145f066bde1e2cb3ab9835",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-mistral-v1-qa.json",
+    "sha256": "900ee7cc04ca1f759e7bdd3e411de96d56ac8ff606a3021ec494be88d2ec690c",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-mistral-v2-uaz-c003-native-qa.json",
+    "sha256": "a06b51fed79961aad435ec601feaa92ab8d21b846e1e8e3b53d4949f4d930113",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-progress-metal-crosspair-review.json",
+    "sha256": "50596a8cc208866161144b25c4328bfb04b22bce5a26880ea85328a725a72966",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-progress-primula-fiat-v3-native-qa.json",
+    "sha256": "0de39e83ecfce6857bda3e977064ee4c22ded142cb47a80930a05900b7f008f1",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-rm-c006-native-a1-qa.json",
+    "sha256": "85b6e184344561a53ab8edbe2aa43f786317c5e754c73db02b10229456b30b04",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-rm-conditional-crosspairs-review.json",
+    "sha256": "fc080633f3e88819ed0c418680f08bb5dff4b08ef530c1dd67dd0ebecefbce5d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-uaz-c001-native-v2-qa.json",
+    "sha256": "b515dfd7a3c1db85e9f224ed6326a0ef0eeeb5df62b017407fa2aec8c1b85317",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/independent-uaz-c005-native-v2-qa.json",
+    "sha256": "5292487ff2fecfe2ab0a09aece78ce7dffd31d6a9beaddfa11d352aefcc7a655",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C006-GAZ66-civil-flatbed-a1.png",
+    "sha256": "3ca512971a4445fa34a76eec2ac8f60d7122b7cceda6bd49992a61bb3970e5e8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C008-GAZ66-UN-flatbed-a1.png",
+    "sha256": "c218d277e8fb67c54c1182e90be927206872dfaa6952c65a4bf5582baf2e3f4e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C008-TANKER-GAZ66-UN-rounded-tanker-a1.png",
+    "sha256": "d54e01637ec114b34a510ebe03fbc4d0b151b5bd682c67bbbdf56118e5e27eda",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C012-GAZ66-civil-rounded-tanker-a1.png",
+    "sha256": "555debfc545e2d0d7f884e690dba02526c3d6c7ae63664b091f0c6ff7bb0bfd3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C013-GAZ66-Aeroflot-rounded-tanker-a1.png",
+    "sha256": "34807998a59c56bcc27696cbf869cdbeaf4d4c2268fa8c6c90ee7f55f8d42a34",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a1.png",
+    "sha256": "cdd1d07a3ce72ee10c3d30211386e079632af77368e85b0910de203851fd6d48",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/masters/RM-C014-GAZ66-rectangular-fire-tanker-a2.png",
+    "sha256": "3b021a73b7b09cff9f8264997002c7e28a2a2ba4fda54cb81072c656bd22dcad",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/production-mutation-ledger-frozen.json",
+    "sha256": "fca45cf97de618553790c849b62f054f68d412c621626b89f2cc8120db32fba6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/production-mutation-ledger.json",
+    "sha256": "b806a1a4e404f251ee7e5b9da5fa25e33c4b4d0e168ab26ec36312ef600cb3aa",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v1-receipt.json",
+    "sha256": "588405a35580ab13b546d05a2bfc58834413e7efd8e0a0ca4a0acf63ad41593e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v2-receipt.json",
+    "sha256": "d475d906b453fc1c024f09ed76e1fed9c2a043f1368a41dd41a80eb8724fdcf5",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/fiat1100r-sedan-v3-receipt.json",
+    "sha256": "a99c554668d7040548059908d37ab37feb754f8b83c1839a8955abb99610600d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/RM-C006-GAZ66-civil-flatbed-a2-receipt.json",
+    "sha256": "7071bd6fd79bb6b9e4a3d5546cb7d543f31ffea7512d29676d0b4d16b9e80cde",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/RM-C012-GAZ66-civil-rounded-tanker-a2-receipt.json",
+    "sha256": "0fc18559c30cfd9fc3316916fe62ab8178dd926b4f4aacb96f69de8046a99838",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C006-GAZ66-civil-flatbed-a2.png",
+    "sha256": "d832bceea45dae3ed2de515cf4494583bfa654dcda5e40ddbb50278955408aae",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/masters/RM-C012-GAZ66-civil-rounded-tanker-a2.png",
+    "sha256": "3ea5ffb590fc9484f9efa48e4a81ec5221f864dd6c9d6a523ab3b34af6660829",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/gaz-corrections/sealed-two-gaz-roof-edits-arguments.json",
+    "sha256": "6d63fc8576787e1eed76236738a6f6881590564ca6ed08b0aba1a68bebdfe6fe",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v1.png",
+    "sha256": "981b2c7d574873d40f74c6a9cfcc6e41e8ea3d5b11b401e229a38d79f0d3d7af",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v2.png",
+    "sha256": "32a7adf67d946babb0ed282a89b1b20d6291e204cd67060d8be09bcbccf8007f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/fiat1100r-sedan-v3.png",
+    "sha256": "7036792e09bccea7b90cd7abe27cd62ab1b0678a350fb501fc68b5e5eacfe66e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v1.png",
+    "sha256": "cc183cfa1e7d0c5a1d6ac0874f9176a07163240e7fe9d1770a23dd7b1ed84538",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/mistral-3700-coupe-v2.png",
+    "sha256": "8ab44668b351abee17732fe3ccf0a44166f2b519376271e9e786cefcba527505",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v1.png",
+    "sha256": "58dec96c9dcfbd4aa596605fdb8baa8bc2bcb886bf4873a3e2f5e9d6ed6d52e8",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v2.png",
+    "sha256": "90e6d1567691bab1b2577d8d96b0f4258cb3759d906bcf1b263af924b12b1e1a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/masters/primula-3door-v3.png",
+    "sha256": "b9fc44f37b1fcf313508c1957bc50003928275ad64758cf2152c95417dc73849",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/mistral-3700-coupe-v1-receipt.json",
+    "sha256": "8592c4ff0822b7d2635e1b6a50d24bc99a6f1961c0cf520dd2dad43487cf46a7",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/mistral-3700-coupe-v2-receipt.json",
+    "sha256": "69eb43015d9786e55d5a6ec25388fd3b14f550ba5b584982820d980e8447a12b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v1-receipt.json",
+    "sha256": "b24c177bca2fc1229c09835248d204a38cfdd84202518f91f2fed38227648869",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v2-receipt.json",
+    "sha256": "802bd9069f76b69b709d5af7813bea2b02e61b75ea6c3780a86ed377fddb5ebf",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/primula-3door-v3-receipt.json",
+    "sha256": "43eab785029661eda4a4b5969dde0c7b6982189f19f1c5b538739fd4f3aaa438",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/sealed-fiat1100r-sedan-v2-edit-arguments.json",
+    "sha256": "f65e3a5278c29ed8d981b850e061a68de5e6ba83588ca06fdbdb31a9dac2fdde",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/sealed-initial-generation-arguments.json",
+    "sha256": "4b64e36496ebaf9e234d9bc256c88b3a81f4dd4f64587c75ca1eeae92217c9da",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/sealed-mistral-v2-edit-arguments.json",
+    "sha256": "6c0d0a6a69ec3b7175bac7acebf0a8a855ed40159ccc968c5c44a28f565afa1d",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/sealed-primula-3door-v2-edit-arguments.json",
+    "sha256": "46c28149c56df4efc1dc1ada6c899f8e69b6d18e95a7c28317b780e55d8694f4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-generation/sealed-primula-fiat-v3-framing-arguments.json",
+    "sha256": "182643389e153b1bd8a987f3a5f7863d1340918c4b60c9f1f190880ac24e5f82",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/progress-reference-audit.json",
+    "sha256": "82c93de998585c3bf0eb7fd51764b8994d811252f04e1ea8d31259ea2f2689b3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C006-a1-native-receipt.json",
+    "sha256": "7ef583e412f62b183a490024c237c843929a80619292357709d1f983fbec3d26",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C008-TANKER-a1-native-receipt.json",
+    "sha256": "b719117b8b66825333aae7981c2cf426bb2e4517c2b807c706f9d298d5e5b9ac",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C008-a1-native-receipt.json",
+    "sha256": "e5a20117bc1482ad0df65f27f4802a2ad908d290228daf707aa495519c65bf41",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C012-a1-native-receipt.json",
+    "sha256": "702e42fc800cc1633407081280dcd356b5bfb2b7641455949a41f25c3a36f979",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C013-a1-native-receipt.json",
+    "sha256": "07a6b834a1cf8adecdd5f2232ea0fbebd39808387213ecbde2afd0a4decf350e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C014-a1-native-receipt.json",
+    "sha256": "9bbce22fbf0a53be7d1a2d82e9b63b01c5a537844a5ede6198dc8d5f69e975ef",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/receipts/RM-C014-a2-native-receipt.json",
+    "sha256": "7076e4b138d9260bfa9b048d7368555a51b394186f80662ea57b46e19e638649",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-reference-audit.json",
+    "sha256": "eb7ecbd50fb809087478fcd13544b99115260ae1a752c459a4905d4be70c4f86",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C001-corrective-v2-generation-receipt.json",
+    "sha256": "38d9a0dde7368d7473af5af30b3968b40a2ed6148381265057592742ed48cc17",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C001-generation-receipt.json",
+    "sha256": "b174c1667435e286408241bca0863e3274fceac9857102cf914e5c8d9ff8babb",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C003-generation-receipt.json",
+    "sha256": "390c42c610a24acc09b7690d9ff11b1deec91cf77ad349a04b4c8b277cfb2736",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-corrective-v2-generation-receipt.json",
+    "sha256": "ec90fc1e33ded37e7a71b2afe7f6409c803118c7efe028b390ca7ea82eb7b67b",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-corrective-v3-generation-receipt.json",
+    "sha256": "55308ac76e304c4c5e5f8161941c7f1c318ec1681336378188e591e5b039cc5f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/RM-C005-generation-receipt.json",
+    "sha256": "69ef9f9f8af8b4dbf5341d9538e367fe5406cfa5bcd11ad2ee8d90c5f7e7288f",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v1.png",
+    "sha256": "e982d0234647ec43c3665555c6209578ccdf5de338b9bf1dcad08f86101b273a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C001-UAZ452D-civil-flatbed-v2.png",
+    "sha256": "bd0a233a555f80992f496c5c344884522d2421e3513570f0e114ee077cbd2f55",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C003-UAZ452D-separate-rounded-roof-box-v1.png",
+    "sha256": "4d3158864811cc46e88ce168f10bcd22a180880c93bf2cc60bc343de09a62721",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v1.png",
+    "sha256": "f3437f1ebb94f65c124f339c00b60e0fab111bf7851c2bc85e40311f1366b4ab",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v2.png",
+    "sha256": "b765aa4e3d25a7fcc2fd8ff179beb59c210cbe7d50c25ab124860c15dc420acc",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/masters/RM-C005-UAZ452D-fire-monitor-deck-v3.png",
+    "sha256": "4e756c71290bde079c57e8a86bf675d9e23f2948f8b5f9479b4a81b38b45c718",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C001.actual-args.json",
+    "sha256": "f4bf72327fa23c154bb8d34a3fb4f9bb7287b2a88f3af5d3c2714a1de36c1c6a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C001.corrective-v2.actual-args.json",
+    "sha256": "4547ec3f1a9d0c93a457ebe1df86c0377fe6a4f3104bb58d2c8f22957ff9c9e6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C003.actual-args.json",
+    "sha256": "7003db70083e4d3a0d2916745e97362af9abc660223098ea7c27699747043d0e",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.actual-args.json",
+    "sha256": "ccabf51b5f68fbb6258fab929ac554828c51113ecab94b912307903b5d24a732",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.corrective-v2.actual-args.json",
+    "sha256": "27d9b7733a243cfc9a808c2030e942f12905981ae4d006f98cf192e46067b6bf",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/rm-uaz-generation/sealed-inputs/RM-C005.corrective-v3.actual-args.json",
+    "sha256": "a173972b6753593264b7a62b9a86ce44e27d700778533d1a47706ac140b00125",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/root-progress-group-adoption.json",
+    "sha256": "ef22b311efccfccbcd0147c95ccfd080c5342e9d16d0f2ad8133c66a39214d84",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/root-rm-group-adoption.json",
+    "sha256": "4565577d63c60b73b5a5a30715cf731093d7f7c2251a84851b9b55ec2ba4fef3",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/root-work-contract.json",
+    "sha256": "0c9839e15c6190957cab7c818160f6076580c75483a8c7f91bc892df581eccea",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C006-a1b-arguments.json",
+    "sha256": "04bf24e16fb023009894a3f0d9f7fed4f6018a001e8f95900e9408759d2985df",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C008-TANKER-a1-arguments.json",
+    "sha256": "a34c82ca4d477aec9c0b816f9584b19e7843790d39ed44ae3cc9839c837d5439",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C008-a1-arguments.json",
+    "sha256": "4466585a598116392942f4a30a08e7390e0f8c044595f24aefd06c1b6d85a7c4",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C012-a1-arguments.json",
+    "sha256": "cff0fd1cb017e2bf0911878d7d2650514824251b030efbbc7b4b4272da2f3d2a",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C013-a1-arguments.json",
+    "sha256": "c65460bd90d5f6ba10e5e464d34ff17b0627a6300432e8dda252826fcbf82257",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C014-a1-arguments.json",
+    "sha256": "48b2e6945adaa75b2bb9426069f074e8cb20d58c8edbd7dc6e5ed3dc248ef838",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/sealed-prompts/RM-C014-a2-arguments.json",
+    "sha256": "5d505f5881bcfd73bf1ad61b467d6df615b216feae5b289c18030784140f61f6",
+    "copied_original_bytes": false
+  },
+  {
+    "path": "work/progress-rm-images-20261128/verify-completed-image-batch.py",
+    "sha256": "67a66964a4bb8511bdb28930a9311664ac4854f0952c190c175812412a12eb1b",
+    "copied_original_bytes": false
+  }
+]

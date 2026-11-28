@@ -1,0 +1,70 @@
+{
+  "original_receipt_sha256": "05121d4e934214b33ad3c73c01cf4da3ea2df769aa8f6cf495c15c74d45c58cb",
+  "frozen_ledger_sha256": "fca45cf97de618553790c849b62f054f68d412c621626b89f2cc8120db32fba6",
+  "complete_ledger_sha256": "b806a1a4e404f251ee7e5b9da5fa25e33c4b4d0e168ab26ec36312ef600cb3aa",
+  "actual_closeout": {
+    "core_covered": 14,
+    "extra_covered": 2,
+    "new_bindings": 15,
+    "distinct_upload_originals": 13,
+    "new_generated_masters": 12,
+    "generation_calls": 23
+  },
+  "bounded_NET_receipt": {
+    "schema": "PROGRESS_RM_COMPLETED_IMAGE_BATCH_V1",
+    "status": "PASS_PUBLIC_SCOPE",
+    "started_at_utc": "2026-11-28T15:21:04.729332+00:00",
+    "completed_at_utc": "2026-11-28T15:22:16.216446+00:00",
+    "core_target_count": 14,
+    "core_previously_illustrated_unchanged": 1,
+    "new_primary_media_bindings": 15,
+    "unique_originals_in_new_bindings": 13,
+    "accepted_new_masters": 12,
+    "total_current_items": 3763,
+    "baseline_primary_media": 1372,
+    "final_primary_media": 1387,
+    "old1372primary_bindings_exact_RU_EN": true,
+    "all_UUIDs_preserved_RU_EN": true,
+    "all_stable_public_fields_preserved": true,
+    "public_field_comparison_scope": "Every field retained in the pinned baseline item projection; fields absent from that projection are not independently compared",
+    "JSON_GET_count": 138,
+    "decoded_WebP_body_GET_count": 60,
+    "total_successful_GET_count": 198,
+    "generation_call_records_in_actual_ledger": 23,
+    "baseline_sha256": "394f0e0deeb6c82354e1259fdc1592bf2cbb1fb317ebb4acab52a0c0991773c8",
+    "frozen_ledger_sha256": "fca45cf97de618553790c849b62f054f68d412c621626b89f2cc8120db32fba6",
+    "verification_code_sha256": "67a66964a4bb8511bdb28930a9311664ac4854f0952c190c175812412a12eb1b",
+    "input_sha256": {
+      "production-mutation-ledger-frozen.json": "fca45cf97de618553790c849b62f054f68d412c621626b89f2cc8120db32fba6"
+    },
+    "original_identity_evidence": "PINNED_ACTUAL_OWNER_UI_SHA_AND_LOCAL_NATIVE_BYTES; PUBLIC_WEBPS_ARE_DERIVATIVES",
+    "anonymous_original_download_claim": false,
+    "production_mutations": false,
+    "is_atomic_database_snapshot": false,
+    "reported_target_timestamp_changes": [],
+    "reported_target_timestamp_change_count": 0,
+    "transport_recovery_count": 0,
+    "extra_metal_cross_targets": [
+      "62290954-823e-4419-8504-44f5bd4bee6a",
+      "b0355f60-20c4-4557-bc22-a576795b4325"
+    ],
+    "new_binding_targets": [
+      "0a6341c5-538b-4eb3-9eb3-d501e6abd987",
+      "0f14f98d-3fdb-4159-81c9-6c8211a08ba1",
+      "1467eabd-e644-4fb6-aad4-a4aa8794a952",
+      "268680c2-83d5-4b8f-b952-e5605e9e41cf",
+      "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+      "62290954-823e-4419-8504-44f5bd4bee6a",
+      "8c339428-1955-454c-8d79-a538be30c49f",
+      "998b60cc-77db-439d-8dad-bc83dfc5410c",
+      "9adc6f2c-601f-4bb3-afc2-ea04fb36b805",
+      "b0355f60-20c4-4557-bc22-a576795b4325",
+      "c41a8ad3-1a89-4ab1-9f74-5e84e8826c7a",
+      "c491e904-6034-466a-8a98-0d04e13af8ac",
+      "cd8fdf87-8730-41ee-ad9f-8411aeca3c59",
+      "e1edb391-5311-4e92-809a-102bfde86d4c",
+      "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e"
+    ],
+    "core_final_image_gaps": []
+  }
+}

@@ -56,8 +56,8 @@
     "sha256": "c80ac90596ed521c68ff5cf72d2ac18c07c56c9af79aff346e58a28e0a9e48f5"
   },
   {
-    "path_label": "work/five-new-datasets-20261128/build-final-five-text-evidence-v4.py",
-    "sha256": "341145978770c7645599616609144eee0dec6aee29826b400d88a1ce61ebf3a2"
+    "path_label": "work/five-new-datasets-20261128/build-final-five-text-evidence-v5.py",
+    "sha256": "d15ed4e2b0a7be207ef2f26c5a75683adeb0d7824040405e6a887c2ab14fe481"
   },
   {
     "path_label": "work/five-new-datasets-20261128/companion-review/additional-observed-executions-for-root.json",
@@ -146,6 +146,10 @@
   {
     "path_label": "work/five-new-datasets-20261128/final-five-curation-source-pins-DRAFT-v2.json",
     "sha256": "b8a49d41d56031ea97d4fa60a4d333af626316a4fdb39f9700442fac36a91301"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-public-verification-actual.json",
+    "sha256": "09ff5d7eb266711823cbff472d2ecb033330402f45928343b935e7c7c866a315"
   },
   {
     "path_label": "work/five-new-datasets-20261128/finoko-review/curatorial-source-map-actual22/source34-actual-disposition.json",
@@ -264,6 +268,10 @@
     "sha256": "31fd78a79181063af6df82bf0dbc97746afe2fdc534bf39f1f91a6f4cfa89417"
   },
   {
+    "path_label": "work/five-new-datasets-20261128/production-mutation-ledger.json",
+    "sha256": "9e54047350cd6e8cbc2995a70a2dac53650e3b9326049d7fee954b99082a8d41"
+  },
+  {
     "path_label": "work/five-new-datasets-20261128/root-five-logo-visual-acceptance.json",
     "sha256": "b9fc405f2f209bbf561595b086c114869ca8e4b21b1d310228cff52affc59953"
   },
@@ -326,25 +334,5 @@
   {
     "path_label": "EXTERNAL_OWNED_INPUT/1.webp",
     "sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1"
-  },
-  {
-    "path_label": "work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
-    "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
-  },
-  {
-    "path_label": "work/five-new-datasets-20261128/final-binding.json",
-    "sha256": "e2653a784963861aa137c0a4e5facf7911dd17fc196dc9d01f51056efe6aca52"
-  },
-  {
-    "path_label": "work/five-new-datasets-20261128/final-public-verification-actual.json",
-    "sha256": "09ff5d7eb266711823cbff472d2ecb033330402f45928343b935e7c7c866a315"
-  },
-  {
-    "path_label": "work/five-new-datasets-20261128/ledger-final-frozen.json",
-    "sha256": "567e3646ed4f4846705f73a4d33843418d89dda7ea525815a30cd89c70bfcfda"
-  },
-  {
-    "path_label": "work/five-new-datasets-20261128/production-mutation-ledger.json",
-    "sha256": "9e54047350cd6e8cbc2995a70a2dac53650e3b9326049d7fee954b99082a8d41"
   }
 ]

@@ -29,7 +29,7 @@
       {
         "proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
         "proof_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
-        "pointer": "EXTERNAL_OWNED_INPUT/publication",
+        "pointer": "/rows/20/publication",
         "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
         "selected_literal_fields": {
           "item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
@@ -78,7 +78,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/546/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "2c129bd8-231a-5888-8826-45b636ce0969",
@@ -129,7 +129,7 @@
       {
         "proof_file": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/own-seeds-closed21-crosswalk-v1.json",
         "proof_file_sha256": "80c93bd0fcd003d604d88c5108cbc468548681c1f13bd54476408a22e534c698",
-        "pointer": "EXTERNAL_OWNED_INPUT/media",
+        "pointer": "/rows/9/historical_matches/0/media",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
@@ -179,7 +179,7 @@
       {
         "proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
         "proof_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
-        "pointer": "EXTERNAL_OWNED_INPUT/publication",
+        "pointer": "/rows/8/publication",
         "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
         "selected_literal_fields": {
           "item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
@@ -226,7 +226,7 @@
       {
         "proof_file": "artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/special-ledger-after.json",
         "proof_file_sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8",
-        "pointer": "EXTERNAL_OWNED_INPUT/19",
+        "pointer": "/special_series/19",
         "proof_kind": null,
         "selected_literal_fields": {
           "source_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
@@ -332,7 +332,7 @@
       {
         "proof_file": "artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/special-ledger-after.json",
         "proof_file_sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8",
-        "pointer": "EXTERNAL_OWNED_INPUT/19",
+        "pointer": "/special_series/19",
         "proof_kind": null,
         "selected_literal_fields": {
           "source_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
@@ -441,7 +441,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/144/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "041d5c86-1062-5b22-99e0-656103660ae1",
@@ -492,7 +492,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/80/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
@@ -543,7 +543,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/81/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "3e49bb08-282c-5e2a-9464-aa4377ca20da",
@@ -594,7 +594,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/520/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
@@ -645,7 +645,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/520/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
@@ -696,7 +696,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/520/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
@@ -747,7 +747,7 @@
       {
         "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
         "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
-        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "pointer": "/rows/520/media/0",
         "proof_kind": null,
         "selected_literal_fields": {
           "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",

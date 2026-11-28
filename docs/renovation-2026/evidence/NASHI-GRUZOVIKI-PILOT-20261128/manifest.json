@@ -1,0 +1,295 @@
+{
+  "schema": "NG_BOUNDED_TEXT_PACKET_MANIFEST_V1",
+  "status": "COMPLETE_ACTUAL_PUBLIC_SCOPE_VERIFIED",
+  "at_utc": "2026-11-28T05:38:20.919945+00:00",
+  "builder_sha256": "185af5a72e5b93b6bf2923e91e3ea1c050efa823b1ae9c9f861703d1aa14991b",
+  "actual_NET_sha256": "a2af452e6fa05bc1b7b8a111291a13de606eb52a9767aa6b0f82d3d0e3425d2c",
+  "counts": {
+    "source_candidates": 45,
+    "observations": 275,
+    "published_cards": 45,
+    "media_bindings": 4,
+    "distinct_native_originals": 4,
+    "image_gaps": 41,
+    "future_groups": 41,
+    "planning": 40,
+    "body_review": 1,
+    "merchant_identifiers": 22,
+    "cross_brand_rows": 7,
+    "generation_calls": 0
+  },
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/.gitattributes",
+      "sha256": "0fb53db9c57d2833be6f97007bf1b9543a79352217341a022d4e2289ad095282",
+      "bytes": 51
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/README.md",
+      "sha256": "40f53884c1e1b948a114c3ebd7632bf2871f3c99ab6f5146c43724e08564e4ce",
+      "bytes": 1043
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/actual-native-bindings-bounded.json",
+      "sha256": "14c4de98a66c42f707d916cf43b067c7ebda58ed2ebc1141902e7d839dffd78e",
+      "bytes": 9701
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/cards45-factual-and-actual-snapshot.json",
+      "sha256": "97d6c5fe640dc1698416677d0098119b5bf00156a9a8fc6b91582ecf3d38e9a1",
+      "bytes": 150566
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/future-images/future-image-group-mapping.json",
+      "sha256": "cb5373a0f5e68d29f3a34de8e8a5c2f04b810dedcc6540995c1ddaad2198162c",
+      "bytes": 19753
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/future-images/future-image-policy-adoption.json",
+      "sha256": "88aa45f1cee09e94718e6c2305df7dc82f34e9ced395d34259baea8d1fae8b7c",
+      "bytes": 1390
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/future-images/image-needed-queue-validation.json",
+      "sha256": "4a66e8e189bc5c57077f1eb9213ce96dc91f8248fc73cc0a3c1976fa340878cb",
+      "bytes": 1662
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/future-images/image-needed-queue.csv",
+      "sha256": "61febf4279238f44374037cc5aa117bc6b52f02d6ea6251adb4dac62c6d40701",
+      "bytes": 26682
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source-manifest.json",
+      "sha256": "d5366e98b9d0074f34aee830712a8e7780614f76f2b067bee00b837b3e206a67",
+      "bytes": 8048
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/CODEX_TASK.md",
+      "sha256": "2101557533155ca5e4b7901aa95d5b2fff3b47fff28d3947739709f2d430ae5f",
+      "bytes": 5622
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/README.md",
+      "sha256": "9e315287cf6900b91186e18159a6efcea10a58105b19e629cd626765e2bacaa1",
+      "bytes": 6516
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/SHA256SUMS.txt",
+      "sha256": "e2900baa310c7498ddd1c1ce9fa990d230923d90eaf842be094a2c211c1b0d9f",
+      "bytes": 1699
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/SOURCE_CAPTURE_METHOD.md",
+      "sha256": "31cedf1eebb199d54156cb11871ba8925d15072096268275e43a86e9ff94bf42",
+      "bytes": 2976
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/VALIDATION_REPORT.md",
+      "sha256": "650dce20978649601be0925e6ef968d4dbf01bfc376410d2f552393b59a04fa7",
+      "bytes": 1335
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_article_observations.csv",
+      "sha256": "4049ba1d3d5b55b27d106c651b4c00d955f85b56a3d68dc58ce8ae1daae97651",
+      "bytes": 68206
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_article_observations.jsonl",
+      "sha256": "3fddd47eb76a4d5a345d7be44c40efc0e16407b8e27f073ace62b4bc23d2c981",
+      "bytes": 125760
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_candidates.csv",
+      "sha256": "fe19861ed4f09e001df2a50cf06e3d9b25255c6dae48856d1b0f2f476388750e",
+      "bytes": 31904
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_candidates.jsonl",
+      "sha256": "7feb01576a82432c0168f735f1d3d8981441d5f0d45d42b52e51aa5ef20e50d7",
+      "bytes": 64164
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_cross_brand_reconciliation.csv",
+      "sha256": "3fed9b933bc3cfbe30af09477b2e83f90dff8a3b1a48201ae13e30c13f545c08",
+      "bytes": 2256
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_hold_candidates.csv",
+      "sha256": "5b0ea9c5568d6677854a36438252a99c16823ce6407518babd6e04f096981f2d",
+      "bytes": 8261
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_hold_queue.csv",
+      "sha256": "869d6e0a97ce33602752baf5686af38c04d73cb6c72eb23ab52cdb731491d9c9",
+      "bytes": 4120
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_merchant_only_identifiers.csv",
+      "sha256": "78e8d5186a72886121fffe791673ba97f0274981339b0c64c3da6c00ce9b1b96",
+      "bytes": 6185
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_review_candidates.csv",
+      "sha256": "d8bff78a7dbab2e8450fc0fcc2edb68a90a879da7aed20aa9052233cbc236cd6",
+      "bytes": 24207
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/ng_unresolved_identifiers.csv",
+      "sha256": "3d45aa469c76599ed0cdda397eaf103b68bcf58afcfa3d9501ea09dbccdb9dde",
+      "bytes": 520
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/schema_notes.json",
+      "sha256": "fccb20cc2718005ef6e1f3ab055d82f28cf483d2bf24feb4c247648ee15e5e0d",
+      "bytes": 1387
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/sources.csv",
+      "sha256": "335973c151dcd4351f950ccd6c9889577e523a5e000a40da5cd53092f00c6688",
+      "bytes": 5219
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/original-source/summary.json",
+      "sha256": "2bb64e3677d991aa12ac1a7dfd030e7318a8eb97eda62e0f4a4aadc017fbf7f8",
+      "bytes": 993
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_CROSS_BRAND_PROTOTYPE_MATRIX.csv",
+      "sha256": "53d62546d7f058933a0ff6b68e61a9862325d0e8c6d5d4bc1d7557b69bbacae0",
+      "bytes": 4294
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_HOLD_DECISIONS.csv",
+      "sha256": "0ba4430797cd5de5ab005a12ca8008f0706a14d48d6ca561ec764823789f6294",
+      "bytes": 7516
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_IMAGE_DONOR_MATRIX.csv",
+      "sha256": "27618c3283922875c54ce756413f788f344c3f1caecb099f8d314fa759f01002",
+      "bytes": 11570
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_IMPORT_GAP_REPORT.md",
+      "sha256": "0b0229cc152bd77c7cb75eafef916c6289ca2dd7c428e9c14882a4ab5726e1e7",
+      "bytes": 4585
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_MATCH_MATRIX.csv",
+      "sha256": "a6b72024eff3e1040f7bdc3ece1869c1564e626484c526cb7d9b089bc62e2885",
+      "bytes": 65821
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_MERCHANT_IDENTITY_MATRIX.csv",
+      "sha256": "24b16b73bf6a076488b2f45292256ff56dbf191c658ad0e62edde0146395e975",
+      "bytes": 14699
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_UNRESOLVED_SEQUENCE_REPORT.md",
+      "sha256": "6948c475e92ae4085b24bb8b39722b29fc949cf90e8f164692609fb0a1448068",
+      "bytes": 1247
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/code/capture_and_verify_public.py",
+      "sha256": "c10101f7a219be268750984571a0fb9cc76e3e987dcdc63e86edfa0c5acc4ad8",
+      "bytes": 23165
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/code/capture_public_preflight.py",
+      "sha256": "cdac0228ad357b1b4c9da8b451765024d645fa90ec3d83469a1dad8cbcedd7a4",
+      "bytes": 9265
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/code/reviewed_public_helpers.py",
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "bytes": 52663
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/code/test_final_guards_offline.py",
+      "sha256": "cb047b7772f7f6afaff9cf205f883c146be9b45a20f754ebfa9a37f41c0ffc40",
+      "bytes": 32683
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/code/verify_public_result.py",
+      "sha256": "41e24d6018bf5dd44166b0b47888501270a1eb48f905461521fbc82a939e0b61",
+      "bytes": 16397
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/final-local-inputs-verification.json",
+      "sha256": "bfb4d4186ab48b74bcf427d10db85825fe661fc7fa1c4a7756116e8026e244b7",
+      "bytes": 11244
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/owner-final-readback.json",
+      "sha256": "49c08d08621348010f9e08a124d6d5599fe1da155baffe7e5bca76f80559531b",
+      "bytes": 3091
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/public-scope-bounded-summary.json",
+      "sha256": "c24a51b6917d688f20ac2b7bb9f21ed8829c1d1fb5bb566a0ecb7b9460e24ea7",
+      "bytes": 1342
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/root-media-visual-adoptions.json",
+      "sha256": "b47fefaa9f0552e288f764b938167cf704ab757d371254a9f664512e57e2ad7d",
+      "bytes": 2657
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/root-provisional-four-media-physical-adoptions.json",
+      "sha256": "2df9066f7955fa241251d6947897a993d8d24b7acfa4556d0786b6feb35f01e2",
+      "bytes": 2600
+    },
+    {
+      "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/verification/verifier-offline-guards.json",
+      "sha256": "35aa63aed5760ba814e2993623affce20915a74f215808e1c481618ff0a0fe5c",
+      "bytes": 9998
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-NASHI-GRUZOVIKI-PRODUCTION-IMPORT.md",
+      "sha256": "31959fbfbdcd8f7588551a8e428ee74a53e6707c05b7626adc054bc4eae4bc79",
+      "bytes": 4625
+    }
+  ],
+  "additional_input_sha256": {
+    "report-proposal/NG_MATCH_MATRIX.csv": "98d1d3a387f817cf621d30c5db8f4177adf33b7e509fb83dff14eaf4b1132e8c",
+    "report-proposal/NG_HOLD_DECISIONS.csv": "f4971c36d4a2b4d937cd0ddb09921b936f317c8dcaf3a00516dc8cdf34e6c141",
+    "report-proposal/NG_MERCHANT_IDENTITY_MATRIX.csv": "24b16b73bf6a076488b2f45292256ff56dbf191c658ad0e62edde0146395e975",
+    "report-proposal/NG_IMAGE_DONOR_MATRIX.csv": "f9c7786b5e1b90a2fcdd405b7a64f528ee294706bfccd7b4cb4b09f498dcb749",
+    "report-proposal/NG_CROSS_BRAND_PROTOTYPE_MATRIX.csv": "53d62546d7f058933a0ff6b68e61a9862325d0e8c6d5d4bc1d7557b69bbacae0",
+    "report-proposal/NG_IMPORT_GAP_REPORT.md": "108637cf79f548729a24ec9f08f7c3b34565449dea971be579bd1135bba74700",
+    "report-proposal/NG_UNRESOLVED_SEQUENCE_REPORT.md": "6948c475e92ae4085b24bb8b39722b29fc949cf90e8f164692609fb0a1448068",
+    "image-needed-queue.csv": "61febf4279238f44374037cc5aa117bc6b52f02d6ea6251adb4dac62c6d40701",
+    "future-image-group-mapping.json": "cb5373a0f5e68d29f3a34de8e8a5c2f04b810dedcc6540995c1ddaad2198162c",
+    "image-needed-queue-validation.json": "4a66e8e189bc5c57077f1eb9213ce96dc91f8248fc73cc0a3c1976fa340878cb",
+    "future-image-policy-adoption.json": "88aa45f1cee09e94718e6c2305df7dc82f34e9ced395d34259baea8d1fae8b7c"
+  },
+  "CSV_encoding_policy": "Generated reconciliation CSV UTF8BOM+LF; exact source CSV original bytes/CRLF preserved.",
+  "original_draft_report_sha256": {
+    "NG_MATCH_MATRIX.csv": "98d1d3a387f817cf621d30c5db8f4177adf33b7e509fb83dff14eaf4b1132e8c",
+    "NG_HOLD_DECISIONS.csv": "f4971c36d4a2b4d937cd0ddb09921b936f317c8dcaf3a00516dc8cdf34e6c141",
+    "NG_MERCHANT_IDENTITY_MATRIX.csv": "24b16b73bf6a076488b2f45292256ff56dbf191c658ad0e62edde0146395e975",
+    "NG_IMAGE_DONOR_MATRIX.csv": "f9c7786b5e1b90a2fcdd405b7a64f528ee294706bfccd7b4cb4b09f498dcb749",
+    "NG_CROSS_BRAND_PROTOTYPE_MATRIX.csv": "53d62546d7f058933a0ff6b68e61a9862325d0e8c6d5d4bc1d7557b69bbacae0",
+    "NG_IMPORT_GAP_REPORT.md": "108637cf79f548729a24ec9f08f7c3b34565449dea971be579bd1135bba74700",
+    "NG_UNRESOLVED_SEQUENCE_REPORT.md": "6948c475e92ae4085b24bb8b39722b29fc949cf90e8f164692609fb0a1448068"
+  },
+  "scope": "Bounded source/model/actual verification metadata; no raw global catalogue/foreign pixels/private grants.",
+  "post_build_editorial_corrections": {
+    "original_builder_manifest_sha256": "ffc92d24fbbefeef8fed7c9c56aba577485805a2a337784a42a70b1266e892a4",
+    "at_utc": "2026-11-28T05:39:37.549681+00:00",
+    "changes": [
+      {
+        "path": "docs/renovation-2026/reports/2026-11-28-NASHI-GRUZOVIKI-PRODUCTION-IMPORT.md",
+        "old_sha256": "a1524288e546ef16ed94ce7da2674d14fe2de4980c0cbb12cd9385416a39b491",
+        "derived_sha256": "31959fbfbdcd8f7588551a8e428ee74a53e6707c05b7626adc054bc4eae4bc79",
+        "reason": "Russian declension only; all counts, links, proofs and source fields unchanged."
+      },
+      {
+        "path": "docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/source-reconciliation/NG_IMPORT_GAP_REPORT.md",
+        "old_sha256": "1e5e41a055772a9d9e9a0ae0aeb8bbec5b1ed668e893c1b88c260cfeb9d33b35",
+        "derived_sha256": "0b0229cc152bd77c7cb75eafef916c6289ca2dd7c428e9c14882a4ab5726e1e7",
+        "reason": "Russian declension only; all counts, links, proofs and source fields unchanged."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS_PUBLIC_SCOPE",
+  "actual_capture_sha256": "a2af452e6fa05bc1b7b8a111291a13de606eb52a9767aa6b0f82d3d0e3425d2c",
+  "verification_code_sha256": "c10101f7a219be268750984571a0fb9cc76e3e987dcdc63e86edfa0c5acc4ad8",
+  "frozen_ledger_sha256": "46de26d64063e578c42fe143bd69b15812979b4e7fcabe1dead66d3a76cbc52d",
+  "COMPLETE_ledger_sha256": "155edf8e6912ac0daa334fc89aacdd3229dfc4613898bf7ca535ca3e5eb27ba4",
+  "actual_binding_sha256": "10b3207821dd8e4c3c3d4cdf397e1a4131913ebc8d172296cdf968fcba080888",
+  "counts": {
+    "new_cards": 45,
+    "media_bindings": 4,
+    "distinct_originals": 4,
+    "image_gaps": 41,
+    "generation_calls": 0,
+    "old_items_preserved_RU_EN": 3716,
+    "old_primary_refs_preserved": 1367,
+    "final_items": 3761,
+    "final_primary_refs": 1371,
+    "old_known_makers_preserved": 29,
+    "old_series_preserved_RU_EN": 14,
+    "JSON_GET_receipts": 254,
+    "decoded_model_derivative_bodies": 16,
+    "decoded_own_logo_bodies": 2
+  },
+  "owner19_projection_sha256": "1c01859643b020a81f5db01e719f2ed9f6f22ef8731860f5cfd753b47b0e2d45",
+  "actual_root_media_Owner_receipt_sha256": "03579814dc3f3d6a16f61726886f88735d5ddb16b24b4e65d940f6e42a224649",
+  "signed_urls_persisted": false,
+  "production_mutations_by_verifier": false,
+  "raw_global_census_omitted": true,
+  "not_atomic_database_snapshot": true
+}

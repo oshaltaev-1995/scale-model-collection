@@ -1,0 +1,563 @@
+{
+  "at_utc": "2026-11-28T05:33:51.956765+00:00",
+  "baseline_sha256": "ec76e27d24eccee9acc8380aca84ead1222723fd9f5c91265ec1c3a7e4c824b4",
+  "sealed_fields_sha256": "6287d1ba48c501b326fc3ca62edcf705ba48b17c6509696b6567ce1b27807916",
+  "owner19_projection_sha256": "1c01859643b020a81f5db01e719f2ed9f6f22ef8731860f5cfd753b47b0e2d45",
+  "owner_readback_file_sha256": "49c08d08621348010f9e08a124d6d5599fe1da155baffe7e5bca76f80559531b",
+  "actual_ledger_sha256_at_build": "4cf1cdb68848b3eefad7657399a73851b397f4fa5073602e386328fbe92f7d41",
+  "root_original_physical_adoptions_sha256": "2df9066f7955fa241251d6947897a993d8d24b7acfa4556d0786b6feb35f01e2",
+  "actual_published_media_bindings_at_build": 4,
+  "accepted_media_bindings": 4,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "schema": "NG_ACTUAL41_GAP_SINGLETON_PARTITIONS_V1",
+  "status": "CONSERVATIVE_PLANNING_NO_GENERATION_AUTHORIZATION",
+  "counts": {
+    "actual_gap_cards_after_accepted4": 41,
+    "groups": 41,
+    "planning_slots": 40,
+    "body_review_slots": 1
+  },
+  "groups": [
+    {
+      "group_id": "NG-FUTURE-001",
+      "candidate_ids": [
+        "NG-TR1001"
+      ],
+      "actual_target_UUIDs": [
+        "f81ca1a9-4074-44c9-a0be-2f7fa81652e9"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-002",
+      "candidate_ids": [
+        "NG-TR1002"
+      ],
+      "actual_target_UUIDs": [
+        "62eae4d4-9d3d-49af-8e14-1eda7dc752f2"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-003",
+      "candidate_ids": [
+        "NG-TR1003"
+      ],
+      "actual_target_UUIDs": [
+        "ccb74551-934d-4258-9f6c-149a3c181aad"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-004",
+      "candidate_ids": [
+        "NG-TR1004"
+      ],
+      "actual_target_UUIDs": [
+        "b9855aa2-1cdd-4d1f-b524-495ec971b626"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-005",
+      "candidate_ids": [
+        "NG-TR1005"
+      ],
+      "actual_target_UUIDs": [
+        "02d22913-46eb-4573-94dd-5ec66ca74cc4"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-006",
+      "candidate_ids": [
+        "NG-TR1006"
+      ],
+      "actual_target_UUIDs": [
+        "2ea97a26-06e9-4d09-827d-fe4dee0e2858"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-007",
+      "candidate_ids": [
+        "NG-TR1008"
+      ],
+      "actual_target_UUIDs": [
+        "77994bfc-967a-4d6e-a529-bbf34e441654"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-008",
+      "candidate_ids": [
+        "NG-TR1009"
+      ],
+      "actual_target_UUIDs": [
+        "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-009",
+      "candidate_ids": [
+        "NG-TR1010"
+      ],
+      "actual_target_UUIDs": [
+        "202b647a-3302-425e-a459-e4ad50366f95"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-010",
+      "candidate_ids": [
+        "NG-TR1011"
+      ],
+      "actual_target_UUIDs": [
+        "4bff744f-badd-4edc-ab80-6e9f6a56b8a8"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-011",
+      "candidate_ids": [
+        "NG-TR1012"
+      ],
+      "actual_target_UUIDs": [
+        "1e4115d1-2697-43e0-9103-e98a1dd1c6a1"
+      ],
+      "status": "BODY_EQUIPMENT_REVIEW",
+      "reason": "Closest retained KrAZ tractor has a prominent spare-wheel location and extra front lamps not established by target source angle; body/equipment proof is needed before reuse.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-012",
+      "candidate_ids": [
+        "NG-TR1013"
+      ],
+      "actual_target_UUIDs": [
+        "9b2f8886-1170-49b2-a6d2-eaf10375abe1"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-013",
+      "candidate_ids": [
+        "NG-TR1014"
+      ],
+      "actual_target_UUIDs": [
+        "1183a99d-184e-4eed-a71f-7a4f4b3438a3"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-014",
+      "candidate_ids": [
+        "NG-TR1015"
+      ],
+      "actual_target_UUIDs": [
+        "f2835cc1-c98e-4e7c-8fc0-6221a5f40823"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-015",
+      "candidate_ids": [
+        "NG-TR1016"
+      ],
+      "actual_target_UUIDs": [
+        "75844466-6a03-4c77-9d8e-f566e0126015"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-016",
+      "candidate_ids": [
+        "NG-TR1017"
+      ],
+      "actual_target_UUIDs": [
+        "12702238-81c0-4a26-af34-c25e148d2aaf"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-017",
+      "candidate_ids": [
+        "NG-TR1018"
+      ],
+      "actual_target_UUIDs": [
+        "49ea7774-b6af-4c43-8db5-80e153a4643b"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-018",
+      "candidate_ids": [
+        "NG-TR1020"
+      ],
+      "actual_target_UUIDs": [
+        "462d165c-b2a6-4623-a6fc-e63a189e44cf"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-019",
+      "candidate_ids": [
+        "NG-TR1021"
+      ],
+      "actual_target_UUIDs": [
+        "b8266638-544c-4b47-8a68-6e783e958812"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-020",
+      "candidate_ids": [
+        "NG-TR1022"
+      ],
+      "actual_target_UUIDs": [
+        "749341a2-fd3d-4b9e-a119-c116a86d05d4"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-021",
+      "candidate_ids": [
+        "NG-TR1023"
+      ],
+      "actual_target_UUIDs": [
+        "2841f606-0d6f-4c8f-b599-b68d0db51c47"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-022",
+      "candidate_ids": [
+        "NG-TR1024"
+      ],
+      "actual_target_UUIDs": [
+        "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-023",
+      "candidate_ids": [
+        "NG-TR1025"
+      ],
+      "actual_target_UUIDs": [
+        "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-024",
+      "candidate_ids": [
+        "NG-TR1026"
+      ],
+      "actual_target_UUIDs": [
+        "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-025",
+      "candidate_ids": [
+        "NG-TR1027"
+      ],
+      "actual_target_UUIDs": [
+        "97ddc930-3854-4f01-8e8f-aba04d26e5ac"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-026",
+      "candidate_ids": [
+        "NG-TR1030"
+      ],
+      "actual_target_UUIDs": [
+        "b149f610-964f-4eb9-aa75-eb189efa9bd6"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-027",
+      "candidate_ids": [
+        "NG-TR1031"
+      ],
+      "actual_target_UUIDs": [
+        "d2d081d6-b7b8-49e9-bb80-7969542c85e8"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-028",
+      "candidate_ids": [
+        "NG-TR1032"
+      ],
+      "actual_target_UUIDs": [
+        "618263eb-fc5f-47d5-8a38-999c3606d839"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-029",
+      "candidate_ids": [
+        "NG-TR1033"
+      ],
+      "actual_target_UUIDs": [
+        "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-030",
+      "candidate_ids": [
+        "NG-TR1034"
+      ],
+      "actual_target_UUIDs": [
+        "5e3a856c-f6d4-4bd6-912b-48015821f1a5"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-031",
+      "candidate_ids": [
+        "NG-TR1035"
+      ],
+      "actual_target_UUIDs": [
+        "e5d0f275-0ad5-4649-bee1-2f5933050ca2"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-032",
+      "candidate_ids": [
+        "NG-TR1036"
+      ],
+      "actual_target_UUIDs": [
+        "dfccf801-0f16-49f4-b9ac-2d082c72eadf"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-033",
+      "candidate_ids": [
+        "NG-TR1037"
+      ],
+      "actual_target_UUIDs": [
+        "55ae2950-a068-47d1-86fd-38861dcf7ed3"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-034",
+      "candidate_ids": [
+        "NG-TR1038"
+      ],
+      "actual_target_UUIDs": [
+        "53b00a67-6b4a-4f19-a6e0-b018937eb8f8"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-035",
+      "candidate_ids": [
+        "NG-TR1039"
+      ],
+      "actual_target_UUIDs": [
+        "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-036",
+      "candidate_ids": [
+        "NG-TR1040"
+      ],
+      "actual_target_UUIDs": [
+        "c834a3cf-2a16-45e8-9706-f303f6a44ed8"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-037",
+      "candidate_ids": [
+        "NG-TR1041"
+      ],
+      "actual_target_UUIDs": [
+        "7ab610e2-9281-4d4b-9692-943d6b2c78a1"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-038",
+      "candidate_ids": [
+        "NG-TR1042"
+      ],
+      "actual_target_UUIDs": [
+        "a2b3577d-7eab-47c2-9bf5-3471df660a60"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-039",
+      "candidate_ids": [
+        "NG-TR1043"
+      ],
+      "actual_target_UUIDs": [
+        "dcc9738f-32db-4786-910e-5e54214b64a9"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-040",
+      "candidate_ids": [
+        "NG-TR1044"
+      ],
+      "actual_target_UUIDs": [
+        "77906e9f-86eb-4642-8d32-a3a91388adac"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    },
+    {
+      "group_id": "NG-FUTURE-041",
+      "candidate_ids": [
+        "NG-TR1045"
+      ],
+      "actual_target_UUIDs": [
+        "c98b37f3-1159-4ff3-bc22-e61a60f457b7"
+      ],
+      "status": "PLANNING",
+      "reason": "No compatible donor accepted in this bounded pass; this does not establish absence among all current images.",
+      "new_generation_allowed": false,
+      "singleton_is_not_a_minimum_or_a_generator_call": true
+    }
+  ],
+  "limits": [
+    "No minimum image count or generator-call budget is claimed.",
+    "Only root accepted4 are excluded from this futurequeue; upload/publication evidence is separate."
+  ],
+  "actual_media_owner_receipt_sha256": "03579814dc3f3d6a16f61726886f88735d5ddb16b24b4e65d940f6e42a224649"
+}

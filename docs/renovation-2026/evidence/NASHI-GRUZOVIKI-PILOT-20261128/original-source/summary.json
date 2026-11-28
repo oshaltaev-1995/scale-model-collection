@@ -1,0 +1,26 @@
+{
+  "snapshot_date": "2026-11-20",
+  "brand": "Наши Грузовики",
+  "series": "Наши Грузовики (ограниченная серия)",
+  "scale_as_reported": "1:43",
+  "research_only": true,
+  "ready_to_import": false,
+  "candidate_count": 45,
+  "review_count": 37,
+  "hold_count": 8,
+  "unresolved_gap_count": 1,
+  "gap_code": "TR1029",
+  "observations_count": 275,
+  "distinct_source_organizations": 17,
+  "source_pages": 17,
+  "merchant_identifier_crosslinks_count": 22,
+  "distinct_retailer_numerical_ids": 20,
+  "candidate_year_counts": {
+    "2017": 5,
+    "2018": 16,
+    "2019": 24
+  },
+  "collector_date_authority": "ukrmodels.org.ua 2021 retrospective, NOT verified manufacturer issuance date",
+  "caveat": "Code TR is seller- and collector-reported. Original factory packaging and actual OMA DB contents were NOT inspected.",
+  "press_form_relation": "Unverified collector assertion of tooling/development by MODIMIO; no default photo reuse across brands."
+}

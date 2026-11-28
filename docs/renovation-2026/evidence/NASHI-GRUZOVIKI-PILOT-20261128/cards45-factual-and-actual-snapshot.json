@@ -1,0 +1,2958 @@
+{
+  "schema": "NG_CURATED_ACTUAL45_FIELDS_AND_FACTUAL_METADATA_V1",
+  "status": "ACTUAL_PUBLIC_SCOPE_VERIFIED",
+  "cards": [
+    {
+      "candidate_id": "NG-TR1001",
+      "actual_item_id": "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — Урал-4320, армейский бортовой грузовик с тентом",
+        "display_name_ru": "Урал-4320, армейский бортовой грузовик с тентом",
+        "display_name_en": "Ural-4320 military cargo truck with canvas cover",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: Урал-4320, армейский бортовой грузовик с тентом. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: Ural-4320 military cargo truck with canvas cover. Nominal scale 1:43.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4320",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1001",
+      "original_observation_ids": [
+        "OBS-0001",
+        "OBS-0002",
+        "OBS-0003",
+        "OBS-0136",
+        "OBS-0202",
+        "OBS-0203",
+        "OBS-0230"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-1-armeyskiy-gruzovik-6x6-4320-s-tentom-40674",
+        "source_HTML_sha256": "e44b5b23b52b3c77be50cc6a608c2b63425d03909b6c994246a9386e885f4a42",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1001-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1001-PHOTO01.native",
+            "sha256": "269562ac80b336e8ce1f7da270643b3c31b8b97b8df6a0e525a3f654ecbf49d9",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1001-PHOTO09.native",
+            "sha256": "aabe0d9bc126edc0a2dfc590f5ff42f324f4e273c9f6f6416a76e5039ef77486",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "Ural-4320 military cargo truck with canvas cover",
+          "nominal_marketed_prototype": "Ural-4320",
+          "actual_current_source_title": "Наши Грузовики №1 Армейский грузовик 6x6 4320 с тентом",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1002",
+      "actual_item_id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АЦ-30 (ГАЗ-53), пожарная автоцистерна «18 Кологрив»",
+        "display_name_ru": "АЦ-30 (ГАЗ-53), пожарная автоцистерна «18 Кологрив»",
+        "display_name_en": "AC-30 (GAZ-53) fire tanker, 18 Kologriv",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АЦ-30 (ГАЗ-53), пожарная автоцистерна «18 Кологрив». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AC-30 (GAZ-53) fire tanker, 18 Kologriv. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-53)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1002",
+      "original_observation_ids": [
+        "OBS-0004",
+        "OBS-0005",
+        "OBS-0006",
+        "OBS-0137",
+        "OBS-0201",
+        "OBS-0204",
+        "OBS-0231"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-2-pozharnaya-cisterna-ac-30-53-40897",
+        "source_HTML_sha256": "ca8850c1a7dc96824d966a9e5818011f78890a3dd2518472aa3d0d841e2d8277",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1002-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1002-PHOTO01.native",
+            "sha256": "3f86e072df3376a46d4a7a4be988e483e3a65928da0ad403ba6d2fa9ded674f9",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1002-PHOTO08.native",
+            "sha256": "622bdae6c7d3b5ea8f012ff276c19fa3fb642a54922963c37a624bbcbc289b44",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AC-30 (GAZ-53) fire tanker, 18 Kologriv",
+          "nominal_marketed_prototype": "AC-30 (GAZ-53)",
+          "actual_current_source_title": "Наши Грузовики №2 Пожарная цистерна АЦ-30 (53)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1003",
+      "actual_item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-ММЗ-555, самосвал с поздней облицовкой",
+        "display_name_ru": "ЗИЛ-ММЗ-555, самосвал с поздней облицовкой",
+        "display_name_en": "ZIL-MMZ-555 dump truck with late grille",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-ММЗ-555, самосвал с поздней облицовкой. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-MMZ-555 dump truck with late grille. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1003",
+      "original_observation_ids": [
+        "OBS-0007",
+        "OBS-0008",
+        "OBS-0009",
+        "OBS-0138",
+        "OBS-0200",
+        "OBS-0232",
+        "OBS-0270"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-3-samosval-zil-mmz-555-pozdnyaya-oblicovka-41251",
+        "source_HTML_sha256": "d4e7b90fd20b3c55fd3f58c36e3194bea62b0b2d68f5aeda7bf76c1db41d4b1c",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1003-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1003-PHOTO01.native",
+            "sha256": "746e7f79f90f1ffb01ecb28823fa94580b26ffb745ca76f5f490d6c6c0c2dc04",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1003-PHOTO11.native",
+            "sha256": "5fe26f392ab5bb4838075ca63f30723fce2dd4a498e860f7c8ddaecafdbf4afb",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 11
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-MMZ-555 dump truck with late grille",
+          "nominal_marketed_prototype": "ZIL-MMZ-555",
+          "actual_current_source_title": "Наши Грузовики №3 Самосвал ЗИЛ-ММЗ-555 (поздняя облицовка)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1004",
+      "actual_item_id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-3307, хлебный фургон",
+        "display_name_ru": "ГАЗ-3307, хлебный фургон",
+        "display_name_en": "GAZ-3307 bread delivery van",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-3307, хлебный фургон. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-3307 bread delivery van. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3307",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1004",
+      "original_observation_ids": [
+        "OBS-0010",
+        "OBS-0011",
+        "OBS-0012",
+        "OBS-0139",
+        "OBS-0199",
+        "OBS-0205",
+        "OBS-0233"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-4-furgon-dlya-perevozki-hleba-3307-41448",
+        "source_HTML_sha256": "e8d62fb286513a69025ad82bf083f33becb78c3c184b5d0b656a1c8307d82c0a",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1004-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1004-PHOTO01.native",
+            "sha256": "b6502849f1e506e7748a297358d90ec5fa9e3bbdd4829b5cebb56cd556351ccc",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1004-PHOTO10.native",
+            "sha256": "9f38c00dcff7e344b08eb179d3b13a8e03e7ca552c7c9afb859c7b2e17f0ea4f",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-3307 bread delivery van",
+          "nominal_marketed_prototype": "GAZ-3307",
+          "actual_current_source_title": "Наши Грузовики №4 Фургон для перевозки хлеба (3307)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1005",
+      "actual_item_id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ПНС-110 (ЗИЛ-131), пожарная насосная станция «17 Тверь»",
+        "display_name_ru": "ПНС-110 (ЗИЛ-131), пожарная насосная станция «17 Тверь»",
+        "display_name_en": "PNS-110 (ZIL-131) fire pumping station, 17 Tver",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ПНС-110 (ЗИЛ-131), пожарная насосная станция «17 Тверь». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: PNS-110 (ZIL-131) fire pumping station, 17 Tver. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PNS-110 (ZIL-131)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1005",
+      "original_observation_ids": [
+        "OBS-0013",
+        "OBS-0014",
+        "OBS-0015",
+        "OBS-0140",
+        "OBS-0198",
+        "OBS-0206",
+        "OBS-0234"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-5-pns-110-zil-131-41773",
+        "source_HTML_sha256": "fab49e65f323c1855bf807c6cba52b01d0d27e6f5927570c4d64813b1b7aaa9d",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1005-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1005-PHOTO01.native",
+            "sha256": "621e22ec0fb3a1a69f420b8ea7550ee174130564a7bc756206b839ccba644372",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1005-PHOTO10.native",
+            "sha256": "5900f8ff8bc2caa7a0d8e5bf877ae855f20a18b4373cf52cb30140330f0fe529",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "PNS-110 (ZIL-131) fire pumping station, 17 Tver",
+          "nominal_marketed_prototype": "PNS-110 (ZIL-131)",
+          "actual_current_source_title": "Наши Грузовики №5 ПНС-110 (ЗИЛ-131)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1006",
+      "actual_item_id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЛУМЗ-890Б (ЗИЛ-130), рефрижератор",
+        "display_name_ru": "ЛУМЗ-890Б (ЗИЛ-130), рефрижератор",
+        "display_name_en": "LuMZ-890B (ZIL-130) refrigerated van",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЛУМЗ-890Б (ЗИЛ-130), рефрижератор. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: LuMZ-890B (ZIL-130) refrigerated van. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuMZ-890B (ZIL-130)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1006",
+      "original_observation_ids": [
+        "OBS-0016",
+        "OBS-0017",
+        "OBS-0018",
+        "OBS-0141",
+        "OBS-0193",
+        "OBS-0207",
+        "OBS-0235"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-6-refrizherator-lumz-890b-130-66646",
+        "source_HTML_sha256": "eb50c940567e39f72bd016903a20b0175e42b80de89d190a9789d8a13c29a089",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1006-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1006-PHOTO01.native",
+            "sha256": "78ee0b56d4da1fff06ccdd9c81c18ce1396edfb78eb50fb35da928ca7841b178",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1006-PHOTO11.native",
+            "sha256": "192f78c129eeb8d20188a4b913e429d71103408dc1b1a48c217ca7f9c34a6a4d",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 11
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "LuMZ-890B (ZIL-130) refrigerated van",
+          "nominal_marketed_prototype": "LuMZ-890B (ZIL-130)",
+          "actual_current_source_title": "Наши Грузовики №6 Рефрижератор ЛУМЗ-890Б (130)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1007",
+      "actual_item_id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — Г6-ОТА-4,2 (ГАЗ-3307), молоковоз",
+        "display_name_ru": "Г6-ОТА-4,2 (ГАЗ-3307), молоковоз",
+        "display_name_en": "G6-OTA-4.2 (GAZ-3307) milk tanker",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: Г6-ОТА-4,2 (ГАЗ-3307), молоковоз. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: G6-OTA-4.2 (GAZ-3307) milk tanker. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "G6-OTA-4.2 (GAZ-3307)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1007",
+      "original_observation_ids": [
+        "OBS-0019",
+        "OBS-0020",
+        "OBS-0021",
+        "OBS-0142",
+        "OBS-0197",
+        "OBS-0208",
+        "OBS-0236",
+        "OBS-0271"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-7-avtocisterna-g6-ota-42-3307-66728",
+        "source_HTML_sha256": "56491b6b6848a462ec706c7f776c845ab3146b8cd98efc3bc1c5236648384308",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1007-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1007-PHOTO01.native",
+            "sha256": "bfbf43c25a65d8feca5d903de1721691f72dd8bc5a997a40492c1fa9f80f613f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1007-PHOTO09.native",
+            "sha256": "32ef809835ce6a57144697aecc7ca92b5490dd221dcf3596218bd69a81f1e5a7",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "G6-OTA-4.2 (GAZ-3307) milk tanker",
+          "nominal_marketed_prototype": "G6-OTA-4.2 (GAZ-3307)",
+          "actual_current_source_title": "Наши Грузовики №7 Автоцистерна Г6-ОТА-4,2 (3307)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "Actual first+boxed specimen has white cab, yellow milk tank and blue mounting frame. Source orange/blue claim is preserved but does not create a second inferred edition.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": {
+        "media_id": "b1f45f8f-44ea-5e2b-963d-3bb0d75ec622",
+        "source_item_id": "4f5d35dc-c50d-486d-880b-43bd1cfee1a5",
+        "source_media_id": "d887d7ca-e969-5a60-aa21-6d41ecb6a704",
+        "original_sha256": "0eb255bc135aa949ed3837b953e75f5a260ee1ab5204d2bbba99bc0595766229",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true
+      }
+    },
+    {
+      "candidate_id": "NG-TR1008",
+      "actual_item_id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-131, бортовой грузовик с тентом",
+        "display_name_ru": "ЗИЛ-131, бортовой грузовик с тентом",
+        "display_name_en": "ZIL-131 cargo truck with canvas cover",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-131, бортовой грузовик с тентом. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-131 cargo truck with canvas cover. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1008",
+      "original_observation_ids": [
+        "OBS-0022",
+        "OBS-0023",
+        "OBS-0024",
+        "OBS-0143",
+        "OBS-0196",
+        "OBS-0209",
+        "OBS-0237"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-8-zil-131-bortovoy-s-tentom-66915",
+        "source_HTML_sha256": "ce5221a5ce1dbe5e8cf972bc8d274079d5861e9348e28407bae06415786ddd44",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1008-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1008-PHOTO01.native",
+            "sha256": "7bb61b00f535adeb579b3d0201ead1952aaa53884dea5a7430cdf764944052a0",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1008-PHOTO13.native",
+            "sha256": "eb2c80adf30a496ea61c1311b45264c657f0613340757a67116563b231efb4cd",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 13
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-131 cargo truck with canvas cover",
+          "nominal_marketed_prototype": "ZIL-131",
+          "actual_current_source_title": "Наши Грузовики №8 ЗИЛ-131 бортовой (с тентом)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1009",
+      "actual_item_id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АГВТ-200, пожарный автомобиль газоводяного тушения",
+        "display_name_ru": "АГВТ-200, пожарный автомобиль газоводяного тушения",
+        "display_name_en": "AGVT-200 gas-water firefighting vehicle",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АГВТ-200, пожарный автомобиль газоводяного тушения. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AGVT-200 gas-water firefighting vehicle. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AGVT-200 (MAZ-200)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1009",
+      "original_observation_ids": [
+        "OBS-0025",
+        "OBS-0026",
+        "OBS-0027",
+        "OBS-0144",
+        "OBS-0210",
+        "OBS-0238"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-9-pozharnyy-avtomobil-agvt-200-66916",
+        "source_HTML_sha256": "8af09a0b71db543990e207c83acd05a0746d8cc73e90665568785f298331cf14",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1009-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1009-PHOTO01.native",
+            "sha256": "59a32eba22f21393691d19b7273afb122c6f91abbb1b32a82e6a733944aab26b",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1009-PHOTO14.native",
+            "sha256": "df3fe3889bcc23c8d1510bf23e573b98a3cca8a56001e2adcb002761711bb5a8",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 14
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AGVT-200 gas-water firefighting vehicle",
+          "nominal_marketed_prototype": "AGVT-200 (MAZ-200)",
+          "actual_current_source_title": "Наши Грузовики №9 Пожарный автомобиль АГВТ-200",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1010",
+      "actual_item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИС-150, бортовой грузовик",
+        "display_name_ru": "ЗИС-150, бортовой грузовик",
+        "display_name_en": "ZIS-150 flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИС-150, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIS-150 flatbed truck. Nominal scale 1:43.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1010",
+      "original_observation_ids": [
+        "OBS-0028",
+        "OBS-0029",
+        "OBS-0030",
+        "OBS-0145",
+        "OBS-0195",
+        "OBS-0211",
+        "OBS-0239"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://unomag.ru/tr1010-zis-150-bortovoy-bezhevyy-korichnevyy",
+        "source_HTML_sha256": "aead559d690544c320de3d8719f1edb9411caef26e7b0a19201b7b3c2ed2a331",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1010-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1010-PHOTO01.native",
+            "sha256": "c515551fe1a2ac5fee14334afcac109d1a7b34cd7c78638da296f6dbd3583827",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1010-PHOTO09.native",
+            "sha256": "868d5dc107003f6402bccaae156fd36e2ff5ee257738e95c5880350d568773de",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIS-150 flatbed truck",
+          "nominal_marketed_prototype": "ZIS-150",
+          "actual_current_source_title": "ЗИС-150 бортовой, бежевый / коричневый",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1011",
+      "actual_item_id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — УМП-350 (ЗИЛ-131), моторный подогреватель «83 Москва»",
+        "display_name_ru": "УМП-350 (ЗИЛ-131), моторный подогреватель «83 Москва»",
+        "display_name_en": "UMP-350 (ZIL-131) engine heater, 83 Moscow",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: УМП-350 (ЗИЛ-131), моторный подогреватель «83 Москва». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: UMP-350 (ZIL-131) engine heater, 83 Moscow. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UMP-350 (ZIL-131)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1011",
+      "original_observation_ids": [
+        "OBS-0031",
+        "OBS-0032",
+        "OBS-0033",
+        "OBS-0146",
+        "OBS-0192",
+        "OBS-0212",
+        "OBS-0240"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/ump-350-131-pozharnyy-67324",
+        "source_HTML_sha256": "8da5418cdf4fe1e27787bd5e9ed53cc84a0ca61ba442c5832bd2c299a8681368",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1011-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1011-PHOTO01.native",
+            "sha256": "9b30ca08f2443be1db592b9ffa43e053f295a5aa347f23eb1527e6ff03f099cf",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1011-PHOTO08.native",
+            "sha256": "43222d5c4417dd407ae646657ac7c927c18bed5f0c9affa3f32d3f1ccd9e545c",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "UMP-350 (ZIL-131) engine heater, 83 Moscow",
+          "nominal_marketed_prototype": "UMP-350 (ZIL-131)",
+          "actual_current_source_title": "УМП-350 (131) пожарный",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "FULL carton explicitly says engine heater UMP-350 (131), supported by the actual red/white body. Fire-service livery does not make the apparatus a water tanker.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1012",
+      "actual_item_id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — КрАЗ-258Б1, седельный тягач",
+        "display_name_ru": "КрАЗ-258Б1, седельный тягач",
+        "display_name_en": "KrAZ-258B1 tractor unit",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: КрАЗ-258Б1, седельный тягач. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: KrAZ-258B1 tractor unit. Nominal scale 1:43.",
+        "brand_id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-258B1",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1012",
+      "original_observation_ids": [
+        "OBS-0034",
+        "OBS-0035",
+        "OBS-0036",
+        "OBS-0147",
+        "OBS-0190",
+        "OBS-0241",
+        "OBS-0269"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/sedelnyy-tyagach-kraz-258b1-67325",
+        "source_HTML_sha256": "e4c39448232ad9fbd66afd83f07cbc43cf3cac2c0125ea4392f2a74fff017200",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1012-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1012-PHOTO01.native",
+            "sha256": "782356c5c941871b67390b0352052a52d4e44654009fbf4c95bf5d685a7c5b7a",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1012-PHOTO09.native",
+            "sha256": "8e898f152b25ff5e846de5e6c2943d4f0614844587b73e6171c21b2b63950b31",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "KrAZ-258B1 tractor unit",
+          "nominal_marketed_prototype": "KrAZ-258B1",
+          "actual_current_source_title": "Седельный тягач КРАЗ-258Б1",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1013",
+      "actual_item_id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЯАЗ-200, бортовой грузовик",
+        "display_name_ru": "ЯАЗ-200, бортовой грузовик",
+        "display_name_en": "YaAZ-200 flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЯАЗ-200, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: YaAZ-200 flatbed truck. Nominal scale 1:43.",
+        "brand_id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaAZ-200",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1013",
+      "original_observation_ids": [
+        "OBS-0037",
+        "OBS-0038",
+        "OBS-0039",
+        "OBS-0148",
+        "OBS-0191",
+        "OBS-0213",
+        "OBS-0242"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/yaaz-200-bortovoy-67326",
+        "source_HTML_sha256": "ab46592f43d434e890b40e2081289c93721860e21d24ec0e4e1ca2e784febc72",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1013-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1013-PHOTO01.native",
+            "sha256": "39eb5e4b56e5f319333e6fe0e579b1ac943e5a7d053cf0be0e8fd0e55134b842",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1013-PHOTO06.native",
+            "sha256": "de2b844d90c23c5261f74420f88d82a46f5d3e8fe872591c4c2756c1b8ce4fa5",
+            "visual_classification": "ACTUAL_MINIATURE_UNDERSIDE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 6
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "YaAZ-200 flatbed truck",
+          "nominal_marketed_prototype": "YaAZ-200",
+          "actual_current_source_title": "ЯАЗ-200 бортовой",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1014",
+      "actual_item_id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — НАМИ-012, паровой грузовой автомобиль",
+        "display_name_ru": "НАМИ-012, паровой грузовой автомобиль",
+        "display_name_en": "NAMI-012 steam truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: НАМИ-012, паровой грузовой автомобиль. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: NAMI-012 steam truck. Nominal scale 1:43.",
+        "brand_id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NAMI-012",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1014",
+      "original_observation_ids": [
+        "OBS-0040",
+        "OBS-0041",
+        "OBS-0042",
+        "OBS-0149",
+        "OBS-0194",
+        "OBS-0214",
+        "OBS-0243"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/parovoy-gruzovoy-avtomobil-nami-012-67327",
+        "source_HTML_sha256": "eaeb471adb3f8da81a4db27194840c3138544aa1862e2fafee1ec89b4c2ff909",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1014-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1014-PHOTO01.native",
+            "sha256": "48eb6cc7f2e91914b29c82f9ef706fa7c0a1f8ef557f4836e4ebb79bd5e2b259",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1014-PHOTO08.native",
+            "sha256": "3e0e78b02ec1661461ee515bf93c7e4bf60cc052891e330f0f0f9be7873799a2",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "NAMI-012 steam truck",
+          "nominal_marketed_prototype": "NAMI-012",
+          "actual_current_source_title": "Паровой грузовой автомобиль НАМИ-012",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1015",
+      "actual_item_id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-3309, бортовой грузовик с тентом",
+        "display_name_ru": "ГАЗ-3309, бортовой грузовик с тентом",
+        "display_name_en": "GAZ-3309 cargo truck with canvas cover",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-3309, бортовой грузовик с тентом. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-3309 cargo truck with canvas cover. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3309",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1015",
+      "original_observation_ids": [
+        "OBS-0043",
+        "OBS-0044",
+        "OBS-0045",
+        "OBS-0150",
+        "OBS-0189",
+        "OBS-0244"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://mm93.ru/avto-gruzovie-otechestvennie/gaz_gr/gorkij-3309-bortovoj-s-tentom-hakiseryj-143.html",
+        "source_HTML_sha256": "3a3c2bf4e3c15e4bff002a42a74dcc95b3964fbf83cf60c55ecb33f2b8a191d7",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1015-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1015-PHOTO01.native",
+            "sha256": "da1e1247efb1437b35cda7e910e5f9685fbf28271d892efbc0bcd41a4d84a163",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-3309 cargo truck with canvas cover",
+          "nominal_marketed_prototype": "GAZ-3309",
+          "actual_current_source_title": "Горький-3309 бортовой с тентом, хаки/серый (1/43)",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1016",
+      "actual_item_id": "75844466-6a03-4c77-9d8e-f566e0126015",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АЦ-8-200, топливная автоцистерна «Огнеопасно»",
+        "display_name_ru": "АЦ-8-200, топливная автоцистерна «Огнеопасно»",
+        "display_name_en": "AC-8-200 fuel tanker with Flammable marking",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АЦ-8-200, топливная автоцистерна «Огнеопасно». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AC-8-200 fuel tanker with Flammable marking. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-8-200",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1016",
+      "original_observation_ids": [
+        "OBS-0046",
+        "OBS-0047",
+        "OBS-0048",
+        "OBS-0151",
+        "OBS-0188",
+        "OBS-0245",
+        "OBS-0268"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/avtocisterna-ac-8-200-68186",
+        "source_HTML_sha256": "ffc426a41a57530e16c089bd66dc289568fdc7f2008a990644b36655be330f68",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1016-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1016-PHOTO01.native",
+            "sha256": "a4f03d260b65c3f1a4a84aa3a091d9c3603570c7429b1b8c2ee3218dc95f037f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1016-PHOTO11.native",
+            "sha256": "c6131a8f219616eb003d96c009188e10f1ff0990238ab3a9a1550c3dc3504383",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 11
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AC-8-200 fuel tanker with Flammable marking",
+          "nominal_marketed_prototype": "AC-8-200",
+          "actual_current_source_title": "Автоцистерна АЦ-8-200",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1017",
+      "actual_item_id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АС-161 (ЗИЛ-130), специальный аэродромный автомобиль",
+        "display_name_ru": "АС-161 (ЗИЛ-130), специальный аэродромный автомобиль",
+        "display_name_en": "AS-161 (ZIL-130) airport service vehicle",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АС-161 (ЗИЛ-130), специальный аэродромный автомобиль. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AS-161 (ZIL-130) airport service vehicle. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AS-161 (ZIL-130)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1017",
+      "original_observation_ids": [
+        "OBS-0049",
+        "OBS-0050",
+        "OBS-0051",
+        "OBS-0152",
+        "OBS-0187",
+        "OBS-0215",
+        "OBS-0246",
+        "OBS-0256"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/avtomobil-specialnyy-as-161-130-68187",
+        "source_HTML_sha256": "2232c1cf6ecd92e0699c5fc8936fbdcb782332bffee4b1899029b0200c9a0c67",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1017-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1017-PHOTO01.native",
+            "sha256": "2acf9bc432d1676fb51228a9662b8e5476eb4eb0f06ed4ba5761ca26379b9088",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1017-PHOTO09.native",
+            "sha256": "272883c962c65f88624f1e5995fd0c5d87b9451e6a96cce7e427554967bae7c6",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AS-161 (ZIL-130) airport service vehicle",
+          "nominal_marketed_prototype": "AS-161 (ZIL-130)",
+          "actual_current_source_title": "Автомобиль специальный АС-161 (130)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1018",
+      "actual_item_id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АЦПТ-2,2 (УралЗИС-355М), автоцистерна «Цемент»",
+        "display_name_ru": "АЦПТ-2,2 (УралЗИС-355М), автоцистерна «Цемент»",
+        "display_name_en": "ACPT-2.2 (UralZIS-355M) tanker with Cement marking",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АЦПТ-2,2 (УралЗИС-355М), автоцистерна «Цемент». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ACPT-2.2 (UralZIS-355M) tanker with Cement marking. Nominal scale 1:43.",
+        "brand_id": null,
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ACPT-2.2 (UralZIS-355M)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1018",
+      "original_observation_ids": [
+        "OBS-0052",
+        "OBS-0053",
+        "OBS-0054",
+        "OBS-0153",
+        "OBS-0186",
+        "OBS-0247",
+        "OBS-0267"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/avtocisterna-acpt-22-355m-68188",
+        "source_HTML_sha256": "6a53c5a438666ed942732cf1bf3b41f9df0bec8f6a77ffe1334399ec626f6f51",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1018-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1018-PHOTO01.native",
+            "sha256": "ba82753c10e17b29e7ff3accec8d25b9138473d8c17dbff6cbe877c5a231f175",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1018-PHOTO10.native",
+            "sha256": "72578a0ba5caa5dbd3cdc71dd83585b96a70fa17df86b718a6edc1d43e67199e",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ACPT-2.2 (UralZIS-355M) tanker with Cement marking",
+          "nominal_marketed_prototype": "ACPT-2.2 (UralZIS-355M)",
+          "actual_current_source_title": "Автоцистерна АЦПТ-2,2 (355М)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1019",
+      "actual_item_id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — КамАЗ-5320, бортовой грузовик без тента",
+        "display_name_ru": "КамАЗ-5320, бортовой грузовик без тента",
+        "display_name_en": "KamAZ-5320 open flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: КамАЗ-5320, бортовой грузовик без тента. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: KamAZ-5320 open flatbed truck. Nominal scale 1:43.",
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-5320",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1019",
+      "original_observation_ids": [
+        "OBS-0055",
+        "OBS-0056",
+        "OBS-0057",
+        "OBS-0185",
+        "OBS-0248"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/bortovoy-avtomobil-kamaz-5320-68189",
+        "source_HTML_sha256": "cefa28861a81df36aed00664b841931d56bbb8edec181054f70c9d56e4a1bd29",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1019-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1019-PHOTO01.native",
+            "sha256": "cd4e12488ee8379a1b30724569003f0106403dcfb097611c6a64af79234ca31f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1019-PHOTO09.native",
+            "sha256": "f770602ed11628f642b757a5190a8cd663448a23c0a8ace93a5642c301e2c8a9",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "KamAZ-5320 open flatbed truck",
+          "nominal_marketed_prototype": "KamAZ-5320",
+          "actual_current_source_title": "Бортовой автомобиль КАМАЗ-5320",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": {
+        "media_id": "701e837e-093d-5f33-a0a5-40001051d8b1",
+        "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+        "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+        "original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true
+      }
+    },
+    {
+      "candidate_id": "NG-TR1020",
+      "actual_item_id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-131 с вахтовым кузовом 32104",
+        "display_name_ru": "ЗИЛ-131 с вахтовым кузовом 32104",
+        "display_name_en": "ZIL-131 truck with 32104 crew bus body",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-131 с вахтовым кузовом 32104. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-131 truck with 32104 crew bus body. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "32104 (ZIL-131)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1020",
+      "original_observation_ids": [
+        "OBS-0058",
+        "OBS-0059",
+        "OBS-0060",
+        "OBS-0154",
+        "OBS-0266"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/vahtovyy-avtobus-32104-zil-131-68190",
+        "source_HTML_sha256": "e90783d6b17143c3b4995ca158bc665d7b079cbb3b1eee8bfa9e463b0c506910",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1020-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1020-PHOTO01.native",
+            "sha256": "12d00e32d491f34504eb82482bc15bea16c84a7bdc9c16c2d79307a6f7fb71cc",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1020-PHOTO08.native",
+            "sha256": "09f3f03fc709b187f45dd5dca32ba3a6c15dd4d50e0d1d8b66230c1681a9e905",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-131 truck with 32104 crew bus body",
+          "nominal_marketed_prototype": "32104 (ZIL-131)",
+          "actual_current_source_title": "Вахтовый автобус 32104 (Зил-131)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1021",
+      "actual_item_id": "b8266638-544c-4b47-8a68-6e783e958812",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-3308 «Садко», бортовой грузовик с тентом",
+        "display_name_ru": "ГАЗ-3308 «Садко», бортовой грузовик с тентом",
+        "display_name_en": "GAZ-3308 Sadko cargo truck with canvas cover",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-3308 «Садко», бортовой грузовик с тентом. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-3308 Sadko cargo truck with canvas cover. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3308",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1021",
+      "original_observation_ids": [
+        "OBS-0061",
+        "OBS-0062",
+        "OBS-0063",
+        "OBS-0155",
+        "OBS-0184",
+        "OBS-0216",
+        "OBS-0249"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/3308-69107",
+        "source_HTML_sha256": "f3a5dcd02eaa68cd1a23e20855d275f03d1fc44bdf7212f6a78489a184e7e5b5",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1021-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1021-PHOTO01.native",
+            "sha256": "ba6368c553f851f997f7e0bda382be95f9deab313097fce42efd0383cf0350a7",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1021-PHOTO10.native",
+            "sha256": "98aaeb32140cd60caa32c9e955cbb0bab38857c8c611686c58c90bb646031408",
+            "visual_classification": "ACTUAL_MINIATURE_UNDERSIDE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-3308 Sadko cargo truck with canvas cover",
+          "nominal_marketed_prototype": "GAZ-3308",
+          "actual_current_source_title": "3308",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1022",
+      "actual_item_id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АЦ-30 (205), пожарная автоцистерна «21 Магнитогорск»",
+        "display_name_ru": "АЦ-30 (205), пожарная автоцистерна «21 Магнитогорск»",
+        "display_name_en": "AC-30 (205) fire tanker, 21 Magnitogorsk",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АЦ-30 (205), пожарная автоцистерна «21 Магнитогорск». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AC-30 (205) fire tanker, 21 Magnitogorsk. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (205)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1022",
+      "original_observation_ids": [
+        "OBS-0064",
+        "OBS-0065",
+        "OBS-0066",
+        "OBS-0156",
+        "OBS-0217",
+        "OBS-0255"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://unomag.ru/tr1022-avtocisterna-ac-30-205-krasnyy",
+        "source_HTML_sha256": "fc98a8745c4a9b9df714fbbb9baf56c7e3e2530a950a3a443fa54f73ec8c9664",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1022-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1022-PHOTO01.native",
+            "sha256": "78672c04ccec819c6652835dc61af9e53d793ef04570b9f0cadb0dccc5dbc998",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1022-PHOTO08.native",
+            "sha256": "28cb649da4f8b8be98b43bc89905302e53c574c11a69ca027604129c79600925",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AC-30 (205) fire tanker, 21 Magnitogorsk",
+          "nominal_marketed_prototype": "AC-30 (205)",
+          "actual_current_source_title": "Автоцистерна АЦ-30 (205), красный",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "FULL branded carton explicitly says AC-30 (205), with actual crew cab/firefighting body. Public name retains that apparatus caption; MAZ-200 versus MAZ-205 chassis not independently asserted.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1023",
+      "actual_item_id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — Урал-43202, бортовой грузовик",
+        "display_name_ru": "Урал-43202, бортовой грузовик",
+        "display_name_en": "Ural-43202 flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: Урал-43202, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: Ural-43202 flatbed truck. Nominal scale 1:43.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-43202",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1023",
+      "original_observation_ids": [
+        "OBS-0067",
+        "OBS-0068",
+        "OBS-0069",
+        "OBS-0157",
+        "OBS-0176",
+        "OBS-0273"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/43202-69110",
+        "source_HTML_sha256": "c86505679e8bbf40c590c955b85b668b2a0f3fe393e37e9f3b65dd98cf711fac",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1023-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1023-PHOTO01.native",
+            "sha256": "051d2cc2db79fc582c0a3dfd97877f37981c084c98ff88091415763dbeb292f5",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1023-PHOTO09.native",
+            "sha256": "c32a30feb04232054e8a0eb8caa79be5b9e604fa65d3fe8d58111c0c15cb2475",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "Ural-43202 flatbed truck",
+          "nominal_marketed_prototype": "Ural-43202",
+          "actual_current_source_title": "43202",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1024",
+      "actual_item_id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — КрАЗ-257Б1, бортовой грузовик",
+        "display_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+        "display_name_en": "KrAZ-257B1 flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: КрАЗ-257Б1, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: KrAZ-257B1 flatbed truck. Nominal scale 1:43.",
+        "brand_id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-257B1",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1024",
+      "original_observation_ids": [
+        "OBS-0070",
+        "OBS-0071",
+        "OBS-0072",
+        "OBS-0265"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/kraz-257b1-69138",
+        "source_HTML_sha256": "330d3eaf8097c48500a1da75ffdcb397bdf81464c7185800daeabb3b695e3267",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1024-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1024-PHOTO01.native",
+            "sha256": "b20f16470e1dcb431285bfd8b045c7d92ab8323b05c0e7091e0825910da118cb",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1024-PHOTO10.native",
+            "sha256": "75c144f5c375c2ad99b7c74c2384558f9af798bf0e655e91c2d1d10acdd11ef6",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "KrAZ-257B1 flatbed truck",
+          "nominal_marketed_prototype": "KrAZ-257B1",
+          "actual_current_source_title": "КРАЗ-257Б1",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1025",
+      "actual_item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — МАЗ-5551, самосвал",
+        "display_name_ru": "МАЗ-5551, самосвал",
+        "display_name_en": "MAZ-5551 dump truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: МАЗ-5551, самосвал. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: MAZ-5551 dump truck. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5551",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1025",
+      "original_observation_ids": [
+        "OBS-0073",
+        "OBS-0074",
+        "OBS-0075",
+        "OBS-0218",
+        "OBS-0264"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/maz-5551-69257",
+        "source_HTML_sha256": "23946f4cb47e4c46165395c19300968b2b0118450492111c7fa91b6a6a7f624c",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1025-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1025-PHOTO01.native",
+            "sha256": "cbc8808b5054b4e1c38de7ed0128049adbca68e1ece06ecbb59986cc961d7768",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1025-PHOTO10.native",
+            "sha256": "2e9a1003a56f3c73273abd9f126870ae07cd3f854b5296a2eb0c2bbb3e81c8ea",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "MAZ-5551 dump truck",
+          "nominal_marketed_prototype": "MAZ-5551",
+          "actual_current_source_title": "МАЗ-5551",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "Actual same specimen and branded MAZ-5551 carton show white cab and orange dump body. Conflicting orange/grey and white/yellow source colour texts are not silently adopted or split.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1026",
+      "actual_item_id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-САЗ-35072, самосвал",
+        "display_name_ru": "ГАЗ-САЗ-35072, самосвал",
+        "display_name_en": "GAZ-SAZ-35072 dump truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-САЗ-35072, самосвал. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-SAZ-35072 dump truck. Nominal scale 1:43.",
+        "brand_id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-35072",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1026",
+      "original_observation_ids": [
+        "OBS-0076",
+        "OBS-0077",
+        "OBS-0078",
+        "OBS-0158",
+        "OBS-0219"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/gruzovik-35072-69313",
+        "source_HTML_sha256": "ea7cbba0308201a664ecfc06c9bf5a011014493686e0f12eea61fe84f0a620ee",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1026-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1026-PHOTO01.native",
+            "sha256": "8bb0237e8a0f062a9041502b2be61dad51110b50315a5caf5630c6f91765385d",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1026-PHOTO07.native",
+            "sha256": "e76dcb58e706168f7a5156d502ea5fab6442c92f7bafb67a5473ddc795c65e96",
+            "visual_classification": "ACTUAL_MINIATURE_UNDERSIDE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 7
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-SAZ-35072 dump truck",
+          "nominal_marketed_prototype": "GAZ-SAZ-35072",
+          "actual_current_source_title": "Грузовик 35072",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1027",
+      "actual_item_id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АР-2 (ЗИЛ-157К), пожарный рукавный автомобиль «Городец»",
+        "display_name_ru": "АР-2 (ЗИЛ-157К), пожарный рукавный автомобиль «Городец»",
+        "display_name_en": "AR-2 (ZIL-157K) fire hose vehicle, Gorodets",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АР-2 (ЗИЛ-157К), пожарный рукавный автомобиль «Городец». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AR-2 (ZIL-157K) fire hose vehicle, Gorodets. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AR-2 (ZIL-157K)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1027",
+      "original_observation_ids": [
+        "OBS-0079",
+        "OBS-0080",
+        "OBS-0081",
+        "OBS-0220",
+        "OBS-0263"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/ar-2-157k-69575",
+        "source_HTML_sha256": "d6222625a30ec961529863dd2a5ebf2154857ae8757b64d90f24b62475379a1b",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1027-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1027-PHOTO01.native",
+            "sha256": "844b0bc2ae37af14adfa609a4598fdf77291253449d0bbcc7360c805dfcd9677",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1027-PHOTO08.native",
+            "sha256": "3fd5e0f12ad3818412e067424bdfc14e289cb5b0755cd042296eab8d34bd760a",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AR-2 (ZIL-157K) fire hose vehicle, Gorodets",
+          "nominal_marketed_prototype": "AR-2 (ZIL-157K)",
+          "actual_current_source_title": "АР-2 (157К)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1028",
+      "actual_item_id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — МАЗ-205, самосвал",
+        "display_name_ru": "МАЗ-205, самосвал",
+        "display_name_en": "MAZ-205 dump truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: МАЗ-205, самосвал. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: MAZ-205 dump truck. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-205",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1028",
+      "original_observation_ids": [
+        "OBS-0082",
+        "OBS-0083",
+        "OBS-0084",
+        "OBS-0175",
+        "OBS-0262",
+        "OBS-0275"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://unomag.ru/tr1028-minskiy-205-samosval-haki",
+        "source_HTML_sha256": "2aad7aa03656658071bc2551c3958e714e0413b46f015775415b682abde29437",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1028-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1028-PHOTO01.native",
+            "sha256": "52642d926c0c6af28b0696568cd720927e149fd60c741c2dd4554a148b2f9483",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1028-PHOTO11.native",
+            "sha256": "c2b706dc10c49be5c9f6fbb751132ec1f77de19b1fea867dd56d70458e69106e",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 11
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "MAZ-205 dump truck",
+          "nominal_marketed_prototype": "MAZ-205",
+          "actual_current_source_title": "МАЗ-205 Самосвал, хаки",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": {
+        "media_id": "395328e7-30fa-5797-8c3f-3fc2a4e81642",
+        "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+        "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+        "original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true
+      }
+    },
+    {
+      "candidate_id": "NG-TR1030",
+      "actual_item_id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский»",
+        "display_name_ru": "АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский»",
+        "display_name_en": "AC-30 (GAZ-3307) fire tanker, 276 Mishchersky",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AC-30 (GAZ-3307) fire tanker, 276 Mishchersky. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-3307)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1030",
+      "original_observation_ids": [
+        "OBS-0085",
+        "OBS-0086",
+        "OBS-0087",
+        "OBS-0159"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://mm93.ru/avto-gruzovie-otechestvennie/gaz_gr/ac-30-gorkij-3307-pozharnyj-krasnyjbelyj-143.html",
+        "source_HTML_sha256": "6e19e2bc337e4df96c2bb697b508c1279f7012dc3b2878aaf8011eee6352a812",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1030-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1030-PHOTO01.native",
+            "sha256": "d0908d3f3674a1992db43d9e6078b4a24b0fc7be93c3cafe4079789ee4017c6f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AC-30 (GAZ-3307) fire tanker, 276 Mishchersky",
+          "nominal_marketed_prototype": "AC-30 (GAZ-3307)",
+          "actual_current_source_title": "АЦ-30 (Горький-3307) пожарный, красный/белый (1/43)",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1031",
+      "actual_item_id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — Урал-4322, вахтовый автобус",
+        "display_name_ru": "Урал-4322, вахтовый автобус",
+        "display_name_en": "Ural-4322 crew bus",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: Урал-4322, вахтовый автобус. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: Ural-4322 crew bus. Nominal scale 1:43.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4322 crew bus",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1031",
+      "original_observation_ids": [
+        "OBS-0088",
+        "OBS-0089",
+        "OBS-0090"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/vahtovyy-avtobus-4322-70382",
+        "source_HTML_sha256": "1dc96b3a0a4e8d4fb34f8c8210fb39ab95216b67f3248b08e14f697e3ed330d9",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1031-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1031-PHOTO01.native",
+            "sha256": "0dc593ef15066266c5105ac81e87b9ff45437579b4cb2f569b2c730aaedeba2d",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1031-PHOTO09.native",
+            "sha256": "5e7b82fdaf6ef0b08cc5d2e6a6d422c7f3b68918aea57e451c78551960c7c308",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "Ural-4322 crew bus",
+          "nominal_marketed_prototype": "Ural-4322 crew bus",
+          "actual_current_source_title": "Вахтовый автобус 4322",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "Actual orange crew-bus body and FULL branded carton both current-captioned 4322. Proposal uses Ural-4322 nominal marketed designation, without promoting the uncertain 43223 or NZAS-4211 relationship to an alias.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1032",
+      "actual_item_id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-4331, рефрижератор",
+        "display_name_ru": "ЗИЛ-4331, рефрижератор",
+        "display_name_en": "ZIL-4331 refrigerated van",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-4331, рефрижератор. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-4331 refrigerated van. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4331 refrigerated van",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1032",
+      "original_observation_ids": [
+        "OBS-0091",
+        "OBS-0092",
+        "OBS-0093",
+        "OBS-0181",
+        "OBS-0221",
+        "OBS-0261",
+        "OBS-0272"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/zil-4331-70658",
+        "source_HTML_sha256": "c4e0b4853af5d03da3c13d172dc86f04810cfb46c20bc89a5fd8ac6708a3ce77",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1032-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1032-PHOTO01.native",
+            "sha256": "a48ef3d810887054e379133c248cde5f37c6ebe4a6e9e7bef3f0bb693bbc6865",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1032-PHOTO09.native",
+            "sha256": "81604ad1fee0b324d5b1e842971da96877c513df0e82ffae6aa23cdf57f68297",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-4331 refrigerated van",
+          "nominal_marketed_prototype": "ZIL-4331 refrigerated van",
+          "actual_current_source_title": "ЗИЛ-4331",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "FULL branded carton explicitly says ZIL-4331; actual conventional cab and refrigerated box support narrow ZIL-4331 refrigerated van. Old ZIL-4321 typo and exact OdAZ-47093 body index remain source-only.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1033",
+      "actual_item_id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-5301 «Бычок», бортовой грузовик",
+        "display_name_ru": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+        "display_name_en": "ZIL-5301 Bychok flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-5301 «Бычок», бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-5301 Bychok flatbed truck. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-5301",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1033",
+      "original_observation_ids": [
+        "OBS-0094",
+        "OBS-0095",
+        "OBS-0096",
+        "OBS-0222",
+        "OBS-0252"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/zil-5301-71246",
+        "source_HTML_sha256": "2d920247328346e7e6a2039404a6a573a03a0b5d850185da56cb9c7f143208b4",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1033-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1033-PHOTO01.native",
+            "sha256": "a9007c0bb17334da0b92fb528f29ed8ea3fbf2b5dbbf69dd6318f19e0e86c5b8",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1033-PHOTO08.native",
+            "sha256": "4aa5e5c4d24283274d978a685d6504f3a4d4cebb9508b3c6f98db03ad4c96179",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-5301 Bychok flatbed truck",
+          "nominal_marketed_prototype": "ZIL-5301",
+          "actual_current_source_title": "ЗИЛ-5301",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1034",
+      "actual_item_id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИС-151, бортовой грузовик без тента",
+        "display_name_ru": "ЗИС-151, бортовой грузовик без тента",
+        "display_name_en": "ZIS-151 open flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИС-151, бортовой грузовик без тента. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIS-151 open flatbed truck. Nominal scale 1:43.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1034",
+      "original_observation_ids": [
+        "OBS-0097",
+        "OBS-0098",
+        "OBS-0099",
+        "OBS-0160",
+        "OBS-0260"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/zis-151-71634",
+        "source_HTML_sha256": "dc730be664f4748a8e872ad09b279d0ff86f939a03d89c38eb0f2d438076bb5f",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1034-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1034-PHOTO01.native",
+            "sha256": "9f258ee213b28ed8a424ede15a1a52336291fed89c737130116c4d40fe9a181f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1034-PHOTO11.native",
+            "sha256": "7fff3c599cd0942abbaa7cbea88007fbc3926e846c5118343d5c394cc2bf7b71",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 11
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIS-151 open flatbed truck",
+          "nominal_marketed_prototype": "ZIS-151",
+          "actual_current_source_title": "ЗИС-151",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1035",
+      "actual_item_id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ПМЗ-1 (ЗИС-11), пожарный автонасос",
+        "display_name_ru": "ПМЗ-1 (ЗИС-11), пожарный автонасос",
+        "display_name_en": "PMZ-1 (ZIS-11) fire pump vehicle",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ПМЗ-1 (ЗИС-11), пожарный автонасос. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: PMZ-1 (ZIS-11) fire pump vehicle. Nominal scale 1:43.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-1 (ZIS-11)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1035",
+      "original_observation_ids": [
+        "OBS-0100",
+        "OBS-0101",
+        "OBS-0102",
+        "OBS-0161",
+        "OBS-0182",
+        "OBS-0223",
+        "OBS-0253"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/pmz-1-zis-11-69939",
+        "source_HTML_sha256": "e4b363313d9632ab246dba1f84ffdf83ddd139d879fbe16e5b28db026c002fe5",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1035-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1035-PHOTO01.native",
+            "sha256": "e799dfbe7ad0a967bf8f7095180af2bb4e8afd2b9f1fc988f671ed5f98a67366",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1035-PHOTO10.native",
+            "sha256": "21f259f845faa089af4783272502d517ee102fee006fb1daf48fbbda4cf533a0",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "PMZ-1 (ZIS-11) fire pump vehicle",
+          "nominal_marketed_prototype": "PMZ-1 (ZIS-11)",
+          "actual_current_source_title": "ПМЗ-1 (ЗИС-11)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1036",
+      "actual_item_id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ПМЗ-2 (ЗИС-5), пожарная автоцистерна",
+        "display_name_ru": "ПМЗ-2 (ЗИС-5), пожарная автоцистерна",
+        "display_name_en": "PMZ-2 (ZIS-5) fire tanker",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ПМЗ-2 (ЗИС-5), пожарная автоцистерна. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: PMZ-2 (ZIS-5) fire tanker. Nominal scale 1:43.",
+        "brand_id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-2 (ZIS-5)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1036",
+      "original_observation_ids": [
+        "OBS-0103",
+        "OBS-0104",
+        "OBS-0105",
+        "OBS-0162",
+        "OBS-0183",
+        "OBS-0224",
+        "OBS-0254"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/pmz-2-zis-5-69546",
+        "source_HTML_sha256": "94d1a48b80b65b2052709bb14a639c997e80a0974ca1ba318808ee52a7910f1f",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1036-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1036-PHOTO01.native",
+            "sha256": "97718e48f5976ebd26e6a72b7fd8dd58f70e58ad2d7b832597331c4672f36819",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1036-PHOTO13.native",
+            "sha256": "d2aef019750a450c84a6ab7dae841afb51cfa6f032eabe1b4176e852c4c208ec",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 13
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "PMZ-2 (ZIS-5) fire tanker",
+          "nominal_marketed_prototype": "PMZ-2 (ZIS-5)",
+          "actual_current_source_title": "ПМЗ-2 (ЗИС-5)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1037",
+      "actual_item_id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-138, газобаллонный бортовой грузовик",
+        "display_name_ru": "ЗИЛ-138, газобаллонный бортовой грузовик",
+        "display_name_en": "ZIL-138 LPG-powered flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-138, газобаллонный бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-138 LPG-powered flatbed truck. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-138",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1037",
+      "original_observation_ids": [
+        "OBS-0106",
+        "OBS-0107",
+        "OBS-0108",
+        "OBS-0163",
+        "OBS-0225",
+        "OBS-0251"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/zil-138-71957",
+        "source_HTML_sha256": "203bc26bb6961e22205fee4106f7ba5d4b25b624df9a857bd630c3f0229d39c0",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1037-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1037-PHOTO01.native",
+            "sha256": "943ccc70259a590b97ae55d618f9f1ed78afaa5b9af28bc7600a3a076f962064",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1037-PHOTO08.native",
+            "sha256": "446746181a1261c9927e6493d3ce40a01e5674d3611a4efd42ec91ebe8221b2c",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-138 LPG-powered flatbed truck",
+          "nominal_marketed_prototype": "ZIL-138",
+          "actual_current_source_title": "ЗИЛ-138",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1038",
+      "actual_item_id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-66, бортовой грузовик с эмблемой ВДВ",
+        "display_name_ru": "ГАЗ-66, бортовой грузовик с эмблемой ВДВ",
+        "display_name_en": "GAZ-66 flatbed truck with airborne forces emblem",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-66, бортовой грузовик с эмблемой ВДВ. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-66 flatbed truck with airborne forces emblem. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1038",
+      "original_observation_ids": [
+        "OBS-0109",
+        "OBS-0110",
+        "OBS-0111",
+        "OBS-0164",
+        "OBS-0180"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/gorkiy-66-4h4-72069",
+        "source_HTML_sha256": "0f59a654f60bab1de650375befbf8d35c2225a74cbf6d5742f753b75994dbdcf",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1038-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1038-PHOTO01.native",
+            "sha256": "c2f87e2f2821f982771305408ba1aac77c033faff43cdb87760b3bd884b08dba",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1038-PHOTO10.native",
+            "sha256": "ad02a013da8128a981250eb3ae8c05274acc4c3cd805e5ad72b3d5011b0277c3",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 10
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-66 flatbed truck with airborne forces emblem",
+          "nominal_marketed_prototype": "GAZ-66",
+          "actual_current_source_title": "Горький-66 4х4",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1039",
+      "actual_item_id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — КамАЗ-54112, седельный тягач",
+        "display_name_ru": "КамАЗ-54112, седельный тягач",
+        "display_name_en": "KamAZ-54112 tractor unit",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: КамАЗ-54112, седельный тягач. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: KamAZ-54112 tractor unit. Nominal scale 1:43.",
+        "brand_id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-54112",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1039",
+      "original_observation_ids": [
+        "OBS-0112",
+        "OBS-0113",
+        "OBS-0114",
+        "OBS-0165",
+        "OBS-0179"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/kamaz-54112-72277",
+        "source_HTML_sha256": "402128ae4b1f4b8937e824dc7bf7bd6be2fc42987a3b9b09b0a8a8ec2e2ed915",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1039-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1039-PHOTO01.native",
+            "sha256": "5cbaa56632e14e522025e4a4ba5191646dfbaf7595d390b8092fea3b9adc60e2",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1039-PHOTO09.native",
+            "sha256": "d4de659308fbe8a05eaa41e7592f3d60d06144fdd5e7f97f73ddf8372c64a765",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "KamAZ-54112 tractor unit",
+          "nominal_marketed_prototype": "KamAZ-54112",
+          "actual_current_source_title": "КАМАЗ-54112",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1040",
+      "actual_item_id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ЗИЛ-157, фургон КУНГ-1М с медицинскими обозначениями",
+        "display_name_ru": "ЗИЛ-157, фургон КУНГ-1М с медицинскими обозначениями",
+        "display_name_en": "ZIL-157 KUNG-1M van with medical markings",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ЗИЛ-157, фургон КУНГ-1М с медицинскими обозначениями. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: ZIL-157 KUNG-1M van with medical markings. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 with KUNG-1M body",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1040",
+      "original_observation_ids": [
+        "OBS-0115",
+        "OBS-0116",
+        "OBS-0117",
+        "OBS-0166",
+        "OBS-0178",
+        "OBS-0259",
+        "OBS-0274"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/zil-157-kung-1m-72631",
+        "source_HTML_sha256": "898ad4ae56062ae0ddc7fd111e0f6e9b5ef799144c5f1c69579c5b0bed3720eb",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1040-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1040-PHOTO01.native",
+            "sha256": "d30382841020141d440cb3cc27a654af0cd63df557d4ab030202f9e5eea81d3a",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1040-PHOTO07.native",
+            "sha256": "fc048151d91b8223750b5496a93c149b7841a309d8283b017d8c650f00132672",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 7
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "ZIL-157 KUNG-1M van with medical markings",
+          "nominal_marketed_prototype": "ZIL-157 with KUNG-1M body",
+          "actual_current_source_title": "ЗИЛ-157 КУНГ-1М",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "Actual miniature clearly bears red-cross emblems on KUNG-1M body. FULL carton says ZIL-157 KUNG-1M. Public wording is medical markings, without asserting hidden medical equipment or 157K chassis suffix.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1041",
+      "actual_item_id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — Урал-375Д, бортовой грузовик",
+        "display_name_ru": "Урал-375Д, бортовой грузовик",
+        "display_name_en": "Ural-375D flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: Урал-375Д, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: Ural-375D flatbed truck. Nominal scale 1:43.",
+        "brand_id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-375D",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1041",
+      "original_observation_ids": [
+        "OBS-0118",
+        "OBS-0119",
+        "OBS-0120",
+        "OBS-0167"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/gruzovik-375d-72901",
+        "source_HTML_sha256": "0b9255d821edc48f37ed7bf77c5a8dc53ff577009637ef5dca23b2d9fee8d9da",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1041-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1041-PHOTO01.native",
+            "sha256": "348664a984047676e22a79dd050e3f51e8ca93d1322fd26dcd449ce1d8c9e94e",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1041-PHOTO09.native",
+            "sha256": "47ff564ee78ea057f0a2b7dce6f565e891dd5b67503cce53588496ba8c46c5f9",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "Ural-375D flatbed truck",
+          "nominal_marketed_prototype": "Ural-375D",
+          "actual_current_source_title": "Грузовик 375Д",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1042",
+      "actual_item_id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-САЗ-3507 (ГАЗ-53), сельскохозяйственный самосвал",
+        "display_name_ru": "ГАЗ-САЗ-3507 (ГАЗ-53), сельскохозяйственный самосвал",
+        "display_name_en": "GAZ-SAZ-3507 (GAZ-53) agricultural dump truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-САЗ-3507 (ГАЗ-53), сельскохозяйственный самосвал. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-SAZ-3507 (GAZ-53) agricultural dump truck. Nominal scale 1:43.",
+        "brand_id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-3507 (GAZ-53)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1042",
+      "original_observation_ids": [
+        "OBS-0121",
+        "OBS-0122",
+        "OBS-0123",
+        "OBS-0168",
+        "OBS-0177"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/saz-3507-53-73083",
+        "source_HTML_sha256": "39fdbc7a864cf60260a36a4ec92d5c960eed169272025be276ee886331ff02d3",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1042-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1042-PHOTO01.native",
+            "sha256": "60d8dfefca9805112111edab24862621405688688c5f25aee91cff60a10735ae",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1042-PHOTO09.native",
+            "sha256": "f180719cc4a7c2f91e191b4338b9f68ccad9e74c57ab2919ad2505dcb7c46990",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 9
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-SAZ-3507 (GAZ-53) agricultural dump truck",
+          "nominal_marketed_prototype": "GAZ-SAZ-3507 (GAZ-53)",
+          "actual_current_source_title": "САЗ-3507 (53)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": "Actual high-sided agricultural dump body and FULL branded carton SAZ-3507 (53) support dump-truck classification. Retail flatbed wording is a source conflict, not an additional released model.",
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1043",
+      "actual_item_id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — МАЗ-5432, седельный тягач со спойлером",
+        "display_name_ru": "МАЗ-5432, седельный тягач со спойлером",
+        "display_name_en": "MAZ-5432 tractor unit with roof deflector",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: МАЗ-5432, седельный тягач со спойлером. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: MAZ-5432 tractor unit with roof deflector. Nominal scale 1:43.",
+        "brand_id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5432",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1043",
+      "original_observation_ids": [
+        "OBS-0124",
+        "OBS-0125",
+        "OBS-0126",
+        "OBS-0169",
+        "OBS-0174",
+        "OBS-0226",
+        "OBS-0250"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/maz-5432-73494",
+        "source_HTML_sha256": "4e106992d3f47e0655cd302bfb033df7f7a1e9917b6419af8cec7a840a34750b",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1043-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1043-PHOTO01.native",
+            "sha256": "b7fbf102f72648b21c69b5f7116431981bd273620adafb4573be2aa05b0b8d5e",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1043-PHOTO08.native",
+            "sha256": "9893410db36481e95ebf65199ec79bc77915c3b1dda8793a60b918a1d5a3cfff",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "MAZ-5432 tractor unit with roof deflector",
+          "nominal_marketed_prototype": "MAZ-5432",
+          "actual_current_source_title": "МАЗ-5432",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1044",
+      "actual_item_id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — АП-3 (ЗИЛ-130), пожарный автомобиль порошкового тушения «10 Туапсе»",
+        "display_name_ru": "АП-3 (ЗИЛ-130), пожарный автомобиль порошкового тушения «10 Туапсе»",
+        "display_name_en": "AP-3 (ZIL-130) dry powder fire vehicle, 10 Tuapse",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: АП-3 (ЗИЛ-130), пожарный автомобиль порошкового тушения «10 Туапсе». Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: AP-3 (ZIL-130) dry powder fire vehicle, 10 Tuapse. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AP-3 (ZIL-130)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1044",
+      "original_observation_ids": [
+        "OBS-0127",
+        "OBS-0128",
+        "OBS-0129",
+        "OBS-0170",
+        "OBS-0227",
+        "OBS-0258"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/ap-3-130-73880",
+        "source_HTML_sha256": "d900eceeb8f731e719bca30c6aa2e665cd8dc7eba3f8fe7e5b29b246b2ec8e93",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1044-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1044-PHOTO01.native",
+            "sha256": "546c8f06e412711c35bfebdfe76cd722e9639615e9354bd205803cefae5045a1",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1044-PHOTO08.native",
+            "sha256": "1239422be3931d71ce091b3704dfba1c3758fa21a52d17107928e15318e5efce",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 8
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "AP-3 (ZIL-130) dry powder fire vehicle, 10 Tuapse",
+          "nominal_marketed_prototype": "AP-3 (ZIL-130)",
+          "actual_current_source_title": "АП-3 (130)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1045",
+      "actual_item_id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ПСГ-160 (ЗИЛ-130), перекачивающая станция горючего",
+        "display_name_ru": "ПСГ-160 (ЗИЛ-130), перекачивающая станция горючего",
+        "display_name_en": "PSG-160 (ZIL-130) fuel pumping station",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ПСГ-160 (ЗИЛ-130), перекачивающая станция горючего. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: PSG-160 (ZIL-130) fuel pumping station. Nominal scale 1:43.",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PSG-160 (ZIL-130)",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1045",
+      "original_observation_ids": [
+        "OBS-0130",
+        "OBS-0131",
+        "OBS-0132",
+        "OBS-0171",
+        "OBS-0228",
+        "OBS-0257"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/psg-160-130-74147",
+        "source_HTML_sha256": "30e391ec80e98df9211ab178293bbf8a6840725ca4c66b093ead0d5f1ae31814",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1045-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1045-PHOTO01.native",
+            "sha256": "3e76ffdd0cd792096fa47dd17777806c90a1318069e4b50f15183356d1e6b457",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1045-PHOTO07.native",
+            "sha256": "8ca99b3a7ecc4bab8540d9ce624283fb671215f36eb8dbf0a8f70fbbdae84745",
+            "visual_classification": "BRANDED_PACKAGED_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 7
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "PSG-160 (ZIL-130) fuel pumping station",
+          "nominal_marketed_prototype": "PSG-160 (ZIL-130)",
+          "actual_current_source_title": "ПСГ-160 (130)",
+          "branding_on_selected_carton_photo": true,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": null
+    },
+    {
+      "candidate_id": "NG-TR1046",
+      "actual_item_id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "catalogue_fields": {
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "name": "Наши Грузовики — ГАЗ-53-12, бортовой грузовик",
+        "display_name_ru": "ГАЗ-53-12, бортовой грузовик",
+        "display_name_en": "GAZ-53-12 flatbed truck",
+        "description_ru": "Коллекционная модель «Наши Грузовики»: ГАЗ-53-12, бортовой грузовик. Номинальный масштаб 1:43.",
+        "description_en": "Nashi Gruzoviki collectible model: GAZ-53-12 flatbed truck. Nominal scale 1:43.",
+        "brand_id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "series_id": null,
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53-12",
+        "colour_name": null,
+        "prototype_production_years": null,
+        "prototype_production_years_source": null,
+        "release_date": null,
+        "aliases": [],
+        "display_order": 0,
+        "editorial_state": "published"
+      },
+      "raw_code_as_reported_not_factory_article": "TR1046",
+      "original_observation_ids": [
+        "OBS-0133",
+        "OBS-0134",
+        "OBS-0135",
+        "OBS-0172",
+        "OBS-0173",
+        "OBS-0229"
+      ],
+      "factual_evidence": {
+        "individual_product_url": "https://ritmonexx.ru/product/gorkiy-53-12-74601",
+        "source_HTML_sha256": "42537b2f9da22b48f9784b40adc9a5decccab8b51dffd86d540b4c3cb1aa45bb",
+        "source_HTML_path_metadata_only": "source-facts-only/NG-TR1046-product.html",
+        "selected_factual_photos_metadata_only": [
+          {
+            "path": "source-facts-only/NG-TR1046-PHOTO01.native",
+            "sha256": "ae96560989c7273bef86adb6ecf90342d6a31fd56eb162a1b83c9e8c9207f31f",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 1
+          },
+          {
+            "path": "source-facts-only/NG-TR1046-PHOTO04.native",
+            "sha256": "7ef6c8e6bdc8361f767a21820fa7f2d27b96c84da6fcc88e821add2821df2c7a",
+            "visual_classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "observed_gallery_order_1_based": 4
+          }
+        ],
+        "physical_release_facts": {
+          "actual_visible_configuration_reviewed_EN": "GAZ-53-12 flatbed truck",
+          "nominal_marketed_prototype": "GAZ-53-12",
+          "actual_current_source_title": "Горький 53-12",
+          "branding_on_selected_carton_photo": false,
+          "scale_basis": "Actual current per-item nominal1:43 metadata; branded carton1:43 visible when selected packagingphoto exists. Not independent dimensional measurement.",
+          "original_HOLD_adjudication": null,
+          "no_year_or_date_inferred": true,
+          "no_merchant_condition_edition_added": true,
+          "no_additional_colour_revision_expansion": true
+        }
+      },
+      "actual_primary_media": {
+        "media_id": "8c41887f-2897-531d-95a6-918f7808a6ee",
+        "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+        "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+        "original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true
+      }
+    }
+  ],
+  "generation_calls": 0,
+  "limits": [
+    "Source photographs are factual metadata only; no pixels or raw HTML are included.",
+    "Nominal1:43 is source/packaging attribution, not independent physical measurement.",
+    "Factory SKU/date/years/issue/series remain NULL; TR1029 is not a candidate."
+  ]
+}

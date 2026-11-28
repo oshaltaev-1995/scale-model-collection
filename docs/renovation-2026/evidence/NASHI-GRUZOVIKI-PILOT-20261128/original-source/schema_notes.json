@@ -1,0 +1,24 @@
+{
+  "article_authority": {
+    "code_as_reported": "TR#### code asserted by multiple collector/retailer listings, not an authenticated factory SKU",
+    "manufacturer_article_verified": "intentionally blank until factory box photo",
+    "numeric_suffix_hint": "integer portion of TR code (not reliably chronological release order)",
+    "factory_issue_number_verified": "intentionally blank, not inferred from code sequence"
+  },
+  "date_authority": {
+    "first_sale_date_as_collector_claim": "retrospective first sale stated on ukrmodels.org.ua",
+    "date_authority": "NOT factory manufacture or officially verified release date"
+  },
+  "status": {
+    "REVIEW": "triage for read-only comparison / verification, not approved import",
+    "HOLD": "same provisional candidate but exact variant/body/livery unresolved, no publish",
+    "UNRESOLVED_GAP_NOT_RELEASE": "TR1029 has no established physical released miniature; not a candidate"
+  },
+  "provenance": {
+    "preexisting_oma_match": "NOT_CHECKED, live DB unavailable",
+    "exact_image_donor_verified": "NO; never reuse imagery by matching chassis only",
+    "merchant_identifier": "shop-internal item numbers, MUST NOT be imported as new releases",
+    "access_mode": "opened / search_index_only / opened_partial"
+  },
+  "license": "No third-party copyrighted product images embedded. URLs and facts only; no rights implied."
+}

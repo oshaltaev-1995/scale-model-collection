@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-11-28T05:33:51.956765+00:00",
+  "baseline_sha256": "ec76e27d24eccee9acc8380aca84ead1222723fd9f5c91265ec1c3a7e4c824b4",
+  "sealed_fields_sha256": "6287d1ba48c501b326fc3ca62edcf705ba48b17c6509696b6567ce1b27807916",
+  "owner19_projection_sha256": "1c01859643b020a81f5db01e719f2ed9f6f22ef8731860f5cfd753b47b0e2d45",
+  "owner_readback_file_sha256": "49c08d08621348010f9e08a124d6d5599fe1da155baffe7e5bca76f80559531b",
+  "actual_ledger_sha256_at_build": "4cf1cdb68848b3eefad7657399a73851b397f4fa5073602e386328fbe92f7d41",
+  "root_original_physical_adoptions_sha256": "2df9066f7955fa241251d6947897a993d8d24b7acfa4556d0786b6feb35f01e2",
+  "actual_published_media_bindings_at_build": 4,
+  "accepted_media_bindings": 4,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "schema": "NG_CONSERVATIVE_SINGLETON_FUTURE_POLICY_V1",
+  "status": "PROPOSED_PENDING_ROOT_QUEUE_POLICY_ADOPTION",
+  "counts": {
+    "gap_cards": 41,
+    "future_groups": 41,
+    "planning": 40,
+    "body_equipment_REVIEW": 1
+  },
+  "no_release_merging": true,
+  "no_generation_authorization": true,
+  "colour_waiver_scope": "Planning for approved body compatibility only, never a reason to merge catalogue releases.",
+  "actual_media_owner_receipt_sha256": "03579814dc3f3d6a16f61726886f88735d5ddb16b24b4e65d940f6e42a224649"
+}

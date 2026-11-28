@@ -1,0 +1,2 @@
+* -text
+*.csv whitespace=-trailing-space,cr-at-eol

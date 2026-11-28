@@ -1,0 +1,194 @@
+{
+  "media_bindings": [
+    {
+      "candidate_id": "NG-TR1007",
+      "target_actual_uuid": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "source_item_id": "4f5d35dc-c50d-486d-880b-43bd1cfee1a5",
+      "source_media_id": "d887d7ca-e969-5a60-aa21-6d41ecb6a704",
+      "source_original_sha256": "0eb255bc135aa949ed3837b953e75f5a260ee1ab5204d2bbba99bc0595766229",
+      "native_path_metadata_only": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-13-v2-57c479aa782b.png",
+      "actual_new_media_id": "b1f45f8f-44ea-5e2b-963d-3bb0d75ec622",
+      "actual_owner_UI_binding_literal": {
+        "target_item_id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+        "media_id": "b1f45f8f-44ea-5e2b-963d-3bb0d75ec622",
+        "source_item_id": "4f5d35dc-c50d-486d-880b-43bd1cfee1a5",
+        "source_media_id": "d887d7ca-e969-5a60-aa21-6d41ecb6a704",
+        "original_sha256": "0eb255bc135aa949ed3837b953e75f5a260ee1ab5204d2bbba99bc0595766229",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "filechooser_setFiles_calls": 1,
+        "save_and_publish_clicks": 1,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "generation_calls": 0
+      },
+      "literal_original_proof_metadata_only": [
+        {
+          "retained_proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/12/publication",
+          "literal_selected_fields": {
+            "item_id": "4f5d35dc-c50d-486d-880b-43bd1cfee1a5",
+            "event_type": "published",
+            "current_step": "completed",
+            "quick_status": "published",
+            "master_sha256": "0eb255bc135aa949ed3837b953e75f5a260ee1ab5204d2bbba99bc0595766229",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "d887d7ca-e969-5a60-aa21-6d41ecb6a704"
+          }
+        }
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "NG-TR1019",
+      "target_actual_uuid": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "source_original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "native_path_metadata_only": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/24-master-v1.png",
+      "actual_new_media_id": "701e837e-093d-5f33-a0a5-40001051d8b1",
+      "actual_owner_UI_binding_literal": {
+        "target_item_id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+        "media_id": "701e837e-093d-5f33-a0a5-40001051d8b1",
+        "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+        "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+        "original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "filechooser_setFiles_calls": 1,
+        "save_and_publish_clicks": 1,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "generation_calls": 0
+      },
+      "literal_original_proof_metadata_only": [
+        {
+          "retained_proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/current-qa/guest-final-54.json",
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/23/publication",
+          "literal_selected_fields": {
+            "item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+            "event_type": "published",
+            "current_step": "completed",
+            "quick_status": "published",
+            "master_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b"
+          }
+        }
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "NG-TR1028",
+      "target_actual_uuid": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+      "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+      "source_original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+      "native_path_metadata_only": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/34-master-v1.png",
+      "actual_new_media_id": "395328e7-30fa-5797-8c3f-3fc2a4e81642",
+      "actual_owner_UI_binding_literal": {
+        "target_item_id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+        "media_id": "395328e7-30fa-5797-8c3f-3fc2a4e81642",
+        "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+        "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+        "original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "filechooser_setFiles_calls": 1,
+        "save_and_publish_clicks": 1,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "generation_calls": 0
+      },
+      "literal_original_proof_metadata_only": [
+        {
+          "retained_proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+          "file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/33/publication",
+          "literal_selected_fields": {
+            "item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+            "event_type": "published",
+            "current_step": "completed",
+            "quick_status": "published",
+            "master_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification",
+            "published_event_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e"
+          }
+        }
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation_allowed": false
+    },
+    {
+      "candidate_id": "NG-TR1046",
+      "target_actual_uuid": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+      "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+      "source_original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+      "native_path_metadata_only": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2600-v1.png",
+      "actual_new_media_id": "8c41887f-2897-531d-95a6-918f7808a6ee",
+      "actual_owner_UI_binding_literal": {
+        "target_item_id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+        "media_id": "8c41887f-2897-531d-95a6-918f7808a6ee",
+        "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+        "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+        "original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+        "state": "published",
+        "published_status_observed": true,
+        "actual_owner_original_sha_witness": true,
+        "filechooser_setFiles_calls": 1,
+        "save_and_publish_clicks": 1,
+        "rights_basis": "generated",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "generation_calls": 0
+      },
+      "literal_original_proof_metadata_only": [
+        {
+          "retained_proof_file": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/own-seeds-closed21-crosswalk-v1.json",
+          "file_sha256": "80c93bd0fcd003d604d88c5108cbc468548681c1f13bd54476408a22e534c698",
+          "pointer": "/rows/9/historical_matches/0/media",
+          "literal_selected_fields": {
+            "id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+            "catalogue_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+            "sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+            "rights_basis": "generated",
+            "rights_confirmed": true,
+            "processing_status": "approved",
+            "hidden_at": null,
+            "withdrawn_at": null,
+            "objects_deleted_at": null,
+            "original_registered": true
+          }
+        }
+      ],
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "new_generation_allowed": false
+    }
+  ],
+  "counts": {
+    "bindings": 4,
+    "originals": 4
+  },
+  "limits": [
+    "No original image pixels copied; current original SHA is witnessed by root Owner UI and retained literal metadata.",
+    "Public verification decodes derivatives, not authenticated originals. Colour/fine-casting waiver applies only to root accepted body pairs."
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "NG_PURE_AND_TERMINAL_OFFLINE_GUARDS_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-28T05:35:50.623255+00:00",
+  "tests_passed": 62,
+  "tests": [
+    {
+      "name": "unbound framework refuses before any HTTP helper",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "provisional pre-ICV 3392 binding rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic exact45 sources and19 fields accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "TR1029 added as candidate rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "missing original source rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unexpected factual HOLD rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "second/derived source card rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate candidate rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field article_number rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field issue_number rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field release_date rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field series_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field prototype_production_years rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field prototype_production_years_source rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field brand_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field manufacturer_id rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field aliases rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unapproved field editorial_state rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "non43 scale rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic45 actual UUID scope accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "missing publication UUID rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "duplicate publication UUID rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "generation calls rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "unpublished UUID rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "synthetic Owner19 independently reconstructed accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "changed Owner hash rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "wrong Owner field coverage rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "explicit empty media accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "unplanned nonempty actual media rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "old complete item projection accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "old timestamp collateral change rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "old media collateral change rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "old series exact metadata accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "old series owner change rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "generic maker union distinct from known census accepted",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "generic unrelated new manufacturer rejected",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal memory transport with explicit M=0, real paging and WebP decoding",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full terminal memory transport with explicit M=1, real paging and WebP decoding",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full terminal memory transport with explicit M=2, real paging and WebP decoding",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full terminal memory transport with explicit M=3, real paging and WebP decoding",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full terminal memory transport with explicit M=4, real paging and WebP decoding",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "synthetic local external-binding chain accepted without HTTP",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "full terminal rejects stale offline guard code pin",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects stale frozen local input pin",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects wrong local receipt media count",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects provisional pre-ICV baseline binding",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects wrong external binding runtime code hash",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects invalid retained metadata pointer",
+      "status": "PASS_REJECTED",
+      "exception_type": "IndexError"
+    },
+    {
+      "name": "full terminal rejects partial planned/actual media",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects missing Owner original witness",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects draft retained metadata",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects synthetic historical field rename",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects changed frozen input",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects changed original PNG bytes",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects old timestamp collateral mutation",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects old series collateral mutation",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects wrong new bilingual public title",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects wrong freshly refreshed gallery media UUID",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "full terminal rejects wrong decoded detail WebP dimensions",
+      "status": "PASS_REJECTED",
+      "exception_type": "VerificationFailure"
+    },
+    {
+      "name": "full terminal rejects frozen ledger changes during capture",
+      "status": "PASS_REJECTED",
+      "exception_type": "AssertionError"
+    },
+    {
+      "name": "four factual retained native PNGs + literal real historical pointer shapes, no target-publication claim",
+      "status": "PASS_ACCEPTED"
+    },
+    {
+      "name": "ACTUAL frozen local45 Owner19/0..4media/native/originalsource checks without HTTP",
+      "status": "PASS_ACCEPTED"
+    }
+  ],
+  "final_actual_inputs_bound": true,
+  "http_requests": 0,
+  "production_mutations": 0,
+  "ordinary_fixture_publication_is_synthetic": true,
+  "mock_media_counts_covered": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "input_sha256": {
+    "verify_public_result.py": "41e24d6018bf5dd44166b0b47888501270a1eb48f905461521fbc82a939e0b61",
+    "capture_and_verify_public.py": "c10101f7a219be268750984571a0fb9cc76e3e987dcdc63e86edfa0c5acc4ad8",
+    "test_final_guards_offline.py": "cb047b7772f7f6afaff9cf205f883c146be9b45a20f754ebfa9a37f41c0ffc40",
+    "field-review-proposal45-unbound.json": "760b848b3938690957422beea74e700273afa08775111903d3619a66957503d5",
+    "source45-finite-factual-review.json": "25da7c340dbab23dbea24a86eac0268402126e28048e802e3f0d6fafe6ba5a93"
+  },
+  "mock_receipt_is_not_actual_owner_or_public_proof": true
+}

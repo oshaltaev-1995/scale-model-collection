@@ -1,0 +1,47 @@
+{
+  "schema": "NG_ROOT_FOUR_PHYSICAL_ADOPTIONS_NORMALIZED_ACTUAL_TARGETS_V1",
+  "status": "ROOT_FULL_PHYSICAL_ADOPTION_TARGET_UUID_BINDING_NOT_UPLOAD_PROOF",
+  "at_utc": "2026-11-28T05:33:51.956765+00:00",
+  "original_root_adoption_sha256": "2df9066f7955fa241251d6947897a993d8d24b7acfa4556d0786b6feb35f01e2",
+  "normalization_only_no_new_physical_decisions": true,
+  "adoptions": {
+    "NG-TR1007": {
+      "accepted": true,
+      "target_actual_uuid": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "source_item_id": "4f5d35dc-c50d-486d-880b-43bd1cfee1a5",
+      "source_media_id": "d887d7ca-e969-5a60-aa21-6d41ecb6a704",
+      "source_original_sha256": "0eb255bc135aa949ed3837b953e75f5a260ee1ab5204d2bbba99bc0595766229",
+      "reason": "Square3307cab, twoaxles/horizontalmilk tank/twotophatches/basicmountframe coherent. Colour waived; mirrorarms/tankbands/smallmountings castingdetails notpromised.",
+      "new_generation_allowed": false
+    },
+    "NG-TR1019": {
+      "accepted": true,
+      "target_actual_uuid": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "source_item_id": "2071f723-89e9-423c-872d-f51b7ec4e55f",
+      "source_media_id": "6880b2e6-ed44-5850-809f-fe63c16c8b9b",
+      "source_original_sha256": "dc7a9e9a13f1a3e46d6bf3a992101253d78f238ce36b0ca310e2adff50f0d554",
+      "reason": "Lowearly5320cab/splitfrontglazing/threeaxles/openlongflatbed coherent. Sideboardribs/counts/roofmarkercasting/finechassis details allowedbasevehicle.",
+      "new_generation_allowed": false
+    },
+    "NG-TR1028": {
+      "accepted": true,
+      "target_actual_uuid": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "source_item_id": "0ab679cb-b32e-49ac-88f1-0ffeb909c7e3",
+      "source_media_id": "a942fbb2-ca97-5120-94ae-5eda62ed4c5e",
+      "source_original_sha256": "81df85c78f6de055b58d6a9c68293fcf176672c2f96266dc833242c29e748c6e",
+      "reason": "Bonneted205cab/splitwindscreen/twoaxles/dualrear/short highsideddump body coherent; finebedribs/lamps/underbody notexact miniaturecast.",
+      "new_generation_allowed": false
+    },
+    "NG-TR1046": {
+      "accepted": true,
+      "target_actual_uuid": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+      "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+      "source_original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+      "reason": "5312cab/roundlights/verticalgrille/splitwindscreen/twoaxles/open drop-side platform coherent; mirrors/casting andpaint differences allowedbasevehicle.",
+      "new_generation_allowed": false
+    }
+  },
+  "generation_calls": 0,
+  "production_mutations": 0
+}

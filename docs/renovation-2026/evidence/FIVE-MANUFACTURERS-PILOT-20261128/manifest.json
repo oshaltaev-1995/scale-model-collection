@@ -1,0 +1,378 @@
+{
+  "schema": "FIVE_MANUFACTURER_BOUNDED_TEXT_PACKET_V1",
+  "created_at_utc": "2026-11-28T20:23:09.912917+00:00",
+  "actual_summary": {
+    "status": "PASS_PUBLIC_SCOPE",
+    "baseline_sha256": "c80ac90596ed521c68ff5cf72d2ac18c07c56c9af79aff346e58a28e0a9e48f5",
+    "frozen_ledger_sha256": "567e3646ed4f4846705f73a4d33843418d89dda7ea525815a30cd89c70bfcfda",
+    "binding_sha256": "e2653a784963861aa137c0a4e5facf7911dd17fc196dc9d01f51056efe6aca52",
+    "verification_code_sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+    "started_at_utc": "2026-11-28T20:20:22.826281+00:00",
+    "completed_at_utc": "2026-11-28T20:22:45.150989+00:00",
+    "old_items_exact_RU_EN": true,
+    "old_primary_bindings_and_timestamps_exact": true,
+    "new_item_count": 265,
+    "new_primary_media_count": 13,
+    "unique_reused_native_originals": 9,
+    "total_current_items": 4028,
+    "final_primary_media_count": 1442,
+    "JSON_GET_count": 692,
+    "decoded_image_body_GET_count": 62,
+    "total_successful_GET_count": 754,
+    "Owner19_projection_hashes": [
+      "db6962a7ec1c40daafc08617117d1e55fe63c1e310de64140a7a9b4207ae504a",
+      "8cab1d8517d630f99c024db485d37b1908e032ec53cbd80657f55c36d6559e88",
+      "4bf14653aeec422cdc68790f96b5660d09fdcaa0d69171a2dcd4a135439193b9",
+      "2e0256d347c46dec63a806bc37b31ed0a25255d7eb6c371491c45a76f76597bf",
+      "8e4345d56e038c6cfcb1959ec735a0145e5b8839bb57e15ff1f87560887a3490"
+    ],
+    "local_native_identity_checks": [
+      {
+        "candidate_id": "COMP-0037",
+        "source_item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
+        "source_media_id": "d53889da-5798-5011-b699-617ca2a950d4",
+        "original_sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4",
+        "actual_owner_original_sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "companion-review/root-existing3-media-adoption.json",
+          "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+        }
+      },
+      {
+        "candidate_id": "COMP-0039",
+        "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+        "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+        "original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+        "actual_owner_original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "companion-review/root-existing3-media-adoption.json",
+          "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+        }
+      },
+      {
+        "candidate_id": "COMP-0038",
+        "source_item_id": "dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+        "source_media_id": "2c129bd8-231a-5888-8826-45b636ce0969",
+        "original_sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401",
+        "actual_owner_original_sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "companion-review/root-existing3-media-adoption.json",
+          "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+        }
+      },
+      {
+        "candidate_id": "SAR-0184",
+        "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+        "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+        "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "actual_owner_original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "sarlab-review/root-existing4-media-adoption.json",
+          "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+        }
+      },
+      {
+        "candidate_id": "SAR-0185",
+        "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+        "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+        "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "actual_owner_original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "sarlab-review/root-existing4-media-adoption.json",
+          "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+        }
+      },
+      {
+        "candidate_id": "SAR-0186",
+        "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+        "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+        "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "actual_owner_original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "sarlab-review/root-existing4-media-adoption.json",
+          "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+        }
+      },
+      {
+        "candidate_id": "SAR-0187",
+        "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+        "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+        "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "actual_owner_original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "sarlab-review/root-existing4-media-adoption.json",
+          "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+        }
+      },
+      {
+        "candidate_id": "FIN-paz672m",
+        "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+        "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+        "original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+        "actual_owner_original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "WEBP",
+        "explicit_original_WEBP_exception": true,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/finoko-extra-native-qualitycheck/finoko-existing2-root-decision-bound-media-adoption.json",
+          "sha256": "34bfe023f842b4dabcd034ff772a3c77c3d142a4c4b7a16e54974630513e3512"
+        }
+      },
+      {
+        "candidate_id": "FIN-paz672",
+        "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+        "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+        "original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+        "actual_owner_original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "WEBP",
+        "explicit_original_WEBP_exception": true,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/finoko-extra-native-qualitycheck/finoko-existing2-root-decision-bound-media-adoption.json",
+          "sha256": "34bfe023f842b4dabcd034ff772a3c77c3d142a4c4b7a16e54974630513e3512"
+        }
+      },
+      {
+        "candidate_id": "ELP-555",
+        "source_item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+        "source_media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5",
+        "original_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+        "actual_owner_original_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/elp555-native-recovery/ELP555-root-decision-bound-media-adoption.json",
+          "sha256": "aa9c0d81b326cb10a16cda824fe559fea9d6ef1641b969fcb896fd1f324da59c"
+        }
+      },
+      {
+        "candidate_id": "MCC020",
+        "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+        "source_media_id": "041d5c86-1062-5b22-99e0-656103660ae1",
+        "original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+        "actual_owner_original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+          "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+        }
+      },
+      {
+        "candidate_id": "MCC028",
+        "source_item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+        "source_media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+        "original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+        "actual_owner_original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+          "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+        }
+      },
+      {
+        "candidate_id": "MCC035",
+        "source_item_id": "d567247c-433b-4186-be88-4f995e2634e1",
+        "source_media_id": "3e49bb08-282c-5e2a-9464-aa4377ca20da",
+        "original_sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+        "actual_owner_original_sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "explicit_original_WEBP_exception": false,
+        "root_adoption_ref": {
+          "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+          "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+        }
+      }
+    ],
+    "sarlab_repaired_item_count": 125,
+    "sarlab_current_repair_adoption": {
+      "path": "sarlab-review/root125-repair-field-adoption.json",
+      "sha256": "1d590ca01de13a2fbbf1f6638400fb39c16452cd4f2d53dea24ca9c5333faec3"
+    },
+    "sarlab_readonly_legacy_canonical_retained": true,
+    "prior_expected_only_SarLab_Owner_claims_are_current_proof": false,
+    "original_SHA_evidence_scope": "PINNED_ACTUAL_OWNER_UI_AND_LITERAL_HISTORICAL_NATIVE_LINEAGE_NOT_ANONYMOUS_ORIGINAL_DOWNLOAD",
+    "target_rights_scope": "Root UI/user reuse authority plus literal historical own-native provenance; no invented fresh rights-checkbox readback field",
+    "public_field_scope": "Exact pinned public projections; descriptions/order/editorial/yearssource/canonicalname are Owner19-only, not exposed by anonymous itemDTO",
+    "atomic_database_snapshot_claim": false,
+    "new_generation_calls": 0,
+    "signed_urls_persisted": false,
+    "authentication_or_cookies_used": false,
+    "production_mutations": 0,
+    "actual_final_NET_sha256": "09ff5d7eb266711823cbff472d2ecb033330402f45928343b935e7c7c866a315",
+    "source_groups": 403,
+    "original_observations": 625,
+    "source_primary_anchors": 251,
+    "explicit_derived_executions": 14,
+    "source_support_rows": 4,
+    "source_HOLD": 148,
+    "actual_cards_by_dataset": {
+      "companion": 73,
+      "sarlab": 125,
+      "finoko": 22,
+      "elektropribor": 5,
+      "miniclassic": 40
+    },
+    "source_photo_metadata_card_count": 222,
+    "no_selected_photo_metadata_card_count": 43
+  },
+  "entries": [
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/.gitattributes",
+      "sha256": "db22faa221a6022bf82a2a950177ecc1005fb81cf72c4fde91a2dd4082edd945",
+      "bytes": 39
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/README.md",
+      "sha256": "adbc8dff77b41f75eff799ff975d0ba3037f5f31fc87dbe4ccd493db2bdfbf23",
+      "bytes": 983
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/accepted-fields265.json",
+      "sha256": "b8bf62dcb9d7410e712f9b2a19ab12caed8130eaedd5c0f00a79d9ca1c41fd62",
+      "bytes": 405907
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/accepted-native-source-proofs.json",
+      "sha256": "724c542a0d437ab050f8bb8a0e42dd6d492f74a60ea1d30362b5c5297cd8e928",
+      "bytes": 35473
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/actual-maker-logo-media-receipts.json",
+      "sha256": "16596a5e6f68706a1f22e4cb8d97c9516427a02dec781d0e3d5dc4a4cd49d169",
+      "bytes": 33903
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/card-factual-evidence265.json",
+      "sha256": "4ab3967411b296e8fddde3263cd57f90e346ba586b2cc3d35c628d38fec928fd",
+      "bytes": 538568
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/final-public-verification-summary.json",
+      "sha256": "f7a505cd42487a018f468890d5cef0baebf067b92d7ca81d51483dc6dab95a00",
+      "bytes": 12513
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/sarlab125-maker-repair-incident.json",
+      "sha256": "f0d627d3c2c3e3ea69965ba2595c66f30d77aecdd164379f12bdc60a094bbf20",
+      "bytes": 3872
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-HOLD148.csv",
+      "sha256": "6230e392e0627f8e6a99a9dd42e62ff5b9bbc76d32a3874bc34c84c1a658eeb5",
+      "bytes": 46816
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-and-runtime-input-hashes.json",
+      "sha256": "8a76cc2066d0336b6a33d6093149a25a1a03ae0f29a228b4c12e8ddd7f734193",
+      "bytes": 17263
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/companion.json",
+      "sha256": "3494f09180e74fadd8ca9feac961d0deb2bcc10f6d725ad2fad13ba732660ece",
+      "bytes": 9387
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/elektropribor.json",
+      "sha256": "1d0fb67b70ba73e2fce89428bc4709f660ef090c8791a227af03e13cfd61cf6f",
+      "bytes": 792
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/finoko.json",
+      "sha256": "6df7a95e99fd1ed2e5a6133466541c53f4a07da1f49636ae994c8611390bc346",
+      "bytes": 3168
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/miniclassic.json",
+      "sha256": "7c03efc1f6116609fc82508fd991b651e143c2a4c64dbe7e9ebf0e92f13be8d9",
+      "bytes": 4597
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/sarlab.json",
+      "sha256": "7f09faedca7852c2c571a3e1364018ea6cc4d2d03e68222ebdce3e6969ecaf65",
+      "bytes": 16259
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-to-card403.csv",
+      "sha256": "c6f8a2777c87b647b34b9d835102fdfb74bb1d2b494ed660eb14a941d862005a",
+      "bytes": 135233
+    },
+    {
+      "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/verification/verify-final-five.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-FIVE-MANUFACTURERS-PRODUCTION-IMPORT.md",
+      "sha256": "7a4430ebbac985b89b5fc0db98b083526377b11f32ffe36eaa9726adf5e6c6db",
+      "bytes": 4449
+    }
+  ],
+  "foreign_images_HTML_global_census_copied": false,
+  "new_generation_calls": 0
+}

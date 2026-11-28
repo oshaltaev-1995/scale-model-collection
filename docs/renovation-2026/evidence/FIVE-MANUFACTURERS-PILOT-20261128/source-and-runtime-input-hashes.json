@@ -1,0 +1,350 @@
+[
+  {
+    "path_label": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP018-v2.png",
+    "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP053-v2.png",
+    "sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/own-seeds-closed21-crosswalk-v1.json",
+    "sha256": "80c93bd0fcd003d604d88c5108cbc468548681c1f13bd54476408a22e534c698"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-09-v0-356b240807eb.png",
+    "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+    "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/21-master-v1.png",
+    "sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H221-editorial-v3.png",
+    "sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+    "sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H220-final-attempt1.png",
+    "sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2600-v1.png",
+    "sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2660-v2.png",
+    "sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89"
+  },
+  {
+    "path_label": "artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/special-ledger-after.json",
+    "sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/actual-public-logo-preflight-five.json",
+    "sha256": "e3a166375958c534a6075eba8fd1d1539257660b534f0e81f503159bf9c784d0"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/baseline-public-catalogue.json",
+    "sha256": "c80ac90596ed521c68ff5cf72d2ac18c07c56c9af79aff346e58a28e0a9e48f5"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/build-final-five-text-evidence-v4.py",
+    "sha256": "341145978770c7645599616609144eee0dec6aee29826b400d88a1ce61ebf3a2"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/additional-observed-executions-for-root.json",
+    "sha256": "68c0661febe46fcf04916209446ede7f31c2afef9ae5d71c30d6be2feedb71a3"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/additional14-exact-fields-and-photo-review.json",
+    "sha256": "af71820348915463a1603ffd9400a78ef20f519782659918865eb9fbffc2b928"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/curatorial-source-map-actual73/source89-plus14-actual-disposition.json",
+    "sha256": "06bb3b380c235ce915e8f650ad9de030e905d5036250732b99e7896f24084246"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/elp555-native-recovery/ELP555-root-decision-bound-media-adoption.json",
+    "sha256": "aa9c0d81b326cb10a16cda824fe559fea9d6ef1641b969fcb896fd1f324da59c"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/finoko-extra-native-qualitycheck/finoko-existing2-root-decision-bound-media-adoption.json",
+    "sha256": "34bfe023f842b4dabcd034ff772a3c77c3d142a4c4b7a16e54974630513e3512"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+    "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/publication-field-proposal-phase01-first12.json",
+    "sha256": "73e3da7630ae79114540c17a9f6f1e3514823c64821ff095b4ae42b9ca0c97d2"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/publication-field-proposal-phase02-remaining47-v2.json",
+    "sha256": "d31b4364329f9714ac5a98b39ea7a8ca0c9ba2a0667cd1f6a638554905518fca"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/root-existing3-media-adoption.json",
+    "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/root-phase01-first12-field-adoption.json",
+    "sha256": "123c558c9c9525ec92abd6e191cc80306c8459f121378c164ec9f39a6e877733"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/root-phase02-remaining47-field-adoption.json",
+    "sha256": "f4797529515b1dc5a82ee4a6ddb7236f610d49227bfc8213f8a59e418e10c7b4"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/root-phase03-additional14-field-adoption.json",
+    "sha256": "34e132858f7e033c1aaf3960e72b0fa2324bb5227a7f5b799c327df745b9f819"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/source89-finite-factual-review-v2.json",
+    "sha256": "280b0050f80fedd3bddc902f4e8f4756334132156055d20b1dbe2fd95d9c8b75"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+    "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/curatorial-source-map-actual5/source10-actual-disposition.json",
+    "sha256": "f7361e2207f60cb9d3a7ba40db4910ff6446aebdf763e7714db141d535e47f49"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/provided-source-captures/capture-index.json",
+    "sha256": "8a10a4e065985dcb0f88d84ab00634fe727852cf41df6d3aafd6046743da6f5f"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/publication-field-proposal5-unbound-normalized.json",
+    "sha256": "b1ff43e79ab42051ff0c09f55f49284b9727b09188e00491902ea998ef7e7089"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/root10-factual-and-field-proposal-v2.json",
+    "sha256": "4055afae74d416e7d86d969ef5c175ffdd7556c6313f2797920acc61ec678399"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/root5-field-adoption.json",
+    "sha256": "91e9688fb381747f396b43cb9e0914d791d9df7a6a2c827ec17377fcbd8d97a0"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/capture-index.json",
+    "sha256": "6a06202859ca2cb4ee835d4133a0740a492dfe57f01ef8531140b976bb5d0ea1"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-binding.json",
+    "sha256": "e2653a784963861aa137c0a4e5facf7911dd17fc196dc9d01f51056efe6aca52"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-five-curation-source-pins-DRAFT-v2.json",
+    "sha256": "b8a49d41d56031ea97d4fa60a4d333af626316a4fdb39f9700442fac36a91301"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/finoko-review/curatorial-source-map-actual22/source34-actual-disposition.json",
+    "sha256": "6c6d35837cf9516da1b742903b6cc1bbce89140e842b0bd84634ed28bd3b6e0b"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/finoko-review/publication-field-proposal22-unbound-v4.json",
+    "sha256": "dce46c088f301df9dc5e07292fe5a4a214e33ade3959da6521e06f28247a21fb"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/finoko-review/root22-field-adoption.json",
+    "sha256": "58d47df26a4ebeaeaa3d2bdc80e4f9c62e712cb0999b85771877b0951ea4f43f"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/finoko-review/source34-finite-factual-review-proposal-v2.json",
+    "sha256": "6e77ac987665c3cfb5c08562145f51243bad1fcad75d0d545fa921b5893a9547"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/companion/research-input/companion_candidates.jsonl",
+    "sha256": "0b278da44f2fdb99a47c5ab8178d81ca7e5ac8635a8bb5b9dc87e15d77b6f11c"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/companion/research-input/companion_observations.jsonl",
+    "sha256": "e58c0ee94b3e9208c724e0a4be8092c6b93d412aeb935ff98a499911f76681bb"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/elektropribor/research-input/models.jsonl",
+    "sha256": "0bf7583ef637231d004bdb4eacde9f648dd981534a9fa286a659cb7fa32e818f"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/elektropribor/research-input/observations.jsonl",
+    "sha256": "caf5f4bf7e0f2c097adddf1036c0d4a7d4fdbdd964e1589569b90170ad681bcc"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/finoko/research-input/models.jsonl",
+    "sha256": "7beb2298ced295160cd20d8108427c1bc22f2de7d453dad2a4c11c81d5cd7f50"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/finoko/research-input/observations.jsonl",
+    "sha256": "56a94eb6d444fe8722557ceddf95ab1dc303fa828bfe4c1cb3e66cbd80686fbe"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/five-dataset-local-intake-validation.json",
+    "sha256": "95dfa78bc99724a2e088eebf03649fb09c42a7000319a87969e89602f5851c10"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/intake-index.json",
+    "sha256": "3dd6e7527dd5c6a6968fd1865cd8dcca680c8d6d2571bcab561dabe7220015a4"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/miniclassic/research-input/MINICLASSIC_OMA_VERSTAS_RESEARCH_2026-11-28/miniclassic_candidates.jsonl",
+    "sha256": "43d5fc4db5988df5973c9039afacf2c929ebe394fae50f7b6653e3ce01a349d1"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/miniclassic/research-input/MINICLASSIC_OMA_VERSTAS_RESEARCH_2026-11-28/miniclassic_observations.jsonl",
+    "sha256": "525f59d50ad22d271b982457b5e6beca109caddfc0362bfef393d70c836ec123"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/sarlab/research-input/SARLAB_OMA_VERSTAS_RESEARCH_2026-11-28/sarlab_candidates.jsonl",
+    "sha256": "d6daccfcc7209a417aba220c8b2d39bb7893c1c73cd7741a74372d76c9cb04a9"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/intake/sarlab/research-input/SARLAB_OMA_VERSTAS_RESEARCH_2026-11-28/sarlab_observations.jsonl",
+    "sha256": "da0b85ff4565e384f9a454776b0de9a4890c676ece73a05d5dc838b4e0852a9e"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/ledger-final-frozen.json",
+    "sha256": "567e3646ed4f4846705f73a4d33843418d89dda7ea525815a30cd89c70bfcfda"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/miniclassic-review/curatorial-source-map-actual40/source53-actual-disposition.json",
+    "sha256": "cb98154a0a87b16d67312de10774960384447d52c16d9c0df6a7e08ee75c93fd"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/miniclassic-review/publication-field-proposal40-unbound-v4.json",
+    "sha256": "51b51c0de53be85f52a0a8e98da675e42647e70577f09e7e4e731dcdb538ee0d"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/miniclassic-review/root40-field-adoption.json",
+    "sha256": "4f8a2a41e7638ca22a454eb0018e7097d8d9b2ed2ed497577a113a615e021981"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/miniclassic-review/source53-finite-factual-review-proposal.json",
+    "sha256": "eb2834421e4317a82782b1e70e90337deaaf321a179c1ee66136746f0a7abe1e"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-actual/companion-owner19-actual.json",
+    "sha256": "ce40142f75b5c7e456668b855485d59f3cb511a579cfd98a79523fab8ca0ecab"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-actual/elektropribor-owner19-actual.json",
+    "sha256": "6d941b96e56f4f0dd012d60bf79e8069dc2a335d352bca611fc05abd1bf8c78f"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-actual/finoko-owner19-actual.json",
+    "sha256": "2e16cf59428a5f0e5aecb8b5e1bd08b4e30689d8a77e813df81010c9e93c6ce8"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-actual/miniclassic-owner19-actual.json",
+    "sha256": "0381432dbe3441d9ac09a6d002fb0228dacad87fdf15d97eb12c1398f1996750"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-actual/sarlab-owner19-actual.json",
+    "sha256": "2f76ef61604c338b83fe8647aa6b2bbdacf79540633391ea3c6288cabfd17087"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-browser-readonly-helper.js",
+    "sha256": "3d585d896a7fcf03c3831935cde2536f059bb891ccdb892c95bbddfa4abe12e1"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/owner19-expected-all-five.json",
+    "sha256": "060e3245894c8c1a1da83065b814ec099e655787e9c0618ede0033e7c47599a1"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/persist-actual-owner19-readbacks.py",
+    "sha256": "31fd78a79181063af6df82bf0dbc97746afe2fdc534bf39f1f91a6f4cfa89417"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/root-five-logo-visual-acceptance.json",
+    "sha256": "b9fc405f2f209bbf561595b086c114869ca8e4b21b1d310228cff52affc59953"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/root-manufacturer-field-plan.json",
+    "sha256": "20cb452981301ed5768b5d27adbdaf4c14a3216b4c56191709fcebcfa229d1bc"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/root-work-contract.json",
+    "sha256": "26e21cf75d2c35c8a596212bb0c9c60ad63bf1515e2038e0546edb06c7f86bf6"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/curatorial-source-map-actual125/source217-actual-disposition.json",
+    "sha256": "b8e1c0df52a0017c8f53ac09a483ee52d3299d03345a8aebb5fca4e126bf5b03"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/curatorial-source-map-repaired125-v2/source217-actual-disposition.json",
+    "sha256": "23266137cd06738763c6f7f56d4a0c5729e85c16cafa5525521eaee37cbc0331"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/publication-field-proposal125-v3.json",
+    "sha256": "4cbc1841a20d2a8d686521811246516854b4bdafd66c2baff775fe2787b08aaa"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/repair125-actual-public-ru-en-checkpoint.json",
+    "sha256": "cd30d88acd53f98ab87cef5655a301c31e27ef1caea7e18f11e3037c42c1ae9c"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/root-existing4-media-adoption.json",
+    "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/root125-repair-field-adoption.json",
+    "sha256": "1d590ca01de13a2fbbf1f6638400fb39c16452cd4f2d53dea24ca9c5333faec3"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/sarlab-review/source217-reconciliation-and-field-proposal-v2.json",
+    "sha256": "f1db679bd4a02e19de548eed8498f2f35d23331ce34cb84511ed6cba261ddfd9"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/компаньон.png",
+    "sha256": "cd026176aff391e17bd9da0278725545e3b10565a5986412f9bf758c7de7c7b1"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/миниклассик.png",
+    "sha256": "71395d4fcbb39d35a3f295f5a25998edd5dab29c80e69a80316b7eb59974f914"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/сарлаб.png",
+    "sha256": "348fe89c189b57f6106c954723d752c20e2ba9fba4a6e424cfa35d6b14aa618c"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/финоко.png",
+    "sha256": "d23d296fba282de716ac381c5f9de1ec52980bd9bd90ea6dac1b1ec3809a3b62"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/электроприбор.png",
+    "sha256": "a770ed2d048858939fbe2b70c83974376492b35d737b2c803a54506aff1219ac"
+  },
+  {
+    "path_label": "EXTERNAL_OWNED_INPUT/1.webp",
+    "sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+    "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-binding.json",
+    "sha256": "e2653a784963861aa137c0a4e5facf7911dd17fc196dc9d01f51056efe6aca52"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/final-public-verification-actual.json",
+    "sha256": "09ff5d7eb266711823cbff472d2ecb033330402f45928343b935e7c7c866a315"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/ledger-final-frozen.json",
+    "sha256": "567e3646ed4f4846705f73a4d33843418d89dda7ea525815a30cd89c70bfcfda"
+  },
+  {
+    "path_label": "work/five-new-datasets-20261128/production-mutation-ledger.json",
+    "sha256": "9e54047350cd6e8cbc2995a70a2dac53650e3b9326049d7fee954b99082a8d41"
+  }
+]

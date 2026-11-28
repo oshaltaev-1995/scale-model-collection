@@ -1,0 +1,771 @@
+[
+  {
+    "candidate_id": "COMP-0037",
+    "actual_item_id": "fa255b18-7853-4b5d-a099-041d8dfaac2d",
+    "actual_media_id": "639a2ce0-a14d-514d-8dd0-e8fa9a6a2ce0",
+    "source_item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
+    "source_media_id": "d53889da-5798-5011-b699-617ca2a950d4",
+    "original_sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4",
+    "original_native_path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/21-master-v1.png",
+    "canonical_native": {
+      "sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4",
+      "byte_size": 952110,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "root_accepted_envelope": {
+      "path": "companion-review/root-existing3-media-adoption.json",
+      "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+    },
+    "root_visual_scope": "Each of3nativePNG and actualtargetfactualphoto individually FULL viewed; samecab/front/2axles/openlowplatform, ordinarycolourwaiver. No promise exactminiaturecasting/trim. No foreignimageupload or transforms.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "proof_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "pointer": "EXTERNAL_OWNED_INPUT/publication",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "selected_literal_fields": {
+          "item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:23:54.602224+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "21",
+          "quick_status": "published",
+          "master_sha256": "e8675aca8e39ab69c92b31aaf16f11c318679e5c3ad6e4af12fa092d7e38b0b4",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "d53889da-5798-5011-b699-617ca2a950d4"
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "COMP-0038",
+    "actual_item_id": "fe15acfd-c15b-45d8-bbc4-afd3b5900ecb",
+    "actual_media_id": "b06b99d9-f4e0-5e78-b1a0-4596c5363b29",
+    "source_item_id": "dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+    "source_media_id": "2c129bd8-231a-5888-8826-45b636ce0969",
+    "original_sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401",
+    "original_native_path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP053-v2.png",
+    "canonical_native": {
+      "sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401",
+      "byte_size": 1346258,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "root_accepted_envelope": {
+      "path": "companion-review/root-existing3-media-adoption.json",
+      "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+    },
+    "root_visual_scope": "Each of3nativePNG and actualtargetfactualphoto individually FULL viewed; samecab/front/2axles/openlowplatform, ordinarycolourwaiver. No promise exactminiaturecasting/trim. No foreignimageupload or transforms.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "2c129bd8-231a-5888-8826-45b636ce0969",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "f5c5bb085782d55c68dd4156f4e7fbd1fe5bd193cfa59599cae21ee79576e401",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "dae6df5c-6fbc-47f7-8081-b9dc98d6ca7d",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "COMP-0039",
+    "actual_item_id": "9242efa9-f64e-4372-a4d4-5388a50123df",
+    "actual_media_id": "f6895bac-37ab-59f1-98ca-a775f5b3713a",
+    "source_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+    "source_media_id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+    "original_sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+    "original_native_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2600-v1.png",
+    "canonical_native": {
+      "sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+      "byte_size": 1610427,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true
+    },
+    "root_accepted_envelope": {
+      "path": "companion-review/root-existing3-media-adoption.json",
+      "sha256": "8a67953247692887456850978ef1e4127ab814a5b67cdb9aa64afff2da6688e5"
+    },
+    "root_visual_scope": "Each of3nativePNG and actualtargetfactualphoto individually FULL viewed; samecab/front/2axles/openlowplatform, ordinarycolourwaiver. No promise exactminiaturecasting/trim. No foreignimageupload or transforms.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/own-seeds-closed21-crosswalk-v1.json",
+        "proof_file_sha256": "80c93bd0fcd003d604d88c5108cbc468548681c1f13bd54476408a22e534c698",
+        "pointer": "EXTERNAL_OWNED_INPUT/media",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "d2d70e0f-89ee-5409-b67b-8ff03676a972",
+          "catalogue_item_id": "6d0399df-b888-42a7-a5f9-85e7cdf26ab2",
+          "sha256": "57ded3bacc0354a7f1d584173fed55595504b541e9f7a4df5cc6e47f750de404",
+          "rights_basis": "generated",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "hidden_at": null,
+          "withdrawn_at": null,
+          "objects_deleted_at": null,
+          "original_registered": true,
+          "width": 1536,
+          "height": 1024
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "ELP-555",
+    "actual_item_id": "bb47229a-d393-4e91-8f56-0e1e5076ec12",
+    "actual_media_id": "764948df-75d5-5993-91af-ee1b8eb04119",
+    "source_item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+    "source_media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5",
+    "original_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+    "original_native_path": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-09-v0-356b240807eb.png",
+    "canonical_native": {
+      "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+      "byte_size": 818873,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/elp555-native-recovery/ELP555-root-decision-bound-media-adoption.json",
+      "sha256": "aa9c0d81b326cb10a16cda824fe559fea9d6ef1641b969fcb896fd1f324da59c"
+    },
+    "root_visual_scope": "Root explicitly FULL viewed actualElectropriborModelLuxboxed555photo and nativeissue09v0PNG6fbffe, and acceptedgenericbasevehicle sameZIL130cab/twoaxles/shortroundedtubdumpbody/upperfrontbulkhead. Ordinarypaint waived, exactminiaturecasting/hiddenfrontorunderbody notpromised. This file records explicitrootdecision, not thisagentupload.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+        "proof_file_sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+        "pointer": "EXTERNAL_OWNED_INPUT/publication",
+        "proof_kind": "HISTORICAL_GUARDED_FACTORY_PUBLISHED_EVENT_MASTER_SHA_TO_CURRENT_MEDIA_UUID",
+        "selected_literal_fields": {
+          "item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+          "series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "event_type": "published",
+          "verified_at": "2026-11-16T22:16:06.371208+00:00",
+          "current_step": "completed",
+          "event_number": 1,
+          "issue_number": "9",
+          "quick_status": "published",
+          "master_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+          "processing_status": "approved",
+          "prototype_granularity": "exact_modification",
+          "published_event_media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5"
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "FIN-paz672",
+    "actual_item_id": "691760b6-bf9a-40c8-9eef-466a9d3237c4",
+    "actual_media_id": "89179a17-e1d7-5b82-a97f-417e3dcce5f3",
+    "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+    "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+    "original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+    "original_native_path": "EXTERNAL_OWNED_INPUT/1.webp",
+    "canonical_native": {
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 996130,
+      "sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1"
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/finoko-extra-native-qualitycheck/finoko-existing2-root-decision-bound-media-adoption.json",
+      "sha256": "34bfe023f842b4dabcd034ff772a3c77c3d142a4c4b7a16e54974630513e3512"
+    },
+    "root_visual_scope": "Root explicitly FULL viewed both Finoko PAZ672M/PAZ672 actual target photos and the genuine918576 own original, and accepted both as the same broad672family body/front/door/window/roof topology; ordinary colour waived. Exact672 versus672M marker/trim/hiddenengine and exact miniature casting not promised. This envelope records explicit root instructions, not an independent author upload/acceptance.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/special-ledger-after.json",
+        "proof_file_sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8",
+        "pointer": "EXTERNAL_OWNED_INPUT/19",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "source_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+          "file_size": 996130,
+          "file_format": "WEBP",
+          "mime_type": "image/webp",
+          "raster_contract": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 4.9,
+            "border_p95_delta": 6,
+            "corner_patch_spread": 0.85,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              232,
+              1320,
+              808
+            ],
+            "subject_width_ratio": 0.7083,
+            "subject_height_ratio": 0.5625,
+            "margins": [
+              0.151,
+              0.2266,
+              0.1406,
+              0.2109
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "technical_raster_ok": true,
+          "item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+          "issue_number": "1",
+          "series_id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+          "display_name": "ПАЗ-672M",
+          "display_name_ru": null,
+          "prototype_model": null,
+          "colour_name": null,
+          "aliases": [],
+          "public_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+          "item_updated_at": "2026-10-25T11:32:15.455031Z",
+          "list_derivative": {
+            "media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+            "sha256": "09b52fc000a764103f144c8fa78f5ef3555fb7980c0bab45eeb344be07a46378",
+            "bytes": 35706,
+            "size": [
+              960,
+              640
+            ],
+            "mime": "image/webp"
+          },
+          "detail_derivative": {
+            "media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+            "sha256": "7aada958fc3c6c1e76b5ea87c994f603e6fe1a89b0719d32dbd55581470b6b48",
+            "bytes": 76468,
+            "size": [
+              1536,
+              1024
+            ],
+            "mime": "image/webp"
+          },
+          "reference_name_ru": "ПАЗ-672М",
+          "reference_name_en": "PAZ-672M",
+          "reference_colour": "охра/оранжевый",
+          "reference_evidence_status": "source_found",
+          "series_key": "specials",
+          "series_name_ru": "Автолегенды СССР. Спецвыпуски",
+          "owner_match_basis": "explicitly approved prepared image numbered within the exact series folder",
+          "planned_action": "replace"
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "FIN-paz672m",
+    "actual_item_id": "03a970a3-1b1a-43f1-aa46-079de0313856",
+    "actual_media_id": "cd504f08-367d-5224-a8ac-c87449fbbe6c",
+    "source_item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+    "source_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+    "original_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+    "original_native_path": "EXTERNAL_OWNED_INPUT/1.webp",
+    "canonical_native": {
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 996130,
+      "sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1"
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/finoko-extra-native-qualitycheck/finoko-existing2-root-decision-bound-media-adoption.json",
+      "sha256": "34bfe023f842b4dabcd034ff772a3c77c3d142a4c4b7a16e54974630513e3512"
+    },
+    "root_visual_scope": "Root explicitly FULL viewed both Finoko PAZ672M/PAZ672 actual target photos and the genuine918576 own original, and accepted both as the same broad672family body/front/door/window/roof topology; ordinary colour waived. Exact672 versus672M marker/trim/hiddenengine and exact miniature casting not promised. This envelope records explicit root instructions, not an independent author upload/acceptance.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/special-ledger-after.json",
+        "proof_file_sha256": "d7cd13698c938843abbd2a4dd56fa400624792836ee5048e3dedd5ed6e19b7b8",
+        "pointer": "EXTERNAL_OWNED_INPUT/19",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "source_sha256": "918576c53d95093f6a73e3ab5cfad3230310bd712636e0569f852e765d6aa0b1",
+          "file_size": 996130,
+          "file_format": "WEBP",
+          "mime_type": "image/webp",
+          "raster_contract": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 4.9,
+            "border_p95_delta": 6,
+            "corner_patch_spread": 0.85,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              232,
+              1320,
+              808
+            ],
+            "subject_width_ratio": 0.7083,
+            "subject_height_ratio": 0.5625,
+            "margins": [
+              0.151,
+              0.2266,
+              0.1406,
+              0.2109
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "technical_raster_ok": true,
+          "item_id": "4b1d1de8-debc-4a69-8749-f820975648cf",
+          "issue_number": "1",
+          "series_id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+          "display_name": "ПАЗ-672M",
+          "display_name_ru": null,
+          "prototype_model": null,
+          "colour_name": null,
+          "aliases": [],
+          "public_media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+          "item_updated_at": "2026-10-25T11:32:15.455031Z",
+          "list_derivative": {
+            "media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+            "sha256": "09b52fc000a764103f144c8fa78f5ef3555fb7980c0bab45eeb344be07a46378",
+            "bytes": 35706,
+            "size": [
+              960,
+              640
+            ],
+            "mime": "image/webp"
+          },
+          "detail_derivative": {
+            "media_id": "c03621f3-f86a-5998-86fa-6e77e7590560",
+            "sha256": "7aada958fc3c6c1e76b5ea87c994f603e6fe1a89b0719d32dbd55581470b6b48",
+            "bytes": 76468,
+            "size": [
+              1536,
+              1024
+            ],
+            "mime": "image/webp"
+          },
+          "reference_name_ru": "ПАЗ-672М",
+          "reference_name_en": "PAZ-672M",
+          "reference_colour": "охра/оранжевый",
+          "reference_evidence_status": "source_found",
+          "series_key": "specials",
+          "series_name_ru": "Автолегенды СССР. Спецвыпуски",
+          "owner_match_basis": "explicitly approved prepared image numbered within the exact series folder",
+          "planned_action": "replace"
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "MCC020",
+    "actual_item_id": "b99af08e-3d93-40b8-8c5f-1b713ffc6e80",
+    "actual_media_id": "53ac9f5b-ed24-57d9-b4c9-0a6a5865fd9a",
+    "source_item_id": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+    "source_media_id": "041d5c86-1062-5b22-99e0-656103660ae1",
+    "original_sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+    "original_native_path": "artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/wave2/masters/NAP-H2660-v2.png",
+    "canonical_native": {
+      "sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true,
+      "byte_size": 1516779
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+      "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+    },
+    "root_visual_scope": "Exactly MCC020/MCC028/MCC035 accepted by ROOT after actual FULL source/native comparison as generic BASE_VEHICLE, ordinary-colour waiver only. Specific per-target limits are retained. No exact miniature/casting or hidden-mechanism promise.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "041d5c86-1062-5b22-99e0-656103660ae1",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "663aa16303545dc6bb038cf40e1b125f7059a6b3ad94e1a47a36732167a41d89",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "e91ba9c6-3b3a-4140-9256-2611ea0dcf07",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "MCC028",
+    "actual_item_id": "7c858583-73f8-4985-b575-abb3ba6b28fd",
+    "actual_media_id": "c6700b5c-ab04-5f8e-935a-e43316577552",
+    "source_item_id": "d4318a74-78dc-4051-918b-94df86647ded",
+    "source_media_id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+    "original_sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+    "original_native_path": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/research-sources19/prepared/NAP-H220-final-attempt1.png",
+    "canonical_native": {
+      "sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true,
+      "byte_size": 1472016
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+      "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+    },
+    "root_visual_scope": "Exactly MCC020/MCC028/MCC035 accepted by ROOT after actual FULL source/native comparison as generic BASE_VEHICLE, ordinary-colour waiver only. Specific per-target limits are retained. No exact miniature/casting or hidden-mechanism promise.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "220693bd-98bf-5a76-84bd-a9bf30c063fa",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "121f5b371c7ee44afbd1aecd3a49f21486362b39156b962750ad98900ee0fa3c",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "d4318a74-78dc-4051-918b-94df86647ded",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "MCC035",
+    "actual_item_id": "0ccebd5d-b7c8-495b-93ee-cd4ba6ce0008",
+    "actual_media_id": "219e1404-4226-597e-8645-ec855b47fb85",
+    "source_item_id": "d567247c-433b-4186-be88-4f995e2634e1",
+    "source_media_id": "3e49bb08-282c-5e2a-9464-aa4377ca20da",
+    "original_sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+    "original_native_path": "artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/next50/masters/NAP-H221-editorial-v3.png",
+    "canonical_native": {
+      "sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true,
+      "byte_size": 1603378
+    },
+    "root_accepted_envelope": {
+      "path": "work/five-new-datasets-20261128/companion-review/miniclassic-extra-native-qualitycheck/mini3-root-decision-bound-media-adoption.json",
+      "sha256": "571ac48c4016f9123b2dc943139243e2449ba403b4286dc08dd5d76054083701"
+    },
+    "root_visual_scope": "Exactly MCC020/MCC028/MCC035 accepted by ROOT after actual FULL source/native comparison as generic BASE_VEHICLE, ordinary-colour waiver only. Specific per-target limits are retained. No exact miniature/casting or hidden-mechanism promise.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "3e49bb08-282c-5e2a-9464-aa4377ca20da",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "489fc73a3fbcd5635cbdb1a62a35e1a4b34b6012780f5a30197ade6c1d327962",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "d567247c-433b-4186-be88-4f995e2634e1",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "SAR-0184",
+    "actual_item_id": "80e23e6d-9808-4896-8142-dbc9b09af61b",
+    "actual_media_id": "dad94557-4ec3-5a63-8993-ea2c6049416c",
+    "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+    "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+    "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+    "original_native_path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP018-v2.png",
+    "canonical_native": {
+      "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+      "bytes": 1793006,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    "root_accepted_envelope": {
+      "path": "sarlab-review/root-existing4-media-adoption.json",
+      "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+    },
+    "root_visual_scope": "Root individually FULL viewed preferrednative1536PNG and frontthreequarteractualphoto for each4target. Delegated rearFULL captures retained. GAZAA twoaxles woodcab and coveredordinaryflatbed matchbase. SarLab canopy crown flatter/rearopening notsame tailoring; baserepresentation not exactcasting, colour/weatheringwaiver. No foreignpixels used.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "SAR-0185",
+    "actual_item_id": "8a118e85-9625-43dc-9df6-874852d8f2c2",
+    "actual_media_id": "f8b5dd92-fda3-51ca-bfd6-644c0c9ccbd6",
+    "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+    "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+    "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+    "original_native_path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP018-v2.png",
+    "canonical_native": {
+      "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+      "bytes": 1793006,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    "root_accepted_envelope": {
+      "path": "sarlab-review/root-existing4-media-adoption.json",
+      "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+    },
+    "root_visual_scope": "Root individually FULL viewed preferrednative1536PNG and frontthreequarteractualphoto for each4target. Delegated rearFULL captures retained. GAZAA twoaxles woodcab and coveredordinaryflatbed matchbase. SarLab canopy crown flatter/rearopening notsame tailoring; baserepresentation not exactcasting, colour/weatheringwaiver. No foreignpixels used.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "SAR-0186",
+    "actual_item_id": "250e4f77-ac19-4fdd-aaa0-ab2a0ad15f65",
+    "actual_media_id": "c9d10a2b-156b-541f-94a5-a9b3b66423b8",
+    "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+    "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+    "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+    "original_native_path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP018-v2.png",
+    "canonical_native": {
+      "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+      "bytes": 1793006,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    "root_accepted_envelope": {
+      "path": "sarlab-review/root-existing4-media-adoption.json",
+      "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+    },
+    "root_visual_scope": "Root individually FULL viewed preferrednative1536PNG and frontthreequarteractualphoto for each4target. Delegated rearFULL captures retained. GAZAA twoaxles woodcab and coveredordinaryflatbed matchbase. SarLab canopy crown flatter/rearopening notsame tailoring; baserepresentation not exactcasting, colour/weatheringwaiver. No foreignpixels used.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  },
+  {
+    "candidate_id": "SAR-0187",
+    "actual_item_id": "22a1f527-f9a3-4c1b-b778-6a725d8a243c",
+    "actual_media_id": "15113d0b-85fb-54bf-abc4-0f9218d39bf8",
+    "source_item_id": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+    "source_media_id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+    "original_sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+    "original_native_path": "artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/masters/NAP-GAP018-v2.png",
+    "canonical_native": {
+      "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+      "bytes": 1793006,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "no_EXIF": true,
+      "no_XMP": true
+    },
+    "root_accepted_envelope": {
+      "path": "sarlab-review/root-existing4-media-adoption.json",
+      "sha256": "91df60492f3728cc6b560dfcd3082ff15f5550daa442416319d14df0cb380792"
+    },
+    "root_visual_scope": "Root individually FULL viewed preferrednative1536PNG and frontthreequarteractualphoto for each4target. Delegated rearFULL captures retained. GAZAA twoaxles woodcab and coveredordinaryflatbed matchbase. SarLab canopy crown flatter/rearopening notsame tailoring; baserepresentation not exactcasting, colour/weatheringwaiver. No foreignpixels used.",
+    "historical_literal_proofs": [
+      {
+        "proof_file": "artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+        "proof_file_sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+        "pointer": "EXTERNAL_OWNED_INPUT/0",
+        "proof_kind": null,
+        "selected_literal_fields": {
+          "id": "577693ac-e2e9-5c70-83b4-1644ff7de4b1",
+          "width": 1536,
+          "height": 1024,
+          "sha256": "9d2f1896318d39dbdc089bacf9124a69297ee164144a328063e526048a9b3b8a",
+          "hidden_at": null,
+          "content_kind": "prototype_illustration",
+          "rights_basis": "generated",
+          "withdrawn_at": null,
+          "original_target": "bbc1e720-cc28-4515-94c1-51a6dc678a77",
+          "rights_confirmed": true,
+          "processing_status": "approved",
+          "objects_deleted_at": null,
+          "original_registered": true
+        },
+        "selection_not_entire_literal_object": true
+      }
+    ]
+  }
+]

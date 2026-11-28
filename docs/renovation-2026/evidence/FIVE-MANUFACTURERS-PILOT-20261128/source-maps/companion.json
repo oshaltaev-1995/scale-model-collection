@@ -1,0 +1,375 @@
+{
+  "source_to_cards": {
+    "COMP-0001": [
+      "COMP-0001",
+      "COMP-0001-EARLY"
+    ],
+    "COMP-0002": [
+      "COMP-0002"
+    ],
+    "COMP-0003": [
+      "COMP-0003",
+      "COMP-0003-COMPANION-BLUE",
+      "COMP-0003-COMPANION-RED",
+      "COMP-0003-AUTOKUBAN",
+      "COMP-0003-AGS"
+    ],
+    "COMP-0004": [
+      "COMP-0004"
+    ],
+    "COMP-0005": [
+      "COMP-0005"
+    ],
+    "COMP-0006": [
+      "COMP-0006"
+    ],
+    "COMP-0007": [
+      "COMP-0007"
+    ],
+    "COMP-0008": [
+      "COMP-0008"
+    ],
+    "COMP-0009": [
+      "COMP-0009"
+    ],
+    "COMP-0010": [
+      "COMP-0010",
+      "COMP-0010-FIRE01"
+    ],
+    "COMP-0011": [
+      "COMP-0011"
+    ],
+    "COMP-0012": [],
+    "COMP-0013": [
+      "COMP-0013"
+    ],
+    "COMP-0014": [
+      "COMP-0014"
+    ],
+    "COMP-0015": [],
+    "COMP-0016": [],
+    "COMP-0017": [
+      "COMP-0017"
+    ],
+    "COMP-0018": [
+      "COMP-0018"
+    ],
+    "COMP-0019": [],
+    "COMP-0020": [],
+    "COMP-0021": [
+      "COMP-0021"
+    ],
+    "COMP-0022": [
+      "COMP-0022",
+      "COMP-0022-LOADER-HAMMER"
+    ],
+    "COMP-0023": [
+      "COMP-0023"
+    ],
+    "COMP-0024": [],
+    "COMP-0025": [],
+    "COMP-0026": [],
+    "COMP-0027": [
+      "COMP-0027"
+    ],
+    "COMP-0028": [
+      "COMP-0028",
+      "COMP-0028-CAMOUFLAGE"
+    ],
+    "COMP-0029": [
+      "COMP-0029"
+    ],
+    "COMP-0030": [],
+    "COMP-0031": [
+      "COMP-0031",
+      "COMP-0031-YELLOW",
+      "COMP-0031-FIRE"
+    ],
+    "COMP-0032": [],
+    "COMP-0033": [],
+    "COMP-0034": [
+      "COMP-0034",
+      "COMP-0034-CLOSED-RED"
+    ],
+    "COMP-0035": [],
+    "COMP-0036": [
+      "COMP-0036"
+    ],
+    "COMP-0037": [
+      "COMP-0037"
+    ],
+    "COMP-0038": [
+      "COMP-0038"
+    ],
+    "COMP-0039": [
+      "COMP-0039"
+    ],
+    "COMP-0040": [
+      "COMP-0040"
+    ],
+    "COMP-0041": [],
+    "COMP-0042": [],
+    "COMP-0043": [
+      "COMP-0043"
+    ],
+    "COMP-0044": [],
+    "COMP-0045": [
+      "COMP-0045"
+    ],
+    "COMP-0046": [],
+    "COMP-0047": [
+      "COMP-0047",
+      "COMP-0047-TANKER"
+    ],
+    "COMP-0048": [
+      "COMP-0048"
+    ],
+    "COMP-0049": [
+      "COMP-0049"
+    ],
+    "COMP-0050": [
+      "COMP-0050"
+    ],
+    "COMP-0051": [],
+    "COMP-0052": [
+      "COMP-0052"
+    ],
+    "COMP-0053": [],
+    "COMP-0054": [],
+    "COMP-0055": [],
+    "COMP-0056": [
+      "COMP-0056"
+    ],
+    "COMP-0057": [],
+    "COMP-0058": [
+      "COMP-0058"
+    ],
+    "COMP-0059": [
+      "COMP-0059"
+    ],
+    "COMP-0060": [
+      "COMP-0060"
+    ],
+    "COMP-0061": [
+      "COMP-0061",
+      "COMP-0061-GAZ53-REEFER"
+    ],
+    "COMP-0062": [
+      "COMP-0062"
+    ],
+    "COMP-0063": [],
+    "COMP-0064": [
+      "COMP-0064"
+    ],
+    "COMP-0065": [
+      "COMP-0065"
+    ],
+    "COMP-0066": [
+      "COMP-0066"
+    ],
+    "COMP-0067": [
+      "COMP-0067"
+    ],
+    "COMP-0068": [
+      "COMP-0068",
+      "COMP-0068-KHAKI"
+    ],
+    "COMP-0069": [],
+    "COMP-0070": [],
+    "COMP-0071": [
+      "COMP-0071"
+    ],
+    "COMP-0072": [
+      "COMP-0072"
+    ],
+    "COMP-0073": [
+      "COMP-0073"
+    ],
+    "COMP-0074": [
+      "COMP-0074"
+    ],
+    "COMP-0075": [],
+    "COMP-0076": [],
+    "COMP-0077": [],
+    "COMP-0078": [
+      "COMP-0078"
+    ],
+    "COMP-0079": [],
+    "COMP-0080": [
+      "COMP-0080"
+    ],
+    "COMP-0081": [
+      "COMP-0081"
+    ],
+    "COMP-0082": [
+      "COMP-0082"
+    ],
+    "COMP-0083": [
+      "COMP-0083"
+    ],
+    "COMP-0084": [
+      "COMP-0084"
+    ],
+    "COMP-0085": [],
+    "COMP-0086": [
+      "COMP-0086"
+    ],
+    "COMP-0087": [
+      "COMP-0087"
+    ],
+    "COMP-0088": [],
+    "COMP-0089": [
+      "COMP-0089"
+    ]
+  },
+  "approved_candidate_ids": [
+    "COMP-0001",
+    "COMP-0001-EARLY",
+    "COMP-0002",
+    "COMP-0003",
+    "COMP-0003-AGS",
+    "COMP-0003-AUTOKUBAN",
+    "COMP-0003-COMPANION-BLUE",
+    "COMP-0003-COMPANION-RED",
+    "COMP-0004",
+    "COMP-0005",
+    "COMP-0006",
+    "COMP-0007",
+    "COMP-0008",
+    "COMP-0009",
+    "COMP-0010",
+    "COMP-0010-FIRE01",
+    "COMP-0011",
+    "COMP-0013",
+    "COMP-0014",
+    "COMP-0017",
+    "COMP-0018",
+    "COMP-0021",
+    "COMP-0022",
+    "COMP-0022-LOADER-HAMMER",
+    "COMP-0023",
+    "COMP-0027",
+    "COMP-0028",
+    "COMP-0028-CAMOUFLAGE",
+    "COMP-0029",
+    "COMP-0031",
+    "COMP-0031-FIRE",
+    "COMP-0031-YELLOW",
+    "COMP-0034",
+    "COMP-0034-CLOSED-RED",
+    "COMP-0036",
+    "COMP-0037",
+    "COMP-0038",
+    "COMP-0039",
+    "COMP-0040",
+    "COMP-0043",
+    "COMP-0045",
+    "COMP-0047",
+    "COMP-0047-TANKER",
+    "COMP-0048",
+    "COMP-0049",
+    "COMP-0050",
+    "COMP-0052",
+    "COMP-0056",
+    "COMP-0058",
+    "COMP-0059",
+    "COMP-0060",
+    "COMP-0061",
+    "COMP-0061-GAZ53-REEFER",
+    "COMP-0062",
+    "COMP-0064",
+    "COMP-0065",
+    "COMP-0066",
+    "COMP-0067",
+    "COMP-0068",
+    "COMP-0068-KHAKI",
+    "COMP-0071",
+    "COMP-0072",
+    "COMP-0073",
+    "COMP-0074",
+    "COMP-0078",
+    "COMP-0080",
+    "COMP-0081",
+    "COMP-0082",
+    "COMP-0083",
+    "COMP-0084",
+    "COMP-0086",
+    "COMP-0087",
+    "COMP-0089"
+  ],
+  "actual_UUID_by_candidate_id": {
+    "COMP-0001": "b94a0259-938b-4066-bcee-f9e04cf034cb",
+    "COMP-0001-EARLY": "e17492b7-b755-47d3-85a7-d663fbf941f6",
+    "COMP-0002": "e11d56ee-41a9-4340-99bf-6aa503a74ed0",
+    "COMP-0003": "154730fe-42ab-45b5-a5df-9aff36274452",
+    "COMP-0003-AGS": "30167fb2-6dce-475b-a6a9-b10438fde951",
+    "COMP-0003-AUTOKUBAN": "59f8e39e-c3f0-4168-8579-c74e2f522a90",
+    "COMP-0003-COMPANION-BLUE": "8c489007-2d14-46cb-af96-00abf5a127c4",
+    "COMP-0003-COMPANION-RED": "f36b1d62-6771-4e64-9033-ce86ab4e43c3",
+    "COMP-0004": "386851f1-8d01-4cef-8d12-7dbe7a6aef9b",
+    "COMP-0005": "fe1d4a6c-64f1-4bb5-83f5-5608f446d1f2",
+    "COMP-0006": "b5e288ff-b2f2-4029-a95c-6033381dadc5",
+    "COMP-0007": "01dc806a-ee80-4dde-be9d-60b10675d23d",
+    "COMP-0008": "f97d07e3-cb5c-4494-a085-e0dc3878d9dd",
+    "COMP-0009": "6be9312a-9acc-4c0e-9064-59f22ef5add2",
+    "COMP-0010": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+    "COMP-0010-FIRE01": "c2b7676c-46ad-42d1-b3bb-905a7262d388",
+    "COMP-0011": "5d804908-a580-44d0-adfc-487704e683cc",
+    "COMP-0013": "a508b61b-a893-40ba-b2c1-def292f13f35",
+    "COMP-0014": "7a51a820-83cc-44f2-b156-73e64b12ae4a",
+    "COMP-0017": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+    "COMP-0018": "940304db-8cc0-4d34-8ffc-cd08f6663219",
+    "COMP-0021": "ac9b3ea4-b04f-4549-8e2d-9a6d001123d1",
+    "COMP-0022": "13877781-950c-414f-b3a9-7b1730cda794",
+    "COMP-0022-LOADER-HAMMER": "705b0e23-bb07-41a6-a848-a7386b514010",
+    "COMP-0023": "8bebedb4-3eb7-4aca-817e-a29abf689fd1",
+    "COMP-0027": "507c5f31-76b2-4193-b58d-b39469db8b19",
+    "COMP-0028": "63c0d96e-d3f4-4cb3-a8ff-2d4114cb9496",
+    "COMP-0028-CAMOUFLAGE": "0aa423bd-cbcf-4b64-a781-dae8527f0b8f",
+    "COMP-0029": "db6b967e-5ba1-4944-8a31-d83a5fcc89c0",
+    "COMP-0031": "e8673d50-6053-48a1-837d-d7b90dc79c12",
+    "COMP-0031-FIRE": "7ee1dac4-e1de-4174-b588-5ce4760680b7",
+    "COMP-0031-YELLOW": "384b6843-6cb5-4676-8dd2-f00a01333013",
+    "COMP-0034": "1085349b-fb56-4af4-8fcd-3ab42f466d62",
+    "COMP-0034-CLOSED-RED": "a936420c-699e-4dc1-b783-701aeb5ae35c",
+    "COMP-0036": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+    "COMP-0037": "fa255b18-7853-4b5d-a099-041d8dfaac2d",
+    "COMP-0038": "fe15acfd-c15b-45d8-bbc4-afd3b5900ecb",
+    "COMP-0039": "9242efa9-f64e-4372-a4d4-5388a50123df",
+    "COMP-0040": "4bf607b6-e781-443b-a5f9-800cf0040083",
+    "COMP-0043": "0bb7c1ff-f5c0-4e73-998f-30dab3050217",
+    "COMP-0045": "07b6a12c-f915-48a5-bea8-ccfae8c7132d",
+    "COMP-0047": "e6112829-7a38-4184-a646-94231738c603",
+    "COMP-0047-TANKER": "f0c4b3af-1512-4422-98cd-9aeab286c80e",
+    "COMP-0048": "179da9f4-8cf7-4274-8539-07d0a26cd2ef",
+    "COMP-0049": "74fd790c-ece0-49da-9953-4f5a70b5057f",
+    "COMP-0050": "6a3785d3-9ff0-41d5-b882-a2779fe25f61",
+    "COMP-0052": "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+    "COMP-0056": "5602e984-9cd2-4048-87ea-9a76bb80d81b",
+    "COMP-0058": "333bfec8-3c39-4eb9-b90f-e8b083f41614",
+    "COMP-0059": "86996e2d-1616-4052-8caf-2d3c839970b3",
+    "COMP-0060": "5ee47a7c-2fa9-40cf-add3-e3d6dccf8498",
+    "COMP-0061": "c81834bf-c544-467b-88e5-b11abcb92b67",
+    "COMP-0061-GAZ53-REEFER": "b8e78141-859e-463e-a2ca-64222fb121a9",
+    "COMP-0062": "74263c04-ed82-4297-91c2-696aecb8a40a",
+    "COMP-0064": "1501a4b3-2ad4-4386-b74d-b5662346ad37",
+    "COMP-0065": "6c3202c9-0812-4bcc-b259-2f98bd01b625",
+    "COMP-0066": "6d272f11-3531-427c-b5a0-09d3d84aaf78",
+    "COMP-0067": "1be6522d-89f6-49e0-ad9a-4e4c04a0c060",
+    "COMP-0068": "280de7d8-9c3f-43a4-9b72-b952a1bfe132",
+    "COMP-0068-KHAKI": "0be13af5-ce5b-479d-a2db-abf2d88ebcce",
+    "COMP-0071": "e37339c5-60ad-4d53-9835-c13fc974cf4b",
+    "COMP-0072": "7ffb8a52-a00b-4541-b837-5e5614633eff",
+    "COMP-0073": "f936b048-a752-4423-92b2-5b9b65d171ad",
+    "COMP-0074": "46e4f943-9dfa-4117-b137-4de921cd3883",
+    "COMP-0078": "7908cbaa-62c7-4fe0-8734-1711c72d23e8",
+    "COMP-0080": "40285c17-9a8c-459d-bb33-c0ee0495cdf1",
+    "COMP-0081": "36858990-8e0d-459b-938b-5a31deadf6ea",
+    "COMP-0082": "a3a27e6c-3a1c-44d9-bcf6-adb86e2909e6",
+    "COMP-0083": "f88c6e90-605a-4b22-aa01-5b702b02f525",
+    "COMP-0084": "71a0d798-45e1-40ec-a888-17b4d225b907",
+    "COMP-0086": "cdaa6fd1-84f8-4f19-8138-e204bf8b1079",
+    "COMP-0087": "032b7f17-36a2-4e9c-b9f4-3260c1b9a800",
+    "COMP-0089": "286f5007-fd6b-42fc-8a11-f410496991e5"
+  }
+}

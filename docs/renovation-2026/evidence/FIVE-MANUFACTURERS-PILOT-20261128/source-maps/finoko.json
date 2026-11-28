@@ -1,0 +1,130 @@
+{
+  "source_to_cards": {
+    "FIN-liaz677m": [
+      "FIN-liaz677m"
+    ],
+    "FIN-paz3201": [
+      "FIN-paz3201"
+    ],
+    "FIN-laz695n": [
+      "FIN-laz695n"
+    ],
+    "FIN-paz672m": [
+      "FIN-paz672m"
+    ],
+    "FIN-paz652b": [
+      "FIN-paz652b"
+    ],
+    "FIN-liaz158v": [
+      "FIN-liaz158v"
+    ],
+    "FIN-paz3205": [
+      "FIN-paz3205"
+    ],
+    "FIN-laz695e": [
+      "FIN-laz695e"
+    ],
+    "FIN-zis155": [
+      "FIN-zis155"
+    ],
+    "FIN-zis154": [],
+    "FIN-zis127": [],
+    "FIN-moskvich401": [],
+    "FIN-paz672": [
+      "FIN-paz672"
+    ],
+    "FIN-vaz2111": [],
+    "FIN-vaz21111": [],
+    "FIN-ziu5": [
+      "FIN-ziu5"
+    ],
+    "FIN-ziu9": [
+      "FIN-ziu9"
+    ],
+    "FIN-maz525": [],
+    "FIN-liaz677": [],
+    "FIN-paz652": [],
+    "FIN-zil158": [
+      "FIN-zil158"
+    ],
+    "FIN-zil158a": [],
+    "FIN-liaz5256": [
+      "FIN-liaz5256"
+    ],
+    "FIN-liaz52565": [
+      "FIN-liaz52565"
+    ],
+    "FIN-paz32051": [
+      "FIN-paz32051"
+    ],
+    "FIN-paz672fire": [
+      "FIN-paz672fire"
+    ],
+    "FIN-laz695nfire": [
+      "FIN-laz695nfire"
+    ],
+    "FIN-laz699r": [
+      "FIN-laz699r"
+    ],
+    "FIN-laz697e": [
+      "FIN-laz697e"
+    ],
+    "FIN-laz697m": [
+      "FIN-laz697m"
+    ],
+    "FIN-laz697r": [
+      "FIN-laz697r"
+    ],
+    "FIN-laz695m": [],
+    "FIN-paz3742": [],
+    "FIN-paz3916": []
+  },
+  "approved_candidate_ids": [
+    "FIN-laz695e",
+    "FIN-laz695n",
+    "FIN-laz695nfire",
+    "FIN-laz697e",
+    "FIN-laz697m",
+    "FIN-laz697r",
+    "FIN-laz699r",
+    "FIN-liaz158v",
+    "FIN-liaz5256",
+    "FIN-liaz52565",
+    "FIN-liaz677m",
+    "FIN-paz3201",
+    "FIN-paz3205",
+    "FIN-paz32051",
+    "FIN-paz652b",
+    "FIN-paz672",
+    "FIN-paz672fire",
+    "FIN-paz672m",
+    "FIN-zil158",
+    "FIN-zis155",
+    "FIN-ziu5",
+    "FIN-ziu9"
+  ],
+  "actual_UUID_by_candidate_id": {
+    "FIN-laz695e": "66ae69a2-50f4-42cf-86b3-98d5373ff4e3",
+    "FIN-laz695n": "90b7bc21-e8a8-42f0-995e-d8b0de9f2f05",
+    "FIN-laz695nfire": "6e5678f3-016b-4287-8d04-3109c329b49c",
+    "FIN-laz697e": "0dde2a39-c238-4c3d-90fc-93c1440d1dc4",
+    "FIN-laz697m": "4b570422-bacd-40a1-8860-c96cb7395a00",
+    "FIN-laz697r": "4fca37e5-c5b2-4cd3-b220-c35ef7c3d830",
+    "FIN-laz699r": "b9b5431e-119b-47cb-97b6-8f83cc1a150c",
+    "FIN-liaz158v": "9522f0a2-0173-4545-90b4-1556557f7ca5",
+    "FIN-liaz5256": "9c6ddb4b-4e07-4052-95f6-36abdc74b7e0",
+    "FIN-liaz52565": "7b0d1930-bb0f-4e90-a67a-936beca0dc6c",
+    "FIN-liaz677m": "429b2d56-c59c-41a6-8926-8d53c66e824a",
+    "FIN-paz3201": "ee902a8f-d5d7-4073-9d7e-8dfdfebac45a",
+    "FIN-paz3205": "01e5fe0e-90dd-49c4-904d-28e1be1c04fe",
+    "FIN-paz32051": "053407c8-414a-4742-9643-d11fd29f50c4",
+    "FIN-paz652b": "5af161cd-a270-48ed-99f4-eccfc43f6b5a",
+    "FIN-paz672": "691760b6-bf9a-40c8-9eef-466a9d3237c4",
+    "FIN-paz672fire": "29ddba53-1a01-4e95-9736-e0f18a5e692f",
+    "FIN-paz672m": "03a970a3-1b1a-43f1-aa46-079de0313856",
+    "FIN-zil158": "9344d402-c15d-4673-8390-822f81bef35b",
+    "FIN-zis155": "40811873-8433-4020-bf41-02ae9e053114",
+    "FIN-ziu5": "072330b6-2ef9-48ea-b307-a28c4c99afb7",
+    "FIN-ziu9": "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316"
+  }
+}

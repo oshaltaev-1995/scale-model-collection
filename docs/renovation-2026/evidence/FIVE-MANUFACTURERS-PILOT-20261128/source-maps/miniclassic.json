@@ -1,0 +1,223 @@
+{
+  "source_to_cards": {
+    "MCC001": [
+      "MCC001"
+    ],
+    "MCC002": [
+      "MCC002"
+    ],
+    "MCC003": [
+      "MCC003"
+    ],
+    "MCC004": [
+      "MCC004"
+    ],
+    "MCC005": [
+      "MCC005"
+    ],
+    "MCC006": [
+      "MCC006"
+    ],
+    "MCC007": [
+      "MCC007"
+    ],
+    "MCC008": [
+      "MCC008"
+    ],
+    "MCC009": [
+      "MCC009"
+    ],
+    "MCC010": [
+      "MCC010"
+    ],
+    "MCC011": [
+      "MCC011"
+    ],
+    "MCC012": [
+      "MCC012"
+    ],
+    "MCC013": [
+      "MCC013"
+    ],
+    "MCC014": [
+      "MCC014"
+    ],
+    "MCC015": [
+      "MCC015"
+    ],
+    "MCC016": [],
+    "MCC017": [
+      "MCC017"
+    ],
+    "MCC018": [],
+    "MCC019": [],
+    "MCC020": [
+      "MCC020"
+    ],
+    "MCC021": [],
+    "MCC022": [
+      "MCC022"
+    ],
+    "MCC023": [
+      "MCC023"
+    ],
+    "MCC024": [
+      "MCC024"
+    ],
+    "MCC025": [
+      "MCC025"
+    ],
+    "MCC026": [],
+    "MCC027": [],
+    "MCC028": [
+      "MCC028"
+    ],
+    "MCC029": [],
+    "MCC030": [
+      "MCC030"
+    ],
+    "MCC031": [
+      "MCC031"
+    ],
+    "MCC032": [
+      "MCC032"
+    ],
+    "MCC033": [
+      "MCC033"
+    ],
+    "MCC034": [
+      "MCC034"
+    ],
+    "MCC035": [
+      "MCC035"
+    ],
+    "MCC036": [
+      "MCC036"
+    ],
+    "MCC037": [
+      "MCC037"
+    ],
+    "MCC038": [],
+    "MCC039": [
+      "MCC039"
+    ],
+    "MCC040": [
+      "MCC040"
+    ],
+    "MCC041": [
+      "MCC040"
+    ],
+    "MCC042": [
+      "MCC042"
+    ],
+    "MCC043": [
+      "MCC043"
+    ],
+    "MCC044": [
+      "MCC044"
+    ],
+    "MCC045": [],
+    "MCC046": [],
+    "MCC047": [
+      "MCC047"
+    ],
+    "MCC048": [
+      "MCC048"
+    ],
+    "MCC049": [
+      "MCC049"
+    ],
+    "MCC050": [
+      "MCC050"
+    ],
+    "MCC051": [
+      "MCC051"
+    ],
+    "MCC052": [],
+    "MCC053": []
+  },
+  "approved_candidate_ids": [
+    "MCC001",
+    "MCC002",
+    "MCC003",
+    "MCC004",
+    "MCC005",
+    "MCC006",
+    "MCC007",
+    "MCC008",
+    "MCC009",
+    "MCC010",
+    "MCC011",
+    "MCC012",
+    "MCC013",
+    "MCC014",
+    "MCC015",
+    "MCC017",
+    "MCC020",
+    "MCC022",
+    "MCC023",
+    "MCC024",
+    "MCC025",
+    "MCC028",
+    "MCC030",
+    "MCC031",
+    "MCC032",
+    "MCC033",
+    "MCC034",
+    "MCC035",
+    "MCC036",
+    "MCC037",
+    "MCC039",
+    "MCC040",
+    "MCC042",
+    "MCC043",
+    "MCC044",
+    "MCC047",
+    "MCC048",
+    "MCC049",
+    "MCC050",
+    "MCC051"
+  ],
+  "actual_UUID_by_candidate_id": {
+    "MCC001": "364c0db2-6c32-4d0b-a52f-a63f895cf4c7",
+    "MCC002": "944aba97-ec56-4db1-a379-3274393d1216",
+    "MCC003": "7572047b-edf7-4f0b-89f6-a09d04e7f73d",
+    "MCC004": "f73d18dd-e0cc-4b9a-bace-9dba5b13971a",
+    "MCC005": "7d09c41e-dffa-432b-82f8-cccdea918752",
+    "MCC006": "64468447-b3a0-4690-ac38-e7fbd6776cdf",
+    "MCC007": "2dd590d6-22fc-4e78-a144-7392db6a7898",
+    "MCC008": "29ad7cee-caca-48c9-be48-d8c73bf105aa",
+    "MCC009": "a9834644-1434-44e4-85ab-97b2752c61a4",
+    "MCC010": "4bd18b5c-1f6f-4658-b5ef-514408bc56da",
+    "MCC011": "a191186e-5473-4278-a88f-e6981c601fa9",
+    "MCC012": "936776fe-336e-40e5-a35a-f79e0453686c",
+    "MCC013": "f39690e7-ee47-4105-bef8-26deef1737d5",
+    "MCC014": "0a75b961-55c2-43c7-9ccf-b0b68b562328",
+    "MCC015": "9f18cda0-b2df-4186-bd12-d88d6cdaab40",
+    "MCC017": "520e68e2-c12b-4c98-93fd-564a66858b4e",
+    "MCC020": "b99af08e-3d93-40b8-8c5f-1b713ffc6e80",
+    "MCC022": "5236215a-135f-4fcd-9da9-9b1e259608f4",
+    "MCC023": "f74daec0-ccc9-4b75-bb11-e00e1efc4fc9",
+    "MCC024": "bb162bc9-256f-48f1-ab62-91b1f5d9fd2b",
+    "MCC025": "4e6ec7d2-4f27-46be-a9ef-9842052751b3",
+    "MCC028": "7c858583-73f8-4985-b575-abb3ba6b28fd",
+    "MCC030": "df0c4e28-2c94-4d52-a282-e82e78d6b46c",
+    "MCC031": "6a8cf7da-ee19-4775-9c43-52c5ddc87c5b",
+    "MCC032": "36e7e507-d476-4218-8904-7a7388424ee6",
+    "MCC033": "27ec1282-77d6-45ec-9946-55372b157e8d",
+    "MCC034": "1174996d-211c-4f5b-845e-74aee5b6089b",
+    "MCC035": "0ccebd5d-b7c8-495b-93ee-cd4ba6ce0008",
+    "MCC036": "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee",
+    "MCC037": "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6",
+    "MCC039": "f9fd45c4-f2cd-41a9-aa96-f2efbb3eb483",
+    "MCC040": "8e54373c-9af6-47fb-9230-0fba4aa28c85",
+    "MCC042": "95b2c244-0a4f-4c6d-9b41-83288f8a49b5",
+    "MCC043": "775f4c3e-8a1e-4c65-949e-7e8d875034e3",
+    "MCC044": "a56e16e7-49c6-447f-bdd8-84c1b1e99167",
+    "MCC047": "1b98aea1-09a2-4043-b28e-d965daf288ca",
+    "MCC048": "adf42b65-afed-4533-9b7c-b73d7b5fc96a",
+    "MCC049": "22f3d885-d47b-4fe4-b3c2-af85fc8307f7",
+    "MCC050": "2a3cba94-1c12-42ef-8a14-cf3b3adb0189",
+    "MCC051": "c3b58d01-24a1-4a4a-aab9-abe2fb396e4d"
+  }
+}

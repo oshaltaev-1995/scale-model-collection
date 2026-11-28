@@ -1,0 +1,3372 @@
+{
+  "authorities": {
+    "work/soviet-remakes-images-20261128/root-go-a-initial3.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "batch": "A-first3",
+      "at_utc": "2026-11-28T20:48:52.487590+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "factual_prompt_proposal": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/first3-facts-and-prompt-proposals-v1.json",
+        "sha256": "336e4410fcbe10dd566f25e806af643ada07681caaf813f13b7db080b427a743"
+      },
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-001",
+          "candidate_ids": [
+            "REM-001"
+          ],
+          "target_ids": [
+            "f4551a09-3c1e-415e-acd7-884a38bfb8b5"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-001-v1.arguments.json",
+          "arguments_sha256": "1710c6b7ad0f6ea2a1091eed6c3d3a4fed5918c3e9594f707ae31b446f3ef23c",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual Soviet specimen is an open two-door Océane, not hardtop PleinCiel: two front seats, low panoramic windshield, no fixed roof, long rear deck and small tailfins.",
+            "Front actualphoto03 shows two round main headlights high on front wings, smaller oval auxiliary/indicator lenses below, a wide oval mesh grille and a separate chrome bumper with two upright overriders.",
+            "Photo01 is rear three-quarter; rear lamps are small vertically arranged units on outer rear corners. No extra rear passenger doors.",
+            "White miniature/yellow plastic interior are source specimen finishes; full-size body proportions and realistic materials take priority over casting simplification."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-002",
+          "candidate_ids": [
+            "REM-002"
+          ],
+          "target_ids": [
+            "0464f4e9-2469-4f3e-adae-859abf89c5b5"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v1.arguments.json",
+          "arguments_sha256": "463eb516a07a4fa1a968b8078805504f7f108459ff44772c5974e4ee0befb83f",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual miniature is a compact rounded FOUR-DOOR three-box saloon, with two side doors visible and distinct bonnet/roof/rear engine cover.",
+            "IMPORTANT front/rear correction: old selected post364photo01 is REAR three-quarter with engine-cover vents; it is NOT a front radiator grille. The newly retrieved exact observed photo03 is FRONT three-quarter.",
+            "Frontphoto03 has two round headlights on outer wings, smooth rounded luggage bonnet and low chrome bumper/overriders; no tall centre radiator grille. Rear-door trailing edge has dark cooling intake slits ahead of rear wheel.",
+            "Underplate photos are identity evidence (DauphineRenault/Tbilisi/USSR), not body-angle substitutes."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-003",
+          "candidate_ids": [
+            "REM-004"
+          ],
+          "target_ids": [
+            "24cbf77b-dfca-4419-a55b-0c1d2ee7c221"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v1.arguments.json",
+          "arguments_sha256": "752476942df5bdedc1cdccdf6967ffcb06045782c48e0a8f893015ec1a8dcdfb",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual two views show a low closed TWO-DOOR coupe with a thin-pillared glasshouse, long sloping rear glass, short rear cabin and rounded front/rear corners.",
+            "Front corners have elongated oval glazed light housings; slender chrome bumpers and central shallow front panel. Rear view shows slim horizontal outer tail lamps.",
+            "Do not substitute24BT: the original FIA24CT homologation identifies coupe2+2, wheelbase2300mm and length4260mm. These proportions support the shorterCT body; BT is a separate queue/body.",
+            "Actual source engine-open black specimen photo12 is additional identity/context, not the desired rendered open bonnet state. All doors/bonnet stay closed in output."
+          ]
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_source_FULL_views": [
+        "post73601rear",
+        "post73603front",
+        "post364observed3front",
+        "post62101front"
+      ],
+      "root_style_anchor_FULL_seen": true,
+      "production_publication_authority_for_unreviewed_outputs": false,
+      "root_findings": "Simcaopenearlyovalgrille; Dauphinefourdoorrealfront not rearvents; PanhardshortCT notlongBT. Exactoutputs require actualnative technical +rootfactual/style adoption."
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial3.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "batch": "B-first3",
+      "at_utc": "2026-11-28T20:50:52.114773+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "factual_prompt_proposal": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/first3-body-facts-and-prompt-proposals.json",
+        "sha256": "36825822d1d4dd3fd990a011b11aff56c2cbe1eb29c49c505d57f1f03755ff14"
+      },
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-017",
+          "candidate_ids": [
+            "REM-023"
+          ],
+          "target_ids": [
+            "30b7fa28-a971-4aec-821e-eb657c259fa3"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-017-initial-proposed-arguments.json",
+          "arguments_sha256": "0b40a4d89bba6e928201af1d96ab3e6b2cd8e352f2d67257b972fe2edba935d8",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual cream and blue Soviet miniatures are fixed-roof, two-door cars: one long door on each side, fixed rear-quarter side glass, formal straight roof/three-box profile, a separate rear boot, and slim early chrome bumpers.",
+            "Additional observed miniature front view confirms tall upright radiator grille/bonnet ornament and two round headlamps on each side. Do not replace it with a four-door saloon, convertible, Silver Cloud or modern Phantom.",
+            "Specific coachbuilder/subseries is not independently settled by the public card or selected miniature evidence; prompt deliberately states the observed formal early two-door body, without a James Young or Mulliner Park Ward production claim."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-018",
+          "candidate_ids": [
+            "REM-024"
+          ],
+          "target_ids": [
+            "ed966e80-d8e0-40b1-99a5-7ad213278894"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-018-initial-proposed-arguments.json",
+          "arguments_sha256": "d65e3b6c3c650f03daf3aceb11a54645c158e6a8be02dcfe84ca91bf9d99ce0f",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual green Soviet Runabout is a very low, open two-seat wedge/barchetta: pointed thin nose, minimal clear wind deflector, deep open side entry and no normal hinged doors or fixed roof.",
+            "A broad structural rollbar is behind the two seatbacks; the real original has forward-facing headlamp pods mounted high on this rear rollbar, not a modern pop-up-headlamp nose.",
+            "Bertone original1969 archival photos confirm the boat-like low wedge, narrow waist band and lamp/rollbar topology. The current2026 Runabout on the same website is a different design and is excluded."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-019",
+          "candidate_ids": [
+            "REM-026"
+          ],
+          "target_ids": [
+            "4cc74725-ba59-46b1-905e-4c4ec682262a"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-019-initial-proposed-arguments.json",
+          "arguments_sha256": "c2f84765df915b5a4b23999628f50d91626f7223dd85d501c7556cb8de635983",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Actual blue Soviet Renault16 body has four side doors plus rear hatch, three side-window openings per side including rear-quarter glass, a high roof and sloping two-box rear.",
+            "Miniature front is the early chrome-grille execution with one broad rectangular headlamp per side and slim chrome bumper/overriders; no later TX quartet of square lamps, black grille or roof spoiler.",
+            "Renault primary heritage text independently supports the high-roof six-side-window hatchback silhouette. The accessible official anniversary photo shows lateTX four lamps and is explicitly rejected for this target front."
+          ]
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_source_FULL_views": [
+        "post68901rear",
+        "post689photo02front",
+        "post8201Runaboutrear",
+        "post76302front",
+        "post76301underplate_not_body"
+      ],
+      "root_style_anchor_FULL_seen": true,
+      "production_publication_authority_for_unreviewed_outputs": false,
+      "root_findings": "FormalRolls2doornoexactcoachbuilderassertion; originalRunaboutbarchettarollbarlamps; earlyR16singlebroadrectangularlampsnotTX."
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-correction002003.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "batch": "A002003-one-correction-each",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "at_utc": "2026-11-28T20:56:24.810671+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-002",
+          "candidate_ids": [
+            "REM-002"
+          ],
+          "target_ids": [
+            "0464f4e9-2469-4f3e-adae-859abf89c5b5"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v2.arguments.json",
+          "arguments_sha256": "2d71eb100df5011dcf785db5fec1cf3054fbee6ac2fb028fc0d75ab5ae564ad6",
+          "own_edit_target_sha256": "a71e85a0af96ce6ad182a17be8207152f1168b2dc37306c2bf4217b19860fd20",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-003",
+          "candidate_ids": [
+            "REM-004"
+          ],
+          "target_ids": [
+            "24cbf77b-dfca-4419-a55b-0c1d2ee7c221"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v2.arguments.json",
+          "arguments_sha256": "0dac32b7b0d70f7726dc7035843391c78597f81cfa36a58cae725c84f15375da",
+          "own_edit_target_sha256": "d1203cc6d4a844d56ed144797f0e452a267aa557a31e9be08366f1866723f335",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 2,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "pixel_transforms": [],
+      "root_reasons": "RootFULL actual02/03showfullheightwindscreenmullionsunlikeoriginalcontinuousglass;002spuriouspainttexture. Reframewhilecorrecting;originalattemptsretainedblocked."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-initial3.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "batch": "C-first3",
+      "at_utc": "2026-11-28T20:55:31.750651+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "factual_prompt_proposal": {
+        "path": "work/soviet-remakes-images-20261128/generation-c/first3-subject-prompt-proposal-v1.json",
+        "sha256": "e1805a29f1d7ac344e0967296b715320920ffbf0398b2d51d5fc98d3526b1ff2"
+      },
+      "root_prompt_amendment": "Stronger distant framing matching ownanchorwidth and explicit continuous windscreens; original subject facts unchanged.",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-034",
+          "candidate_ids": [
+            "REM-041"
+          ],
+          "target_ids": [
+            "be085ab9-68e7-46a8-9e5c-e87593d759e8"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-034-v1.arguments.json",
+          "arguments_sha256": "48f2d71a931711c1ffdd2a337a93181cda20c21aca17076262a570844fabf00c",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Hardtop fitted; concave Pagoda roof with slender pillars and a large rear window.",
+            "Conventional two-door short two-seat W113 cabin, long bonnet and separate boot; no gullwing doors.",
+            "Source shows bonnet/door/boot open as transient toy display, not body configuration. Close all for final full-size illustration.",
+            "Photo38601 rear three-quarter confirms roof/cabin/rear body. Photo38608 confirms same hardtop specimen/box."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-035",
+          "candidate_ids": [
+            "REM-042"
+          ],
+          "target_ids": [
+            "2e819c9b-7f19-4508-ba33-36bdf9ae296a"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-035-v1.arguments.json",
+          "arguments_sha256": "ce4a10cc07c04cad1a44e76333d6b31c2869eadcbfbf96f132eea7350a773125",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Closed two-door fastback Lusso coupe; long low bonnet, slender roof pillars, large curved rear screen and short truncated/Kamm rear.",
+            "Two main round headlamps, low broad oval/rounded-rectangle egg-crate grille and restrained bumpers; no race-body changes.",
+            "31901 is UNDERBODY ONLY: confirms cast identity text, never used for front/body shape. Actual exterior geometry viewed at31902 and31905.",
+            "Full-size RM Sothebys4563 photo independently confirms low hood inlet/bulge, main lamps and smaller inboard driving lights, chrome grille/bumper and wire road wheels."
+          ]
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-036",
+          "candidate_ids": [
+            "REM-043"
+          ],
+          "target_ids": [
+            "7547cdcc-3aab-4ce2-9b1e-a501496f6a39"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-036-v1.arguments.json",
+          "arguments_sha256": "d2bc23912f344861bb51d5256f9fb223935c79b83f8d7c7ee0b582ea54cb678a",
+          "initial_calls_authorized": 1,
+          "root_body_fact_scope": [
+            "Closed two-door Siata TS coupe with relatively upright, slim-pillared glazed cabin and distinct angular notchback rear.",
+            "FOUR ROUND main headlights arranged as two close horizontal pairs, each pair in one rounded/oval-ended raised front wing recess.",
+            "Broad low rectangular fine-grid grille below the four headlights; slim chrome lower bumper, conventional doors, simple period road wheels.",
+            "Source71104 doors are open only for display; final image closes them. No convertible, racer or later Spring body."
+          ]
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_source_FULL_views": [
+        "Mercedes38601hardtop",
+        "Lusso31902exterior",
+        "LussoRMactualcar3faabff9",
+        "Siata71101front"
+      ],
+      "root_style_anchor_FULL_seen": true,
+      "production_publication_authority_for_unreviewed_outputs": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-initial004006.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:03:59.206265+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups004-006-facts-and-prompt-proposals-v2.json",
+        "sha256": "df44cf33d9bf4a4debb2047bba71af300bfa4fc1e13e2053775b6ef7f8f92797"
+      },
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-004",
+          "candidate_ids": [
+            "REM-005"
+          ],
+          "target_ids": [
+            "76286fe5-163f-4a6b-9129-00d5983a8956"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v1.arguments.json",
+          "arguments_sha256": "65086049650447133dda88fc744befcdcd625c335919287246316d80bca45c06",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-005",
+          "candidate_ids": [
+            "REM-006"
+          ],
+          "target_ids": [
+            "788c38bc-2c7d-4cd0-b1bd-6e299bc5af0e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v1.arguments.json",
+          "arguments_sha256": "f6cef27db5d5f82450beaa49921426910fa4ab579c160424eaab09942a0692d2",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-006",
+          "candidate_ids": [
+            "REM-008"
+          ],
+          "target_ids": [
+            "2a71c73f-8758-4f49-ab13-55cc6e97baff"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v1.arguments.json",
+          "arguments_sha256": "ca010d4b0e83e974e791aefd22b7459c15dc02d04aa2cc8f6b3111273466cf5c",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_factual_adoption": "Root read full exact prompts, primary/miniature factual dossier and individually FULL inspected decisive body images. A0062200mm corrected beforecall; A005saloon only; B021two-side-door earlyVariant; B022Ghia1964one-round-headlamp front. No historical metadata changes."
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction017019.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:03:59.209355+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-017",
+          "candidate_ids": [
+            "REM-023"
+          ],
+          "target_ids": [
+            "30b7fa28-a971-4aec-821e-eb657c259fa3"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-017-v2.arguments.json",
+          "arguments_sha256": "46900a706fc097a69a1207f7ff9ff924f5ff474f6d319a4cd1f5fde99e9901f7",
+          "own_edit_target_sha256": "0fda21b0ab33c9c3672d1e905776f31fa38bbee48adf8fb2c9fc5d8f21379da3",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-018",
+          "candidate_ids": [
+            "REM-024"
+          ],
+          "target_ids": [
+            "ed966e80-d8e0-40b1-99a5-7ad213278894"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-018-v2.arguments.json",
+          "arguments_sha256": "4a836b44ebc1032d9777528c2e8e62f9b9172b30d41be6624a2aa907377fda5e",
+          "own_edit_target_sha256": "65ee275a148f95f726a5c5409faea4873cd2df9bde60e5468bffa85ecf54e93a",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-019",
+          "candidate_ids": [
+            "REM-026"
+          ],
+          "target_ids": [
+            "4cc74725-ba59-46b1-905e-4c4ec682262a"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-019-v2.arguments.json",
+          "arguments_sha256": "0e143bb0dbe39118fa6b001248c870176e4c1b871bdc0bdd5c9abe4be35aaed2",
+          "own_edit_target_sha256": "663318c4f58e5aa51fc0b839795f6695e6fc98c9b7eae22a9b37caa81d87d967",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "pixel_transforms": []
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial020022.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:03:59.207244+00:00",
+      "root_work_contract_sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/next3-B020-B022-body-facts-and-prompt-proposals.json",
+        "sha256": "586cabd8d8aa227afbe4c8e99a85148cd91f6311621eb83f7943a61880a31e22"
+      },
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-020",
+          "candidate_ids": [
+            "REM-027"
+          ],
+          "target_ids": [
+            "3b71ff43-c59b-4021-90e1-15d4c84edbd3"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-020-initial-proposed-arguments.json",
+          "arguments_sha256": "e70f5137c5f1212c81e9acfe63244c683ef36a7dc1ece0b7119dbc3b8667394d",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-021",
+          "candidate_ids": [
+            "REM-028"
+          ],
+          "target_ids": [
+            "01e69279-10b8-43dd-ae85-1f9197250c91"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-021-initial-proposed-arguments.json",
+          "arguments_sha256": "562694f63218320bea29cd7f22131fcd8ee74f879c98638d199ffd673c232bc2",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-022",
+          "candidate_ids": [
+            "REM-029"
+          ],
+          "target_ids": [
+            "b0b85423-5ae8-4bf4-99b7-4ed1aeb9b74f"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-022-initial-proposed-arguments.json",
+          "arguments_sha256": "786b503a76539fffeabd0dd8366e6f0c6cb208c48587d609b4840bad69f84e67",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_factual_adoption": "Root read full exact prompts, primary/miniature factual dossier and individually FULL inspected decisive body images. A0062200mm corrected beforecall; A005saloon only; B021two-side-door earlyVariant; B022Ghia1964one-round-headlamp front. No historical metadata changes."
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-correction004006.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:08:11.884707+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-004",
+          "candidate_ids": [
+            "REM-005"
+          ],
+          "target_ids": [
+            "76286fe5-163f-4a6b-9129-00d5983a8956"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v2.arguments.json",
+          "arguments_sha256": "91d638d7dfdf57a2e6e921813066cc63f0d0918a8bd438e99688480253dba735",
+          "own_edit_target_sha256": "89b4ec7b67799b39f0a3c960716e37a6db69e26f038e5c53b7ba3569860f5c7b",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-005",
+          "candidate_ids": [
+            "REM-006"
+          ],
+          "target_ids": [
+            "788c38bc-2c7d-4cd0-b1bd-6e299bc5af0e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v2.arguments.json",
+          "arguments_sha256": "fb007ff57d039e8bc716b08baf1c299c85f2e4a014f7e51f0cc2a5b7c12205ca",
+          "own_edit_target_sha256": "a95bcbc9f079da57ef7e48dcb51f4579ae428ec22b36de2d740b5b042cf7210c",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-006",
+          "candidate_ids": [
+            "REM-008"
+          ],
+          "target_ids": [
+            "2a71c73f-8758-4f49-ab13-55cc6e97baff"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v2.arguments.json",
+          "arguments_sha256": "fe39d564e12add16313c0b23659427859d379fc8b8990b1228c95db567847535",
+          "own_edit_target_sha256": "a086f92154585a8e234a1ae48881127d2959d0f4499061a6fc2dca6042f7d3d7",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial023025.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:09:27.622708+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-023",
+          "candidate_ids": [
+            "REM-030"
+          ],
+          "target_ids": [
+            "3cb97c3f-7e17-4fba-8bfd-0ecd9f39809b"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-023-v1.arguments.json",
+          "arguments_sha256": "7f426370d71534fd5dd3c12ff8b048c120a57d6039e36aa2f84cc0be952f2e51",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-024",
+          "candidate_ids": [
+            "REM-031"
+          ],
+          "target_ids": [
+            "6890f5ba-1556-47cb-8a25-3029a32c5099"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-024-v1.arguments.json",
+          "arguments_sha256": "3580f9e4b0a112245efb4f1367614b3f9f37bc16402f3bd4030cbff5e633322d",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-025",
+          "candidate_ids": [
+            "REM-032"
+          ],
+          "target_ids": [
+            "7dad2e02-f388-4f2c-bfd2-9bdce89a3364"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-025-v1.arguments.json",
+          "arguments_sha256": "8ad0807d179862a28c72823c26a7b7a6997a3eccc4647de446cfd1d9e685cc93",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        }
+      ],
+      "total_initial_calls": 3,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/next3-B023-B025-body-facts-and-prompt-proposals.json",
+        "sha256": "c318fb51c4fbd84cc33728336eaf6aa2d72292b5f1f5c1e1532e189a1acf4764"
+      },
+      "own_style_source": {
+        "group_id": "SREM-ILLUSTRATION-034",
+        "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+        "target_ids": [
+          "be085ab9-68e7-46a8-9e5c-e87593d759e8"
+        ],
+        "candidate_ids": [
+          "REM-041"
+        ],
+        "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-034-v1.png",
+        "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-57490a4c-d830-4e77-a61c-a9453f7e1e57.png",
+        "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-034-v1.arguments.json",
+        "arguments_sha256": "48f2d71a931711c1ffdd2a337a93181cda20c21aca17076262a570844fabf00c",
+        "produced_receipt": {
+          "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-034-v1.receipt.json",
+          "sha256": "6c75dc8e3a7146855b5358070e20195add87420d156a9f303a8c21716d7330cd"
+        },
+        "root_FULL_viewed": true,
+        "factual_identity_accepted": true,
+        "visual_standard_accepted": true,
+        "manual_visual_assessment": {
+          "orientation": "compliant",
+          "camera_at_headlamp_height": true,
+          "complete_vehicle_visible": true,
+          "balanced_framing": true,
+          "restrained_catalogue_lighting": true,
+          "uniform_studio_background": true,
+          "calibrated_against_late_v2_r4": true
+        },
+        "factual_scope": "W113230SL Pagoda hardtop fitted, allpanelsclosed, European stackedlampfront, continuouswindscreen, one longdoor/side, nofabricroof.",
+        "advisory_framing_exception": "Root individually FULL inspected native. Width0.6562 is in65–73advisoryband; natural low hardtop/coupe height0.3984 correctly falls below generic51–61heightband. Complete balancedcar/broadsidebreathingroom; preserve true proportions, no stretch. Generic review/fail height flag is explicitly waived, not relabelled numericPASS.",
+        "root_adoption": {
+          "path": "work/soviet-remakes-images-20261128/root-native-adoption-C034036-v1.json",
+          "sha256": "d861d1181cb66bcb4a075addebb0f3b0a310be9d03d26572bcec008a07aba113"
+        }
+      },
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "root_factual_adoption": "Root FULL actualTARGET3coupe/PetersenGrifo/264Ferrari, exactpromptfactsapproved. StyleonlyownacceptedC034 replaces ownKat toavoid copyingtruckdivider, samecanonicalvisualstandard."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-initial040042.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:11:02.824095+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-040",
+          "candidate_ids": [
+            "REM-050"
+          ],
+          "target_ids": [
+            "b65fa213-6fc9-497b-9d15-42e9d1600b77"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v1.arguments.json",
+          "arguments_sha256": "7cd05a65231802578a720382383a2e65c47e30b2454f2c5cef776a43435793bd",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-041",
+          "candidate_ids": [
+            "REM-051"
+          ],
+          "target_ids": [
+            "2f459db0-5524-4eff-97d7-032dffffbccf"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v1.arguments.json",
+          "arguments_sha256": "56e8f2fcffcdbe19334131b73c84a00cc0840f6888a500879976f16b541c2236",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-042",
+          "candidate_ids": [
+            "REM-052"
+          ],
+          "target_ids": [
+            "54ef6050-a6e4-4f53-b9f7-e1254a19f496"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-042-v1.arguments.json",
+          "arguments_sha256": "edcd052f13790e98ba844e298e87c859b415c6a7bbd00d5a7c59c7452e60cdfb",
+          "initial_calls_authorized": 1,
+          "own_style_source_sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f"
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-c/stutz040042-body-facts-and-prompt-proposal-v1.json",
+        "sha256": "c6b2441a47ea17e1b4cdd4de1d820a3f8260258c307da23f67a4678768ec6f3f"
+      },
+      "root_factual_adoption": "Root individuallyFULL82503/79101/81001, three roof/tailbodytypes keptseparate; exactmini thincentralperiodwindscreensupport deliberatelyretained, notheavytruckbar. Knownminiatureheadlightheight correctedbelowradiatortop. RMdifferentcoachwork frontcontextonly, noexactcoachbuilderclaim.",
+      "own_style_source": {
+        "group_id": "SREM-ILLUSTRATION-034",
+        "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+        "target_ids": [
+          "be085ab9-68e7-46a8-9e5c-e87593d759e8"
+        ],
+        "candidate_ids": [
+          "REM-041"
+        ],
+        "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-034-v1.png",
+        "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-57490a4c-d830-4e77-a61c-a9453f7e1e57.png",
+        "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-034-v1.arguments.json",
+        "arguments_sha256": "48f2d71a931711c1ffdd2a337a93181cda20c21aca17076262a570844fabf00c",
+        "produced_receipt": {
+          "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-034-v1.receipt.json",
+          "sha256": "6c75dc8e3a7146855b5358070e20195add87420d156a9f303a8c21716d7330cd"
+        },
+        "root_FULL_viewed": true,
+        "factual_identity_accepted": true,
+        "visual_standard_accepted": true,
+        "manual_visual_assessment": {
+          "orientation": "compliant",
+          "camera_at_headlamp_height": true,
+          "complete_vehicle_visible": true,
+          "balanced_framing": true,
+          "restrained_catalogue_lighting": true,
+          "uniform_studio_background": true,
+          "calibrated_against_late_v2_r4": true
+        },
+        "factual_scope": "W113230SL Pagoda hardtop fitted, allpanelsclosed, European stackedlampfront, continuouswindscreen, one longdoor/side, nofabricroof.",
+        "advisory_framing_exception": "Root individually FULL inspected native. Width0.6562 is in65–73advisoryband; natural low hardtop/coupe height0.3984 correctly falls below generic51–61heightband. Complete balancedcar/broadsidebreathingroom; preserve true proportions, no stretch. Generic review/fail height flag is explicitly waived, not relabelled numericPASS.",
+        "root_adoption": {
+          "path": "work/soviet-remakes-images-20261128/root-native-adoption-C034036-v1.json",
+          "sha256": "d861d1181cb66bcb4a075addebb0f3b0a310be9d03d26572bcec008a07aba113"
+        }
+      }
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction020021.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:11:02.887812+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-020",
+          "candidate_ids": [
+            "REM-027"
+          ],
+          "target_ids": [
+            "3b71ff43-c59b-4021-90e1-15d4c84edbd3"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-020-v2.arguments.json",
+          "arguments_sha256": "60a54e9c3527ce7f306350c41d460e2c42f19c28083e29bd1eea331f09994566",
+          "own_edit_target_sha256": "c20e4681fdfb86dc55685318b1cbd71f275d94588ede487a3a4b8d3fa3f07dae",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-021",
+          "candidate_ids": [
+            "REM-028"
+          ],
+          "target_ids": [
+            "01e69279-10b8-43dd-ae85-1f9197250c91"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-021-v2.arguments.json",
+          "arguments_sha256": "2ff54ab51d5843d6093afcec877f181a612630bd2a50b1baecd334a4489b6751",
+          "own_edit_target_sha256": "7df0cf737740f1e089d2bd9227d59bc56d91c13aad71196402a2f8eda4ac8186",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 2,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction024.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:13:55.374914+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-024",
+          "candidate_ids": [
+            "REM-031"
+          ],
+          "target_ids": [
+            "6890f5ba-1556-47cb-8a25-3029a32c5099"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-024-v2.arguments.json",
+          "arguments_sha256": "78289ecb6ee440b2fd96fb2d1120edff85aed6e5db5ca137aa3b3f129480e138",
+          "own_edit_target_sha256": "9f0b7e86b39d6b3ac022712b77d68492ab8e86686e3761b1c7121e0adffae117",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction040041.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:16:17.776547+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-040",
+          "candidate_ids": [
+            "REM-050"
+          ],
+          "target_ids": [
+            "b65fa213-6fc9-497b-9d15-42e9d1600b77"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v2.arguments.json",
+          "arguments_sha256": "d51e4a398f62675ce1dcbc127783634beda779561be7eb4aa2a722c0236ad1b7",
+          "own_edit_target_sha256": "3e90b68e5a1efd94f92d2e6b0870e90befcb10d4a984bb7831251ea240ec0680",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-041",
+          "candidate_ids": [
+            "REM-051"
+          ],
+          "target_ids": [
+            "2f459db0-5524-4eff-97d7-032dffffbccf"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v2.arguments.json",
+          "arguments_sha256": "69318e65fa2317608c12abc92e763c36b787f4222ac806247ef5229c454b41c4",
+          "own_edit_target_sha256": "b9a53fa8a6387b0ab74818f07b261949e71906583cb6b44a454036cb849b850c",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 2,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-initial007009.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:17:12.243140+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-007",
+          "candidate_ids": [
+            "REM-009"
+          ],
+          "target_ids": [
+            "b720cd83-ae35-451e-a335-8fabb6148640"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v1.arguments.json",
+          "arguments_sha256": "7ba8f078e7dccb39aefd7cfbb4add5338d11879b738f9420b6226667e52f1fad",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-008",
+          "candidate_ids": [
+            "REM-010"
+          ],
+          "target_ids": [
+            "68b6b390-2702-46d2-a83a-05a27527fd35"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v1.arguments.json",
+          "arguments_sha256": "c7443f21607230df780d92b90d6abd8c3364681306d102692428c52c2e39c8c6",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-009",
+          "candidate_ids": [
+            "REM-011"
+          ],
+          "target_ids": [
+            "4975663e-20ef-4a11-8a97-f348d6f46720"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v1.arguments.json",
+          "arguments_sha256": "54e8029314345f47e6a56db9efe191c67d1a787f84f90fcb380c15db6210f8ad",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups007-009-facts-and-prompt-proposals-v1.json",
+        "sha256": "aba4bb102524bf7791fbe8085e2e1b7882a9867fed77f33cb240554fc48af606"
+      },
+      "root_factual_adoption": "RootFULL25405earlyEuropabody/13301bubblecustom/actualmuseumfullframeAbarthhoop. 007earlyhighbuttressbody notTwinCam. 008explicitdocumentedcustomDESIGNfull-size-styleonly,no unsupportedproduction/builder/year. 009baseAbarth3000SPfamily, restoremissinghoopfrompositiveactualmuseum; SE013castingdifferencesrecorded,no exactchassis/raceclaim. OWNacceptedC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction040041-v3.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:19:55.901117+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-040",
+          "candidate_ids": [
+            "REM-050"
+          ],
+          "target_ids": [
+            "b65fa213-6fc9-497b-9d15-42e9d1600b77"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v3.arguments.json",
+          "arguments_sha256": "fdc0ac4a4619dc7f60820cc472a9bc7922e5b1f64a36f9397f4ea7b0e7743b14",
+          "own_edit_target_sha256": "0f984e2282ca196818b624d7434b9f044c40de2cf4b3836ad3ae3eeb0c18f115",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-041",
+          "candidate_ids": [
+            "REM-051"
+          ],
+          "target_ids": [
+            "2f459db0-5524-4eff-97d7-032dffffbccf"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v3.arguments.json",
+          "arguments_sha256": "97e7fc980be998386518d5d081d1e4ad0ec5647129434d94f4783ddaf65f6dcf",
+          "own_edit_target_sha256": "52828714db107c8cce235095a396aa1ee15642dd83549b98ce5622217cb446ec",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 2,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial026028.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:20:25.457039+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-026",
+          "candidate_ids": [
+            "REM-033"
+          ],
+          "target_ids": [
+            "3c6f0ef6-cb0a-4550-b06a-022f72933d88"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-026-initial-proposed-arguments.json",
+          "arguments_sha256": "2e1a1aa0616966652988eeaf705be52e166ca0f3e85e471767407e2fa7292dac",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-027",
+          "candidate_ids": [
+            "REM-034"
+          ],
+          "target_ids": [
+            "90c80f01-7901-4af4-af6a-16a2f9c90f78"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-027-initial-proposed-arguments.json",
+          "arguments_sha256": "5c471b04950d56a4b2d58e8e866104895957c6fc6d8b21c249a4e734db527fca",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-028",
+          "candidate_ids": [
+            "REM-035"
+          ],
+          "target_ids": [
+            "37b13f6a-e25d-4f34-886e-97427d33e977"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-028-initial-proposed-arguments.json",
+          "arguments_sha256": "1d731219e074ba21dde6baee06bce8bc23014ef1d2c8da090e6149bbfbb4e895",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "automatic_additional_corrections": false,
+      "foreign_conditioning_pixels": 0,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/next3-B026-B028-body-facts-and-prompt-proposals.json",
+        "sha256": "255cf73258791d27d42d4086290bd9ec37f8ffe49b1761692981235369c70076"
+      },
+      "root_factual_adoption": "Root readallprompts and individuallyFULL Mustangoriginalarchive, actualmuseumChaparral2J, actualP4rearangleprovingclosednarrowroofbridge. Plainbody/noinventedracenumberorprecisechassis. OwnC034styleONLY; noforeignconditioning."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-initial043045.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:21:23.055685+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-043",
+          "candidate_ids": [
+            "REM-053"
+          ],
+          "target_ids": [
+            "3154e129-9b54-444a-8d04-620999d57aa0"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-043-v1.arguments.json",
+          "arguments_sha256": "95e16ff64c00b3fab9df07ba8c7545fb56c047f2b7cff1b0158b2c62bba5d927",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-044",
+          "candidate_ids": [
+            "REM-054"
+          ],
+          "target_ids": [
+            "1daaa37e-8b3c-4ee9-9777-fcbea7c36d65"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-044-v1.arguments.json",
+          "arguments_sha256": "4052ee592f3a3f2ac35e5314c7c7ef33e72eebef8093bb36338bf4347056370b",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-045",
+          "candidate_ids": [
+            "REM-057"
+          ],
+          "target_ids": [
+            "f8deece2-a02b-4bf2-a9a8-521725831722"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-045-v1.arguments.json",
+          "arguments_sha256": "7116861df274540b63030968f09fe1be946037505fb45a9a20d9e2758dfc4e13",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-c/groups043045-body-facts-and-prompt-proposal-v1.json",
+        "sha256": "d7f756ab883f80a671fad06a853531b82c51e292f3e62d7ad980ee8899a527b0"
+      },
+      "root_factual_adoption": "Rootreadfullprompts/limits andFULLactualTARGET16singlehighbenchcanopy/no frontwindscreen; TARGET13FordTtwo-rowraisedhoodtouring;27404two-doorCortina. 043documentedveteranDESIGN reconstructiononly, Audi1906/1913counterevidenceretained,noauthenticWanderer1904claim/metadatachange. OwnC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-correction007009.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:22:04.426728+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-007",
+          "candidate_ids": [
+            "REM-009"
+          ],
+          "target_ids": [
+            "b720cd83-ae35-451e-a335-8fabb6148640"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v2.arguments.json",
+          "arguments_sha256": "55436bf57a51d691b6edee01618bf4e39fce707dc9354231a77de54a98b50de0",
+          "own_edit_target_sha256": "a8ba63910e1b48cb88670ace18e15dc4e7dda234ba2907a920be0c1a5f799ebc",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-008",
+          "candidate_ids": [
+            "REM-010"
+          ],
+          "target_ids": [
+            "68b6b390-2702-46d2-a83a-05a27527fd35"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v2.arguments.json",
+          "arguments_sha256": "147c00146e40d6ced3e07c75d642cdf3260328d295139cf3ec695e4372a9767e",
+          "own_edit_target_sha256": "2656abd54eb96969ceed17de937860526240ea268d7b66994f790fdd328fba04",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-009",
+          "candidate_ids": [
+            "REM-011"
+          ],
+          "target_ids": [
+            "4975663e-20ef-4a11-8a97-f348d6f46720"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v2.arguments.json",
+          "arguments_sha256": "2b4595d8be4644510f295c43a4f124715ca06ddfc184fbf9300c0e732e196071",
+          "own_edit_target_sha256": "b724a9c028287358296b62c45ac3b2a89796235a81f61a0d425251e0c779f045",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "root_factual_review": "RootFULLall3nativeandactual13301custom/post453actualfront/rear+museumfullframe. Geometrycorrectionsconcrete, noforeignpixelinput."
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction028.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:24:05.180792+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-028",
+          "candidate_ids": [
+            "REM-035"
+          ],
+          "target_ids": [
+            "37b13f6a-e25d-4f34-886e-97427d33e977"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-028-v2.arguments.json",
+          "arguments_sha256": "ca00166d7ae9433df5fd0e36a6665a2ad03930395abd4d8d31b934a5c4dfec90",
+          "own_edit_target_sha256": "7a32c6f0eefa2f44abbab34482d8c041c881f70d8f2eff38f093fcb974f7bb27",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction045.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:25:12.439239+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-045",
+          "candidate_ids": [
+            "REM-057"
+          ],
+          "target_ids": [
+            "f8deece2-a02b-4bf2-a9a8-521725831722"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-045-v2.arguments.json",
+          "arguments_sha256": "d57f84a77c17854c709d38934639a762b7f3570b5f4e3ede0681e08948a73884",
+          "own_edit_target_sha256": "5b51c8f1b7d12cbdc239ed1747139d99a8204c564b17ee0ea34f678454bb0862",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-initial046048.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:31:10.084473+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-046",
+          "candidate_ids": [
+            "REM-058"
+          ],
+          "target_ids": [
+            "babe2740-bbda-4867-b377-1e693cb14541"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-046-v1.arguments.json",
+          "arguments_sha256": "5012cb74cfb256b81d588b5d3856dc38f79f9f44133f5a0122d960a6eb04e53e",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-047",
+          "candidate_ids": [
+            "REM-059"
+          ],
+          "target_ids": [
+            "0666c84c-dfda-4ab6-946f-b575114bae63"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-047-v1.arguments.json",
+          "arguments_sha256": "dd0a6c5cf891c80d5c30ec7d098265b27877bef99b4808183d681f72968536fe",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-048",
+          "candidate_ids": [
+            "REM-060"
+          ],
+          "target_ids": [
+            "4044267e-3f0f-481b-81f3-45e5f17c12b6"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-048-v1.arguments.json",
+          "arguments_sha256": "d768205d3418796e17cf2a93f68f0c094cb222b7820d5c1c8f481077db7f4807",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-c/groups046048-body-facts-and-prompt-proposal-v1.json",
+        "sha256": "ce7ec804b352a456aca118c65db10ae68f9761abdc4da993395ca596a0c90e35"
+      },
+      "root_factual_adoption": "Rootreadallprompts/FULLS2403FOURdoors/S2402actualcomparisonfront(notminiature), GiuliaSSofficialactualcar,69701Giardinieralongcargoestate. IM3rootamendslamp wording: one mainupperroundlamp+SMALLlower signalperovalcombinedunit, notfourequallylargemainlamps. GiuliaSStwo-doorlowclosedcoupe; Giardinierarearhingeddoors/closedcanvassunroof/longestate. OwnC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-initial010012.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:31:44.736770+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-010",
+          "candidate_ids": [
+            "REM-014"
+          ],
+          "target_ids": [
+            "119e6ca2-abdc-4b3a-b1bb-c3519bd121a0"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v1.arguments.json",
+          "arguments_sha256": "fe2adc017f86d3c560e51ef8a7561c07f27e9802168f66a4614991600a2c5ddc",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-011",
+          "candidate_ids": [
+            "REM-015"
+          ],
+          "target_ids": [
+            "4af95812-ebfa-44e9-80c5-7266c100686e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v1.arguments.json",
+          "arguments_sha256": "99e7d9523f301c84d46d4b85acb7f17eb9574ac2d194f1e6cb352a781ac984fb",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-012",
+          "candidate_ids": [
+            "REM-016"
+          ],
+          "target_ids": [
+            "5343e8b7-b10c-496e-a499-8f5bed9e414e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v1.arguments.json",
+          "arguments_sha256": "dcaf4bed874a05e8f178e9823a0c51c160799fe9ba8b001ced7c7b831b27c35b",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups010-012-facts-and-prompt-proposals-v1.json",
+        "sha256": "e7d2607af76d7ef8e675a8a26b6ac943754627a62359558035baa4bb0f988bd4"
+      },
+      "root_factual_adoption": "Rootreadallprompts/limits+FULLLane2600Berlinaquadlampfront, actualKadettBtwo-doorgillcoupe, actualFidiafour-door. Baserealvehiclegeometrycorrectstoylamp simplification; nofactoryyear/SKUclaims ormetadatachanges. OwnC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial029031.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:30:14.565529+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-029",
+          "candidate_ids": [
+            "REM-036"
+          ],
+          "target_ids": [
+            "12e5a4ca-81c8-47ff-950f-57910eaddc53"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-029-initial-proposed-arguments.json",
+          "arguments_sha256": "92dd0c9e6fa2cf6300666f2683d58e05a0359cbb5b1bc00ee2a212a1561e5a4f",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-030",
+          "candidate_ids": [
+            "REM-037"
+          ],
+          "target_ids": [
+            "917424d1-9f45-4d54-8371-21f9ee924303"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-030-initial-proposed-arguments.json",
+          "arguments_sha256": "e0345c789aac8ad21b9d0a72bd836a2e219552f805992b3cbf3a4cf2870f997e",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-031",
+          "candidate_ids": [
+            "REM-038"
+          ],
+          "target_ids": [
+            "9d0ccac7-8864-4742-a34b-6197c00406c1"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-031-initial-proposed-arguments.json",
+          "arguments_sha256": "09b06267ea7779c3a26159f8c73232f9906989a052f276c82e07580d67d24ded",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/next3-B029-B031-body-facts-and-prompt-proposals.json",
+        "sha256": "7c9b7083b17d2c323944f12deaa76e7685e0257760a074c69e8d499b3856b64e"
+      },
+      "root_factual_adoption": "RootreadallpromptsandFULLactualToyotaMuseum2000GT/Iguanaownermuseum/Panteraearlyofficialprofile. Closed2000GTpopupDOWNlowrounddrivinglamps/GLAZEDhatch; IguanaGLASSroof/separaterearglass/hiddenlamps; PanteraEARLYnarrowbody notGT5. OwnC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction046.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:35:59.626800+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-046",
+          "candidate_ids": [
+            "REM-058"
+          ],
+          "target_ids": [
+            "babe2740-bbda-4867-b377-1e693cb14541"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-046-v2.arguments.json",
+          "arguments_sha256": "7086675e0d6905d3084c134832c29f593de9b4bd34048a34c8b5fcb76fc16dc2",
+          "own_edit_target_sha256": "a3ab864e4d85c5cf8945b5b4555d4ced7fd92d90e21ca87de727fd04abbcf5ed",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-correction010012.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:35:59.621221+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-010",
+          "candidate_ids": [
+            "REM-014"
+          ],
+          "target_ids": [
+            "119e6ca2-abdc-4b3a-b1bb-c3519bd121a0"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v2.arguments.json",
+          "arguments_sha256": "3488352d9ddd38939ff3d899d853735ab6378165e98f0604c6f18bed240f6588",
+          "own_edit_target_sha256": "3a1078040883497d55ec02bb5f803c6f6d85797bd11f994e07ab429df2198fc7",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-011",
+          "candidate_ids": [
+            "REM-015"
+          ],
+          "target_ids": [
+            "4af95812-ebfa-44e9-80c5-7266c100686e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v2.arguments.json",
+          "arguments_sha256": "b446f78a93959e30eaf7aa04554a1d6cfc10bc22e3f7d7e70f425b5729121bbc",
+          "own_edit_target_sha256": "d3139c37675ed3c4fe960ebb36e97e36d94e6a0dbbc6fdc698e48e27427dddf7",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-012",
+          "candidate_ids": [
+            "REM-016"
+          ],
+          "target_ids": [
+            "5343e8b7-b10c-496e-a499-8f5bed9e414e"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v2.arguments.json",
+          "arguments_sha256": "14aacd0db6110da71aa607c0c8e03896f353faed23e39ef4762bba5f7e8685a2",
+          "own_edit_target_sha256": "4de05c859c27b6f3ce7d884e451af5475657f47e032a1f3db0c689eddcbdee4f",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction030.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:37:49.319553+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-030",
+          "candidate_ids": [
+            "REM-037"
+          ],
+          "target_ids": [
+            "917424d1-9f45-4d54-8371-21f9ee924303"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-030-v2.arguments.json",
+          "arguments_sha256": "2952fa976ff02be41802d4cdbefe3952767397a664f9050a32ba6192d6d15824",
+          "own_edit_target_sha256": "4837bb096e2ef90cfb452908c510a310631bf53c6e3b0db5c9558eef2e66b174",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-initial032033.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:38:09.229010+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-032",
+          "candidate_ids": [
+            "REM-039"
+          ],
+          "target_ids": [
+            "83f0f405-703e-42d0-a26e-ca5d4b472bcb"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-032-initial-proposed-arguments.json",
+          "arguments_sha256": "e153473796cefc31b9db08629a68b6b886af1408f1d72c9216d37a82d768b8a8",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-033",
+          "candidate_ids": [
+            "REM-040"
+          ],
+          "target_ids": [
+            "6c2a9c80-6218-4678-b30b-aa4b592f1161"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-033-initial-proposed-arguments.json",
+          "arguments_sha256": "ff623e60540f84a5e086553b4dc9cf24c3ac49a78a5e7018aa89a95e29f67d12",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 2,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-b/final2-B032-B033-body-facts-and-prompt-proposals.json",
+        "sha256": "ee03a54df84ae6999788a1f381073392329f54aad7aa2dddb158127fb8f16c2a"
+      },
+      "root_factual_adoption": "Rootreadallprompts+FULLAudiJapanRo80official/MaseratiSebringfirstseriesofficial. Ro80four-doorrectangular-lampwedge; Sebringformalnotchbackfourroundlamps/centralbonnetscoop/notMistral. Closedpanels/fullsizebasevehicle, noexacttrim/year/chassisclaim. OwnC034styleONLY."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-initial049052.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:41:27.993894+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-049",
+          "candidate_ids": [
+            "REM-061"
+          ],
+          "target_ids": [
+            "8fe55cbe-a874-42b0-90a5-b728e2211cdf"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-049-v1.arguments.json",
+          "arguments_sha256": "4436066c191ec40e016e985442c65a959760b78c94ea87e7e2035bf245d203a1",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-050",
+          "candidate_ids": [
+            "REM-062"
+          ],
+          "target_ids": [
+            "ab7d3c67-4101-4ba9-a9b1-9343add3716c"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-050-v1.arguments.json",
+          "arguments_sha256": "5e5225134c66baf7e2b4d7b902de2f91169403886e3dfa832bbb52307810f2c8",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-051",
+          "candidate_ids": [
+            "REM-063"
+          ],
+          "target_ids": [
+            "410d5b8d-78d1-483d-a142-ad7415797fde"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v1.arguments.json",
+          "arguments_sha256": "a506e2118901916836e598d30c91d8336552c879f143a611341cc8d728659c02",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-052",
+          "candidate_ids": [
+            "REM-064"
+          ],
+          "target_ids": [
+            "171ffbcd-a244-4606-a301-fa1b5c8e34f4"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-052-v1.arguments.json",
+          "arguments_sha256": "e634d7c04a81874030d350093f5d0af46179f8fa9f1f52e9820acd4870cad008",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 4,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/generation-c/groups049052-body-facts-and-prompt-proposal-v1.json",
+        "sha256": "06b1ac9498520147b589b56f105859684f7d85d18b3c286acb533b9e0912f08f"
+      },
+      "root_factual_adoption": "Rootreadall4prompts/limitsandFULL47101Boss1970two-headlampfastbackpedestalspoiler/TARGET1photo1open33-3lowtailpods/GMactualAstroIIclosedconcept/post56601openhighwingCanAm. 052documentedbodyONLYwith312P/612subtypeunresolved,no metadata/historyclaim. 049underbody/050underbodynevergeometry; no foreignpixels. OwnC034styleONLY."
+    },
+    "work/soviet-remakes-images-20261128/root-go-b-correction032.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:48:45.238784+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-032",
+          "candidate_ids": [
+            "REM-039"
+          ],
+          "target_ids": [
+            "83f0f405-703e-42d0-a26e-ca5d4b472bcb"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-032-v2.arguments.json",
+          "arguments_sha256": "cfdf901ac33a9f55e86df84fd33ade237819fec284b3aa72de7eb10593273798",
+          "own_edit_target_sha256": "f6dc3dd4bf04942c630e8599970f064680eec3a4cafd469ecb425f53886110ad",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-initial013016.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:45:49.469862+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-013",
+          "candidate_ids": [
+            "REM-018"
+          ],
+          "target_ids": [
+            "23f83e70-a8d3-48ca-b4b3-1d81788d8c4d"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v1.arguments.json",
+          "arguments_sha256": "4a64ee54f3a9d99a9b9f24d481868c1c4b335d51711346b55d1d7b0612c169a3",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-014",
+          "candidate_ids": [
+            "REM-019"
+          ],
+          "target_ids": [
+            "8908e072-f490-4996-ac9b-53888ea127da"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v1.arguments.json",
+          "arguments_sha256": "1dddf63bed62627975833acef18e0bd8a63a68d08afd80d3dd9782f7d940fec3",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-015",
+          "candidate_ids": [
+            "REM-021"
+          ],
+          "target_ids": [
+            "22a30237-78a2-4987-bd7c-cf587e734671"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v1.arguments.json",
+          "arguments_sha256": "0dc69af8c114c1c7948df086c597216f6d4f975391da6d375146e2ae92fe29a6",
+          "initial_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-016",
+          "candidate_ids": [
+            "REM-022"
+          ],
+          "target_ids": [
+            "6c2516c6-241f-4459-933a-0feb0739fb2a"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v1.arguments.json",
+          "arguments_sha256": "594f30d3a4188e049f01cb192bbaa5e0959776d9f7cf4582eccbed34bad2f9f5",
+          "initial_calls_authorized": 1
+        }
+      ],
+      "total_initial_calls": 4,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "dossier": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/last4-groups013-016-facts-and-prompt-proposals-v1.json",
+        "sha256": "08a839fb48cee0b8b9c5c711e4e2fbf7841937b8e0a28d1be6c9ca8071d3eb54"
+      },
+      "root_factual_adoption": "Rootreadallfourcompleteprompts/facts/limitsandFULLmuseumVignale/actualFlaviaquadlamp4doors/actualW1112doorcoupe/GoodingRondine4exposedrecessedlamps. Distinctdocumentedbodyonly,noexistingmetadatachanges,noforeignpixels. OwnC034styleonly."
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction050052.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:51:24.682638+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-050",
+          "candidate_ids": [
+            "REM-062"
+          ],
+          "target_ids": [
+            "ab7d3c67-4101-4ba9-a9b1-9343add3716c"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-050-v2.arguments.json",
+          "arguments_sha256": "3c7e912092f41cd96f68b9d42421de55b0e1325032898226edb455b4cbcdcc16",
+          "own_edit_target_sha256": "eae46a6f2c92f3bb5239e24cf046de733c9ce17687f9ddfafd03f55660581d6d",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-051",
+          "candidate_ids": [
+            "REM-063"
+          ],
+          "target_ids": [
+            "410d5b8d-78d1-483d-a142-ad7415797fde"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v2.arguments.json",
+          "arguments_sha256": "2c8de134fe28e54a0981bbe2e171a4538175db9589c035dcff632b281d696c04",
+          "own_edit_target_sha256": "da62dadcc04c771170434e83395c9829f128296e16c794a46bee2b83c41af4b2",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-052",
+          "candidate_ids": [
+            "REM-064"
+          ],
+          "target_ids": [
+            "171ffbcd-a244-4606-a301-fa1b5c8e34f4"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-052-v2.arguments.json",
+          "arguments_sha256": "e2c4fede7ecd1894be9b39ff5cf269ad0ba13228e2dfc4d4efde272774f95e59",
+          "own_edit_target_sha256": "9b535351e10d6a4f5932e9fefd6323ce1abdcbcc78027c3a9cf06408528f3cf5",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 3,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "root_FULL_read": true,
+      "root_addition": "Also wider69–73percent nativecamera for050051 preservingnaturalheight; exactroot-sealedargs mandatory."
+    },
+    "work/soviet-remakes-images-20261128/root-go-a-correction013016.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:51:47.115993+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-013",
+          "candidate_ids": [
+            "REM-018"
+          ],
+          "target_ids": [
+            "23f83e70-a8d3-48ca-b4b3-1d81788d8c4d"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v2.arguments.json",
+          "arguments_sha256": "17dd17897cf97a128d8fd7786332a7c1a459f9cbc88d2e8755378f276f9f0552",
+          "own_edit_target_sha256": "eb6267cea3afa579fe4c3774cfada2d8519d8ba7fa1e5e85d5b40b0d967c9474",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-014",
+          "candidate_ids": [
+            "REM-019"
+          ],
+          "target_ids": [
+            "8908e072-f490-4996-ac9b-53888ea127da"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v2.arguments.json",
+          "arguments_sha256": "b638926dc9d7e0e6354291e1799b211b3f19b912972d11cd5b523c1875833e19",
+          "own_edit_target_sha256": "351a12a688019e46f6ddd759c05eb160a9f0a519d9adb4e62a4c83285f58c707",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-015",
+          "candidate_ids": [
+            "REM-021"
+          ],
+          "target_ids": [
+            "22a30237-78a2-4987-bd7c-cf587e734671"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v2.arguments.json",
+          "arguments_sha256": "db9343b9d4c88f5817af3487542813e4009e73d441c947a53c4d4fd3e9ff777e",
+          "own_edit_target_sha256": "35cc5fa5164ae15f67f4414d189d2d76050a47ee9a2b26e2d2efe5c0c3b96269",
+          "corrective_calls_authorized": 1
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-016",
+          "candidate_ids": [
+            "REM-022"
+          ],
+          "target_ids": [
+            "6c2516c6-241f-4459-933a-0feb0739fb2a"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v2.arguments.json",
+          "arguments_sha256": "b789870e9620de51b1dc38ac477feec68babe91e4e70c44c426680875a3c60cd",
+          "own_edit_target_sha256": "1da352c3c208b43cab05c8df621ffe624d497ef1cb673b73be2957266ea5cc3d",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 4,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "root_FULL_read": true
+    },
+    "work/soviet-remakes-images-20261128/root-go-c-correction051v3.json": {
+      "schema": "SOVIET_REMAKES_ROOT_EXACT_BATCH_GO",
+      "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+      "at_utc": "2026-11-28T21:54:13.409273+00:00",
+      "rows": [
+        {
+          "group_id": "SREM-ILLUSTRATION-051",
+          "candidate_ids": [
+            "REM-063"
+          ],
+          "target_ids": [
+            "410d5b8d-78d1-483d-a142-ad7415797fde"
+          ],
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v3.arguments.json",
+          "arguments_sha256": "49cb3986d5e53ab94d62303fef35ab42f3db3e1ccf76a41c8cf1f507163d096b",
+          "own_edit_target_sha256": "f2604f7c4db5bae9c57c3f1023ff7c5e4d5b182ef67b691d991dd671414e0049",
+          "corrective_calls_authorized": 1
+        }
+      ],
+      "total_corrective_calls": 1,
+      "foreign_conditioning_pixels": 0,
+      "automatic_additional_corrections": false,
+      "root_FULL_read": true
+    }
+  },
+  "adoptions": {
+    "work/soviet-remakes-images-20261128/root-native-adoption-A001-v1.json": {
+      "schema": "SOVIET_REMAKES_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T20:55:31.757489+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-001",
+          "sha256": "bb10d691c443842aa3f808cb8dfc0d8a5f194a8473e0b0f35fa492766aeb81e0",
+          "target_ids": [
+            "f4551a09-3c1e-415e-acd7-884a38bfb8b5"
+          ],
+          "candidate_ids": [
+            "REM-001"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-001-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-e52e279c-d7b4-4a1d-80c9-b7377bb355d1.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-001-v1.arguments.json",
+          "arguments_sha256": "1710c6b7ad0f6ea2a1091eed6c3d3a4fed5918c3e9594f707ae31b446f3ef23c",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-001-v1.receipt.json",
+            "sha256": "522fc8e54ec95cea0bd8825379369c6e766fbb3f536bfe3b63ee4973edc308db"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Early open two-door Océane, panoramic unbroken glass, ovalmeshgrille, separate lower indicators/chromeoverriders, two-seat cabin/foldedroof, realcarproportions. Ordinarypaint only waived.",
+          "advisory_framing_exception": "Width0.7656 andheight0.4844 are REVIEW, not numericPASS. Root FULL comparison accepts complete balanced car with11.5–12%sidebreathingroom, naturallowcabrioletheight, no clipping/closecrop; not an extreme framing drift."
+        }
+      ],
+      "source_proposal": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/first3-facts-and-prompt-proposals-v1.json",
+        "sha256": "336e4410fcbe10dd566f25e806af643ada07681caaf813f13b7db080b427a743"
+      },
+      "production_mutations": 0
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-A002003-v2.json": {
+      "schema": "SOVIET_REMAKES_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:03:59.202786+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-002",
+          "sha256": "1ae394be588c4a2a4c8eb7e460d75470d17e5e40d9ceea282d8daf770d860465",
+          "target_ids": [
+            "0464f4e9-2469-4f3e-adae-859abf89c5b5"
+          ],
+          "candidate_ids": [
+            "REM-002"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-002-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-dea1b76a-54b4-4c99-a8d9-f2a302af74de.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v2.arguments.json",
+          "arguments_sha256": "2d71eb100df5011dcf785db5fec1cf3054fbee6ac2fb028fc0d75ab5ae564ad6",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-002-v2.receipt.json",
+            "sha256": "145a94473d3e207d64f2d9c07d242f438efdc0afc58ca68012228d377b91bc3a"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Dauphine four-door rear-engine body, round lamps/smooth closed bonnet/no tall grille, rear side louvers, continuous single windscreen; corrected paint clean.",
+          "advisory_framing_exception": "Width0.6042/height0.4453 are advisory REVIEW, not numericPASS. Root FULL accepts slightly smaller complete compact saloon, balanced generous ivory margins, correct tall body proportions and no clipping; no stretch/crop."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-003",
+          "sha256": "100ab539f7c530d61ec372bd23b7cd6d7682008d2ca8dd01e5a8721cd42375da",
+          "target_ids": [
+            "24cbf77b-dfca-4419-a55b-0c1d2ee7c221"
+          ],
+          "candidate_ids": [
+            "REM-004"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-003-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8aaa8b9b-f494-4e4c-a571-40cd18f44129.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v2.arguments.json",
+          "arguments_sha256": "0dac32b7b0d70f7726dc7035843391c78597f81cfa36a58cae725c84f15375da",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-003-v2.receipt.json",
+            "sha256": "c0f5cdebcf800c2e303a2a3b47fe2310c3e96608807e0d608b236d82875b00fd"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Short24CT two-door coupe, oval covers around paired round lamps, low roof, single continuous windscreen; no BT extended cabin.",
+          "advisory_framing_exception": "Width0.6458/height0.375 are generic band advisory FAIL, not technical canvas/background failure. Root FULL accepts correct natural low24CT coupe with balanced18percent side margins and no stretch; changing height to51percent would distort actual proportions."
+        }
+      ],
+      "source_proposal": {
+        "path": "work/soviet-remakes-images-20261128/stream-a/first3-facts-and-prompt-proposals-v1.json",
+        "sha256": "336e4410fcbe10dd566f25e806af643ada07681caaf813f13b7db080b427a743"
+      },
+      "production_mutations": 0
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-A004006-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:13:28.021584+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-004",
+          "sha256": "1e38ea686f2f6422dd53d20fb0a877ec0793d47ec53b6348ad2b13ec8ba74c86",
+          "target_ids": [
+            "76286fe5-163f-4a6b-9129-00d5983a8956"
+          ],
+          "candidate_ids": [
+            "REM-005"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-004-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-d91369c2-a22b-4b6d-86b0-c298148c7ef6.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v2.arguments.json",
+          "arguments_sha256": "91d638d7dfdf57a2e6e921813066cc63f0d0918a8bd438e99688480253dba735",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-004-v2.receipt.json",
+            "sha256": "5242c1210d80af3c7ca57d4cbe1efe5b361ed363a9bc26ddba02bb6a38e4ed98"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "LONGwheelbasePanhard24BT two-doorcoupe with extendedrearquarter/cabin, ovalpairedheadlamps/lowroof/continuousglass; distinctshortCT.",
+          "advisory_framing_exception": "RootindividuallyFULL actualcorrectednative: completebalancedbody andnaturalproportions, width0.7188 acceptedwithbroadivorymargins. Genericheightadvisoryflagretained; preserve naturalcarheight; nofalse numericPASS. SlightlysmallerFiat850stillclear/centred."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-005",
+          "sha256": "ec35701258891bac41cf8a9d7693a4aeb64aacdea95a01e638534832600739e8",
+          "target_ids": [
+            "788c38bc-2c7d-4cd0-b1bd-6e299bc5af0e"
+          ],
+          "candidate_ids": [
+            "REM-006"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-005-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-00363194-1f54-40fa-b3b4-19382c21ec43.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v2.arguments.json",
+          "arguments_sha256": "fb007ff57d039e8bc716b08baf1c299c85f2e4a014f7e51f0cc2a5b7c12205ca",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-005-v2.receipt.json",
+            "sha256": "6cba648d170a5f32373ee5396793568740d1ac2ebf93eaa2f30159031a17ef25"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "StandardFiat850two-doorBERLINA roundedhighroof/rearenginebody/roundheadlamps; correctsaloon notCoupe. Correctedcontinuousglass/smoothcleanredpaint.",
+          "advisory_framing_exception": "RootindividuallyFULL actualcorrectednative: completebalancedbody andnaturalproportions, width0.625 acceptedwithbroadivorymargins. Genericheightadvisoryflagretained; preserve naturalcarheight; nofalse numericPASS. SlightlysmallerFiat850stillclear/centred."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-006",
+          "sha256": "22052d778d459891ddc48d94eb7af50353bb86d2fe3d94b4658135fc4e2ca4c6",
+          "target_ids": [
+            "2a71c73f-8758-4f49-ab13-55cc6e97baff"
+          ],
+          "candidate_ids": [
+            "REM-008"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-006-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-91b4ba82-04de-4cec-ba3b-7e4f2a2c6cbd.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v2.arguments.json",
+          "arguments_sha256": "fe39d564e12add16313c0b23659427859d379fc8b8990b1228c95db567847535",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-006-v2.receipt.json",
+            "sha256": "f3f19d73c42d342014b627303c3d4f11afa26a1159e0f4c435acbdbe2efbbf56"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "FirstGiuliaTZ Zagatoroundedtwo-doorfastback coveredheadlamps/Kammtail/smallrearquarterglass, NOTTZ2; correctedcleanredpaintandglass.",
+          "advisory_framing_exception": "RootindividuallyFULL actualcorrectednative: completebalancedbody andnaturalproportions, width0.6823 acceptedwithbroadivorymargins. Genericheightadvisoryflagretained; preserve naturalcarheight; nofalse numericPASS. SlightlysmallerFiat850stillclear/centred."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-A007009-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:27:35.644124+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-007",
+          "sha256": "62273a1e20aecb9d91ce203772be2cb14a71a4deb58378212f0650cfa79b1466",
+          "target_ids": [
+            "b720cd83-ae35-451e-a335-8fabb6148640"
+          ],
+          "candidate_ids": [
+            "REM-009"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-007-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-ba4840e7-5f27-4307-9f42-3f5e6e0863d4.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v2.arguments.json",
+          "arguments_sha256": "55436bf57a51d691b6edee01618bf4e39fce707dc9354231a77de54a98b50de0",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-007-v2.receipt.json",
+            "sha256": "b63a7e55e542bb7b2e88190a7b5af81bbb70a7ad5a2e3254d5dd30323ffdedac"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Early LotusEuropa two-door low mid-engine coupe with high rear buttresses/inset smallrearwindow, fixed recessedroundlamps, all panelsclosed; not TwinCam ormodernEuropa.",
+          "advisory_framing_exception": "RootindividuallyFULL acceptscompletebalancedcorrectedcarwidth75.52percentwith~11–13percent minimumsidebreathingroom; natural lowcarheightretained, no clipping. Width/heightadvisoryreviewwaivedexplicitlywithoutfalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-008",
+          "sha256": "f93c05cc547e5dd2b5f1522e6130d4d2a16d1ef9aa2c095c2f1f0c3532ca758f",
+          "target_ids": [
+            "68b6b390-2702-46d2-a83a-05a27527fd35"
+          ],
+          "candidate_ids": [
+            "REM-010"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-008-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-ee597f47-a766-4d4e-8a18-25a17783ba85.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v2.arguments.json",
+          "arguments_sha256": "147c00146e40d6ced3e07c75d642cdf3260328d295139cf3ec695e4372a9767e",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-008-v2.receipt.json",
+            "sha256": "eb58596cfb7bef204199ad9f84c5dd8cb0758a42c1872ebb57e6567096bddd7c"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Full-size-style illustration of the documented SilhouetteGS70/Mattel6616 historical custom DESIGN: closedtwo-seatbubble, exposedfrontengineandheaders, correctedcompactnose/INTEGRATEDsculptedfrontwheelarches. No unverifiedbuilder/year/normalproduction claim.",
+          "advisory_framing_exception": "RootindividuallyFULL acceptscompletebalancedcorrectedcarwidth72.92percentwith~11–13percent minimumsidebreathingroom; natural lowcarheightretained, no clipping. Width/heightadvisoryreviewwaivedexplicitlywithoutfalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-009",
+          "sha256": "48fe22961a3bcbe6d8dd52f0e75fd0d64a1eff2248e410853c2e393994753206",
+          "target_ids": [
+            "4975663e-20ef-4a11-8a97-f348d6f46720"
+          ],
+          "candidate_ids": [
+            "REM-011"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-009-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-4b3f334c-63b3-49ea-9f3f-f061b1673f07.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v2.arguments.json",
+          "arguments_sha256": "2b4595d8be4644510f295c43a4f124715ca06ddfc184fbf9300c0e732e196071",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-009-v2.receipt.json",
+            "sha256": "2fc81d1ed531515b9873414f48e72920485d9c3de225690a904da08a2cd70e86"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Abarth3000SP open mid-engineprototypefamily; correctedblankpaintedfrontwings/twosmallNACAducts, low nearflushrearbodylip, eightintaketrumpets/positiveblackrollhoopandbackbraces. Missingtoyhoop restoredfromprimarymuseum; noexactSE013chassis/raceexecutionclaim.",
+          "advisory_framing_exception": "RootindividuallyFULL acceptscompletebalancedcorrectedcarwidth78.12percentwith~11–13percent minimumsidebreathingroom; natural lowcarheightretained, no clipping. Width/heightadvisoryreviewwaivedexplicitlywithoutfalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-A010012-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:38:59.952066+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-010",
+          "sha256": "070885afefa83ee94baa913cb1bbeb9dceb429e3274e16ed61c2ed4e7035e499",
+          "target_ids": [
+            "119e6ca2-abdc-4b3a-b1bb-c3519bd121a0"
+          ],
+          "candidate_ids": [
+            "REM-014"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-010-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8b1175e5-9190-46e5-9d76-eb8f3a0c15ab.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v2.arguments.json",
+          "arguments_sha256": "3488352d9ddd38939ff3d899d853735ab6378165e98f0604c6f18bed240f6588",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-010-v2.receipt.json",
+            "sha256": "49faaa94ca59f08bbbef44868abd4ef069b602157b3553e5df5925aa6995bbbb"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Alfa2600Berlina FOURdoors/quadroundheadlampslargeouter+smallinner/centralshield/lateralgrilles, uprighttallcabin/separateboot; notSprint/Spider.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletecar width71.35percentwithnaturalproportions/no clipping. Genericheightreviewretainedandmanuallywaived;01177.6widthwith11percentmarginsacceptedexplicitly, no false numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-011",
+          "sha256": "7248f68db7e816a7e6679e5d74d433827da9b28ead1bdecac1264f2bc87f9c34",
+          "target_ids": [
+            "4af95812-ebfa-44e9-80c5-7266c100686e"
+          ],
+          "candidate_ids": [
+            "REM-015"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-011-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8ad2072b-bfc9-489a-bfe9-1ea98a1351e3.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v2.arguments.json",
+          "arguments_sha256": "b446f78a93959e30eaf7aa04554a1d6cfc10bc22e3f7d7e70f425b5729121bbc",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-011-v2.receipt.json",
+            "sha256": "4996f867be3b704e6eec2023d67cadd7de084681f08e3f115de18720f5af4682"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "KadettB L TWOdoorGILLCOUPE shortslopingroof, correctedTHREEPARALLELSLANTEDNEAR-VERTICALCpillarcuts SIDE-BY-SIDE, roundfrontlamps/narrowgrille. Not4doorsedan/KadettA/laterCoupeF.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletecar width77.60percentwithnaturalproportions/no clipping. Genericheightreviewretainedandmanuallywaived;01177.6widthwith11percentmarginsacceptedexplicitly, no false numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-012",
+          "sha256": "81b13561cb93e1d3de4d78eaa62a4189ce035edcb5a8ad65ee2a33d46aa45bf3",
+          "target_ids": [
+            "5343e8b7-b10c-496e-a499-8f5bed9e414e"
+          ],
+          "candidate_ids": [
+            "REM-016"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-012-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-bcbb603f-6808-4af5-93bc-7c0768c735a9.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v2.arguments.json",
+          "arguments_sha256": "14aacd0db6110da71aa607c0c8e03896f353faed23e39ef4762bba5f7e8685a2",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-012-v2.receipt.json",
+            "sha256": "a0c8283a7a61adcbec505e308d186640d668ee59dfeec43d4a72b31531c968c4"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "IsoFidia FOURdoorlonglowluxurysaloon/slopingrearglass/separateboot/quadroundheadlampswidegrille; notRivolta2door/Grifo/Lele. Bodygeometryandfullfrontglazingaccepted, farinteriorpillarsnotnewfrontglassdivisionclaim.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletecar width70.31percentwithnaturalproportions/no clipping. Genericheightreviewretainedandmanuallywaived;01177.6widthwith11percentmarginsacceptedexplicitly, no false numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-A013016-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:55:13.356364+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-013",
+          "sha256": "9af9ea519c8e1e336e328e817d5b43230026aa3d057b7493c6634a4ff39d7c21",
+          "target_ids": [
+            "23f83e70-a8d3-48ca-b4b3-1d81788d8c4d"
+          ],
+          "candidate_ids": [
+            "REM-018"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-013-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-3171699c-c155-490d-8007-b7e41bacb5f3.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v2.arguments.json",
+          "arguments_sha256": "17dd17897cf97a128d8fd7786332a7c1a459f9cbc88d2e8755378f276f9f0552",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-013-v2.receipt.json",
+            "sha256": "598305fb37682b44797e2d91f6b657bd26f9418dd6819f666e669371268386b5"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "DistinctMatra530Vignaleclosedlow2doorfastback,threecircularsailpanelports,longrearglass,flushclosedpopuplids. Ordinary530bodyexcluded. Full-sizebasebodyonly,noexistingmetadatachanges.",
+          "advisory_framing_exception": "66.67W/36.72H percent; ordinaryheightcalibrationREVIEW/FAIL retained. Natural lowcoupe/saloon proportions manuallyaccepted, broadbalancedmargins/completeroof,wheels,overhangs; no stretching/externaltransform."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-014",
+          "sha256": "d1eb9f8bd11366a11aa2924222cebf68266855b49b961e8dd62183199eaec5d4",
+          "target_ids": [
+            "8908e072-f490-4996-ac9b-53888ea127da"
+          ],
+          "candidate_ids": [
+            "REM-019"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-014-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-94f4ae5c-dd88-4d33-860e-7c7dd6508a5e.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v2.arguments.json",
+          "arguments_sha256": "b638926dc9d7e0e6354291e1799b211b3f19b912972d11cd5b523c1875833e19",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-014-v2.receipt.json",
+            "sha256": "f41dd67d996c7cd11e37dff2f25627934841d7be7dc20d33e10dc0ea48aa870e"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlyFlaviaBerlinafourdoorformal3box,pairedquadroundheadlamps/centralroundedtrapezoidgrille;correctedcontinuousfrontglasspreservessideBpillars. Coupe/Zagato/later2000excluded. Full-sizebasebodyonly,noexistingmetadatachanges.",
+          "advisory_framing_exception": "66.67W/42.19H percent; ordinaryheightcalibrationREVIEW/FAIL retained. Natural lowcoupe/saloon proportions manuallyaccepted, broadbalancedmargins/completeroof,wheels,overhangs; no stretching/externaltransform."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-015",
+          "sha256": "5cd8ed7df7203b8dda3c2c71f0d8fecaff68d9cebcb1a6ad82643f2f7b8696be",
+          "target_ids": [
+            "22a30237-78a2-4987-bd7c-cf587e734671"
+          ],
+          "candidate_ids": [
+            "REM-021"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-015-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-f2b13cc9-8620-4497-b4af-519e1c73dd37.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v2.arguments.json",
+          "arguments_sha256": "db9343b9d4c88f5817af3487542813e4009e73d441c947a53c4d4fd3e9ff777e",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-015-v2.receipt.json",
+            "sha256": "c0e31c141ff8e5bcdc048b6735928e0ff509fbd077b6e6cb7d3e52917ad70a11"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlyhighgrilleMercedes250SEW111closed2doorcoupe,longdoor/rearquarterglazing/verticalfrontlampunits. NotW108fourdoor/SLroadster/lowgrilleV8. Full-sizebasebodyonly,noexistingmetadatachanges.",
+          "advisory_framing_exception": "70.31W/39.06H percent; ordinaryheightcalibrationREVIEW/FAIL retained. Natural lowcoupe/saloon proportions manuallyaccepted, broadbalancedmargins/completeroof,wheels,overhangs; no stretching/externaltransform."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-016",
+          "sha256": "81e3ced58b9d59c2e270170ff7306ac6d0e4c4f0e72bfc0dc83994b9ae24c718",
+          "target_ids": [
+            "6c2516c6-241f-4459-933a-0feb0739fb2a"
+          ],
+          "candidate_ids": [
+            "REM-022"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-016-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-01af82f0-5851-463a-a856-ba56d6f50ede.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v2.arguments.json",
+          "arguments_sha256": "b789870e9620de51b1dc38ac477feec68babe91e4e70c44c426680875a3c60cd",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-016-v2.receipt.json",
+            "sha256": "d33679296b6a090c8942d3e2c61b3dae2372b65b292218f9ee4f8724fde9b4e7"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "DocumentedRondineclosedlongbonnet2doorcoachbuiltbody,fourroundfrontlampslowunderbrows/centralhorizontalgrille/longslopingrearglass;exaggeratedtailfinsreducedtolowbodyedgecreases. Full-sizebasebodyonly,noexistingmetadatachanges.",
+          "advisory_framing_exception": "68.23W/37.50H percent; ordinaryheightcalibrationREVIEW/FAIL retained. Natural lowcoupe/saloon proportions manuallyaccepted, broadbalancedmargins/completeroof,wheels,overhangs; no stretching/externaltransform."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B017019-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:09:27.607245+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-017",
+          "sha256": "1a6c96ffe540916f42c5b1182bb0e46a3a2f69cad21443b259a9a29a8196529e",
+          "target_ids": [
+            "30b7fa28-a971-4aec-821e-eb657c259fa3"
+          ],
+          "candidate_ids": [
+            "REM-023"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-017-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-f9b52daa-b712-48dd-93d8-591b681bb997.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-017-v2.arguments.json",
+          "arguments_sha256": "46900a706fc097a69a1207f7ff9ff924f5ff474f6d319a4cd1f5fde99e9901f7",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-017-v2-generation-receipt.json",
+            "sha256": "fe10815d996f709b7b8d0ae9d0ec40a39fe2d3cfffe202d459de81f29cfb73ff"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Fixedroof two-doorformal earlySilverShadowcoupe, one longdoor/fixedrearquarterwindow, fourroundlamps/tallgrille/thinchromebumpers; noexactcoachbuilderclaim. Correctedcontinuouswindshield.",
+          "advisory_framing_exception": "Root individually FULL inspected actualcorrectedPNG: balanced completebody width0.724 withbreathingroom, naturalheight0.4141 acceptedbelowgenericheightband. EspeciallyRunabout is physicallylowopenbarchetta; do notstretch. Advisoryflag retained, nofalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-018",
+          "sha256": "a7b040488a46110a7f86da353b4e425b61c0b081d04af9baf7a800dd7155a4bb",
+          "target_ids": [
+            "ed966e80-d8e0-40b1-99a5-7ad213278894"
+          ],
+          "candidate_ids": [
+            "REM-024"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-018-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-da45c793-4339-4050-a59a-4d2140260b39.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-018-v2.arguments.json",
+          "arguments_sha256": "4a836b44ebc1032d9777528c2e8e62f9b9172b30d41be6624a2aa907377fda5e",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-018-v2-generation-receipt.json",
+            "sha256": "a018ac83cf4db4fa1ca08cf78a47d42f2c5ce790fa43aa45423d60df1958ff28"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Original1969BertoneRunabout lowopenbarchetta: tinywinddeflector/noordinarydoors, twoelevatedforwardheadlampsintallrearhoop; notmodern2026revival. Reframedwholecar.",
+          "advisory_framing_exception": "Root individually FULL inspected actualcorrectedPNG: balanced completebody width0.6562 withbreathingroom, naturalheight0.3438 acceptedbelowgenericheightband. EspeciallyRunabout is physicallylowopenbarchetta; do notstretch. Advisoryflag retained, nofalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-019",
+          "sha256": "37ac5df564763cb92c98d945edcec9bb9e6f7c1eeb0e9c64209940c2edb0c079",
+          "target_ids": [
+            "4cc74725-ba59-46b1-905e-4c4ec682262a"
+          ],
+          "candidate_ids": [
+            "REM-026"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-019-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-92d508c1-7856-4dd2-bf26-0e27610869a9.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-019-v2.arguments.json",
+          "arguments_sha256": "0e143bb0dbe39118fa6b001248c870176e4c1b871bdc0bdd5c9abe4be35aaed2",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-019-v2-generation-receipt.json",
+            "sha256": "80affc26a876f79bccb37ce47a4bb8abde61b70c49b8b858c6db3594af6ff602"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlyRenault16five-doorhighroof/sixsidewindowshatchback, broadrectangularheadlamps/chromehorizontalgrille, notTXfour-squarefront. Correctedcontinuouswindshield.",
+          "advisory_framing_exception": "Root individually FULL inspected actualcorrectedPNG: balanced completebody width0.6719 withbreathingroom, naturalheight0.4531 acceptedbelowgenericheightband. EspeciallyRunabout is physicallylowopenbarchetta; do notstretch. Advisoryflag retained, nofalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B020021024-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:17:12.371990+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-020",
+          "sha256": "424ad1145b6445271a9bf49f78f6a95caf526228efd995ca3aa414de07dd02b7",
+          "target_ids": [
+            "3b71ff43-c59b-4021-90e1-15d4c84edbd3"
+          ],
+          "candidate_ids": [
+            "REM-027"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-020-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-c62915b4-c2fd-43fe-82f8-e26417708fd3.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-020-v2.arguments.json",
+          "arguments_sha256": "60a54e9c3527ce7f306350c41d460e2c42f19c28083e29bd1eea331f09994566",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-020-v2-generation-receipt.json",
+            "sha256": "877ee6fb68948c41ec07b6a0ac51bb417d62840a8c641b98fa22018c61599139"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "ItalianFiat1254door/fourrectangularheadlamps, continuouswindshield corrected, not125p/124.",
+          "advisory_framing_exception": "RootindividuallyFULLactualcorrectedPNGacceptscompletebalancedcarwith77.08percentwidth/11–12.5percentclear sidebreathingroom. Widthreviewandnaturallowheightadvisorywaivedexplicitly; nofalse numericPASS, no stretch/clipping."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-021",
+          "sha256": "9eaee4d503145368fdcddeece479cc983aa867f9f34cdcaa512cc1f965940ad7",
+          "target_ids": [
+            "01e69279-10b8-43dd-ae85-1f9197250c91"
+          ],
+          "candidate_ids": [
+            "REM-028"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-021-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-5f52306f-824c-42be-b789-860e1a2f7c10.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-021-v2.arguments.json",
+          "arguments_sha256": "2ff54ab51d5843d6093afcec877f181a612630bd2a50b1baecd334a4489b6751",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-021-v2-generation-receipt.json",
+            "sha256": "c2e6a95ea6cbc23a43abf29a2d1f2fb39da6d4a64885c0cc72706ab4e6ebc225"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlySHORTnoseVW1600Variant TWOside-doors/longlevelwagonroof/threesideglasssections/rearlouvers, continuousfrontglass corrected.",
+          "advisory_framing_exception": "RootindividuallyFULLactualcorrectedPNGacceptscompletebalancedcarwith75percentwidth/11–12.5percentclear sidebreathingroom. Widthreviewandnaturallowheightadvisorywaivedexplicitly; nofalse numericPASS, no stretch/clipping."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-024",
+          "sha256": "11bb60978f846fc6f2c1949de72a9ea7ebaf8f6dd65c6d64d1af42c908e36812",
+          "target_ids": [
+            "6890f5ba-1556-47cb-8a25-3029a32c5099"
+          ],
+          "candidate_ids": [
+            "REM-031"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-024-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-e1092b00-0f4f-478e-91e9-ab6fec9180b9.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-024-v2.arguments.json",
+          "arguments_sha256": "78289ecb6ee440b2fd96fb2d1120edff85aed6e5db5ca137aa3b3f129480e138",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-024-v2-generation-receipt.json",
+            "sha256": "c79bc5e2498bde4045fa200e796c0d2c253988b2363a8b3490fa8de9a5d88f9e"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Early Series I Iso Grifo closed coupe, flat bonnet and four uncovered round headlamps; corrected short HORIZONTAL stacked vents on front fender and rear quarter, continuous glass; no later 7-litre scoop.",
+          "advisory_framing_exception": "RootindividuallyFULLactualcorrectedPNGacceptscompletebalancedcarwith76.04percentwidth/11–12.5percentclear sidebreathingroom. Widthreviewandnaturallowheightadvisorywaivedexplicitly; nofalse numericPASS, no stretch/clipping."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B022-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:11:02.885662+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-022",
+          "sha256": "0843fdeaf2dce89ae111bfecb7225e3a4bed1444616061f8609a8a645f6ef991",
+          "target_ids": [
+            "b0b85423-5ae8-4bf4-99b7-4ed1aeb9b74f"
+          ],
+          "candidate_ids": [
+            "REM-029"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-022-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-28307a7d-7d6a-4b9f-9d2c-5246e3084074.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-022-initial-proposed-arguments.json",
+          "arguments_sha256": "786b503a76539fffeabd0dd8366e6f0c6cb208c48587d609b4840bad69f84e67",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-022-v1-generation-receipt.json",
+            "sha256": "9a95d8eaf885fd7e81e02c67712513aa403fc9d12e9be89260c3cc56027b357b"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Closed2doorV280Ghiacoupe asactualperiodfrontandminiature: oneouterroundheadlampperside, widechromelatticegrille, longhood/triangularrearquarterglass/shortdeck, continuouswindscreen; noengine/year/productionclaim.",
+          "advisory_framing_exception": "RootFULL accepts73.44percentwidth andnaturalcoupeheight, balanced13percent sidebreathingroom, completecar/no clipping. Slightwidthadvisorydeviation acceptedvisually, nofalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B023025-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:13:55.372234+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-023",
+          "sha256": "ca0856881852cd73b604b84fd69d917c394711a4d59b613145e626fc44639824",
+          "target_ids": [
+            "3cb97c3f-7e17-4fba-8bfd-0ecd9f39809b"
+          ],
+          "candidate_ids": [
+            "REM-030"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-023-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0224aa6d-14ef-44fe-a710-51ee6aa4619b.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-023-v1.arguments.json",
+          "arguments_sha256": "7f426370d71534fd5dd3c12ff8b048c120a57d6039e36aa2f84cc0be952f2e51",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-023-v1-generation-receipt.json",
+            "sha256": "440caf0d36cf22692ea0f9a0dfad08d491652ed3f2589b07115fee95d94937d1"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "PrimulaCOUPE slopingrearwindow/triangularrearquarter/shortdeck andfins, two-sidedoors/oneroundlamp eachside; separatefromoldhatchback.",
+          "advisory_framing_exception": "RootindividuallyFULL actualPNG acceptsbalancedcompletecarwidth0.6615 andgenuinelowcoupeheight belowgenericband; smoothpaint/singleglass/noclipping. Advisoryheightflagretained; no distortion orfalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-025",
+          "sha256": "9470316d5f5c35ce18c25c488619bc3f5b45a9c04c540027791380ea872625a7",
+          "target_ids": [
+            "7dad2e02-f388-4f2c-bfd2-9bdce89a3364"
+          ],
+          "candidate_ids": [
+            "REM-032"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-025-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-f419dcdb-1c65-4b6a-9e5e-2cf6f628aad0.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-025-v1.arguments.json",
+          "arguments_sha256": "8ad0807d179862a28c72823c26a7b7a6997a3eccc4647de446cfd1d9e685cc93",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-025-v1-generation-receipt.json",
+            "sha256": "a02892b25b3dcaeb6d3f11f04dbda3202387f45b7f590a66f9b12a8f4c294543"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "ClosedFerrari275GTB4 longnose/coveredheadlamps/fourfrontfenderslantedvents/rearpillarlouvers/wirewheels, NOTNARTSpider/Daytona.",
+          "advisory_framing_exception": "RootindividuallyFULL actualPNG acceptsbalancedcompletecarwidth0.6979 andgenuinelowcoupeheight belowgenericband; smoothpaint/singleglass/noclipping. Advisoryheightflagretained; no distortion orfalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B026027-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:24:05.177745+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-026",
+          "sha256": "8759cfaf80e1f702e244b07a1b495bd9317570c9a6afe75e2347d50e73896e86",
+          "target_ids": [
+            "3c6f0ef6-cb0a-4550-b06a-022f72933d88"
+          ],
+          "candidate_ids": [
+            "REM-033"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-026-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-4589c087-a047-4f0a-958e-407de8f42ffa.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-026-initial-proposed-arguments.json",
+          "arguments_sha256": "2e1a1aa0616966652988eeaf705be52e166ca0f3e85e471767407e2fa7292dac",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-026-v1-generation-receipt.json",
+            "sha256": "540e117b51b1b895a6563b8dae9feae8635a6b4bd39c81fb0cd6da026414e7a0"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "1965BertoneMustang customtwo-doorcoupe, hiddenheadlampsbehindfullwidthgrille, subtlebonnetbulges/sidehorizontalvent/airywraparoundrearwindow, NOTstockMustang/Boss.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebody width72.4percentwithin65–73widthband; naturalverylowracing/customcoupeheightbelowgenericbandretained, notstretched. No clipping orfalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-027",
+          "sha256": "0c83a6f48ef8579e443e804c5a97c2850130cbe86eaccb7dbf80667478986f5b",
+          "target_ids": [
+            "90c80f01-7901-4af4-af6a-16a2f9c90f78"
+          ],
+          "candidate_ids": [
+            "REM-034"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-027-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-a62584c8-46c7-4fb3-a144-d9d273bb9ec1.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-027-initial-proposed-arguments.json",
+          "arguments_sha256": "5c471b04950d56a4b2d58e8e866104895957c6fc6d8b21c249a4e734db527fca",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-027-v1-generation-receipt.json",
+            "sha256": "c20e6c5b55c2fca0b680e0c8ecb0b4d4682a2584b20d4eb2b3719cbf293c2bd4"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Chaparral2J boxyopenfanracer: shallowrectangularnoseintake, lowcockpit/hoop, boxyrear/skirts, reartwinfansnaturallyhiddenfromfront. Plainwhitebody, no inventedracenumber/driver orwing.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebody width67.19percentwithin65–73widthband; naturalverylowracing/customcoupeheightbelowgenericbandretained, notstretched. No clipping orfalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B028-C045-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:27:56.335780+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-028",
+          "sha256": "11a30e149c867adbb3547196d6e25d9ec5b1f62f34eca6a1e874b7191aad9966",
+          "target_ids": [
+            "37b13f6a-e25d-4f34-886e-97427d33e977"
+          ],
+          "candidate_ids": [
+            "REM-035"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-028-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-60c8ef1f-8882-46bf-a361-a430fdf327ad.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-028-v2.arguments.json",
+          "arguments_sha256": "ca00166d7ae9433df5fd0e36a6665a2ad03930395abd4d8d31b934a5c4dfec90",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-028-v2-generation-receipt.json",
+            "sha256": "bd47e6106f24e037cf558fae95f6a6e58cbb691dd2537e7202f0b5c037556ec9"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "ClosedFerrari330P4berlinetta lowbody/domedglass/narrowroofbridge/coveredheadlamps/enginewindow; correctedplainblackLOWracingbuckets, periodwoodrimwheelretained; noexactrace/chassisclaim.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebodywidth~71–72percent/natural lowheight; canvas/background/clippingpass; preserve proportions. Heightadvisorywaivedexplicitlywithoutfalse numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-045",
+          "sha256": "05189cda630982ca4c823a3192e39456352d9428036e7b33b167aff4c8c085c3",
+          "target_ids": [
+            "f8deece2-a02b-4bf2-a9a8-521725831722"
+          ],
+          "candidate_ids": [
+            "REM-057"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-045-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-a5e2cce3-826b-48f2-ac96-23c831f57916.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-045-v2.arguments.json",
+          "arguments_sha256": "d57f84a77c17854c709d38934639a762b7f3570b5f4e3ede0681e08948a73884",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-045-v2.receipt.json",
+            "sha256": "0d01470548f2ee03f2cc2020638f57e76dbbb0b14b34035032e9c24394ce07c6"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlyTWOdoorFordConsulCortinaMkI saloon, roundfrontlamps/shallowgrille/fixedquarterglass, correctedONEroundsegmentedrearcluster. RootassessedvisiblelensasNARROWobliqueellipseatfarrearcorner, notbroadsidecircle; acceptableperspective. NoMercedesverticalstack.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebodywidth~71–72percent/natural lowheight; canvas/background/clippingpass; preserve proportions. Heightadvisorywaivedexplicitlywithoutfalse numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B029031-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:37:49.316089+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-029",
+          "sha256": "f2bbb6e5933e830fd2819870a3a26be62c21ecc4438aaa5df46e535371597440",
+          "target_ids": [
+            "12e5a4ca-81c8-47ff-950f-57910eaddc53"
+          ],
+          "candidate_ids": [
+            "REM-036"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-029-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-7824bdd8-6aec-4705-94bf-15a8c8825adb.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-029-initial-proposed-arguments.json",
+          "arguments_sha256": "92dd0c9e6fa2cf6300666f2683d58e05a0359cbb5b1bc00ee2a212a1561e5a4f",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-029-v1-generation-receipt.json",
+            "sha256": "07d0e65b5603fed4253323434ee433930c2d4f5664e6da0342f2b9ae5a8b3648"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EarlyclosedToyota2000GT fastback, popupsDOWN/lowrounddrivinglamps/narrowgrille/longbonnetandglazedrearhatch, notBondroadster/modernToyota.",
+          "advisory_framing_exception": "RootFULLacceptsbalancedcompletecar/natural lowGT height andclearunbrokenglass. Ordinaryheightadvisorywaivedwithoutstretch orfalse numericPASS; no clipping."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-031",
+          "sha256": "fb74ece58ba6a5a2d30f86972dd85c49e0283e103932673cee2b3fd8356d3188",
+          "target_ids": [
+            "9d0ccac7-8864-4742-a34b-6197c00406c1"
+          ],
+          "candidate_ids": [
+            "REM-038"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-031-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0e5f0410-0ef0-40e1-a451-558cfab72004.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-031-initial-proposed-arguments.json",
+          "arguments_sha256": "09b06267ea7779c3a26159f8c73232f9906989a052f276c82e07580d67d24ded",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-031-v1-generation-receipt.json",
+            "sha256": "5ad50458f778235b1c87fae49e5afb2f611d87677370314bb79d87913fbec150"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "EARLYnarrowbodyPantera closedtwo-doorwedge/popupsDOWN/slattedtriangularrearquarter/buttress, noGT5flares/wing/bodykit/giantbumper; notMangusta.",
+          "advisory_framing_exception": "RootFULLacceptsbalancedcompletecar/natural lowGT height andclearunbrokenglass. Ordinaryheightadvisorywaivedwithoutstretch orfalse numericPASS; no clipping."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B030v2-B033v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:46:50.353916+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-030",
+          "sha256": "b21975389be63dde6850bb61347f467f38b5354956471373f2064f529e7c78f2",
+          "target_ids": [
+            "917424d1-9f45-4d54-8371-21f9ee924303"
+          ],
+          "candidate_ids": [
+            "REM-037"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-030-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-1092b190-1f75-4e4e-bfe9-1f581f886c93.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-030-v2.arguments.json",
+          "arguments_sha256": "2952fa976ff02be41802d4cdbefe3952767397a664f9050a32ba6192d6d15824",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-030-v2-generation-receipt.json",
+            "sha256": "7c7cfa6c2887a3635453de5917f4f007340499b2d4ee9cc8b9cfcdac06039138"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "DocumentedIguanalowclosedtwodoorglassroofwedge;smokedtranslucentroofandseparaterearglass,Alfashieldandtwotierfront,continuouswindscreen. NoMercedesinteriorcopied.",
+          "advisory_framing_exception": "Width73.96percent,height38.28percent advisoryFAIL preserved. Naturalverylowconceptbody proportions and12.5percentsidemargins acceptedmanually; no crop/stretch."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-033",
+          "sha256": "35c8a4ddc4c55827b9d6400c3632e6085a4e7ab08730bf0fbb95e3891bfba4e2",
+          "target_ids": [
+            "6c2a9c80-6218-4678-b30b-aa4b592f1161"
+          ],
+          "candidate_ids": [
+            "REM-040"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-033-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0be5dbbe-9952-4c38-86fc-cd407828e24d.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-033-initial-proposed-arguments.json",
+          "arguments_sha256": "ff623e60540f84a5e086553b4dc9cf24c3ac49a78a5e7018aa89a95e29f67d12",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-033-v1-generation-receipt.json",
+            "sha256": "63420e5a8575bc0f9ec2f36a874cc58475de9f9765018a8bf1305323f495352e"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "FirstseriesSebringclosed2doorformalnotchback,fourroundfrontlamps/ovalgrille/trident/modestcentralbonnetinlet,frontfenderhorizontalvents. DistinctfromMistralfastback.",
+          "advisory_framing_exception": "Width68.23percent,height39.84percent advisoryFAIL preserved. True lowcoupe proportions;balanced15percentmargins andcompletevehicle manuallyaccepted; no stretch."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-B032-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:50:27.700376+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-032",
+          "sha256": "f8896a5db22f805a4f17b65a7ed11ccf5d0acfb252bbfa0a0b474d503efc7f5e",
+          "target_ids": [
+            "83f0f405-703e-42d0-a26e-ca5d4b472bcb"
+          ],
+          "candidate_ids": [
+            "REM-039"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-032-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-252cf267-a33b-4d6d-9ac4-5effa4669855.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-032-v2.arguments.json",
+          "arguments_sha256": "cfdf901ac33a9f55e86df84fd33ade237819fec284b3aa72de7eb10593273798",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-032-v2-generation-receipt.json",
+            "sha256": "ab9172417a93c0c91e45d1a7eba017801b68817d957f266b78a78c52efcb1ead"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "CorrectedRo80lowtaperedbonnet/flushoblongheadlampswithouterambercorners/shallowwideNSUgrille/thinwraparoundbumper,nouprightoverriders;airyfourdoorarchedcabin,rakedcontinuouswindscreenandshortboot. Full-sizebasebodyonly.",
+          "advisory_framing_exception": "Width73.96percent/height42.97percent advisoryREVIEW preserved;naturalairyRo80saloon,balanced12.5percentmargins,completewheelsandbodyacceptedmanually."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C034036-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:06:18.712242+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-034",
+          "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+          "target_ids": [
+            "be085ab9-68e7-46a8-9e5c-e87593d759e8"
+          ],
+          "candidate_ids": [
+            "REM-041"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-034-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-57490a4c-d830-4e77-a61c-a9453f7e1e57.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-034-v1.arguments.json",
+          "arguments_sha256": "48f2d71a931711c1ffdd2a337a93181cda20c21aca17076262a570844fabf00c",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-034-v1.receipt.json",
+            "sha256": "6c75dc8e3a7146855b5358070e20195add87420d156a9f303a8c21716d7330cd"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "W113230SL Pagoda hardtop fitted, allpanelsclosed, European stackedlampfront, continuouswindscreen, one longdoor/side, nofabricroof.",
+          "advisory_framing_exception": "Root individually FULL inspected native. Width0.6562 is in65–73advisoryband; natural low hardtop/coupe height0.3984 correctly falls below generic51–61heightband. Complete balancedcar/broadsidebreathingroom; preserve true proportions, no stretch. Generic review/fail height flag is explicitly waived, not relabelled numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-035",
+          "sha256": "75e7d8f50b0d344d056095bd1a56b82e1b2d4f950bea1b7bc894a3ea4d6819c9",
+          "target_ids": [
+            "2e819c9b-7f19-4508-ba33-36bdf9ae296a"
+          ],
+          "candidate_ids": [
+            "REM-042"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-035-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-28e38c4d-c7d8-41f9-a097-6326a1ae2cda.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-035-v1.arguments.json",
+          "arguments_sha256": "ce4a10cc07c04cad1a44e76333d6b31c2869eadcbfbf96f132eea7350a773125",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-035-v1.receipt.json",
+            "sha256": "1649ac38dbe7793316d400d2be469fadbbb471893d08e1b83e00ceae91dcba1a"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Standard250GTBerlinettaLusso closedcoupe, gracefulfastback longnose/lowhoodinlet, mainandlowinboardauxlamps, wirewheels, continuouswindscreen; notGTO/Fantuzzi.",
+          "advisory_framing_exception": "Root individually FULL inspected native. Width0.7135 is in65–73advisoryband; natural low hardtop/coupe height0.4062 correctly falls below generic51–61heightband. Complete balancedcar/broadsidebreathingroom; preserve true proportions, no stretch. Generic review/fail height flag is explicitly waived, not relabelled numericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-036",
+          "sha256": "b2b3141bca224ee4b482943ff94fefc73d53cb38074f76d6057329e5ecdd3033",
+          "target_ids": [
+            "7547cdcc-3aab-4ce2-9b1e-a501496f6a39"
+          ],
+          "candidate_ids": [
+            "REM-043"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-036-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-fd554580-0cb0-4c42-8027-3056b5655dec.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-036-v1.arguments.json",
+          "arguments_sha256": "d2bc23912f344861bb51d5256f9fb223935c79b83f8d7c7ee0b582ea54cb678a",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-036-v1.receipt.json",
+            "sha256": "1a22e222734d6e0aba597c2b8bc8dba350b2604770b1b3575e4a052b923d004a"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Fiat1500SiataTSMichelotti closedtwo-door notchback, fourroundheadlampspairedinovalendedrecesses, widefinelatticegrille/slimchrome bumper, continuousglass.",
+          "advisory_framing_exception": "Root individually FULL inspected native. Width0.7292 is in65–73advisoryband; natural low hardtop/coupe height0.4609 correctly falls below generic51–61heightband. Complete balancedcar/broadsidebreathingroom; preserve true proportions, no stretch. Generic review/fail height flag is explicitly waived, not relabelled numericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C040041-v3.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:22:43.408286+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-040",
+          "sha256": "947dbb5edfc3794cbd6895b228b51d1b95f34fa81c25ec46cb8ac0f97fd6922d",
+          "target_ids": [
+            "b65fa213-6fc9-497b-9d15-42e9d1600b77"
+          ],
+          "candidate_ids": [
+            "REM-050"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-040-v3.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-200e9826-8a77-41e1-9e62-35aad4241289.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v3.arguments.json",
+          "arguments_sha256": "fdc0ac4a4619dc7f60820cc472a9bc7922e5b1f64a36f9397f4ea7b0e7743b14",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-040-v3.receipt.json",
+            "sha256": "63ed58c0035f2e8526b2a29caa95838b0701f86289bb8edc6f1aea59442c2ed5"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "StutzDV32 open low-cut two-seat sporting body, smooth low tapered bare rear tail, no roof/hoodbundle; lamps below radiator top, sidemount spares and thin period centre windscreen support.",
+          "advisory_framing_exception": "RootindividuallyFULL actualv3 acceptscompletebody width75percentwith11.5–13percent clear sidebreathingroom; nativecar/equipmentcorrectandwellcentered, naturalheightbelowgenericpassengerbandretained. Advisorywidth/heightreviewexplicitlywaived, no numericPASSclaim."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-041",
+          "sha256": "3df52d5edd8cf2ef7194b11c6ce82543d4d2d5ab969712df0feefe3f913635fc",
+          "target_ids": [
+            "2f459db0-5524-4eff-97d7-032dffffbccf"
+          ],
+          "candidate_ids": [
+            "REM-051"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-041-v3.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-06a82141-96f7-4267-a14b-421887f1adad.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v3.arguments.json",
+          "arguments_sha256": "97e7fc980be998386518d5d081d1e4ad0ec5647129434d94f4783ddaf65f6dcf",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-041-v3.receipt.json",
+            "sha256": "ed8e4cc9f74a0055acc35f809cf5d90c32674ab4f70d6b17856a305c6934c251"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "StutzDV32 conventional convertible body with RAISED fabric hood and open side aperture. Corrected solid rear-SIDE canvas: no sidequarter hoodwindow; only backwall rearwindow may be hidden from front. Lamps below radiator top; period thincentre frame.",
+          "advisory_framing_exception": "RootindividuallyFULL actualv3 acceptscompletebody width77.08percentwith11.5–13percent clear sidebreathingroom; nativecar/equipmentcorrectandwellcentered, naturalheightbelowgenericpassengerbandretained. Advisorywidth/heightreviewexplicitlywaived, no numericPASSclaim."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C042-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:16:17.774048+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-042",
+          "sha256": "eee42df6a529da837467efcf7ed3f22a335a7cdcb36db3f7990ea5d5caf7fb61",
+          "target_ids": [
+            "54ef6050-a6e4-4f53-b9f7-e1254a19f496"
+          ],
+          "candidate_ids": [
+            "REM-052"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-042-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-b09d707b-da72-405f-967a-da43937f9ceb.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-042-v1.arguments.json",
+          "arguments_sha256": "edcd052f13790e98ba844e298e87c859b415c6a7bbd00d5a7c59c7452e60cdfb",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-042-v1.receipt.json",
+            "sha256": "40b96b1b2862f82fdf8d415bdd12013cd653f2fbc13027e4e4a9402b0155ff18"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "StutzDV32 conventionalhigher/squarerear convertiblebody, OPENcockpit andbroadfoldedcanvashoodbundlebehindseats; thinperiodcentre-frame deliberatelyevidenced; lampsbelowradiatortop/side-mountedspares/runningboards. Distinct040barelowtaperedtailand041raisedhood.",
+          "advisory_framing_exception": "RootFULL accepts78.12percentwidthwith10–11.5percentcompletecar sidebreathingroom; naturalequipmentextent/bodyheightnotdistorted, noclipping. Widthandheightgenericadvisoryreview explicitlywaived; notnumericPASS."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C043044-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:24:48.819380+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-043",
+          "sha256": "6f884679430f4cf72634d736f63b539e17b21872b4af6482d0552a2d541850d8",
+          "target_ids": [
+            "3154e129-9b54-444a-8d04-620999d57aa0"
+          ],
+          "candidate_ids": [
+            "REM-053"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-043-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-6014a549-fb83-4e1c-a7bd-bb94056a6d95.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-043-v1.arguments.json",
+          "arguments_sha256": "95e16ff64c00b3fab9df07ba8c7545fb56c047f2b7cff1b0158b2c62bba5d927",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-043-v1.receipt.json",
+            "sha256": "6376e8153faac7f185ee2f87fbe3e05c1832ac3db15e8bae4333ec3fd2d9289b"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Documented veteran-car DESIGN represented by miniaturelabelWanderer1904: singlehighbench/flatcanopythin stays/NOfrontwindscreen, shortbonnet/brasslamps/redspokewheels. Audi1906/1913counterevidence retained; thisisnotassertionofauthentic1904Wandererproduction. No metadatachanges.",
+          "advisory_framing_exception": "RootFULL accepts naturalTALLsinglebench/canopybody:58.85percentW/68.75percentH withfullcanopy/wheels/margins. Widthbelowordinarycarbandisnecessarytopreservenaturalshortwheelbase/tallcanopy within1024height; donotstretchwidth/cutroof. Genericreviewwaivedexplicitly, notnumericPASS."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-044",
+          "sha256": "fc5d5beb02d748ae87363ba638247d0dea9bce5fb1bf01831255ce75b6750539",
+          "target_ids": [
+            "1daaa37e-8b3c-4ee9-9777-fcbea7c36d65"
+          ],
+          "candidate_ids": [
+            "REM-054"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-044-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-10e04c7d-e0a0-4a89-9e87-2af4d900b555.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-044-v1.arguments.json",
+          "arguments_sha256": "4052ee592f3a3f2ac35e5314c7c7ef33e72eebef8093bb36338bf4347056370b",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-044-v1.receipt.json",
+            "sha256": "26282d3534c2987c120b5720324dcba1da7a0b19304118477d60cea273df44ba"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Brass-eraFordT TOURING two-seatROWS underraisedfabriccanopy, openfrontentry/rearbench/uprightperiodwindscreen/brassradiator/lamps, separatefenders/woodspokes; notrunabout/closedSedan/TT.",
+          "advisory_framing_exception": "RootFULLaccepts71.88percentW andnaturalTALLtouringcanopy69.53percentH, fullroofandwheelswithivorymargins/no clipping. Genericordinarypassengerheightadvisorywaivedforhistorictouringgeometry; no distortion/numericPASSclaim."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C046-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:38:09.281001+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-046",
+          "sha256": "2cc586a0b9285c1447103114df1a3201fe8f7cb3e0932057dd5f983382bc6fa7",
+          "target_ids": [
+            "babe2740-bbda-4867-b377-1e693cb14541"
+          ],
+          "candidate_ids": [
+            "REM-058"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-046-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-c69e8d68-2b58-41fc-a947-2a3f7a3de326.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-046-v2.arguments.json",
+          "arguments_sha256": "7086675e0d6905d3084c134832c29f593de9b4bd34048a34c8b5fcb76fc16dc2",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-046-v2.receipt.json",
+            "sha256": "b79c42c1d37f0b5719125c2248f6c1d6cf04692d537b706d9587dedf256fa82d"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Four-doorInnocentiIM3 shortuprightADO16saloon, tallovalcombinedlampunitsMAINupper+SMALLlowersignal, widefinegrille; correctedunambiguoussinglefrontglass/shortmirrorstem, allpanelsclosed. NoSiatahorizontallamppair/2doorbody.",
+          "advisory_framing_exception": "RootFULLactualnativeacceptsbalanced68.23percentwidth/52.34percentheight withinordinarypassengerbands; fullcar/canvas/background/clippingpass."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C047048-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:35:59.605737+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-047",
+          "sha256": "12ac4767a3ebd93d1a38bba8fa6af6caaec259d75689348a1060414adbec973e",
+          "target_ids": [
+            "0666c84c-dfda-4ab6-946f-b575114bae63"
+          ],
+          "candidate_ids": [
+            "REM-059"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-047-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-7b74758d-c52a-416b-ad6b-ce0446dea270.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-047-v1.arguments.json",
+          "arguments_sha256": "dd0a6c5cf891c80d5c30ec7d098265b27877bef99b4808183d681f72968536fe",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-047-v1.receipt.json",
+            "sha256": "597d519c1ee9199d9ce9d3c2f7b4d6e38813a2ec4958d1a0015d442abddd6761"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Giulia1600SprintSpeciale closedlowtwo-doorroundedcoupe, outerroundheadlamps/Alfashield/lateralmesh/thinbumper, wraparoundrearwindow; notGiuliasedan/TZ/Spider.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebody width70.83percentandnaturalheightbelowgenericband, no clipping. Heightadvisoryexplicitlywaived; no numericPASSclaim."
+        },
+        {
+          "group_id": "SREM-ILLUSTRATION-048",
+          "sha256": "aa70343898e4f23894af11e180740fd7a5ad3bce722ec644b064a47d34a30f07",
+          "target_ids": [
+            "4044267e-3f0f-481b-81f3-45e5f17c12b6"
+          ],
+          "candidate_ids": [
+            "REM-060"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-048-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-03230bd4-f26c-43e8-9559-327d8e20f7e1.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-048-v1.arguments.json",
+          "arguments_sha256": "d768205d3418796e17cf2a93f68f0c094cb222b7820d5c1c8f481077db7f4807",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-048-v1.receipt.json",
+            "sha256": "c2d0634bc0b6317ed7d2587b5b00ed76d1ceada0c56957f458532ed6b7277ed0"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Fiat500Giardiniera extendedestatecargo roof/glazing/rearpillarventslats, TWOrear-hingedfrontdoorswithhandleatfrontedge, closedlongcanvassunroof; notstandardshort500/126/modern500.",
+          "advisory_framing_exception": "RootFULL acceptsbalancedcompletebody width66.15percentandnaturalheightbelowgenericband, no clipping. Heightadvisoryexplicitlywaived; no numericPASSclaim."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C049-v1.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:49:53.036096+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-049",
+          "sha256": "10627cdbc1fc276447a47952ed7f9976c7bbe6cba0349eb88c2a806545468229",
+          "target_ids": [
+            "8fe55cbe-a874-42b0-90a5-b728e2211cdf"
+          ],
+          "candidate_ids": [
+            "REM-061"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-049-v1.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-6562638b-4282-4309-9552-8b9a4da93097.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-049-v1.arguments.json",
+          "arguments_sha256": "4436066c191ec40e016e985442c65a959760b78c94ea87e7e2035bf245d203a1",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-049-v1.receipt.json",
+            "sha256": "8cf20a8d37300d5bdfc2688dd1bf8a1836ef5442f013957c7e3a830292bb1871"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "Documented1970Boss302fastback: exactlytworoundfrontlamps/outercoves/chinlip,lowfixedSportsRoof,longslopingrearandpedestalspoiler; no1969fourlampfront/noShaker. Ordinarycolourignored; noyearmetadatachanges.",
+          "advisory_framing_exception": "Width73.96percent/height42.97percent advisoryREVIEW preserved. Natural lowfastbackwith balanced13percentmargins, wholecar andpedestalspoiler visible acceptedmanually. No externaltransforms."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C050-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:54:13.405914+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-050",
+          "sha256": "79248a707e0f4e061a6d1f4b0b4cc6fd4617676aee8fcf911b61fe641a3656ab",
+          "target_ids": [
+            "ab7d3c67-4101-4ba9-a9b1-9343add3716c"
+          ],
+          "candidate_ids": [
+            "REM-062"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-050-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-5ee995b2-4e47-46d9-99f6-2eea07a50f96.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-050-v2.arguments.json",
+          "arguments_sha256": "3c7e912092f41cd96f68b9d42421de55b0e1325032898226edb455b4cbcdcc16",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-050-v2.receipt.json",
+            "sha256": "00a4a91e42ab4ad32a0496c93d9d7dd1681b4212e171df0027d0c90f74b64dd4"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "OpenlowTipo33-3sportsprototypebasebody,coveredovalheadlamps/open2seatcockpit/lowrearwheelpods/fins/channels/nohighwing. Plainlowracebucketsandlightweightopenracingwheelsnow distinctfromroadMercedes. Noexactrace/chassis/liveryclaim.",
+          "advisory_framing_exception": "Width78.12percent/height38.28percent advisoryFAIL explicitlyretained. Wholelowspiderwithbalanced10.94percentmargins,allwheels/hoop/tailvisible,noclipping; slightlylargerthanordinary69percenttargetmanuallyaccepted forcompletecomplexbody. No rastertransform."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C051-v3.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T22:02:52.674659+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-051",
+          "sha256": "b8e43794f5f0b55cd68339b274a7da1112f04ecb893f4d4e02ebfad6b665ea0a",
+          "target_ids": [
+            "410d5b8d-78d1-483d-a142-ad7415797fde"
+          ],
+          "candidate_ids": [
+            "REM-063"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-051-v3.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-86ca3b5d-76e8-42f5-96a0-3da3a29c458e.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v3.arguments.json",
+          "arguments_sha256": "49cb3986d5e53ab94d62303fef35ab42f3db3e1ccf76a41c8cf1f507163d096b",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-051-v3.receipt.json",
+            "sha256": "035647d9bc0e4a41c5b69d7c20ae1b6f0a8ec44431936f7f97280fa5c5477c32"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "DocumentedGMAstroIIXP880closedmidengineconceptbasebody,lowpointednose/closedconcealedlampcovers/flowingrearhaunchesandengineclamshell. Correctedconventionalshortpaintedroof/slimAandBpillars/separatefrontanddoorwindowpanes,compacttwo-bucketcabin/finewirewheels;noAstroIbubble/productionC3substitution.",
+          "advisory_framing_exception": "Width77.60percent/height38.28percent advisoryFAIL retained. Wholelowconceptbodywithbalanced11percentmargins,allwheelsandbodyvisible/noclipping. Rootmanuallyacceptsslightlylargercompositionsavenativebodyproportions; no externaltransform."
+        }
+      ]
+    },
+    "work/soviet-remakes-images-20261128/root-native-adoption-C052-v2.json": {
+      "schema": "SREM_ROOT_NATIVE_ADOPTION",
+      "status": "ROOT_ACCEPTED_NATIVE_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-28T21:54:50.394248+00:00",
+      "assets": [
+        {
+          "group_id": "SREM-ILLUSTRATION-052",
+          "sha256": "14780e0740ea563039b919baac050cbb9817eb005fc4e366ae555ee4edd80ab4",
+          "target_ids": [
+            "171ffbcd-a244-4606-a301-fa1b5c8e34f4"
+          ],
+          "candidate_ids": [
+            "REM-064"
+          ],
+          "native_path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-052-v2.png",
+          "native_original_path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-784cc1b1-cc71-4df0-a9da-97eb646d47d5.png",
+          "arguments_path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-052-v2.arguments.json",
+          "arguments_sha256": "e2c4fede7ecd1894be9b39ff5cf269ad0ba13228e2dfc4d4efde272774f95e59",
+          "produced_receipt": {
+            "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-052-v2.receipt.json",
+            "sha256": "0f2a00ab9f0465c3b8641c1ee7875be8684d0d9fac162acc851e9223baa5217e"
+          },
+          "root_FULL_viewed": true,
+          "factual_identity_accepted": true,
+          "visual_standard_accepted": true,
+          "manual_visual_assessment": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true
+          },
+          "factual_scope": "DocumentedOPENFerrariCanAmminiaturederiveddesign,shortbroadnose/fullwidthintake/noheadlamps/plainlowracebuckets/onehighhorizontalwingontwostruts. 312Pvs612subtypeUNRESOLVED,noengine/race/date/chassis/productionhistoryclaim. Existingcardmetadataunchanged.",
+          "advisory_framing_exception": "Width64.06percent/totalheight40.62percent advisoryREVIEW preserved. Cameraoverpulledslightlybelow65percentminimum; naturalverylowracerpluscompletehighwing hasbalanced17–19percentmargins,no clipping. Rootmanuallyaccepts0.94percentagepointwidthshortfall tokeepwholewing/bodyunobstructed,no externaltransform."
+        }
+      ]
+    }
+  }
+}

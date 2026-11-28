@@ -1,0 +1,69 @@
+{
+  "schema": "SREM_IMAGE_TEXT_EVIDENCE_MANIFEST_V1",
+  "builder_sha256": "d94a8ec82e1f15c5f42592dbdf4faf92fc9d92926ca49b1076a24010140e6af5",
+  "runtime_verification_code_sha256": "fe8a0f1f40e363da8e9b88df4fc355301c3d7102ea6649a6031369648679c921",
+  "binary_files_in_packet": 0,
+  "original_inputs_unchanged": true,
+  "core_cards": 54,
+  "preserved_existing_core": 5,
+  "accepted_new_masters": 49,
+  "actual_new_bindings": 49,
+  "actual_builtin_calls": 83,
+  "entries": [
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/README.md",
+      "sha256": "b9321835d671ba002284550276c0bd7ffa72370de445cb380e2aa93044bd8718",
+      "bytes": 1007
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/accepted-native-assets.json",
+      "sha256": "8e3ce65b6285d5605e7c00e257ea4b220f5209a7fcd7ca0fbcf3cc6410486e3b",
+      "bytes": 154625
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/actual-owner-media-bindings.json",
+      "sha256": "8f89d732479dfc8e3f2faf5380428a812eabbbdbaa477dfbd9d9c96e13f97559",
+      "bytes": 58197
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/actual49-image-disposition.csv",
+      "sha256": "c105cc127953e6e0b488e54a435d878d786f56009883b2ba2422a194e8f5b7f8",
+      "bytes": 8632
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/final-public-verification-summary.json",
+      "sha256": "150d3743919cbdbee42546aabbae524efb96a57fbbc138ff0d5d3636c94fc122",
+      "bytes": 1906
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/generation-attempts.json",
+      "sha256": "38301ebe94ef21315dee0a9e3eef614de5f2ff345b58fc91b87cd1ed4ebde1a4",
+      "bytes": 614339
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/qa-history-and-blocked-versions.json",
+      "sha256": "6c6400e719380790436857d90e34e2a28c23d6517640952eb399d919e99abc83",
+      "bytes": 62227
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/root-authority-and-adoption-history.json",
+      "sha256": "65b31fbce8fb1850c81d79201f3442e445b3f0f6f7cbf29b0697172a45cb8191",
+      "bytes": 186007
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/source-and-runtime-input-hashes.json",
+      "sha256": "2bb6e9063de796ad26841338d9bf65c3f02d5059db20c1b1ba8b9add2578780d",
+      "bytes": 130195
+    },
+    {
+      "path": "docs/renovation-2026/evidence/SOVIET-REMAKES-IMAGES-20261128/source-body-facts-and-groups.json",
+      "sha256": "040ff218d4cacd610fb72488eb905a2a4e71a776c1143c4abe9fad53ca677cb7",
+      "bytes": 596470
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-SOVIET-REMAKES-IMAGE-CLOSEOUT.md",
+      "sha256": "d543c2f5a1e83fdfa16a59218c29a113d437ca610fad67d3a9e4a3830c990d59",
+      "bytes": 12929
+    }
+  ]
+}

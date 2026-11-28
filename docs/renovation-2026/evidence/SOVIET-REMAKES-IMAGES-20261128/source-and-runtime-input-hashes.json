@@ -1,0 +1,2792 @@
+[
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-00363194-1f54-40fa-b3b4-19382c21ec43.png",
+    "sha256": "ec35701258891bac41cf8a9d7693a4aeb64aacdea95a01e638534832600739e8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-01af82f0-5851-463a-a856-ba56d6f50ede.png",
+    "sha256": "81e3ced58b9d59c2e270170ff7306ac6d0e4c4f0e72bfc0dc83994b9ae24c718",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-05c51b6d-9b53-4bca-9478-4669e2ecde8e.png",
+    "sha256": "a8ba63910e1b48cb88670ace18e15dc4e7dda234ba2907a920be0c1a5f799ebc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-07c2cbd1-dad7-47a5-aa79-2cf139a0dcb0.png",
+    "sha256": "2656abd54eb96969ceed17de937860526240ea268d7b66994f790fdd328fba04",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-2b24a073-95dd-4806-9919-4c64cd01e53f.png",
+    "sha256": "1da352c3c208b43cab05c8df621ffe624d497ef1cb673b73be2957266ea5cc3d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-3059577f-e44b-438b-85b2-804e855b2f6f.png",
+    "sha256": "351a12a688019e46f6ddd759c05eb160a9f0a519d9adb4e62a4c83285f58c707",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-3171699c-c155-490d-8007-b7e41bacb5f3.png",
+    "sha256": "9af9ea519c8e1e336e328e817d5b43230026aa3d057b7493c6634a4ff39d7c21",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-4b3f334c-63b3-49ea-9f3f-f061b1673f07.png",
+    "sha256": "48fe22961a3bcbe6d8dd52f0e75fd0d64a1eff2248e410853c2e393994753206",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-56a23e49-297c-4278-88cf-8cc19fd0fd4e.png",
+    "sha256": "3a1078040883497d55ec02bb5f803c6f6d85797bd11f994e07ab429df2198fc7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-5a05f200-26e8-4493-83f5-93e5aafd3e1f.png",
+    "sha256": "d3139c37675ed3c4fe960ebb36e97e36d94e6a0dbbc6fdc698e48e27427dddf7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-703bc423-5343-4196-9e04-bc0c08a3904c.png",
+    "sha256": "a71e85a0af96ce6ad182a17be8207152f1168b2dc37306c2bf4217b19860fd20",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-82aa7f4f-2493-4547-8f33-4aaaee31cf70.png",
+    "sha256": "35cc5fa5164ae15f67f4414d189d2d76050a47ee9a2b26e2d2efe5c0c3b96269",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-83d9f169-bb9b-417b-a7d0-9b94bc06d6cc.png",
+    "sha256": "a086f92154585a8e234a1ae48881127d2959d0f4499061a6fc2dca6042f7d3d7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8aaa8b9b-f494-4e4c-a571-40cd18f44129.png",
+    "sha256": "100ab539f7c530d61ec372bd23b7cd6d7682008d2ca8dd01e5a8721cd42375da",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8ad2072b-bfc9-489a-bfe9-1ea98a1351e3.png",
+    "sha256": "7248f68db7e816a7e6679e5d74d433827da9b28ead1bdecac1264f2bc87f9c34",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-8b1175e5-9190-46e5-9d76-eb8f3a0c15ab.png",
+    "sha256": "070885afefa83ee94baa913cb1bbeb9dceb429e3274e16ed61c2ed4e7035e499",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-91b4ba82-04de-4cec-ba3b-7e4f2a2c6cbd.png",
+    "sha256": "22052d778d459891ddc48d94eb7af50353bb86d2fe3d94b4658135fc4e2ca4c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-923be9b2-b4da-4f8f-8334-00306f0cbbd4.png",
+    "sha256": "89b4ec7b67799b39f0a3c960716e37a6db69e26f038e5c53b7ba3569860f5c7b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-94f4ae5c-dd88-4d33-860e-7c7dd6508a5e.png",
+    "sha256": "d1eb9f8bd11366a11aa2924222cebf68266855b49b961e8dd62183199eaec5d4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-9918fb03-fd7b-4fc2-8de7-64e9ef0e495f.png",
+    "sha256": "eb6267cea3afa579fe4c3774cfada2d8519d8ba7fa1e5e85d5b40b0d967c9474",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-999bd565-76a1-4e11-abdb-fe978e409a27.png",
+    "sha256": "b724a9c028287358296b62c45ac3b2a89796235a81f61a0d425251e0c779f045",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-af9ec97c-c061-4f65-9acb-66e9aa38d600.png",
+    "sha256": "a95bcbc9f079da57ef7e48dcb51f4579ae428ec22b36de2d740b5b042cf7210c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-b45ce523-45cc-4925-9f2b-3fd47307cd86.png",
+    "sha256": "4de05c859c27b6f3ce7d884e451af5475657f47e032a1f3db0c689eddcbdee4f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-ba4840e7-5f27-4307-9f42-3f5e6e0863d4.png",
+    "sha256": "62273a1e20aecb9d91ce203772be2cb14a71a4deb58378212f0650cfa79b1466",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-bcbb603f-6808-4af5-93bc-7c0768c735a9.png",
+    "sha256": "81b13561cb93e1d3de4d78eaa62a4189ce035edcb5a8ad65ee2a33d46aa45bf3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-c0d52585-a8e1-4de3-ac5c-adc9781c6ffa.png",
+    "sha256": "d1203cc6d4a844d56ed144797f0e452a267aa557a31e9be08366f1866723f335",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-d91369c2-a22b-4b6d-86b0-c298148c7ef6.png",
+    "sha256": "1e38ea686f2f6422dd53d20fb0a877ec0793d47ec53b6348ad2b13ec8ba74c86",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-dea1b76a-54b4-4c99-a8d9-f2a302af74de.png",
+    "sha256": "1ae394be588c4a2a4c8eb7e460d75470d17e5e40d9ceea282d8daf770d860465",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-e52e279c-d7b4-4a1d-80c9-b7377bb355d1.png",
+    "sha256": "bb10d691c443842aa3f808cb8dfc0d8a5f194a8473e0b0f35fa492766aeb81e0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-ee597f47-a766-4d4e-8a18-25a17783ba85.png",
+    "sha256": "f93c05cc547e5dd2b5f1522e6130d4d2a16d1ef9aa2c095c2f1f0c3532ca758f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-caf0-7e42-b963-92f7bfb9f668/exec-f2b13cc9-8620-4497-b4af-519e1c73dd37.png",
+    "sha256": "5cd8ed7df7203b8dda3c2c71f0d8fecaff68d9cebcb1a6ad82643f2f7b8696be",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0224aa6d-14ef-44fe-a710-51ee6aa4619b.png",
+    "sha256": "ca0856881852cd73b604b84fd69d917c394711a4d59b613145e626fc44639824",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0be5dbbe-9952-4c38-86fc-cd407828e24d.png",
+    "sha256": "35c8a4ddc4c55827b9d6400c3632e6085a4e7ab08730bf0fbb95e3891bfba4e2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-0e5f0410-0ef0-40e1-a451-558cfab72004.png",
+    "sha256": "fb74ece58ba6a5a2d30f86972dd85c49e0283e103932673cee2b3fd8356d3188",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-1092b190-1f75-4e4e-bfe9-1f581f886c93.png",
+    "sha256": "b21975389be63dde6850bb61347f467f38b5354956471373f2064f529e7c78f2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-252cf267-a33b-4d6d-9ac4-5effa4669855.png",
+    "sha256": "f8896a5db22f805a4f17b65a7ed11ccf5d0acfb252bbfa0a0b474d503efc7f5e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-28307a7d-7d6a-4b9f-9d2c-5246e3084074.png",
+    "sha256": "0843fdeaf2dce89ae111bfecb7225e3a4bed1444616061f8609a8a645f6ef991",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-4589c087-a047-4f0a-958e-407de8f42ffa.png",
+    "sha256": "8759cfaf80e1f702e244b07a1b495bd9317570c9a6afe75e2347d50e73896e86",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-4785ffa2-0354-48b7-9ff3-9e260d47cb44.png",
+    "sha256": "0fda21b0ab33c9c3672d1e905776f31fa38bbee48adf8fb2c9fc5d8f21379da3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-4a856ac8-1a13-4cc1-b678-d3c906cd51f9.png",
+    "sha256": "f6dc3dd4bf04942c630e8599970f064680eec3a4cafd469ecb425f53886110ad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-5123b0b0-7103-43ad-94bf-f126596fb961.png",
+    "sha256": "4837bb096e2ef90cfb452908c510a310631bf53c6e3b0db5c9558eef2e66b174",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-5f52306f-824c-42be-b789-860e1a2f7c10.png",
+    "sha256": "9eaee4d503145368fdcddeece479cc983aa867f9f34cdcaa512cc1f965940ad7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-60c8ef1f-8882-46bf-a361-a430fdf327ad.png",
+    "sha256": "11a30e149c867adbb3547196d6e25d9ec5b1f62f34eca6a1e874b7191aad9966",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-75a4d34c-3893-4338-8a7a-8ec72e5b4f9f.png",
+    "sha256": "7df0cf737740f1e089d2bd9227d59bc56d91c13aad71196402a2f8eda4ac8186",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-7824bdd8-6aec-4705-94bf-15a8c8825adb.png",
+    "sha256": "f2bbb6e5933e830fd2819870a3a26be62c21ecc4438aaa5df46e535371597440",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-84061e4d-7890-4a78-90a8-b031b94a84ca.png",
+    "sha256": "663318c4f58e5aa51fc0b839795f6695e6fc98c9b7eae22a9b37caa81d87d967",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-92d508c1-7856-4dd2-bf26-0e27610869a9.png",
+    "sha256": "37ac5df564763cb92c98d945edcec9bb9e6f7c1eeb0e9c64209940c2edb0c079",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-9423f0b0-fd95-4b19-a892-8186193f805a.png",
+    "sha256": "7a32c6f0eefa2f44abbab34482d8c041c881f70d8f2eff38f093fcb974f7bb27",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-9f77d22b-988a-4dca-b71b-a1ad68886100.png",
+    "sha256": "c20e4681fdfb86dc55685318b1cbd71f275d94588ede487a3a4b8d3fa3f07dae",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-a47928fe-2757-4e32-940a-255261b679ac.png",
+    "sha256": "9f0b7e86b39d6b3ac022712b77d68492ab8e86686e3761b1c7121e0adffae117",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-a62584c8-46c7-4fb3-a144-d9d273bb9ec1.png",
+    "sha256": "0c83a6f48ef8579e443e804c5a97c2850130cbe86eaccb7dbf80667478986f5b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-a71b1ede-cacb-481a-8227-a17c296a7fec.png",
+    "sha256": "65ee275a148f95f726a5c5409faea4873cd2df9bde60e5468bffa85ecf54e93a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-c62915b4-c2fd-43fe-82f8-e26417708fd3.png",
+    "sha256": "424ad1145b6445271a9bf49f78f6a95caf526228efd995ca3aa414de07dd02b7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-da45c793-4339-4050-a59a-4d2140260b39.png",
+    "sha256": "a7b040488a46110a7f86da353b4e425b61c0b081d04af9baf7a800dd7155a4bb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-e1092b00-0f4f-478e-91e9-ab6fec9180b9.png",
+    "sha256": "11bb60978f846fc6f2c1949de72a9ea7ebaf8f6dd65c6d64d1af42c908e36812",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-f419dcdb-1c65-4b6a-9e5e-2cf6f628aad0.png",
+    "sha256": "9470316d5f5c35ce18c25c488619bc3f5b45a9c04c540027791380ea872625a7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21905-e33c-7dd0-b125-6685839614c4/exec-f9b52daa-b712-48dd-93d8-591b681bb997.png",
+    "sha256": "1a6c96ffe540916f42c5b1182bb0e46a3a2f69cad21443b259a9a29a8196529e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-00428960-3418-47b0-a8b1-2c148100302f.png",
+    "sha256": "9b535351e10d6a4f5932e9fefd6323ce1abdcbcc78027c3a9cf06408528f3cf5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-03230bd4-f26c-43e8-9559-327d8e20f7e1.png",
+    "sha256": "aa70343898e4f23894af11e180740fd7a5ad3bce722ec644b064a47d34a30f07",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-06a82141-96f7-4267-a14b-421887f1adad.png",
+    "sha256": "3df52d5edd8cf2ef7194b11c6ce82543d4d2d5ab969712df0feefe3f913635fc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-10e04c7d-e0a0-4a89-9e87-2af4d900b555.png",
+    "sha256": "fc5d5beb02d748ae87363ba638247d0dea9bce5fb1bf01831255ce75b6750539",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-1238702a-1f50-474a-9e09-532087dc7e23.png",
+    "sha256": "b9a53fa8a6387b0ab74818f07b261949e71906583cb6b44a454036cb849b850c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-200e9826-8a77-41e1-9e62-35aad4241289.png",
+    "sha256": "947dbb5edfc3794cbd6895b228b51d1b95f34fa81c25ec46cb8ac0f97fd6922d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-28e38c4d-c7d8-41f9-a097-6326a1ae2cda.png",
+    "sha256": "75e7d8f50b0d344d056095bd1a56b82e1b2d4f950bea1b7bc894a3ea4d6819c9",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-34b7f3ff-3cc2-45b4-bf6d-bccec3eb4a2f.png",
+    "sha256": "52828714db107c8cce235095a396aa1ee15642dd83549b98ce5622217cb446ec",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-359034b0-11ba-41e5-8b58-2a03a816fc03.png",
+    "sha256": "f2604f7c4db5bae9c57c3f1023ff7c5e4d5b182ef67b691d991dd671414e0049",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-57490a4c-d830-4e77-a61c-a9453f7e1e57.png",
+    "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-5ee995b2-4e47-46d9-99f6-2eea07a50f96.png",
+    "sha256": "79248a707e0f4e061a6d1f4b0b4cc6fd4617676aee8fcf911b61fe641a3656ab",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-5f167667-1991-47f1-a280-033e4450db3d.png",
+    "sha256": "eae46a6f2c92f3bb5239e24cf046de733c9ce17687f9ddfafd03f55660581d6d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-6014a549-fb83-4e1c-a7bd-bb94056a6d95.png",
+    "sha256": "6f884679430f4cf72634d736f63b539e17b21872b4af6482d0552a2d541850d8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-60f564b2-53cd-42be-86b3-3e2cc5e64e7f.png",
+    "sha256": "0f984e2282ca196818b624d7434b9f044c40de2cf4b3836ad3ae3eeb0c18f115",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-6562638b-4282-4309-9552-8b9a4da93097.png",
+    "sha256": "10627cdbc1fc276447a47952ed7f9976c7bbe6cba0349eb88c2a806545468229",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-76349753-39c1-4250-ae8d-ddbb10413e1b.png",
+    "sha256": "5b51c8f1b7d12cbdc239ed1747139d99a8204c564b17ee0ea34f678454bb0862",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-784cc1b1-cc71-4df0-a9da-97eb646d47d5.png",
+    "sha256": "14780e0740ea563039b919baac050cbb9817eb005fc4e366ae555ee4edd80ab4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-7b74758d-c52a-416b-ad6b-ce0446dea270.png",
+    "sha256": "12ac4767a3ebd93d1a38bba8fa6af6caaec259d75689348a1060414adbec973e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-86ca3b5d-76e8-42f5-96a0-3da3a29c458e.png",
+    "sha256": "b8e43794f5f0b55cd68339b274a7da1112f04ecb893f4d4e02ebfad6b665ea0a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-a5e2cce3-826b-48f2-ac96-23c831f57916.png",
+    "sha256": "05189cda630982ca4c823a3192e39456352d9428036e7b33b167aff4c8c085c3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-b09d707b-da72-405f-967a-da43937f9ceb.png",
+    "sha256": "eee42df6a529da837467efcf7ed3f22a335a7cdcb36db3f7990ea5d5caf7fb61",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-c69e8d68-2b58-41fc-a947-2a3f7a3de326.png",
+    "sha256": "2cc586a0b9285c1447103114df1a3201fe8f7cb3e0932057dd5f983382bc6fa7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-cbcac5c7-a860-4e18-9645-be76a56dd1db.png",
+    "sha256": "a3ab864e4d85c5cf8945b5b4555d4ced7fd92d90e21ca87de727fd04abbcf5ed",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-d2600a2b-2921-4bd1-9625-65d2182714ee.png",
+    "sha256": "3e90b68e5a1efd94f92d2e6b0870e90befcb10d4a984bb7831251ea240ec0680",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-d81dc638-ddef-4612-856e-3cc2b23029f8.png",
+    "sha256": "da62dadcc04c771170434e83395c9829f128296e16c794a46bee2b83c41af4b2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "<CODEX_GENERATED>/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-fd554580-0cb0-4c42-8027-3056b5655dec.png",
+    "sha256": "b2b3141bca224ee4b482943ff94fefc73d53cb38074f76d6057329e5ecdd3033",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+    "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+    "sha256": "ce2a3222c0a7e05777d7cdeb7e6d5ca6eeb7e5babc6d40b7e9158092685a5e7c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/dosug-pilot-20261128/final-public-verification-actual.json",
+    "sha256": "66d6225592fd32f8f2c74c885c199735613682b1e701b5c527867b7b29bcb880",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+    "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/complete-ledger-after-final-verification.json",
+    "sha256": "e976e87e62aba45e9a7bf60fe0e4c8f54bf47849c26fa3f017115ce8bb30edea",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/final-bound-inputs.json",
+    "sha256": "4a341669badbf8457d452bb8985950d889d1f8ff0d13501dba4cb34a0dbd3254",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/final-public-verification-actual.json",
+    "sha256": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/frozen-ledger-before-final-verification.json",
+    "sha256": "0d792a62127bad228f88d4bd06077d4337558c8d083a998a2f041f89e0c384fc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-017-initial-proposed-arguments.json",
+    "sha256": "0b40a4d89bba6e928201af1d96ab3e6b2cd8e352f2d67257b972fe2edba935d8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-018-initial-proposed-arguments.json",
+    "sha256": "d65e3b6c3c650f03daf3aceb11a54645c158e6a8be02dcfe84ca91bf9d99ce0f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-019-initial-proposed-arguments.json",
+    "sha256": "c2f84765df915b5a4b23999628f50d91626f7223dd85d501c7556cb8de635983",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-020-initial-proposed-arguments.json",
+    "sha256": "e70f5137c5f1212c81e9acfe63244c683ef36a7dc1ece0b7119dbc3b8667394d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-021-initial-proposed-arguments.json",
+    "sha256": "562694f63218320bea29cd7f22131fcd8ee74f879c98638d199ffd673c232bc2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-022-initial-proposed-arguments.json",
+    "sha256": "786b503a76539fffeabd0dd8366e6f0c6cb208c48587d609b4840bad69f84e67",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-026-initial-proposed-arguments.json",
+    "sha256": "2e1a1aa0616966652988eeaf705be52e166ca0f3e85e471767407e2fa7292dac",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-027-initial-proposed-arguments.json",
+    "sha256": "5c471b04950d56a4b2d58e8e866104895957c6fc6d8b21c249a4e734db527fca",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-028-initial-proposed-arguments.json",
+    "sha256": "1d731219e074ba21dde6baee06bce8bc23014ef1d2c8da090e6149bbfbb4e895",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-029-initial-proposed-arguments.json",
+    "sha256": "92dd0c9e6fa2cf6300666f2683d58e05a0359cbb5b1bc00ee2a212a1561e5a4f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-030-initial-proposed-arguments.json",
+    "sha256": "e0345c789aac8ad21b9d0a72bd836a2e219552f805992b3cbf3a4cf2870f997e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-031-initial-proposed-arguments.json",
+    "sha256": "09b06267ea7779c3a26159f8c73232f9906989a052f276c82e07580d67d24ded",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-032-initial-proposed-arguments.json",
+    "sha256": "e153473796cefc31b9db08629a68b6b886af1408f1d72c9216d37a82d768b8a8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/arguments/SREM-ILLUSTRATION-033-initial-proposed-arguments.json",
+    "sha256": "ff623e60540f84a5e086553b4dc9cf24c3ac49a78a5e7018aa89a95e29f67d12",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/build-text-evidence-root-v1.py",
+    "sha256": "d94a8ec82e1f15c5f42592dbdf4faf92fc9d92926ca49b1076a24010140e6af5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/final2-B032-B033-body-facts-and-prompt-proposals.json",
+    "sha256": "ee03a54df84ae6999788a1f381073392329f54aad7aa2dddb158127fb8f16c2a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/first3-body-facts-and-prompt-proposals.json",
+    "sha256": "36825822d1d4dd3fd990a011b11aff56c2cbe1eb29c49c505d57f1f03755ff14",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-017-v1.png",
+    "sha256": "0fda21b0ab33c9c3672d1e905776f31fa38bbee48adf8fb2c9fc5d8f21379da3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-017-v2.png",
+    "sha256": "1a6c96ffe540916f42c5b1182bb0e46a3a2f69cad21443b259a9a29a8196529e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-018-v1.png",
+    "sha256": "65ee275a148f95f726a5c5409faea4873cd2df9bde60e5468bffa85ecf54e93a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-018-v2.png",
+    "sha256": "a7b040488a46110a7f86da353b4e425b61c0b081d04af9baf7a800dd7155a4bb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-019-v1.png",
+    "sha256": "663318c4f58e5aa51fc0b839795f6695e6fc98c9b7eae22a9b37caa81d87d967",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-019-v2.png",
+    "sha256": "37ac5df564763cb92c98d945edcec9bb9e6f7c1eeb0e9c64209940c2edb0c079",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-020-v1.png",
+    "sha256": "c20e4681fdfb86dc55685318b1cbd71f275d94588ede487a3a4b8d3fa3f07dae",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-020-v2.png",
+    "sha256": "424ad1145b6445271a9bf49f78f6a95caf526228efd995ca3aa414de07dd02b7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-021-v1.png",
+    "sha256": "7df0cf737740f1e089d2bd9227d59bc56d91c13aad71196402a2f8eda4ac8186",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-021-v2.png",
+    "sha256": "9eaee4d503145368fdcddeece479cc983aa867f9f34cdcaa512cc1f965940ad7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-022-v1.png",
+    "sha256": "0843fdeaf2dce89ae111bfecb7225e3a4bed1444616061f8609a8a645f6ef991",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-023-v1.png",
+    "sha256": "ca0856881852cd73b604b84fd69d917c394711a4d59b613145e626fc44639824",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-024-v1.png",
+    "sha256": "9f0b7e86b39d6b3ac022712b77d68492ab8e86686e3761b1c7121e0adffae117",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-024-v2.png",
+    "sha256": "11bb60978f846fc6f2c1949de72a9ea7ebaf8f6dd65c6d64d1af42c908e36812",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-025-v1.png",
+    "sha256": "9470316d5f5c35ce18c25c488619bc3f5b45a9c04c540027791380ea872625a7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-026-v1.png",
+    "sha256": "8759cfaf80e1f702e244b07a1b495bd9317570c9a6afe75e2347d50e73896e86",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-027-v1.png",
+    "sha256": "0c83a6f48ef8579e443e804c5a97c2850130cbe86eaccb7dbf80667478986f5b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-028-v1.png",
+    "sha256": "7a32c6f0eefa2f44abbab34482d8c041c881f70d8f2eff38f093fcb974f7bb27",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-028-v2.png",
+    "sha256": "11a30e149c867adbb3547196d6e25d9ec5b1f62f34eca6a1e874b7191aad9966",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-029-v1.png",
+    "sha256": "f2bbb6e5933e830fd2819870a3a26be62c21ecc4438aaa5df46e535371597440",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-030-v1.png",
+    "sha256": "4837bb096e2ef90cfb452908c510a310631bf53c6e3b0db5c9558eef2e66b174",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-030-v2.png",
+    "sha256": "b21975389be63dde6850bb61347f467f38b5354956471373f2064f529e7c78f2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-031-v1.png",
+    "sha256": "fb74ece58ba6a5a2d30f86972dd85c49e0283e103932673cee2b3fd8356d3188",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-032-v1.png",
+    "sha256": "f6dc3dd4bf04942c630e8599970f064680eec3a4cafd469ecb425f53886110ad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-032-v2.png",
+    "sha256": "f8896a5db22f805a4f17b65a7ed11ccf5d0acfb252bbfa0a0b474d503efc7f5e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/masters/SREM-ILLUSTRATION-033-v1.png",
+    "sha256": "35c8a4ddc4c55827b9d6400c3632e6085a4e7ab08730bf0fbb95e3891bfba4e2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/next3-B020-B022-body-facts-and-prompt-proposals.json",
+    "sha256": "586cabd8d8aa227afbe4c8e99a85148cd91f6311621eb83f7943a61880a31e22",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/next3-B023-B025-body-facts-and-prompt-proposals.json",
+    "sha256": "c318fb51c4fbd84cc33728336eaf6aa2d72292b5f1f5c1e1532e189a1acf4764",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/next3-B026-B028-body-facts-and-prompt-proposals.json",
+    "sha256": "255cf73258791d27d42d4086290bd9ec37f8ffe49b1761692981235369c70076",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/next3-B029-B031-body-facts-and-prompt-proposals.json",
+    "sha256": "7c9b7083b17d2c323944f12deaa76e7685e0257760a074c69e8d499b3856b64e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-017-initial-precall-seal.json",
+    "sha256": "dc58bffcbe12f8351b9dde2ea8e789eac28f550de69a43e0378ecb769db7bc36",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-017-v1-generation-receipt.json",
+    "sha256": "6652f6e6404b04b76a059c239054a66479c4b5d7184e962d4e12884a321f8f3f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-017-v2-generation-receipt.json",
+    "sha256": "fe10815d996f709b7b8d0ae9d0ec40a39fe2d3cfffe202d459de81f29cfb73ff",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-017-v2-precall-seal.json",
+    "sha256": "5fe8382f507f30f46da89ddb02a0f5b6552b1bff4be6253ebb7db85ef6b830d6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-018-initial-precall-seal.json",
+    "sha256": "2c9b108623c0598152a3a7370f3a23306bb37785d6673230e9248344ccb94544",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-018-v1-generation-receipt.json",
+    "sha256": "225fa8140988e46363d87e76fb22ddcbef2596b21dc60fb91f93e9af0ce70562",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-018-v2-generation-receipt.json",
+    "sha256": "a018ac83cf4db4fa1ca08cf78a47d42f2c5ce790fa43aa45423d60df1958ff28",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-018-v2-precall-seal.json",
+    "sha256": "e7aa6eda820671d109d6705a8bf9e63ced70761f966999e5aac62900438c287a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-019-initial-precall-seal.json",
+    "sha256": "184e244dc8a06475dc936fe73d43e49ad1d9e7e21813bb85c9bfb8a0f3e23360",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-019-v1-generation-receipt.json",
+    "sha256": "2edfc263a3647f5b694a25a0642d066292a34418acbecc75ac7e86f6c4bb1a72",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-019-v2-generation-receipt.json",
+    "sha256": "80affc26a876f79bccb37ce47a4bb8abde61b70c49b8b858c6db3594af6ff602",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-019-v2-precall-seal.json",
+    "sha256": "1c9fadfeddd481e93deda27801c55248af5a9f43c023ab67e945c0ce01514393",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-020-v1-generation-receipt.json",
+    "sha256": "6e013d52be214debed901b686d049c41c97ba19fed0671c9adee0672bf9a5fbf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-020-v1-precall-seal.json",
+    "sha256": "a17d1c9c230bc371ed76f4087d03216c1b608eb642ea7fe2b30eb6365c3cad15",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-020-v2-generation-receipt.json",
+    "sha256": "877ee6fb68948c41ec07b6a0ac51bb417d62840a8c641b98fa22018c61599139",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-020-v2-precall-seal.json",
+    "sha256": "40d5f1f34c6390240a9ef0f3be01841f6fca0912480f6f7b0f263a72ee590b87",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-021-v1-generation-receipt.json",
+    "sha256": "8bbbe6f71cf9547996907fae5bb9f0ab1c2b0f8681ec6980dd8cddd4659d248d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-021-v1-precall-seal.json",
+    "sha256": "13b963258b79f99abd21d7f26b09f0b96645bd668daaa05c3f6db8eb54ec406c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-021-v2-generation-receipt.json",
+    "sha256": "c2e6a95ea6cbc23a43abf29a2d1f2fb39da6d4a64885c0cc72706ab4e6ebc225",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-021-v2-precall-seal.json",
+    "sha256": "208c0fff85f192b23cded338ac7614dfa4d909957d0f592ffaa8a1e5c5a649bf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-022-v1-generation-receipt.json",
+    "sha256": "9a95d8eaf885fd7e81e02c67712513aa403fc9d12e9be89260c3cc56027b357b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-022-v1-precall-seal.json",
+    "sha256": "5c38e3ec614cc21154a406bb78cb4580a57e7f82c82558ecab41cbb0dae983ac",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-023-v1-generation-receipt.json",
+    "sha256": "440caf0d36cf22692ea0f9a0dfad08d491652ed3f2589b07115fee95d94937d1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-023-v1-precall-seal.json",
+    "sha256": "083dc18637432da4a09176b2f3538cab4fdae4ee9bf0b90fd70b461d43aeaf82",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-024-v1-generation-receipt.json",
+    "sha256": "6c27f1bac61421123ee2b96636927931b55d4df84560c08e697a245171366993",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-024-v1-precall-seal.json",
+    "sha256": "567e19c7e7399c8568560a36179c3a4e67a83983643b52bc02710b818f0832f8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-024-v2-generation-receipt.json",
+    "sha256": "c79bc5e2498bde4045fa200e796c0d2c253988b2363a8b3490fa8de9a5d88f9e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-024-v2-precall-seal.json",
+    "sha256": "ae9245cec1fcb3d64f0ce8176f385a42c962f7092a48ef772a1846ff228210c8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-025-v1-generation-receipt.json",
+    "sha256": "a02892b25b3dcaeb6d3f11f04dbda3202387f45b7f590a66f9b12a8f4c294543",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-025-v1-precall-seal.json",
+    "sha256": "897ba84ad7bd6ad3c01593dc0505d647740196572196bba0d18d161bbc3cb5c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-026-v1-generation-receipt.json",
+    "sha256": "540e117b51b1b895a6563b8dae9feae8635a6b4bd39c81fb0cd6da026414e7a0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-026-v1-precall-seal.json",
+    "sha256": "7a6ae6cbb062e412bc46aa1f1cd1166a883f5a7eb046f6bc5d179c7d155e2a1e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-027-v1-generation-receipt.json",
+    "sha256": "c20e6c5b55c2fca0b680e0c8ecb0b4d4682a2584b20d4eb2b3719cbf293c2bd4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-027-v1-precall-seal.json",
+    "sha256": "916ae1e9e1d775171c0294e2a55fe560d17503b3f69dcf7f3a87b2a46d05c8ad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-028-v1-generation-receipt.json",
+    "sha256": "575b28838d5e42791e71339b7c9b6038fce630fd63062886f618b69bf057f6c3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-028-v1-precall-seal.json",
+    "sha256": "8e13010a426ea3b155732a9e2dd86e7bbaa1295c19eb1b4b1a3e9ee1c3961cbe",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-028-v2-generation-receipt.json",
+    "sha256": "bd47e6106f24e037cf558fae95f6a6e58cbb691dd2537e7202f0b5c037556ec9",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-028-v2-precall-seal.json",
+    "sha256": "c6e0842ba968b1274a77e1e9a15346c3dc6f265e427794fddbdcb41d7a20d3e8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-029-v1-generation-receipt.json",
+    "sha256": "07d0e65b5603fed4253323434ee433930c2d4f5664e6da0342f2b9ae5a8b3648",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-029-v1-precall-seal.json",
+    "sha256": "0113037e22a5e3efc6e9cada95820eff021fe85695326b976aa211382e27c6af",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-030-v1-generation-receipt.json",
+    "sha256": "cbee086c5d58e2ec5d30cb356ba7741592a18f2df93ca168eaabb1a88c29a03f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-030-v1-precall-seal.json",
+    "sha256": "f26e4c43c72a15e564a265f424fcae32be944d98a6b05adf90be990ab8ef6411",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-030-v2-generation-receipt.json",
+    "sha256": "7c7cfa6c2887a3635453de5917f4f007340499b2d4ee9cc8b9cfcdac06039138",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-030-v2-precall-seal.json",
+    "sha256": "639f8ffba72efb57cab6e9bf2e903b816c5d68601972188e7a5a09a5313c4fbd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-031-v1-generation-receipt.json",
+    "sha256": "5ad50458f778235b1c87fae49e5afb2f611d87677370314bb79d87913fbec150",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-031-v1-precall-seal.json",
+    "sha256": "232d4461ce655755830d3a054b1ea32d2cc98ba7071d4f4da95aa2807ba0ff0a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-032-v1-generation-receipt.json",
+    "sha256": "d3b925451fa33682a850d7067d4f1e9569eec0332ea7f9e85278ea9c9e7706f3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-032-v1-precall-seal.json",
+    "sha256": "3c5562b4e372b67515d65bb868fdf72140596e78845d3269252d8651edf30de8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-032-v2-generation-receipt.json",
+    "sha256": "ab9172417a93c0c91e45d1a7eba017801b68817d957f266b78a78c52efcb1ead",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-032-v2-precall-seal.json",
+    "sha256": "c472d43b917bdb48f0d044354c8d8a7b104b2e551c2b59d3bf5fa8ea807f02a7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-033-v1-generation-receipt.json",
+    "sha256": "63420e5a8575bc0f9ec2f36a874cc58475de9f9765018a8bf1305323f495352e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/receipts/SREM-ILLUSTRATION-033-v1-precall-seal.json",
+    "sha256": "32d806749ed13e15bea80cf3e7dda13357d167a434a9085c9fb264b2df656017",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/report-addition-proposal-v1.json",
+    "sha256": "a58483358fba2bb033c1842d3a2875960903ad276302b21ccdacfe216c30c1c0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-017-v2.arguments.json",
+    "sha256": "46900a706fc097a69a1207f7ff9ff924f5ff474f6d319a4cd1f5fde99e9901f7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-018-v2.arguments.json",
+    "sha256": "4a836b44ebc1032d9777528c2e8e62f9b9172b30d41be6624a2aa907377fda5e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-019-v2.arguments.json",
+    "sha256": "0e143bb0dbe39118fa6b001248c870176e4c1b871bdc0bdd5c9abe4be35aaed2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-020-v2.arguments.json",
+    "sha256": "60a54e9c3527ce7f306350c41d460e2c42f19c28083e29bd1eea331f09994566",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-021-v2.arguments.json",
+    "sha256": "2ff54ab51d5843d6093afcec877f181a612630bd2a50b1baecd334a4489b6751",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-023-v1.arguments.json",
+    "sha256": "7f426370d71534fd5dd3c12ff8b048c120a57d6039e36aa2f84cc0be952f2e51",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-024-v1.arguments.json",
+    "sha256": "3580f9e4b0a112245efb4f1367614b3f9f37bc16402f3bd4030cbff5e633322d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-024-v2.arguments.json",
+    "sha256": "78289ecb6ee440b2fd96fb2d1120edff85aed6e5db5ca137aa3b3f129480e138",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-025-v1.arguments.json",
+    "sha256": "8ad0807d179862a28c72823c26a7b7a6997a3eccc4647de446cfd1d9e685cc93",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-028-v2.arguments.json",
+    "sha256": "ca00166d7ae9433df5fd0e36a6665a2ad03930395abd4d8d31b934a5c4dfec90",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-030-v2.arguments.json",
+    "sha256": "2952fa976ff02be41802d4cdbefe3952767397a664f9050a32ba6192d6d15824",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/root-sealed/SREM-ILLUSTRATION-032-v2.arguments.json",
+    "sha256": "cfdf901ac33a9f55e86df84fd33ade237819fec284b3aa72de7eb10593273798",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-b/stream-b-actual-generation-inventory-v2.json",
+    "sha256": "1e460610f4696172a870db175febedab70a4f63f2de74824b1bc6edfba1a7ee5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/all16-subjects-26calls-manifest-v3.json",
+    "sha256": "583834230cb40972eca0fe14d74bcc59e60a75b622744a344304589bacec9d7b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-034-v1.precall-seal.json",
+    "sha256": "22e54670bf7b4ff9e9311e80e7139f653938b7fcc1e015df47111073670ba3c7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-035-v1.precall-seal.json",
+    "sha256": "567e7ccc86b580473eff1113f55224a7a11c3282cfed86bff604f12abb17f48f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-036-v1.precall-seal.json",
+    "sha256": "d0263e0bae141b5a2018ffea41be123c03f2d7054ecd05cd04341e01db5cf797",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-040-v1.precall-seal.json",
+    "sha256": "c682a4b2cb16819d5ec5871aef4dad3c94b0b5e18844da92fbf546d22ab83a82",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-040-v2.precall-seal.json",
+    "sha256": "e7c225822c10861f6133cb6ffbff90866773ee4c487d91932f595c4d229a896c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-040-v3.precall-seal.json",
+    "sha256": "e6dc3c510fa3c896f3400e2158035d0b2edd612541df340936356955acefa97e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-041-v1.precall-seal.json",
+    "sha256": "912954ecb3ae9e71173d42bdf678e2e07c6ecb596fabe7099ccf2433f5b78e3b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-041-v2.precall-seal.json",
+    "sha256": "3f5779ce46bfe22433212edef7c0f46b45cba921556f94fcbbe955b2f82fcf29",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-041-v3.precall-seal.json",
+    "sha256": "39e9384cab7223e516eb47cd1d3d934349e8e11282c1de431b5b407df0ea8515",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-042-v1.precall-seal.json",
+    "sha256": "7f405533b11aa594e76a0d5ad0cb0ba329359a2edc49d3766f9cc3b30cb7e087",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-043-v1.precall-seal.json",
+    "sha256": "ac4a10ab454eb1883ace0c10f9f783738621c77d1e58aa8747a26c407492e2b0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-044-v1.precall-seal.json",
+    "sha256": "44f65b4b06e44317c828d7ea8a39576975dc89fadf6ee3413cb56b3a7c46ecde",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-045-v1.precall-seal.json",
+    "sha256": "965bab4cfb92d59764159fe2c33bf1abad5de5950883b0ca8a29fc5c3732ed70",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-045-v2.precall-seal.json",
+    "sha256": "6ec881520ea3ca05defc34eafda850027649a26951877d7ec21723319d16ce07",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-046-v1.precall-seal.json",
+    "sha256": "5957ce28d050c6282f62eeee78c824e0e9ca4dc19af1bd5500df4162e664b34b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-046-v2.precall-seal.json",
+    "sha256": "88457b482ae1e712b0e2ed1112ae5cdee5b75d72dcd2873127ea56e83dedb94f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-047-v1.precall-seal.json",
+    "sha256": "2224fc91fe7f2303d55439522a13583538f5ca7f71904b0fbd1af1b29d6af101",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-048-v1.precall-seal.json",
+    "sha256": "cd7c84c567d2a0f3ef6f9a4d484e67446fb3c90e775a4778ebb64c46f9bdbe72",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-049-v1.precall-seal.json",
+    "sha256": "4c0646543ac1656935521634797da5e729eefd7d2fe94bfc1491fadcaf7fc8d4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-050-v1.precall-seal.json",
+    "sha256": "f9558850b70441033cbb561a428ed41947606cae3ffe09536c14b329b73015f1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-050-v2.precall-seal.json",
+    "sha256": "fe46cf35469430a99aa5babaa3f4c1e0361dd8ecbe512d8b5a5d68f3946ff881",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-051-v1.precall-seal.json",
+    "sha256": "53512de9844aef0bc9f4a7f918e8cf2b2267973c74f8920f39b99aac4a55be12",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-051-v2.precall-seal.json",
+    "sha256": "6dcc60e1539d7ed632930b5b95bf11f0bab506fd748264194d6c79720697a5d8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-051-v3.precall-seal.json",
+    "sha256": "0b0200f9626b667e0d168e6a09aea1e8a060cc84fc44f8a013bd5a7d059a491e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-052-v1.precall-seal.json",
+    "sha256": "11b3658e125a385e752ed76239a7b53131e926101f9d281e61ea00ef46c3420e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/arguments/SREM-ILLUSTRATION-052-v2.precall-seal.json",
+    "sha256": "fa22a41dafe374033a4d95d7a3bad5eed18c2a03ae328c94b87f1c059b8b7df1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/first3-subject-prompt-proposal-v1.json",
+    "sha256": "e1805a29f1d7ac344e0967296b715320920ffbf0398b2d51d5fc98d3526b1ff2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/groups043045-body-facts-and-prompt-proposal-v1.json",
+    "sha256": "d7f756ab883f80a671fad06a853531b82c51e292f3e62d7ad980ee8899a527b0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/groups046048-body-facts-and-prompt-proposal-v1.json",
+    "sha256": "ce7ec804b352a456aca118c65db10ae68f9761abdc4da993395ca596a0c90e35",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/groups049052-body-facts-and-prompt-proposal-v1.json",
+    "sha256": "06b1ac9498520147b589b56f105859684f7d85d18b3c286acb533b9e0912f08f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-034-v1.png",
+    "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-035-v1.png",
+    "sha256": "75e7d8f50b0d344d056095bd1a56b82e1b2d4f950bea1b7bc894a3ea4d6819c9",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-036-v1.png",
+    "sha256": "b2b3141bca224ee4b482943ff94fefc73d53cb38074f76d6057329e5ecdd3033",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-040-v1.png",
+    "sha256": "3e90b68e5a1efd94f92d2e6b0870e90befcb10d4a984bb7831251ea240ec0680",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-040-v2.png",
+    "sha256": "0f984e2282ca196818b624d7434b9f044c40de2cf4b3836ad3ae3eeb0c18f115",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-040-v3.png",
+    "sha256": "947dbb5edfc3794cbd6895b228b51d1b95f34fa81c25ec46cb8ac0f97fd6922d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-041-v1.png",
+    "sha256": "b9a53fa8a6387b0ab74818f07b261949e71906583cb6b44a454036cb849b850c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-041-v2.png",
+    "sha256": "52828714db107c8cce235095a396aa1ee15642dd83549b98ce5622217cb446ec",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-041-v3.png",
+    "sha256": "3df52d5edd8cf2ef7194b11c6ce82543d4d2d5ab969712df0feefe3f913635fc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-042-v1.png",
+    "sha256": "eee42df6a529da837467efcf7ed3f22a335a7cdcb36db3f7990ea5d5caf7fb61",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-043-v1.png",
+    "sha256": "6f884679430f4cf72634d736f63b539e17b21872b4af6482d0552a2d541850d8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-044-v1.png",
+    "sha256": "fc5d5beb02d748ae87363ba638247d0dea9bce5fb1bf01831255ce75b6750539",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-045-v1.png",
+    "sha256": "5b51c8f1b7d12cbdc239ed1747139d99a8204c564b17ee0ea34f678454bb0862",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-045-v2.png",
+    "sha256": "05189cda630982ca4c823a3192e39456352d9428036e7b33b167aff4c8c085c3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-046-v1.png",
+    "sha256": "a3ab864e4d85c5cf8945b5b4555d4ced7fd92d90e21ca87de727fd04abbcf5ed",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-046-v2.png",
+    "sha256": "2cc586a0b9285c1447103114df1a3201fe8f7cb3e0932057dd5f983382bc6fa7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-047-v1.png",
+    "sha256": "12ac4767a3ebd93d1a38bba8fa6af6caaec259d75689348a1060414adbec973e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-048-v1.png",
+    "sha256": "aa70343898e4f23894af11e180740fd7a5ad3bce722ec644b064a47d34a30f07",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-049-v1.png",
+    "sha256": "10627cdbc1fc276447a47952ed7f9976c7bbe6cba0349eb88c2a806545468229",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-050-v1.png",
+    "sha256": "eae46a6f2c92f3bb5239e24cf046de733c9ce17687f9ddfafd03f55660581d6d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-050-v2.png",
+    "sha256": "79248a707e0f4e061a6d1f4b0b4cc6fd4617676aee8fcf911b61fe641a3656ab",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-051-v1.png",
+    "sha256": "da62dadcc04c771170434e83395c9829f128296e16c794a46bee2b83c41af4b2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-051-v2.png",
+    "sha256": "f2604f7c4db5bae9c57c3f1023ff7c5e4d5b182ef67b691d991dd671414e0049",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-051-v3.png",
+    "sha256": "b8e43794f5f0b55cd68339b274a7da1112f04ecb893f4d4e02ebfad6b665ea0a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-052-v1.png",
+    "sha256": "9b535351e10d6a4f5932e9fefd6323ce1abdcbcc78027c3a9cf06408528f3cf5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/masters/SREM-ILLUSTRATION-052-v2.png",
+    "sha256": "14780e0740ea563039b919baac050cbb9817eb005fc4e366ae555ee4edd80ab4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-034-v1.receipt.json",
+    "sha256": "6c75dc8e3a7146855b5358070e20195add87420d156a9f303a8c21716d7330cd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-035-v1.receipt.json",
+    "sha256": "1649ac38dbe7793316d400d2be469fadbbb471893d08e1b83e00ceae91dcba1a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-036-v1.receipt.json",
+    "sha256": "1a22e222734d6e0aba597c2b8bc8dba350b2604770b1b3575e4a052b923d004a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-040-v1.receipt.json",
+    "sha256": "b3a1a40110315475a7c7c39399bd93c354d836730b84c9a9b2bdb79bd4a0cce3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-040-v2.receipt.json",
+    "sha256": "788a4549123b34290b9b61542520621656c8e90d27088904b273b13b21c5ad92",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-040-v3.receipt.json",
+    "sha256": "63ed58c0035f2e8526b2a29caa95838b0701f86289bb8edc6f1aea59442c2ed5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-041-v1.receipt.json",
+    "sha256": "704de850ec6202b8fe49caed970847deaadb097823f6f67310d0c4cb58536cc0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-041-v2.receipt.json",
+    "sha256": "d4038780ede5fa5a5800e9c89c4ffe5afbe3a797af8838a9b0f1712750072307",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-041-v3.receipt.json",
+    "sha256": "ed8e4cc9f74a0055acc35f809cf5d90c32674ab4f70d6b17856a305c6934c251",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-042-v1.receipt.json",
+    "sha256": "40b96b1b2862f82fdf8d415bdd12013cd653f2fbc13027e4e4a9402b0155ff18",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-043-v1.receipt.json",
+    "sha256": "6376e8153faac7f185ee2f87fbe3e05c1832ac3db15e8bae4333ec3fd2d9289b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-044-v1.receipt.json",
+    "sha256": "26282d3534c2987c120b5720324dcba1da7a0b19304118477d60cea273df44ba",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-045-v1.receipt.json",
+    "sha256": "93c82d573ebcba7a14e347f459a4741758e52d8dd596d8163d8ef5e22df8166e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-045-v2.receipt.json",
+    "sha256": "0d01470548f2ee03f2cc2020638f57e76dbbb0b14b34035032e9c24394ce07c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-046-v1.receipt.json",
+    "sha256": "c2215ac3d8d8ecee5305f414cffd55bfe07119ef7c20d24b908e2fe3c0d0b968",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-046-v2.receipt.json",
+    "sha256": "b79c42c1d37f0b5719125c2248f6c1d6cf04692d537b706d9587dedf256fa82d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-047-v1.receipt.json",
+    "sha256": "597d519c1ee9199d9ce9d3c2f7b4d6e38813a2ec4958d1a0015d442abddd6761",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-048-v1.receipt.json",
+    "sha256": "c2d0634bc0b6317ed7d2587b5b00ed76d1ceada0c56957f458532ed6b7277ed0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-049-v1.receipt.json",
+    "sha256": "8cf20a8d37300d5bdfc2688dd1bf8a1836ef5442f013957c7e3a830292bb1871",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-050-v1.receipt.json",
+    "sha256": "74b0ee76dd3160e163d1a9a34ebca76d8c60c24943a2cca2cac121c91fd9a497",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-050-v2.receipt.json",
+    "sha256": "00a4a91e42ab4ad32a0496c93d9d7dd1681b4212e171df0027d0c90f74b64dd4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-051-v1.receipt.json",
+    "sha256": "f45073311d097aedfc2a85e1cd409e5b68fb1852d88ae95f6583579138c4d48f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-051-v2.receipt.json",
+    "sha256": "5f4fd88361b564acb3c06d77d3b216ced4103e8f8ad8dc343571b0b889f67be1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-051-v3.receipt.json",
+    "sha256": "035647d9bc0e4a41c5b69d7c20ae1b6f0a8ec44431936f7f97280fa5c5477c32",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-052-v1.receipt.json",
+    "sha256": "f71b3b35d43e1c5b15bb33630cb45abce938aafa570107c70c2e820c338809f5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/receipts/SREM-ILLUSTRATION-052-v2.receipt.json",
+    "sha256": "0f2a00ab9f0465c3b8641c1ee7875be8684d0d9fac162acc851e9223baa5217e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-034-v1.arguments.json",
+    "sha256": "48f2d71a931711c1ffdd2a337a93181cda20c21aca17076262a570844fabf00c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-035-v1.arguments.json",
+    "sha256": "ce4a10cc07c04cad1a44e76333d6b31c2869eadcbfbf96f132eea7350a773125",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-036-v1.arguments.json",
+    "sha256": "d2bc23912f344861bb51d5256f9fb223935c79b83f8d7c7ee0b582ea54cb678a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v1.arguments.json",
+    "sha256": "7cd05a65231802578a720382383a2e65c47e30b2454f2c5cef776a43435793bd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v2.arguments.json",
+    "sha256": "d51e4a398f62675ce1dcbc127783634beda779561be7eb4aa2a722c0236ad1b7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-040-v3.arguments.json",
+    "sha256": "fdc0ac4a4619dc7f60820cc472a9bc7922e5b1f64a36f9397f4ea7b0e7743b14",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v1.arguments.json",
+    "sha256": "56e8f2fcffcdbe19334131b73c84a00cc0840f6888a500879976f16b541c2236",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v2.arguments.json",
+    "sha256": "69318e65fa2317608c12abc92e763c36b787f4222ac806247ef5229c454b41c4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-041-v3.arguments.json",
+    "sha256": "97e7fc980be998386518d5d081d1e4ad0ec5647129434d94f4783ddaf65f6dcf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-042-v1.arguments.json",
+    "sha256": "edcd052f13790e98ba844e298e87c859b415c6a7bbd00d5a7c59c7452e60cdfb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-043-v1.arguments.json",
+    "sha256": "95e16ff64c00b3fab9df07ba8c7545fb56c047f2b7cff1b0158b2c62bba5d927",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-044-v1.arguments.json",
+    "sha256": "4052ee592f3a3f2ac35e5314c7c7ef33e72eebef8093bb36338bf4347056370b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-045-v1.arguments.json",
+    "sha256": "7116861df274540b63030968f09fe1be946037505fb45a9a20d9e2758dfc4e13",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-045-v2.arguments.json",
+    "sha256": "d57f84a77c17854c709d38934639a762b7f3570b5f4e3ede0681e08948a73884",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-046-v1.arguments.json",
+    "sha256": "5012cb74cfb256b81d588b5d3856dc38f79f9f44133f5a0122d960a6eb04e53e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-046-v2.arguments.json",
+    "sha256": "7086675e0d6905d3084c134832c29f593de9b4bd34048a34c8b5fcb76fc16dc2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-047-v1.arguments.json",
+    "sha256": "dd0a6c5cf891c80d5c30ec7d098265b27877bef99b4808183d681f72968536fe",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-048-v1.arguments.json",
+    "sha256": "d768205d3418796e17cf2a93f68f0c094cb222b7820d5c1c8f481077db7f4807",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-049-v1.arguments.json",
+    "sha256": "4436066c191ec40e016e985442c65a959760b78c94ea87e7e2035bf245d203a1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-050-v1.arguments.json",
+    "sha256": "5e5225134c66baf7e2b4d7b902de2f91169403886e3dfa832bbb52307810f2c8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-050-v2.arguments.json",
+    "sha256": "3c7e912092f41cd96f68b9d42421de55b0e1325032898226edb455b4cbcdcc16",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v1.arguments.json",
+    "sha256": "a506e2118901916836e598d30c91d8336552c879f143a611341cc8d728659c02",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v2.arguments.json",
+    "sha256": "2c8de134fe28e54a0981bbe2e171a4538175db9589c035dcff632b281d696c04",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-051-v3.arguments.json",
+    "sha256": "49cb3986d5e53ab94d62303fef35ab42f3db3e1ccf76a41c8cf1f507163d096b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-052-v1.arguments.json",
+    "sha256": "e634d7c04a81874030d350093f5d0af46179f8fa9f1f52e9820acd4870cad008",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/root-sealed/SREM-ILLUSTRATION-052-v2.arguments.json",
+    "sha256": "e2c4fede7ecd1894be9b39ff5cf269ad0ba13228e2dfc4d4efde272774f95e59",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/generation-c/stutz040042-body-facts-and-prompt-proposal-v1.json",
+    "sha256": "c6b2441a47ea17e1b4cdd4de1d820a3f8260258c307da23f67a4678768ec6f3f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/global-image-inventory-actual-v2.json",
+    "sha256": "755d7b33334ca672abd0472ed6c65a807466cdf9955a387a605e991fc83a07db",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-001.json",
+    "sha256": "62e3cb2a1472a909a65bd297289f2326720c8cc58a51cef0af50a129df3b4cc7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-002.json",
+    "sha256": "8c8b67637fdfe7a3afc98c22b80fb992716ef82e671cdf95327f87e26b9c8c70",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-003.json",
+    "sha256": "052591e45b8b181cea5362569c2e6d1ac5cfe4728e644a4fa496b6ad3b15b926",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-004.json",
+    "sha256": "c25450533eca1eb812f9d6abb4a27d57c0829b975c6da88145321364e46e5609",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-005.json",
+    "sha256": "bc301d8bc6f8ad6d4a9f18b51a55b143a976fc295a21cb93b8b54cec4fdea7b6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-006.json",
+    "sha256": "409c843cf6e30c2d0efd88af8e5876e150a289c7ec15b86ccc96da82be6929e4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-007.json",
+    "sha256": "8d330b38e45b1f7115742360c113d8dfe11620a68b74ce7f9fa5990160a35daf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-008.json",
+    "sha256": "ee96febdb8c8b615799d0838445582c0a501203ff40c7562e97a05875d308067",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-009.json",
+    "sha256": "f4a03804676f0f97dbd2728d3e8f395e4ad977b6c6db59b186202ba88b5e0630",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-010.json",
+    "sha256": "e20c7f3fcd3cac970b278276aceffc719c9a6ce2e7215b154f81d490f8086f19",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-011.json",
+    "sha256": "0edad93a3c623eb697706aeeb5d200c40856cc3b3fc741038b6484aabf9921be",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-012.json",
+    "sha256": "3b48cf27edd42c506c5a6dda90d215e5fae9fbfdd3f1177c97968222902dc966",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-013.json",
+    "sha256": "aab304055b89bda12a06999461cb98d8992ac840c5f02ad2f6856501cb397f70",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-014.json",
+    "sha256": "93c1bc988322d2c3ddfaa8d0ce6521d559b47e34fe9981b46edee84279a688a2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-015.json",
+    "sha256": "ab820a6256d6b17b5d2da383bfb36634d0a137969855b57fc238d39b5c6443ea",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-016.json",
+    "sha256": "e6a08180aa444608c7c6737d965cbdff2dcd9ea1a65d02636fe83e12ddab359f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-017.json",
+    "sha256": "f5e207c867f9c53a0accfdf3550a3f6e8483fc823d2601e4e061ff6dee003609",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-018.json",
+    "sha256": "efc3aa5ab87b402dfb942df83ad9c980f98c08aa0ca84547cfacc5f6ffa1cc6d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-019.json",
+    "sha256": "acb59e3445c727a22ce46f051622b31a816a6fcb29eafd9b75028d4611382b7a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-020.json",
+    "sha256": "b26baee3a5f77ce1ac28fdf7bcfa2f74fac430e1c19dadc7a88374b4ce2c2298",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-021.json",
+    "sha256": "6ad87984ac0bdeec29cbf1818a023c284fb9105dd16303073bd11cc361602f6a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-022.json",
+    "sha256": "d10d74bab98ddcb744803af81d14b778bb7c625a0d129d624b53b5d9b4758da3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-023.json",
+    "sha256": "ae3b899c39bebc97caff876bb3de053f4131fa3cb2daac2152b06a3bf5ea0605",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-024.json",
+    "sha256": "fa1589b16bd7c3e9cc931d313fa06e6aa8371b18563bb945b81049a0e0d4f3e3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-025.json",
+    "sha256": "68c296cd77fa050d0195dcd751782d6a2055f487063a15dc36de704811033715",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-026.json",
+    "sha256": "9e7df51b0c18d22e1fbcb7c37e01be597075e19958348e8f3f28594f2b34ed1b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-027.json",
+    "sha256": "8b95996d95671954da96ec2eecb54ea715dbb8b494dab9a62d9f8dedab77b5f5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-028.json",
+    "sha256": "be566dda752ecbff9771399720983d92e140d424a5157fa206c324e1d1beff5e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-029.json",
+    "sha256": "4b3bfa272a9d9a14b0a08bb58f3f8e8e5b26d3a3a420c0bf6d8cf6f4f5d18a77",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-030.json",
+    "sha256": "83c815696175ef727c921a9dd529d91dc3d83ecddb87244d3da417d1f976e075",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-031.json",
+    "sha256": "ce72709a59bc998b9ccc93e83066aaaaa885d8c2cc0d0999d445aa1a5d76398a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-032.json",
+    "sha256": "8087f96766b8f87d7b3abb0902ce7e37df7f98257c6bdb63d13aed3e99bf6e90",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-033.json",
+    "sha256": "4b18620fb9945e4780592bc10ce97113eda0a0f2ed9e5fa0f0f518d82374f669",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-034.json",
+    "sha256": "6d10a6b297e9f906c8d3922259ce17e8540c675d3144503c06cb2549ff7c558e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-035.json",
+    "sha256": "0ed82a675c054ff59f0b7cd6c0efa11665b284d7c42a04505fa477fa273ec5e1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-036.json",
+    "sha256": "a9a017f1c977324a92effcffadafb9e26b3f6ce9fc631f0a5bcd94177bf02471",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-040.json",
+    "sha256": "ab13fb557b2142241f1ef9a57df6aa4d429811e3459029e8f24fe0d4ec3af6d5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-041.json",
+    "sha256": "c8d3ba7a8bfb2e0a6221b9b00f9feb1ec09c61874dbedc6970335b47420073e1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-042.json",
+    "sha256": "43d4b22f6a800884a89d6a82504f784b9e8f790050601f42b542eae8d3d7b344",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-043.json",
+    "sha256": "68e216c644de8503ecdfb8e5d65d4d988dca588b07c52d40291e2cd934e431be",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-044.json",
+    "sha256": "3173edb70bdc028c4722ad3bb8fd66fdce69fa252fa74a7a841a405d07e87404",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-045.json",
+    "sha256": "fcba01e42bf989f97f9f1695c55d0b64a132e90c54aaa3ada55d555e3140af44",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-046.json",
+    "sha256": "51afc9892deb2f72b37ced5f63527be5423594bff590079cdc79fb91da80ce9c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-047.json",
+    "sha256": "8367becc0b9c8141e76feecb156984afab678474a998328d61d44c5a7cbebd28",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-048.json",
+    "sha256": "0adbca691612fbf843aa8703b35750ea91bee84782322e5ee788b049a31c14bf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-049.json",
+    "sha256": "6d14c3d3b9a786758ec5362ba39254ad46c59f82454be87d96d0512c3d93647d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-050.json",
+    "sha256": "e4f08e75d1cbef37003768e7304e12dc1d37e5f2c55f0bd9ab542c215f4bc78f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-051.json",
+    "sha256": "60f011603256d8826fb959c2fd58f56ae0ed4f63400c5dad90275dc3bdef6b77",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/owner-publication-receipts/SREM-ILLUSTRATION-052.json",
+    "sha256": "29c533281445ac71a048486165b56ce63495328b30c735db4f0506075375ae39",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-blocked-native-shas.json",
+    "sha256": "31f00122e0e3f4774695e853c4aa20d80f95d518b603b30f41f53467ed4aa591",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-correction002003.json",
+    "sha256": "f5f6c1ca655ebeedb308464e75f19f605c3602b7803a0f6ee1422538c8dcd7a1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-correction004006.json",
+    "sha256": "9e11e2ba5894a37e8eaac6aae7a59baeedd38804205aec7f0c7dae50cdab7872",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-correction007009.json",
+    "sha256": "a3e3e9e501875b0efeee683b13b99b7590aff01ac7d912874c732d970ec2a0f2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-correction010012.json",
+    "sha256": "5e54839f82c1f1dbe501f9f23a83cec3d27a20281c92f7ce94086d0ce40f4d46",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-correction013016.json",
+    "sha256": "8ce94e915529a938b78f0b08895d36dd07b9843e8f5628fcb49e7f05258e622e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-initial004006.json",
+    "sha256": "c7320836d83974cff927a840c6ed6c0162d3230afba76b60e47ae70bbf40926b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-initial007009.json",
+    "sha256": "419a0836cb91c71d61eb1bbecddb30e8898939987e9e9449c531596b6337fd1b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-initial010012.json",
+    "sha256": "72e6459b7d638349f885de23ba9f735f1d7f6f56ae1cdc263594ab78272f5339",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-initial013016.json",
+    "sha256": "bd5f5f83ea708820212206261ca51366ebf7babeb92b48d02f918de4e36dcbc8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-a-initial3.json",
+    "sha256": "3ac5ed52ed2889fa8aab54bd2a90960c24ad2bee42783ab2acd17165eee7681b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction017019.json",
+    "sha256": "20c1bbbbd795a5fbda56ed67f33ac2b636b323cbbb8b36dd09e133f79eaec173",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction020021.json",
+    "sha256": "23b1d152adb6d8dbf2490ef967d0592fabc8a4937dcf016cf993f3d2bd217a35",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction024.json",
+    "sha256": "998afae5e533214cede06145e72f572c84300bc9efe49ebe1110e54ae0b74dcf",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction028.json",
+    "sha256": "0481e67cc4a2d63c165154e0a6a95e22dacd2669af3fb1699080e72afe03e83f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction030.json",
+    "sha256": "6fbeb25cde1081b71e4bfc267d799b476c742d8f2857770d1ba7caff8d4a4947",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-correction032.json",
+    "sha256": "b4a2c1a32895e4661af0973f3d3c58e00d51e305008d00455949038cbd8140d2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial020022.json",
+    "sha256": "42d8c9efa84b6e1094a92d104622bbb615d870ced8fc5c769939168c8aa37175",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial023025.json",
+    "sha256": "91d902afda9461cf7bd72b85c63d6f02fcd35d664d5d874e16a3e7e8beb96b0b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial026028.json",
+    "sha256": "62c6f38251b7c9a90292317ae8d29fb393e1e333851863c790337ab4bbb2b526",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial029031.json",
+    "sha256": "6e1448b74c8e7841e1ebdee2782ef3ce2085b73b047842712fe83e66fddd843f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial032033.json",
+    "sha256": "9aeab1dc0766e3da6266dfbd921b52b90a035abad42c497b911bfd41babf14c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-b-initial3.json",
+    "sha256": "12821bd82cdcea98a744f6fb1fa19baa3933d4a519d5d8e50889352e857153f2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction040041-v3.json",
+    "sha256": "976ac2352a432c52f0bccc928389103ed12ea88ec865ca85de8d404528c007c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction040041.json",
+    "sha256": "a4015ccd7bf186ce95b42b9e02471cc5de9f2e5558042ef0932d1c9b324e7359",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction045.json",
+    "sha256": "a6c824452355e6f9ccaa3c788694007e333bd39a3a02ca99aa9b36fc7c61db41",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction046.json",
+    "sha256": "fb25ce27bdf5c664da8bce6162c55c7b9380eb471ef5869cda3e3cac54ed1da4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction050052.json",
+    "sha256": "79c91e3144cac3c91a185a3a5e3b34653e1fc953e5185481429793079c5b9e88",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-correction051v3.json",
+    "sha256": "88144fe74f1ed842a70d59b6f6c9355a83e20f12f3fbedcbc29eeba9aa6efe12",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-initial040042.json",
+    "sha256": "34d1ac61ecca75e40b45e6e9d79bef2f44baf9ba9f94d8e5930e2ec7ba7fb617",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-initial043045.json",
+    "sha256": "6f1ea98c12112b29245943d05aeecc3d1fe12f776ce84f0852193097e60870b4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-initial046048.json",
+    "sha256": "a04238e21ef9f2e2dc865db6dffbb1beb26ec74bd233b87573b11b54c9fae0b5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-initial049052.json",
+    "sha256": "20b1d148886c5c48b0ed1d00541439985dde7a72786c0a4dac3f47f17b64f491",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-go-c-initial3.json",
+    "sha256": "a5352c68db3d97ea8acf5917e64fb3cecb1168e4ec6212023d4db744002b0a52",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A001-v1.json",
+    "sha256": "5943f0a838ce8cae57ef2f89b7af0588816c28d81184584f88c250a7480ede0b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A002003-v2.json",
+    "sha256": "a1624b61160d46b7e62fcbdbca3bcf64bbfdbb0dabff7d43f83c5ef630e7595a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A004006-v2.json",
+    "sha256": "fe78db66e9d57d895980f12b7f7076efe453d8a81b4edbd8145403dae2a9a56d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A007009-v2.json",
+    "sha256": "563cf34135020775dfa9db03a791f23c61d297ae6e99347129ec9f8c58d63fa1",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A010012-v2.json",
+    "sha256": "8f70e753b117bc77e7e3007d93c757e5c2aee717dd8cdddc29bdef3feca4cfd0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-A013016-v2.json",
+    "sha256": "bb193df6b54e07eb71b953e5b95b1d9857e56733692a8dd95cbd85d51b390711",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B017019-v2.json",
+    "sha256": "7f5be331bb963e58aa42599a8776043cad9ffebbd6cdb73fc78a3a6ad0e2c14f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B020021024-v2.json",
+    "sha256": "776349a406d3a7c29bd0099f301b09cb1665169bc20962e656bc89b79328b62f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B022-v1.json",
+    "sha256": "67a9b4bd13454a186112939472fc4388038c27ac9d56a52504bd0b1fcc461888",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B023025-v1.json",
+    "sha256": "3f019a736bc1e0435348cd9c99fcc9dbd3da90b82d1957c7731dff5f24f6cb8e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B026027-v1.json",
+    "sha256": "323df8f8d95f1612cb5d4dad5f94edf354710e23f4e49c9bd8f7423553a498fb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B028-C045-v2.json",
+    "sha256": "c6aba54b7af080387ba66111b6a549a47fb35853090994ae38d2df80946345c2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B029031-v1.json",
+    "sha256": "8514695a47abbe593edfa8c0c1cbb5f6890b3e5befe5a7699bbbf840fbafea78",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B030v2-B033v1.json",
+    "sha256": "28375b140fea9dec831ed4fa879386f72a3e385c9b23b57a9928cf76baef69be",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-B032-v2.json",
+    "sha256": "09c6819d7b19f558b74bd4f5dec71e360e64c1bce9c9551e2acebafc9f56bf81",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C034036-v1.json",
+    "sha256": "d861d1181cb66bcb4a075addebb0f3b0a310be9d03d26572bcec008a07aba113",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C040041-v3.json",
+    "sha256": "6b264c78a775b53a350ecf68c130689f0c04a74a6c51cb0268254161f8d88c66",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C042-v1.json",
+    "sha256": "5604d306ca66461c5e9696eed2f7f6ffdfc7d73d65da0b3f554bd487f911fe11",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C043044-v1.json",
+    "sha256": "487c29cebd3b488259ee48addacede2f8848ae9137d9d3339fadf8967ef574e2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C046-v2.json",
+    "sha256": "d6d5414f65660f642da6ff736843c6b2f12c912173aded5b8c93c81a68d8090a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C047048-v1.json",
+    "sha256": "532e50c0e1bba770baefbb57c7171aaca6857fa0193f8db425d08258dc37eea8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C049-v1.json",
+    "sha256": "bce9ab2dff90f12242a23e6010ceb517887830ceb82a62c8592db5d2a660bfbd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C050-v2.json",
+    "sha256": "25cb437b121401259ce87e92a63b1d641348d20be8f82b918df606c3b4f83c3c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C051-v3.json",
+    "sha256": "60a09adc455b78c41175a2dee2c9077dc58bcea330de091fc6ef45bdf9df7417",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-native-adoption-C052-v2.json",
+    "sha256": "b6c6f8071c0de8e19dd168a9e5909b97e5b2d5c24c881dd3e4915c31080c7125",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-review-49-body-slot-queue-v2.json",
+    "sha256": "3d6789807dc8a5579fb53111cf3a1482be6c324735831957b3b9e4197063604f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/root-work-contract.json",
+    "sha256": "2e361abf39161af54ba4b0ff44788636571657de643255d6cb7801e6c5b5f1bc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/first3-facts-and-prompt-proposals-v1.json",
+    "sha256": "336e4410fcbe10dd566f25e806af643ada07681caaf813f13b7db080b427a743",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/generation-manifest-initial16-plus15-corrections.json",
+    "sha256": "968c8d8a324cb36fa1caf827431484aec61b198231c739044b2bfd6dbe5ce6a9",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/last4-groups013-016-facts-and-prompt-proposals-v1.json",
+    "sha256": "08a839fb48cee0b8b9c5c711e4e2fbf7841937b8e0a28d1be6c9ca8071d3eb54",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-001-v1.png",
+    "sha256": "bb10d691c443842aa3f808cb8dfc0d8a5f194a8473e0b0f35fa492766aeb81e0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-002-v1.png",
+    "sha256": "a71e85a0af96ce6ad182a17be8207152f1168b2dc37306c2bf4217b19860fd20",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-002-v2.png",
+    "sha256": "1ae394be588c4a2a4c8eb7e460d75470d17e5e40d9ceea282d8daf770d860465",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-003-v1.png",
+    "sha256": "d1203cc6d4a844d56ed144797f0e452a267aa557a31e9be08366f1866723f335",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-003-v2.png",
+    "sha256": "100ab539f7c530d61ec372bd23b7cd6d7682008d2ca8dd01e5a8721cd42375da",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-004-v1.png",
+    "sha256": "89b4ec7b67799b39f0a3c960716e37a6db69e26f038e5c53b7ba3569860f5c7b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-004-v2.png",
+    "sha256": "1e38ea686f2f6422dd53d20fb0a877ec0793d47ec53b6348ad2b13ec8ba74c86",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-005-v1.png",
+    "sha256": "a95bcbc9f079da57ef7e48dcb51f4579ae428ec22b36de2d740b5b042cf7210c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-005-v2.png",
+    "sha256": "ec35701258891bac41cf8a9d7693a4aeb64aacdea95a01e638534832600739e8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-006-v1.png",
+    "sha256": "a086f92154585a8e234a1ae48881127d2959d0f4499061a6fc2dca6042f7d3d7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-006-v2.png",
+    "sha256": "22052d778d459891ddc48d94eb7af50353bb86d2fe3d94b4658135fc4e2ca4c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-007-v1.png",
+    "sha256": "a8ba63910e1b48cb88670ace18e15dc4e7dda234ba2907a920be0c1a5f799ebc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-007-v2.png",
+    "sha256": "62273a1e20aecb9d91ce203772be2cb14a71a4deb58378212f0650cfa79b1466",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-008-v1.png",
+    "sha256": "2656abd54eb96969ceed17de937860526240ea268d7b66994f790fdd328fba04",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-008-v2.png",
+    "sha256": "f93c05cc547e5dd2b5f1522e6130d4d2a16d1ef9aa2c095c2f1f0c3532ca758f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-009-v1.png",
+    "sha256": "b724a9c028287358296b62c45ac3b2a89796235a81f61a0d425251e0c779f045",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-009-v2.png",
+    "sha256": "48fe22961a3bcbe6d8dd52f0e75fd0d64a1eff2248e410853c2e393994753206",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-010-v1.png",
+    "sha256": "3a1078040883497d55ec02bb5f803c6f6d85797bd11f994e07ab429df2198fc7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-010-v2.png",
+    "sha256": "070885afefa83ee94baa913cb1bbeb9dceb429e3274e16ed61c2ed4e7035e499",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-011-v1.png",
+    "sha256": "d3139c37675ed3c4fe960ebb36e97e36d94e6a0dbbc6fdc698e48e27427dddf7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-011-v2.png",
+    "sha256": "7248f68db7e816a7e6679e5d74d433827da9b28ead1bdecac1264f2bc87f9c34",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-012-v1.png",
+    "sha256": "4de05c859c27b6f3ce7d884e451af5475657f47e032a1f3db0c689eddcbdee4f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-012-v2.png",
+    "sha256": "81b13561cb93e1d3de4d78eaa62a4189ce035edcb5a8ad65ee2a33d46aa45bf3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-013-v1.png",
+    "sha256": "eb6267cea3afa579fe4c3774cfada2d8519d8ba7fa1e5e85d5b40b0d967c9474",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-013-v2.png",
+    "sha256": "9af9ea519c8e1e336e328e817d5b43230026aa3d057b7493c6634a4ff39d7c21",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-014-v1.png",
+    "sha256": "351a12a688019e46f6ddd759c05eb160a9f0a519d9adb4e62a4c83285f58c707",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-014-v2.png",
+    "sha256": "d1eb9f8bd11366a11aa2924222cebf68266855b49b961e8dd62183199eaec5d4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-015-v1.png",
+    "sha256": "35cc5fa5164ae15f67f4414d189d2d76050a47ee9a2b26e2d2efe5c0c3b96269",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-015-v2.png",
+    "sha256": "5cd8ed7df7203b8dda3c2c71f0d8fecaff68d9cebcb1a6ad82643f2f7b8696be",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-016-v1.png",
+    "sha256": "1da352c3c208b43cab05c8df621ffe624d497ef1cb673b73be2957266ea5cc3d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/masters/SREM-ILLUSTRATION-016-v2.png",
+    "sha256": "81e3ced58b9d59c2e270170ff7306ac6d0e4c4f0e72bfc0dc83994b9ae24c718",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups004-006-facts-and-prompt-proposals-v1.json",
+    "sha256": "0c424f8240648be101ab6afd7288401eca520a568dfddae76fc386d8cb5d4855",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups004-006-facts-and-prompt-proposals-v2.json",
+    "sha256": "df44cf33d9bf4a4debb2047bba71af300bfa4fc1e13e2053775b6ef7f8f92797",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups007-009-facts-and-prompt-proposals-v1.json",
+    "sha256": "aba4bb102524bf7791fbe8085e2e1b7882a9867fed77f33cb240554fc48af606",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/next3-groups010-012-facts-and-prompt-proposals-v1.json",
+    "sha256": "e7d2607af76d7ef8e675a8a26b6ac943754627a62359558035baa4bb0f988bd4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-001-v1.receipt.json",
+    "sha256": "522fc8e54ec95cea0bd8825379369c6e766fbb3f536bfe3b63ee4973edc308db",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-002-v1.receipt.json",
+    "sha256": "077ecfd80490b8e772e51046ac4343a2505bce7b7c57c15d78b35a54a54a5ecc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-002-v2.receipt.json",
+    "sha256": "145a94473d3e207d64f2d9c07d242f438efdc0afc58ca68012228d377b91bc3a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-003-v1.receipt.json",
+    "sha256": "80b478dec16cf75aad363af437877e51480d7fd2dc88da41b3ab6458ad8f9010",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-003-v2.receipt.json",
+    "sha256": "c0f5cdebcf800c2e303a2a3b47fe2310c3e96608807e0d608b236d82875b00fd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-004-v1.receipt.json",
+    "sha256": "5984d47c26b245fa3fdeb3312c10429eed57ef50fcc6fd7ad1b51b97ed6520ef",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-004-v2.receipt.json",
+    "sha256": "5242c1210d80af3c7ca57d4cbe1efe5b361ed363a9bc26ddba02bb6a38e4ed98",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-005-v1.receipt.json",
+    "sha256": "61a4dc57ba1f2d319baba3ad747a2ad5a279d74139e2868dc847cdc2573ea756",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-005-v2.receipt.json",
+    "sha256": "6cba648d170a5f32373ee5396793568740d1ac2ebf93eaa2f30159031a17ef25",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-006-v1.receipt.json",
+    "sha256": "05d498045b44cc33e36a6a61f7d3b93ddc429bc7520f7db9af50ae3658d310a8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-006-v2.receipt.json",
+    "sha256": "f3f19d73c42d342014b627303c3d4f11afa26a1159e0f4c435acbdbe2efbbf56",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-007-v1.receipt.json",
+    "sha256": "add29d596195ab9b3e3d22c881b2e47eafc1411bbb54de4740ff9415bfcdff17",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-007-v2.receipt.json",
+    "sha256": "b63a7e55e542bb7b2e88190a7b5af81bbb70a7ad5a2e3254d5dd30323ffdedac",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-008-v1.receipt.json",
+    "sha256": "ade5636ffdd039216de10a6e6d899845202d2acd2c25d3e9931a24e5f6a46ea7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-008-v2.receipt.json",
+    "sha256": "eb58596cfb7bef204199ad9f84c5dd8cb0758a42c1872ebb57e6567096bddd7c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-009-v1.receipt.json",
+    "sha256": "c9157a09545980170762334ce0e358d16318a9be15d6034e142c667aef65bfad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-009-v2.receipt.json",
+    "sha256": "2fc81d1ed531515b9873414f48e72920485d9c3de225690a904da08a2cd70e86",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-010-v1.receipt.json",
+    "sha256": "54e25a0562b87013c76773bea331b807afbbd51f096e26abb13afce0c23a7967",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-010-v2.receipt.json",
+    "sha256": "49faaa94ca59f08bbbef44868abd4ef069b602157b3553e5df5925aa6995bbbb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-011-v1.receipt.json",
+    "sha256": "fc3ccd380dcf4d9cdc6d438600bdeb27229cd0dccdd7630b8ced3c64f76a8ad9",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-011-v2.receipt.json",
+    "sha256": "4996f867be3b704e6eec2023d67cadd7de084681f08e3f115de18720f5af4682",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-012-v1.receipt.json",
+    "sha256": "468151edea85dd95a419f5bce604cfe57feadb43697dc417e7da5f4cb92aed0b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-012-v2.receipt.json",
+    "sha256": "a0c8283a7a61adcbec505e308d186640d668ee59dfeec43d4a72b31531c968c4",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-013-v1.receipt.json",
+    "sha256": "65af767cf2773a52928dbdf8ce38d24065f6b44588f2ff99fbd6d93351241baa",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-013-v2.receipt.json",
+    "sha256": "598305fb37682b44797e2d91f6b657bd26f9418dd6819f666e669371268386b5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-014-v1.receipt.json",
+    "sha256": "ff2a0d695cea866051055cb08f9f4e84fb6801020870d3d4c2f89852d41788ed",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-014-v2.receipt.json",
+    "sha256": "f41dd67d996c7cd11e37dff2f25627934841d7be7dc20d33e10dc0ea48aa870e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-015-v1.receipt.json",
+    "sha256": "839c01bc7e4d9038fe9ac74c92bdef3a49377047c229b24d061585f414ecf415",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-015-v2.receipt.json",
+    "sha256": "c0e31c141ff8e5bcdc048b6735928e0ff509fbd077b6e6cb7d3e52917ad70a11",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-016-v1.receipt.json",
+    "sha256": "f8e1e22a24d10acf8e1eda5f7efa0565c660278db5b9c663163556ce3c15b5d6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/receipts/SREM-ILLUSTRATION-016-v2.receipt.json",
+    "sha256": "d33679296b6a090c8942d3e2c61b3dae2372b65b292218f9ee4f8724fde9b4e7",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v1.arguments.json",
+    "sha256": "4a64ee54f3a9d99a9b9f24d481868c1c4b335d51711346b55d1d7b0612c169a3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v1.precall.json",
+    "sha256": "ec4a699ec660515f8915150c4d647c224337c5caf74a2c0a3f29ed3314c27d01",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v2.arguments.json",
+    "sha256": "17dd17897cf97a128d8fd7786332a7c1a459f9cbc88d2e8755378f276f9f0552",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-013-v2.precall.json",
+    "sha256": "5b772b6cce6a3060afd37a48131e017e8afb954112b0ba6faf9499666211a7b0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v1.arguments.json",
+    "sha256": "1dddf63bed62627975833acef18e0bd8a63a68d08afd80d3dd9782f7d940fec3",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v1.precall.json",
+    "sha256": "6cf90261469a0de265d65a15f31516751f3b627cd45ccc095794dd7cf4db1030",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v2.arguments.json",
+    "sha256": "b638926dc9d7e0e6354291e1799b211b3f19b912972d11cd5b523c1875833e19",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-014-v2.precall.json",
+    "sha256": "9eaf26ee16ac0f781186d35bab760057d65e2453d75d2331b183fe8350ca5244",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v1.arguments.json",
+    "sha256": "0dc69af8c114c1c7948df086c597216f6d4f975391da6d375146e2ae92fe29a6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v1.precall.json",
+    "sha256": "069b44be2fed5a1d454462cc0e8c524192b6f15931acc77053c769f2e58e0916",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v2.arguments.json",
+    "sha256": "db9343b9d4c88f5817af3487542813e4009e73d441c947a53c4d4fd3e9ff777e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-015-v2.precall.json",
+    "sha256": "c813f7cb732729b3851427ef439b80b229b1005a6373ee9e909d5e8a30045eae",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v1.arguments.json",
+    "sha256": "594f30d3a4188e049f01cb192bbaa5e0959776d9f7cf4582eccbed34bad2f9f5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v1.precall.json",
+    "sha256": "1ba855f0a2cafe70986633c41c4ca7f8e286b9ff958993ed8f6cce23a0238770",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v2.arguments.json",
+    "sha256": "b789870e9620de51b1dc38ac477feec68babe91e4e70c44c426680875a3c60cd",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/root-sealed/SREM-ILLUSTRATION-016-v2.precall.json",
+    "sha256": "1c8435dc6df489a188e4ab9405b579b574173cc21e126581af2152294100209e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-001-v1.arguments.json",
+    "sha256": "1710c6b7ad0f6ea2a1091eed6c3d3a4fed5918c3e9594f707ae31b446f3ef23c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-001-v1.precall.json",
+    "sha256": "055bd6f1fe10173136694f4f73c50bbf80d0dbfd04b13fd481316b1c0c2db97a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v1.arguments.json",
+    "sha256": "463eb516a07a4fa1a968b8078805504f7f108459ff44772c5974e4ee0befb83f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v1.precall.json",
+    "sha256": "ac67cd0d13070b80cadd6fca8292834eb201c3629faabd43516b26cbfa6e87f5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v2.arguments.json",
+    "sha256": "2d71eb100df5011dcf785db5fec1cf3054fbee6ac2fb028fc0d75ab5ae564ad6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-002-v2.precall.json",
+    "sha256": "3bdce0bc7d0aa7faa572647e46750ad9a2c6096774a3299a4522faef0a146b36",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v1.arguments.json",
+    "sha256": "752476942df5bdedc1cdccdf6967ffcb06045782c48e0a8f893015ec1a8dcdfb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v1.precall.json",
+    "sha256": "1cab24cb41092a83936b624cd96009912b7fbfe53de1d1dc2b956105379fbb1c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v2.arguments.json",
+    "sha256": "0dac32b7b0d70f7726dc7035843391c78597f81cfa36a58cae725c84f15375da",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-003-v2.precall.json",
+    "sha256": "5040f7a093bb2110cbe794bcf99c675bd5ac58e4915eaddc952c1c0b5eaba36f",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v1.arguments.json",
+    "sha256": "65086049650447133dda88fc744befcdcd625c335919287246316d80bca45c06",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v1.precall.json",
+    "sha256": "f49dd758839effcd20e58747b7af24d99a39f7ba7db4c7b4c590d3ded0a40007",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v2.arguments.json",
+    "sha256": "91d638d7dfdf57a2e6e921813066cc63f0d0918a8bd438e99688480253dba735",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-004-v2.precall.json",
+    "sha256": "64942c6e6147dc2d1fe89e08006b314ac3d825e0e2d9888d42a73bf13593ba43",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v1.arguments.json",
+    "sha256": "f6cef27db5d5f82450beaa49921426910fa4ab579c160424eaab09942a0692d2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v1.precall.json",
+    "sha256": "73ead031c8c0f90810a19116a7e354b4621eaab752fe30b1c957fd5b71ecefbe",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v2.arguments.json",
+    "sha256": "fb007ff57d039e8bc716b08baf1c299c85f2e4a014f7e51f0cc2a5b7c12205ca",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-005-v2.precall.json",
+    "sha256": "84a309a07455398ec00e98242d66de5a76cd1623c5aa9caa3e967f9657cc84a8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v1.arguments.json",
+    "sha256": "ca010d4b0e83e974e791aefd22b7459c15dc02d04aa2cc8f6b3111273466cf5c",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v1.precall.json",
+    "sha256": "3f59339d32cccc9e80d352dd08e4ddcc13c1b3d99240b47c1c2feeb6cbe6201b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v2.arguments.json",
+    "sha256": "fe39d564e12add16313c0b23659427859d379fc8b8990b1228c95db567847535",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-006-v2.precall.json",
+    "sha256": "12beaebd6124a60478ac21d6540b84c61f9ea7a78763e4edae0957aa3b02b50d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v1.arguments.json",
+    "sha256": "7ba8f078e7dccb39aefd7cfbb4add5338d11879b738f9420b6226667e52f1fad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v1.precall.json",
+    "sha256": "35e04f9d3bb69d89bde8409fb16bc672f9454cb5143ad3bab86e7e9cc47be19b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v2.arguments.json",
+    "sha256": "55436bf57a51d691b6edee01618bf4e39fce707dc9354231a77de54a98b50de0",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-007-v2.precall.json",
+    "sha256": "f366fcb70039e7b1be39cf6cfd527446eab598540f3c76748cc48afba341d9b2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v1.arguments.json",
+    "sha256": "c7443f21607230df780d92b90d6abd8c3364681306d102692428c52c2e39c8c6",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v1.precall.json",
+    "sha256": "262e11ec49746820ff388b6e60410213b8ec805b127c79de445724711303124b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v2.arguments.json",
+    "sha256": "147c00146e40d6ced3e07c75d642cdf3260328d295139cf3ec695e4372a9767e",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-008-v2.precall.json",
+    "sha256": "1faf4cc132dc6c7ad0dfacc35cfcf0f361f04977b3dc31fbdd3f39fc6a15559d",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v1.arguments.json",
+    "sha256": "54e8029314345f47e6a56db9efe191c67d1a787f84f90fcb380c15db6210f8ad",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v1.precall.json",
+    "sha256": "b8c4735b63bfd111d71608d58f240e7306ee553c2ec842913c4093e0af36409a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v2.arguments.json",
+    "sha256": "2b4595d8be4644510f295c43a4f124715ca06ddfc184fbf9300c0e732e196071",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-009-v2.precall.json",
+    "sha256": "64da653911495d62f862a2f8f9ce0fde6b0cf18c6f158d820c3c026f125cc02a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v1.arguments.json",
+    "sha256": "fe2adc017f86d3c560e51ef8a7561c07f27e9802168f66a4614991600a2c5ddc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v1.precall.json",
+    "sha256": "8ca45e9937a0c3195100e3d9c8ff911cd062aa395f151a1590746ea2eb841ab5",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v2.arguments.json",
+    "sha256": "3488352d9ddd38939ff3d899d853735ab6378165e98f0604c6f18bed240f6588",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-010-v2.precall.json",
+    "sha256": "f44848cf786e24d7c10ce00e4cbe4a26032305f72c294c8f9d8eff14a18bb92a",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v1.arguments.json",
+    "sha256": "99e7d9523f301c84d46d4b85acb7f17eb9574ac2d194f1e6cb352a781ac984fb",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v1.precall.json",
+    "sha256": "5965862f7edc5a2d2f86886ae59963529278f0a7ba3253b0333de0d2ce58f413",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v2.arguments.json",
+    "sha256": "b446f78a93959e30eaf7aa04554a1d6cfc10bc22e3f7d7e70f425b5729121bbc",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-011-v2.precall.json",
+    "sha256": "9485bd5658939f80da88c87c3e6e68e247df437326b7a9acea7a71e45e0afa32",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v1.arguments.json",
+    "sha256": "dcaf4bed874a05e8f178e9823a0c51c160799fe9ba8b001ced7c7b831b27c35b",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v1.precall.json",
+    "sha256": "d00e6bd91fc5f2ad7186f3a6914f39e4ccc635e5e69917f5bb89a4eb06147fa8",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v2.arguments.json",
+    "sha256": "14aacd0db6110da71aa607c0c8e03896f353faed23e39ef4762bba5f7e8685a2",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/stream-a/sealed/SREM-ILLUSTRATION-012-v2.precall.json",
+    "sha256": "f5c63e7c864a4697f803a570dee062fa6fce06975e3f55a8ae7ee2b960722c64",
+    "original_bytes_copied": false
+  },
+  {
+    "path": "work/soviet-remakes-images-20261128/verification-draft/verify-final-actual-v4.py",
+    "sha256": "fe8a0f1f40e363da8e9b88df4fc355301c3d7102ea6649a6031369648679c921",
+    "original_bytes_copied": false
+  }
+]

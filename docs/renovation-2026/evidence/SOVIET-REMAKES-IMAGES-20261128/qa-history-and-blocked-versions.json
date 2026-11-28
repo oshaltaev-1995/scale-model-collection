@@ -1,0 +1,1944 @@
+{
+  "blocked_native_history": {
+    "schema": "SOVIET_REMAKES_BLOCKED_GENERATED_NATIVE_SHAS",
+    "blocked_sha256s": [
+      "a71e85a0af96ce6ad182a17be8207152f1168b2dc37306c2bf4217b19860fd20",
+      "d1203cc6d4a844d56ed144797f0e452a267aa557a31e9be08366f1866723f335",
+      "0fda21b0ab33c9c3672d1e905776f31fa38bbee48adf8fb2c9fc5d8f21379da3",
+      "65ee275a148f95f726a5c5409faea4873cd2df9bde60e5468bffa85ecf54e93a",
+      "663318c4f58e5aa51fc0b839795f6695e6fc98c9b7eae22a9b37caa81d87d967",
+      "89b4ec7b67799b39f0a3c960716e37a6db69e26f038e5c53b7ba3569860f5c7b",
+      "a95bcbc9f079da57ef7e48dcb51f4579ae428ec22b36de2d740b5b042cf7210c",
+      "a086f92154585a8e234a1ae48881127d2959d0f4499061a6fc2dca6042f7d3d7",
+      "c20e4681fdfb86dc55685318b1cbd71f275d94588ede487a3a4b8d3fa3f07dae",
+      "7df0cf737740f1e089d2bd9227d59bc56d91c13aad71196402a2f8eda4ac8186",
+      "9f0b7e86b39d6b3ac022712b77d68492ab8e86686e3761b1c7121e0adffae117",
+      "3e90b68e5a1efd94f92d2e6b0870e90befcb10d4a984bb7831251ea240ec0680",
+      "b9a53fa8a6387b0ab74818f07b261949e71906583cb6b44a454036cb849b850c",
+      "0f984e2282ca196818b624d7434b9f044c40de2cf4b3836ad3ae3eeb0c18f115",
+      "52828714db107c8cce235095a396aa1ee15642dd83549b98ce5622217cb446ec",
+      "a8ba63910e1b48cb88670ace18e15dc4e7dda234ba2907a920be0c1a5f799ebc",
+      "2656abd54eb96969ceed17de937860526240ea268d7b66994f790fdd328fba04",
+      "b724a9c028287358296b62c45ac3b2a89796235a81f61a0d425251e0c779f045",
+      "7a32c6f0eefa2f44abbab34482d8c041c881f70d8f2eff38f093fcb974f7bb27",
+      "5b51c8f1b7d12cbdc239ed1747139d99a8204c564b17ee0ea34f678454bb0862",
+      "3a1078040883497d55ec02bb5f803c6f6d85797bd11f994e07ab429df2198fc7",
+      "d3139c37675ed3c4fe960ebb36e97e36d94e6a0dbbc6fdc698e48e27427dddf7",
+      "4de05c859c27b6f3ce7d884e451af5475657f47e032a1f3db0c689eddcbdee4f",
+      "a3ab864e4d85c5cf8945b5b4555d4ced7fd92d90e21ca87de727fd04abbcf5ed",
+      "4837bb096e2ef90cfb452908c510a310631bf53c6e3b0db5c9558eef2e66b174",
+      "f6dc3dd4bf04942c630e8599970f064680eec3a4cafd469ecb425f53886110ad",
+      "eae46a6f2c92f3bb5239e24cf046de733c9ce17687f9ddfafd03f55660581d6d",
+      "da62dadcc04c771170434e83395c9829f128296e16c794a46bee2b83c41af4b2",
+      "9b535351e10d6a4f5932e9fefd6323ce1abdcbcc78027c3a9cf06408528f3cf5",
+      "eb6267cea3afa579fe4c3774cfada2d8519d8ba7fa1e5e85d5b40b0d967c9474",
+      "351a12a688019e46f6ddd759c05eb160a9f0a519d9adb4e62a4c83285f58c707",
+      "35cc5fa5164ae15f67f4414d189d2d76050a47ee9a2b26e2d2efe5c0c3b96269",
+      "1da352c3c208b43cab05c8df621ffe624d497ef1cb673b73be2957266ea5cc3d",
+      "f2604f7c4db5bae9c57c3f1023ff7c5e4d5b182ef67b691d991dd671414e0049"
+    ],
+    "decisions": [
+      {
+        "group_id": "SREM-ILLUSTRATION-002",
+        "sha256": "a71e85a0af96ce6ad182a17be8207152f1168b2dc37306c2bf4217b19860fd20",
+        "reason": "Unwanted full-height central windscreen mullion; continuous original glass required. Dauphine also has spurious crackle/marbled paint. Correct before publication; reduce oversize while editing."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-003",
+        "sha256": "d1203cc6d4a844d56ed144797f0e452a267aa557a31e9be08366f1866723f335",
+        "reason": "Unwanted full-height central windscreen mullion; continuous original glass required. Dauphine also has spurious crackle/marbled paint. Correct before publication; reduce oversize while editing."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-017",
+        "sha256": "0fda21b0ab33c9c3672d1e905776f31fa38bbee48adf8fb2c9fc5d8f21379da3",
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "root_FULL_viewed": true,
+        "reason": "Oversized80-83percent width;017019apparent falseglassmullion;018bodyaccepted butreframe required."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-018",
+        "sha256": "65ee275a148f95f726a5c5409faea4873cd2df9bde60e5468bffa85ecf54e93a",
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "root_FULL_viewed": true,
+        "reason": "Oversized80-83percent width;017019apparent falseglassmullion;018bodyaccepted butreframe required."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-019",
+        "sha256": "663318c4f58e5aa51fc0b839795f6695e6fc98c9b7eae22a9b37caa81d87d967",
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "root_FULL_viewed": true,
+        "reason": "Oversized80-83percent width;017019apparent falseglassmullion;018bodyaccepted butreframe required."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-004",
+        "sha256": "89b4ec7b67799b39f0a3c960716e37a6db69e26f038e5c53b7ba3569860f5c7b",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "004005opaqueunwantedcentralglassbars;005006cracklemarbledredpaint/windowlines. Keepcurrentframingandcorrectglass/paint."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-005",
+        "sha256": "a95bcbc9f079da57ef7e48dcb51f4579ae428ec22b36de2d740b5b042cf7210c",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "004005opaqueunwantedcentralglassbars;005006cracklemarbledredpaint/windowlines. Keepcurrentframingandcorrectglass/paint."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-006",
+        "sha256": "a086f92154585a8e234a1ae48881127d2959d0f4499061a6fc2dca6042f7d3d7",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "004005opaqueunwantedcentralglassbars;005006cracklemarbledredpaint/windowlines. Keepcurrentframingandcorrectglass/paint."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-020",
+        "sha256": "c20e4681fdfb86dc55685318b1cbd71f275d94588ede487a3a4b8d3fa3f07dae",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Unwantedfullheightopaqueglassbar acrosscontinuouswindscreen. Currentwidth74–77% advisory completecaraccepted; preserveframing."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-021",
+        "sha256": "7df0cf737740f1e089d2bd9227d59bc56d91c13aad71196402a2f8eda4ac8186",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Unwantedfullheightopaqueglassbar acrosscontinuouswindscreen. Currentwidth74–77% advisory completecaraccepted; preserveframing."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-024",
+        "sha256": "9f0b7e86b39d6b3ac022712b77d68492ab8e86686e3761b1c7121e0adffae117",
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "root_FULL_viewed": true,
+        "reason": "Wrongverticalsideventslits; actualSeriesIGrifo hastackofhorizontal louversinfrontfenderandrearquarterbanks."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-040",
+        "sha256": "3e90b68e5a1efd94f92d2e6b0870e90befcb10d4a984bb7831251ea240ec0680",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "83.33percentwide/8.33side margins;041wrongrear-sidehoodwindowmustbebackwall."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-041",
+        "sha256": "b9a53fa8a6387b0ab74818f07b261949e71906583cb6b44a454036cb849b850c",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "83.33percentwide/8.33side margins;041wrongrear-sidehoodwindowmustbebackwall."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-040",
+        "sha256": "0f984e2282ca196818b624d7434b9f044c40de2cf4b3836ad3ae3eeb0c18f115",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Undersized60–61percentwidth aftercorrection, excessivewhitespaceforcommonseriesframing. Body/roofcorrect, enlargeonly."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-041",
+        "sha256": "52828714db107c8cce235095a396aa1ee15642dd83549b98ce5622217cb446ec",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Undersized60–61percentwidth aftercorrection, excessivewhitespaceforcommonseriesframing. Body/roofcorrect, enlargeonly."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-007",
+        "sha256": "a8ba63910e1b48cb88670ace18e15dc4e7dda234ba2907a920be0c1a5f799ebc",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "85percentwidthoversized."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-008",
+        "sha256": "2656abd54eb96969ceed17de937860526240ea268d7b66994f790fdd328fba04",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "85percentwide; fantasyexcessiveneedleoverhang/separatefrontfenders notdocumentedcompactintegratedcustomdesign."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-009",
+        "sha256": "b724a9c028287358296b62c45ac3b2a89796235a81f61a0d425251e0c779f045",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "81percentwide; inventedcoveredheadlamps/tallrearwing contradictactualminiatureandprimaryfamilyfront."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-028",
+        "sha256": "7a32c6f0eefa2f44abbab34482d8c041c881f70d8f2eff38f093fcb974f7bb27",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "C034-style input interiorcarryover: luxurious tanribbedseat in P4racecockpit. Body/roof/framingaccepted; seatcorrectiononly."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-045",
+        "sha256": "5b51c8f1b7d12cbdc239ed1747139d99a8204c564b17ee0ea34f678454bb0862",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Generatedverticallystackedrearcornerlamps likeMercedes; actual27406andearlyCortinaMkI haveSINGLEroundtailclusterpercormer. Body/frameotherwiseaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-010",
+        "sha256": "3a1078040883497d55ec02bb5f803c6f6d85797bd11f994e07ab429df2198fc7",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "010012oversized81–82percentwidth;011threewrongHORIZONTALCpillargillsinsteadofparallelSLANTEDnearverticalcuts."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-011",
+        "sha256": "d3139c37675ed3c4fe960ebb36e97e36d94e6a0dbbc6fdc698e48e27427dddf7",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "010012oversized81–82percentwidth;011threewrongHORIZONTALCpillargillsinsteadofparallelSLANTEDnearverticalcuts."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-012",
+        "sha256": "4de05c859c27b6f3ce7d884e451af5475657f47e032a1f3db0c689eddcbdee4f",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "010012oversized81–82percentwidth;011threewrongHORIZONTALCpillargillsinsteadofparallelSLANTEDnearverticalcuts."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-046",
+        "sha256": "a3ab864e4d85c5cf8945b5b4555d4ced7fd92d90e21ca87de727fd04abbcf5ed",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Prominentfullheightopaqueverticalmemberappearsacrossfrontglass. Evenifthrough-glassfar-sidepillar, needclearunambiguouscontinuouswindscreen depiction; body/frameaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-030",
+        "sha256": "4837bb096e2ef90cfb452908c510a310631bf53c6e3b0db5c9558eef2e66b174",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Iguana broadroofpanel readsopaque/silverbodyinsteadGLASS; prominentfrontglasscentrebar. Body/front/rear/frameotherwiseaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-032",
+        "sha256": "f6dc3dd4bf04942c630e8599970f064680eec3a4cafd469ecb425f53886110ad",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Opaque fullheight windscreenbar and wrong upright formal Mercedes-like saloon body. TrueRo80 low sloping nose/oblonglamps/integratedamber/shallowwidegrille/thinbumper/archedcabin required."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-050",
+        "sha256": "eae46a6f2c92f3bb5239e24cf046de733c9ce17687f9ddfafd03f55660581d6d",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Luxuryroadarmchairribbing/roadsteelhubcapwheelcarryover inracecar; plainlowracebuckets/racingwheels/lowgentlysquarednose required."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-051",
+        "sha256": "da62dadcc04c771170434e83395c9829f128296e16c794a46bee2b83c41af4b2",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Uprightordinarycoupecabin/luxuryrearbench/roadsteelhubcaps insteadGMcompactlowrakedconceptcanopy/twobuckets/finewirewheels."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-052",
+        "sha256": "9b535351e10d6a4f5932e9fefd6323ce1abdcbcc78027c3a9cf06408528f3cf5",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Luxuryroadarmchairsinracecockpit; oversized80.21percentwidth/8.33rightmarginneedsbalanced69–73width includingwing."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-013",
+        "sha256": "eb6267cea3afa579fe4c3774cfada2d8519d8ba7fa1e5e85d5b40b0d967c9474",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Oversized80–83percentwidth;reframe69–73naturalheight. 014frontglassopaqueapparentmembersmustbeunambiguouscontinuouspane;016talltailfinsmustbesubtlebodycreaseasoriginal. 013015bodyaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-014",
+        "sha256": "351a12a688019e46f6ddd759c05eb160a9f0a519d9adb4e62a4c83285f58c707",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Oversized80–83percentwidth;reframe69–73naturalheight. 014frontglassopaqueapparentmembersmustbeunambiguouscontinuouspane;016talltailfinsmustbesubtlebodycreaseasoriginal. 013015bodyaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-015",
+        "sha256": "35cc5fa5164ae15f67f4414d189d2d76050a47ee9a2b26e2d2efe5c0c3b96269",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Oversized80–83percentwidth;reframe69–73naturalheight. 014frontglassopaqueapparentmembersmustbeunambiguouscontinuouspane;016talltailfinsmustbesubtlebodycreaseasoriginal. 013015bodyaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-016",
+        "sha256": "1da352c3c208b43cab05c8df621ffe624d497ef1cb673b73be2957266ea5cc3d",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Oversized80–83percentwidth;reframe69–73naturalheight. 014frontglassopaqueapparentmembersmustbeunambiguouscontinuouspane;016talltailfinsmustbesubtlebodycreaseasoriginal. 013015bodyaccepted."
+      },
+      {
+        "group_id": "SREM-ILLUSTRATION-051",
+        "sha256": "f2604f7c4db5bae9c57c3f1023ff7c5e4d5b182ef67b691d991dd671414e0049",
+        "root_FULL_viewed": true,
+        "decision": "ROOT_HOLD_NO_PUBLICATION",
+        "reason": "Overcorrected into continuousbubblecanopy, missingconventionalpaintedroof/AandBpillarboundaries of actualGMAstroII. Wirewheels/twobucketsfixed."
+      }
+    ]
+  },
+  "chronology_note": "Produced pending/HOLD/REVIEW versions remain chronological; only final exact ROOT adoption approves publication.",
+  "accepted_native_checks": [
+    {
+      "group_id": "SREM-ILLUSTRATION-001",
+      "sha256": "bb10d691c443842aa3f808cb8dfc0d8a5f194a8473e0b0f35fa492766aeb81e0",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.52,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.5,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          288,
+          1360,
+          784
+        ],
+        "subject_width_ratio": 0.7656,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1198,
+          0.2812,
+          0.1146,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-002",
+      "sha256": "1ae394be588c4a2a4c8eb7e460d75470d17e5e40d9ceea282d8daf770d860465",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.36,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.68,
+        "background_compliant": true,
+        "subject_bbox": [
+          304,
+          280,
+          1232,
+          736
+        ],
+        "subject_width_ratio": 0.6042,
+        "subject_height_ratio": 0.4453,
+        "margins": [
+          0.1979,
+          0.2734,
+          0.1979,
+          0.2812
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-003",
+      "sha256": "100ab539f7c530d61ec372bd23b7cd6d7682008d2ca8dd01e5a8721cd42375da",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.54,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.56,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          336,
+          1264,
+          720
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1771,
+          0.3281,
+          0.1771,
+          0.2969
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-034",
+      "sha256": "3c1ebc48ccb48dedee5dba3c92ee2aeb8d8c528bba46485a583aa097f0792c7f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.68,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.67,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          352,
+          1272,
+          760
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.3984,
+        "margins": [
+          0.1719,
+          0.3438,
+          0.1719,
+          0.2578
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-035",
+      "sha256": "75e7d8f50b0d344d056095bd1a56b82e1b2d4f950bea1b7bc894a3ea4d6819c9",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.29,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.66,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          336,
+          1320,
+          752
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1458,
+          0.3281,
+          0.1406,
+          0.2656
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-036",
+      "sha256": "b2b3141bca224ee4b482943ff94fefc73d53cb38074f76d6057329e5ecdd3033",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.8,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.22,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          320,
+          1328,
+          792
+        ],
+        "subject_width_ratio": 0.7292,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.1354,
+          0.3125,
+          0.1354,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-017",
+      "sha256": "1a6c96ffe540916f42c5b1182bb0e46a3a2f69cad21443b259a9a29a8196529e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.61,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.39,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          344,
+          1328,
+          768
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.4141,
+        "margins": [
+          0.1406,
+          0.3359,
+          0.1354,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-018",
+      "sha256": "a7b040488a46110a7f86da353b4e425b61c0b081d04af9baf7a800dd7155a4bb",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.03,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.18,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          352,
+          1272,
+          704
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.3438,
+        "margins": [
+          0.1719,
+          0.3438,
+          0.1719,
+          0.3125
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-019",
+      "sha256": "37ac5df564763cb92c98d945edcec9bb9e6f7c1eeb0e9c64209940c2edb0c079",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.47,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.62,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          312,
+          1288,
+          776
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.4531,
+        "margins": [
+          0.1667,
+          0.3047,
+          0.1615,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-022",
+      "sha256": "0843fdeaf2dce89ae111bfecb7225e3a4bed1444616061f8609a8a645f6ef991",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.57,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.1,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          312,
+          1328,
+          792
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.4688,
+        "margins": [
+          0.1302,
+          0.3047,
+          0.1354,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-004",
+      "sha256": "1e38ea686f2f6422dd53d20fb0a877ec0793d47ec53b6348ad2b13ec8ba74c86",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.89,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.78,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          344,
+          1320,
+          760
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1406,
+          0.3359,
+          0.1406,
+          0.2578
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-005",
+      "sha256": "ec35701258891bac41cf8a9d7693a4aeb64aacdea95a01e638534832600739e8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.18,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.87,
+        "background_compliant": true,
+        "subject_bbox": [
+          288,
+          280,
+          1248,
+          784
+        ],
+        "subject_width_ratio": 0.625,
+        "subject_height_ratio": 0.4922,
+        "margins": [
+          0.1875,
+          0.2734,
+          0.1875,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-006",
+      "sha256": "22052d778d459891ddc48d94eb7af50353bb86d2fe3d94b4658135fc4e2ca4c6",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.32,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.58,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          336,
+          1288,
+          760
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.4141,
+        "margins": [
+          0.1562,
+          0.3281,
+          0.1615,
+          0.2578
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-023",
+      "sha256": "ca0856881852cd73b604b84fd69d917c394711a4d59b613145e626fc44639824",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.08,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.11,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          352,
+          1272,
+          784
+        ],
+        "subject_width_ratio": 0.6615,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1667,
+          0.3438,
+          0.1719,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-025",
+      "sha256": "9470316d5f5c35ce18c25c488619bc3f5b45a9c04c540027791380ea872625a7",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.33,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.16,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          360,
+          1304,
+          768
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.3984,
+        "margins": [
+          0.151,
+          0.3516,
+          0.151,
+          0.25
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-042",
+      "sha256": "eee42df6a529da837467efcf7ed3f22a335a7cdcb36db3f7990ea5d5caf7fb61",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.62,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          160,
+          352,
+          1360,
+          800
+        ],
+        "subject_width_ratio": 0.7812,
+        "subject_height_ratio": 0.4375,
+        "margins": [
+          0.1042,
+          0.3438,
+          0.1146,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-020",
+      "sha256": "424ad1145b6445271a9bf49f78f6a95caf526228efd995ca3aa414de07dd02b7",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.79,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          168,
+          288,
+          1352,
+          824
+        ],
+        "subject_width_ratio": 0.7708,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.1094,
+          0.2812,
+          0.1198,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-021",
+      "sha256": "9eaee4d503145368fdcddeece479cc983aa867f9f34cdcaa512cc1f965940ad7",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.24,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.88,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          288,
+          1344,
+          824
+        ],
+        "subject_width_ratio": 0.75,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.125,
+          0.2812,
+          0.125,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-024",
+      "sha256": "11bb60978f846fc6f2c1949de72a9ea7ebaf8f6dd65c6d64d1af42c908e36812",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.43,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 1.14,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          352,
+          1352,
+          776
+        ],
+        "subject_width_ratio": 0.7604,
+        "subject_height_ratio": 0.4141,
+        "margins": [
+          0.1198,
+          0.3438,
+          0.1198,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-040",
+      "sha256": "947dbb5edfc3794cbd6895b228b51d1b95f34fa81c25ec46cb8ac0f97fd6922d",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.62,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.79,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          328,
+          1352,
+          744
+        ],
+        "subject_width_ratio": 0.75,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1302,
+          0.3203,
+          0.1198,
+          0.2734
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-041",
+      "sha256": "3df52d5edd8cf2ef7194b11c6ce82543d4d2d5ab969712df0feefe3f913635fc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.0,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.63,
+        "background_compliant": true,
+        "subject_bbox": [
+          176,
+          296,
+          1360,
+          768
+        ],
+        "subject_width_ratio": 0.7708,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.1146,
+          0.2891,
+          0.1146,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-026",
+      "sha256": "8759cfaf80e1f702e244b07a1b495bd9317570c9a6afe75e2347d50e73896e86",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.15,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.65,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          368,
+          1328,
+          760
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.1406,
+          0.3594,
+          0.1354,
+          0.2578
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-027",
+      "sha256": "0c83a6f48ef8579e443e804c5a97c2850130cbe86eaccb7dbf80667478986f5b",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.91,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.48,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          376,
+          1280,
+          752
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1615,
+          0.3672,
+          0.1667,
+          0.2656
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-043",
+      "sha256": "6f884679430f4cf72634d736f63b539e17b21872b4af6482d0552a2d541850d8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.98,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.21,
+        "background_compliant": true,
+        "subject_bbox": [
+          296,
+          168,
+          1200,
+          872
+        ],
+        "subject_width_ratio": 0.5885,
+        "subject_height_ratio": 0.6875,
+        "margins": [
+          0.1927,
+          0.1641,
+          0.2188,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-044",
+      "sha256": "fc5d5beb02d748ae87363ba638247d0dea9bce5fb1bf01831255ce75b6750539",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.16,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.73,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          168,
+          1296,
+          880
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.6953,
+        "margins": [
+          0.125,
+          0.1641,
+          0.1562,
+          0.1406
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-007",
+      "sha256": "62273a1e20aecb9d91ce203772be2cb14a71a4deb58378212f0650cfa79b1466",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.82,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          368,
+          1352,
+          776
+        ],
+        "subject_width_ratio": 0.7552,
+        "subject_height_ratio": 0.3984,
+        "margins": [
+          0.125,
+          0.3594,
+          0.1198,
+          0.2422
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-008",
+      "sha256": "f93c05cc547e5dd2b5f1522e6130d4d2a16d1ef9aa2c095c2f1f0c3532ca758f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.79,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          336,
+          1392,
+          792
+        ],
+        "subject_width_ratio": 0.7292,
+        "subject_height_ratio": 0.4453,
+        "margins": [
+          0.1771,
+          0.3281,
+          0.0938,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-009",
+      "sha256": "48fe22961a3bcbe6d8dd52f0e75fd0d64a1eff2248e410853c2e393994753206",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.06,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.45,
+        "background_compliant": true,
+        "subject_bbox": [
+          160,
+          360,
+          1360,
+          776
+        ],
+        "subject_width_ratio": 0.7812,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1042,
+          0.3516,
+          0.1146,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-028",
+      "sha256": "11a30e149c867adbb3547196d6e25d9ec5b1f62f34eca6a1e874b7191aad9966",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.3,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.62,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          384,
+          1328,
+          752
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.3594,
+        "margins": [
+          0.1406,
+          0.375,
+          0.1354,
+          0.2656
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-045",
+      "sha256": "05189cda630982ca4c823a3192e39456352d9428036e7b33b167aff4c8c085c3",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.82,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.31,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          360,
+          1320,
+          808
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4375,
+        "margins": [
+          0.1458,
+          0.3516,
+          0.1406,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-047",
+      "sha256": "12ac4767a3ebd93d1a38bba8fa6af6caaec259d75689348a1060414adbec973e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.14,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.28,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          344,
+          1312,
+          776
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1458,
+          0.3359,
+          0.1458,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-048",
+      "sha256": "aa70343898e4f23894af11e180740fd7a5ad3bce722ec644b064a47d34a30f07",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.07,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          280,
+          296,
+          1296,
+          816
+        ],
+        "subject_width_ratio": 0.6615,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1823,
+          0.2891,
+          0.1562,
+          0.2031
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-029",
+      "sha256": "f2bbb6e5933e830fd2819870a3a26be62c21ecc4438aaa5df46e535371597440",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.13,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.42,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          352,
+          1296,
+          768
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.151,
+          0.3438,
+          0.1562,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-031",
+      "sha256": "fb74ece58ba6a5a2d30f86972dd85c49e0283e103932673cee2b3fd8356d3188",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.55,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          392,
+          1320,
+          776
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1406,
+          0.3828,
+          0.1406,
+          0.2422
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-046",
+      "sha256": "2cc586a0b9285c1447103114df1a3201fe8f7cb3e0932057dd5f983382bc6fa7",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.96,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.12,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          264,
+          1296,
+          800
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.1615,
+          0.2578,
+          0.1562,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-010",
+      "sha256": "070885afefa83ee94baa913cb1bbeb9dceb429e3274e16ed61c2ed4e7035e499",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.97,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.82,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          296,
+          1320,
+          768
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.1458,
+          0.2891,
+          0.1406,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-011",
+      "sha256": "7248f68db7e816a7e6679e5d74d433827da9b28ead1bdecac1264f2bc87f9c34",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.67,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 1.3,
+        "background_compliant": true,
+        "subject_bbox": [
+          176,
+          296,
+          1368,
+          824
+        ],
+        "subject_width_ratio": 0.776,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1146,
+          0.2891,
+          0.1094,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-012",
+      "sha256": "81b13561cb93e1d3de4d78eaa62a4189ce035edcb5a8ad65ee2a33d46aa45bf3",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.13,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.78,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          360,
+          1312,
+          760
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.3906,
+        "margins": [
+          0.151,
+          0.3516,
+          0.1458,
+          0.2578
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-030",
+      "sha256": "b21975389be63dde6850bb61347f467f38b5354956471373f2064f529e7c78f2",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.17,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          384,
+          1328,
+          776
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.125,
+          0.375,
+          0.1354,
+          0.2422
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-033",
+      "sha256": "35c8a4ddc4c55827b9d6400c3632e6085a4e7ab08730bf0fbb95e3891bfba4e2",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.16,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          360,
+          1296,
+          768
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.3984,
+        "margins": [
+          0.1615,
+          0.3516,
+          0.1562,
+          0.25
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-049",
+      "sha256": "10627cdbc1fc276447a47952ed7f9976c7bbe6cba0349eb88c2a806545468229",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.46,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.76,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          352,
+          1336,
+          792
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.4297,
+        "margins": [
+          0.1302,
+          0.3438,
+          0.1302,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-032",
+      "sha256": "f8896a5db22f805a4f17b65a7ed11ccf5d0acfb252bbfa0a0b474d503efc7f5e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.56,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.56,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          360,
+          1328,
+          800
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.4297,
+        "margins": [
+          0.125,
+          0.3516,
+          0.1354,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-050",
+      "sha256": "79248a707e0f4e061a6d1f4b0b4cc6fd4617676aee8fcf911b61fe641a3656ab",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.23,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.52,
+        "background_compliant": true,
+        "subject_bbox": [
+          168,
+          384,
+          1368,
+          776
+        ],
+        "subject_width_ratio": 0.7812,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.1094,
+          0.375,
+          0.1094,
+          0.2422
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-052",
+      "sha256": "14780e0740ea563039b919baac050cbb9817eb005fc4e366ae555ee4edd80ab4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.5,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.23,
+        "background_compliant": true,
+        "subject_bbox": [
+          288,
+          304,
+          1272,
+          720
+        ],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1875,
+          0.2969,
+          0.1719,
+          0.2969
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-013",
+      "sha256": "9af9ea519c8e1e336e328e817d5b43230026aa3d057b7493c6634a4ff39d7c21",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.38,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.46,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          360,
+          1280,
+          736
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1667,
+          0.3516,
+          0.1667,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-014",
+      "sha256": "d1eb9f8bd11366a11aa2924222cebf68266855b49b961e8dd62183199eaec5d4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.27,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.48,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          336,
+          1280,
+          768
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1667,
+          0.3281,
+          0.1667,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-015",
+      "sha256": "5cd8ed7df7203b8dda3c2c71f0d8fecaff68d9cebcb1a6ad82643f2f7b8696be",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.65,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.61,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          360,
+          1312,
+          760
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.3906,
+        "margins": [
+          0.151,
+          0.3516,
+          0.1458,
+          0.2578
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-016",
+      "sha256": "81e3ced58b9d59c2e270170ff7306ac6d0e4c4f0e72bfc0dc83994b9ae24c718",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.38,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          360,
+          1296,
+          744
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1615,
+          0.3516,
+          0.1562,
+          0.2734
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "SREM-ILLUSTRATION-051",
+      "sha256": "b8e43794f5f0b55cd68339b274a7da1112f04ecb893f4d4e02ebfad6b665ea0a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.94,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          176,
+          392,
+          1368,
+          784
+        ],
+        "subject_width_ratio": 0.776,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.1146,
+          0.3828,
+          0.1094,
+          0.2344
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    }
+  ]
+}

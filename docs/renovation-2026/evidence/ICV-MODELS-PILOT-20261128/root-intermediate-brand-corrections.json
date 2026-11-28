@@ -1,0 +1,179 @@
+{
+  "schema": "ICV_INTERMEDIATE_UI_BRAND_CORRECTIONS_V1",
+  "status": "CORRECTED_AND_ALL88_OWNER19_RECHECKED_PASS",
+  "cause": "Reused UI helper retained previous Vector brand-name array. 15VAZ and2ZAZ selected wrong lookup before final readback. New helper for following datasets must take brand names explicitly in context, never stale global lookup.",
+  "rows": [
+    {
+      "candidate_id": "ICV-CAND-0123",
+      "id": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0122",
+      "id": "8b59d79b-9866-47bf-9a8a-e5561f56f86b",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0043",
+      "id": "b1dcf131-2940-4d7c-8638-9762c449a624",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0105",
+      "id": "1c69090a-7ee1-4b57-aba4-cd57e2b53b72",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0124",
+      "id": "ce258479-4ae7-4ee3-b5cc-bd0892fdfb04",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0102",
+      "id": "55b80aa6-6063-4c7f-b129-273a023eebd5",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0103",
+      "id": "c917f757-906b-49be-9c3f-f6d15eb5501b",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0128",
+      "id": "4c93bc52-e993-4691-a623-578014185668",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0129",
+      "id": "0ff9c930-57b2-44e2-9c6e-77ac5b58a9ba",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0011",
+      "id": "9e8c1716-158a-4e47-a810-1bb11bc04e88",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0029",
+      "id": "4235fc5c-dfba-4937-bf02-165e09e8cf2b",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0038",
+      "id": "cd9e1e6a-ffb1-4b88-9ed5-882c6dcefd06",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0008",
+      "id": "25f5944f-18dd-4d01-ae14-26dfb375d5bd",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0007",
+      "id": "757b7c69-e7eb-4606-824e-8a44b3a082e1",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0028",
+      "id": "28874d8d-e009-4ffb-874b-acdf6c64903c",
+      "field": "brand_id",
+      "old_value": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+      "new_value": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0058",
+      "id": "b9a21c6b-39c8-4f93-8b2d-cd6b06a7193e",
+      "field": "brand_id",
+      "old_value": "0fd3c77e-aad9-4433-8874-d6ea17e8513a",
+      "new_value": "245dfe17-1541-4462-bf36-ba46b93ed606",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    },
+    {
+      "candidate_id": "ICV-CAND-0061",
+      "id": "6599bccb-face-41b8-88a7-f35630d79e39",
+      "field": "brand_id",
+      "old_value": "0fd3c77e-aad9-4433-8874-d6ea17e8513a",
+      "new_value": "245dfe17-1541-4462-bf36-ba46b93ed606",
+      "ordinary_owner_UI": true,
+      "correction_save_clicks": 1,
+      "published_status_observed": true
+    }
+  ],
+  "owner19_sha256": "901031413b9be631b2a8bffe3461daa87c5f3682077086dde87b6638c6387c28",
+  "new_or_duplicate_cards": 0
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "OWN_LOGO_AND_NAMES_PREFLIGHT_V1",
+  "status": "PASS_OWN_RU_SHARED_SOURCE_AND_EXPECTED_BODY_NO_UPLOAD",
+  "at_utc": "2026-11-28T03:46:56.504566+00:00",
+  "dictionary_sha256": "6269834780460bf54054039f11c26c3d0c4faa1f7ae8d23f782513ef8d91b282",
+  "dictionary_entry": {
+    "source_number": 18,
+    "delivery_key": "icv-models",
+    "entity_category": "brand",
+    "parent_brand_or_group": null,
+    "label_ru": "ICV Models",
+    "recommended_display_name_en": "ICV Models",
+    "recommended_logo_lines_en": [
+      "ICV MODELS"
+    ],
+    "logo_action": "reuse_shared",
+    "recommended_output_filename": "icv-models.shared.png",
+    "original_relative_path": "Лого/icv.png",
+    "original_logo_lines": [
+      "ICV MODELS"
+    ],
+    "original_sha256": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49",
+    "canvas_px": [
+      1536,
+      1024
+    ],
+    "source_has_transparency": true,
+    "naming_basis": "Existing Latin brand spelling, corroborated by archive and named sources where listed",
+    "search_aliases_to_preserve": [
+      "ICV Models"
+    ],
+    "production": null,
+    "note_ru": "Не ICM; не объединять с Ultra Models."
+  },
+  "name_ru": "ICV Models",
+  "name_en": "ICV Models",
+  "name_limit": "Progress(Moscow) is editorial transliteration from suppliedhistoricalfactorydataset, notdictionaryassertion. ICV/NG names from provideddictionary; NG independentTRbrand distinctfromMODIMIOmagazine.",
+  "logo_policy_ru": "Собственный предоставленный RU PNG выбран как общий asset для RU/EN; EN отдельно проверен технически, не загружен. Все предоставленные логотипы пользователь подтвердил как сгенерированные специально для OMA VERSTAS.",
+  "producer_fact_limit_ru": "Не заявлены официальная ныне действующая компания, адрес, дата основания, материал, даты/тиражи миниатюр без доказательств. Названия редакторские, не утверждение экспортного брендбука.",
+  "source_assets": [
+    {
+      "locale_file": "ru",
+      "source_file": {
+        "local_provenance_basename": "icv.png",
+        "original_path_string_sha256": "aec94a5ba3f1770bb16ed685e18e6f5688fd521f7a496e8bae7ae901a9fcbf61",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49",
+      "source_byte_size": 996163,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": true,
+      "expected_logo_sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+      "expected_logo_byte_size": 38382,
+      "expected_logo_dimensions": [
+        960,
+        545
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    },
+    {
+      "locale_file": "en",
+      "source_file": {
+        "local_provenance_basename": "icv-models.shared.png",
+        "original_path_string_sha256": "4fe72d5c3b5e13d61da7a93a8174e0b17bc295bb68dfddbb47e7f36e1fc5ce55",
+        "absolute_path_omitted": true
+      },
+      "source_sha256": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49",
+      "source_byte_size": 996163,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "no_EXIF": true,
+      "no_XMP": true,
+      "FULL_personally_viewed": true,
+      "expected_logo_sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+      "expected_logo_byte_size": 38382,
+      "expected_logo_dimensions": [
+        960,
+        545
+      ],
+      "expected_logo_format": "WEBP",
+      "expected_logo_alpha_extrema": [
+        0,
+        255
+      ],
+      "uploaded": false
+    }
+  ],
+  "selected_shared_source": "ru",
+  "processor_file": "backend/src/scale_model_collection/media_processing.py",
+  "processor_sha256": "ad8d0151505cec8e5023dcee28c3ec1c77e544ea958d0413e998ffc86772cb44",
+  "processor_matches_prior_verified_deployed_2d7afe9": true,
+  "image_output_files_written": 0,
+  "production_mutations": false,
+  "generation_calls": 0
+}

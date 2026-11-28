@@ -1,0 +1,506 @@
+{
+  "schema": "ICV_ROOT_SOURCE134_DISPOSITION_V1",
+  "status": "SEALED_134_SOURCE_GROUPS_88_CREATE_46_HOLD",
+  "source_rows": 134,
+  "approved_candidate_ids": [
+    "ICV-CAND-0002",
+    "ICV-CAND-0003",
+    "ICV-CAND-0004",
+    "ICV-CAND-0005",
+    "ICV-CAND-0006",
+    "ICV-CAND-0007",
+    "ICV-CAND-0008",
+    "ICV-CAND-0010",
+    "ICV-CAND-0011",
+    "ICV-CAND-0012",
+    "ICV-CAND-0013",
+    "ICV-CAND-0014",
+    "ICV-CAND-0015",
+    "ICV-CAND-0016",
+    "ICV-CAND-0017",
+    "ICV-CAND-0022",
+    "ICV-CAND-0023",
+    "ICV-CAND-0024",
+    "ICV-CAND-0025",
+    "ICV-CAND-0027",
+    "ICV-CAND-0028",
+    "ICV-CAND-0029",
+    "ICV-CAND-0030",
+    "ICV-CAND-0031",
+    "ICV-CAND-0032",
+    "ICV-CAND-0033",
+    "ICV-CAND-0034",
+    "ICV-CAND-0035",
+    "ICV-CAND-0036",
+    "ICV-CAND-0037",
+    "ICV-CAND-0038",
+    "ICV-CAND-0039",
+    "ICV-CAND-0040",
+    "ICV-CAND-0041",
+    "ICV-CAND-0042",
+    "ICV-CAND-0043",
+    "ICV-CAND-0044",
+    "ICV-CAND-0045",
+    "ICV-CAND-0046",
+    "ICV-CAND-0047",
+    "ICV-CAND-0048",
+    "ICV-CAND-0049",
+    "ICV-CAND-0050",
+    "ICV-CAND-0051",
+    "ICV-CAND-0052",
+    "ICV-CAND-0053",
+    "ICV-CAND-0054",
+    "ICV-CAND-0058",
+    "ICV-CAND-0061",
+    "ICV-CAND-0067",
+    "ICV-CAND-0069",
+    "ICV-CAND-0070",
+    "ICV-CAND-0072",
+    "ICV-CAND-0073",
+    "ICV-CAND-0074",
+    "ICV-CAND-0080",
+    "ICV-CAND-0082",
+    "ICV-CAND-0083",
+    "ICV-CAND-0084",
+    "ICV-CAND-0088",
+    "ICV-CAND-0089",
+    "ICV-CAND-0090",
+    "ICV-CAND-0093",
+    "ICV-CAND-0095",
+    "ICV-CAND-0096",
+    "ICV-CAND-0097",
+    "ICV-CAND-0099",
+    "ICV-CAND-0101",
+    "ICV-CAND-0102",
+    "ICV-CAND-0103",
+    "ICV-CAND-0105",
+    "ICV-CAND-0110",
+    "ICV-CAND-0111",
+    "ICV-CAND-0114",
+    "ICV-CAND-0115",
+    "ICV-CAND-0116",
+    "ICV-CAND-0117",
+    "ICV-CAND-0120",
+    "ICV-CAND-0121",
+    "ICV-CAND-0122",
+    "ICV-CAND-0123",
+    "ICV-CAND-0124",
+    "ICV-CAND-0125",
+    "ICV-CAND-0127",
+    "ICV-CAND-0128",
+    "ICV-CAND-0129",
+    "ICV-CAND-0133",
+    "ICV-CAND-0134"
+  ],
+  "no_new_card_source_ids": [
+    "ICV-CAND-0001",
+    "ICV-CAND-0009",
+    "ICV-CAND-0018",
+    "ICV-CAND-0019",
+    "ICV-CAND-0020",
+    "ICV-CAND-0021",
+    "ICV-CAND-0026",
+    "ICV-CAND-0055",
+    "ICV-CAND-0056",
+    "ICV-CAND-0057",
+    "ICV-CAND-0059",
+    "ICV-CAND-0060",
+    "ICV-CAND-0062",
+    "ICV-CAND-0063",
+    "ICV-CAND-0064",
+    "ICV-CAND-0065",
+    "ICV-CAND-0066",
+    "ICV-CAND-0068",
+    "ICV-CAND-0071",
+    "ICV-CAND-0075",
+    "ICV-CAND-0076",
+    "ICV-CAND-0077",
+    "ICV-CAND-0078",
+    "ICV-CAND-0079",
+    "ICV-CAND-0081",
+    "ICV-CAND-0085",
+    "ICV-CAND-0086",
+    "ICV-CAND-0087",
+    "ICV-CAND-0091",
+    "ICV-CAND-0092",
+    "ICV-CAND-0094",
+    "ICV-CAND-0098",
+    "ICV-CAND-0100",
+    "ICV-CAND-0104",
+    "ICV-CAND-0106",
+    "ICV-CAND-0107",
+    "ICV-CAND-0108",
+    "ICV-CAND-0109",
+    "ICV-CAND-0112",
+    "ICV-CAND-0113",
+    "ICV-CAND-0118",
+    "ICV-CAND-0119",
+    "ICV-CAND-0126",
+    "ICV-CAND-0130",
+    "ICV-CAND-0131",
+    "ICV-CAND-0132"
+  ],
+  "hold_source_ids": [
+    "ICV-CAND-0001",
+    "ICV-CAND-0009",
+    "ICV-CAND-0018",
+    "ICV-CAND-0019",
+    "ICV-CAND-0020",
+    "ICV-CAND-0021",
+    "ICV-CAND-0026",
+    "ICV-CAND-0055",
+    "ICV-CAND-0056",
+    "ICV-CAND-0057",
+    "ICV-CAND-0059",
+    "ICV-CAND-0060",
+    "ICV-CAND-0062",
+    "ICV-CAND-0063",
+    "ICV-CAND-0064",
+    "ICV-CAND-0065",
+    "ICV-CAND-0066",
+    "ICV-CAND-0068",
+    "ICV-CAND-0071",
+    "ICV-CAND-0075",
+    "ICV-CAND-0076",
+    "ICV-CAND-0077",
+    "ICV-CAND-0078",
+    "ICV-CAND-0079",
+    "ICV-CAND-0081",
+    "ICV-CAND-0085",
+    "ICV-CAND-0086",
+    "ICV-CAND-0087",
+    "ICV-CAND-0091",
+    "ICV-CAND-0092",
+    "ICV-CAND-0094",
+    "ICV-CAND-0098",
+    "ICV-CAND-0100",
+    "ICV-CAND-0104",
+    "ICV-CAND-0106",
+    "ICV-CAND-0107",
+    "ICV-CAND-0108",
+    "ICV-CAND-0109",
+    "ICV-CAND-0112",
+    "ICV-CAND-0113",
+    "ICV-CAND-0118",
+    "ICV-CAND-0119",
+    "ICV-CAND-0126",
+    "ICV-CAND-0130",
+    "ICV-CAND-0131",
+    "ICV-CAND-0132"
+  ],
+  "source_to_cards": {
+    "ICV-CAND-0001": [],
+    "ICV-CAND-0002": [
+      "ICV-CAND-0002"
+    ],
+    "ICV-CAND-0003": [
+      "ICV-CAND-0003"
+    ],
+    "ICV-CAND-0004": [
+      "ICV-CAND-0004"
+    ],
+    "ICV-CAND-0005": [
+      "ICV-CAND-0005"
+    ],
+    "ICV-CAND-0006": [
+      "ICV-CAND-0006"
+    ],
+    "ICV-CAND-0007": [
+      "ICV-CAND-0007"
+    ],
+    "ICV-CAND-0008": [
+      "ICV-CAND-0008"
+    ],
+    "ICV-CAND-0009": [],
+    "ICV-CAND-0010": [
+      "ICV-CAND-0010"
+    ],
+    "ICV-CAND-0011": [
+      "ICV-CAND-0011"
+    ],
+    "ICV-CAND-0012": [
+      "ICV-CAND-0012"
+    ],
+    "ICV-CAND-0013": [
+      "ICV-CAND-0013"
+    ],
+    "ICV-CAND-0014": [
+      "ICV-CAND-0014"
+    ],
+    "ICV-CAND-0015": [
+      "ICV-CAND-0015"
+    ],
+    "ICV-CAND-0016": [
+      "ICV-CAND-0016"
+    ],
+    "ICV-CAND-0017": [
+      "ICV-CAND-0017"
+    ],
+    "ICV-CAND-0018": [],
+    "ICV-CAND-0019": [],
+    "ICV-CAND-0020": [],
+    "ICV-CAND-0021": [],
+    "ICV-CAND-0022": [
+      "ICV-CAND-0022"
+    ],
+    "ICV-CAND-0023": [
+      "ICV-CAND-0023"
+    ],
+    "ICV-CAND-0024": [
+      "ICV-CAND-0024"
+    ],
+    "ICV-CAND-0025": [
+      "ICV-CAND-0025"
+    ],
+    "ICV-CAND-0026": [],
+    "ICV-CAND-0027": [
+      "ICV-CAND-0027"
+    ],
+    "ICV-CAND-0028": [
+      "ICV-CAND-0028"
+    ],
+    "ICV-CAND-0029": [
+      "ICV-CAND-0029"
+    ],
+    "ICV-CAND-0030": [
+      "ICV-CAND-0030"
+    ],
+    "ICV-CAND-0031": [
+      "ICV-CAND-0031"
+    ],
+    "ICV-CAND-0032": [
+      "ICV-CAND-0032"
+    ],
+    "ICV-CAND-0033": [
+      "ICV-CAND-0033"
+    ],
+    "ICV-CAND-0034": [
+      "ICV-CAND-0034"
+    ],
+    "ICV-CAND-0035": [
+      "ICV-CAND-0035"
+    ],
+    "ICV-CAND-0036": [
+      "ICV-CAND-0036"
+    ],
+    "ICV-CAND-0037": [
+      "ICV-CAND-0037"
+    ],
+    "ICV-CAND-0038": [
+      "ICV-CAND-0038"
+    ],
+    "ICV-CAND-0039": [
+      "ICV-CAND-0039"
+    ],
+    "ICV-CAND-0040": [
+      "ICV-CAND-0040"
+    ],
+    "ICV-CAND-0041": [
+      "ICV-CAND-0041"
+    ],
+    "ICV-CAND-0042": [
+      "ICV-CAND-0042"
+    ],
+    "ICV-CAND-0043": [
+      "ICV-CAND-0043"
+    ],
+    "ICV-CAND-0044": [
+      "ICV-CAND-0044"
+    ],
+    "ICV-CAND-0045": [
+      "ICV-CAND-0045"
+    ],
+    "ICV-CAND-0046": [
+      "ICV-CAND-0046"
+    ],
+    "ICV-CAND-0047": [
+      "ICV-CAND-0047"
+    ],
+    "ICV-CAND-0048": [
+      "ICV-CAND-0048"
+    ],
+    "ICV-CAND-0049": [
+      "ICV-CAND-0049"
+    ],
+    "ICV-CAND-0050": [
+      "ICV-CAND-0050"
+    ],
+    "ICV-CAND-0051": [
+      "ICV-CAND-0051"
+    ],
+    "ICV-CAND-0052": [
+      "ICV-CAND-0052"
+    ],
+    "ICV-CAND-0053": [
+      "ICV-CAND-0053"
+    ],
+    "ICV-CAND-0054": [
+      "ICV-CAND-0054"
+    ],
+    "ICV-CAND-0055": [],
+    "ICV-CAND-0056": [],
+    "ICV-CAND-0057": [],
+    "ICV-CAND-0058": [
+      "ICV-CAND-0058"
+    ],
+    "ICV-CAND-0059": [],
+    "ICV-CAND-0060": [],
+    "ICV-CAND-0061": [
+      "ICV-CAND-0061"
+    ],
+    "ICV-CAND-0062": [],
+    "ICV-CAND-0063": [],
+    "ICV-CAND-0064": [],
+    "ICV-CAND-0065": [],
+    "ICV-CAND-0066": [],
+    "ICV-CAND-0067": [
+      "ICV-CAND-0067"
+    ],
+    "ICV-CAND-0068": [],
+    "ICV-CAND-0069": [
+      "ICV-CAND-0069"
+    ],
+    "ICV-CAND-0070": [
+      "ICV-CAND-0070"
+    ],
+    "ICV-CAND-0071": [],
+    "ICV-CAND-0072": [
+      "ICV-CAND-0072"
+    ],
+    "ICV-CAND-0073": [
+      "ICV-CAND-0073"
+    ],
+    "ICV-CAND-0074": [
+      "ICV-CAND-0074"
+    ],
+    "ICV-CAND-0075": [],
+    "ICV-CAND-0076": [],
+    "ICV-CAND-0077": [],
+    "ICV-CAND-0078": [],
+    "ICV-CAND-0079": [],
+    "ICV-CAND-0080": [
+      "ICV-CAND-0080"
+    ],
+    "ICV-CAND-0081": [],
+    "ICV-CAND-0082": [
+      "ICV-CAND-0082"
+    ],
+    "ICV-CAND-0083": [
+      "ICV-CAND-0083"
+    ],
+    "ICV-CAND-0084": [
+      "ICV-CAND-0084"
+    ],
+    "ICV-CAND-0085": [],
+    "ICV-CAND-0086": [],
+    "ICV-CAND-0087": [],
+    "ICV-CAND-0088": [
+      "ICV-CAND-0088"
+    ],
+    "ICV-CAND-0089": [
+      "ICV-CAND-0089"
+    ],
+    "ICV-CAND-0090": [
+      "ICV-CAND-0090"
+    ],
+    "ICV-CAND-0091": [],
+    "ICV-CAND-0092": [],
+    "ICV-CAND-0093": [
+      "ICV-CAND-0093"
+    ],
+    "ICV-CAND-0094": [],
+    "ICV-CAND-0095": [
+      "ICV-CAND-0095"
+    ],
+    "ICV-CAND-0096": [
+      "ICV-CAND-0096"
+    ],
+    "ICV-CAND-0097": [
+      "ICV-CAND-0097"
+    ],
+    "ICV-CAND-0098": [],
+    "ICV-CAND-0099": [
+      "ICV-CAND-0099"
+    ],
+    "ICV-CAND-0100": [],
+    "ICV-CAND-0101": [
+      "ICV-CAND-0101"
+    ],
+    "ICV-CAND-0102": [
+      "ICV-CAND-0102"
+    ],
+    "ICV-CAND-0103": [
+      "ICV-CAND-0103"
+    ],
+    "ICV-CAND-0104": [],
+    "ICV-CAND-0105": [
+      "ICV-CAND-0105"
+    ],
+    "ICV-CAND-0106": [],
+    "ICV-CAND-0107": [],
+    "ICV-CAND-0108": [],
+    "ICV-CAND-0109": [],
+    "ICV-CAND-0110": [
+      "ICV-CAND-0110"
+    ],
+    "ICV-CAND-0111": [
+      "ICV-CAND-0111"
+    ],
+    "ICV-CAND-0112": [],
+    "ICV-CAND-0113": [],
+    "ICV-CAND-0114": [
+      "ICV-CAND-0114"
+    ],
+    "ICV-CAND-0115": [
+      "ICV-CAND-0115"
+    ],
+    "ICV-CAND-0116": [
+      "ICV-CAND-0116"
+    ],
+    "ICV-CAND-0117": [
+      "ICV-CAND-0117"
+    ],
+    "ICV-CAND-0118": [],
+    "ICV-CAND-0119": [],
+    "ICV-CAND-0120": [
+      "ICV-CAND-0120"
+    ],
+    "ICV-CAND-0121": [
+      "ICV-CAND-0121"
+    ],
+    "ICV-CAND-0122": [
+      "ICV-CAND-0122"
+    ],
+    "ICV-CAND-0123": [
+      "ICV-CAND-0123"
+    ],
+    "ICV-CAND-0124": [
+      "ICV-CAND-0124"
+    ],
+    "ICV-CAND-0125": [
+      "ICV-CAND-0125"
+    ],
+    "ICV-CAND-0126": [],
+    "ICV-CAND-0127": [
+      "ICV-CAND-0127"
+    ],
+    "ICV-CAND-0128": [
+      "ICV-CAND-0128"
+    ],
+    "ICV-CAND-0129": [
+      "ICV-CAND-0129"
+    ],
+    "ICV-CAND-0130": [],
+    "ICV-CAND-0131": [],
+    "ICV-CAND-0132": [],
+    "ICV-CAND-0133": [
+      "ICV-CAND-0133"
+    ],
+    "ICV-CAND-0134": [
+      "ICV-CAND-0134"
+    ]
+  },
+  "actual_HOLD_count": 46,
+  "confirmed_aliases": [],
+  "source_review_sha256": "7dfa160ee90ea4a8c91d6e5bd596df2980994b4a55552714ff89dffae0c131c0"
+}

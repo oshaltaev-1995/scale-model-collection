@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-11-28T05:17:06.159798+00:00",
+  "owner19_projection_sha256": "901031413b9be631b2a8bffe3461daa87c5f3682077086dde87b6638c6387c28",
+  "owner_readback_file_sha256": "c126e8728342fc8c00b59372267a0fa3278d27442094237f6296200830a9278e",
+  "ledger_sha256_at_build": "318de059dcb0a5dd880b994d87e6d318d92b8da16cbf1b1272b6a0c8b9c49703",
+  "baseline_sha256": "a39cce371da15702297dde7d7f5a2607b503c0129a2eccfbf3743a8b7d124279",
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "network_requests": 0,
+  "public_NET_status": "PENDING_ROOT_FINAL_CAPTURE",
+  "schema": "ICV_ROOT_PHYSICAL_ADOPTIONS_NORMALIZED_ACTUAL_TARGETS_V1",
+  "status": "NORMALIZATION_OF_PINNED_ROOT_FULL_PHYSICAL_RECEIPT_NOT_NEW_CHILD_AUTHORIZATION",
+  "adoptions": {
+    "ICV-CAND-0123": {
+      "accepted": true,
+      "target_actual_uuid": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "source_item_id": "080f2fba-3a64-4ae9-8210-8c5447576be2",
+      "source_media_id": "94f41115-99d8-58da-b446-ae079b18034b",
+      "source_original_sha256": "6cd2dc55d79f2539ce5911a7673ccae28b822f1fec5138399e5e6bb8d6db677a",
+      "root_FULL_native_and_target_viewed": true,
+      "reason": "Four-door2103body/ventwindows/quadheadlampgrille/bumper layout/bare roof coherent in target front+side and native; red/greenpaint/plategraphics/fine bonnetvents/chrome/hubcaps accepted basevehicle.",
+      "initial_physical_receipt": {
+        "path": "root-provisional-two-media-physical-adoptions.json",
+        "sha256": "ef41fcb6a633b91ac91191604aebfa89be36d2f66ad2732e641e7e623f42fb81"
+      }
+    },
+    "ICV-CAND-0052": {
+      "accepted": true,
+      "target_actual_uuid": "78aaf055-dab4-43fe-8ff0-986bd0b807d8",
+      "source_item_id": "843a9ef6-100d-489a-abe8-af37a93bcfa8",
+      "source_media_id": "33b2c6f7-6a9b-5afd-a96a-be93541e9830",
+      "source_original_sha256": "6b55aecef0874e0832caac004a8b7c109182fef2a84ae49ce7df3f40734501ef",
+      "root_FULL_native_and_target_viewed": true,
+      "reason": "Ordinary estate body/window/door layout, grille and short front roof aerial coherent; paint/whitewall/hubcapfinish and fine miniaturecasting differences accepted basevehicle.",
+      "initial_physical_receipt": {
+        "path": "root-provisional-two-media-physical-adoptions.json",
+        "sha256": "ef41fcb6a633b91ac91191604aebfa89be36d2f66ad2732e641e7e623f42fb81"
+      }
+    }
+  }
+}

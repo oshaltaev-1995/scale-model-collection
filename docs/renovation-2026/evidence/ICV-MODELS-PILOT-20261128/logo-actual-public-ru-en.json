@@ -1,0 +1,121 @@
+{
+  "schema": "ICV_ACTUAL_SHARED_LOGO_RU_EN_V1",
+  "status": "PASS",
+  "at_utc": "2026-11-28T05:14:31.099628+00:00",
+  "rows": [
+    {
+      "locale": "en",
+      "manufacturer": {
+        "id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+        "name": "ICV Models",
+        "created_at": "2026-11-28T04:58:19.433664Z",
+        "updated_at": "2026-11-28T04:58:23.138293Z",
+        "description": "ICV Models is a brand of collectible vehicle models. This section contains verified finished models and their variants.",
+        "display_name": "ICV Models",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "public_JSON_receipt": {
+        "at_utc": "2026-11-28T05:14:29.670702+00:00",
+        "http_status": 200,
+        "bytes": 894,
+        "content_type": "application/json",
+        "sha256": "abc29cc597e2ea5e95eefce840306488f65c5bf4a07e45cba07a0d4ec26fb234",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/b3660f79-39ec-4bbd-b450-deddb777ac65",
+        "locale": "en"
+      },
+      "image_body": {
+        "at_utc": "2026-11-28T05:14:30.318414+00:00",
+        "http_status": 200,
+        "bytes": 38382,
+        "content_type": "image/webp",
+        "sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          545
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "manufacturer": {
+        "id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+        "name": "ICV Models",
+        "created_at": "2026-11-28T04:58:19.433664Z",
+        "updated_at": "2026-11-28T04:58:23.138293Z",
+        "description": "Торговая марка коллекционных моделей автомобилей ICV Models. В этом разделе представлены подтверждённые готовые модели и их исполнения.",
+        "display_name": "ICV Models",
+        "logo_source_url": null,
+        "logo_attribution": null,
+        "item_count": 0,
+        "series_count": 0,
+        "is_catalogue_placeholder": false,
+        "public_logo_present": true
+      },
+      "public_JSON_receipt": {
+        "at_utc": "2026-11-28T05:14:30.619862+00:00",
+        "http_status": 200,
+        "bytes": 1018,
+        "content_type": "application/json",
+        "sha256": "b1cafa80a63e3620a08aa85a647e59d07b3bfbe8162bc3979bb25130eeac78b2",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "api_path": "/manufacturers/b3660f79-39ec-4bbd-b450-deddb777ac65",
+        "locale": "ru"
+      },
+      "image_body": {
+        "at_utc": "2026-11-28T05:14:31.085131+00:00",
+        "http_status": 200,
+        "bytes": 38382,
+        "content_type": "image/webp",
+        "sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          545
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  ],
+  "authenticated": false,
+  "signed_urls_persisted": false
+}

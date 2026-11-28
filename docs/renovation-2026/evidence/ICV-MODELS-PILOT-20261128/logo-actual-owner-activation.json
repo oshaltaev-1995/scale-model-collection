@@ -1,0 +1,16 @@
+{
+  "state": "succeeded",
+  "target_kind": "manufacturer",
+  "target_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+  "operation_id": "4aab2587-5805-42a2-a367-5698fb3a1b22",
+  "logo_id": "330f09a7-636f-4445-b595-8eee83cc7418",
+  "actual_owner_original_sha_verified": true,
+  "actual_owner_original_sha256": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49",
+  "history_version_count": 1,
+  "filechooser_setFiles_calls": 1,
+  "save_activate_clicks": 1,
+  "failed_filechooser_wait_before_editor_open_no_file_selected": 1,
+  "repeated_uploads": 0,
+  "ordinary_UI_terminal_observed": true,
+  "at_utc": "2026-11-28T05:01:20.705624+00:00"
+}

@@ -1,0 +1,1660 @@
+{
+  "schema": "ICV_COMPLETED_FINAL_ANONYMOUS_SCOPE_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-28T05:18:31.596868+00:00",
+  "completed_at_utc": "2026-11-28T05:19:09.813076+00:00",
+  "new_item_count": 88,
+  "new_primary_media_count": 2,
+  "unique_native_originals": 2,
+  "remaining_image_gap_candidate_ids": [
+    "ICV-CAND-0002",
+    "ICV-CAND-0003",
+    "ICV-CAND-0004",
+    "ICV-CAND-0005",
+    "ICV-CAND-0006",
+    "ICV-CAND-0007",
+    "ICV-CAND-0008",
+    "ICV-CAND-0010",
+    "ICV-CAND-0011",
+    "ICV-CAND-0012",
+    "ICV-CAND-0013",
+    "ICV-CAND-0014",
+    "ICV-CAND-0015",
+    "ICV-CAND-0016",
+    "ICV-CAND-0017",
+    "ICV-CAND-0022",
+    "ICV-CAND-0023",
+    "ICV-CAND-0024",
+    "ICV-CAND-0025",
+    "ICV-CAND-0027",
+    "ICV-CAND-0028",
+    "ICV-CAND-0029",
+    "ICV-CAND-0030",
+    "ICV-CAND-0031",
+    "ICV-CAND-0032",
+    "ICV-CAND-0033",
+    "ICV-CAND-0034",
+    "ICV-CAND-0035",
+    "ICV-CAND-0036",
+    "ICV-CAND-0037",
+    "ICV-CAND-0038",
+    "ICV-CAND-0039",
+    "ICV-CAND-0040",
+    "ICV-CAND-0041",
+    "ICV-CAND-0042",
+    "ICV-CAND-0043",
+    "ICV-CAND-0044",
+    "ICV-CAND-0045",
+    "ICV-CAND-0046",
+    "ICV-CAND-0047",
+    "ICV-CAND-0048",
+    "ICV-CAND-0049",
+    "ICV-CAND-0050",
+    "ICV-CAND-0051",
+    "ICV-CAND-0053",
+    "ICV-CAND-0054",
+    "ICV-CAND-0058",
+    "ICV-CAND-0061",
+    "ICV-CAND-0067",
+    "ICV-CAND-0069",
+    "ICV-CAND-0070",
+    "ICV-CAND-0072",
+    "ICV-CAND-0073",
+    "ICV-CAND-0074",
+    "ICV-CAND-0080",
+    "ICV-CAND-0082",
+    "ICV-CAND-0083",
+    "ICV-CAND-0084",
+    "ICV-CAND-0088",
+    "ICV-CAND-0089",
+    "ICV-CAND-0090",
+    "ICV-CAND-0093",
+    "ICV-CAND-0095",
+    "ICV-CAND-0096",
+    "ICV-CAND-0097",
+    "ICV-CAND-0099",
+    "ICV-CAND-0101",
+    "ICV-CAND-0102",
+    "ICV-CAND-0103",
+    "ICV-CAND-0105",
+    "ICV-CAND-0110",
+    "ICV-CAND-0111",
+    "ICV-CAND-0114",
+    "ICV-CAND-0115",
+    "ICV-CAND-0116",
+    "ICV-CAND-0117",
+    "ICV-CAND-0120",
+    "ICV-CAND-0121",
+    "ICV-CAND-0122",
+    "ICV-CAND-0124",
+    "ICV-CAND-0125",
+    "ICV-CAND-0127",
+    "ICV-CAND-0128",
+    "ICV-CAND-0129",
+    "ICV-CAND-0133",
+    "ICV-CAND-0134"
+  ],
+  "logo_checks": [
+    {
+      "locale": "en",
+      "body": {
+        "at_utc": "2026-11-28T05:18:53.910449+00:00",
+        "http_status": 200,
+        "bytes": 38382,
+        "content_type": "image/webp",
+        "sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          545
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "body": {
+        "at_utc": "2026-11-28T05:18:53.919689+00:00",
+        "http_status": 200,
+        "bytes": 38382,
+        "content_type": "image/webp",
+        "sha256": "0c91c9df3f3522ac95ad1c19300a19687241f969170403f0bb8d40030faf7b29",
+        "authenticated": false,
+        "signed_url_persisted": false,
+        "decoded": true,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          545
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "no_exif": true,
+        "no_xmp": true,
+        "metadata_keys": [
+          "background",
+          "duration",
+          "loop",
+          "timestamp"
+        ]
+      }
+    }
+  ],
+  "detail_checks": [
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0111",
+      "item_id": "01caffad-b03f-4516-9d19-95bb056c0bcd",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0111",
+      "item_id": "01caffad-b03f-4516-9d19-95bb056c0bcd",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0129",
+      "item_id": "0ff9c930-57b2-44e2-9c6e-77ac5b58a9ba",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0129",
+      "item_id": "0ff9c930-57b2-44e2-9c6e-77ac5b58a9ba",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0134",
+      "item_id": "1087dbdb-cb81-4908-bc8d-606568042d76",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0134",
+      "item_id": "1087dbdb-cb81-4908-bc8d-606568042d76",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0050",
+      "item_id": "11b773dc-7619-4f0a-b31a-78b23c61cdf1",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0050",
+      "item_id": "11b773dc-7619-4f0a-b31a-78b23c61cdf1",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0097",
+      "item_id": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0097",
+      "item_id": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0054",
+      "item_id": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0054",
+      "item_id": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0012",
+      "item_id": "1c2d0473-9315-46a7-9fc3-e07e62530658",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0012",
+      "item_id": "1c2d0473-9315-46a7-9fc3-e07e62530658",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0105",
+      "item_id": "1c69090a-7ee1-4b57-aba4-cd57e2b53b72",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0105",
+      "item_id": "1c69090a-7ee1-4b57-aba4-cd57e2b53b72",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0069",
+      "item_id": "1c7adb11-a52d-4b14-9b3c-d50997dc5813",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0069",
+      "item_id": "1c7adb11-a52d-4b14-9b3c-d50997dc5813",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0008",
+      "item_id": "25f5944f-18dd-4d01-ae14-26dfb375d5bd",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0008",
+      "item_id": "25f5944f-18dd-4d01-ae14-26dfb375d5bd",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0034",
+      "item_id": "26e10f8c-38d3-4c52-aa7e-241859b735d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0034",
+      "item_id": "26e10f8c-38d3-4c52-aa7e-241859b735d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0010",
+      "item_id": "2860e6ed-b40f-4156-82e3-45fb07a0d65b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0010",
+      "item_id": "2860e6ed-b40f-4156-82e3-45fb07a0d65b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0028",
+      "item_id": "28874d8d-e009-4ffb-874b-acdf6c64903c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0028",
+      "item_id": "28874d8d-e009-4ffb-874b-acdf6c64903c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0030",
+      "item_id": "2b8ba621-fa9d-43c5-8e62-5f8d67f6991c",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0030",
+      "item_id": "2b8ba621-fa9d-43c5-8e62-5f8d67f6991c",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0048",
+      "item_id": "2c0f85f0-f448-4f23-bd4c-887f4547a8be",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0048",
+      "item_id": "2c0f85f0-f448-4f23-bd4c-887f4547a8be",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0093",
+      "item_id": "30274775-4145-492b-bc12-56a070d272bf",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0093",
+      "item_id": "30274775-4145-492b-bc12-56a070d272bf",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0074",
+      "item_id": "316bdcdc-945f-430b-8776-8b906fef62d9",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0074",
+      "item_id": "316bdcdc-945f-430b-8776-8b906fef62d9",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0045",
+      "item_id": "36bcf2a2-a7c1-44e2-8036-6c2a3681e3b3",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0045",
+      "item_id": "36bcf2a2-a7c1-44e2-8036-6c2a3681e3b3",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0029",
+      "item_id": "4235fc5c-dfba-4937-bf02-165e09e8cf2b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0029",
+      "item_id": "4235fc5c-dfba-4937-bf02-165e09e8cf2b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0083",
+      "item_id": "4412a94c-f357-4367-975e-34fd168c4590",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0083",
+      "item_id": "4412a94c-f357-4367-975e-34fd168c4590",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0004",
+      "item_id": "467ffc79-447e-4fd9-8e46-7b1974880196",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0004",
+      "item_id": "467ffc79-447e-4fd9-8e46-7b1974880196",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0025",
+      "item_id": "46f51a95-fa4d-45ea-8bad-f67ac6766be7",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0025",
+      "item_id": "46f51a95-fa4d-45ea-8bad-f67ac6766be7",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0128",
+      "item_id": "4c93bc52-e993-4691-a623-578014185668",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0128",
+      "item_id": "4c93bc52-e993-4691-a623-578014185668",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0102",
+      "item_id": "55b80aa6-6063-4c7f-b129-273a023eebd5",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0102",
+      "item_id": "55b80aa6-6063-4c7f-b129-273a023eebd5",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0024",
+      "item_id": "5b1bff97-8513-4b00-9bd6-4dc868ec6e54",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0024",
+      "item_id": "5b1bff97-8513-4b00-9bd6-4dc868ec6e54",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0070",
+      "item_id": "5e6ab795-2811-4d82-992e-07ab768967da",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0070",
+      "item_id": "5e6ab795-2811-4d82-992e-07ab768967da",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0061",
+      "item_id": "6599bccb-face-41b8-88a7-f35630d79e39",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0061",
+      "item_id": "6599bccb-face-41b8-88a7-f35630d79e39",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0095",
+      "item_id": "68a786af-8932-46b4-b427-3e32ae18ea92",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0095",
+      "item_id": "68a786af-8932-46b4-b427-3e32ae18ea92",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0013",
+      "item_id": "69d1e328-ccde-47bc-b29f-d30db7bd29e4",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0013",
+      "item_id": "69d1e328-ccde-47bc-b29f-d30db7bd29e4",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0125",
+      "item_id": "6c422e7f-dc77-4cdd-b215-edd5921b2373",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0125",
+      "item_id": "6c422e7f-dc77-4cdd-b215-edd5921b2373",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0120",
+      "item_id": "6f21e0b9-aab1-4a65-8285-eadace2676e4",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0120",
+      "item_id": "6f21e0b9-aab1-4a65-8285-eadace2676e4",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0007",
+      "item_id": "757b7c69-e7eb-4606-824e-8a44b3a082e1",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0007",
+      "item_id": "757b7c69-e7eb-4606-824e-8a44b3a082e1",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0123",
+      "item_id": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:19:01.902248+00:00",
+          "http_status": 200,
+          "bytes": 34320,
+          "content_type": "image/webp",
+          "sha256": "304fadb7bff2abc72157cbef1687c1283100157ffd02412b1b97355bd3cdf7e2",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:19:02.520836+00:00",
+          "http_status": 200,
+          "bytes": 69162,
+          "content_type": "image/webp",
+          "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:19:00.633581+00:00",
+            "http_status": 200,
+            "bytes": 2080,
+            "content_type": "application/json",
+            "sha256": "11c689ba5963b8b6900b69e0d66b86a79527e324cf1f28e05ecc0eca35b1b4eb",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=VAZ-2103%2C+Neveroyatnye+priklyucheniya+italyantsev+v+Rossii+film&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-28T05:19:00.934772+00:00",
+            "http_status": 200,
+            "bytes": 2080,
+            "content_type": "application/json",
+            "sha256": "e08bbfb2577ead0afefc5a5f06aab10a41c3e9857c53c6e648ea6bc66502cde4",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=VAZ-2103%2C+Neveroyatnye+priklyucheniya+italyantsev+v+Rossii+film&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0123",
+      "item_id": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:19:01.652100+00:00",
+          "http_status": 200,
+          "bytes": 34320,
+          "content_type": "image/webp",
+          "sha256": "304fadb7bff2abc72157cbef1687c1283100157ffd02412b1b97355bd3cdf7e2",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:19:02.273540+00:00",
+          "http_status": 200,
+          "bytes": 69162,
+          "content_type": "image/webp",
+          "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:19:00.812732+00:00",
+            "http_status": 200,
+            "bytes": 2276,
+            "content_type": "application/json",
+            "sha256": "e85908787f4cc2feea3505efa24dfdded2f9ac50123d7a43c0849e88bbbff728",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=%D0%92%D0%90%D0%97-2103%2C+%C2%AB%D0%9D%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%86%D0%B5%D0%B2+%D0%B2+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-28T05:19:01.141731+00:00",
+            "http_status": 200,
+            "bytes": 2276,
+            "content_type": "application/json",
+            "sha256": "e0f5a1f14595d750d8e60e5463e182cf3546897cc6f09d5c896f55c63ae5cc51",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=%D0%92%D0%90%D0%97-2103%2C+%C2%AB%D0%9D%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%86%D0%B5%D0%B2+%D0%B2+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0052",
+      "item_id": "78aaf055-dab4-43fe-8ff0-986bd0b807d8",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:19:01.654313+00:00",
+          "http_status": 200,
+          "bytes": 29966,
+          "content_type": "image/webp",
+          "sha256": "b50511a015dc2ecf3b709ea919d77769993cd52cab16fbdcdd8361984676595a",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:19:02.272445+00:00",
+          "http_status": 200,
+          "bytes": 61950,
+          "content_type": "image/webp",
+          "sha256": "e55d060ae185bc59b9f417bad6ec6e360e183dbae3ddb13c562fd93ca943e7ca",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:19:00.807372+00:00",
+            "http_status": 200,
+            "bytes": 2019,
+            "content_type": "application/json",
+            "sha256": "9a7d52ee58a7ce3cdc2e0ca6e050cad6be0290b72c44217161f697506b5e42a2",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=GAZ-M22%2C+White+Night+presentation&page=1&page_size=100",
+            "locale": "en"
+          },
+          {
+            "at_utc": "2026-11-28T05:19:01.139498+00:00",
+            "http_status": 200,
+            "bytes": 2019,
+            "content_type": "application/json",
+            "sha256": "9dcfcb1a0fb427b2a004cbb4e8196a85d951f597635cbf65d7e2491de698cb2a",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=GAZ-M22%2C+White+Night+presentation&page=1&page_size=100",
+            "locale": "en"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0052",
+      "item_id": "78aaf055-dab4-43fe-8ff0-986bd0b807d8",
+      "image_bodies": {
+        "gallery": {
+          "at_utc": "2026-11-28T05:19:01.619060+00:00",
+          "http_status": 200,
+          "bytes": 29966,
+          "content_type": "image/webp",
+          "sha256": "b50511a015dc2ecf3b709ea919d77769993cd52cab16fbdcdd8361984676595a",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "detail": {
+          "at_utc": "2026-11-28T05:19:02.174161+00:00",
+          "http_status": 200,
+          "bytes": 61950,
+          "content_type": "image/webp",
+          "sha256": "e55d060ae185bc59b9f417bad6ec6e360e183dbae3ddb13c562fd93ca943e7ca",
+          "authenticated": false,
+          "signed_url_persisted": false,
+          "decoded": true,
+          "decoded_format": "WEBP",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "no_exif": true,
+          "no_xmp": true,
+          "metadata_keys": [
+            "background",
+            "duration",
+            "loop",
+            "timestamp"
+          ]
+        },
+        "grant_refresh_receipts": [
+          {
+            "at_utc": "2026-11-28T05:19:00.804767+00:00",
+            "http_status": 200,
+            "bytes": 2149,
+            "content_type": "application/json",
+            "sha256": "d1ac1f35b90ac8e83c7a716a0886890f757d1ee56251f65f5272adfee7a2f700",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=%D0%93%D0%90%D0%97-%D0%9C22%2C+%C2%AB%D0%91%D0%B5%D0%BB%D0%B0%D1%8F+%D0%BD%D0%BE%D1%87%D1%8C%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          },
+          {
+            "at_utc": "2026-11-28T05:19:01.135284+00:00",
+            "http_status": 200,
+            "bytes": 2149,
+            "content_type": "application/json",
+            "sha256": "b11284d9492175be150086c2a5d59604ebb4e3cbb23f8c78f7c92082e3b46526",
+            "authenticated": false,
+            "signed_url_persisted": false,
+            "api_path": "/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&q=%D0%93%D0%90%D0%97-%D0%9C22%2C+%C2%AB%D0%91%D0%B5%D0%BB%D0%B0%D1%8F+%D0%BD%D0%BE%D1%87%D1%8C%C2%BB&page=1&page_size=100",
+            "locale": "ru"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0099",
+      "item_id": "7cc6fa1f-219e-4974-9424-67b388e79766",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0099",
+      "item_id": "7cc6fa1f-219e-4974-9424-67b388e79766",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0039",
+      "item_id": "7e9a5790-234a-4b29-b64c-32a6fea77e31",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0039",
+      "item_id": "7e9a5790-234a-4b29-b64c-32a6fea77e31",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0049",
+      "item_id": "820b9487-ae33-403c-88a7-a7dd3b347ffb",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0049",
+      "item_id": "820b9487-ae33-403c-88a7-a7dd3b347ffb",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0089",
+      "item_id": "8361ca2a-2f34-4386-ae1d-9b4d4390d884",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0089",
+      "item_id": "8361ca2a-2f34-4386-ae1d-9b4d4390d884",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0014",
+      "item_id": "861ae271-1bcb-4b47-a98a-5a0cdffd1a54",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0014",
+      "item_id": "861ae271-1bcb-4b47-a98a-5a0cdffd1a54",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0005",
+      "item_id": "89e572b6-3f7e-4e95-8961-e272db27ed64",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0005",
+      "item_id": "89e572b6-3f7e-4e95-8961-e272db27ed64",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0033",
+      "item_id": "8ae7fa66-bfdf-472a-9f8d-596c03d8df96",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0033",
+      "item_id": "8ae7fa66-bfdf-472a-9f8d-596c03d8df96",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0122",
+      "item_id": "8b59d79b-9866-47bf-9a8a-e5561f56f86b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0122",
+      "item_id": "8b59d79b-9866-47bf-9a8a-e5561f56f86b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0040",
+      "item_id": "90cf4977-10eb-499e-9309-cf0db0929bf7",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0040",
+      "item_id": "90cf4977-10eb-499e-9309-cf0db0929bf7",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0015",
+      "item_id": "941fb8b0-c0b9-4c94-94cc-df0aca8591fa",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0015",
+      "item_id": "941fb8b0-c0b9-4c94-94cc-df0aca8591fa",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0035",
+      "item_id": "96e8d3dd-2e87-495e-9c05-16e335fdd3d7",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0035",
+      "item_id": "96e8d3dd-2e87-495e-9c05-16e335fdd3d7",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0080",
+      "item_id": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0080",
+      "item_id": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0006",
+      "item_id": "9cbb2d67-0684-4d1c-98d9-58ebbbae59ac",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0006",
+      "item_id": "9cbb2d67-0684-4d1c-98d9-58ebbbae59ac",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0011",
+      "item_id": "9e8c1716-158a-4e47-a810-1bb11bc04e88",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0011",
+      "item_id": "9e8c1716-158a-4e47-a810-1bb11bc04e88",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0117",
+      "item_id": "9ede9283-08e7-4994-b22a-f123a57e501d",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0117",
+      "item_id": "9ede9283-08e7-4994-b22a-f123a57e501d",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0088",
+      "item_id": "9fd31e0d-b721-4991-b75f-043ad3d8e259",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0088",
+      "item_id": "9fd31e0d-b721-4991-b75f-043ad3d8e259",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0115",
+      "item_id": "a3e52890-ed74-49bc-a7a8-c1fd1b2cfe68",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0115",
+      "item_id": "a3e52890-ed74-49bc-a7a8-c1fd1b2cfe68",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0036",
+      "item_id": "a475d2c5-8465-41a2-a260-de410fd18539",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0036",
+      "item_id": "a475d2c5-8465-41a2-a260-de410fd18539",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0116",
+      "item_id": "a7272d4a-5c63-4152-ae7e-37d59ef53c87",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0116",
+      "item_id": "a7272d4a-5c63-4152-ae7e-37d59ef53c87",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0031",
+      "item_id": "a82dd4c0-da1b-40d0-8683-d3518033ff50",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0031",
+      "item_id": "a82dd4c0-da1b-40d0-8683-d3518033ff50",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0023",
+      "item_id": "a971cd15-462f-4f31-b1c7-7df613f34a85",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0023",
+      "item_id": "a971cd15-462f-4f31-b1c7-7df613f34a85",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0053",
+      "item_id": "af8722e8-adf2-448b-850a-5a187cc518d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0053",
+      "item_id": "af8722e8-adf2-448b-850a-5a187cc518d0",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0043",
+      "item_id": "b1dcf131-2940-4d7c-8638-9762c449a624",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0043",
+      "item_id": "b1dcf131-2940-4d7c-8638-9762c449a624",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0110",
+      "item_id": "b235b6e4-b597-4de0-abbb-a9b662eb9b49",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0110",
+      "item_id": "b235b6e4-b597-4de0-abbb-a9b662eb9b49",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0067",
+      "item_id": "b2d701a6-3d88-4956-82b8-619eb614f610",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0067",
+      "item_id": "b2d701a6-3d88-4956-82b8-619eb614f610",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0073",
+      "item_id": "b4e85478-2f7e-4ae5-a43f-a2e98eb4ded8",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0073",
+      "item_id": "b4e85478-2f7e-4ae5-a43f-a2e98eb4ded8",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0044",
+      "item_id": "b54e909e-50d3-4cd5-9b82-7d4f0998d0b4",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0044",
+      "item_id": "b54e909e-50d3-4cd5-9b82-7d4f0998d0b4",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0017",
+      "item_id": "b5add89d-9d45-4392-81aa-e389ee5dd453",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0017",
+      "item_id": "b5add89d-9d45-4392-81aa-e389ee5dd453",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0046",
+      "item_id": "b6b0df31-72f1-4ee3-9358-81e66f3db245",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0046",
+      "item_id": "b6b0df31-72f1-4ee3-9358-81e66f3db245",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0032",
+      "item_id": "b7b63f21-cf67-44bf-a772-9cb7d478ae2d",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0032",
+      "item_id": "b7b63f21-cf67-44bf-a772-9cb7d478ae2d",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0058",
+      "item_id": "b9a21c6b-39c8-4f93-8b2d-cd6b06a7193e",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0058",
+      "item_id": "b9a21c6b-39c8-4f93-8b2d-cd6b06a7193e",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0002",
+      "item_id": "be41cfc4-32e8-49dd-9bd5-4cb5352f7502",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0002",
+      "item_id": "be41cfc4-32e8-49dd-9bd5-4cb5352f7502",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0072",
+      "item_id": "bec0b490-1624-4bf1-8072-6dbf47f31945",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0072",
+      "item_id": "bec0b490-1624-4bf1-8072-6dbf47f31945",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0096",
+      "item_id": "c0b33c07-de93-4649-ad73-fb2e80debb7f",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0096",
+      "item_id": "c0b33c07-de93-4649-ad73-fb2e80debb7f",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0114",
+      "item_id": "c2a0464d-67ec-4e40-ae55-c09b7d707b98",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0114",
+      "item_id": "c2a0464d-67ec-4e40-ae55-c09b7d707b98",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0103",
+      "item_id": "c917f757-906b-49be-9c3f-f6d15eb5501b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0103",
+      "item_id": "c917f757-906b-49be-9c3f-f6d15eb5501b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0038",
+      "item_id": "cd9e1e6a-ffb1-4b88-9ed5-882c6dcefd06",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0038",
+      "item_id": "cd9e1e6a-ffb1-4b88-9ed5-882c6dcefd06",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0124",
+      "item_id": "ce258479-4ae7-4ee3-b5cc-bd0892fdfb04",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0124",
+      "item_id": "ce258479-4ae7-4ee3-b5cc-bd0892fdfb04",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0016",
+      "item_id": "d0939e47-2f68-48aa-8df5-3665652c3e27",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0016",
+      "item_id": "d0939e47-2f68-48aa-8df5-3665652c3e27",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0022",
+      "item_id": "d92b9a9b-ba30-4e1e-bdf3-5b8814e65e77",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0022",
+      "item_id": "d92b9a9b-ba30-4e1e-bdf3-5b8814e65e77",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0027",
+      "item_id": "db874e45-201d-4ea0-a0ed-a2262c0be20b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0027",
+      "item_id": "db874e45-201d-4ea0-a0ed-a2262c0be20b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0037",
+      "item_id": "dbcc782c-e3c1-4dcc-be9f-21da644fa439",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0037",
+      "item_id": "dbcc782c-e3c1-4dcc-be9f-21da644fa439",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0133",
+      "item_id": "dc534293-f727-437e-a974-021361df0666",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0133",
+      "item_id": "dc534293-f727-437e-a974-021361df0666",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0051",
+      "item_id": "df6ed9fa-e842-4870-8aac-b4825aa26492",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0051",
+      "item_id": "df6ed9fa-e842-4870-8aac-b4825aa26492",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0047",
+      "item_id": "dfbb7ec9-e453-4b4d-b55c-c5690d8bb5ad",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0047",
+      "item_id": "dfbb7ec9-e453-4b4d-b55c-c5690d8bb5ad",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0082",
+      "item_id": "e4331833-76af-4429-9077-8a6093b04269",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0082",
+      "item_id": "e4331833-76af-4429-9077-8a6093b04269",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0127",
+      "item_id": "e61f2a1b-428a-4b7d-9d60-10fea8b28d1f",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0127",
+      "item_id": "e61f2a1b-428a-4b7d-9d60-10fea8b28d1f",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0041",
+      "item_id": "e6e6069b-5e82-4c28-9702-cfb5578a7242",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0041",
+      "item_id": "e6e6069b-5e82-4c28-9702-cfb5578a7242",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0101",
+      "item_id": "e7ce6a56-bbec-4f6d-b55c-e117a6c55ced",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0101",
+      "item_id": "e7ce6a56-bbec-4f6d-b55c-e117a6c55ced",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0003",
+      "item_id": "e871e762-c9ad-489a-82ba-fbd54abd5a4b",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0003",
+      "item_id": "e871e762-c9ad-489a-82ba-fbd54abd5a4b",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0084",
+      "item_id": "ec6e1320-1464-4f61-85af-772d89685556",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0084",
+      "item_id": "ec6e1320-1464-4f61-85af-772d89685556",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0121",
+      "item_id": "ef634185-547e-4709-bb98-9bd084b807b5",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0121",
+      "item_id": "ef634185-547e-4709-bb98-9bd084b807b5",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0090",
+      "item_id": "f1557305-afa4-4278-843d-a85ec0a7c9a1",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0090",
+      "item_id": "f1557305-afa4-4278-843d-a85ec0a7c9a1",
+      "image_bodies": null
+    },
+    {
+      "locale": "en",
+      "candidate_id": "ICV-CAND-0042",
+      "item_id": "f34b5a70-3a22-4fa8-b9af-c6a0611577dd",
+      "image_bodies": null
+    },
+    {
+      "locale": "ru",
+      "candidate_id": "ICV-CAND-0042",
+      "item_id": "f34b5a70-3a22-4fa8-b9af-c6a0611577dd",
+      "image_bodies": null
+    }
+  ],
+  "JSON_successful_GET_count": 330,
+  "decoded_image_body_count": 10,
+  "transient_transport_recoveries": [],
+  "input_pins": {
+    "approved-existing-image-plan.json": "ae7c40cc784f392aa0f461bade98bba7665a42d50e2a1e551756e21aa0181529",
+    "build_actual_media_plan_and_gap_queue.py": "1cdef8e9e6e3b91ca51590500d7074d3ffe1653c3fdc7d700655ce92f86bf5b1",
+    "build_five_report_drafts.py": "8dc1e28e1caf8b8b2f6295506f868743fa328cf88251f11d524efe32161a840b",
+    "build_unsealed_factual_proposal.py": "49ecee622b2b32648c636f812786ab68bdd19c7ecffd9099cc26580539cf6007",
+    "capture-adapter-independent-review.json": "c60457239a6e08e0e1f1ffea7f15a0fe549fddf1b06d5eb82f76e6f135245ab3",
+    "capture-observed-topic-text.py": "33414eac2df10fae5f768fc3c662cfa9706ea21424b656cdaaa447970309a3d7",
+    "capture_and_verify_public.py": "140dbef0322678367c04f960835a204f983a933ce2e6f99d2d480f5729dc11db",
+    "capture_candidate_product_facts.py": "f2b3009a25ed7166e49ab8b5e8821cbfa993340bb90ef56c58395fe225f40bf2",
+    "capture_five_observed_images.py": "163559671c3a3da0d7655ecb2ce6ddbe59ed0ba9ed680dd7974b24bcbe5a0922",
+    "capture_five_scale_car_observations.py": "352cd3a669740417b147f2ba8717a9423778af6ef2e04b28de9b83dfa3d6582b",
+    "capture_observed_retail_catalogue.py": "6940dbc830a02a4e6c8013e99fb1e8eceb4a0fc9cbb559e71d95fbccee8a3d21",
+    "capture_public_preflight.py": "6932a73767b0c5206e223380834a933f605bee3647514ba40df881ccd4345ad0",
+    "classify_selected_retail_photos.py": "71c480fa5bec3d2868ee78766b36a6e276f7ef7b03bdb7f356946e0726eaeb8d",
+    "creator-public-release-facts.json": "2fcd546e7c6fc39558abdfc81d85c89d01b529e691a5101ddefa7108106e521d",
+    "crosslinks53-finite-review.json": "9e6136625b78a3d6c2692a5687934dc24893933d22de12aaac1a2aa728e5b690",
+    "curator-independent-static-peer-review.json": "f59da39282022089c71a87ca72279fc560db3b752e6e01da88dad54d6596e4d0",
+    "existing-donor-fresh-baseline-refresh.json": "d19299d32db41d676461ce8601bc848a292ca66d8acf9e96445967b5778eee1e",
+    "existing-image-finite-QA-provisional.json": "e28155f45c408a54acf371bf1f0470eaeabefc0ffd5aed287e42e516fc78970d",
+    "existing-image-proposals2-current-baseline.json": "fb829fb56c0608a6b797b13a85174ce3b9caf16eb94615656519686c666b7923",
+    "existing-image-proposals2-provisional.json": "15d2a58e0facbceebd5f6a4bce1e1fa29e854ad3c7cae9f926cd0b392e3ec191",
+    "existing-media-audit-final.json": "39d3885e6e1f83d30c1efeb1c1e61be72d399ac55330b369cb26e4d64702495e",
+    "existing-native-source-trace-current2.json": "d57e295e7b3c45d836484d7bc185dcda75b801d6151ce2f93d38f54e5f1d59b3",
+    "existing-native-source-trace-final.json": "f4d7acdbf4df90a38e43b3b01d7a1bbb375bf15c9aeebdace56060c2b8728f37",
+    "existing-native-source-trace-provisional-v2.json": "3efecff3083ab6addbb1cc7973ec5ff3daefc88ee3eb1fb134bcb1eaf4f046e0",
+    "existing-native-source-trace-provisional.json": "6fcc5d02f0a886b70821f6d1e85442bb1fa82c68f97a5b60ae68630d1c0240ad",
+    "existing-native-source-trace-recovered-provisional.json": "7625b92d0e2519c40507161832c1cf3652076c9b776e5c303571bb786f8a6da5",
+    "extract_public_creator_facts.py": "c8131cfe917e6e183a47c974cc18457777a863f7eedc3ef0c87f2fb1e7029a74",
+    "final-verification-binding.json": "03f2ee918c7d0d82b85c472b43c5fb9a0b6676c1096219575367cdb2648a3003",
+    "final-verification-binding.template.json": "3f6c539b0efb8724770797dd7617d85143aa7ce2e3460bb7392e002dcf70749e",
+    "five-report-drafts-validation.json": "8ccfba2eb373c83d6a0893b79c9c370ad3cf4a7129c6d1c005e2f4f40bc9eac8",
+    "future-image-group-mapping.json": "1516f829f8e36ae05013fe713b8f90f7d541e0f6042e8c1967c360555f7c810b",
+    "future-image-policy-adoption.json": "0e76f5976c2e7ba17215eedf971eb063875cf15a6addc766a7baef4b95ef09e9",
+    "image-needed-queue-validation.json": "a8c5c9c4b357d74bf0846fa743d39747182aa9c93a0430509d335ca0d530e6e9",
+    "image-needed-queue.csv": "159ff9bc23c4e20a6bcbc311680c8e6723895346b9f25972071fa89e42d60b1a",
+    "input-integrity.json": "1dcc94e1405ae0d76590385f9d12ebd5f90c1e9ff8e1759c3ea8a754dc332cd3",
+    "logo-actual-owner-activation.json": "e4eb94d804a14e38c509ffc5f543551b93dfe97d26899e549b5b5dcd518f698f",
+    "logo-actual-public-ru-en.json": "3364e999eb4f795de215ada1b8f593eb03009fa7a6d3598486604c2552d7f8ef",
+    "manufacturer-plan.json": "bbdf2e71f46e05367ef0f707bb7c3b6165b56eb7977ad201631eeb97c86b0bee",
+    "media-QA-one-observed-extra-angle.json": "f9b2b642d1419199721aadbca84165417fe27eb69448a6f16b279f77522294fd",
+    "media-QA-three-observed-extra-angles.json": "662d3e8ea586512ca5716a3ae4d157fa8921826c77bc509efd26674fc24be7b1",
+    "media-actual-owner-receipts.json": "9026bdd8577613d11fcd29e0af171edabc3d8cabe2b63cbece32626472839ed0",
+    "native-analysis-contact-index.json": "b95857b1441f2fdc812a27ad5bbadc6e593dedee0515c0750afdb8ce3df631d1",
+    "own-logos-and-names-preflight.json": "e46776abe15ab2132daa319481cfa04b954ee4e32e782f5e82924aeee25a0e6d",
+    "owner-final-readback.json": "c126e8728342fc8c00b59372267a0fa3278d27442094237f6296200830a9278e",
+    "owner-target-preflight.json": "734f774ac24b5483c56f058ed8ca1f84c4c807a650980f11b7b86ec2ecd4bdc6",
+    "potential-existing-donor-index-provisional-v2.json": "ad08f3217e1f226661a3a4efdd3868af158b1cc72f8fba95d73e9a11b54fb1bf",
+    "potential-existing-donor-index-provisional.json": "d517a0ea1ed08a5db46b05dce8648615039e2b65fc56196975f1589092ea8e1d",
+    "prefilter_current_native_pool.py": "69459fd8e9c7bb85b28f2c9502e7abd5b86003e8be91433da7e437a498fb7e26",
+    "preflight-public-catalogue.json": "a39cce371da15702297dde7d7f5a2607b503c0129a2eccfbf3743a8b7d124279",
+    "preflight-summary.json": "7c7d3b83b509f10a8cdfe049ab368570a861d4132af5d3fe6b7dcb02a42505cb",
+    "publication-field-proposal88-unbound.json": "d9e8bef365381e119bf3e0b9ba29cbcc5b29a7b65a0defe16f39ac84d4d73f85",
+    "publication88-compact-review.csv": "ea5d81885c1e0265f0038b81f883d91496dc97e511c4b4252254eb2b86604d17",
+    "recover_literal_original_metadata.py": "eb1e4e33d260bc8914342a76bc377e2cbda21edb2f2e867ad0070a14ea861b9c",
+    "recover_observed_modelcar_galleries.py": "34cc65e2965cfa0f62b70cb7f17c08d3d560521391c46c8983ef09376b21d649",
+    "root-final-source-disposition.json": "dc5ac845e20e642d8978b8670a8f4c072a2333cdfafbd10769396b03e9f44464",
+    "root-intermediate-brand-corrections.json": "f6990881a6c02ce9b84c500d4fbf7fa0d8521abd0150d7293cc2d940fb7e5dad",
+    "root-media-visual-adoptions.json": "3a0f354ca43b13cb39f5a1e6350eb5602fd78e0e7b39ef5aebb238fd5e361331",
+    "root-provisional-two-media-physical-adoptions.json": "ef41fcb6a633b91ac91191604aebfa89be36d2f66ad2732e641e7e623f42fb81",
+    "root-ui-compact88.json": "cfb04b457acfb3abe0c4318743ecd32cbb1caf5c4c35a3b2356589ad1c09d1f8",
+    "sealed-final-fields.json": "1096bf654bc579a99777d9d282619fd8eca45aa003df9cbcd165dad9f028ebac",
+    "source134-and-fields88-independent-peer-review.json": "aafc3e84c286d288861bc5d8769781fa86701645d32fe268e42086e37e6fd798",
+    "source134-finite-factual-review-proposal.json": "7dfa160ee90ea4a8c91d6e5bd596df2980994b4a55552714ff89dffae0c131c0",
+    "source134-proposal-build-validation.json": "333f40cfdc85fa8ddbf5310e643e2be52ee3deebca94dcbfec6b50a7322283cf",
+    "structural-raw-snapshot.json": "2380862b70cffd7aef973e167edf4f9961aedd1b64a094f74891c447f14b3283",
+    "structural-validation.json": "ce0c8db14991331743f707234556cd7bf04590a24e6abfdb099f83ec48ed4cda",
+    "test_final_guards_offline.py": "1029130650ec89161eae41d53c8787dd2494d07b6997550c6052e58002372707",
+    "verifier-framework-preparation-receipt.json": "4e57abccd027359c9d2c16fc315762eb9c8f4264589afa4f4f086b89c23fe213",
+    "verifier-input-contract.md": "d70abe44143a4b0bcc4df96bb249db1c0845e3284b6efe87152844ad1acd98b7",
+    "verify_public_result.py": "4d2dc4307fdf33784ed9a6d8e4fa346e4e27aec77b66fa07f8238ec37dec6f0b",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md": "d5e1029dc95105ec5b4d5b8e38021da50e1c49a6c6abcaf493c476d3dc77fcb1",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx": "657735e847af421064106c2ec985c45a1ce4890cc4f8df587b8f2dd49a402247",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md": "9fc24cd0f354319c644f0ab00142faea3d9518a92bdc418d820c2b6d15205b4a",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt": "2e1e783d284494c99046af6513c370979c11f68b484d51be7d4ec69a0d0b2a13",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md": "2d8a052fb4d5d8a03bda2b68a98cf5484c68c11d94eea585c7eeaef9939ac674",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py": "83b0f2da2409acb68e6889a525b7530452a85d6ea9a4248ccceadc6392789de7",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md": "1c394d357dd5e75c793d84a8a0ea355f575838bb6ad406acbd8509cc29645d67",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_accessories_separate.csv": "f87300da78d6a33d4cf124d9b6ec1158d11180e7cd1652d2c464660e27b568d0",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.csv": "b38fbe49be9e9c4e8846f80373cca91ad45282dec6350e9a008c71a052d8bd54",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.jsonl": "54d84a957fdee3eef864496c6aa391c80a7e58ebc63c2be51b926eddaed8c3e0",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_code_variant_crosslinks.csv": "12b638c063576390ba4d0dfdd2ba63fbdfc279086278de540f1c3b8b16c68d0a",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_cross_brand_provenance.csv": "5f822e1ea505ace2115ed082584b958b01cc79435c5de9dc7de6d1ddf44c9c38",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_candidates.csv": "0cb6576eaacdb931de832aed8d3458ed08a8e6987890e55b92d8c6e3f7d57601",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_queue.csv": "89bb8e94dc3b56dae064b8c14e45a8c5c6837ce03b1d1a736d1297cefef6c460",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.csv": "061ac2fdf5e8417cfbac084f1adb106c896044812d8b5281e851045d25fa33ea",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.jsonl": "efc27179012cf97b8e587ac1c6d9ee00404f2cf859caca7bdd8ec03c72f11ff8",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_review_candidates.csv": "f75e86be5f5eaa95d88a854eeba1c5613b0533fcb80a8e195cff7ea0ec1c83be",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_source_coverage.csv": "383fa89f25e1c74ca5d1ed98e59a934170dcb77b95805636f5260ec82ae4575a",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json": "5801baee1e799c3cf5559e780f623c66c395efe6cfcd35789015f8980d49133c",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv": "ea049add6637cdedba4f5f59825b5d180e0caddfbfcf3a56137d7ea7687eab7d",
+    "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json": "d494aaedc923026a7c981bc1b4af4d05115192e189349f4ed2cc7eee61a6de2e"
+  },
+  "owner19_projection_sha256": "901031413b9be631b2a8bffe3461daa87c5f3682077086dde87b6638c6387c28",
+  "runtime_sha256": "140dbef0322678367c04f960835a204f983a933ce2e6f99d2d480f5729dc11db",
+  "framework_sha256": "4d2dc4307fdf33784ed9a6d8e4fa346e4e27aec77b66fa07f8238ec37dec6f0b",
+  "ledger_sha256_at_capture": "8c0c914cfc07c8d4b86ee920475fbf5b39aa23804dba1744ba269d7060cbd867",
+  "baseline_sha256": "a39cce371da15702297dde7d7f5a2607b503c0129a2eccfbf3743a8b7d124279",
+  "old_item_count": 3628,
+  "old_items_exact_RU_EN": true,
+  "old_known_maker_count": 28,
+  "old_known_makers_exact_RU_EN": true,
+  "old_series_count": 14,
+  "old_series_exact_RU_EN": true,
+  "generic_manufacturer_listing_count": 20,
+  "generation_calls": 0,
+  "original_SHA_evidence_scope": "PINNED_ROOT_OWNER_UI_WITNESS_NOT_ANONYMOUS_ORIGINAL_DOWNLOAD",
+  "cookies_or_authorization_used": false,
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "is_atomic_database_snapshot": false,
+  "original_full_capture_sha256": "8cdc0dcab9185515a31c81bd2419c276db66f9a6c7bee6d7fca585f2d41e429f",
+  "global_items": 3716,
+  "global_primary_media_refs": 1367,
+  "raw_global_census_omitted": true
+}

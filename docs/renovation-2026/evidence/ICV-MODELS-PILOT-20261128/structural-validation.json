@@ -1,0 +1,29 @@
+{
+  "schema": "INDEPENDENT_SOURCE_STRUCTURAL_REVIEW_V1",
+  "dataset": "icv-models",
+  "status": "PASS_WITH_RESEARCH_LIMITS",
+  "at_utc": "2026-11-28T03:42:04.425952+00:00",
+  "reader_sha256": "84fe80c1d519a8a8c78ac263f4e6743d119db32fad016ff6f8690eae01a29d1f",
+  "input_integrity_sha256": "1dcc94e1405ae0d76590385f9d12ebd5f90c1e9ff8e1759c3ea8a754dc332cd3",
+  "archive_sha256": "e050d37550c3e7303533bea7112f31b63b1229c0a02a58fb7283d3ff5378f696",
+  "source_files": 21,
+  "manifest_entries_verified": 20,
+  "counts": {
+    "candidates": 134,
+    "REVIEW": 100,
+    "HOLD": 34,
+    "observations": 147,
+    "sources": 20,
+    "XLSX_sheets": 10,
+    "XLSX_formulas": 0
+  },
+  "checks_passed": 355,
+  "checks_total": 355,
+  "failed_checks": [],
+  "source_validator_static_read_only_sha256": "83b0f2da2409acb68e6889a525b7530452a85d6ea9a4248ccceadc6392789de7",
+  "source_validator_executed": false,
+  "XLSX_modified_recalculated": false,
+  "network_requests": 0,
+  "production_mutations": false,
+  "limits": "Structure is not factual publication approval. Codes, dates, colour and variants require actual-source adjudication. Current explicit user production authorization supersedes archive research-stage standstill; factual gates preserved."
+}

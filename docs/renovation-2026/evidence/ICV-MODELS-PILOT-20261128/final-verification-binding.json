@@ -1,0 +1,25 @@
+{
+  "schema": "ICV_ROOT_FINAL_VERIFICATION_BINDING_V1",
+  "at_utc": "2026-11-28T05:16:53.863728+00:00",
+  "manufacturer_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+  "baseline_sha256": "a39cce371da15702297dde7d7f5a2607b503c0129a2eccfbf3743a8b7d124279",
+  "framework_sha256": "4d2dc4307fdf33784ed9a6d8e4fa346e4e27aec77b66fa07f8238ec37dec6f0b",
+  "capture_adapter_sha256": "140dbef0322678367c04f960835a204f983a933ce2e6f99d2d480f5729dc11db",
+  "field_proposal_path": "publication-field-proposal88-unbound.json",
+  "root_field_amendments": [],
+  "media_receipts": [
+    {
+      "path": "media-actual-owner-receipts.json",
+      "candidate_ids": [
+        "ICV-CAND-0052",
+        "ICV-CAND-0123"
+      ]
+    }
+  ],
+  "expected_counts": {
+    "cards": 88,
+    "media_bindings": 2,
+    "unique_originals": 2,
+    "gaps": 86
+  }
+}

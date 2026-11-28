@@ -1,0 +1,6 @@
+﻿brand,related_brand,relationship,confidence,source_url,codex_policy
+ICV Models,IST Models,HISTORICAL_DONOR_OF_EARLY_CONVERSIONS,SECONDARY_EDITORIAL,https://model-car.ru/catalog/builders/icv/,"Model produced and sold as ICV remains ICV, not IST"
+ICV Models,DiP Models,POSSIBLE_DONOR_ON_EARLY_HANDMADE_CONVERSIONS,COLLECTOR_DESCRIPTION,https://www.automodels.com.ua/en/brand_icv_38.html,Require per-item origin; no blanket substitution
+ICV Models,Ultra Models,DISTINCT_INDEPENDENT_BRANDS,EDITORIAL_CORROBORATION,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/,Never merge these brands
+Ultra Models,Наш Автопром (НАП),HISTORICAL_SUBBRAND_REPORTED,EDITORIAL_SOURCE,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/,Ultra not included in this ZIP; separate dataset recommended
+ICV Models,VIP43,RETAIL_CATEGORY_CROSS_BRAND_COLLISION,RETAIL_LISTING_ONLY,https://bechet.su/icv/?page=2,VIP43.002 excluded from ICV vehicle candidates

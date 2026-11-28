@@ -1,0 +1,117 @@
+{
+  "schema": "SAFE_SOURCE_INTAKE_V1",
+  "status": "PASS_ZIP_CRC_PATH_NO_SYMLINK_RAW_EXTRACTION_ONLY",
+  "at_utc": "2026-11-28T03:39:18.319234+00:00",
+  "archive_basename": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+  "archive_sha256": "e050d37550c3e7303533bea7112f31b63b1229c0a02a58fb7283d3ff5378f696",
+  "archive_bytes": 122988,
+  "members": [
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "bytes": 3245,
+      "sha256": "d5e1029dc95105ec5b4d5b8e38021da50e1c49a6c6abcaf493c476d3dc77fcb1"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.xlsx",
+      "bytes": 75153,
+      "sha256": "657735e847af421064106c2ec985c45a1ce4890cc4f8df587b8f2dd49a402247"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "bytes": 3438,
+      "sha256": "9fc24cd0f354319c644f0ab00142faea3d9518a92bdc418d820c2b6d15205b4a"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "bytes": 1770,
+      "sha256": "2e1e783d284494c99046af6513c370979c11f68b484d51be7d4ec69a0d0b2a13"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "bytes": 1722,
+      "sha256": "2d8a052fb4d5d8a03bda2b68a98cf5484c68c11d94eea585c7eeaef9939ac674"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATE_DATASET.py",
+      "bytes": 1266,
+      "sha256": "83b0f2da2409acb68e6889a525b7530452a85d6ea9a4248ccceadc6392789de7"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "bytes": 877,
+      "sha256": "1c394d357dd5e75c793d84a8a0ea355f575838bb6ad406acbd8509cc29645d67"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_accessories_separate.csv",
+      "bytes": 3179,
+      "sha256": "f87300da78d6a33d4cf124d9b6ec1158d11180e7cd1652d2c464660e27b568d0"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.csv",
+      "bytes": 54703,
+      "sha256": "b38fbe49be9e9c4e8846f80373cca91ad45282dec6350e9a008c71a052d8bd54"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.jsonl",
+      "bytes": 131050,
+      "sha256": "54d84a957fdee3eef864496c6aa391c80a7e58ebc63c2be51b926eddaed8c3e0"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_code_variant_crosslinks.csv",
+      "bytes": 12779,
+      "sha256": "12b638c063576390ba4d0dfdd2ba63fbdfc279086278de540f1c3b8b16c68d0a"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_cross_brand_provenance.csv",
+      "bytes": 1091,
+      "sha256": "5f822e1ea505ace2115ed082584b958b01cc79435c5de9dc7de6d1ddf44c9c38"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_candidates.csv",
+      "bytes": 15336,
+      "sha256": "0cb6576eaacdb931de832aed8d3458ed08a8e6987890e55b92d8c6e3f7d57601"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_queue.csv",
+      "bytes": 11503,
+      "sha256": "89bb8e94dc3b56dae064b8c14e45a8c5c6837ce03b1d1a736d1297cefef6c460"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.csv",
+      "bytes": 40080,
+      "sha256": "061ac2fdf5e8417cfbac084f1adb106c896044812d8b5281e851045d25fa33ea"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.jsonl",
+      "bytes": 83668,
+      "sha256": "efc27179012cf97b8e587ac1c6d9ee00404f2cf859caca7bdd8ec03c72f11ff8"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_review_candidates.csv",
+      "bytes": 39806,
+      "sha256": "f75e86be5f5eaa95d88a854eeba1c5613b0533fcb80a8e195cff7ea0ec1c83be"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_source_coverage.csv",
+      "bytes": 2129,
+      "sha256": "383fa89f25e1c74ca5d1ed98e59a934170dcb77b95805636f5260ec82ae4575a"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "bytes": 867,
+      "sha256": "5801baee1e799c3cf5559e780f623c66c395efe6cfcd35789015f8980d49133c"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "bytes": 3606,
+      "sha256": "ea049add6637cdedba4f5f59825b5d180e0caddfbfcf3a56137d7ea7687eab7d"
+    },
+    {
+      "path": "ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "bytes": 487,
+      "sha256": "d494aaedc923026a7c981bc1b4af4d05115192e189349f4ed2cc7eee61a6de2e"
+    }
+  ],
+  "source_validator_executed": false,
+  "production_mutations": false
+}

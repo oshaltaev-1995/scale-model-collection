@@ -1,0 +1,426 @@
+{
+  "schema": "ICV_BOUNDED_TEXT_MANIFEST_V1",
+  "status": "PASS_ACTUAL_COMPLETE_AND_PUBLIC_SCOPE",
+  "builder_sha256": "d2f2b17d8e40af43c39af0af46b2ffccd6011e8e18a927392d28a8ac7e8eaa89",
+  "counts": {
+    "source_groups": 134,
+    "cards": 88,
+    "media": 2,
+    "unique_originals": 2,
+    "gaps": 86,
+    "HOLD": 46,
+    "source_text_members": 19
+  },
+  "derived_session_redactions": [],
+  "not_standalone_replay": true,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/.gitattributes",
+      "sha256": "ad0cc5575cfed463b62ef301f0714fde10de973bbe15a6e1623702cdbe6551a1",
+      "bytes": 78,
+      "role": "Preserve source/code bytes; original CSV CRLF is intentional"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/README.md",
+      "sha256": "dc1cd98a5447b9c0c94284063cf78d673ba2c7c22c436b00c1b4b414a2d32a77",
+      "bytes": 289,
+      "role": "Scope/replay/privacy limits"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/approved-existing-image-plan.json",
+      "sha256": "2aca38dabbae73b44c6f3fda04ba62bd26b5118164a52011bcc5923519f63e15",
+      "bytes": 4773,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "approved-existing-image-plan.json",
+      "original_input_sha256": "ae7c40cc784f392aa0f461bade98bba7665a42d50e2a1e551756e21aa0181529"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/baseline-bounded-summary.json",
+      "sha256": "be06fd45cbd44f544dac3c397653720ff7f616836f8788fb35d0e2206eb036a2",
+      "bytes": 209,
+      "role": "Fresh baseline identity/counts only"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/capture-adapter-independent-review.json",
+      "sha256": "c60457239a6e08e0e1f1ffea7f15a0fe549fddf1b06d5eb82f76e6f135245ab3",
+      "bytes": 4262,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "capture-adapter-independent-review.json",
+      "original_input_sha256": "c60457239a6e08e0e1f1ffea7f15a0fe549fddf1b06d5eb82f76e6f135245ab3"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/capture_and_verify_public.py",
+      "sha256": "140dbef0322678367c04f960835a204f983a933ce2e6f99d2d480f5729dc11db",
+      "bytes": 17119,
+      "role": "Exact runtime/test; needs ignored inputs",
+      "original_input": "capture_and_verify_public.py",
+      "original_input_sha256": "140dbef0322678367c04f960835a204f983a933ce2e6f99d2d480f5729dc11db"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/existing-native-source-trace-final.json",
+      "sha256": "b14f9d19581d6f1d0f93556b6423ea21cc5c2344f35bfb962d5d171d77b75df8",
+      "bytes": 5599,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "existing-native-source-trace-final.json",
+      "original_input_sha256": "f4d7acdbf4df90a38e43b3b01d7a1bbb375bf15c9aeebdace56060c2b8728f37"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/final-public-verification-summary.json",
+      "sha256": "2a5050561e34893b8a5165ef77548a7df24ed33ead367a461485bf66b0258c25",
+      "bytes": 54982,
+      "role": "Actual runtime/frozen/Owner/body proof without unrelated census"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/final-verification-binding.json",
+      "sha256": "03f2ee918c7d0d82b85c472b43c5fb9a0b6676c1096219575367cdb2648a3003",
+      "bytes": 825,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "final-verification-binding.json",
+      "original_input_sha256": "03f2ee918c7d0d82b85c472b43c5fb9a0b6676c1096219575367cdb2648a3003"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/image-needed-queue.csv",
+      "sha256": "159ff9bc23c4e20a6bcbc311680c8e6723895346b9f25972071fa89e42d60b1a",
+      "bytes": 51516,
+      "role": "Actual exact gap complement",
+      "original_input": "image-needed-queue.csv",
+      "original_input_sha256": "159ff9bc23c4e20a6bcbc311680c8e6723895346b9f25972071fa89e42d60b1a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/input-integrity.json",
+      "sha256": "1dcc94e1405ae0d76590385f9d12ebd5f90c1e9ff8e1759c3ea8a754dc332cd3",
+      "bytes": 4618,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "input-integrity.json",
+      "original_input_sha256": "1dcc94e1405ae0d76590385f9d12ebd5f90c1e9ff8e1759c3ea8a754dc332cd3"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/logo-actual-owner-activation.json",
+      "sha256": "e4eb94d804a14e38c509ffc5f543551b93dfe97d26899e549b5b5dcd518f698f",
+      "bytes": 650,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "logo-actual-owner-activation.json",
+      "original_input_sha256": "e4eb94d804a14e38c509ffc5f543551b93dfe97d26899e549b5b5dcd518f698f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/logo-actual-public-ru-en.json",
+      "sha256": "3364e999eb4f795de215ada1b8f593eb03009fa7a6d3598486604c2552d7f8ef",
+      "bytes": 3915,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "logo-actual-public-ru-en.json",
+      "original_input_sha256": "3364e999eb4f795de215ada1b8f593eb03009fa7a6d3598486604c2552d7f8ef"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/manufacturer-plan.json",
+      "sha256": "bbdf2e71f46e05367ef0f707bb7c3b6165b56eb7977ad201631eeb97c86b0bee",
+      "bytes": 725,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "manufacturer-plan.json",
+      "original_input_sha256": "bbdf2e71f46e05367ef0f707bb7c3b6165b56eb7977ad201631eeb97c86b0bee"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/media-receipts/media-actual-owner-receipts.json",
+      "sha256": "9026bdd8577613d11fcd29e0af171edabc3d8cabe2b63cbece32626472839ed0",
+      "bytes": 1631,
+      "role": "Actual root Owner media receipt, not anonymous original proof",
+      "original_input": "media-actual-owner-receipts.json",
+      "original_input_sha256": "9026bdd8577613d11fcd29e0af171edabc3d8cabe2b63cbece32626472839ed0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/own-logos-and-names-preflight.json",
+      "sha256": "1a9373e126a3d30b7f1b915df2219a6a6ed5de0dfd2d51e0d06a5590ba32a679",
+      "bytes": 4579,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "own-logos-and-names-preflight.json",
+      "original_input_sha256": "e46776abe15ab2132daa319481cfa04b954ee4e32e782f5e82924aeee25a0e6d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/owner-final-readback.json",
+      "sha256": "c126e8728342fc8c00b59372267a0fa3278d27442094237f6296200830a9278e",
+      "bytes": 5039,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "owner-final-readback.json",
+      "original_input_sha256": "c126e8728342fc8c00b59372267a0fa3278d27442094237f6296200830a9278e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/production-mutation-ledger-summary.json",
+      "sha256": "e9623b769f99f3e634a0d25bf12a2b2ca527a9f9d8fc34468de5e4321100fb80",
+      "bytes": 29500,
+      "role": "Scoped actual COMPLETE closeout"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/root-final-source-disposition.json",
+      "sha256": "dc5ac845e20e642d8978b8670a8f4c072a2333cdfafbd10769396b03e9f44464",
+      "bytes": 9908,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "root-final-source-disposition.json",
+      "original_input_sha256": "dc5ac845e20e642d8978b8670a8f4c072a2333cdfafbd10769396b03e9f44464"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/root-intermediate-brand-corrections.json",
+      "sha256": "f6990881a6c02ce9b84c500d4fbf7fa0d8521abd0150d7293cc2d940fb7e5dad",
+      "bytes": 6560,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "root-intermediate-brand-corrections.json",
+      "original_input_sha256": "f6990881a6c02ce9b84c500d4fbf7fa0d8521abd0150d7293cc2d940fb7e5dad"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/root-media-visual-adoptions.json",
+      "sha256": "3a0f354ca43b13cb39f5a1e6350eb5602fd78e0e7b39ef5aebb238fd5e361331",
+      "bytes": 2365,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "root-media-visual-adoptions.json",
+      "original_input_sha256": "3a0f354ca43b13cb39f5a1e6350eb5602fd78e0e7b39ef5aebb238fd5e361331"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/sealed-final-fields.json",
+      "sha256": "1096bf654bc579a99777d9d282619fd8eca45aa003df9cbcd165dad9f028ebac",
+      "bytes": 106130,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "sealed-final-fields.json",
+      "original_input_sha256": "1096bf654bc579a99777d9d282619fd8eca45aa003df9cbcd165dad9f028ebac"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "sha256": "d5e1029dc95105ec5b4d5b8e38021da50e1c49a6c6abcaf493c476d3dc77fcb1",
+      "bytes": 3245,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/CODEX_TASK.md",
+      "original_input_sha256": "d5e1029dc95105ec5b4d5b8e38021da50e1c49a6c6abcaf493c476d3dc77fcb1"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "sha256": "9fc24cd0f354319c644f0ab00142faea3d9518a92bdc418d820c2b6d15205b4a",
+      "bytes": 3438,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/README.md",
+      "original_input_sha256": "9fc24cd0f354319c644f0ab00142faea3d9518a92bdc418d820c2b6d15205b4a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "sha256": "2e1e783d284494c99046af6513c370979c11f68b484d51be7d4ec69a0d0b2a13",
+      "bytes": 1770,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SHA256SUMS.txt",
+      "original_input_sha256": "2e1e783d284494c99046af6513c370979c11f68b484d51be7d4ec69a0d0b2a13"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "sha256": "2d8a052fb4d5d8a03bda2b68a98cf5484c68c11d94eea585c7eeaef9939ac674",
+      "bytes": 1722,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/SOURCE_CAPTURE_METHOD.md",
+      "original_input_sha256": "2d8a052fb4d5d8a03bda2b68a98cf5484c68c11d94eea585c7eeaef9939ac674"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "sha256": "1c394d357dd5e75c793d84a8a0ea355f575838bb6ad406acbd8509cc29645d67",
+      "bytes": 877,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/VALIDATION_REPORT.md",
+      "original_input_sha256": "1c394d357dd5e75c793d84a8a0ea355f575838bb6ad406acbd8509cc29645d67"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_accessories_separate.csv",
+      "sha256": "f87300da78d6a33d4cf124d9b6ec1158d11180e7cd1652d2c464660e27b568d0",
+      "bytes": 3179,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_accessories_separate.csv",
+      "original_input_sha256": "f87300da78d6a33d4cf124d9b6ec1158d11180e7cd1652d2c464660e27b568d0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.csv",
+      "sha256": "b38fbe49be9e9c4e8846f80373cca91ad45282dec6350e9a008c71a052d8bd54",
+      "bytes": 54703,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.csv",
+      "original_input_sha256": "b38fbe49be9e9c4e8846f80373cca91ad45282dec6350e9a008c71a052d8bd54"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.jsonl",
+      "sha256": "54d84a957fdee3eef864496c6aa391c80a7e58ebc63c2be51b926eddaed8c3e0",
+      "bytes": 131050,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_candidates.jsonl",
+      "original_input_sha256": "54d84a957fdee3eef864496c6aa391c80a7e58ebc63c2be51b926eddaed8c3e0"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_code_variant_crosslinks.csv",
+      "sha256": "12b638c063576390ba4d0dfdd2ba63fbdfc279086278de540f1c3b8b16c68d0a",
+      "bytes": 12779,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_code_variant_crosslinks.csv",
+      "original_input_sha256": "12b638c063576390ba4d0dfdd2ba63fbdfc279086278de540f1c3b8b16c68d0a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_cross_brand_provenance.csv",
+      "sha256": "5f822e1ea505ace2115ed082584b958b01cc79435c5de9dc7de6d1ddf44c9c38",
+      "bytes": 1091,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_cross_brand_provenance.csv",
+      "original_input_sha256": "5f822e1ea505ace2115ed082584b958b01cc79435c5de9dc7de6d1ddf44c9c38"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_candidates.csv",
+      "sha256": "0cb6576eaacdb931de832aed8d3458ed08a8e6987890e55b92d8c6e3f7d57601",
+      "bytes": 15336,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_candidates.csv",
+      "original_input_sha256": "0cb6576eaacdb931de832aed8d3458ed08a8e6987890e55b92d8c6e3f7d57601"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_queue.csv",
+      "sha256": "89bb8e94dc3b56dae064b8c14e45a8c5c6837ce03b1d1a736d1297cefef6c460",
+      "bytes": 11503,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_hold_queue.csv",
+      "original_input_sha256": "89bb8e94dc3b56dae064b8c14e45a8c5c6837ce03b1d1a736d1297cefef6c460"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.csv",
+      "sha256": "061ac2fdf5e8417cfbac084f1adb106c896044812d8b5281e851045d25fa33ea",
+      "bytes": 40080,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.csv",
+      "original_input_sha256": "061ac2fdf5e8417cfbac084f1adb106c896044812d8b5281e851045d25fa33ea"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.jsonl",
+      "sha256": "efc27179012cf97b8e587ac1c6d9ee00404f2cf859caca7bdd8ec03c72f11ff8",
+      "bytes": 83668,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_observations.jsonl",
+      "original_input_sha256": "efc27179012cf97b8e587ac1c6d9ee00404f2cf859caca7bdd8ec03c72f11ff8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_review_candidates.csv",
+      "sha256": "f75e86be5f5eaa95d88a854eeba1c5613b0533fcb80a8e195cff7ea0ec1c83be",
+      "bytes": 39806,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_review_candidates.csv",
+      "original_input_sha256": "f75e86be5f5eaa95d88a854eeba1c5613b0533fcb80a8e195cff7ea0ec1c83be"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_source_coverage.csv",
+      "sha256": "383fa89f25e1c74ca5d1ed98e59a934170dcb77b95805636f5260ec82ae4575a",
+      "bytes": 2129,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/icv_source_coverage.csv",
+      "original_input_sha256": "383fa89f25e1c74ca5d1ed98e59a934170dcb77b95805636f5260ec82ae4575a"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "sha256": "5801baee1e799c3cf5559e780f623c66c395efe6cfcd35789015f8980d49133c",
+      "bytes": 867,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/schema_notes.json",
+      "original_input_sha256": "5801baee1e799c3cf5559e780f623c66c395efe6cfcd35789015f8980d49133c"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "sha256": "ea049add6637cdedba4f5f59825b5d180e0caddfbfcf3a56137d7ea7687eab7d",
+      "bytes": 3606,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/sources.csv",
+      "original_input_sha256": "ea049add6637cdedba4f5f59825b5d180e0caddfbfcf3a56137d7ea7687eab7d"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "sha256": "d494aaedc923026a7c981bc1b4af4d05115192e189349f4ed2cc7eee61a6de2e",
+      "bytes": 487,
+      "role": "Source text; original SHA retained, session redaction if needed",
+      "original_input": "research-input/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22/summary.json",
+      "original_input_sha256": "d494aaedc923026a7c981bc1b4af4d05115192e189349f4ed2cc7eee61a6de2e"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-reconciliation/icv_db_reconciliation.csv",
+      "sha256": "98d326aaf1aa5db7b134d011696cabb349215372d30c602ba888ff963885e2bf",
+      "bytes": 52986,
+      "role": "Actual postPASS CSV derivative; draft SHA retained",
+      "original_input": "report-proposal/icv_db_reconciliation.csv",
+      "original_input_sha256": "d9e37da7b9e787bc325ed8ebbd450eb469d52defbc0aad23fd48078f49ce99b8"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-reconciliation/icv_execution_report.md",
+      "sha256": "7d2bc394d672e4d9ee0a222fc1e26b6e5b2dc8daa4c16f7a9abbbacea76c699a",
+      "bytes": 4703,
+      "role": "Actual fifth archive report derivative",
+      "original_input": "report-proposal/icv_execution_report.md",
+      "original_input_sha256": "6d07f2b51e79be37e0cec38146867f8aad546f79ed4c74ce6a1f9c88b298ea1f"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-reconciliation/icv_identity_conflicts.csv",
+      "sha256": "82814e3f2c07bcaed226333266c5642290a3ae7dc9e4188e1ccd9eb80ba4d865",
+      "bytes": 17669,
+      "role": "Actual postPASS CSV derivative; draft SHA retained",
+      "original_input": "report-proposal/icv_identity_conflicts.csv",
+      "original_input_sha256": "82814e3f2c07bcaed226333266c5642290a3ae7dc9e4188e1ccd9eb80ba4d865"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-reconciliation/icv_media_gap.csv",
+      "sha256": "57a576777f6c5874a65b1aa12ccdbcd1e0d67aef729a47adb1c11a2a62e1819c",
+      "bytes": 13427,
+      "role": "Actual postPASS CSV derivative; draft SHA retained",
+      "original_input": "report-proposal/icv_media_gap.csv",
+      "original_input_sha256": "bf1fc9ed568310771394784efdbf2f19d7f54ce5013e761883152fa37f0dfedc"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source-reconciliation/icv_pending_evidence.csv",
+      "sha256": "35c08a534d7ca4ae8d8c1334a563640c48237e165cfd2c3dde5ed96a40291e33",
+      "bytes": 15319,
+      "role": "Actual postPASS CSV derivative; draft SHA retained",
+      "original_input": "report-proposal/icv_pending_evidence.csv",
+      "original_input_sha256": "35c08a534d7ca4ae8d8c1334a563640c48237e165cfd2c3dde5ed96a40291e33"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/source134-factual-evidence.json",
+      "sha256": "52d271cb7cf12f36432823cb762985d87185456fb26fdc00943a45d9d3c5176a",
+      "bytes": 1021625,
+      "role": "All134 source dispositions with current actual scoped fields/UUIDs"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/structural-validation.json",
+      "sha256": "ce0c8db14991331743f707234556cd7bf04590a24e6abfdb099f83ec48ed4cda",
+      "bytes": 1238,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "structural-validation.json",
+      "original_input_sha256": "ce0c8db14991331743f707234556cd7bf04590a24e6abfdb099f83ec48ed4cda"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/test_final_guards_offline.py",
+      "sha256": "1029130650ec89161eae41d53c8787dd2494d07b6997550c6052e58002372707",
+      "bytes": 27317,
+      "role": "Exact runtime/test; needs ignored inputs",
+      "original_input": "test_final_guards_offline.py",
+      "original_input_sha256": "1029130650ec89161eae41d53c8787dd2494d07b6997550c6052e58002372707"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/verification-helpers/aist-verify_public_result.py",
+      "sha256": "e66227790db54762f4e9aa57c6ca6745b9c60bf2a1c6f49f85fc53cb49d44e01",
+      "bytes": 52663,
+      "role": "Exact reviewed imported helper; not standalone replay"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/verifier-offline-guards.json",
+      "sha256": "92f5ed59bb8bd37480eba0f4013dbb7094b808c86c4cefd3bd0f1665f7733c34",
+      "bytes": 8447,
+      "role": "Scoped evidence metadata; local paths summarized",
+      "original_input": "verifier-offline-guards.json",
+      "original_input_sha256": "92f5ed59bb8bd37480eba0f4013dbb7094b808c86c4cefd3bd0f1665f7733c34"
+    },
+    {
+      "path": "docs/renovation-2026/evidence/ICV-MODELS-PILOT-20261128/verify_public_result.py",
+      "sha256": "4d2dc4307fdf33784ed9a6d8e4fa346e4e27aec77b66fa07f8238ec37dec6f0b",
+      "bytes": 16524,
+      "role": "Exact runtime/test; needs ignored inputs",
+      "original_input": "verify_public_result.py",
+      "original_input_sha256": "4d2dc4307fdf33784ed9a6d8e4fa346e4e27aec77b66fa07f8238ec37dec6f0b"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-28-ICV-MODELS-PRODUCTION-IMPORT.md",
+      "sha256": "4e43ed00d7b1b00fb77e837ab85a8bb3e68595930f074d1ea83a7112b07baefa",
+      "bytes": 4738,
+      "role": "Actual final production report"
+    }
+  ]
+}

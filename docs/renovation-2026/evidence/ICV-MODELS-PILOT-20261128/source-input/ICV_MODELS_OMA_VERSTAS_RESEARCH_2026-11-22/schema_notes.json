@@ -1,0 +1,15 @@
+{
+  "canonical_identity": "model brand + verified original factory article + physical miniature execution (body, role, colour, graphics) after manual review",
+  "candidate_id": "Only dataset-local ID, not OMA catalog UUID",
+  "research_status": [
+    "REVIEW",
+    "HOLD"
+  ],
+  "review_is_not_release_verified": true,
+  "raw_code": "Never overwrite raw Cyrillic, case, punctuation",
+  "ascii_search_hint": "Only loose lookup, not deduplication key",
+  "scope": "Finished die-cast/resin scale models 1:43 of USSR/Russia and related foreign-export variants; no policy changes",
+  "kit_parts_figures": "Always excluded from ready-made vehicle candidates",
+  "availability": "Retail inventory is NOT proof of production date or unique release",
+  "copyright": "Source links are for research; do not download, hotlink or reuse commercial photos without right to do so"
+}

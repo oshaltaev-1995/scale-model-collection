@@ -1,0 +1,21 @@
+﻿source_id,organisation,url,captured_access,research_date,independent_factory_box_proof,comment
+BECHET_1,Бечет,https://bechet.su/icv/,OPEN_FULL_PAGE,2026-11-22,NO,Public retail listing with product codes; not manufacturer box
+BECHET_2,Бечет,https://bechet.su/icv/?page=2,OPEN_SEARCH_SNIPPET,2026-11-22,NO,Public retail catalogue; indexed subset visible
+FORUM_VAZ,Форум DiP — ICV / ВАЗ,https://forum.dipmodels.com/viewforum.php?f=168,OPEN_FULL_PAGE,2026-11-22,NO,Forum topics grouped by model codes
+FORUM_ZAZ,Форум DiP — ICV / ЗАЗ,https://forum.dipmodels.com/viewforum.php?f=95,OPEN_FULL_PAGE,2026-11-22,NO,Forum topics grouped by model codes
+FORUM_GAZ21,Форум DiP — ICV / ГАЗ-21,https://forum.dipmodels.com/viewforum.php?f=130,OPEN_FULL_PAGE,2026-11-22,NO,Only first forum page; additional page not accessible
+FORUM_GAZ24,Форум DiP — ICV / ГАЗ-24,https://forum.dipmodels.com/viewforum.php?f=132,OPEN_FULL_PAGE,2026-11-22,NO,Only first of 3 pages; additional pages not accessible
+FORUM_GAZ22_SNIPPETS,Форум DiP — ICV / ГАЗ-22,https://forum.dipmodels.com/viewforum.php?f=131,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Opened forum page not accessible; indexed snippets only
+FORUM_GAZ2402_SNIPPETS,Форум DiP — ICV / ГАЗ-2402,https://forum.dipmodels.com/viewforum.php?f=149,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Opened forum page not accessible; indexed snippets only
+FORUM_GAZ31_SNIPPETS,Форум DiP — ICV / ГАЗ-31,https://forum.dipmodels.com/viewforum.php?f=133,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Opened forum page not accessible; indexed snippets only
+MODEL_CAR,Model-Car,https://model-car.ru/catalog/builders/icv/,OPEN_FULL_PAGE,2026-11-22,NO,Manufacturer brand listing first page; some data from indexed page snippet
+SCALECAR,ScaleCar,https://scalecar.ru/brands/icv/1%3A43/,ITEM_SEARCH_RESULTS,2026-11-22,NO,All item URLs in observation rows
+SCALEBAY_SNIPPET,ScaleBay,https://scalebay.ru/catalog?categoryId=3677&manufacturer=ICV,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Auction public listing; seller descriptions not proof of factory article
+MCH_ACCESSORIES,ModelCarsHeritage,https://www.modelcarsheritage.ru/model/icv.php,OPEN_FULL_PAGE,2026-11-22,NO,"Only accessories, packaging and collector guide, no full model catalogue"
+MODEL_CAR_ACCESSORIES,Model-Car,https://model-car.ru/catalog/builders/icv/,OPEN_FULL_PAGE,2026-11-22,NO,Parts/transkits listed
+BECHET_VIP,Бечет,https://bechet.su/icv/?page=2,SEARCH_SNIPPET_ONLY,2026-11-22,NO,VIP43 branded product shown in ICV category
+EDITORIAL_ULTRA,Грузовик Пресс,https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/,OPEN_SEARCH_SNIPPET,2026-11-22,NO,Ultra Models is distinct NAП-associated brand
+EDITORIAL_ICV,Model-Car,https://model-car.ru/catalog/builders/icv/,OPEN_FULL_PAGE,2026-11-22,NO,ICV early conversions then independent productions
+BECHET_DETAILS,Бечет — индексированный выпуск ICV274A,https://bechet.su/icv/,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Only search-indexed information; original product URL and edition data not verified
+SCALEFORUM_COLLECTOR,ScaleForum — коллекционерский перечень,https://www.scaleforum.ru/showthread.php?page=2&t=27873,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Collector notes for released models; check factory box
+MESHOK_COLLECTOR,Мешок — исторические аукционы,https://meshok.net/listing?related=ICV+24,SEARCH_SNIPPET_ONLY,2026-11-22,NO,Seller descriptions; no factory provenance

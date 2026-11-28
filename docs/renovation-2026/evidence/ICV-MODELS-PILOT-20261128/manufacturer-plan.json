@@ -1,0 +1,13 @@
+{
+  "name": "ICV Models",
+  "display_name_ru": "ICV Models",
+  "display_name_en": "ICV Models",
+  "description_ru": "Торговая марка коллекционных моделей автомобилей ICV Models. В этом разделе представлены подтверждённые готовые модели и их исполнения.",
+  "description_en": "ICV Models is a brand of collectible vehicle models. This section contains verified finished models and their variants.",
+  "official_website_url": null,
+  "is_catalogue_placeholder": false,
+  "display_order": 210,
+  "editorial_state": "published",
+  "series_created": 0,
+  "actual_manufacturer_id": "b3660f79-39ec-4bbd-b450-deddb777ac65"
+}

@@ -1,0 +1,2302 @@
+{
+  "contract": {
+    "schema": "ELECON_IMAGE_ONLY_ROOT_WORK_CONTRACT_V1",
+    "at_utc": "2026-11-29T14:31:14.365906+00:00",
+    "status": "ROOT_AUTHORIZED_GROUPING_AND_FACT_REVIEW",
+    "production_origin": "https://omaverstas.com",
+    "baseline": {
+      "path": "<REPO>/work/elecon-images-20261129/prepublication-public-baseline-actual.json",
+      "sha256": "cf65a1184c24515a17edb5e20c9efe6cd75c415079bf13aadd2d8e805a89c3d4"
+    },
+    "core_scope": {
+      "path": "<REPO>/work/elecon-images-20261129/root-core-scope.json",
+      "sha256": "feffa25c05d2c00fc55f5fd3380f65b4c2cba4d61dcde6959619cfa2b5f1f5ef"
+    },
+    "core_detail_baseline": {
+      "path": "<REPO>/work/elecon-images-20261129/core-detail-baseline-actual.json",
+      "sha256": "62abdbce1af7c4fceacd8aa25cba8dcc18d97cee9a995be7f80e47edb0827da3"
+    },
+    "site_items_before": 4045,
+    "site_primary_images_before": 1708,
+    "core_count": 62,
+    "core_gaps_before": 57,
+    "protected_core_count": 5,
+    "production_method": "ordinary authenticated Owner UI only",
+    "production_writer": "ROOT only",
+    "anonymous_public_GET_only_via_CLI": true,
+    "card_field_edits": 0,
+    "existing_image_replacements": 0,
+    "new_card_creations": 0,
+    "merges": 0,
+    "deletions": 0,
+    "deployments": 0,
+    "selection_reason": "User explicitly requested entire existing published Elecon/AREK catalogue for image generation and publication.",
+    "grouping_rule": "Provisional prototype groups are assembled across the whole 4045-card site before new generation. Every positive target requires ROOT factual-body adoption; ordinary paint may differ; cabin/front generation, glazing, doors, body equipment and complete roadtrain identity remain checked. Existing images protected.",
+    "factory": {
+      "tool": "builtin image_gen only",
+      "native_format": "PNG",
+      "native_canvas": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "visual_standard": "catalogue-illustration-visual-standard-v2",
+      "standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "background": "#F3EAD8",
+      "camera": "driver-side front three-quarter, nose left, rear right, near headlamp height",
+      "initial_conditioning_images": 0,
+      "foreign_conditioning_images": 0,
+      "correction_conditioning": "one previous own same-group native only",
+      "external_pixel_transforms": 0,
+      "generation_gate": "Exact argument file and SHA plus factual target scope, precall seal, ROOT GO for each actual call; no automatic further attempts.",
+      "native_adoption_gate": "ROOT FULL visual factual/style review plus technical inspection; framing advisory retains true vehicle proportions."
+    },
+    "style_calibration": {
+      "path": "<REPO>/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+      "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+      "ROOT_FULL_viewed": true,
+      "role": "STYLE_ONLY_NOT_PIXEL_CONDITIONING_NOT_SUBJECT_FACT_REFERENCE"
+    },
+    "publication_gate": "Only ROOT-adopted native bytes for exact positive targets, baseline-empty only; Owner terminal media UUID and original SHA/fingerprints actually read after publication.",
+    "verification_gate": "Final anonymous RUEN all-site census/reference preservation plus target detail/gallery WebP bodies; detail aliases captured separately before mutation. No atomic database snapshot claim.",
+    "historical_scope": "Only62 actually published corecards, preserving5 existing primary images. Historical HOLD/manufacturer-completeness research is not a new-card/import task.",
+    "actual_call_rule": "One exact ROOT GO row grants one actual built-in call only; worker proposal or prior historical unconsumed GO is not authority for this task."
+  },
+  "final_plan": {
+    "schema": "ELECON_FINAL_ROOT_POSITIVE_TARGET_PLAN_V1",
+    "status": "ROOT_POSITIVE_TARGETS_FROZEN",
+    "at_utc": "2026-11-29T17:44:56.798339+00:00",
+    "baseline": {
+      "path": "<REPO>/work/elecon-images-20261129/prepublication-public-baseline-actual.json",
+      "sha256": "cf65a1184c24515a17edb5e20c9efe6cd75c415079bf13aadd2d8e805a89c3d4"
+    },
+    "root_work_contract_sha256": "8b212f619a4309c0ba461c6ff189dbadb1e3d20c8fe270427cb270cfa7dbcbdb",
+    "frozen_ledger": {
+      "path": "<REPO>/work/elecon-images-20261129/production-mutation-ledger-at-final-verification.json",
+      "sha256": "9410810ecc8bb830cac328999fef2ad6d0961e7d8f07426010e49bf67e90f660"
+    },
+    "core_UUIDs": [
+      "064cf32f-20c3-4614-b8d5-18e35e786275",
+      "07347cae-400a-4c91-aafd-f3c7f4cd574a",
+      "09948ae9-01ef-460c-b8fa-be5d14143cc6",
+      "0aa18287-5b12-4d86-8b92-8a2255bed2e0",
+      "0caf608d-ee6d-4d2a-9cfc-5121d0d21308",
+      "14181238-9b3a-470b-8c81-30a6158bffca",
+      "19c39787-63a0-4275-b565-e6964486b3e2",
+      "1a046871-758b-4ee6-98ed-a6e15648e040",
+      "1c0316b9-fac3-4cf5-939c-198446bbc74b",
+      "1c8bbf99-5679-42d1-9173-065881065246",
+      "2b20db51-91c8-4f11-97dd-0eddb3fc2d7b",
+      "2d9c5d73-11c5-4543-a8ae-cd36bc26f6ca",
+      "2e151b3f-2e41-4af9-afcb-3f1d49e0667b",
+      "31b9998d-e1dc-455b-b894-52195fe5aa11",
+      "35b88e2e-5f95-4869-84b9-67bf9101f569",
+      "3ab33f46-5300-46c5-8d47-e715df8d772d",
+      "3ad855c9-aab1-4101-b86a-00f8055a17f0",
+      "3b87627d-94e0-482c-b89e-b2eb1ed18a5d",
+      "4085811a-9925-49ce-ba39-eb81a25730c6",
+      "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "4dd2f854-cf28-44c0-b345-5417b17120c9",
+      "53b26b33-1e59-4710-b27c-c01735ab03e6",
+      "57f11d03-bc1c-43e1-af88-60729ca1a051",
+      "5ec0a8bf-9549-4ce5-8c89-2a42f3b0f76a",
+      "62126343-8b1f-458a-bd2e-fb631738ac93",
+      "62b3e8ad-2ed2-4f9e-8f70-457605d0ceef",
+      "667d836c-2f59-4e3a-8d2f-209756d580c7",
+      "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "78063981-fad8-45d9-a610-5fe1746609d0",
+      "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+      "85e4c050-5366-409f-9016-5b3b670292a1",
+      "877e5d6a-a737-4199-9a73-8ec84baabb47",
+      "882bbeec-c7e8-447e-8ac9-13ee0918291a",
+      "94187b43-e697-477f-9cee-ce3e8c8649e4",
+      "948dd72d-c4ea-4847-9eec-a0066a6f32ca",
+      "9d40931f-35fa-4e41-8ed4-4d77b056421c",
+      "a36a52a3-b318-49d6-a797-87dabda93345",
+      "add56337-3092-4c50-9a95-980b2fb800f7",
+      "b68c9bd4-fce8-4f4a-9458-3d0f64b44e43",
+      "c04cf248-6710-47ce-8bcc-1fbe4fc151cf",
+      "c1d49e96-e4f8-4c34-939b-582e4ea2b6de",
+      "c9f15c14-7e90-4f56-a95a-ca58f4067005",
+      "ca71fd16-0442-4018-88e3-17b76ff9e8be",
+      "cd9d8255-d801-4501-92b5-e3875b82b103",
+      "d17e1303-b71f-46bb-8968-89423cf60cae",
+      "d1f0c174-fbbe-4c7b-8658-cccbc8fed2b4",
+      "d2db14b9-a66b-4f6d-a749-2e4fe336debe",
+      "d6c1b0e8-7d03-4855-aac3-8773dd353463",
+      "dae7630f-529e-4409-bd83-2a0236e767e0",
+      "e1d43493-44cf-49cf-ba52-16c5ae0a1352",
+      "e22e2f2e-cff3-4bb2-acca-885f1c020575",
+      "e26f1ca8-c50e-458b-8c4d-fb11e33f8990",
+      "e327dd9a-2c0f-4b99-af44-c7db0a612b50",
+      "e3a92c3b-ec8b-40c2-b018-0f8854e31d87",
+      "e612b8ff-89d9-46d3-8531-5623f0c292c5",
+      "e7cbbaa3-19f6-4670-a72c-5b0545799242",
+      "ec01f781-1a57-47a6-8096-941122e6a496",
+      "eeabc79e-aec0-4103-adaa-78fa7730cb52",
+      "eed3f9b7-4014-41fe-9729-176562d9fb4b",
+      "f39c823d-36a9-47e4-abe0-915b14cbf3eb",
+      "fa55d83c-2630-466e-956d-73ae1ccbcb78",
+      "fab262cd-eaa2-4eed-b51c-d1237e95660e"
+    ],
+    "protected_core_UUIDs": [
+      "1a046871-758b-4ee6-98ed-a6e15648e040",
+      "4085811a-9925-49ce-ba39-eb81a25730c6",
+      "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "877e5d6a-a737-4199-9a73-8ec84baabb47"
+    ],
+    "positive_target_ids": [
+      "064cf32f-20c3-4614-b8d5-18e35e786275",
+      "07347cae-400a-4c91-aafd-f3c7f4cd574a",
+      "09948ae9-01ef-460c-b8fa-be5d14143cc6",
+      "0aa18287-5b12-4d86-8b92-8a2255bed2e0",
+      "0caf608d-ee6d-4d2a-9cfc-5121d0d21308",
+      "14181238-9b3a-470b-8c81-30a6158bffca",
+      "14cee651-0bbe-4188-81aa-104edc8ba474",
+      "19c39787-63a0-4275-b565-e6964486b3e2",
+      "1c0316b9-fac3-4cf5-939c-198446bbc74b",
+      "1c8bbf99-5679-42d1-9173-065881065246",
+      "29d1b892-b07c-41db-88aa-bbe43aad83e1",
+      "2b20db51-91c8-4f11-97dd-0eddb3fc2d7b",
+      "2d9c5d73-11c5-4543-a8ae-cd36bc26f6ca",
+      "2e151b3f-2e41-4af9-afcb-3f1d49e0667b",
+      "31b9998d-e1dc-455b-b894-52195fe5aa11",
+      "357c155d-c909-409c-9348-d5bc25500f51",
+      "35b88e2e-5f95-4869-84b9-67bf9101f569",
+      "3ab33f46-5300-46c5-8d47-e715df8d772d",
+      "3ad855c9-aab1-4101-b86a-00f8055a17f0",
+      "3b87627d-94e0-482c-b89e-b2eb1ed18a5d",
+      "3d43d55e-4cc1-46a1-8b26-74072f928107",
+      "4dd2f854-cf28-44c0-b345-5417b17120c9",
+      "52ae38c5-31ee-4025-b42f-14368a2d259a",
+      "53b26b33-1e59-4710-b27c-c01735ab03e6",
+      "57f11d03-bc1c-43e1-af88-60729ca1a051",
+      "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "5ec0a8bf-9549-4ce5-8c89-2a42f3b0f76a",
+      "62126343-8b1f-458a-bd2e-fb631738ac93",
+      "62b3e8ad-2ed2-4f9e-8f70-457605d0ceef",
+      "62eefa81-b025-465a-921a-0732c8ce0939",
+      "667d836c-2f59-4e3a-8d2f-209756d580c7",
+      "77994bfc-967a-4d6e-a529-bbf34e441654",
+      "78063981-fad8-45d9-a610-5fe1746609d0",
+      "7c81c659-5cab-4ac2-98e7-5410792c4bec",
+      "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+      "81f4fd9c-0689-43f1-badf-11758d136769",
+      "85e4c050-5366-409f-9016-5b3b670292a1",
+      "882bbeec-c7e8-447e-8ac9-13ee0918291a",
+      "94187b43-e697-477f-9cee-ce3e8c8649e4",
+      "948dd72d-c4ea-4847-9eec-a0066a6f32ca",
+      "9d40931f-35fa-4e41-8ed4-4d77b056421c",
+      "9fe7b4b6-28d3-4374-9704-7768e50a482c",
+      "a36a52a3-b318-49d6-a797-87dabda93345",
+      "add56337-3092-4c50-9a95-980b2fb800f7",
+      "b14c1fed-39a8-46a1-b440-82096a31c1c0",
+      "b26ccd8b-fade-471e-acfe-bdf9cc197a11",
+      "b68c9bd4-fce8-4f4a-9458-3d0f64b44e43",
+      "b925ad75-3cce-48f4-a814-971728502e35",
+      "c04cf248-6710-47ce-8bcc-1fbe4fc151cf",
+      "c1d49e96-e4f8-4c34-939b-582e4ea2b6de",
+      "c9f15c14-7e90-4f56-a95a-ca58f4067005",
+      "ca71fd16-0442-4018-88e3-17b76ff9e8be",
+      "cd9d8255-d801-4501-92b5-e3875b82b103",
+      "d17e1303-b71f-46bb-8968-89423cf60cae",
+      "d1f0c174-fbbe-4c7b-8658-cccbc8fed2b4",
+      "d2db14b9-a66b-4f6d-a749-2e4fe336debe",
+      "d500250d-8a1e-4902-978f-1473540b1e3c",
+      "d6c1b0e8-7d03-4855-aac3-8773dd353463",
+      "dae7630f-529e-4409-bd83-2a0236e767e0",
+      "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+      "e163755d-fbd4-469f-ad56-3af3e4a6b0ad",
+      "e1d43493-44cf-49cf-ba52-16c5ae0a1352",
+      "e22e2f2e-cff3-4bb2-acca-885f1c020575",
+      "e26f1ca8-c50e-458b-8c4d-fb11e33f8990",
+      "e327dd9a-2c0f-4b99-af44-c7db0a612b50",
+      "e3a92c3b-ec8b-40c2-b018-0f8854e31d87",
+      "e612b8ff-89d9-46d3-8531-5623f0c292c5",
+      "e7cbbaa3-19f6-4670-a72c-5b0545799242",
+      "ec01f781-1a57-47a6-8096-941122e6a496",
+      "eeabc79e-aec0-4103-adaa-78fa7730cb52",
+      "eed3f9b7-4014-41fe-9729-176562d9fb4b",
+      "f1cbb168-994b-4663-86e9-689ff2bedec9",
+      "f39c823d-36a9-47e4-abe0-915b14cbf3eb",
+      "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "fa55d83c-2630-466e-956d-73ae1ccbcb78",
+      "fab262cd-eaa2-4eed-b51c-d1237e95660e"
+    ],
+    "groups": [
+      {
+        "group_id": "ELECON-AMOF15-TANKER",
+        "kind": "new_generation",
+        "target_ids": [
+          "cd9d8255-d801-4501-92b5-e3875b82b103"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-amof15-tanker-v3.json",
+          "sha256": "86ee791c19c3191e7074a11bb21314acb8e986aa5b71865ffe172ea7133434e8"
+        }
+      },
+      {
+        "group_id": "ELECON-AMOF15-VAN",
+        "kind": "new_generation",
+        "target_ids": [
+          "81bb5e3a-c64b-409d-83c0-d9ee0d504926"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-amof15-van-v3.json",
+          "sha256": "ed14ebbc17e19f5be382c9f8fcf5a99cac06e4759da1025ee95d92a26376b640"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-43101-028-5350-CANVAS-VISIBLE",
+        "kind": "new_generation",
+        "target_ids": [
+          "064cf32f-20c3-4614-b8d5-18e35e786275",
+          "e7cbbaa3-19f6-4670-a72c-5b0545799242"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-43101-028-5350-canvas-visible-v2.json",
+          "sha256": "92f9bb5585fed706d710d4285dc4e23278f06c6c765947aee5b6d5e25d27bc9e"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-4326-4350-CANVAS-VISIBLE",
+        "kind": "new_generation",
+        "target_ids": [
+          "a36a52a3-b318-49d6-a797-87dabda93345",
+          "eeabc79e-aec0-4103-adaa-78fa7730cb52"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-4326-4350-canvas-visible-v2.json",
+          "sha256": "e50cbe69d8e86db1f15e14a3bf2bb6157e92b3d0d3249d69e0504aba76ccd784"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-CONTAINER-SEMITRAILER",
+        "kind": "new_generation",
+        "target_ids": [
+          "c04cf248-6710-47ce-8bcc-1fbe4fc151cf"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-CONTAINER-SEMITRAILER-v2.json",
+          "sha256": "f903a3e970f98b36c802f440c8caabb70bd3be06bc7a95e3aa2f3641b9fd34d4"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4310-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "b26ccd8b-fade-471e-acfe-bdf9cc197a11",
+          "ca71fd16-0442-4018-88e3-17b76ff9e8be"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz4310-canvas-v2.json",
+          "sha256": "db750acf02779fd34eccfb30b62274b8fcae92312644a0109120cc2360cd68f4"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-kamaz4310-canvas-ssm1450-v1.json",
+          "sha256": "23b02baf34a3841992e6d72ca42729a8f7aefe7f8a307dc9baac5b32d089d1b1"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4310-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "d6c1b0e8-7d03-4855-aac3-8773dd353463"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz4310-flatbed-v2.json",
+          "sha256": "1a4ce44347f7fd94c039a37b6c924a9a2d6fb7fdb6b87f0e820de9ad7d421b7f"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4310-KUNG",
+        "kind": "new_generation",
+        "target_ids": [
+          "e26f1ca8-c50e-458b-8c4d-fb11e33f8990"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz4310-kung-v2.json",
+          "sha256": "2c3f1945de617a4e7a213f6b88d76ee7c2f0b2f9ea6ca31c89e6294baeb21ede"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4310-KUNG-CAB-GUARD",
+        "kind": "new_generation",
+        "target_ids": [
+          "948dd72d-c4ea-4847-9eec-a0066a6f32ca"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ4310-KUNG-CAB-GUARD-v2.json",
+          "sha256": "3842d7cfc8d9ebe72695b7a1cd6b099e3ef9c0db1cf824a56de433f01541163a"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4310-RALLY-BOX",
+        "kind": "new_generation",
+        "target_ids": [
+          "57f11d03-bc1c-43e1-af88-60729ca1a051"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ4310-RALLY-BOX-v3.json",
+          "sha256": "b9b037f59393c5da6ca4a3bf5c334563ccc11b84c23fff2be673af05c9f609f7"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ43101-010-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "5ec0a8bf-9549-4ce5-8c89-2a42f3b0f76a"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz43101-010-canvas-v2.json",
+          "sha256": "8643f13a0ef31205b9c11832ed4666fde4838307e4862e7e0fc8a5c475d339ad"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ43105-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "07347cae-400a-4c91-aafd-f3c7f4cd574a"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz43105-canvas-v2.json",
+          "sha256": "3a33b4f104272baf4676582632b6cbf184b86ca47d7d9542508ebec8b9c9b99b"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ43105-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "667d836c-2f59-4e3a-8d2f-209756d580c7"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz43105-flatbed-v2.json",
+          "sha256": "27637f10cd15b1e782fd2497db53bdb15a69e491d0c2768c706b4344babcefd7"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4326-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "9d40931f-35fa-4e41-8ed4-4d77b056421c"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz4326-flatbed-v2.json",
+          "sha256": "93d5ec0930ccafbc8da6ddfa4995fbc6680ccbd816681aa179ed5274df4ea66e"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4911-RALLY",
+        "kind": "new_generation",
+        "target_ids": [
+          "c1d49e96-e4f8-4c34-939b-582e4ea2b6de"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ4911-RALLY-v2.json",
+          "sha256": "32b32d7bf5662c622a3f29a2271bf762c0b025be8d5d0c38c49e354b446e5165"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-KAMAZ4911-RALLY-v1.json",
+          "sha256": "5328781e4c86a1aeb65741588a6dcf38513df8dcc25d31cd981239d315c777e3"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ4925-RALLY",
+        "kind": "new_generation",
+        "target_ids": [
+          "0caf608d-ee6d-4d2a-9cfc-5121d0d21308"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ4925-RALLY-v2.json",
+          "sha256": "af9a4fa5af917d1d14a7b0c2ce8f920221c5930fc9ee0640468969b90521adf9"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-KAMAZ4925-RALLY-v1.json",
+          "sha256": "1aaf45e3f92f5351822c3e37f43128b7859f3fa9eea08baeb2dc4e9806535c5c"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5320-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "d2db14b9-a66b-4f6d-a749-2e4fe336debe"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-kamaz5320-canvas-v3.json",
+          "sha256": "55c899b3b170dc2836632baa1c30d01d656cfc447a716fd096b7868ac5ed51d2"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53205-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "fa55d83c-2630-466e-956d-73ae1ccbcb78"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz53205-canvas-v3.json",
+          "sha256": "c923cbb1533c7636b1e69189df5b7f8b671227084ec1f952bdefb8432ef5bf5a"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53212-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "3b87627d-94e0-482c-b89e-b2eb1ed18a5d",
+          "3d43d55e-4cc1-46a1-8b26-74072f928107"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz53212-canvas-v3.json",
+          "sha256": "0c9d2c0aebd892c5bb3f6d60778c638e08123f4d1d8cbcf0a1a8b922fc048af4"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-kamaz53212-canvas-ssm1279-v1.json",
+          "sha256": "6eba16da57e9d72107443a83f0ef79ab51f540f6e568d637e8b02f184fd720de"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53212-CHASSIS",
+        "kind": "new_generation",
+        "target_ids": [
+          "fab262cd-eaa2-4eed-b51c-d1237e95660e"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ53212-CHASSIS-v3.json",
+          "sha256": "b6b63e2b88edfe64a0ec2254e79eb75aba928b0f8ba6e6bd04915123f001e9e7"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53212-FLATBED-REUSE",
+        "kind": "existing_registered_original",
+        "target_ids": [
+          "3ad855c9-aab1-4101-b86a-00f8055a17f0",
+          "b14c1fed-39a8-46a1-b440-82096a31c1c0"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-kamaz53212-flatbed-unchanged-reuse-v1.json",
+          "sha256": "a56d6f6782fbbf4c5fe2dee2180cba6de778800dbe3f2bed8404fab98dfdb254"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-native24-ssm1280-v1.json",
+          "sha256": "6397f0e8311dde5f3ad99b8bc53bf773fcb250fa8973fc74bcb1d514ca0dd2d9"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53212-MILK-TANKER",
+        "kind": "new_generation",
+        "target_ids": [
+          "1c8bbf99-5679-42d1-9173-065881065246"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-kamaz53212-milk-v2.json",
+          "sha256": "5025f9e3ee54cde7a29afaecc1900659b7c79a5cb46798c1aef60f15ca16254a"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ53213-AP5",
+        "kind": "new_generation",
+        "target_ids": [
+          "e327dd9a-2c0f-4b99-af44-c7db0a612b50"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ53213-AP5-v2.json",
+          "sha256": "907cedd96200c6b2d5c8a2932371e2f8a2ba6931acb33d4eda129d4a26232b2d"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5325-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "ec01f781-1a57-47a6-8096-941122e6a496"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz5325-canvas-v2.json",
+          "sha256": "e7659f75bc9a03b523878ea2b1b994e7aed1e6f31bb41bae212a71e9a3358582"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5325-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "e3a92c3b-ec8b-40c2-b018-0f8854e31d87"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-kamaz5325-open-v3.json",
+          "sha256": "06155bfdf19fcc3afe11c95f3a55abb33acd62801ffe401641eb6b6abe7f45fc"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5325-MILK-TANKER",
+        "kind": "new_generation",
+        "target_ids": [
+          "35b88e2e-5f95-4869-84b9-67bf9101f569"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz5325-milk-tanker-v2.json",
+          "sha256": "24bb2f91c131167421d2cf1116daa25add694a801344e27662f04b34b261c0b9"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5350-GRAD",
+        "kind": "new_generation",
+        "target_ids": [
+          "1c0316b9-fac3-4cf5-939c-198446bbc74b"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ5350-GRAD-v3.json",
+          "sha256": "8631ff18fedab468b832853d4b16f139a64cf5429370c40f7359f32dad22ecd3"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-KAMAZ5350-GRAD-v1.json",
+          "sha256": "9b2c899ded483967b98749db1cf654a1259ba977561d91525e6272c7bcb045d1"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5410-ROADTRAIN-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "d1f0c174-fbbe-4c7b-8658-cccbc8fed2b4"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ5410-ROADTRAIN-CANVAS-v3.json",
+          "sha256": "9f59d5af4e921287c14659fc83c7e6048b4ebee76ec2a7ddc9ddee460de7ee6e"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5410-ROADTRAIN-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "d17e1303-b71f-46bb-8968-89423cf60cae"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ5410-ROADTRAIN-FLATBED-v3.json",
+          "sha256": "1b09ae8578e0566e3ce560c8e06882479f8e01d1e196c42a054f32b78f5f7e80"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ5410-TRACTOR",
+        "kind": "new_generation",
+        "target_ids": [
+          "e612b8ff-89d9-46d3-8531-5623f0c292c5"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz5410-tractor-v2.json",
+          "sha256": "6e91b86a9dbce2a593861e8176bb554173658a575bf9d0ccf493e8c07de6fdf3"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ54112-ROADTRAIN-CONTAINER",
+        "kind": "new_generation",
+        "target_ids": [
+          "85e4c050-5366-409f-9016-5b3b670292a1"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ54112-ROADTRAIN-CONTAINER-v3.json",
+          "sha256": "6e6d4f1a278d6e7cbe7a05e3bc5f1033683ef20bec8872ee41d7602872e33379"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ55102-AGRICULTURAL-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "add56337-3092-4c50-9a95-980b2fb800f7"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ55102-AGRICULTURAL-DUMP-v3.json",
+          "sha256": "165bcef9e28385d4b7a5fe0eecf271c5cb1c8530da1df78e70dde3f8f3faad51"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-KAMAZ55102-AGRICULTURAL-DUMP-v1.json",
+          "sha256": "945063549e37f07546b209155094f759cf45261a2364901f397af48c7069d4a3"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ55105-AGRICULTURAL-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "62b3e8ad-2ed2-4f9e-8f70-457605d0ceef"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ55105-AGRICULTURAL-DUMP-v3.json",
+          "sha256": "7e0db0bc95f8857da9ceffe4e213e060ca24e269c1cc3309d4881d3cd5ffc312"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-KAMAZ55105-AGRICULTURAL-DUMP-v1.json",
+          "sha256": "3ea279a75f7224d9fbef7aa860239bef05e8ef97137569ef5bf262b7a8eb17e6"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "62126343-8b1f-458a-bd2e-fb631738ac93"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-KAMAZ55111-01-DOUBLE-SPARE-DUMP-v2.json",
+          "sha256": "f399b46a4a2200f09c1ef81b391c3ecad4d7f68550b86f5f3ceb15b1113d3f55"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ55111-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "c9f15c14-7e90-4f56-a95a-ca58f4067005"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz55111-dump-v2.json",
+          "sha256": "584209a2bb01ed29ff42fe7968152887ac595c80d7e390facc0f7a6a3e485dbb"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-KAMAZ55111-HIGH-CAB-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "53b26b33-1e59-4710-b27c-c01735ab03e6"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-img-kamaz55111-high-cab-dump-v2.json",
+          "sha256": "271ab6d588116707934f86705706ee0016b1af725af09145343746e35072b8e0"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ODAZ9370-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "eed3f9b7-4014-41fe-9729-176562d9fb4b"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-ODAZ9370-CANVAS-v2.json",
+          "sha256": "77faf15b45fff4bcd7d50b07aa1d680c3cec74940268a6f4aef3ff76ead61370"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ODAZ9370-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "f39c823d-36a9-47e4-abe0-915b14cbf3eb"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-ODAZ9370-FLATBED-v2.json",
+          "sha256": "8799661d88b3fb9efc156c2ac34a1a87df8054ba28b354af9113d46538dad4cf"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL4320-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "2d9c5d73-11c5-4543-a8ae-cd36bc26f6ca",
+          "52ae38c5-31ee-4025-b42f-14368a2d259a",
+          "f81ca1a9-4074-44c9-a0be-2f7fa81652e9"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL4320-CANVAS-v2.json",
+          "sha256": "6dd7e895438091fa3727e89b745743c267ecac59fd8cf878d1fdcdc60034ec3a"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-ural4320-canvas-two-outside-v1.json",
+          "sha256": "15ae83eaaf6844e6051485ec76465ea7b85956eacd708e3602c28175c448649b"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL4320-GRAD",
+        "kind": "new_generation",
+        "target_ids": [
+          "dae7630f-529e-4409-bd83-2a0236e767e0"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL4320-GRAD-v3.json",
+          "sha256": "668f8ffefb68f25fe382db192ce7af3b4eb971c0b23b7760a8d740ec96df65f8"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL4320-KUNG",
+        "kind": "new_generation",
+        "target_ids": [
+          "b68c9bd4-fce8-4f4a-9458-3d0f64b44e43"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL4320-KUNG-v2.json",
+          "sha256": "14dc7b27e2ebd0a289d4a041c3a987ecf02c085059235a97cfb4b5aed74afe28"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-URAL4320-KUNG-v1.json",
+          "sha256": "11112c56ff6557cb40c15ecf6c64a7f52e26804082fb03c180e768d90b33d5f6"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL43206-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "2e151b3f-2e41-4af9-afcb-3f1d49e0667b"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL43206-CANVAS-v2.json",
+          "sha256": "da1a90f7a4d0df18891ccc06ddbb774aeb755734b058ca05da99920353ba1b36"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL43206-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "2b20db51-91c8-4f11-97dd-0eddb3fc2d7b"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL43206-FLATBED-v3.json",
+          "sha256": "dcd6834903c7745a9755d4ab4b8f3f70dbc2bd5493d5e299795302019729c742"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL44202-CHASSIS",
+        "kind": "new_generation",
+        "target_ids": [
+          "882bbeec-c7e8-447e-8ac9-13ee0918291a"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL44202-CHASSIS-v3.json",
+          "sha256": "e26603b4191b0e02f75acb32a477bb8301a466b98bda96543c18c60ad5a909cd"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-CANVAS",
+        "kind": "new_generation",
+        "target_ids": [
+          "14181238-9b3a-470b-8c81-30a6158bffca"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL44202-ROADTRAIN-CANVAS-v3.json",
+          "sha256": "057d15cca9a8e803171031582320e1916546c0cf0771a4f76fa9f03eef894780"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-CONTAINER",
+        "kind": "new_generation",
+        "target_ids": [
+          "09948ae9-01ef-460c-b8fa-be5d14143cc6"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL44202-ROADTRAIN-CONTAINER-v3.json",
+          "sha256": "b628eca58a35f9c821ee73c20d68b802a58558ee3f8b792b7ec34c3b368cb2a0"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "94187b43-e697-477f-9cee-ce3e8c8649e4"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL44202-ROADTRAIN-FLATBED-v3.json",
+          "sha256": "7d3172ceb263be6b6334484c7853f8c9439fdba18fdf0a334782657a3f480c03"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL44202-TRACTOR",
+        "kind": "new_generation",
+        "target_ids": [
+          "357c155d-c909-409c-9348-d5bc25500f51",
+          "e1d43493-44cf-49cf-ba52-16c5ae0a1352"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL44202-TRACTOR-v3.json",
+          "sha256": "96670ac28fdb6f9c55675654132487ff5f702ffa9d536894d4defc1be3e8d14f"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-ural44202-tractor-one-outside-v1.json",
+          "sha256": "6b62ae3befa0823040fae85d36a48d62c6f525d908fc96f005957cec4b16305d"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL5557-AGRICULTURAL-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "78063981-fad8-45d9-a610-5fe1746609d0"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL5557-AGRICULTURAL-DUMP-v2.json",
+          "sha256": "57bb847b39e866bd637e83bc64751d9fb80970a0483977b4decd5b3fa97bf775"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-URAL55571-DUMP",
+        "kind": "new_generation",
+        "target_ids": [
+          "4dd2f854-cf28-44c0-b345-5417b17120c9"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-URAL55571-DUMP-v2.json",
+          "sha256": "d4fdaccba6e39c6d0e4bb6303cbfae303f3a136b5a33b799209160aa11cfaa0c"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ZIL131-CANVAS-REUSE",
+        "kind": "existing_registered_original",
+        "target_ids": [
+          "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+          "77994bfc-967a-4d6e-a529-bbf34e441654"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-zil131-covered-unchanged-outside-reuse-v1.json",
+          "sha256": "f0701b7645c5c9a5e9d67be06710f47ebe5a472921ea181e24c2606f99113afb"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-IMG-ZIL131-CANVAS-REUSE-v1.json",
+          "sha256": "331feb041e4d305994a1a6327ef7850d508d24daf73830bee9e3cb833fda54b8"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ZIL131-FIRE",
+        "kind": "new_generation",
+        "target_ids": [
+          "14cee651-0bbe-4188-81aa-104edc8ba474",
+          "19c39787-63a0-4275-b565-e6964486b3e2",
+          "62eefa81-b025-465a-921a-0732c8ce0939",
+          "81f4fd9c-0689-43f1-badf-11758d136769",
+          "9fe7b4b6-28d3-4374-9704-7768e50a482c",
+          "b925ad75-3cce-48f4-a814-971728502e35",
+          "d500250d-8a1e-4902-978f-1473540b1e3c",
+          "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+          "f1cbb168-994b-4663-86e9-689ff2bedec9"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-ZIL131-FIRE-v3.json",
+          "sha256": "b0e92c7b5ba7d35b553990eed914ca41509b4059623b248a23dd8a5c2b10ba15"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-zil131-crew-fire-eight-outside-v1.json",
+          "sha256": "076eca496ce21c8ee761beb91d1073a4f90086606faa02cc8866d9501224ca6a"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ZIL131-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "29d1b892-b07c-41db-88aa-bbe43aad83e1",
+          "3ab33f46-5300-46c5-8d47-e715df8d772d",
+          "7c81c659-5cab-4ac2-98e7-5410792c4bec",
+          "e163755d-fbd4-469f-ad56-3af3e4a6b0ad"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-ZIL131-FLATBED-v2.json",
+          "sha256": "f604c45cf133a51abfd2ec0c688d60697579f0bef20a4fe336bed66ff61ba2d9"
+        },
+        "scope_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-scope-adoption-zil131-open-three-outside-v1.json",
+          "sha256": "25ff708fc5086473f31efdd63a7253b61fd4dea86abe830a7177e66006f01123"
+        }
+      },
+      {
+        "group_id": "ELECON-IMG-ZIL131-FUEL-TANKER",
+        "kind": "new_generation",
+        "target_ids": [
+          "0aa18287-5b12-4d86-8b92-8a2255bed2e0"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-ELECON-IMG-ZIL131-FUEL-TANKER-v2.json",
+          "sha256": "4e4e74a2e3c4ef2288256be38ded5ce63a1ec0b32d3fcf732c9fba28b8fd482c"
+        }
+      },
+      {
+        "group_id": "ELECON-MAZ7310-AIRPORT-FIRE",
+        "kind": "new_generation",
+        "target_ids": [
+          "31b9998d-e1dc-455b-b894-52195fe5aa11"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-maz7310-airport-fire-v3.json",
+          "sha256": "bde1fb089e7b35eb3aa9a81c48d4c67f80947d2ec7b719b2841f9d119cb12274"
+        }
+      },
+      {
+        "group_id": "ELECON-MAZ7310-FLATBED",
+        "kind": "new_generation",
+        "target_ids": [
+          "e22e2f2e-cff3-4bb2-acca-885f1c020575"
+        ],
+        "root_adoption": {
+          "path": "<REPO>/work/elecon-images-20261129/root-adoption-elecon-maz7310-flatbed-v3.json",
+          "sha256": "97dcc7fa6c9d5f656be3b4e12da9a5b110bc92f24f194663cb8c3fbee4fc029a"
+        },
+        "framing_qualification_addendum": {
+          "path": "<REPO>/work/elecon-images-20261129/root-framing-addenda/ELECON-MAZ7310-FLATBED-v1.json",
+          "sha256": "bb602eabf675f2fb05a001ab964137debce19290a56ec25d75571b4fcf5a23a6"
+        }
+      }
+    ],
+    "new_binding_count": 76,
+    "core_count": 62,
+    "core_image_gaps_before": 57,
+    "additional_confirmed_compatible_targets": 19,
+    "new_master_count": 54,
+    "reused_master_count": 2,
+    "actual_generation_call_count": 130,
+    "preparation_scope": "Derived only from ROOT frozen accepted assets and durable media; final verifier not executed by this preparation."
+  },
+  "source_facts_and_documentary_pins": [
+    {
+      "group_id": "ELECON-AMOF15-TANKER",
+      "qualified_facts": "ROOT FULL accepted actual angular shallow-pitched narrow radiator, separate round lamps, twoaxles, RIGHT-HAND DRIVE far-side wheel, black softtop and open nearLEFTuppercab. Clean restored finish. One horizontal cylindricaltank onlowdeck withONEshortfillerneck, no additionalequipment.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/2a17ff66eb5ad13e5a9f5e8f3500dca394a322e60cdb455406ae00fdeefcff31.jpg",
+          "sha256": "2a17ff66eb5ad13e5a9f5e8f3500dca394a322e60cdb455406ae00fdeefcff31",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/bce3957656b5818fa5c1fac90f642e513cf253acbcb2757ba8d92161a18e2894.jpg",
+          "sha256": "bce3957656b5818fa5c1fac90f642e513cf253acbcb2757ba8d92161a18e2894",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-AMOF15-VAN",
+      "qualified_facts": "ROOT FULL accepted actual angular shallow-pitched narrow radiator, separate round lamps, twoaxles, RIGHT-HAND DRIVE far-side wheel, black softtop and open nearLEFTuppercab. Clean restored finish. Tall timber barrelroofvan, two upperLEFTwindows andone frontheaderwindow.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/514a61c3cdf9c8cfeeaf1e9eef04d56aa166f40725c0ee74db1eb4895cfc7be3.jpg",
+          "sha256": "514a61c3cdf9c8cfeeaf1e9eef04d56aa166f40725c0ee74db1eb4895cfc7be3",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/1bcb73cc248b3da3c6ac0d74a74bd7ebb58deef22bd789f55e531c0e5e063a13.jpg",
+          "sha256": "1bcb73cc248b3da3c6ac0d74a74bd7ebb58deef22bd789f55e531c0e5e063a13",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-43101-028-5350-CANVAS-VISIBLE",
+      "qualified_facts": "ROOT actual FULL output andgroup sourceframes accepted visible cab/front/axle/body: [{'candidate_id': 'ELECON-BASE-KAMAZ43101-028-CANVAS', 'target_id': 'e7cbbaa3-19f6-4670-a72c-5b0545799242', 'positive_visible_body_facts': ['Three axles/rear tandem, extended ribbed back-of-cab side strip and early round-main front with split windshield.', 'Opaque low shouldered canopy over long low dropsides, compatible visible shape with the saved5350camouflaged specimen.'], 'unknowns_and_limits': ['Exact mechanical prototype distinctions, hiddenRIGHT configuration, wheel/casting fine detail and year/SKU remain outside any qualified shared-image proposal.']}, {'candidate_id': 'ELECON-BASE-KAMAZ5350-CANVAS', 'target_id': '064cf32f-20c3-4614-b8d5-18e35e786275', 'positive_visible_body_facts': ['THREE axles with rear tandem; extended ribbed cab-back side, split windshield and round-main lower front.', 'Long low dropsides and opaque shouldered canopy have compatible visible silhouette with43101-028source.'], 'unknowns_and_limits': ['The112px historical primary is context, not decisive fine-geometry proof; selected600pxMM93frame used.', 'No exact drivetrain/index/year/SKU or hiddenRIGHT identity is inferred.']}]. Correct lowopen/headboard/slatted/canvas distinctions and TWOorTHREEaxles retained, colour ignored, no exacthiddenmechanics/casting/indexequivalence.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78971-1.native",
+          "sha256": "bf973b0b95a343dc2f5084220fe43b2fabb5eb27e5c7d44011ccb46158501e16",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01050-1.native",
+          "sha256": "9d3c7104edadfe70af80a849003cbb435ed303b47b4133bc865d969bb15339e5",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01038-1.native",
+          "sha256": "d86636e9d49d9aed5029d3040ae8564dbcf229d0409d556e5cb443bf8a20fbfb",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/3"
+        },
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/9"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-4326-4350-CANVAS-VISIBLE",
+      "qualified_facts": "ROOT actual FULL output andgroup sourceframes accepted visible cab/front/axle/body: [{'candidate_id': 'ELECON-BASE-KAMAZ4326-CANVAS', 'target_id': 'a36a52a3-b318-49d6-a797-87dabda93345', 'positive_visible_body_facts': ['TWO axles; early cab/split windshield/round-main grille with a ribbed rear cab strip visible in side-forward geometry.', 'Long low dropsides under opaque shouldered canopy; upright equipment immediately behind cab, no positively different external cargo/roof apparatus from4350source.'], 'unknowns_and_limits': ['Qualified visiblebody matching4350 is a proposal only; exact drivetrain/index, hidden door/underbody and all fine casting are not declared equivalent.']}, {'candidate_id': 'ELECON-BASE-KAMAZ4350-CANVAS', 'target_id': 'eeabc79e-aec0-4103-adaa-78fa7730cb52', 'positive_visible_body_facts': ['TWO axles, early round-main/split front and ribbed rear cab-side extension.', 'Low dropsides with tall opaque shouldered cargo cover; target actual preserved camouflaged specimen visually matches4326canvas in cab/front/axles/platform/canopy.'], 'unknowns_and_limits': ['Camouflage cannot be treated as different body. Hidden underbody/powertrain/model-index differences are not a claimed physical identity or factory alias.']}]. Correct lowopen/headboard/slatted/canvas distinctions and TWOorTHREEaxles retained, colour ignored, no exacthiddenmechanics/casting/indexequivalence.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-83077-1.native",
+          "sha256": "451d3ba3e275815dcc4f5401435c0be5df60642f2d2df8034bbb68c39c6735b2",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-79011-1.native",
+          "sha256": "7e746f715abe16150f548e4d38729db1179c491ebb2ff1b66f07ab2cec277f51",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81018-1.native",
+          "sha256": "9368472ba86af9901501b893000a21a7aef484061b2ed2b528629f00011a006b",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01039-1.native",
+          "sha256": "23e0b02632b0628158b63eba62f940802c30f985be45863b016f18b309b24b08",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/7"
+        },
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/8"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-CONTAINER-SEMITRAILER",
+      "qualified_facts": "ROOT FULL sources and native accepted: Standalone semitrailer with ONE corrugated container and closed FRONT wall LEFT, NO rearlockingdoors on front. TWO close rear axles, no tractor/cab/frontroad axle, kingpin/legs/underspare, LEFT front threequarter. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_05001-1.native",
+          "expected_sha256": "b0283b7aedf4d1e65aadf16d1a184771c0722fda838af5ae791ba476c24b8e23",
+          "actual_sha256": "b0283b7aedf4d1e65aadf16d1a184771c0722fda838af5ae791ba476c24b8e23",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "https://mm93.ru/pricepi-polupricepi/polupricep-kontejnerovoz-seryj-143.html",
+          "dimensions": [
+            600,
+            400
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4310-CANVAS",
+      "qualified_facts": "ROOT FULL output against actual source body: [{'candidate_id': 'ELECON-BASE-KAMAZ4310-CANVAS', 'target_id': 'ca71fd16-0442-4018-88e3-17b76ff9e8be', 'positive_visible_body_facts': ['Three-axle rigid truck with rear tandem, early round-main lower grille and split windshield.', 'Opaque shouldered cargo canopy over low dropsides; roof height well above cab. Selected actual UN painted specimen carries no separate roof apparatus beyond visible cab details.'], 'unknowns_and_limits': ['UN lettering is an observation, not a newtarget identity; publication fields remain unchanged.', 'Exact rear cab extension and far side cannot be metrically fixed by this frontal view; do not auto-collapse with43101/5350.']}] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-83068-1.native",
+          "sha256": "09db7400772bccc7faf1448386716bb1dcf24d9b6c83e7dd4eb3d240e1ed2266",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/1"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4310-FLATBED",
+      "qualified_facts": "ROOT FULL output against actual source body: [{'candidate_id': 'ELECON-BASE-KAMAZ4310-FLATBED', 'target_id': 'd6c1b0e8-7d03-4855-aac3-8773dd353463', 'positive_visible_body_facts': ['Three axles, early split windshield/low cab and round main lamps in lower grille band.', 'OPEN low dropside bed carries positively visible high SLATTED side/back extensions above the boards; no canopy. The slatted extensions distinguish it from43105plain-lowboard flatbed.'], 'unknowns_and_limits': ['Exact wood/metal construction, number of slats and underside driven-axle hardware are not inferred from casting.']}] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78719-1.native",
+          "sha256": "30f86a37cfa0d0c3fc8266c13c0468e087fe252f28cd54f8621d13deff428738",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/0"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4310-KUNG",
+      "qualified_facts": "ROOT FULL source andnativev2 factual/styleaccepted: THREEaxles/reartandem,plainshortearlycab/splitglass/roundMAINs,closedopaque angledshoulderKUNG/2roofrails/2bluefrontcornerbeacons/tallfrontsideaccesspanel, no cabguard/windowsrow. Cleanfullsizefinish, no hiddenmechanism/casting/year/SKUclaim.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80922-1.native",
+          "expected_sha256": "14b23e09dd4f1ac9ebba627dc3a9a68b517c7ac4ae51f769f69f73dc68c38b25",
+          "actual_sha256": "14b23e09dd4f1ac9ebba627dc3a9a68b517c7ac4ae51f769f69f73dc68c38b25",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "80922",
+          "dimensions": [
+            150,
+            100
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/c560d5a2aafe845cf60d16dc274f1d9cdd39851c5c876038ab11203f239dabd6.jpg",
+          "actual_sha256": "c560d5a2aafe845cf60d16dc274f1d9cdd39851c5c876038ab11203f239dabd6",
+          "gallery_observation_key_not_factory_identity": "199",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4310-KUNG-CAB-GUARD",
+      "qualified_facts": "ROOT FULL sources and native accepted: THREE axles, early round MAIN KamAZ cab, strong external cabguard cage, opaque shouldered KUNG box with TWO roofrails and TWO bluebeacons/accessdoor. Unsupported front box vent removed; distinct from plain KUNG/rally flatbox. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80676-1.native",
+          "expected_sha256": "350c0ae4f1570978e101ebd9cc1b109a49525cfe24764961c61b037c284361a6",
+          "actual_sha256": "350c0ae4f1570978e101ebd9cc1b109a49525cfe24764961c61b037c284361a6",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "80676",
+          "dimensions": [
+            640,
+            367
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/6482fb73c1226a9077e73243855075c2d4128abb78210cf3e8caefd37a996d9e.jpg",
+          "actual_sha256": "6482fb73c1226a9077e73243855075c2d4128abb78210cf3e8caefd37a996d9e",
+          "gallery_observation_key_not_factory_identity": "212",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4310-RALLY-BOX",
+      "qualified_facts": "ROOT FULL source and native accepted: Early round MAIN KamAZ cab, THREE axles, cage/auxiliary round row, PLAIN FLAT opaque box with TWO circular raised roof fittings and TWO short angled pipes; no shoulder rails/beacons. Generic base_vehicle; ordinary colour/printing ignored; no exactyear/SKU/casting/hiddenmechanism claim. Clean restrained catalogue style.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81270-1.native",
+          "expected_sha256": "27f8eecd36b350d079e312e359029295aabae220221524c4590c310bc70c6b3c",
+          "actual_sha256": "27f8eecd36b350d079e312e359029295aabae220221524c4590c310bc70c6b3c",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "81270",
+          "dimensions": [
+            500,
+            330
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/cf367ccb384008afa83dfcbf1449b524e5ad82b68eae17d6cb1d125e0df4af48.jpg",
+          "actual_sha256": "cf367ccb384008afa83dfcbf1449b524e5ad82b68eae17d6cb1d125e0df4af48",
+          "gallery_observation_key_not_factory_identity": "267",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ43101-010-CANVAS",
+      "qualified_facts": "ROOT FULL output against actual source body: [{'candidate_id': 'ELECON-BASE-KAMAZ43101-010-CANVAS', 'target_id': '5ec0a8bf-9549-4ce5-8c89-2a42f3b0f76a', 'positive_visible_body_facts': ['Three axles, early round-main grille/split windshield and prominent ribbed rear cab-side extension.', 'Positively TALL near-rectangular shouldered cargo enclosure over low dropsides, higher and more boxlike than lower rounded/angled canopy43101-028.', 'Both right-side and near-left front angles are saved.'], 'unknowns_and_limits': ['The miniature plastic canopy panel seams/raised rear door-like mouldings do not prove a separate full-size service-door mechanism; no hidden access hardware invented.']}] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82668-1.native",
+          "sha256": "4afe00075b8c3d58a655b7c1d5b9b8fe689b907124417585354b866366ddd646",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01040-1-1.native",
+          "sha256": "04c6a0e19d3d8d97bcc572cfe520e80fd5696093932478f4edb2e929db9526b5",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/2"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ43105-CANVAS",
+      "qualified_facts": "ROOT actual FULL output andgroup sourceframes accepted visible cab/front/axle/body: [{'candidate_id': 'ELECON-BASE-KAMAZ43105-CANVAS', 'target_id': '07347cae-400a-4c91-aafd-f3c7f4cd574a', 'positive_visible_body_facts': ['Three axles/close rear tandem, early low cab with split windshield/round-main front.', 'Tall opaque shouldered cargo canopy on low dropsides, no observed extra serviceequipment.'], 'unknowns_and_limits': ['Near frontal source alone does not positively resolve exact cab-side-extension/body-length equivalence to other three-axle canopy variants; keep provisional separate pending stronger visiblebody evidence.']}]. Correct lowopen/headboard/slatted/canvas distinctions and TWOorTHREEaxles retained, colour ignored, no exacthiddenmechanics/casting/indexequivalence.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81021-1.native",
+          "sha256": "0a99879af3df0e371e8225ff346773758b662a50cb7445f0af61bc4b19a8c20e",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/5"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ43105-FLATBED",
+      "qualified_facts": "ROOT actual FULL output andgroup sourceframes accepted visible cab/front/axle/body: [{'candidate_id': 'ELECON-BASE-KAMAZ43105-FLATBED', 'target_id': '667d836c-2f59-4e3a-8d2f-209756d580c7', 'positive_visible_body_facts': ['Three axles; early split windshield/round-main grille, low cab.', 'OPEN ordinary low dropsides; upright slatted HEADBOARD behind cab but no tall slatted SIDE extensions like4310open.'], 'unknowns_and_limits': ['The tiny150px old primary is retained as context only; selected600px actualMM93frame provides current visiblebody proof.', 'Exact undercab mechanical variant not inferred.']}]. Correct lowopen/headboard/slatted/canvas distinctions and TWOorTHREEaxles retained, colour ignored, no exacthiddenmechanics/casting/indexequivalence.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01026-1.native",
+          "sha256": "31f411dd059d30e818955b89c407cf3835a4aada430b8698043c5b994774f6d6",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/4"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4326-FLATBED",
+      "qualified_facts": "ROOT actual FULL output andgroup sourceframes accepted visible cab/front/axle/body: [{'candidate_id': 'ELECON-BASE-KAMAZ4326-FLATBED', 'target_id': '9d40931f-35fa-4e41-8ed4-4d77b056421c', 'positive_visible_body_facts': ['TWO axles only. Early split windshield/round-main grille cab.', 'OPEN low dropside body with HIGH SLATTED side extensions; separate from two-axle canopy body and from three-axle4310slatted platform.'], 'unknowns_and_limits': ['No invented driven-axle mechanism, winch or extra roofhatch based solely on prototype index.']}]. Correct lowopen/headboard/slatted/canvas distinctions and TWOorTHREEaxles retained, colour ignored, no exacthiddenmechanics/casting/indexequivalence.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01028-1.native",
+          "sha256": "b7ea6fd63b830d44548c3f2b51a8b2fa7814a4b2dedaef79d49a5632cca50ca8",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk02-kamaz-terrain-rigids-visible-pairs-v1.json",
+          "sha256": "81609d0ba3a73c6c0cffb8305cef3bc38fcdd0373e1d07d143c898997043ab20",
+          "pointer": "/rows/6"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4911-RALLY",
+      "qualified_facts": "ROOT FULL sources and native: TWO axles, early round MAIN KamAZ cab, strong external cage and front auxiliary round row; TALL continuous opaque rally body, no roof mesh luggage rack or front roof pod. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_10011-1.native",
+          "expected_sha256": "2b48731e2b6aed1985acbe6302bda34e0349af9fc4e6795dd8eb2d0cd27e1661",
+          "actual_sha256": "2b48731e2b6aed1985acbe6302bda34e0349af9fc4e6795dd8eb2d0cd27e1661",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "https://mm93.ru/avto-gruzovie-otechestvennie/kamaz_gr/kamskij-4911-master-ralli-parizh-dakar-407-sinij-143.html",
+          "dimensions": [
+            600,
+            400
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/43c76869fc17a630c26d9abaf86277dc4daab037cdf683ac28b94c6452c1a0d4.jpg",
+          "actual_sha256": "43c76869fc17a630c26d9abaf86277dc4daab037cdf683ac28b94c6452c1a0d4",
+          "gallery_observation_key_not_factory_identity": "272",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ4925-RALLY",
+      "qualified_facts": "ROOT FULL sources and native: TWO axles, early round MAIN KamAZ cab/cage/auxiliary round row, stepped opaque rally body with front module at cab roof height and rear lower deck, narrow upright intake; no tall tower. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81190-1.native",
+          "expected_sha256": "4aba3a7c853dec91248f3a4ce47ec44a815441a9baf46df352301cfbfbdfb1c8",
+          "actual_sha256": "4aba3a7c853dec91248f3a4ce47ec44a815441a9baf46df352301cfbfbdfb1c8",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "81190",
+          "dimensions": [
+            640,
+            438
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/26a3a06eb0b836e14675da5af9282fcb95b0b68892b6fe50b20269adacd6718b.jpg",
+          "actual_sha256": "26a3a06eb0b836e14675da5af9282fcb95b0b68892b6fe50b20269adacd6718b",
+          "gallery_observation_key_not_factory_identity": "277",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5320-CANVAS",
+      "qualified_facts": [
+        "ROOT FULL actualtargethomerailway80673/mm93_01202 and ownv3: early round-main palegrille/splitfrontglass, three axles/reartandem, low cab, low platform and taller opaque shouldered fabriccanopy. Realistic full-size materials, no rigid toy advertising/boxdoors.",
+        "Ordinarycolour/markings, exactbedrib/tie counts and hiddenmechanics not promised. Natural truck proportions preserved through own-only generative framing correction."
+      ],
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80673-1.native",
+          "sha256": "99b575672d3d6d1a914bd79def52578d0e407e3e638f23ba759d6b3a4d10207f",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01202-1.native",
+          "sha256": "c53f3f46d30efe65c85fe6afc0a79e208e506a299cc553bbc4ef28abef9fcea7",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53205-CANVAS",
+      "qualified_facts": "ROOT FULL: laterlowergrille/rectangularMAINunits in bumper, splitfrontglass, lowcab, threeaxles/reartandem, tall opaque fabriccanopy on lowboards. No earlyround-main front substituted; exactminortrim/hardware not promised.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01005-1.native",
+          "sha256": "f90036385831bb7125162a4e55da140ea34d963baecb8327f0efa40fe41148e1",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53212-CANVAS",
+      "qualified_facts": "ROOT FULL ownv3 and actual82919/82293/SSM1279 contexts: extended ribbed rear cab, long lowcoveredplatform/rearoverhang,3axles/reartandem, earlyroundmains/splitfrontglass, tallopaquecanopy. Ordinarycolour and exactrib/tie counts ignored.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82919-1.native",
+          "sha256": "77798df936af8a22b5811ad54380cf112763c8164bc92778c28f0ea612c430b9",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82293-1.native",
+          "sha256": "f87d9b0964b21702a8a0325c9bc797d0e26891e0b029143a721fdb0c69864b78",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53212-CHASSIS",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles/rear tandem; extended ribbed cab, early round MAIN grille; bare long ladder frame, no fifth wheel/cargo body. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01204-1.native",
+          "sha256": "2aaf2d8951972547e99fee09082c59631543668914b0ea974a1456f05914fea8",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01104-1.native",
+          "sha256": "b93015b2981d561e942af12a297a7e8f32fc5d73ed56d46ef26de7b1ffdb7b70",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/0"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53212-FLATBED-REUSE",
+      "qualified_facts": [
+        "ROOT FULL native24 and actual84815/80672: extended ribbed rear cab, long open low dropside platform,3axles/reartandem, early splitglass/round-main pale front. Qualified same visible base vehicle; exact index/year/wheelbase/bed panel counts and toy casting not asserted. Ordinarycolour ignored.",
+        "Registered original and current2071/6880 source pair exact SHA/literalpublicationproof retained. Reuse unchanged; earlier processing history is not reclassified as a new pristine generation."
+      ],
+      "factual_source_pins": [],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53212-MILK-TANKER",
+      "qualified_facts": "ROOT FULL nativev2 matchesactual milk53212source: extendedribbedearlycab/splitglass/tworoundMAINs,palefront,3axles/reartandem,longlowroundedtank,TWOrooflids/simplewalkway. Clean restored finish, restrainedshadow, no model-index/year/SKU claims.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78724-1.native",
+          "expected_sha256": "7db4676e9e62d3917bd4adde62907f03a5b60974e8ba18b3c0cd29226a616383",
+          "actual_sha256": "7db4676e9e62d3917bd4adde62907f03a5b60974e8ba18b3c0cd29226a616383",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "78724",
+          "dimensions": [
+            640,
+            269
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/517c687ca6f25488d1b53e642736e4c394b2320fdf576fc1cbc912da03412cff.jpg",
+          "actual_sha256": "517c687ca6f25488d1b53e642736e4c394b2320fdf576fc1cbc912da03412cff",
+          "gallery_observation_key_not_factory_identity": "193",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ53213-AP5",
+      "qualified_facts": "ROOT FULL sources and native: THREE axles, early round MAIN KamAZ cab, low closed equipment body supporting exposed horizontal powder vessel with TWO top caps and tall forward monitor, blue beacons. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78723-1.native",
+          "expected_sha256": "b7f08da50bddfabd6f250ac3ee0d5bebcaf7a3ec554ffdec8fd755c4d421a6f4",
+          "actual_sha256": "b7f08da50bddfabd6f250ac3ee0d5bebcaf7a3ec554ffdec8fd755c4d421a6f4",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "78723",
+          "dimensions": [
+            640,
+            266
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/fbe1bc63097ebecfc0c4e1b107f39db2ba60a962932bbfb4a253bc113f731d7d.jpg",
+          "actual_sha256": "fbe1bc63097ebecfc0c4e1b107f39db2ba60a962932bbfb4a253bc113f731d7d",
+          "gallery_observation_key_not_factory_identity": "738",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5325-CANVAS",
+      "qualified_facts": "ROOT FULL ownv2 and actual80968/5325frontcontext: exactlyTWOaxles, no tandem, extendedribbedcab, earlyroundmain/splitfrontglass, longlowboards and high opaque fabriccanopy. Natural full-size proportions, no hiddenmechanics/casting promise.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80968-1.native",
+          "sha256": "3744d411ba240209e204b7e1d1ff4a59ff377447d2df9fadd5b344b7d0c4538b",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5325-FLATBED",
+      "qualified_facts": "ROOT FULL: exactlyTWOaxles/no tandem, earlysplitfront/paleround-main grille, extendedribbedcab, long OPENlowblueplatform; cleanpaint preservedred/blue, two modest rectangularaux units in existingbumperpositions. Genuine full-size geometry, no extra cargo or cover; exact hiddenmechanics/trim not promised.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81020-1.native",
+          "sha256": "92fd766d54e62b269111e91e2a7302dd7111edac5ba4750ccdfe6669b19ece19",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5325-MILK-TANKER",
+      "qualified_facts": "ROOT FULL source andnativev2 factual/styleaccepted: ExactlyTWOaxles,earlyribbedcab/splitglass/roundMAINs,longlowmilk tank withTWOrooflids/simplewalkway/noinventedrailing. Cleanfullsizefinish, no hiddenmechanism/casting/year/SKUclaim.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/modellisimo-154540-1.native",
+          "expected_sha256": "d28e31033f9dbc128c413a335a9607b323c8a51ffca9a969ef64006c34a2a97e",
+          "actual_sha256": "d28e31033f9dbc128c413a335a9607b323c8a51ffca9a969ef64006c34a2a97e",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "154540",
+          "dimensions": [
+            2000,
+            1334
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5350-GRAD",
+      "qualified_facts": "ROOT FULL sources and native: THREE axles, early round MAIN KamAZ cab, launcher exactly FOUR rows of TEN mouths =FORTY. Complete launcher, turntable and supports. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01938-1.native",
+          "expected_sha256": "348083b50a81cd48b83e382da111b5d81b12226bbf933be88ac13f2044728259",
+          "actual_sha256": "348083b50a81cd48b83e382da111b5d81b12226bbf933be88ac13f2044728259",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "https://mm93.ru/avto-gruzovie-otechestvennie/kamaz_gr/kamskij-5350-bm-21-rszo-9k51-grad-haki-143.html",
+          "dimensions": [
+            600,
+            400
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5410-ROADTRAIN-CANVAS",
+      "qualified_facts": "ROOT FULL sources and native: Complete articulated unit, THREE tractor axles+TWO semitrailer axles =FIVE, early round MAIN KamAZ/ribbed extended cab, pale intake, one long covered low-board semitrailer, articulation/landing legs. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82292-1.native",
+          "expected_sha256": "d6cb28c1c53db0a74e47658f070698b89258ded143871f6936e3f4f9b2e603f2",
+          "actual_sha256": "d6cb28c1c53db0a74e47658f070698b89258ded143871f6936e3f4f9b2e603f2",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "82292",
+          "dimensions": [
+            800,
+            363
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5410-ROADTRAIN-FLATBED",
+      "qualified_facts": "ROOT FULL sources and native: Complete articulated unit, THREE KamAZ tractor axles +TWO rear semitrailer axles =FIVE, early round MAIN/ribbed extended cab, pale vertical intake, one long low ribbed OPEN semitrailer, articulation and landing legs. Small illegible cab mark does not assert exact index. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82796-1.native",
+          "expected_sha256": "9ce9055c38212fc9dfebdcd385dc35484a3df4659e13055c389e03f095d8c0ee",
+          "actual_sha256": "9ce9055c38212fc9dfebdcd385dc35484a3df4659e13055c389e03f095d8c0ee",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "82796",
+          "dimensions": [
+            1214,
+            343
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/f7b1de2b3c702ed6da6a6719099e9c8976b220ba3855ca6c288cc2881c146e08.jpg",
+          "actual_sha256": "f7b1de2b3c702ed6da6a6719099e9c8976b220ba3855ca6c288cc2881c146e08",
+          "gallery_observation_key_not_factory_identity": "595",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ5410-TRACTOR",
+      "qualified_facts": "ROOT FULL output against actual source body: [{'candidate_id': 'ELECON-BASE-KAMAZ5410-TRACTOR', 'target_id': 'e612b8ff-89d9-46d3-8531-5623f0c292c5', 'positive_visible_body_facts': ['Standalone THREE-AXLE TRACTOR: exposed rear chassis/fifth wheel and no trailer or rigid cargo body.', 'Early split windshield/round-main pale grille, low cab roof with shallow rib/hatch features; pale tall intake immediately behind cab.', 'Miniature near cab side includes a conspicuous ribbed rear section behind the door; exact full-size geometry should take precedence over plastic casting.'], 'unknowns_and_limits': ['Protected native donor42 depicts visible54112 door badge; not a colour-only mismatch and not automatically suitable for5410.', 'Native rear cab side appears much narrower/smoother behind door than these miniature sources; angle limits exact metrology. No positive proof yet of full cab correspondence.', 'Drive hardware, rear mudguard exactness and badge removal cannot be assumed or silently edited; ROOT decides qualified reuse versus decline.']}] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78742-1.native",
+          "sha256": "a98c9478649a3f9e77d7a911c857e332d15c28bb9b57f779f56d0c31c9639a3b",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01014-1.native",
+          "sha256": "f768c6b2064da88521296b3e573ba61ab782b8b5e2f0d1271a7db48b269e2d65",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/dc76161601b0c6942067c0c9d6fca0b9a748fc57071303a4f05371c7fc6cfa65.jpg",
+          "sha256": "dc76161601b0c6942067c0c9d6fca0b9a748fc57071303a4f05371c7fc6cfa65",
+          "FULL_viewed_by_this_reviewer": true,
+          "source_role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk01-kamaz-rigids-and-tractor-v1.json",
+          "sha256": "8071e84329868acf8e807275a7e18c0a038278f8391da37c10bc70a0767b18da",
+          "pointer": "/rows/6"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ54112-ROADTRAIN-CONTAINER",
+      "qualified_facts": "ROOT FULL sources and native accepted: FIVE axles total, three tractor and two semitrailer; early round MAIN KamAZ/ribbed extended cab with LARGE wedge roof fairing, single corrugated closed-front container articulated semitrailer, landing legs. No rigid container-truck/drawbar composition. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81188-1.native",
+          "expected_sha256": "b4615da914830991c92dd6be0d02db01304591a3962e29f41d5b77ab77f98a04",
+          "actual_sha256": "b4615da914830991c92dd6be0d02db01304591a3962e29f41d5b77ab77f98a04",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "81188",
+          "dimensions": [
+            500,
+            273
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/c64296e89ae432855fa0a5ee49ecfc4918e28bc6c0fe4433e97ca30a8a93ebf9.jpg",
+          "actual_sha256": "c64296e89ae432855fa0a5ee49ecfc4918e28bc6c0fe4433e97ca30a8a93ebf9",
+          "gallery_observation_key_not_factory_identity": "464",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ55102-AGRICULTURAL-DUMP",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; early cabover round MAIN lamps, high rectangular agricultural body with corrugated lower sides and upper horizontal boards; no bonneted truck additions. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01035-1.native",
+          "sha256": "775834afb98b577bb10770b2033f3f5271feb15a7f606a574010d04d5075e359",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/4"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ55105-AGRICULTURAL-DUMP",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; early round MAIN cabover, tall agricultural body with larger side panels and crossed front headboard; no Ural additions. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78792-1.native",
+          "sha256": "156320cabb0445b733d9d1ee6f4cf566569ab7960d10948a5469a99a795ef4a7",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01032-10-1.native",
+          "sha256": "e5238b89692296a8cde9334bc0c7e16c344d8b1f56390ab009786a470c34e41d",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/5"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ55111-01-DOUBLE-SPARE-DUMP",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; early round MAIN cab; angular low dump body with two horizontal side ribs and TWO horizontal spare tyres on overcab front shield. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81189-1.native",
+          "sha256": "db4c37a682b91a6cdfe34e7dceccf894e5e206cf3cb79f8b8f27e8a77738ce9a",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01113-1.native",
+          "sha256": "f7133d7e196457b0673ea9988a18746dbb67831c177b20d8761706cfd447ed7c",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/3"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ55111-DUMP",
+      "qualified_facts": "ROOT FULL source andnativev2 accepted:3axles/reartandem/angular tailgated dumpbody with LONGHORIZONTAL side ribs andovercabfrontshield, cleanfinish/no roofspares. LOWearlycab/splitglass/tworoundMAINs inpaleband preserved.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78745-1.native",
+          "sha256": "c38ee84bab1e084bab5c44083f7b22671ea44ed91e6839414146739d38f294ce",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01013-05-1.native",
+          "sha256": "9e7cb43896ea1bdba9fad734aceb594bbf78fd6783b58d57dfafc10cee611c43",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/1"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-KAMAZ55111-HIGH-CAB-DUMP",
+      "qualified_facts": "ROOT FULL source andnativev2 accepted:3axles/reartandem/angular tailgated dumpbody with LONGHORIZONTAL side ribs andovercabfrontshield, cleanfinish/no roofspares. HIGHcabheader and laterrectangularMAINs inbumper preserved.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81444-1.native",
+          "sha256": "653a2ab491e4be3ae41527bf99cccc5f38bd79c089858d82844af427af1ff53a",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_01012-1.native",
+          "sha256": "dc01adc5a887725ac9e1ce2f353dd4b4656e5a5a81102abbbb4ff24057c3aa3a",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk03-kamaz-chassis-and-dumpbeds-v1.json",
+          "sha256": "d67d80ccdcf69d3405a530dafae9daa3eb73263e9f455431a895bf97515b70e1",
+          "pointer": "/rows/2"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-ODAZ9370-CANVAS",
+      "qualified_facts": "ROOT FULL sources and native accepted: Standalone long shouldered canvas semitrailer over low ribbed boards, NO tractor/cab/frontroad axle. TWO close rear axles, frontkingpin/legs LEFT, rearRIGHT, underslung spare; shallow LEFT front three-quarter. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-84264-1.native",
+          "expected_sha256": "5bc65734c724b3cf896e40caf1c39fc2a11d1f55641b81ae01028219c0129060",
+          "actual_sha256": "5bc65734c724b3cf896e40caf1c39fc2a11d1f55641b81ae01028219c0129060",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "84264",
+          "dimensions": [
+            1066,
+            497
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-ODAZ9370-FLATBED",
+      "qualified_facts": "ROOT FULL sources and native accepted: Standalone empty LOW ribbed open dropside semitrailer; NO tractor/cab/frontroad axle. TWO close rear axles, frontkingpin/landinglegs LEFT, rearRIGHT, underslung spare and rear lamps; shallow LEFT front three-quarter. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_05002-1.native",
+          "expected_sha256": "2ab461b127ef6e767b2ca918efa177a4b2636efb04a27f6f0e8fb98c1bc523db",
+          "actual_sha256": "2ab461b127ef6e767b2ca918efa177a4b2636efb04a27f6f0e8fb98c1bc523db",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "https://mm93.ru/pricepi-polupricepi/polupricep-odaz-9370-bortovoj-bez-tenta-zheltyj-143.html",
+          "dimensions": [
+            600,
+            400
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL4320-CANVAS",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; bonneted Ural cab/front, spare behind cab, low ribbed boards and shouldered canvas with no LEFT-side glazed panels; air cleaner RIGHT FAR/IMAGE LEFT. Fine front flap transparency/material not claimed. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82963-1.native",
+          "sha256": "f1108bc186bd959006d6cd7a92f82b3e6cfb45bd883e218a7f9483223c4869e0",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81019-1.native",
+          "sha256": "ffac9231b78babc4799e3d774faed83af2ef7d337033109ea12e5ee6ddb873f6",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/0"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL4320-GRAD",
+      "qualified_facts": "ROOT FULL sources and native accepted: THREE axles, bonneted Ural cab, exactly FOUR rows of TEN launcher mouths =FORTY, raised horizontal bonnet louvers, RIGHT FAR aircleaner and spare behind cab. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78476-1.native",
+          "expected_sha256": "43630677fd99e846767651de852ba6995a7501b3e05e34ac23c46a4331cfd5e5",
+          "actual_sha256": "43630677fd99e846767651de852ba6995a7501b3e05e34ac23c46a4331cfd5e5",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "78476",
+          "dimensions": [
+            640,
+            367
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/41f0fe6e1edd3ac69cbb2f3c239d40e927db94c345d1da23ad3290e7fab0c362.jpg",
+          "actual_sha256": "41f0fe6e1edd3ac69cbb2f3c239d40e927db94c345d1da23ad3290e7fab0c362",
+          "gallery_observation_key_not_factory_identity": "184",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL4320-KUNG",
+      "qualified_facts": "ROOT FULL sources and native: THREE axles, bonneted Ural cab, opaque closed shouldered KUNG box, roof rails, blue beacons and access panel; RIGHT FAR aircleaner beyond bonnet at IMAGE LEFT; no near wing canister. Exact small front box overhang not asserted. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-87706-1.native",
+          "expected_sha256": "052fb3aee5b765c58ba03f397b518e8bbeabc66db290c195c884eee65e9e7afd",
+          "actual_sha256": "052fb3aee5b765c58ba03f397b518e8bbeabc66db290c195c884eee65e9e7afd",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "87706",
+          "dimensions": [
+            700,
+            467
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/1c82f931fddc48c4c3704f72abb9a134b797a109b5af2a349bc2010c505f14cf.jpg",
+          "actual_sha256": "1c82f931fddc48c4c3704f72abb9a134b797a109b5af2a349bc2010c505f14cf",
+          "gallery_observation_key_not_factory_identity": "334",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL43206-CANVAS",
+      "qualified_facts": "ROOT FULL source and native accepted: TWO axles; bonneted Ural cab/front, spare behind cab, low boards and shouldered unglazed LEFT-side canvas; RIGHT FAR air cleaner. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-84441-1.native",
+          "sha256": "70e2d80592d98d26acceb67c4b1c2664b6dd037ed4f4cb4aa5f61f7e0eb9ab93",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-81240-1.native",
+          "sha256": "ead74e26ce4c8e6c3f18fa2eecf0cbb3bc130c8043e85bcfc3a1c48b8042443f",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/2"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL43206-FLATBED",
+      "qualified_facts": "ROOT FULL sources and native: TWO axles, bonneted Ural cab, high open slatted sides, aircleaner RIGHT FAR beyond bonnet at IMAGE LEFT. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_04005-1.native",
+          "sha256": "8171d55503daba279b3106dad76216c9e646d5116ce398f5ad155982d97dc672",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/1"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL44202-CHASSIS",
+      "qualified_facts": "ROOT FULL sources and native: THREE axles, bonneted Ural cab, exposed long bare ladder chassis and spare; NO fifth wheel/cargo body; RIGHT FAR aircleaner. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_04012-1.native",
+          "sha256": "8594a6318dc4e41c3231653f226cb73fdad0048d5fb784c87555c54a74ed7c9d",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/4"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-CANVAS",
+      "qualified_facts": "ROOT FULL source and native accepted: Bonneted Ural tractor, ONE long shouldered canvas/low ribbed semitrailer. FIVE axles total=THREE tractor+TWO semitrailer, engaged kingpin articulation/landing legs/underspare, far RIGHT aircleaner beyond bonnet at IMAGE LEFT, no near canister or lampcages. Generic base_vehicle; ordinary colour/printing ignored; no exactyear/SKU/casting/hiddenmechanism claim. Clean restrained catalogue style.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_04015-1.native",
+          "expected_sha256": "479c9c177defacc164abb26f437295c25fd09fc3307efd542b964a92da3c07de",
+          "actual_sha256": "479c9c177defacc164abb26f437295c25fd09fc3307efd542b964a92da3c07de",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "https://mm93.ru/avto-gruzovie-otechestvennie/ural_gr/uralskij-44202-tyagach-s-ppr-odaz-9370-s-tentom-haki-143.html",
+          "dimensions": [
+            600,
+            400
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-CONTAINER",
+      "qualified_facts": "ROOT FULL source and native accepted: Bonneted Ural tractor, ONE corrugated closed-front container semitrailer. Unused exposed coupling disc removed; engaged coupling beneath front overhang. FIVE axles total=THREE tractor+TWO semitrailer, engaged kingpin articulation/landing legs/underspare, far RIGHT aircleaner beyond bonnet at IMAGE LEFT, no near canister or lampcages. Generic base_vehicle; ordinary colour/printing ignored; no exactyear/SKU/casting/hiddenmechanism claim. Clean restrained catalogue style.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-87707-1.native",
+          "expected_sha256": "ac8fa279072fc5a99db676cb1d59bff4cb81f94b0bbf122a37093a11bfbe83e5",
+          "actual_sha256": "ac8fa279072fc5a99db676cb1d59bff4cb81f94b0bbf122a37093a11bfbe83e5",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "87707",
+          "dimensions": [
+            800,
+            533
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL44202-ROADTRAIN-FLATBED",
+      "qualified_facts": "ROOT FULL source and native accepted: Bonneted Ural tractor, ONE long open low ribbed semitrailer. FIVE axles total=THREE tractor+TWO semitrailer, engaged kingpin articulation/landing legs/underspare, far RIGHT aircleaner beyond bonnet at IMAGE LEFT, no near canister or lampcages. Generic base_vehicle; ordinary colour/printing ignored; no exactyear/SKU/casting/hiddenmechanism claim. Clean restrained catalogue style.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82512-1.native",
+          "expected_sha256": "0aa481dc8558707443808ec9f9761f5541224d2652cd3f0cae82d8c2e3962992",
+          "actual_sha256": "0aa481dc8558707443808ec9f9761f5541224d2652cd3f0cae82d8c2e3962992",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "82512",
+          "dimensions": [
+            822,
+            334
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-URAL44202-TRACTOR",
+      "qualified_facts": "ROOT FULL sources and native: THREE axles, bonneted Ural cab, exposed raised fifth wheel, spare behind cab; no cargo body or trailer; RIGHT FAR aircleaner. Broad base_vehicle only; ordinary colour/printing ignored, no hidden mechanical/exact year/casting/SKU identity claim. Restrained clean fullsize catalogue finish, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-82396-1.native",
+          "sha256": "59e9220439b45555b0a5e73da6b854d19aad4dc2ec7ad4b0e51804ffa9500b06",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/3"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL5557-AGRICULTURAL-DUMP",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; bonneted Ural cab/front, high rectangular agricultural dump body; no overcab quarry shield; FAR right air cleaner. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_04031-1.native",
+          "sha256": "2ed8db8c9a1711a74c2c12feaee58b7ad30658bc2711592dba7c794be4376966",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/5"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-URAL55571-DUMP",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; bonneted Ural cab/front, deep angular dump body with strong vertical uprights and large flat overcab protective shield; FAR right air cleaner. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80731-1.native",
+          "sha256": "40b8f61a2e12a0bc8256e0739da22fd56345133db079216dcf4adda0dd6296f9",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea.jpg",
+          "sha256": "4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/6"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-CANVAS-REUSE",
+      "qualified_facts": [
+        "ROOT FULL native15 and actual MiniGradC0043/NG1008: same short bonneted splitglass131cab,3axles/reartandem, high rounded opaque windowlessLEFTcargo cover overlowboards, guardedroundlamps/frontwinch; colour/canvasfolds ignored.",
+        "Exact registered original reused byte-for-byte; old processing history not reclassified as pristine new generation. ProtectedcoreZILcanvas unchanged."
+      ],
+      "factual_source_pins": [
+        {
+          "key": "MIN-C0043",
+          "target_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+          "name_ru": "ЗИЛ-131, бортовой с тентом, камуфляж",
+          "manufacturer": "MiniGrad",
+          "path": "<REPO>/work/minigrad-pilot-20261127/hold-research/MIN-C0043-4d0ced2-PHOTO01.native",
+          "sha256": "1c18219319a4cbc71b9129f82e5aa0b6190c0a82d646b811bd7556567615d6eb",
+          "primary_image_before": null,
+          "FULL_viewed_by_A": true,
+          "sha256_recomputed_now": true,
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_UPLOAD"
+        },
+        {
+          "key": "NG-TR1008",
+          "target_id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+          "name_ru": "ЗИЛ-131, бортовой грузовик с тентом",
+          "manufacturer": "Nashi Gruzoviki",
+          "path": "<REPO>/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1008-PHOTO01.native",
+          "sha256": "7bb61b00f535adeb579b3d0201ead1952aaa53884dea5a7430cdf764944052a0",
+          "primary_image_before": null,
+          "FULL_viewed_by_A": true,
+          "sha256_recomputed_now": true,
+          "role": "FACTS_ONLY_NEVER_GENERATOR_INPUT_OR_UPLOAD"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-FIRE",
+      "qualified_facts": "ROOT FULL sources and native accepted: THREE axles; bonneted131 EXTENDED CREW cab with TWO LEFT doors/window zones, closed fire body, roof ladder and hose cylinders, forward monitor, blue beacons/guarded MAIN lamps. Bonnet unproved numerals removed; no short-cab PNS pump-box. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78746-1.native",
+          "expected_sha256": "cded17d4a62c7b4b2a53ad09374fcb94f55ff045a834906da840022ab2519401",
+          "actual_sha256": "cded17d4a62c7b4b2a53ad09374fcb94f55ff045a834906da840022ab2519401",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "78746",
+          "dimensions": [
+            470,
+            310
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e.jpg",
+          "actual_sha256": "1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e",
+          "gallery_observation_key_not_factory_identity": "173",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-FLATBED",
+      "qualified_facts": "ROOT FULL source and native accepted: Three axles; short bonneted131 cab, high open slatted cargo sides, rear spare, front winch and guarded round MAIN lamps. Broad base_vehicle only; ordinary colour/printing and exact hidden mechanisms/year/casting/SKU not asserted. Clean restrained fullsize catalogue style, native opaque1536x1024.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78420-1.native",
+          "sha256": "2cbf7677fff0fc809f02e7a8a3ad5deca4cc60fef12dc03ea9761a4166e06c6c",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_02005-1.native",
+          "sha256": "c70d228365182968d4000dd1e522343dbe9ba32d752b4ab220b977850308d0a4",
+          "FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": [
+        {
+          "path": "work/elecon-images-20261129/body-audit/body-physical-review-chunk04-ural-zil-rigids-chassis-dumpbeds-v1.json",
+          "sha256": "5920b8082a46ba2f793d205ed1fd68dcda272c3b19a6a85259041c003e639071",
+          "pointer": "/rows/7"
+        }
+      ]
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-FUEL-TANKER",
+      "qualified_facts": "ROOT FULL sources and native accepted: THREE axles, short bonneted131 cab, ONE cylindrical fuel tank/ONE top filler/ONE visible side hose tube, spare behind cab, amber beacon, front winch and guarded MAIN lamps. Generic base_vehicle; ordinary colour/printing ignored, no exactmechanics/year/SKU/casting claim. Clean fullsize catalogue finish.",
+      "factual_source_pins": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-88179-1.native",
+          "expected_sha256": "1d298a38ece5e4f596ba2fb45090eff7ed5757394d7bb79454831932cc278f3d",
+          "actual_sha256": "1d298a38ece5e4f596ba2fb45090eff7ed5757394d7bb79454831932cc278f3d",
+          "available": true,
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "source_record_key": "88179",
+          "dimensions": [
+            700,
+            467
+          ],
+          "full_visual_review_by_this_scope_audit": false,
+          "FULL_viewed_by_A_in_this_review": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/0f2582553548a21c7eef4392faa5cfe0730259750ae08f25c67e201cd110b1aa.jpg",
+          "actual_sha256": "0f2582553548a21c7eef4392faa5cfe0730259750ae08f25c67e201cd110b1aa",
+          "gallery_observation_key_not_factory_identity": "176",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "role": "FACTS_ONLY_NEVER_CONDITIONING_OR_PUBLIC_ASSET",
+          "FULL_viewed_by_A_in_this_review": true,
+          "factory_execution_approval": false
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-MAZ7310-AIRPORT-FIRE",
+      "qualified_facts": "ROOT FULL output against actual source body: ['ExactlyFOURaxles2+2 andTWOfrontcabpods; samecorefrontchassis family.', 'Additional1000pxModeleconframe positively locates monitorassembly centrallyBETWEENfrontcabpods, pointingFORWARD. Two close metal tube-like outlets visible fromoneassembly, not independent cannon towers.', 'Longlowtankbody withroundedshoulders/TWOdomefillers, vented/ribbedroofareas, lowlongsidechests. MiniatureMM93monitorconfiguration may be stowed/missingaccessory; not an extra target.', 'Primary authored aviationfire-trainingmanual independently states stationaryCOMBINEDmonitor betweenfrontcabs.'] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_06002-1.native",
+          "sha256": "193db851c6a9a9023409c5bbd7e357fff8c83f46c9ee03d4abef106230b93d39",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/69c3e4d16366c9f9c0c63d13cff57aa5c208dfda6016a26e6b77b64cfb56b7bc.jpg",
+          "sha256": "69c3e4d16366c9f9c0c63d13cff57aa5c208dfda6016a26e6b77b64cfb56b7bc",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    },
+    {
+      "group_id": "ELECON-MAZ7310-FLATBED",
+      "qualified_facts": "ROOT FULL output against actual source body: ['ExactlyFOURaxles in2front+2rear pairs with conspicuouslongmiddlewheelbasegap. TWOdistinctcabpods side-by-side and centrechannel, notonewidecab.', 'LongOPENdropsideplatform with highSLATTEDupperextensions; centralenginehousing behindcabs.', 'Smallbluebeacon andcompactroundcabroofunit visible; no tall crane/missile/tankerbody.'] Clean full-size finish, correct LEFTfrontthreequarter/noseLEFT, native geometry preserved. MAZ 4axles2+2/twinpods/verticalcentralgrille/source roofpositions; firecompactcombinedmonitor. Far passenger interior dark, no conspicuous second control.",
+      "factual_source_pins": [
+        {
+          "path": "work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/mm93-elecon_06001-1.native",
+          "sha256": "42af760c6a303a773c1e305cf0dc5b144edc643cb75c586d019a62360462a21e",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        },
+        {
+          "path": "work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/c9f20bd4b8c32de1e3fec21e4e2a1904077c9fc4a421936d941a8e4ca1cd976b.jpg",
+          "sha256": "c9f20bd4b8c32de1e3fec21e4e2a1904077c9fc4a421936d941a8e4ca1cd976b",
+          "FULL_viewed_by_this_reviewer": true,
+          "role": "ACTUAL_MINIATURE_FOREIGN_FACTS_ONLY_NEVER_CONDITIONING"
+        }
+      ],
+      "factual_carrier_refs": []
+    }
+  ]
+}

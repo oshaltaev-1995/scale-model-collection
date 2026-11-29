@@ -1,0 +1,19 @@
+{
+  "schema": "ELECON_INSTALLED_BOUNDED_TEXT_PACKAGE",
+  "source_pack_manifest_sha256": "f5a5fa2e46cfdb6685f33f7f3a9b2100639098860ce9c5664752b11961e38cb1",
+  "files": {
+    "00-summary.json": "6d8cdb451a446161cbba59417cae83e692cd0b49c30f1dcce237afb13c6b00e9",
+    "01-masters56-bindings76.json": "1af806929808da2ffb828142e36e4bf575c3da7a7c4bc3dcb566822990493ff5",
+    "02-exact-prompts130-and-call-projections.json": "e1f9b1711b7b9730376fcb90e2aee1534468598cce64bd21103a861bdbe82ac4",
+    "03-root-decisions.json": "6b9121379360b2ea3baadebad8717fb853e5aef2f61bc930a7c06655f00c3dad",
+    "04-public-checks.json": "5ad3604723ec22b0f32b37515f12f53031e6edd222b0bc78a3f8043d49d66261",
+    "05-contract-source-pins.json": "94da8081b4c7aafbb5a70eee45e33e580718a358d6aaf4f7d5275e9d41e676ea",
+    "README.md": "0ef89c30c2f28f784fd169f858a031bae4282bcbb5916b185cd8514716ce7b0d",
+    "canonical-standard-documentary.py": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+    "manifest.json": "f5a5fa2e46cfdb6685f33f7f3a9b2100639098860ce9c5664752b11961e38cb1",
+    "public-helper-documentary.py": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+    "verifier-documentary.py": "7cdc0f1f06faeb6fe21b299f88f822c1762c2f45bb7cc959e666585652d5f30d"
+  },
+  "self_excluded": true,
+  "full_final_proof_sha256": "9b3be2df6c856c767160af7be5a832940cb9d4e274e712f9d7dd1468454351fb"
+}

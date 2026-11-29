@@ -1,0 +1,945 @@
+{
+  "schema": "NEXT_TWO_IMAGE_FINAL_PUBLIC_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "total_current_items": 4045,
+  "core_card_count": 7,
+  "core_final_image_count": 7,
+  "core_final_image_gaps": [],
+  "new_primary_media_bindings": 7,
+  "baseline_primary_media": 1491,
+  "final_primary_media": 1498,
+  "accepted_asset_groups": 6,
+  "accepted_new_generation_groups": 4,
+  "accepted_existing_original_groups": 2,
+  "actual_generation_call_count": 9,
+  "old1491_primary_bindings_exact_RU_EN": true,
+  "all_UUIDs_and_list_projection_fields_timestamps_preserved": true,
+  "detail_alias_projection_diagnostic_sha256": "07e6be32f8f3468021ceb7dfd5a8c7fd55f4c5c9403765e9e58df2a53fe7e407",
+  "fresh_detail_aliases_match_pinned_current_observation": true,
+  "detail_aliases_pre_batch_preservation_claim": false,
+  "public_field_preservation_scope": "ALL_BASELINE_RUEN_LIST_PROJECTION_FIELDS_AND_TIMESTAMPS;FRESH_DETAIL_EQUIVALENT_EXCEPT_EXACT_PINNED_CURRENT_DETAIL_ALIAS_PROJECTION",
+  "shared_asset_decoded_body_identity_checked": true,
+  "distinct_groups_decoded_body_uniqueness_checked": true,
+  "native_checks": [
+    {
+      "group_id": "NEXT2-SENAT-REUSE",
+      "kind": "existing_registered_original",
+      "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.0,
+        "border_p95_delta": 0,
+        "corner_patch_spread": 0.0,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          256,
+          1320,
+          808
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1406,
+          0.25,
+          0.1406,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-4502-REUSE",
+      "kind": "existing_registered_original",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.14,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.81,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          216,
+          1328,
+          856
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1302,
+          0.2109,
+          0.1354,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "NEXT2-ARSENAL",
+      "kind": "new_generation",
+      "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.19,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          264,
+          1328,
+          816
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1406,
+          0.2578,
+          0.1354,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-4505-EARLY",
+      "kind": "new_generation",
+      "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.42,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.83,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          256,
+          1288,
+          816
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.151,
+          0.25,
+          0.1615,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "kind": "new_generation",
+      "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.12,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.86,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          248,
+          1328,
+          776
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1458,
+          0.2422,
+          0.1354,
+          0.2422
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "kind": "new_generation",
+      "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.98,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.62,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          344,
+          1352,
+          704
+        ],
+        "subject_width_ratio": 0.7604,
+        "subject_height_ratio": 0.3516,
+        "margins": [
+          0.1198,
+          0.3359,
+          0.1198,
+          0.3125
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    }
+  ],
+  "existing_original_lineage_checks": [
+    {
+      "group_id": "NEXT2-SENAT-REUSE",
+      "source_item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "source_media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+      "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "proof_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+      "proof_pointer": "/rows/1/publication"
+    },
+    {
+      "group_id": "NEXT2-4502-REUSE",
+      "source_item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "source_media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "proof_path": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+      "proof_pointer": "/media_operations/18"
+    }
+  ],
+  "new_binding_targets": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+    "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+    "d787eae9-4580-44aa-83e6-6405e0a24a93",
+    "f632f813-0e4c-4219-b165-f916f8f49230"
+  ],
+  "extra_cross_targets": [
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+  ],
+  "detail_and_gallery_body_checks": [
+    {
+      "item_id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "group_id": "NEXT2-ARSENAL",
+      "locale": "ru",
+      "media_id": "e73af4ea-9fb5-5c61-a6a0-62d7fed3b170",
+      "gallery": {
+        "label": "Gallery 043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:01.881315+00:00",
+        "status": 200,
+        "bytes": 26888,
+        "content_type": "image/webp",
+        "sha256": "3035093fe47d26b12d7add8fcca41640c366aa450219aaf2e9ab19e4d0b4b4a2",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "152c80635ba34bb9bb40148c4a2961271d653b2108f1094b7c3d305fec194efa"
+      },
+      "detail": {
+        "label": "Detail 043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:02.885865+00:00",
+        "status": 200,
+        "bytes": 54826,
+        "content_type": "image/webp",
+        "sha256": "6c87fe6a809230e4e5fdb258a0a2bc1a8d309e9c6ca58f9c81ac98433d711529",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "843f3a5575d9a24529a6b528c6b9beb182db5b547e646dbc8671c0ae773157f4"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [
+        "Aurus Arsenal"
+      ],
+      "alias_projection_difference_recorded": true
+    },
+    {
+      "item_id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "group_id": "NEXT2-ARSENAL",
+      "locale": "en",
+      "media_id": "e73af4ea-9fb5-5c61-a6a0-62d7fed3b170",
+      "gallery": {
+        "label": "Gallery 043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:01.749268+00:00",
+        "status": 200,
+        "bytes": 26888,
+        "content_type": "image/webp",
+        "sha256": "3035093fe47d26b12d7add8fcca41640c366aa450219aaf2e9ab19e4d0b4b4a2",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "152c80635ba34bb9bb40148c4a2961271d653b2108f1094b7c3d305fec194efa"
+      },
+      "detail": {
+        "label": "Detail 043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:02.797373+00:00",
+        "status": 200,
+        "bytes": 54826,
+        "content_type": "image/webp",
+        "sha256": "6c87fe6a809230e4e5fdb258a0a2bc1a8d309e9c6ca58f9c81ac98433d711529",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "843f3a5575d9a24529a6b528c6b9beb182db5b547e646dbc8671c0ae773157f4"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [
+        "Aurus Arsenal"
+      ],
+      "alias_projection_difference_recorded": true
+    },
+    {
+      "item_id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "group_id": "NEXT2-4502-REUSE",
+      "locale": "ru",
+      "media_id": "4e3d81b1-7e07-5139-94f3-968b31e1a30e",
+      "gallery": {
+        "label": "Gallery 7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:03.630403+00:00",
+        "status": 200,
+        "bytes": 27220,
+        "content_type": "image/webp",
+        "sha256": "64f47e97b7fb8e8dd6d09d1a9be735b3500ce9d26408d704d1b9485eded75df2",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "9db41b77c42728b71502bdb6364210edec608246dc299d8696d947a2c46fcfe6"
+      },
+      "detail": {
+        "label": "Detail 7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:04.627403+00:00",
+        "status": 200,
+        "bytes": 56478,
+        "content_type": "image/webp",
+        "sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "bd1ba1204534abce830c0b89ad6b833b80fd3b5d33b8ab6abf0f7000502398d1"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "group_id": "NEXT2-4502-REUSE",
+      "locale": "en",
+      "media_id": "4e3d81b1-7e07-5139-94f3-968b31e1a30e",
+      "gallery": {
+        "label": "Gallery 7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:03.696263+00:00",
+        "status": 200,
+        "bytes": 27220,
+        "content_type": "image/webp",
+        "sha256": "64f47e97b7fb8e8dd6d09d1a9be735b3500ce9d26408d704d1b9485eded75df2",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "9db41b77c42728b71502bdb6364210edec608246dc299d8696d947a2c46fcfe6"
+      },
+      "detail": {
+        "label": "Detail 7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:04.459289+00:00",
+        "status": 200,
+        "bytes": 56478,
+        "content_type": "image/webp",
+        "sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "bd1ba1204534abce830c0b89ad6b833b80fd3b5d33b8ab6abf0f7000502398d1"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "group_id": "NEXT2-4505-EARLY",
+      "locale": "ru",
+      "media_id": "d6a7fcf6-4e30-5188-827a-8bce106ca1b9",
+      "gallery": {
+        "label": "Gallery 9aebb6c1-6774-45ef-adba-3c11c512454c",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:05.445132+00:00",
+        "status": 200,
+        "bytes": 24124,
+        "content_type": "image/webp",
+        "sha256": "ea1f3feead03c7dd234130205953358e11ebb2fe39906e66ba76d235ec2b98e5",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "3a0523f243f95d64a21b43dbd2fbd3dece176cb8e78607a777ecb1f28e77a68d"
+      },
+      "detail": {
+        "label": "Detail 9aebb6c1-6774-45ef-adba-3c11c512454c",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:06.468585+00:00",
+        "status": 200,
+        "bytes": 49646,
+        "content_type": "image/webp",
+        "sha256": "917b0e83ff31490fa07f6aaabdfc0d025adca55898a8bcf1255993e36367a1ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "99784f5a26689649679e9fe07e59d5d85a42ee29b7292a9d8595142b4c1d1c88"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "group_id": "NEXT2-4505-EARLY",
+      "locale": "en",
+      "media_id": "d6a7fcf6-4e30-5188-827a-8bce106ca1b9",
+      "gallery": {
+        "label": "Gallery 9aebb6c1-6774-45ef-adba-3c11c512454c",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:05.469334+00:00",
+        "status": 200,
+        "bytes": 24124,
+        "content_type": "image/webp",
+        "sha256": "ea1f3feead03c7dd234130205953358e11ebb2fe39906e66ba76d235ec2b98e5",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "3a0523f243f95d64a21b43dbd2fbd3dece176cb8e78607a777ecb1f28e77a68d"
+      },
+      "detail": {
+        "label": "Detail 9aebb6c1-6774-45ef-adba-3c11c512454c",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:06.386538+00:00",
+        "status": 200,
+        "bytes": 49646,
+        "content_type": "image/webp",
+        "sha256": "917b0e83ff31490fa07f6aaabdfc0d025adca55898a8bcf1255993e36367a1ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "99784f5a26689649679e9fe07e59d5d85a42ee29b7292a9d8595142b4c1d1c88"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "group_id": "NEXT2-4505-EARLY",
+      "locale": "ru",
+      "media_id": "d97725a1-1db8-547f-8ba8-e8a173dc4c8a",
+      "gallery": {
+        "label": "Gallery c4022f04-4976-4bd0-9970-dd38c4aca83b",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:07.468722+00:00",
+        "status": 200,
+        "bytes": 24124,
+        "content_type": "image/webp",
+        "sha256": "ea1f3feead03c7dd234130205953358e11ebb2fe39906e66ba76d235ec2b98e5",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "3a0523f243f95d64a21b43dbd2fbd3dece176cb8e78607a777ecb1f28e77a68d"
+      },
+      "detail": {
+        "label": "Detail c4022f04-4976-4bd0-9970-dd38c4aca83b",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:08.283864+00:00",
+        "status": 200,
+        "bytes": 49646,
+        "content_type": "image/webp",
+        "sha256": "917b0e83ff31490fa07f6aaabdfc0d025adca55898a8bcf1255993e36367a1ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "99784f5a26689649679e9fe07e59d5d85a42ee29b7292a9d8595142b4c1d1c88"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "group_id": "NEXT2-4505-EARLY",
+      "locale": "en",
+      "media_id": "d97725a1-1db8-547f-8ba8-e8a173dc4c8a",
+      "gallery": {
+        "label": "Gallery c4022f04-4976-4bd0-9970-dd38c4aca83b",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:07.428528+00:00",
+        "status": 200,
+        "bytes": 24124,
+        "content_type": "image/webp",
+        "sha256": "ea1f3feead03c7dd234130205953358e11ebb2fe39906e66ba76d235ec2b98e5",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "3a0523f243f95d64a21b43dbd2fbd3dece176cb8e78607a777ecb1f28e77a68d"
+      },
+      "detail": {
+        "label": "Detail c4022f04-4976-4bd0-9970-dd38c4aca83b",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:08.760939+00:00",
+        "status": 200,
+        "bytes": 49646,
+        "content_type": "image/webp",
+        "sha256": "917b0e83ff31490fa07f6aaabdfc0d025adca55898a8bcf1255993e36367a1ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "99784f5a26689649679e9fe07e59d5d85a42ee29b7292a9d8595142b4c1d1c88"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "locale": "ru",
+      "media_id": "9f8a78c3-99f9-5969-9d2d-5f9969c83d44",
+      "gallery": {
+        "label": "Gallery c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:09.052480+00:00",
+        "status": 200,
+        "bytes": 24754,
+        "content_type": "image/webp",
+        "sha256": "a5fb4defc7b10ccbc40f59410307175d87ccb7e2935d1b4c807d55bc8e7c7b1a",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "34ea288ca8d34e3515a013e7aae5f54cef510e0cf7f4d5c781b53e03ddbdde5d"
+      },
+      "detail": {
+        "label": "Detail c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:10.048598+00:00",
+        "status": 200,
+        "bytes": 50952,
+        "content_type": "image/webp",
+        "sha256": "c1f085931bc699c4f9612d62fedbb4ede820e71c85a434dd2e26b9913c55c801",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "b4e8a1c4bd000887813b8b84649421776713964981b3cad8dcb8937b044a84d4"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "locale": "en",
+      "media_id": "9f8a78c3-99f9-5969-9d2d-5f9969c83d44",
+      "gallery": {
+        "label": "Gallery c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:09.521703+00:00",
+        "status": 200,
+        "bytes": 24754,
+        "content_type": "image/webp",
+        "sha256": "a5fb4defc7b10ccbc40f59410307175d87ccb7e2935d1b4c807d55bc8e7c7b1a",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "34ea288ca8d34e3515a013e7aae5f54cef510e0cf7f4d5c781b53e03ddbdde5d"
+      },
+      "detail": {
+        "label": "Detail c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:10.430590+00:00",
+        "status": 200,
+        "bytes": 50952,
+        "content_type": "image/webp",
+        "sha256": "c1f085931bc699c4f9612d62fedbb4ede820e71c85a434dd2e26b9913c55c801",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "b4e8a1c4bd000887813b8b84649421776713964981b3cad8dcb8937b044a84d4"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "locale": "ru",
+      "media_id": "6ce207a6-d230-56f5-af2c-b29fa100ef04",
+      "gallery": {
+        "label": "Gallery d787eae9-4580-44aa-83e6-6405e0a24a93",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:10.873184+00:00",
+        "status": 200,
+        "bytes": 18908,
+        "content_type": "image/webp",
+        "sha256": "49548b3071e64c737c266e4fae15caae37f83c07e3839a5aab6674bb362facb0",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "61ebf0b3995960a10412ed0554c7245c3750874d317e9d0ff536827d4bc2749c"
+      },
+      "detail": {
+        "label": "Detail d787eae9-4580-44aa-83e6-6405e0a24a93",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:11.692459+00:00",
+        "status": 200,
+        "bytes": 39476,
+        "content_type": "image/webp",
+        "sha256": "e8d42625f4645dffdd64f12adb77a45c3c8aba278d66000c26154223a5dd569c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "6db3ab6e745f9ef352412f4c96ac93ed87e77c48e998d1f97cde226fbbd78d27"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "locale": "en",
+      "media_id": "6ce207a6-d230-56f5-af2c-b29fa100ef04",
+      "gallery": {
+        "label": "Gallery d787eae9-4580-44aa-83e6-6405e0a24a93",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:11.245485+00:00",
+        "status": 200,
+        "bytes": 18908,
+        "content_type": "image/webp",
+        "sha256": "49548b3071e64c737c266e4fae15caae37f83c07e3839a5aab6674bb362facb0",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "61ebf0b3995960a10412ed0554c7245c3750874d317e9d0ff536827d4bc2749c"
+      },
+      "detail": {
+        "label": "Detail d787eae9-4580-44aa-83e6-6405e0a24a93",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:12.208468+00:00",
+        "status": 200,
+        "bytes": 39476,
+        "content_type": "image/webp",
+        "sha256": "e8d42625f4645dffdd64f12adb77a45c3c8aba278d66000c26154223a5dd569c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "6db3ab6e745f9ef352412f4c96ac93ed87e77c48e998d1f97cde226fbbd78d27"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [],
+      "alias_projection_difference_recorded": false
+    },
+    {
+      "item_id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "group_id": "NEXT2-SENAT-REUSE",
+      "locale": "ru",
+      "media_id": "f60e3bf4-c955-55d9-8477-b673409ca14f",
+      "gallery": {
+        "label": "Gallery f632f813-0e4c-4219-b165-f916f8f49230",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:12.561271+00:00",
+        "status": 200,
+        "bytes": 32532,
+        "content_type": "image/webp",
+        "sha256": "8bb1bb3d4b9ea2c4115505c47379f1cedfb0b69636f91ffa78b24d53080cad0c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "0482b1b85bb2f5e82d76f49e4a58f2908b2851c91940a999e56d7ce9b7a81b97"
+      },
+      "detail": {
+        "label": "Detail f632f813-0e4c-4219-b165-f916f8f49230",
+        "locale": "ru",
+        "at_utc": "2026-11-29T03:56:13.464603+00:00",
+        "status": 200,
+        "bytes": 66194,
+        "content_type": "image/webp",
+        "sha256": "e5477d78deec0b45dfe07d07abb487b2656a2e1ef4be4e32e5c8a5cff982aa57",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "fc699c7d20133e9123f0c480187079d3ca5afa246bb09f5ef1c67db187085f7d"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [
+        "Aurus Senat"
+      ],
+      "alias_projection_difference_recorded": true
+    },
+    {
+      "item_id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "group_id": "NEXT2-SENAT-REUSE",
+      "locale": "en",
+      "media_id": "f60e3bf4-c955-55d9-8477-b673409ca14f",
+      "gallery": {
+        "label": "Gallery f632f813-0e4c-4219-b165-f916f8f49230",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:12.954640+00:00",
+        "status": 200,
+        "bytes": 32532,
+        "content_type": "image/webp",
+        "sha256": "8bb1bb3d4b9ea2c4115505c47379f1cedfb0b69636f91ffa78b24d53080cad0c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "0482b1b85bb2f5e82d76f49e4a58f2908b2851c91940a999e56d7ce9b7a81b97"
+      },
+      "detail": {
+        "label": "Detail f632f813-0e4c-4219-b165-f916f8f49230",
+        "locale": "en",
+        "at_utc": "2026-11-29T03:56:13.846639+00:00",
+        "status": 200,
+        "bytes": 66194,
+        "content_type": "image/webp",
+        "sha256": "e5477d78deec0b45dfe07d07abb487b2656a2e1ef4be4e32e5c8a5cff982aa57",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "no_exif": true,
+        "no_xmp": true,
+        "decoded_pixel_sha256": "fc699c7d20133e9123f0c480187079d3ca5afa246bb09f5ef1c67db187085f7d"
+      },
+      "list_aliases_observed": [],
+      "detail_aliases_observed": [
+        "Aurus Senat"
+      ],
+      "alias_projection_difference_recorded": true
+    }
+  ],
+  "transport_recoveries": [],
+  "JSON_GET_count": 128,
+  "decoded_WebP_body_GET_count": 28,
+  "total_successful_GET_count": 156,
+  "original_byte_identity_scope": "LOCAL_CURRENT_ORIGINAL_AND_ACTUAL_OWNER_SHA_NOT_PUBLIC_ORIGINAL_DOWNLOAD",
+  "auth_or_cookies_used": false,
+  "signed_urls_persisted": false,
+  "production_mutations": false,
+  "atomic_database_snapshot_claim": false,
+  "started_at_utc": "2026-11-29T03:54:38.505924+00:00",
+  "completed_at_utc": "2026-11-29T03:56:13.996927+00:00",
+  "baseline_sha256": "5c9818615d29aef736eaf72181e776415b3c8bbc39ec0fb598c09c10f5c2d9f8",
+  "binding_sha256": "973ac92ce6f4fb5bcc71389fe2dfa93fa604c72b54c75b0943b5324b0f0c3278",
+  "frozen_ledger_sha256": "d04fce21d32b89a4a023d30c7e51227533d569d86f199bd3816065315d96e60c",
+  "verification_code_sha256": "7a72b51fff63cdb51095978aefb29525831f1277f5ec226af0fbac061545169a",
+  "request_receipts_summary": {
+    "count": 128,
+    "canonical_json_sha256": "4c282305d6de96fa2a0cc01e0f8ef73f5ce123fa6ef7554c7db4c7a822d4900b"
+  },
+  "full_NET_original_sha256": "640fa5afee435774927ec5a8dc4c08df89fd804379dd8baf92a24e449c78f7f3"
+}

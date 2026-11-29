@@ -1,0 +1,149 @@
+{
+  "schema": "NEXT_TWO_IMAGES_SELECTION_RECOMMENDATION",
+  "status": "ROOT_FINAL_SELECTION_TECHNOPARK_AND_ELEKTROPRIBOR_RECORDED",
+  "at_utc": "2026-11-29T03:23:04.961984+00:00",
+  "baseline": {
+    "path": "REPO/work/soviet-remakes-images-20261128/final-public-verification-actual.json",
+    "sha256": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919",
+    "status": "PASS_PUBLIC_SCOPE",
+    "completed_at_utc": "2026-11-28T22:06:16.446123+00:00",
+    "total_items": 4045,
+    "with_primary": 1491,
+    "missing_primary": 2554
+  },
+  "coverage_audit": {
+    "path": "REPO/work/next-two-images-20261129/selection-audit/manufacturer-and-series-coverage.json",
+    "sha256": "901fbe0bb67c2e1a73f6d944974c6213a1e8ba1954e30ce44503ca0c6b79ce77"
+  },
+  "global_group_map": {
+    "path": "REPO/work/next-two-images-20261129/selection-audit/global-candidate-body-group-map.json",
+    "sha256": "a5d765980c608ec10e9768ee76172970503c9c4ddcd005b252984c8a4afe4b09"
+  },
+  "wave_P_reconciliation": {
+    "path": "REPO/work/next-two-images-20261129/selection-audit/wave-p-reconciliation.json",
+    "sha256": "fa3866474ada4c72a2a5bfadf9d299bd6216ec55fec3240c7b24516a54d931c9"
+  },
+  "selection_rule": "Rootchooses smallunfinishedmanufacturerpair with usefulcompletevehiclecrosscatalogueopportunities. This is return-adjusted practical prioritisation, not an objective provenminimum nor purefewestgaps sort.",
+  "selected_ranking": [
+    {
+      "rank": 1,
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_ru": "Технопарк",
+      "total": 2,
+      "missing": 2,
+      "effort": "Two source/body identities; sedan existingnativelead, Arsenal likelyone newmaster. Conditional1–2newmasters; notsixmasterassumption.",
+      "source_certainty": "Legacyitemnamesonlyhere; scale/brand/articleNULL. NeedactualSenatsedanvsliMoandArsenalbodyproof before generation.",
+      "crosssite": "DeASenatsedanexistsillustrated, limo/convertibleexcluded; noexternalemptyArsenalfound."
+    },
+    {
+      "rank": 2,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_ru": "Электроприбор",
+      "total": 5,
+      "missing": 4,
+      "effort": "One4502reusecandidatefamily+threepotentialnewbodyassets(4505/twosemitrailercombinations), plusboundedbodyfactretrieval. Conditional3–4newmasters.",
+      "source_certainty": "Published5sourcecohortconfirmed;2missingcombinationbodiespreviouslyphotographed,4502/4505historicallyconfirmedbutactualphotoavailabilitygapexplicit.",
+      "crosssite": "5extraemptyUUIDprospectsacrossSSM/AIST/MODIMIO; noexistingillustrationsreplaced."
+    }
+  ],
+  "smallest_gap_alternative_not_selected": {
+    "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+    "manufacturer_ru": "Агат",
+    "total": 9,
+    "missing": 1,
+    "target": {
+      "item_id": "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+      "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "manufacturer_name_ru": "Агат",
+      "name_ru": "ГАЗ-3221 «ГАЗель»",
+      "name_en": "GAZ-3221 Gazelle",
+      "prototype_model": "ГАЗ-3221",
+      "article_number": null,
+      "scale": null,
+      "series": null,
+      "primary_image": null,
+      "role": "FUTURE_ONLY_NOT_CURRENT_THIRD_COHORT",
+      "geometry_approved": false
+    },
+    "donor": {
+      "item_id": "188bb61c-6f2e-4ee5-b033-ca482ecfbf19",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name_ru": "DeAgostini",
+      "name_ru": "ГАЗ-3221 «ГАЗель»",
+      "name_en": "GAZ-3221 «GAZelle»",
+      "prototype_model": null,
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "91697757-c5b4-5114-a000-862b113d3a41",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды СССР и Соцстран"
+      },
+      "primary_image": {
+        "media_id": "10a60af5-32d7-56c6-8a22-500861347469",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini ГАЗ-3221 «ГАЗель»",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "EXACT_NAME_CURRENT_ILLUSTRATED_LEAD_NOT_BODY_APPROVAL",
+      "geometry_approved": false
+    },
+    "is_catalogue_placeholder_claim": false,
+    "identification_basis": "BothRUENitemmetadata consistentlynameAgat; genericmanufacturerendpointomissiondoesnotmakeitplaceholder.",
+    "decision": "Rootexplicitlyqueuedlikelyzero-generationreuseforfuture, notcurrentthirdcohort."
+  },
+  "larger_nextalternatives": [
+    {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "total": 17,
+      "with_primary_image": 0,
+      "missing_primary_image": 17
+    },
+    {
+      "manufacturer_id": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "total": 22,
+      "with_primary_image": 2,
+      "missing_primary_image": 20
+    },
+    {
+      "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "total": 38,
+      "with_primary_image": 2,
+      "missing_primary_image": 36
+    },
+    {
+      "manufacturer_id": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "total": 40,
+      "with_primary_image": 3,
+      "missing_primary_image": 37
+    }
+  ],
+  "source_evidence_pins": {
+    "REPO/docs/renovation-2026/reports/2026-11-28-FIVE-MANUFACTURERS-PRODUCTION-IMPORT.md": "7a4430ebbac985b89b5fc0db98b083526377b11f32ffe36eaa9726adf5e6c6db",
+    "REPO/work/five-new-datasets-20261128/elektropribor-review/root10-factual-and-field-proposal-v2.json": "4055afae74d416e7d86d969ef5c175ffdd7556c6313f2797920acc61ec678399",
+    "REPO/docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/elektropribor.json": "1d0fb67b70ba73e2fce89428bc4709f660ef090c8791a227af03e13cfd61cf6f"
+  },
+  "physical_review_scope": "Metadata/reconciliationonly; independentnative/bodyQA/sourcecaptureownedbyotheragents/root. No geometry or publicationacceptance claimed.",
+  "HTTP_calls": 0,
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "Git_mutations": 0
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "ROOT_TECHNOPARK_FACTUAL_BODY_REVIEW",
+  "at_utc": "2026-11-29T03:34:15.934672+00:00",
+  "scope": "Genericexistingcardsbase_vehicleonly;noarticle/scale/year/servicecastingfieldchanges",
+  "source_refs": [
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/arsenal-front-prototype-facts-only.jpg",
+      "sha256": "dc3f726ea9974169fd7be137402fb0bfebffae78e9e2c0ddae0ec10aa4f06e40",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/arsenal-rear-prototype-facts-only.jpg",
+      "sha256": "acd5395383c4a18be6b255311f02eceeaeae5a6883f1cf14a97d73f451840dc6",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo01.native",
+      "sha256": "2db632544e2818d3305d2ab5001b68106f6941189fc4ff3e68dd7d5994fc57c0",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo03.native",
+      "sha256": "e8b5425869d1eca4bab77fe135fbdecf8416053d1be348df81b4a1e0881e6c17",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo04.native",
+      "sha256": "a95f2ac7189f5b690cc219201737e4e7e9d2927532091ccbc76c9965364ab568",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo05.native",
+      "sha256": "c87d8c4edf1e3e822978eeae1785da8405db05c682ade7d05285917ee02bbc12",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo12.native",
+      "sha256": "3dfe061e40b36e89f25740684a1eab290e83d8eb7bba093a6fc6eaa3dc0225bb",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo13.native",
+      "sha256": "d19635f133444701c413d0bdecec41aef92c11bac38627f540cee9c1dfd6b1a6",
+      "root_FULL_viewed": true,
+      "role": "FOREIGN_FACTS_ONLY_NO_CONDITIONING_OR_PUBLIC_UPLOAD"
+    }
+  ],
+  "firsthand_collector_page": {
+    "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-collector.html",
+    "sha256": "4de5590af06578c128d85836c755a2937d9c6c3deb33b9ca9897cb847f5dc5df",
+    "url": "https://pikabu.ru/story/modeli_avtomobiley_aurus_senat_i_arsenal_ot_firmyi_tekhnopark_po_litsenzii_fgup_nami_12763287",
+    "author_role": "Collectorownphotographs;variantclaimfirsthandtestimony,notOEMproductionhistory",
+    "root_reviewed_encoding": "cp1251"
+  },
+  "prototype_photo_pages": [
+    "https://commons.wikimedia.org/wiki/File:Aurus_Arsenal_black_front.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aurus_Arsenal_black_rear.jpg"
+  ],
+  "prototype_primary_origin": "PhotographerDIM68 originaldocumentaryviews viaCommons/Platesmania;licencereviewflagnotresolved,no conditioningrightsclaimed",
+  "facts": {
+    "Senat": "Firsthandordinary4doorsaloonbody/front/reardoorquarterprofile matchescurrentownDeA5d8 original;distinctlimo/cabriolet excluded. TargetgenericprototypeSenat,noSKU/scale/serviceflags. Articleexplicitlyreportsdifferingbeacon/electronicvariants; ROOTbase_vehicleacceptancewithoutbeaconsisnotcolourwaiveroverevidencedservicehardware.",
+    "Arsenal": "Longtallfirstgenminivan,frontdoors+slidingsidedoors/smallventinlongsideglass,twosplitreardoors/verticalrearlampstrips,roofrails/runningboards. Actualescortexemplarhastwosmallindividualblue/redbeacons,wideverticalchromegrille/slimwideprojector+LEDfrontlamps/blackmeshcornerintakes. Nativev2acceptedafterexactfrontandframingcorrection."
+  },
+  "limitations": [
+    "Toyscale/precisecasting/electronicsnotasserted;metadataunchanged.",
+    "NoOEMArsenalphotoobtainedfromNAMIsites:timeout/TLSfailurepreserved,noTLSbypass.",
+    "NewArsenalFRESHtext-onlythenOWNv1edit,no foreignpixels; SenatreusecurrentregisteredPNGhasdocumentedhistoricaltechnicalprocessingnotrelabelleduntouchedbuiltin."
+  ],
+  "new_Arsenal_adoption": {
+    "path": "REPO/work/next-two-images-20261129/root-adoption-arsenal-v2.json",
+    "sha256": "6a1be877f7d539c9e1ab63ddc911b29f64b8293e865fa9a1e3cb90baf19b0fcb"
+  },
+  "Senat_reuse_adoption": {
+    "path": "REPO/work/next-two-images-20261129/root-adoption-senat-reuse.json",
+    "sha256": "531df78f60b4b560a05133e55e9e87b14bd175180c1f221aee8ed57364694143"
+  }
+}

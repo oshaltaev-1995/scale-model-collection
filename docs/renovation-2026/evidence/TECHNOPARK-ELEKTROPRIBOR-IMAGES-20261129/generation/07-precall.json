@@ -1,0 +1,27 @@
+{
+  "schema": "NEXT2_EXACT_PRECALL_SEAL",
+  "at_utc": "2026-11-29T03:36:52.421542+00:00",
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "target_ids": [
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+  ],
+  "tool": "image_gen.imagegen",
+  "generation_mode": "EDIT_OWN_PREVIOUS_SAME_SUBJECT_ONLY",
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+  "arguments_sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+  "rootGO_sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "call_count_authorized_this_seal": 1,
+  "foreign_conditioning_pixels": 0,
+  "own_conditioning_images": [
+    {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v1.png",
+      "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+      "prior_receipt_path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v1.receipt.json",
+      "prior_receipt_sha256": "9f772b711edd8aff2fa338151adc07f0412a48bd955b70a3ce8495b33a9b525e"
+    }
+  ],
+  "pixel_transforms": []
+}

@@ -1,0 +1,257 @@
+{
+  "NEXT2-SENAT-REUSE": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:23:39.492305+00:00",
+    "group_id": "NEXT2-SENAT-REUSE",
+    "asset_kind": "existing_registered_original",
+    "target_ids": [
+      "f632f813-0e4c-4219-b165-f916f8f49230"
+    ],
+    "native_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/root/masters/2-master-v1.png",
+    "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+    "source_public_item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+    "source_public_media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+    "source_proof": {
+      "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+      "sha256": "e06a357e4600b8276ae388496a64b162d527c3f1d61ec88328f729974194a907",
+      "pointer": "/rows/1/publication",
+      "literal_fields": {
+        "item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+        "series_id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "event_type": "published",
+        "verified_at": "2026-11-16T22:48:52.683702+00:00",
+        "current_step": "completed",
+        "event_number": 1,
+        "issue_number": "2",
+        "quick_status": "published",
+        "master_sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+        "processing_status": "approved",
+        "prototype_granularity": "exact_modification",
+        "published_event_media_id": "1be393be-2b25-51d3-916f-104e812d97e4"
+      }
+    },
+    "source_proposal": {
+      "path": "REPO/work/next-two-images-20261129/independent-selection/senat-root-decision-bound-reuse-proposal-v1.json",
+      "sha256": "4361c96ef551152fc8b369533e62a049802af8468c91bb81c161ac59622e394c"
+    },
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "scope_limit": "Photographed specimen has roof beacons. The firsthand article explicitly describes differing beacon/electronic variants; the existing target card is genericSenat with no SKU/service identity. ROOT separately adopts generic base_vehicle illustration without beacons, not a statement that ordinary colour waiver removes emergency hardware or that a specific service casting is matched.",
+    "historical_processing_limit": "Current registered5d8 PNG was historically proportionally reframed/background-processed from an owned generated illustration; retained technical evidence explicitly records it. It is NOT relabelled an untouched builtin native output. Proposed reuse uploads exactly those current registered original bytes with zero NEW pixel transforms.",
+    "new_pixel_transforms": [],
+    "new_generation_calls": 0,
+    "production_method": "ordinary authenticated Owner UI only",
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-senat-reuse.json",
+      "sha256": "531df78f60b4b560a05133e55e9e87b14bd175180c1f221aee8ed57364694143"
+    }
+  },
+  "NEXT2-4502-REUSE": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:26:48.446090+00:00",
+    "group_id": "NEXT2-4502-REUSE",
+    "asset_kind": "existing_registered_original",
+    "target_ids": [
+      "7e8238b8-4b8f-4a43-86d6-1c7494e52d64"
+    ],
+    "native_path": "REPO/work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+    "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+    "source_public_item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+    "source_public_media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+    "source_proof": {
+      "path": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+      "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee",
+      "pointer": "/media_operations/18",
+      "literal_fields": {
+        "asset_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2",
+        "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+        "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+        "original_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+        "selection_fingerprint": "ce74d194f7283a28038596728a3332059e3cecf0dfcc190f56deb4f3482161cc",
+        "publication_fingerprint": "320c33b3fbdb8826cac6c48a81af3ba7c8d1a7f915a253d3b5dca14e7f501fcb",
+        "file_chooser_count": 1,
+        "save_and_publish_click_count": 1,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "rights_basis": "generated",
+        "rights_confirmed": true,
+        "owner_UI_sha_readback_exact": true,
+        "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+        "at_utc": "2026-11-28T17:22:06.688Z"
+      },
+      "asset_pointer": "/assets/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2"
+    },
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "factual_dossier": {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/elektro4-body-factual-dossier-v1.json",
+      "sha256": "27f027c8a6b5c2c1ba0af5bbe37cf65b8cbf34dc2b08c48d20d563ed608d1a7f"
+    },
+    "scope_limit": "Base full-size vehicle only. RootFULLviewed both complete180px targetphotos andlargeacceptednative:shorttwoaxleearlyroundedZIL130cab/earlyheadlampsaboveindicators/highrectangularribbedopenboxwithtallfrontbulkhead, bodydown/tailgateclosed. Source isLOWRESOLUTION andfinegrilleribcount/hinge/beadcountnotverified; noexactminiaturecasting/year/specimenpromise. Colourwaived; no555roundbed,4505troughbed,latecab,railgear substitution.",
+    "historical_processing_limit": "ExistingpreviouslyacceptedUltraownnativenoNEWtransform; previouscampaignreceiptpreserved.",
+    "new_pixel_transforms": [],
+    "new_generation_calls": 0,
+    "production_method": "ordinary authenticated Owner UI only",
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-4502-reuse.json",
+      "sha256": "82055ddd31c2a7a92c546d112197e1569e5f7565f8f7290241659ad308d53d2a"
+    }
+  },
+  "NEXT2-ARSENAL": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:32:22.260686+00:00",
+    "group_id": "NEXT2-ARSENAL",
+    "asset_kind": "new_generation",
+    "target_ids": [
+      "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+    ],
+    "native_path": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v2.png",
+    "native_original_path": "EXTERNAL_FILE/9c878b3eb0d5/exec-99bf72fd-5f53-40b5-99d5-432ac13bc489.png",
+    "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+    "produced_receipt": {
+      "path": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v2-generation-receipt.json",
+      "sha256": "d3c04b8a164bc7312a0dc834ad357f6e0895fa1252720b3cafed74e16c8ddac4"
+    },
+    "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+    "arguments_sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221",
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "manual_visual_assessment": {
+      "orientation": "compliant",
+      "camera_at_headlamp_height": true,
+      "complete_vehicle_visible": true,
+      "balanced_framing": true,
+      "restrained_catalogue_lighting": true,
+      "uniform_studio_background": true,
+      "calibrated_against_late_v2_r4": true
+    },
+    "factual_scope": "DocumentedfirstgenArsenallongtallescortminivan/2smallunlitbeacons/silverroofrails/runningboards/slidingdoorsandventpanes. Correctedshallowrectangularsingleprojectorfrontlamps/thinLEDs/blackmeshcornerintakes;noSenat/Komendant/otherminivansubstitution. Fullsizebasebodyonly,noexacttoySKU/scale/year/castingpromise.",
+    "advisory_framing_exception": "Canonicalnative72.40percentwidth/53.91height numericframingPASS,wholebeacons/rails/wheels/overhangsvisible. No externalpixeltransforms.",
+    "new_pixel_transforms": [],
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-arsenal-v2.json",
+      "sha256": "6a1be877f7d539c9e1ab63ddc911b29f64b8293e865fa9a1e3cb90baf19b0fcb"
+    }
+  },
+  "NEXT2-4505-EARLY": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:39:57.116482+00:00",
+    "group_id": "NEXT2-4505-EARLY",
+    "asset_kind": "new_generation",
+    "target_ids": [
+      "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+    ],
+    "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v2.png",
+    "native_original_path": "EXTERNAL_FILE/017286fd809c/exec-cb9a14a5-2786-49fd-8721-4fe21b034d09.png",
+    "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+    "produced_receipt": {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v2.receipt.json",
+      "sha256": "d92f40605ab51590a0e6fa65ece6b3baca1ff14a6150f171860d1c068ae85a23"
+    },
+    "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v2.arguments.json",
+    "arguments_sha256": "d5c18d1fed2aa828bd6617ca53136f3ee5e2d0874c5599108943e29861b6792b",
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "manual_visual_assessment": {
+      "orientation": "compliant",
+      "camera_at_headlamp_height": true,
+      "complete_vehicle_visible": true,
+      "balanced_framing": true,
+      "restrained_catalogue_lighting": true,
+      "uniform_studio_background": true,
+      "calibrated_against_late_v2_r4": true
+    },
+    "factual_scope": "EarlyZIL130cabheadlampHIGH/markerBELOW/gradedgrille,short2axle4x2,LOW4505troughbedwithflatupperwall/onehorizontalbead/slopinglowerpanel,widefrontvisor/tailgateears,bodydownemptytailgateclosed;rightsparefar-side. RootFULLcoreEPphotographsandSSM1259producerphoto confirmsbothpositiveUUIDs. DifferentlateModimiofront/UAMZexcluded;ordinarycolouronlywaived,noexactcasting/yearclaim.",
+    "advisory_framing_exception": "68.75percentW/54.69percentH canonicalframingPASS;wholebody/roofvisor/wheels/mirrorsvisible,balancedmargins,trueproportions.",
+    "new_pixel_transforms": [],
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-4505-early-v2.json",
+      "sha256": "e5824b0fe0aebcd1c0f44656f27cba95bc040e9b0cd39fe6f5006f9060c699c2"
+    }
+  },
+  "NEXT2-K4AMG-EARLY": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:39:57.150135+00:00",
+    "group_id": "NEXT2-K4AMG-EARLY",
+    "asset_kind": "new_generation",
+    "target_ids": [
+      "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+    ],
+    "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v2.png",
+    "native_original_path": "EXTERNAL_FILE/cac8ea02e5b8/exec-02d74011-8ced-4ca6-8603-533ce503c76e.png",
+    "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+    "produced_receipt": {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v2.receipt.json",
+      "sha256": "83233dbfebef1354e5de06f3a5dcca2d22ddd75b0a39bb1c91a223010e0d9e65"
+    },
+    "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+    "arguments_sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6",
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "manual_visual_assessment": {
+      "orientation": "compliant",
+      "camera_at_headlamp_height": true,
+      "complete_vehicle_visible": true,
+      "balanced_framing": true,
+      "restrained_catalogue_lighting": true,
+      "uniform_studio_background": true,
+      "calibrated_against_late_v2_r4": true
+    },
+    "factual_scope": "WholeearlyZIL130V1twoaxletractor+ONEaxleK4AMGsemi,THREEaxlestotal,twodistinctuprightroundedhoppervessels/conicallowerdischarges/TWOclosedtoplids/upperrail. Near-sideinventedladderremoved,actualpassenger-sideaccessoccluded;noexactunseenpipeworkclaim. Primary1990docsupports2vessels/upperloading/pneumaticcontextbutlater441510nottransferred. LatefrontSSM7035/AISTexcluded;wholecombinationnotstandalonetrailer.",
+    "advisory_framing_exception": "71.88percentW/51.56percentH canonicalframingPASS;wholetractor/semitrailer/hoppers/hatches/railinsidecanvas,naturalroadtrainproportions.",
+    "new_pixel_transforms": [],
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-k4amg-early-v2.json",
+      "sha256": "b70b0fd078509fec46bbf28f1fb06e27cc879e3070dbbb02420e66945229085e"
+    }
+  },
+  "NEXT2-ODAZ885-EARLY": {
+    "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+    "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+    "at_utc": "2026-11-29T03:41:54.921104+00:00",
+    "group_id": "NEXT2-ODAZ885-EARLY",
+    "asset_kind": "new_generation",
+    "target_ids": [
+      "d787eae9-4580-44aa-83e6-6405e0a24a93"
+    ],
+    "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v3.png",
+    "native_original_path": "EXTERNAL_FILE/270e9d91771a/exec-2b0135bd-90d1-42f7-94b3-46ae5cc84e6a.png",
+    "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+    "produced_receipt": {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v3.receipt.json",
+      "sha256": "0f753a2912e1bb854c056949a5a0be625a510c9c0a1fa4743e94095f5f69f62d"
+    },
+    "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v3.arguments.json",
+    "arguments_sha256": "6800c05f1dad09cdded16c312387548adbe3394905c48dc2ed9f31356d13ef59",
+    "root_FULL_viewed": true,
+    "factual_identity_accepted": true,
+    "visual_standard_accepted": true,
+    "manual_visual_assessment": {
+      "orientation": "compliant",
+      "camera_at_headlamp_height": true,
+      "complete_vehicle_visible": true,
+      "balanced_framing": true,
+      "restrained_catalogue_lighting": true,
+      "uniform_studio_background": true,
+      "calibrated_against_late_v2_r4": true
+    },
+    "factual_scope": "WholeearlyZIL130V1twoaxletractor+singleaxleODAZ885openlowdropsidesemi/THREEtotalaxles/dualrear tyres/2closedhingedsidepanels per side/centrepost/horizontalribs;fifthwheelconnected/landinglegsfullyraised/emptyloaddeck. Removedunprovenroofknobs,plainbluepressedroof. Noexactunseenrearhardware/casting/yearclaim. LatefrontSSM7001/standalonetrailer/KAZorZIStowingversionsnotcrossbound.",
+    "advisory_framing_exception": "Width76.04percent/height35.16percent ordinarypassengercalibrationadvisoryFAILretained. Rootmanuallyacceptstrueverylowlongthreeaxleroadtrainwithbalanced11.98percentmargins/allwheels,mirrors,wholetrailerendsvisible. No stretching/externaltransform.",
+    "new_pixel_transforms": [],
+    "root_adoption": {
+      "path": "REPO/work/next-two-images-20261129/root-adoption-odaz885-early-v3.json",
+      "sha256": "2d934b83ed798600634441aff902dc8486493f2c17cf6f622b1b284264c229f1"
+    }
+  }
+}

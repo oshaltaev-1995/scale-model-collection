@@ -1,0 +1,31 @@
+{
+  "schema": "ROOT_EXACT_BUILTIN_GO",
+  "status": "ROOT_AUTHORIZED_BUILTIN_INITIAL_CALLS_ONLY",
+  "at_utc": "2026-11-29T03:21:42.993178+00:00",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "rows": [
+    {
+      "group_id": "NEXT2-ARSENAL",
+      "target_ids": [
+        "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+      ],
+      "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v1.arguments.json",
+      "arguments_sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce",
+      "initial_calls_authorized": 1
+    }
+  ],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_mode": "FRESH_TEXT_ONLY",
+  "root_FULL_factual_inputs": [
+    "arsenal-front-prototype-facts-only.jpg",
+    "arsenal-rear-prototype-facts-only.jpg",
+    "technopark-firsthand-photo01.native",
+    "technopark-firsthand-photo03.native",
+    "technopark-firsthand-photo04.native",
+    "technopark-firsthand-photo05.native",
+    "technopark-firsthand-photo12.native",
+    "technopark-firsthand-photo13.native"
+  ],
+  "factual_scope": "Documented full-size first-generationArsenal escortbody, two smallunlitbeacons/roofrails, no exacttoySKU/scale/year assertion; existinggenericcardmetadataunchanged",
+  "automatic_corrections": false
+}

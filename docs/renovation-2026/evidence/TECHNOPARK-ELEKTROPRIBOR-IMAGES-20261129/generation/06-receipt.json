@@ -1,0 +1,64 @@
+{
+  "schema": "NEXT2_TRUCK_CORRECTIVE_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:38:54.640708+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "EDIT_OWN_PREVIOUS_SAME_SUBJECT_ONLY",
+  "group_id": "NEXT2-4505-EARLY",
+  "target_ids": [
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v2.arguments.json",
+  "arguments_sha256": "d5c18d1fed2aa828bd6617ca53136f3ee5e2d0874c5599108943e29861b6792b",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v2.precall-seal.json",
+  "precall_seal_sha256": "6b95c2e92e1ac01a746fd2940752a2817f663fd85b040b804c9e49a0ccb48adb",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+  "rootGO_sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/017286fd809c/exec-cb9a14a5-2786-49fd-8721-4fe21b034d09.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v2.png",
+  "original_sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+  "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [
+    {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v1.png",
+      "sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+      "role": "OWN_PREVIOUS_SAME_SUBJECT_EDIT_TARGET_ONLY"
+    }
+  ],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.42,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.83,
+    "background_compliant": true,
+    "subject_bbox": [
+      232,
+      256,
+      1288,
+      816
+    ],
+    "subject_width_ratio": 0.6875,
+    "subject_height_ratio": 0.5469,
+    "margins": [
+      0.151,
+      0.25,
+      0.1615,
+      0.2031
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed v2 actual output: early high-main/low-marker front retained, two axles/short dumptruck, flat upper bedwall plus one projecting sidebead and sloping lower trough now visible; no semicircular555bowl. Whole closed truck in balanced wider frame. Right spare not moved to visible left. Final factual/style acceptance belongs ROOT/independent QA.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

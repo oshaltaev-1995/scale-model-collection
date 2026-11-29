@@ -1,0 +1,40 @@
+{
+  "schema": "NEXT_TWO_CHILD_EXACT_PRECALL_SEAL",
+  "sealed_at_utc": "2026-11-29T03:25:37.358283+00:00",
+  "tool": "image_gen.imagegen",
+  "group_id": "NEXT2-ARSENAL",
+  "target_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+  ],
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-arsenal-v1.json",
+  "rootGO_sha256": "efd9a6aaec30b66e20092d1984073b7892c98ae9b90d8855b3fd9fd3bc546ab7",
+  "root_work_contract_path": "REPO/work/next-two-images-20261129/root-work-contract.json",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v1.arguments.json",
+  "arguments_sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce",
+  "conditioning_mode": "FRESH_TEXT_ONLY",
+  "reference_paths_argument_absent": true,
+  "num_last_images_argument_absent": true,
+  "foreign_conditioning_pixels": 0,
+  "own_conditioning_pixels": 0,
+  "call_count_authorized": 1,
+  "automatic_corrections": false,
+  "pixel_transforms": [],
+  "producer_FULL_fact_photos": [
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/arsenal-front-prototype-facts-only.jpg",
+      "sha256": "dc3f726ea9974169fd7be137402fb0bfebffae78e9e2c0ddae0ec10aa4f06e40",
+      "role": "FACTS_ONLY_NOT_TOOL_INPUT"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/arsenal-rear-prototype-facts-only.jpg",
+      "sha256": "acd5395383c4a18be6b255311f02eceeaeae5a6883f1cf14a97d73f451840dc6",
+      "role": "FACTS_ONLY_NOT_TOOL_INPUT"
+    },
+    {
+      "path": "REPO/work/next-two-images-20261129/root-aurus-facts/technopark-firsthand-photo03.native",
+      "sha256": "e8b5425869d1eca4bab77fe135fbdecf8416053d1be348df81b4a1e0881e6c17",
+      "role": "FACTS_ONLY_NOT_TOOL_INPUT"
+    }
+  ]
+}

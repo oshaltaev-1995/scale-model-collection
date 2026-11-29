@@ -1,0 +1,268 @@
+{
+  "native_checks": [
+    {
+      "group_id": "NEXT2-SENAT-REUSE",
+      "kind": "existing_registered_original",
+      "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.0,
+        "border_p95_delta": 0,
+        "corner_patch_spread": 0.0,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          256,
+          1320,
+          808
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1406,
+          0.25,
+          0.1406,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-4502-REUSE",
+      "kind": "existing_registered_original",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.14,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.81,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          216,
+          1328,
+          856
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1302,
+          0.2109,
+          0.1354,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "NEXT2-ARSENAL",
+      "kind": "new_generation",
+      "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.19,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          264,
+          1328,
+          816
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1406,
+          0.2578,
+          0.1354,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-4505-EARLY",
+      "kind": "new_generation",
+      "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.42,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.83,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          256,
+          1288,
+          816
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.151,
+          0.25,
+          0.1615,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "kind": "new_generation",
+      "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.12,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.86,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          248,
+          1328,
+          776
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1458,
+          0.2422,
+          0.1354,
+          0.2422
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "kind": "new_generation",
+      "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.98,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.62,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          344,
+          1352,
+          704
+        ],
+        "subject_width_ratio": 0.7604,
+        "subject_height_ratio": 0.3516,
+        "margins": [
+          0.1198,
+          0.3359,
+          0.1198,
+          0.3125
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    }
+  ],
+  "existing_original_lineage_checks": [
+    {
+      "group_id": "NEXT2-SENAT-REUSE",
+      "source_item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "source_media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+      "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "proof_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+      "proof_pointer": "/rows/1/publication"
+    },
+    {
+      "group_id": "NEXT2-4502-REUSE",
+      "source_item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "source_media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "proof_path": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+      "proof_pointer": "/media_operations/18"
+    }
+  ],
+  "reuse_literal_declarations": {
+    "NEXT2-SENAT-REUSE": {
+      "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+      "sha256": "e06a357e4600b8276ae388496a64b162d527c3f1d61ec88328f729974194a907",
+      "pointer": "/rows/1/publication",
+      "literal_fields": {
+        "item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+        "series_id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "event_type": "published",
+        "verified_at": "2026-11-16T22:48:52.683702+00:00",
+        "current_step": "completed",
+        "event_number": 1,
+        "issue_number": "2",
+        "quick_status": "published",
+        "master_sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+        "processing_status": "approved",
+        "prototype_granularity": "exact_modification",
+        "published_event_media_id": "1be393be-2b25-51d3-916f-104e812d97e4"
+      }
+    },
+    "NEXT2-4502-REUSE": {
+      "path": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+      "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee",
+      "pointer": "/media_operations/18",
+      "literal_fields": {
+        "asset_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2",
+        "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+        "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+        "original_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+        "selection_fingerprint": "ce74d194f7283a28038596728a3332059e3cecf0dfcc190f56deb4f3482161cc",
+        "publication_fingerprint": "320c33b3fbdb8826cac6c48a81af3ba7c8d1a7f915a253d3b5dca14e7f501fcb",
+        "file_chooser_count": 1,
+        "save_and_publish_click_count": 1,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "rights_basis": "generated",
+        "rights_confirmed": true,
+        "owner_UI_sha_readback_exact": true,
+        "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+        "at_utc": "2026-11-28T17:22:06.688Z"
+      },
+      "asset_pointer": "/assets/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2"
+    }
+  }
+}

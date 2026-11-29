@@ -1,0 +1,358 @@
+{
+  "schema": "ELEKTROPRIBOR_FOUR_MISSING_IMAGE_BODY_FACTUAL_DOSSIER_V1",
+  "status": "FINITE_FACTUAL_REVIEW_REQUIRES_ROOT_BODY_RENDER_DECISION",
+  "at_utc": "2026-11-29T03:23:08.748496+00:00",
+  "baseline_actual_primaries": 1491,
+  "input_pins": {
+    "REPO/work/soviet-remakes-images-20261128/final-public-verification-actual.json": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919",
+    "REPO/work/five-new-datasets-20261128/elektropribor-review/root10-factual-and-field-proposal-v2.json": "4055afae74d416e7d86d969ef5c175ffdd7556c6313f2797920acc61ec678399",
+    "REPO/work/five-new-datasets-20261128/elektropribor-review/curatorial-source-map-actual5/source10-actual-disposition.json": "f7361e2207f60cb9d3a7ba40db4910ff6446aebdf763e7714db141d535e47f49",
+    "REPO/work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/capture-index.json": "6a06202859ca2cb4ee835d4133a0740a492dfe57f01ef8531140b976bb5d0ea1"
+  },
+  "scope": {
+    "existing_published_targets": 4,
+    "new_catalogue_candidates": 0,
+    "source_or_metadata_mutations": 0,
+    "production_or_Git_or_generation_calls": 0
+  },
+  "rows": [
+    {
+      "candidate_id": "ELP-4502",
+      "actual_target_uuid": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "actual_public_name_en": "ZIL-MMZ-4502 dump truck",
+      "baseline_primary_image": null,
+      "factual_status": "PARTIAL_ACTUAL_MINIATURE_THUMBNAILS_ONLY_NOT_FINE_GEOMETRY_APPROVAL",
+      "observed_body_facts": [
+        "Two180px surviving photographs from the owner-labelled4502 post show short two-axle ZIL130-based dump truck, high straight vertical-panel rectangular open box, broad flat bottom, taller front bulkhead and separate rear tailgate.",
+        "Observed dumpbox has upright corner/rear posts and a straight upper edge. It must not be replaced by rounded555 body or low trough-shaped4505 body.",
+        "White rounded130cab, long bonnet and early broad horizontal grille bars; current thumbnails do not resolve exact grille ribs, body bead count, hinges or cab accessory placement."
+      ],
+      "uncertainties_and_limits": [
+        "FULL original forumimage show pages explicitly report image temporarily unavailable; only180x143/180x139 thumbnails survive. FULL viewed here means complete native thumbnail, not a large original.",
+        "LMCC current direct406; original priorattachment failures retained. Meshok publicgallery text/observedURLs accessible viaweb but imagebodies/directpage403; no bypass/retry escalation.",
+        "Unknown highresolution dumpbed hinges, ribcount, front shield/visor detail and far-side equipment. ExistingUltra4502 illustration is only a potential crossreuse lead; not accepted by this dossier."
+      ],
+      "selected_factual_photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/4502-forumimage-thumb01.native",
+          "sha256": "067d635fe80c619eca4745e169ff9dc993cf699883b1d34c431d473a789d19b9",
+          "bytes": 5736,
+          "format": "JPEG",
+          "dimensions": [
+            180,
+            143
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_OVERVIEW_LOW_RESOLUTION",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": [
+            "Thumbnailonly; not highresolution geometry proof."
+          ]
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/4502-forumimage-thumb02.native",
+          "sha256": "29186c889e2d6ee0202b850805612ca605e9f85dd61c5d406523d4d400818fe6",
+          "bytes": 5431,
+          "format": "JPEG",
+          "dimensions": [
+            180,
+            139
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_SIDE_HIGH_VIEW_LOW_RESOLUTION",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": [
+            "Thumbnailonly; small rib/hinge details unresolved."
+          ]
+        }
+      ],
+      "technical_sources": [
+        {
+          "url": "https://ukrmodels.org.ua/viewtopic.php?start=30&t=863",
+          "HTML_path": "REPO/work/next-two-images-20261129/truck-facts/UKRModels4502-page4.html",
+          "HTML_sha256": "39e72c9391a1ba2d4f76119bb97a99ade64e4f8c9c866582a23f8227768da43c",
+          "post_id": "p107978",
+          "source_classification": "PRIMARY_COLLECTOR_OWN_SPECIMEN_PHOTOGRAPHS_WITH_OWNER_ATTRIBUTION",
+          "attribution_limit": "Factory/condition claims are owner testimony, not OEM technicalpassport."
+        },
+        {
+          "url": "https://sinref.ru/avtomobili/ZIL/004_00_avtomobil_samosval_zil_mmz_4502_instrukcia_izd5_1980/014.htm",
+          "source_classification": "OBSERVED_REPRODUCTION_OF_1980_FACTORY_INSTRUCTION_LEAD",
+          "local_response_status": "200EMPTY_248_BYTES",
+          "used_for_technical_claims": false
+        },
+        {
+          "url": "https://djvu.online/file/xqn62bbV8KGO2",
+          "source_classification": "PERIOD1979_NIIAT_TECHNICAL_REFERENCE_REPRODUCTION",
+          "read_scope": "Webindexedtextonly; not originalPDF/pageFULL. Identifies4502rear-tipping allmetalbody. No newly downloaded prototypephoto claimed."
+        }
+      ],
+      "prompt_constraints_PROPOSAL_ONLY": [
+        "Do not generate exact ribs/hinges from this thumbnail-only evidence withoutROOTchoice/qualification.",
+        "If ROOT accepts a narrow base_vehicle depiction: short two-axle earlyZIL130 dumptruck with straight high rectangular openbox, tailgateclosed/bodydown; no addedsideboards/canvas/equipment.",
+        "Do not treat a sameprototype UltraModels donor as identicalElektropriborcasting."
+      ],
+      "image_compatibility_automatically_approved": false,
+      "generation_calls_authorized": 0,
+      "metadata_changes_authorized": 0
+    },
+    {
+      "candidate_id": "ELP-4505",
+      "actual_target_uuid": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "actual_public_name_en": "ZIL-MMZ-4505 dump truck",
+      "baseline_primary_image": null,
+      "factual_status": "ACTUAL_MINIATURE_BODY_FULL_CONFIRMED_FROM_OWNER_PHOTOS",
+      "observed_body_facts": [
+        "CurrentprovidedPikabu post of the collector-own4505 yielded actual700x525photographs; FULL viewed01/02/03/04/09.",
+        "Low trough-shaped open dumpbed has rounded/sloping lower transitions, one long horizontal side stiffener, higher front bulkhead with broad projecting cab-protection visor, separate tailgate with tall upper hinge ears.",
+        "Twoaxle4x2 layout, twin rear tyres, short cab/long bonnet. Observed earlyroundedZIL130 face has one round headlamp eachside and broad horizontal grille openings; no laterblackrectangularmodernfront.",
+        "PHOTO04 rightside shows spare wheel vertically immediatelybehindcab/rightside; PHOTO09raisedbody shows the singlewide rear cabwindow and ribbed rear cabwall. Open bonnet/bodyup are transient demonstrations, not an image configuration requirement.",
+        "Cannot merge with4502 uprightrectangularbed or555semicircularscoop; exactbedshape is mandatory equipment boundary."
+      ],
+      "uncertainties_and_limits": [
+        "NoFULLfull-sizeprototype exterior photograph was obtained in thisboundedpass. Currentprimarymanuallead unavailable; no claim of measured OEM dimensions/plateverifiedvariant.",
+        "Collector article claims dates/tooling chronology; these remain auditcontext and do not change published metadata.",
+        "Raisedbed image confirms geometry but does not prove true fullsize4505hinge/hydraulic details at toy scale; prompt should use plausible fullsize engineering."
+      ],
+      "selected_factual_photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO01.native",
+          "sha256": "cb0526bdd46f5359e0a8a52bd834a63b10e579634abc0b1eed15a20345597f0e",
+          "bytes": 95946,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FRONT_BODY",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO04.native",
+          "sha256": "aa5f9e98dfae643bdaceb9a977d05e09b9a2f099a6d2fbe0f69703c96f6bd912",
+          "bytes": 93358,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_RIGHTSIDE_BED_AND_SPARE",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO09.native",
+          "sha256": "0c6cc09eb46c2028ddcf45c687fd66ac7a78bfc8027960b1c21d377a6d95b322",
+          "bytes": 111491,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_RAISED_BODY_REAR_CAB_WALL_TRANSIENT",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ],
+      "technical_sources": [
+        {
+          "url": "https://pikabu.ru/story/model_samosvala_zilmmz4505_v_masshtabe_143_ot_yelektropribor_11576758",
+          "HTML_path": "REPO/work/next-two-images-20261129/truck-facts/Pikabu4505.html",
+          "HTML_sha256": "428acdd49ee09add3e9fb7e280c768e791f8c3d2c9b6ff96e8af694c8873ca53",
+          "source_classification": "PRIMARY_COLLECTOR_OWN_SPECIMEN_PHOTOS_AND_OWNER_ACCOUNT",
+          "technical_limit": "Ownerphotobodyuseddirectly; ownerhistoricaltextnotOEMtechnicalauthority."
+        }
+      ],
+      "prompt_constraints_PROPOSAL_ONLY": [
+        "Fullsize-engineered ZILMMZ4505 twoaxle dumptruck with the low rounded-transition troughbed/one side stiffener and wide cabshield; bodydown/tailgate/bonnetclosed.",
+        "EarlyZIL130 roundedbonnet/front oneheadlamp eachside and horizontalgrille; no speculativelaterfront.",
+        "Protect rightside verticalsparebehindcab; do not addspareonthevisibleLEFT merelytokeepitvisible.",
+        "No whiteplasticcasting/tread/oversizedtoyhinges; colourordinarywaiver onlyafterROOTscopechoice."
+      ],
+      "image_compatibility_automatically_approved": false,
+      "generation_calls_authorized": 0,
+      "metadata_changes_authorized": 0
+    },
+    {
+      "candidate_id": "ELP-odaz885",
+      "actual_target_uuid": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "actual_public_name_en": "ZIL-130V1 with OdAZ-885 semitrailer",
+      "baseline_primary_image": null,
+      "factual_status": "ACTUAL_WHOLE_COMBINATION_FULL_CONFIRMED",
+      "observed_body_facts": [
+        "SavedModelLuxfrontleft actualminiature FULL viewed: connected ZIL130V1tractor with an OPEN LOW-SIDED ODaz885flatbedsemitrailer.",
+        "Wholecombination has THREE AXLES total: two ontractor and ONE traileraxle neartail, dualtyres atdrivenrear/loadedtrailer wherevisible. Not a full fourwheel steeringtrailer or tandemsemitrailer.",
+        "Longrectangularcargo deck, two broadhingedside sections separatedbyverticalcentrepost, many smallhorizontalpanelribs; no tent/canvas/bows/roof/enclosedvan.",
+        "SavedModelistarticle image independently shows anothercompleteElektropribor-style miniature; it is NOT a fullsizeprototypephotograph.",
+        "EarlyroundedZIL130cab/frontwidehorizontalgrille/headlamps, shorttractorframe/fifthwheelconnection; do not usegenericlongwheelbaseflatbedtruckplusunattachedtrailer."
+      ],
+      "uncertainties_and_limits": [
+        "Only frontthreequarter miniatures FULLviewed; rear lamps/tailgate latchdetails/fifthwheelmechanism/leglocationsnotfullyresolved.",
+        "NoprimaryOEMspecification/exactfullsizephotobody recoveredfor885thispass. Periodtechnicalreference/searchpatentcitation supportsoneaxle but not exactspecimendetails.",
+        "SourceModelLux title/boxdate is not a modelreleaseyear; no SKU/metadatachange."
+      ],
+      "selected_factual_photos": [
+        {
+          "path": "REPO/work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/ELP-odaz885-ModelLux-actual.native",
+          "sha256": "96bb8c4d222d8ff4fcfdd9d971fc11a889843b8f1eb9c8a1f8d1b5634c789cd2",
+          "bytes": 41362,
+          "format": "WEBP",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_CONNECTED_COMBINATION",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/Odaz885-Modelist-photo.native",
+          "sha256": "739f882592be7bbe19d2c98e0bcc000b100416b9e3da6e2e545508437c3a5647",
+          "bytes": 240296,
+          "format": "JPEG",
+          "dimensions": [
+            1995,
+            1180
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_PUBLISHED_MAGAZINE_PHOTO_NOT_FULLSIZE",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ],
+      "technical_sources": [
+        {
+          "url": "https://modellux.kiev.ua/products/zil-130-v1-s-ppritsepom-odaz-885-fevral-1988g-elektropribor-143",
+          "source_classification": "RETAILER_OWN_PRODUCT_PHOTOGRAPH",
+          "existing_capture_root": "REPO/work/five-new-datasets-20261128/elektropribor-review/provided-source-captures/R02.html",
+          "existing_HTML_sha256": "163478c140dac28585ee60035f35d0411e316802c547f9e23ed28e09c70a763d"
+        },
+        {
+          "url": "https://modelist-konstruktor.com/avtosalon/zil-130-v1-odaz-885-1964-g",
+          "HTML_path": "REPO/work/next-two-images-20261129/truck-facts/ModelistOdaz885.html",
+          "HTML_sha256": "49e3b488f11aba722476dbe37330af2e94ee2ec5a8da7ac16589747876218068",
+          "source_classification": "SPECIALIST_MAGAZINE_PHOTO_OF_MINIATURE_NOT_PRIMARY_PROTOTYPE_DOC"
+        },
+        {
+          "url": "https://djvu.online/file/y66EiseVwfg2D",
+          "source_classification": "PERIOD1981_TRANSPORT_TRAILER_TECHNICAL_REFERENCE_REPRODUCTION",
+          "read_scope": "Webindexedtextonly; no renderedpage/prototypeFULLclaim."
+        }
+      ],
+      "prompt_constraints_PROPOSAL_ONLY": [
+        "Connectedfullsize-style threeaxle roadtrain: earlyZIL130V1tractor(twoaxles)+singleaxleODaz885 openflatbedsemitrailer.",
+        "Two hinged sidepanels per side/centralpost/low ribbedsides; no canvas/bows/extraaxle.",
+        "Framealltractorandentiretrailer inside1536canvas; semitrailer mustrestonfifthwheel, notfloat or formseparatevehicle.",
+        "Do not invent exactsmall rearhardwarewhenunseen."
+      ],
+      "image_compatibility_automatically_approved": false,
+      "generation_calls_authorized": 0,
+      "metadata_changes_authorized": 0
+    },
+    {
+      "candidate_id": "ELP-k4amg",
+      "actual_target_uuid": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "actual_public_name_en": "ZIL-130V1 with K4-AMG flour tanker semitrailer",
+      "baseline_primary_image": null,
+      "factual_status": "ACTUAL_WHOLE_COMBINATION_FULL_CONFIRMED_WITH_PRIMARY_TECHNICAL_CONTEXT",
+      "observed_body_facts": [
+        "SavedViolityactualcompleteElektropriborminiature FULLviewed: tractorZIL130V1plus special K4AMGfloursemitrailer, THREEAXLEStotal(two tractor+one trailer).",
+        "TWO DISTINCT LARGE UPRIGHT ROUNDED SILO VESSELS positionedlongitudinally, eachtaperingintoitsownconicallowerdischarge; NOT onecontinuoushorizontaltank, no three/sixcylinders.",
+        "Two closed top circularloadinglids, simpleupperguardrail crossingthehopper area, centre-side vertical ladderbetweenvessels and sloping endbraces/fairings withroundopenings.",
+        "Sourcephoto facesright andshowsoppositeside; do NOT mirrorforeignpixels or force ladderonthevisibleLEFTinnewimagewithoutqualifiedsideproof. Tractor/trailergeometrymustbeengineered,nottoyplastic.",
+        "Primary1990ministrypricelist FULLpage18 independently confirms two steelvessels/upperloadinghatches/pneumaticdischarge. Its later441510+Odaz9957composition is context, not permission toreplace target130V1."
+      ],
+      "uncertainties_and_limits": [
+        "Onlyone miniature side/threequarterphotoFULL; oppositeside ladder/pipe/dischargehose arrangementunknown.",
+        "No adequatefullsizeprototypeexteriorphotorecovered; technicaldocnoimage. Do not reconstructhiddenpipeworkorclaimfullfactoryspec.",
+        "Specialbulk-purposeequipment mustremain; RU/UAflourwordlabels notautomaticallyrequiredforbase_vehicle untilROOTaccuracydecision. No article/date/serieschange."
+      ],
+      "selected_factual_photos": [
+        {
+          "path": "REPO/work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/ELP-k4amg-Violity-actual.native",
+          "sha256": "5b4f54e804a071f4c392b9c3ae6f5f3f1c5c96e9bc68ab623304bfc726eb5069",
+          "bytes": 60633,
+          "format": "JPEG",
+          "dimensions": [
+            1024,
+            538
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_CONNECTED_TWIN_SILO_TRAILER",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ],
+      "technical_sources": [
+        {
+          "url": "https://violity.com/ru/publication/5003-interesnyj-lot-mukovoz-iz-kamenec-podolskogo.html",
+          "source_classification": "AUCTION_PUBLICATION_ACTUAL_LISTED_MINIATURE_PHOTOS",
+          "existing_HTML_path": "REPO/work/five-new-datasets-20261128/elektropribor-review/provided-source-captures/S07.html",
+          "existing_HTML_sha256": "7a90d4bedd523f0a8b325be71980a9230804252e98f010e7df56e3c8a218a750"
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/PRIMARY-USSR-1990-food-equipment-pricelist-24-03-82.pdf",
+          "sha256": "361bda2b8dce59f653f87fd176e5e588a456a625fe794763fab3fa83c568b4f0",
+          "url": "https://meganorm.ru/Data2/1/4293727/4293727479.pdf",
+          "source_classification": "PRIMARY_USSR_MINISTRY_DOCUMENT_1990_REPRODUCED_SCAN",
+          "document_title": "Прейскурант №24-03-82. Оптовые цены на оборудование продовольственное",
+          "printed_page": 18,
+          "PDF_page_one_based": 13,
+          "row": "03-002",
+          "FULL_render_path": "REPO/work/next-two-images-20261129/truck-facts/PRIMARY-K4-AMG-p18-render.png",
+          "FULL_render_sha256": "86b5c8b6ae8c856572828f5559130c93a390003a654c8798028923bceefc1de3",
+          "producer_FULL_page_viewed": true,
+          "paraphrased_relevant_facts": [
+            "K4-AMG has two welded steel vessels and pneumatic unloading; loading uses upper hatches.",
+            "Listed1990 composition is a later ZIL441510 tractor with vessels mounted on OdAZ9957 trailer chassis; not proof to replace the target ZIL130V1 or infer all earlier geometry."
+          ],
+          "use_limits": [
+            "No miniature maker/article/date inference.",
+            "This row contains technical characteristics but no exterior photograph."
+          ]
+        }
+      ],
+      "prompt_constraints_PROPOSAL_ONLY": [
+        "Completeconnectedfullsize-style ZIL130V1(twoaxletractor)+K4AMG(singleaxlesilo trailer), allvehicleinframe; nostandalonecomponents.",
+        "Twoverticalroundedhoppervessels withconicallowerends/TWOtoplids/oneconnectingframe/centreladderandupperrail onlywheresupported.",
+        "Keep equipmentconfiguration; no horizontalliquidtank/modernartictrailer/multipletraileraxles.",
+        "Do not claimexactunseenpipes or ladderdriverside; ROOTmustchoosenarrowqualifiedrenderbeforesealedprompt."
+      ],
+      "image_compatibility_automatically_approved": false,
+      "generation_calls_authorized": 0,
+      "metadata_changes_authorized": 0
+    }
+  ],
+  "coverage_summary": {
+    "actual_miniature_large_body_photo_confirmed": 3,
+    "actual_miniature_thumbnail_only": 1,
+    "new_fullsize_prototype_exterior_photos_confirmed": 0,
+    "primary_period_technical_document_FULL_page_confirmed": 1
+  },
+  "finite_access_limits": [
+    "LMCC397406, originalforumimagefullhostsreturntemporaryunavailable, Meshokdirectpage+observednative403; noauth/TLSbypass/controlsworkaround.",
+    "Noallsource/photos completenessclaim; sourceyears/SKU/previousHOLDsunchanged.",
+    "PhotographsareFACTSONLY, NEVERconditioningorpublicuploadassets; finalcallauthoritybelongsROOT."
+  ]
+}

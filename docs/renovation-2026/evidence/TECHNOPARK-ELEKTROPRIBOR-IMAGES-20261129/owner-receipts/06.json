@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-ODAZ885-EARLY",
+  "item_id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+  "media_id": "6ce207a6-d230-56f5-af2c-b29fa100ef04",
+  "original_sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+  "actual_owner_original_sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "477359c06c67bf116f66ec2192e0953aaba2812017e41e1a947b3224f1d89930",
+  "publication_fingerprint": "f269b5a8a84f85b311e6eb0dec382f2db4da6fa78bcc000364c3d49f5e63ddbc",
+  "at_utc": "2026-11-29T03:42:53.684641+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

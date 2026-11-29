@@ -1,0 +1,47 @@
+{
+  "schema": "NEXT2_BLOCKED_GENERATED_SHA",
+  "blocked_sha256s": [
+    "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+    "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+    "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+    "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+    "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8"
+  ],
+  "decisions": [
+    {
+      "group_id": "NEXT2-ARSENAL",
+      "sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+      "root_FULL_viewed": true,
+      "decision": "HOLD_NO_PUBLICATION",
+      "reason": "87.5percentwidthoversized;headlightclusters too tall/stacked,lowerintakesslattedlikewrongminivan. Correctslimfirstgenheadlamps/blackmeshoutlineandwidercamera."
+    },
+    {
+      "group_id": "NEXT2-4505-EARLY",
+      "sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+      "root_FULL_viewed": true,
+      "decision": "HOLD_NO_PUBLICATION",
+      "reason": "Oversized85–91percentW; smoothsemicircularbedmustbeflatupperwall/onehorizontalbead/slopinglowertrough."
+    },
+    {
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+      "root_FULL_viewed": true,
+      "decision": "HOLD_NO_PUBLICATION",
+      "reason": "Oversized85–91percentW; visibleNEARladderwrongside,movetofarsideoccluded."
+    },
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+      "root_FULL_viewed": true,
+      "decision": "HOLD_NO_PUBLICATION",
+      "reason": "Oversized85–91percentW; landinglegs hangingtoolow,retracthighunderframe."
+    },
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+      "root_FULL_viewed": true,
+      "decision": "HOLD_NO_PUBLICATION",
+      "reason": "Twoinventedraisedcabroofbumps/fixturesnotinactualEPsource;removeonlyroofextrahardware. Body/axles/legs/framingaccepted."
+    }
+  ]
+}

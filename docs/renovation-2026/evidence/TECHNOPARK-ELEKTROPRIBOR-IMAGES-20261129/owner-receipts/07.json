@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-SENAT-REUSE",
+  "item_id": "f632f813-0e4c-4219-b165-f916f8f49230",
+  "media_id": "f60e3bf4-c955-55d9-8477-b673409ca14f",
+  "original_sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+  "actual_owner_original_sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "e126a094f1302ffbd04b72287dbefcea14f6474d759ac8b48e85ac8d178414c9",
+  "publication_fingerprint": "2e71d5aa8e93f7f603e6520b51cbb45ef3f620947797891083f2a1846b0c59eb",
+  "at_utc": "2026-11-29T03:24:50.984406+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

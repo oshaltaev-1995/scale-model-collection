@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-4505-EARLY",
+  "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+  "media_id": "d97725a1-1db8-547f-8ba8-e8a173dc4c8a",
+  "original_sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+  "actual_owner_original_sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "2ed1cf142a58239a7d47270e0b98c480375266edebbc51017975f4b9053f85ef",
+  "publication_fingerprint": "32e44c23f74056ec232e59d47a9134963e1cf26b5e5e14e28c885dc5197284cd",
+  "at_utc": "2026-11-29T03:41:21.246092+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

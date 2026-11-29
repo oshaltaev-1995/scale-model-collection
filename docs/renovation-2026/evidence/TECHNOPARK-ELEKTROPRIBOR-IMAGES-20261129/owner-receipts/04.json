@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-ARSENAL",
+  "item_id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+  "media_id": "e73af4ea-9fb5-5c61-a6a0-62d7fed3b170",
+  "original_sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+  "actual_owner_original_sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "2a0c6f2ae84e814154af59c5cdc53f08cb4c71974e13fcd94abe842d75098aac",
+  "publication_fingerprint": "13a31f2c2dd027b4993cf3232b9c824ef2ca37d87eca9e9c32a79b774c16c6dc",
+  "at_utc": "2026-11-29T03:33:12.338066+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

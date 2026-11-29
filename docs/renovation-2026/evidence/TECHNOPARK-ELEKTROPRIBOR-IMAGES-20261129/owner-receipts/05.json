@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "item_id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+  "media_id": "9f8a78c3-99f9-5969-9d2d-5f9969c83d44",
+  "original_sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+  "actual_owner_original_sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "ddc6caa8c2c42bbce7b457a3b0fdd0f05a8fc92a518e4661f07e8b11158c7033",
+  "publication_fingerprint": "fba10d6ef06a4ca5ffcf75327953c18eb09988c00b0e6a3d6eb969d5421ddad2",
+  "at_utc": "2026-11-29T03:41:21.246791+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

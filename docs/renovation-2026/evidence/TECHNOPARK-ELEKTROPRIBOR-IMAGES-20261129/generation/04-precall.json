@@ -1,0 +1,20 @@
+{
+  "schema": "NEXT2_EXACT_PRECALL_SEAL",
+  "at_utc": "2026-11-29T03:32:37.077375+00:00",
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "target_ids": [
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+  ],
+  "tool": "image_gen.imagegen",
+  "generation_mode": "FRESH_TEXT_ONLY",
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v1.arguments.json",
+  "arguments_sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+  "rootGO_sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "calls_authorized": 1,
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [],
+  "pixel_transforms": []
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "NEXT2_TRUCK_INITIAL_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:34:31.247741+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "FRESH_TEXT_ONLY",
+  "group_id": "NEXT2-ODAZ885-EARLY",
+  "target_ids": [
+    "d787eae9-4580-44aa-83e6-6405e0a24a93"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v1.arguments.json",
+  "arguments_sha256": "327d2307f6fa3b5340f4e818daf61c2cd9d17a5fc640ddac351b47733907f0bf",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v1.precall-seal.json",
+  "precall_seal_sha256": "2f0d9361629219b7dedee1a1389567db0f711cd5f74dc23a18409a343087c09f",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+  "rootGO_sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/3173229112b4/exec-7061a057-db29-4644-862b-f70bf8e1ff1b.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v1.png",
+  "original_sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+  "sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.84,
+    "border_p95_delta": 6,
+    "corner_patch_spread": 0.66,
+    "background_compliant": true,
+    "subject_bbox": [
+      56,
+      304,
+      1456,
+      784
+    ],
+    "subject_width_ratio": 0.9115,
+    "subject_height_ratio": 0.4688,
+    "margins": [
+      0.0365,
+      0.2969,
+      0.0521,
+      0.2344
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed actual output: early high-main/low-marker front, complete connected three-axle combination, empty low two-panel semitrailer. Oversized frame; landing legs appear extended downward rather than fully raised and roof has two small fixtures; ROOT equipment/framing review required.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

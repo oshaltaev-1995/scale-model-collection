@@ -1,0 +1,34 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:41:54.921104+00:00",
+  "group_id": "NEXT2-ODAZ885-EARLY",
+  "asset_kind": "new_generation",
+  "target_ids": [
+    "d787eae9-4580-44aa-83e6-6405e0a24a93"
+  ],
+  "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v3.png",
+  "native_original_path": "EXTERNAL_FILE/270e9d91771a/exec-2b0135bd-90d1-42f7-94b3-46ae5cc84e6a.png",
+  "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+  "produced_receipt": {
+    "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v3.receipt.json",
+    "sha256": "0f753a2912e1bb854c056949a5a0be625a510c9c0a1fa4743e94095f5f69f62d"
+  },
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v3.arguments.json",
+  "arguments_sha256": "6800c05f1dad09cdded16c312387548adbe3394905c48dc2ed9f31356d13ef59",
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "manual_visual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true
+  },
+  "factual_scope": "WholeearlyZIL130V1twoaxletractor+singleaxleODAZ885openlowdropsidesemi/THREEtotalaxles/dualrear tyres/2closedhingedsidepanels per side/centrepost/horizontalribs;fifthwheelconnected/landinglegsfullyraised/emptyloaddeck. Removedunprovenroofknobs,plainbluepressedroof. Noexactunseenrearhardware/casting/yearclaim. LatefrontSSM7001/standalonetrailer/KAZorZIStowingversionsnotcrossbound.",
+  "advisory_framing_exception": "Width76.04percent/height35.16percent ordinarypassengercalibrationadvisoryFAILretained. Rootmanuallyacceptstrueverylowlongthreeaxleroadtrainwithbalanced11.98percentmargins/allwheels,mirrors,wholetrailerendsvisible. No stretching/externaltransform.",
+  "new_pixel_transforms": []
+}

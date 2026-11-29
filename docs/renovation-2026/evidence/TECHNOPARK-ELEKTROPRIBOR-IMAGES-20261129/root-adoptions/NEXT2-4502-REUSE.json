@@ -1,0 +1,49 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:26:48.446090+00:00",
+  "group_id": "NEXT2-4502-REUSE",
+  "asset_kind": "existing_registered_original",
+  "target_ids": [
+    "7e8238b8-4b8f-4a43-86d6-1c7494e52d64"
+  ],
+  "native_path": "REPO/work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+  "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+  "source_public_item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+  "source_public_media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+  "source_proof": {
+    "path": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+    "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee",
+    "pointer": "/media_operations/18",
+    "literal_fields": {
+      "asset_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2",
+      "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+      "original_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "selection_fingerprint": "ce74d194f7283a28038596728a3332059e3cecf0dfcc190f56deb4f3482161cc",
+      "publication_fingerprint": "320c33b3fbdb8826cac6c48a81af3ba7c8d1a7f915a253d3b5dca14e7f501fcb",
+      "file_chooser_count": 1,
+      "save_and_publish_click_count": 1,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "rights_basis": "generated",
+      "rights_confirmed": true,
+      "owner_UI_sha_readback_exact": true,
+      "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+      "at_utc": "2026-11-28T17:22:06.688Z"
+    },
+    "asset_pointer": "/assets/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2"
+  },
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "factual_dossier": {
+    "path": "REPO/work/next-two-images-20261129/truck-facts/elektro4-body-factual-dossier-v1.json",
+    "sha256": "27f027c8a6b5c2c1ba0af5bbe37cf65b8cbf34dc2b08c48d20d563ed608d1a7f"
+  },
+  "scope_limit": "Base full-size vehicle only. RootFULLviewed both complete180px targetphotos andlargeacceptednative:shorttwoaxleearlyroundedZIL130cab/earlyheadlampsaboveindicators/highrectangularribbedopenboxwithtallfrontbulkhead, bodydown/tailgateclosed. Source isLOWRESOLUTION andfinegrilleribcount/hinge/beadcountnotverified; noexactminiaturecasting/year/specimenpromise. Colourwaived; no555roundbed,4505troughbed,latecab,railgear substitution.",
+  "historical_processing_limit": "ExistingpreviouslyacceptedUltraownnativenoNEWtransform; previouscampaignreceiptpreserved.",
+  "new_pixel_transforms": [],
+  "new_generation_calls": 0,
+  "production_method": "ordinary authenticated Owner UI only"
+}

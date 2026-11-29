@@ -1,0 +1,423 @@
+{
+  "schema": "NEXT_TWO_IMAGES_CURRENT_COVERAGE_READONLY",
+  "baseline": {
+    "path": "REPO/work/soviet-remakes-images-20261128/final-public-verification-actual.json",
+    "sha256": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919",
+    "status": "PASS_PUBLIC_SCOPE",
+    "completed_at_utc": "2026-11-28T22:06:16.446123+00:00",
+    "total_items": 4045,
+    "with_primary": 1491,
+    "missing_primary": 2554
+  },
+  "scope": "All4045publishedRUENitems; every maker and series represented by items; refs-only zero-item makers listed separately if any",
+  "manufacturer_group_count": 34,
+  "generic_manufacturer_endpoint_count": 28,
+  "generic_endpoint_missing_item_maker_ids": [
+    "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+    "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+    "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+    "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+    "ce100109-0c0e-4379-aa5b-fc12c6130c21"
+  ],
+  "manufacturers": [
+    {
+      "manufacturer_id": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "name_ru": "Аргон",
+      "name_en": "Argon",
+      "total": 1,
+      "with_primary_image": 1,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name_ru": "Прогресс (Москва)",
+      "name_en": "Progress (Moscow)",
+      "total": 2,
+      "with_primary_image": 2,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name_ru": "Двигатель",
+      "name_en": "Dvigatel",
+      "total": 4,
+      "with_primary_image": 4,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "name_ru": "Русская миниатюра",
+      "name_en": "Russian Miniature",
+      "total": 9,
+      "with_primary_image": 9,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "name_ru": "ПО «Тантал»",
+      "name_en": "Tantal Production Association",
+      "total": 14,
+      "with_primary_image": 14,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "name_ru": "Ultra Models",
+      "name_en": "Ultra Models",
+      "total": 27,
+      "with_primary_image": 27,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "name_ru": "Радон",
+      "name_en": "Radon",
+      "total": 29,
+      "with_primary_image": 29,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "total": 54,
+      "with_primary_image": 54,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "name_ru": "Наш Автопром",
+      "name_en": "Nash Avtoprom (NAP)",
+      "total": 548,
+      "with_primary_image": 548,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "total": 640,
+      "with_primary_image": 640,
+      "missing_primary_image": 0
+    },
+    {
+      "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "name_ru": "Агат",
+      "name_en": "Agat",
+      "total": 9,
+      "with_primary_image": 8,
+      "missing_primary_image": 1
+    },
+    {
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "name_ru": "Технопарк",
+      "name_en": "Technopark",
+      "total": 2,
+      "with_primary_image": 0,
+      "missing_primary_image": 2
+    },
+    {
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name_ru": "Электроприбор",
+      "name_en": "Elektropribor",
+      "total": 5,
+      "with_primary_image": 1,
+      "missing_primary_image": 4
+    },
+    {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "total": 17,
+      "with_primary_image": 0,
+      "missing_primary_image": 17
+    },
+    {
+      "manufacturer_id": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "total": 22,
+      "with_primary_image": 2,
+      "missing_primary_image": 20
+    },
+    {
+      "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "total": 38,
+      "with_primary_image": 2,
+      "missing_primary_image": 36
+    },
+    {
+      "manufacturer_id": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "total": 40,
+      "with_primary_image": 3,
+      "missing_primary_image": 37
+    },
+    {
+      "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "total": 45,
+      "with_primary_image": 4,
+      "missing_primary_image": 41
+    },
+    {
+      "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "total": 47,
+      "with_primary_image": 3,
+      "missing_primary_image": 44
+    },
+    {
+      "manufacturer_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "name_ru": "Элекон (АРЕК)",
+      "name_en": "Elecon (AREK)",
+      "total": 62,
+      "with_primary_image": 5,
+      "missing_primary_image": 57
+    },
+    {
+      "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "name_ru": "Classicbus",
+      "name_en": "Classicbus",
+      "total": 67,
+      "with_primary_image": 0,
+      "missing_primary_image": 67
+    },
+    {
+      "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "total": 69,
+      "with_primary_image": 1,
+      "missing_primary_image": 68
+    },
+    {
+      "manufacturer_id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "total": 73,
+      "with_primary_image": 3,
+      "missing_primary_image": 70
+    },
+    {
+      "manufacturer_id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "name_ru": "Советский Автобус (СОВА)",
+      "name_en": "SOVA (Soviet Bus)",
+      "total": 74,
+      "with_primary_image": 2,
+      "missing_primary_image": 72
+    },
+    {
+      "manufacturer_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "total": 88,
+      "with_primary_image": 2,
+      "missing_primary_image": 86
+    },
+    {
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "total": 150,
+      "with_primary_image": 63,
+      "missing_primary_image": 87
+    },
+    {
+      "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "total": 96,
+      "with_primary_image": 8,
+      "missing_primary_image": 88
+    },
+    {
+      "manufacturer_id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "total": 125,
+      "with_primary_image": 4,
+      "missing_primary_image": 121
+    },
+    {
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "total": 188,
+      "with_primary_image": 12,
+      "missing_primary_image": 176
+    },
+    {
+      "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "total": 225,
+      "with_primary_image": 19,
+      "missing_primary_image": 206
+    },
+    {
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "total": 232,
+      "with_primary_image": 8,
+      "missing_primary_image": 224
+    },
+    {
+      "manufacturer_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "total": 236,
+      "with_primary_image": 3,
+      "missing_primary_image": 233
+    },
+    {
+      "manufacturer_id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "total": 283,
+      "with_primary_image": 1,
+      "missing_primary_image": 282
+    },
+    {
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "total": 524,
+      "with_primary_image": 9,
+      "missing_primary_image": 515
+    }
+  ],
+  "series_group_count_excluding_unassigned": 14,
+  "series": [
+    {
+      "series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "name_ru": "Автолегенды СССР",
+      "name_en": "Auto Legends of the USSR",
+      "total": 153,
+      "with_primary_image": 153,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+      "name_ru": "Автолегенды СССР и Соцстран",
+      "name_en": "Auto Legends of the USSR and Socialist Countries",
+      "total": 133,
+      "with_primary_image": 133,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "name_ru": "Автолегенды СССР — Лучшее",
+      "name_en": "The Best of Auto Legends of the USSR",
+      "total": 148,
+      "with_primary_image": 148,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "name_en": "Auto Legends of the USSR — Soviet Police",
+      "total": 11,
+      "with_primary_image": 11,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "name_ru": "Автолегенды СССР. Грузовики",
+      "name_en": "Auto Legends of the USSR — Trucks",
+      "total": 55,
+      "with_primary_image": 55,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "name_en": "Auto Legends of the USSR — Motorsport Special",
+      "total": 9,
+      "with_primary_image": 9,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "name_en": "Auto Legends of the USSR — Special Editions",
+      "total": 4,
+      "with_primary_image": 4,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "name_en": "Auto Legends of the USSR — UAZ in Service",
+      "total": 8,
+      "with_primary_image": 8,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "e852564d-fb53-4e64-a41c-43e808315426",
+      "name_ru": "Автолегенды. Новая эпоха",
+      "name_en": "Auto Legends — A New Era",
+      "total": 39,
+      "with_primary_image": 39,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "name_ru": "Автомобиль на службе",
+      "name_en": "Service Vehicles",
+      "total": 80,
+      "with_primary_image": 80,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "total": 54,
+      "with_primary_image": 54,
+      "missing_primary_image": 0
+    },
+    {
+      "series_id": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "name_ru": "Наши автобусы — спецвыпуски",
+      "name_en": "Our Buses — Special Issues",
+      "total": 19,
+      "with_primary_image": 0,
+      "missing_primary_image": 19
+    },
+    {
+      "series_id": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "name_ru": "Наши автобусы",
+      "name_en": "Our Buses",
+      "total": 85,
+      "with_primary_image": 2,
+      "missing_primary_image": 83
+    },
+    {
+      "series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "name_ru": "Легендарные грузовики СССР",
+      "name_en": "Legendary Trucks of the USSR",
+      "total": 128,
+      "with_primary_image": 6,
+      "missing_primary_image": 122
+    },
+    {
+      "series_id": null,
+      "name_ru": null,
+      "name_en": null,
+      "total": 3119,
+      "with_primary_image": 789,
+      "missing_primary_image": 2330
+    }
+  ],
+  "public_ref_manufacturers_without_items": [],
+  "HTTP_calls": 0,
+  "production_mutations": 0
+}

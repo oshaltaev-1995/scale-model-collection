@@ -1,0 +1,112 @@
+{
+  "schema": "NEXT2_EXACT_POSITIVE_IMAGE_TARGET_PLAN",
+  "status": "ROOT_POSITIVE_TARGETS_FROZEN",
+  "at_utc": "2026-11-29T03:30:01.296990+00:00",
+  "baseline": {
+    "path": "REPO/work/next-two-images-20261129/start-public-baseline-actual.json",
+    "sha256": "5c9818615d29aef736eaf72181e776415b3c8bbc39ec0fb598c09c10f5c2d9f8"
+  },
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "core_UUIDs": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+    "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "bb47229a-d393-4e91-8f56-0e1e5076ec12",
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+    "d787eae9-4580-44aa-83e6-6405e0a24a93",
+    "f632f813-0e4c-4219-b165-f916f8f49230"
+  ],
+  "protected_core_UUIDs": [
+    "bb47229a-d393-4e91-8f56-0e1e5076ec12"
+  ],
+  "positive_target_ids": [
+    "f632f813-0e4c-4219-b165-f916f8f49230",
+    "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+    "d787eae9-4580-44aa-83e6-6405e0a24a93"
+  ],
+  "new_binding_count": 7,
+  "new_master_count": 4,
+  "reused_master_count": 2,
+  "core_count": 7,
+  "core_image_gaps_before": 6,
+  "additional_confirmed_compatible_targets": 1,
+  "groups": [
+    {
+      "group_id": "NEXT2-SENAT-REUSE",
+      "kind": "existing_registered_original",
+      "target_ids": [
+        "f632f813-0e4c-4219-b165-f916f8f49230"
+      ]
+    },
+    {
+      "group_id": "NEXT2-4502-REUSE",
+      "kind": "existing_registered_original",
+      "target_ids": [
+        "7e8238b8-4b8f-4a43-86d6-1c7494e52d64"
+      ]
+    },
+    {
+      "group_id": "NEXT2-ARSENAL",
+      "kind": "new_generation",
+      "target_ids": [
+        "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+      ]
+    },
+    {
+      "group_id": "NEXT2-4505-EARLY",
+      "kind": "new_generation",
+      "target_ids": [
+        "9aebb6c1-6774-45ef-adba-3c11c512454c",
+        "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+      ]
+    },
+    {
+      "group_id": "NEXT2-K4AMG-EARLY",
+      "kind": "new_generation",
+      "target_ids": [
+        "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+      ]
+    },
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "kind": "new_generation",
+      "target_ids": [
+        "d787eae9-4580-44aa-83e6-6405e0a24a93"
+      ]
+    }
+  ],
+  "root_FULL_cross_facts": {
+    "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+    "article": "SSM1259",
+    "photo": {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/SSM1259-producer-observed-photo04.native",
+      "sha256": "74b3959c5a126fa08ef86e448fa6ae7a6f46a8d28caca4f257d170ca100d0250"
+    },
+    "root_FULL_viewed": true,
+    "facts": "SameearlyheadlampHIGH/markerBELOW,lowroundedtransitiontroughbed/onehorizontalstiffener/cabvisor/rightspare asELP4505. Ordinarycolourignored;noarticlemetadatachanges."
+  },
+  "excluded_metadata_only_crosses": [
+    {
+      "item_id": "556e3aa7-e521-475e-9951-bc655541e3ce",
+      "reason": "MODIMIOLG24latercabfront,notacceptedforearly4505"
+    },
+    {
+      "item_id": "2acf5c78-b120-411b-92c7-ee644c751f7b",
+      "reason": "AIST102132latertractorfront,notacceptedforearlyELPwholeK4"
+    },
+    {
+      "item_id": "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8",
+      "reason": "SSM7035latertractorfront,notacceptedforearlyELPwholeK4"
+    },
+    {
+      "item_id": "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3",
+      "reason": "SSM7001latertractorfront,notacceptedforearlyELPwhole885"
+    }
+  ],
+  "not_a_generation_output_acceptance": true,
+  "all_current1491_images_protected": true
+}

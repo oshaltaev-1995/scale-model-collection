@@ -1,0 +1,60 @@
+{
+  "schema": "NEXT2_TRUCK_INITIAL_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:34:31.168226+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "FRESH_TEXT_ONLY",
+  "group_id": "NEXT2-4505-EARLY",
+  "target_ids": [
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v1.arguments.json",
+  "arguments_sha256": "a75a90eade8cfcd8254fbc1d22acb217879e2953654b54e48fe1c59d0484c49b",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v1.precall-seal.json",
+  "precall_seal_sha256": "4ec29894c87d33f733f5b4c1291cf690a6aec552a1f36a56bff4a2c7b065cde7",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+  "rootGO_sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/eb9cb959d770/exec-cd0bff0a-39f6-41aa-97df-3e07a1b44f48.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v1.png",
+  "original_sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+  "sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.39,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.33,
+    "background_compliant": true,
+    "subject_bbox": [
+      88,
+      208,
+      1408,
+      912
+    ],
+    "subject_width_ratio": 0.8594,
+    "subject_height_ratio": 0.6875,
+    "margins": [
+      0.0573,
+      0.2031,
+      0.0833,
+      0.1094
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed actual output: early high-main/low-small-lamp architecture, short two-axle truck, low open rounded-transition dumpbed/upper beam/cab visor; vehicle is much larger than requested69percent framing, requiring ROOT review. Fine trough/stiffener proportions are for independent factual QA, not producer self-acceptance.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

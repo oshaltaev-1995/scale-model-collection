@@ -1,0 +1,34 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:39:57.150135+00:00",
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "asset_kind": "new_generation",
+  "target_ids": [
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+  ],
+  "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v2.png",
+  "native_original_path": "EXTERNAL_FILE/cac8ea02e5b8/exec-02d74011-8ced-4ca6-8603-533ce503c76e.png",
+  "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+  "produced_receipt": {
+    "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v2.receipt.json",
+    "sha256": "83233dbfebef1354e5de06f3a5dcca2d22ddd75b0a39bb1c91a223010e0d9e65"
+  },
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+  "arguments_sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6",
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "manual_visual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true
+  },
+  "factual_scope": "WholeearlyZIL130V1twoaxletractor+ONEaxleK4AMGsemi,THREEaxlestotal,twodistinctuprightroundedhoppervessels/conicallowerdischarges/TWOclosedtoplids/upperrail. Near-sideinventedladderremoved,actualpassenger-sideaccessoccluded;noexactunseenpipeworkclaim. Primary1990docsupports2vessels/upperloading/pneumaticcontextbutlater441510nottransferred. LatefrontSSM7035/AISTexcluded;wholecombinationnotstandalonetrailer.",
+  "advisory_framing_exception": "71.88percentW/51.56percentH canonicalframingPASS;wholetractor/semitrailer/hoppers/hatches/railinsidecanvas,naturalroadtrainproportions.",
+  "new_pixel_transforms": []
+}

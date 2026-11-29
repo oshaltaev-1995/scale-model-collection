@@ -1,0 +1,871 @@
+{
+  "schema": "NEXT_TWO_IMAGES_CONSERVATIVE_GLOBAL_BODY_LEADS",
+  "baseline": {
+    "path": "REPO/work/soviet-remakes-images-20261128/final-public-verification-actual.json",
+    "sha256": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919",
+    "status": "PASS_PUBLIC_SCOPE",
+    "completed_at_utc": "2026-11-28T22:06:16.446123+00:00",
+    "total_items": 4045,
+    "with_primary": 1491,
+    "missing_primary": 2554
+  },
+  "status": "ROOT_SELECTED_MAKERS_METADATA_MAP_ONLY_PENDING_PHYSICAL_ADOPTION",
+  "selected_manufacturer_ids": [
+    "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+    "341af179-ae8e-42fe-8385-0d87dab124c6"
+  ],
+  "core_total_cards": 7,
+  "core_missing_targets": 6,
+  "existing_core_binding_to_preserve": {
+    "item_id": "bb47229a-d393-4e91-8f56-0e1e5076ec12",
+    "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+    "manufacturer_name_ru": "Электроприбор",
+    "name_ru": "ЗИЛ-ММЗ-555, самосвал",
+    "name_en": "ZIL-MMZ-555 dump truck",
+    "prototype_model": "ZIL-MMZ-555",
+    "article_number": null,
+    "scale": {
+      "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+      "denominator": 43,
+      "display_name": "1:43"
+    },
+    "series": null,
+    "primary_image": {
+      "media_id": "764948df-75d5-5993-91af-ee1b8eb04119",
+      "media_type": "image/webp",
+      "width": 960,
+      "height": 640,
+      "view_type": null,
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "alt_text": "Электроприбор ЗИЛ-ММЗ-555, самосвал",
+      "attribution_required": false,
+      "public_attribution": null
+    },
+    "role": "ALREADY_ILLUSTRATED_PRESERVE",
+    "geometry_approved": false
+  },
+  "potential_external_empty_targets": 5,
+  "prospective_total_empty_bindings_if_all_adopted": 11,
+  "groups": [
+    {
+      "group_id": "NEXT-TECHNO-ARSENAL",
+      "core_target_ids": [
+        "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+      ],
+      "prospective_external_empty_target_ids": [],
+      "current_illustrated_donor_ids": [],
+      "constraints": [
+        "OnlyArsenalvan/minivanbody; do not substituteSenatsaloon/limousine/convertible orKomendantSUV.",
+        "LegacyTechnopark target scale/brand/articleNULL; specific finishedmodel/source/body must be checked before generation/publish."
+      ],
+      "new_master_effort": "Likely1newmasterifnoownArsenalnative; no call authorized by this audit."
+    },
+    {
+      "group_id": "NEXT-TECHNO-SENAT",
+      "core_target_ids": [
+        "f632f813-0e4c-4219-b165-f916f8f49230"
+      ],
+      "prospective_external_empty_target_ids": [],
+      "current_illustrated_donor_ids": [
+        "e501b72d-4794-4718-8e8a-eb89ec16bd02"
+      ],
+      "excluded_related_ids": [
+        "8eb711b0-3a68-49df-976a-37fa0d8ad4a1",
+        "7f69ba7e-1cd6-4f4f-b804-c3d91edcdc5b"
+      ],
+      "constraints": [
+        "OrdinaryclosedSenatsedanownnative lead exists atDeA; originalPNG/provenance and targetfront/length/doors/bodyneedFULLreview.",
+        "Long-wheelbase limousine and convertible are distinct executions, not colour variants.",
+        "LegacytargetscaleNULL; no invented1:43orproductarticle."
+      ],
+      "new_master_effort": "0ifownnativeandbodyadopted;otherwise1. Not guaranteed."
+    },
+    {
+      "group_id": "NEXT-ELP-MMZ4502",
+      "core_target_ids": [
+        "7e8238b8-4b8f-4a43-86d6-1c7494e52d64"
+      ],
+      "prospective_external_empty_target_ids": [],
+      "current_illustrated_donor_ids": [
+        "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+        "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+        "0057f8c3-dbf1-45ac-9d67-e56ea0b09934",
+        "8227becb-8337-433b-beef-c02e0edac1aa",
+        "1ad69089-22a5-475c-97c0-1f808430b4dd",
+        "540f12f5-8792-4137-a723-d340319d5c7f"
+      ],
+      "excluded_related_ids": [
+        "136efd43-11c2-4e84-a82c-d9a88ceda2e4",
+        "bae9b4b4-e102-4336-b28f-a33aca6cd409",
+        "fffab97a-9cae-4f2c-8558-a5889ea9b699",
+        "efe233e7-bccf-4a3c-bbb7-6c64a6bdd206"
+      ],
+      "constraints": [
+        "ChooseamongseparateEARLYribbed/LATEribbed/LATEsmooth4502bodymasters only afterELPactualfront/dumpbedproof. No name-only nativeapproval.",
+        "KAZcabover4502 is notZILbonnetcab; ModelProrailway4502equipment/chassis separate.",
+        "Priorfive report explicitly says current4502/4505photo bodies inaccessible; historicconfirmedreleasedidentity is not FULL imageapproval."
+      ],
+      "new_master_effort": "0ifoneexisting4502masterfits;otherwise1."
+    },
+    {
+      "group_id": "NEXT-ELP-MMZ4505",
+      "core_target_ids": [
+        "9aebb6c1-6774-45ef-adba-3c11c512454c"
+      ],
+      "prospective_external_empty_target_ids": [
+        "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+        "556e3aa7-e521-475e-9951-bc655541e3ce"
+      ],
+      "current_illustrated_donor_ids": [],
+      "excluded_related_ids": [
+        "c508edc4-0c21-405f-abe0-5a73806be125"
+      ],
+      "constraints": [
+        "ELP+SSM1259+MODIMIO4505areexplicitprospectivethreecardcrossgroup, subjectFULLcab/front/platform/equipmentreview.",
+        "ZIL-UAMZ4505cab/nose execution separate; noautomaticsharing.",
+        "MMZ4502dumpbedshape is not proof4505samebody."
+      ],
+      "new_master_effort": "Likely1forconfirmed4505group; 3possiblebindingsnotminimumcallclaim."
+    },
+    {
+      "group_id": "NEXT-ELP-ZIL130V1-K4AMG",
+      "core_target_ids": [
+        "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+      ],
+      "prospective_external_empty_target_ids": [
+        "2acf5c78-b120-411b-92c7-ee644c751f7b",
+        "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8"
+      ],
+      "current_illustrated_donor_ids": [],
+      "excluded_related_ids": [
+        "c0426410-d307-4646-b336-27190f68c2ca",
+        "e7305d83-32f7-4673-8416-e8e23432b792"
+      ],
+      "constraints": [
+        "WholeZIL130V1tractorplusK4AMGfloursemipresentations only. Comparecabgeneration/tractorwheelbase/traileraxles/silo/tank/piping.",
+        "StandaloneK4AMGtrailer or130V1tractor does not share whole-combination asset by default. APPA4/TC4/ODAZ794/othertrailers excluded."
+      ],
+      "new_master_effort": "Likely1forconfirmedwholecombination; upto3prospectivebindings."
+    },
+    {
+      "group_id": "NEXT-ELP-ZIL130V1-ODAZ885",
+      "core_target_ids": [
+        "d787eae9-4580-44aa-83e6-6405e0a24a93"
+      ],
+      "prospective_external_empty_target_ids": [
+        "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3"
+      ],
+      "current_illustrated_donor_ids": [],
+      "excluded_related_ids": [
+        "83b03ab9-27b5-4c65-a58e-97425f0eec79",
+        "ca021f99-a7bd-4fa7-8bd2-d26e023740f4",
+        "55e20a66-c927-47a5-8b24-9a8a36b1291a",
+        "07d60cf6-4829-41cf-abae-90f98f038785",
+        "ad1fe2b2-cd7c-4c71-8c70-fd2f52e0b000"
+      ],
+      "constraints": [
+        "WholeZIL130V1+ODAZ885completecombination; comparecabgeneration/trailerbedheight/axles/spare/equipment.",
+        "StandaloneODAZ885, KAZ608B+885 andZIS120+885withcontainerloads have different subjectcomposition/cab and are excluded."
+      ],
+      "new_master_effort": "Likely1forconfirmedwholecombination; upto2prospectivebindings."
+    }
+  ],
+  "records": [
+    {
+      "item_id": "0057f8c3-dbf1-45ac-9d67-e56ea0b09934",
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "manufacturer_name_ru": "Ultra Models",
+      "name_ru": "ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый",
+      "name_en": "ZIL-MMZ-4502 late dump truck, light blue/grey",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "76dee41f-0b8f-59e2-8ab7-3a4594719edb",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Ultra Models ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name_ru": "Технопарк",
+      "name_ru": "Аурус Арсенал",
+      "name_en": "Aurus Arsenal",
+      "prototype_model": "Arsenal",
+      "article_number": null,
+      "scale": null,
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "07d60cf6-4829-41cf-abae-90f98f038785",
+      "manufacturer_id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "manufacturer_name_ru": "СарЛаб",
+      "name_ru": "ЗИС-120 с полуприцепом ОДАЗ-885 и низкими контейнерами",
+      "name_en": "ZIS-120 with ODAZ-885 semitrailer and low containers",
+      "prototype_model": "ZIS-120 with ODAZ-885",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "136efd43-11c2-4e84-a82c-d9a88ceda2e4",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "КАЗ-ММЗ-4502 «Колхида», самосвал",
+      "name_en": "KAZ-MMZ-4502 Kolhida dump truck",
+      "prototype_model": "KAZ-MMZ-4502 Kolhida",
+      "article_number": "SSM1293",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "1ad69089-22a5-475c-97c0-1f808430b4dd",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-ММЗ-4502, самосвал",
+      "name_en": "ZIL-MMZ-4502 dump truck",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": "SSM1126",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "88e7e435-e004-5498-bb0c-a36b40314f90",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Start Scale Models (SSM) ЗИЛ-ММЗ-4502, самосвал",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "2acf5c78-b120-411b-92c7-ee644c751f7b",
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "manufacturer_name_ru": "Автоистория (АИСТ)",
+      "name_ru": "ЗИЛ-130В1 с полуприцепом-муковозом К4-АМГ",
+      "name_en": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "540f12f5-8792-4137-a723-d340319d5c7f",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "manufacturer_name_ru": "MODIMIO",
+      "name_ru": "ЗИЛ-ММЗ-4502",
+      "name_en": "ZIL-MMZ-4502",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": "LG002",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "name": "Легендарные грузовики СССР"
+      },
+      "primary_image": {
+        "media_id": "07f45082-5f20-5b9c-9d47-a1d794b215d6",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "MODIMIO ЗИЛ-ММЗ-4502",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "556e3aa7-e521-475e-9951-bc655541e3ce",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "manufacturer_name_ru": "MODIMIO",
+      "name_ru": "ЗИЛ-ММЗ-4505",
+      "name_en": "ZIL-MMZ-4505",
+      "prototype_model": "ZIL-MMZ-4505",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "name": "Легендарные грузовики СССР"
+      },
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "55e20a66-c927-47a5-8b24-9a8a36b1291a",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "КАЗ-608В «Колхида» с полуприцепом ОдАЗ-885, хаки",
+      "name_en": "KAZ-608B Kolhida with ODAZ-885 semitrailer, khaki",
+      "prototype_model": "KAZ-608B with ODAZ-885 semitrailer",
+      "article_number": "SSM7046",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name_ru": "Электроприбор",
+      "name_ru": "ЗИЛ-ММЗ-4502, самосвал",
+      "name_en": "ZIL-MMZ-4502 dump truck",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "7f69ba7e-1cd6-4f4f-b804-c3d91edcdc5b",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name_ru": "DeAgostini",
+      "name_ru": "Аурус Сенат, кабриолет",
+      "name_en": "Aurus Senat Convertible",
+      "prototype_model": null,
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды. Новая эпоха"
+      },
+      "primary_image": {
+        "media_id": "66205c2b-54ea-5f06-9563-76f9709026b0",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini Аурус Сенат, кабриолет",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "8227becb-8337-433b-beef-c02e0edac1aa",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-ММЗ-4502, самосвал",
+      "name_en": "ZIL-MMZ-4502 dump truck",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": "SSM1058",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "e5320efe-444f-52a0-875c-cd34781e732c",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Start Scale Models (SSM) ЗИЛ-ММЗ-4502, самосвал",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "83b03ab9-27b5-4c65-a58e-97425f0eec79",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "Полуприцеп ОдАЗ-885, голубой",
+      "name_en": "ODAZ-885 semitrailer, light blue",
+      "prototype_model": "ODAZ-885 semitrailer",
+      "article_number": "SSM7013",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-130В1 с полуприцепом ОдАЗ-885, голубой и серый",
+      "name_en": "ZIL-130V1 with ODAZ-885 semitrailer, light blue / grey",
+      "prototype_model": "ZIL-130V1 with ODAZ-885 semitrailer",
+      "article_number": "SSM7001",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "8eb711b0-3a68-49df-976a-37fa0d8ad4a1",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name_ru": "DeAgostini",
+      "name_ru": "Аурус Сенат, лимузин",
+      "name_en": "Aurus Senat Limousine",
+      "prototype_model": null,
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды. Новая эпоха"
+      },
+      "primary_image": {
+        "media_id": "28a6c92a-5b8e-5368-bbe9-b389bb5b310f",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini Аурус Сенат, лимузин",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name_ru": "Электроприбор",
+      "name_ru": "ЗИЛ-ММЗ-4505, самосвал",
+      "name_en": "ZIL-MMZ-4505 dump truck",
+      "prototype_model": "ZIL-MMZ-4505",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "manufacturer_name_ru": "Ultra Models",
+      "name_ru": "ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+      "name_en": "ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Ultra Models ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "ad1fe2b2-cd7c-4c71-8c70-fd2f52e0b000",
+      "manufacturer_id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "manufacturer_name_ru": "СарЛаб",
+      "name_ru": "ЗИС-120 с полуприцепом ОДАЗ-885 и высокими контейнерами",
+      "name_en": "ZIS-120 with ODAZ-885 semitrailer and tall containers",
+      "prototype_model": "ZIS-120 with ODAZ-885",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "bae9b4b4-e102-4336-b28f-a33aca6cd409",
+      "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "manufacturer_name_ru": "ALF",
+      "name_ru": "КАЗ-ММЗ-4502, самосвал, синий/серый",
+      "name_en": "KAZ-MMZ-4502 dump truck, blue/grey",
+      "prototype_model": "KAZ-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "c0426410-d307-4646-b336-27190f68c2ca",
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "manufacturer_name_ru": "Автоистория (АИСТ)",
+      "name_ru": "К4-АМГ, полуприцеп-муковоз",
+      "name_en": "K4-AMG flour-carrying semitrailer",
+      "prototype_model": "K4-AMG",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-ММЗ-4505, самосвал",
+      "name_en": "ZIL-MMZ-4505 dump truck",
+      "prototype_model": "ZIL-MMZ-4505",
+      "article_number": "SSM1259",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "manufacturer_name_ru": "Ultra Models",
+      "name_ru": "ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+      "name_en": "ZIL-MMZ-4502 dump truck with later grille, olive/green",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "d299e009-ef68-5ca4-9172-5e5195d23308",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Ultra Models ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "c508edc4-0c21-405f-abe0-5a73806be125",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "manufacturer_name_ru": "MODIMIO",
+      "name_ru": "ЗИЛ-УАМЗ-4505",
+      "name_en": "ZIL-UAMZ-4505",
+      "prototype_model": "ZIL-UAMZ-4505",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "name": "Легендарные грузовики СССР"
+      },
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name_ru": "Электроприбор",
+      "name_ru": "ЗИЛ-130В1 с полуприцепом-муковозом К4-АМГ",
+      "name_en": "ZIL-130V1 with K4-AMG flour tanker semitrailer",
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "ca021f99-a7bd-4fa7-8bd2-d26e023740f4",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "Полуприцеп ОдАЗ-885, тёмно-красный",
+      "name_en": "ODAZ-885 semitrailer, dark red",
+      "prototype_model": "ODAZ-885 semitrailer",
+      "article_number": "SSM7012",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name_ru": "Электроприбор",
+      "name_ru": "ЗИЛ-130В1 с полуприцепом ОдАЗ-885",
+      "name_en": "ZIL-130V1 with OdAZ-885 semitrailer",
+      "prototype_model": "ZIL-130V1 with OdAZ-885",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name_ru": "DeAgostini",
+      "name_ru": "Аурус Senat",
+      "name_en": "AURUS Senat",
+      "prototype_model": null,
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды. Новая эпоха"
+      },
+      "primary_image": {
+        "media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini Аурус Senat",
+        "attribution_required": false,
+        "public_attribution": null
+      },
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "e7305d83-32f7-4673-8416-e8e23432b792",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-130В1, седельный тягач",
+      "name_en": "ZIL-130V1 tractor unit",
+      "prototype_model": "ZIL-130V1",
+      "article_number": "SSM1036",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "efe233e7-bccf-4a3c-bbb7-6c64a6bdd206",
+      "manufacturer_id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "manufacturer_name_ru": "ModelPro",
+      "name_ru": "ЗИЛ-ММЗ-4502 дрезина, синий/зелёный",
+      "name_en": "ZIL-MMZ-4502 railway dump vehicle, blue/green",
+      "prototype_model": "ZIL-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8",
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name_ru": "Start Scale Models (SSM)",
+      "name_ru": "ЗИЛ-130В1 с полуприцепом-муковозом К4-АМГ, голубой и жёлтый",
+      "name_en": "ZIL-130V1 with K4-AMG flour semitrailer, light blue / yellow",
+      "prototype_model": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "article_number": "SSM7035",
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name_ru": "Технопарк",
+      "name_ru": "Аурус Сенат",
+      "name_en": "Aurus Senat",
+      "prototype_model": "Senat",
+      "article_number": null,
+      "scale": null,
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    },
+    {
+      "item_id": "fffab97a-9cae-4f2c-8558-a5889ea9b699",
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "manufacturer_name_ru": "Автоистория (АИСТ)",
+      "name_ru": "КАЗ-ММЗ-4502, самосвал, синий/коричневый",
+      "name_en": "KAZ-MMZ-4502 dump truck, blue/brown",
+      "prototype_model": "KAZ-MMZ-4502",
+      "article_number": null,
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null,
+      "role": "METADATA_LEAD_ONLY_OR_SPECIFIC_EXCLUSION",
+      "geometry_approved": false
+    }
+  ],
+  "all4045_RU_EN_name_prototype_aliases_scanned": true,
+  "geometry_approval_from_names": false,
+  "generation_calls": 0,
+  "HTTP_calls": 0
+}

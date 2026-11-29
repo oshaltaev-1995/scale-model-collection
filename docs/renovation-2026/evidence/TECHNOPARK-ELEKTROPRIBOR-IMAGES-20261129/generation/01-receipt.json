@@ -1,0 +1,79 @@
+{
+  "schema": "NEXT_TWO_BUILTIN_GENERATION_RECEIPT",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+  "completed_at_utc": "2026-11-29T03:27:07.652075+00:00",
+  "tool": "image_gen.imagegen",
+  "group_id": "NEXT2-ARSENAL",
+  "candidate_ids": [],
+  "target_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v1.arguments.json",
+  "arguments_sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v1.precall.json",
+  "precall_seal_sha256": "a3d185d7988911cdc485a2c854d93136444b45db719e1c5a1c3590abe2c0d0ab",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-arsenal-v1.json",
+  "rootGO_sha256": "efd9a6aaec30b66e20092d1984073b7892c98ae9b90d8855b3fd9fd3bc546ab7",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "native_original_path": "EXTERNAL_FILE/99823d7ca471/exec-bd52a717-156b-4f7a-9cad-b94ee1f20bcb.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v1.png",
+  "original_sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+  "sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "conditioning_mode": "FRESH_TEXT_ONLY",
+  "foreign_conditioning_pixels": 0,
+  "own_conditioning_pixels": 0,
+  "reference_paths_argument_absent": true,
+  "num_last_images_argument_absent": true,
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.09,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.39,
+    "background_compliant": true,
+    "subject_bbox": [
+      96,
+      216,
+      1440,
+      888
+    ],
+    "subject_width_ratio": 0.875,
+    "subject_height_ratio": 0.6562,
+    "margins": [
+      0.0625,
+      0.2109,
+      0.0625,
+      0.1328
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "exact_native_file_read": {
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "opaque": true,
+    "EXIF_present": false,
+    "XMP_present": false
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_acceptance_claim": false,
+  "automatic_corrections": 0,
+  "producer_observations": [
+    "Longescortminivan/2roofbeacons/roofrails/sideventwindow/verticalslatgrille/fourwheels visibly rendered.",
+    "Oversizedcompletevehicle framing should be rootreviewed; no numericframingPASSclaimed.",
+    "Renderedheadlampclustersandgrilleheight proportions require rootFULLcomparison against actualfirstgeneration frontphoto; no exactminiatureexecutionacceptanceclaimed."
+  ]
+}

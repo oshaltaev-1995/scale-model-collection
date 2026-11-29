@@ -1,0 +1,65 @@
+{
+  "schema": "NEXT2_TRUCK_CORRECTIVE_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:38:54.726396+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "EDIT_OWN_PREVIOUS_SAME_SUBJECT_ONLY",
+  "group_id": "NEXT2-ODAZ885-EARLY",
+  "target_ids": [
+    "d787eae9-4580-44aa-83e6-6405e0a24a93"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v2.arguments.json",
+  "arguments_sha256": "1d266cff3d8958badfb5c4d6a8ddd6f168cf5c1c3972bee65f9fe24c47ef77f3",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v2.precall-seal.json",
+  "precall_seal_sha256": "ca4e69620678a9bdc01e79108e9c1b1f225c0cdc498135c4606937ba4e98bfac",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+  "rootGO_sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/f132d20c4543/exec-24b2df89-e8cd-48d7-92b2-a377bb2e2455.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v2.png",
+  "original_sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+  "sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [
+    {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v1.png",
+      "sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+      "role": "OWN_PREVIOUS_SAME_SUBJECT_EDIT_TARGET_ONLY"
+    }
+  ],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.86,
+    "border_p95_delta": 4,
+    "corner_patch_spread": 0.39,
+    "background_compliant": true,
+    "subject_bbox": [
+      184,
+      344,
+      1352,
+      704
+    ],
+    "subject_width_ratio": 0.7604,
+    "subject_height_ratio": 0.3516,
+    "margins": [
+      0.1198,
+      0.3359,
+      0.1198,
+      0.3125
+    ],
+    "passenger_car_target": "fail",
+    "clipping": "pass",
+    "problems": [
+      "subject scale has excessive whitespace or exceeds the safe canvas area"
+    ]
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed v2 actual output: landing legs now retracted to high underside; connected three-axle roadtrain/earlyfront/empty two-sidepanel trailer preserved. Wider margins substantially improved, natural low long height. Two tiny roof fixtures retained from v1 have not been independently established from ELPphoto; ROOT final equipment/framing review remains separate.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

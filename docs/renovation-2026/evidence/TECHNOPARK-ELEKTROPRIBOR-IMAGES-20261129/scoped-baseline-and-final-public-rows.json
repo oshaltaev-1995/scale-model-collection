@@ -1,0 +1,924 @@
+{
+  "baseline_original_sha256": "5c9818615d29aef736eaf72181e776415b3c8bbc39ec0fb598c09c10f5c2d9f8",
+  "NET_original_sha256": "640fa5afee435774927ec5a8dc4c08df89fd804379dd8baf92a24e449c78f7f3",
+  "before": [
+    {
+      "id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "name": "Aurus Arsenal",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Arsenal",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-11T17:13:55.810833Z",
+      "updated_at": "2026-11-11T17:13:58.158186Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name": "Technopark",
+      "aliases": [],
+      "brand": null,
+      "scale": null,
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "2acf5c78-b120-411b-92c7-ee644c751f7b",
+      "name": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-27T15:25:14.221628Z",
+      "updated_at": "2026-11-27T15:25:15.214905Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "manufacturer_name": "Avtoistoria (AIST)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "556e3aa7-e521-475e-9951-bc655541e3ce",
+      "name": "ZIL-MMZ-4505",
+      "article_number": null,
+      "issue_number": "24",
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": "2020-07-27",
+      "created_at": "2026-11-27T16:47:12.760718Z",
+      "updated_at": "2026-11-27T16:47:13.435587Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "manufacturer_name": "MODIMIO",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "name": "Legendary Trucks of the USSR"
+      },
+      "primary_image": null
+    },
+    {
+      "id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "name": "ZIL-MMZ-4502 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4502",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:34:57.667395Z",
+      "updated_at": "2026-11-28T19:34:58.334894Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3",
+      "name": "ZIL-130V1 with ODAZ-885 semitrailer, light blue / grey",
+      "article_number": "SSM7001",
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with ODAZ-885 semitrailer",
+      "prototype_production_years": null,
+      "colour_name": "Light blue / Grey",
+      "release_date": null,
+      "created_at": "2026-11-27T09:02:51.331834Z",
+      "updated_at": "2026-11-27T09:02:52.061215Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "name": "ZIL-MMZ-4505 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:01.584205Z",
+      "updated_at": "2026-11-28T19:35:02.139055Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "name": "ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4502",
+      "prototype_production_years": null,
+      "colour_name": "голубой/зелёный",
+      "release_date": null,
+      "created_at": "2026-11-28T03:22:52.661466Z",
+      "updated_at": "2026-11-28T03:23:01.329256Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "manufacturer_name": "Ultra Models",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Ultra Models ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "bb47229a-d393-4e91-8f56-0e1e5076ec12",
+      "name": "ZIL-MMZ-555 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-555",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:33:30.469632Z",
+      "updated_at": "2026-11-28T19:33:31.131348Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "764948df-75d5-5993-91af-ee1b8eb04119",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-MMZ-555 dump truck",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "name": "ZIL-MMZ-4505 dump truck",
+      "article_number": "SSM1259",
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": "Green / Grey",
+      "release_date": null,
+      "created_at": "2026-11-27T08:52:59.011611Z",
+      "updated_at": "2026-11-27T08:52:59.868518Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "name": "ZIL-130V1 with K4-AMG flour tanker semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:09.742094Z",
+      "updated_at": "2026-11-28T19:35:10.433738Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "name": "ZIL-130V1 with OdAZ-885 semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with OdAZ-885",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:05.620348Z",
+      "updated_at": "2026-11-28T19:35:06.403166Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "name": "AURUS Senat",
+      "article_number": null,
+      "issue_number": "2",
+      "prototype_model": null,
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": "2021-09-13",
+      "created_at": "2026-09-01T03:47:04.545761Z",
+      "updated_at": "2026-10-20T00:38:52.591012Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name": "DeAgostini",
+      "aliases": [],
+      "brand": {
+        "id": "93132cdb-fe76-409e-b2b7-db8676feb35b",
+        "name": "Aurus"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Auto Legends — A New Era"
+      },
+      "primary_image": {
+        "media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini AURUS Senat",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8",
+      "name": "ZIL-130V1 with K4-AMG flour semitrailer, light blue / yellow",
+      "article_number": "SSM7035",
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "prototype_production_years": null,
+      "colour_name": "Light blue / Yellow",
+      "release_date": null,
+      "created_at": "2026-11-27T09:08:18.661326Z",
+      "updated_at": "2026-11-27T09:08:19.320359Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "name": "Aurus Senat",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Senat",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-11T17:12:31.999880Z",
+      "updated_at": "2026-11-11T17:13:01.715246Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name": "Technopark",
+      "aliases": [],
+      "brand": null,
+      "scale": null,
+      "series": null,
+      "primary_image": null
+    }
+  ],
+  "after": [
+    {
+      "id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "name": "Aurus Arsenal",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Arsenal",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-11T17:13:55.810833Z",
+      "updated_at": "2026-11-11T17:13:58.158186Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name": "Technopark",
+      "aliases": [],
+      "brand": null,
+      "scale": null,
+      "series": null,
+      "primary_image": {
+        "media_id": "e73af4ea-9fb5-5c61-a6a0-62d7fed3b170",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Технопарк Aurus Arsenal",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "2acf5c78-b120-411b-92c7-ee644c751f7b",
+      "name": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-27T15:25:14.221628Z",
+      "updated_at": "2026-11-27T15:25:15.214905Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "manufacturer_name": "Avtoistoria (AIST)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "556e3aa7-e521-475e-9951-bc655541e3ce",
+      "name": "ZIL-MMZ-4505",
+      "article_number": null,
+      "issue_number": "24",
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": "2020-07-27",
+      "created_at": "2026-11-27T16:47:12.760718Z",
+      "updated_at": "2026-11-27T16:47:13.435587Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "manufacturer_name": "MODIMIO",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "name": "Legendary Trucks of the USSR"
+      },
+      "primary_image": null
+    },
+    {
+      "id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+      "name": "ZIL-MMZ-4502 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4502",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:34:57.667395Z",
+      "updated_at": "2026-11-28T19:34:58.334894Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "4e3d81b1-7e07-5139-94f3-968b31e1a30e",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-MMZ-4502 dump truck",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3",
+      "name": "ZIL-130V1 with ODAZ-885 semitrailer, light blue / grey",
+      "article_number": "SSM7001",
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with ODAZ-885 semitrailer",
+      "prototype_production_years": null,
+      "colour_name": "Light blue / Grey",
+      "release_date": null,
+      "created_at": "2026-11-27T09:02:51.331834Z",
+      "updated_at": "2026-11-27T09:02:52.061215Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "name": "ZIL-MMZ-4505 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:01.584205Z",
+      "updated_at": "2026-11-28T19:35:02.139055Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "d6a7fcf6-4e30-5188-827a-8bce106ca1b9",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-MMZ-4505 dump truck",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "name": "ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4502",
+      "prototype_production_years": null,
+      "colour_name": "голубой/зелёный",
+      "release_date": null,
+      "created_at": "2026-11-28T03:22:52.661466Z",
+      "updated_at": "2026-11-28T03:23:01.329256Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "manufacturer_name": "Ultra Models",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Ultra Models ZIL-MMZ-4502 dump truck with early grille, light blue/green",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "bb47229a-d393-4e91-8f56-0e1e5076ec12",
+      "name": "ZIL-MMZ-555 dump truck",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-555",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:33:30.469632Z",
+      "updated_at": "2026-11-28T19:33:31.131348Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "764948df-75d5-5993-91af-ee1b8eb04119",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-MMZ-555 dump truck",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "name": "ZIL-MMZ-4505 dump truck",
+      "article_number": "SSM1259",
+      "issue_number": null,
+      "prototype_model": "ZIL-MMZ-4505",
+      "prototype_production_years": null,
+      "colour_name": "Green / Grey",
+      "release_date": null,
+      "created_at": "2026-11-27T08:52:59.011611Z",
+      "updated_at": "2026-11-27T08:52:59.868518Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "d97725a1-1db8-547f-8ba8-e8a173dc4c8a",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Start Scale Models (SSM) ZIL-MMZ-4505 dump truck",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "name": "ZIL-130V1 with K4-AMG flour tanker semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:09.742094Z",
+      "updated_at": "2026-11-28T19:35:10.433738Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "9f8a78c3-99f9-5969-9d2d-5f9969c83d44",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-130V1 with K4-AMG flour tanker semitrailer",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "name": "ZIL-130V1 with OdAZ-885 semitrailer",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with OdAZ-885",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-28T19:35:05.620348Z",
+      "updated_at": "2026-11-28T19:35:06.403166Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "manufacturer_name": "Elektropribor",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": {
+        "media_id": "6ce207a6-d230-56f5-af2c-b29fa100ef04",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Электроприбор ZIL-130V1 with OdAZ-885 semitrailer",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "name": "AURUS Senat",
+      "article_number": null,
+      "issue_number": "2",
+      "prototype_model": null,
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": "2021-09-13",
+      "created_at": "2026-09-01T03:47:04.545761Z",
+      "updated_at": "2026-10-20T00:38:52.591012Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "manufacturer_name": "DeAgostini",
+      "aliases": [],
+      "brand": {
+        "id": "93132cdb-fe76-409e-b2b7-db8676feb35b",
+        "name": "Aurus"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": {
+        "id": "e852564d-fb53-4e64-a41c-43e808315426",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Auto Legends — A New Era"
+      },
+      "primary_image": {
+        "media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "alt_text": "DeAgostini AURUS Senat",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    },
+    {
+      "id": "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8",
+      "name": "ZIL-130V1 with K4-AMG flour semitrailer, light blue / yellow",
+      "article_number": "SSM7035",
+      "issue_number": null,
+      "prototype_model": "ZIL-130V1 with K4-AMG flour semitrailer",
+      "prototype_production_years": null,
+      "colour_name": "Light blue / Yellow",
+      "release_date": null,
+      "created_at": "2026-11-27T09:08:18.661326Z",
+      "updated_at": "2026-11-27T09:08:19.320359Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "manufacturer_name": "Start Scale Models (SSM)",
+      "aliases": [],
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "name": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "series": null,
+      "primary_image": null
+    },
+    {
+      "id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "name": "Aurus Senat",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": "Senat",
+      "prototype_production_years": null,
+      "colour_name": null,
+      "release_date": null,
+      "created_at": "2026-11-11T17:12:31.999880Z",
+      "updated_at": "2026-11-11T17:13:01.715246Z",
+      "merged_into_id": null,
+      "merged_at": null,
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "manufacturer_name": "Technopark",
+      "aliases": [],
+      "brand": null,
+      "scale": null,
+      "series": null,
+      "primary_image": {
+        "media_id": "f60e3bf4-c955-55d9-8477-b673409ca14f",
+        "media_type": "image/webp",
+        "width": 960,
+        "height": 640,
+        "view_type": null,
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "base_vehicle",
+        "alt_text": "Технопарк Aurus Senat",
+        "attribution_required": false,
+        "public_attribution": null
+      }
+    }
+  ],
+  "whole4045_census_deliberately_not_copied": true
+}

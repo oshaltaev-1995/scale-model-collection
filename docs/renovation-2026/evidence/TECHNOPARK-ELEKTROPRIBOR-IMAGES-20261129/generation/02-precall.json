@@ -1,0 +1,23 @@
+{
+  "schema": "NEXT_TWO_CHILD_EXACT_PRECALL_SEAL",
+  "sealed_at_utc": "2026-11-29T03:29:37.483497+00:00",
+  "tool": "image_gen.imagegen",
+  "group_id": "NEXT2-ARSENAL",
+  "target_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+  ],
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-arsenal-v2.json",
+  "rootGO_sha256": "30db2937b1e398f9cab1cc3091f89b657e52bd1371d22d5fe2cecf20d6e74e32",
+  "root_work_contract_path": "REPO/work/next-two-images-20261129/root-work-contract.json",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+  "arguments_sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221",
+  "own_edit_target_path": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v1.png",
+  "own_edit_target_sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+  "producer_FULL_viewed_edit_target": true,
+  "conditioning_mode": "OWN_V1_PRECISE_CORRECTION",
+  "foreign_conditioning_pixels": 0,
+  "call_count_authorized": 1,
+  "automatic_corrections": false,
+  "pixel_transforms": []
+}

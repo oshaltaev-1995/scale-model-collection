@@ -1,0 +1,20 @@
+{
+  "schema": "ROOT_EXACT_BUILTIN_GO",
+  "status": "ROOT_AUTHORIZED_BUILTIN_CORRECTION_CALLS_ONLY",
+  "at_utc": "2026-11-29T03:39:57.151603+00:00",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "rows": [
+    {
+      "group_id": "NEXT2-ODAZ885-EARLY",
+      "target_ids": [
+        "d787eae9-4580-44aa-83e6-6405e0a24a93"
+      ],
+      "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v3.arguments.json",
+      "arguments_sha256": "6800c05f1dad09cdded16c312387548adbe3394905c48dc2ed9f31356d13ef59",
+      "own_edit_target_sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+      "corrective_calls_authorized": 1
+    }
+  ],
+  "foreign_conditioning_pixels": 0,
+  "automatic_corrections": false
+}

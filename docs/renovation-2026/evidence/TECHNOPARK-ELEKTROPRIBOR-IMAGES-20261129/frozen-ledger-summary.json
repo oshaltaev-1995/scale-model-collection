@@ -1,0 +1,8 @@
+{
+  "status": "ALL_ACCEPTED_ASSETS_PUBLISHED_PENDING_FINAL_VERIFICATION",
+  "original_sha256": "d04fce21d32b89a4a023d30c7e51227533d569d86f199bd3816065315d96e60c",
+  "assets": 6,
+  "operations": 7,
+  "actual_generation_call_count": 9,
+  "accepted_assets_media_generation_attempts_exact_to_COMPLETE": true
+}

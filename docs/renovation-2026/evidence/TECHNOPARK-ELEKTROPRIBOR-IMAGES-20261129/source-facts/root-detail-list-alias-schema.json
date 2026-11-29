@@ -1,0 +1,30 @@
+{
+  "schema": "NEXT_TWO_DETAIL_LIST_ALIAS_SCHEMA_V1",
+  "status": "ROOT_ACCEPTED_OBSERVED_ENDPOINT_SCHEMA",
+  "at_utc": "2026-11-29T03:52:51.164152+00:00",
+  "diagnostic": {
+    "path": "REPO/work/next-two-images-20261129/detail-gallery-failure-diagnostic-v1.json",
+    "sha256": "07e6be32f8f3468021ceb7dfd5a8c7fd55f4c5c9403765e9e58df2a53fe7e407"
+  },
+  "backend_schema_source": {
+    "path": "REPO/backend/src/scale_model_collection/api/catalogue.py",
+    "sha256": "e0c7b38429898044549f6e61690eae3b92fdff44346e4899f3a77c91899111a2"
+  },
+  "expected_detail_aliases_by_item": {
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72": [
+      "Aurus Arsenal"
+    ],
+    "7e8238b8-4b8f-4a43-86d6-1c7494e52d64": [],
+    "9aebb6c1-6774-45ef-adba-3c11c512454c": [],
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b": [],
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244": [],
+    "d787eae9-4580-44aa-83e6-6405e0a24a93": [],
+    "f632f813-0e4c-4219-b165-f916f8f49230": [
+      "Aurus Senat"
+    ]
+  },
+  "list_aliases_expected": [],
+  "basis": "List _item_response defaults aliases to empty; detail queries CatalogueAlias and passes aliases. Actual anonymous diagnostic confirms only this difference across all seven targets and both locales.",
+  "preservation_limit": "Before-publication detail aliases were not captured in the frozen list baseline. Exact current detail alias values are verified, and all frozen public LIST fields including aliases and timestamps remain exact. No before/after detail-alias identity claim.",
+  "production_mutations": false
+}

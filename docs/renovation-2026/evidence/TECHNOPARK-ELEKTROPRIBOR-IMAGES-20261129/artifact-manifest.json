@@ -1,0 +1,1226 @@
+{
+  "schema": "NEXT_TWO_BOUNDED_TEXT_EVIDENCE_MANIFEST",
+  "status": "ACTUAL_COMPLETE_AND_NET_VERIFIED_TEXT_ONLY",
+  "created_at_utc": "2026-11-29T03:56:34.743900+00:00",
+  "counts": {
+    "core_cards": 7,
+    "core_before_gaps": 6,
+    "core_after_gaps": 0,
+    "new_bindings": 7,
+    "additional_SSM1259_binding": 1,
+    "accepted_assets": 6,
+    "new_generated_assets": 4,
+    "reused_registered_originals": 2,
+    "actual_generation_calls": 9,
+    "site_items": 4045,
+    "site_images": 1498
+  },
+  "content_file_count": 76,
+  "content_bytes": 462030,
+  "files": [
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-work-contract.json",
+      "sha256": "97119245461af75613bf54483a03bafd89433d5e45b9607deb1120c1181dcf46",
+      "bytes": 2493,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-work-contract.json",
+        "sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-positive-target-plan.json",
+      "sha256": "6ceac07da2fd57cb9e443923ec15f5c9886bc8d61f36f80b030525519d1eabe3",
+      "bytes": 3650,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-positive-target-plan.json",
+        "sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/final-binding.json",
+      "sha256": "6207ab4c6be622e17c5e5f56541a9ea66c9034f1613fb7cd54f075aed016f6ed",
+      "bytes": 4971,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/final-bound-inputs-v3.json",
+        "sha256": "973ac92ce6f4fb5bcc71389fe2dfa93fa604c72b54c75b0943b5324b0f0c3278"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/complete-ledger.json",
+      "sha256": "bc17cb88af098c2b162a6846998c088d88f845bb48cabdd159809bdc99ed2d1e",
+      "bytes": 25605,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/complete-ledger-after-final-verification.json",
+        "sha256": "21caeb7151e0acd6591ede1e41ef7f182b7b733b9627564eba10842f26c067e6"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/frozen-ledger-summary.json",
+      "sha256": "06db1662c1265dc1db02517c504e8004452f8e2858acbf0bcfdfd5f570581557",
+      "bytes": 306,
+      "derived": false
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/scoped-baseline-and-final-public-rows.json",
+      "sha256": "c2fa7148cb157db31a03d376b7567b803d24079f25e1f823085d8c3076bd1b19",
+      "bytes": 30884,
+      "derived": false
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/final-public-verification-summary.json",
+      "sha256": "0e8a5a97f8b5b3c79cda09fe8b4663033cba78650ec3feabcdac44fea67b4244",
+      "bytes": 31619,
+      "derived": true
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/accepted-assets.json",
+      "sha256": "fd738df561fb4f3fa97627bcb460233bf7c386532fe759559ae93fff35d5201d",
+      "bytes": 15442,
+      "derived": true
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/actual-owner-operations.json",
+      "sha256": "21882ce783214a5d83917aa4e9d07f27a6bdee1df6e9cccf36b1fc5a24311f0b",
+      "bytes": 6536,
+      "derived": false
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/native-technical-and-literal-lineage.json",
+      "sha256": "b481216fd09394d772a11ddc61ede4bee64a6c0cd57668455c745157bde8d8f7",
+      "bytes": 8618,
+      "derived": true
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/blocked-generated-outputs.json",
+      "sha256": "20cd86c129269d8a65320dbceff94d34c8cfffeb25e7eb78afb9bd9319a537a3",
+      "bytes": 2123,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-blocked-native-shas.json",
+        "sha256": "20cd86c129269d8a65320dbceff94d34c8cfffeb25e7eb78afb9bd9319a537a3"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-4502-REUSE.json",
+      "sha256": "ac042ae8eb70623002bdd3356ff7e763151f1bf373451e89a56bf44b040e1908",
+      "bytes": 2809,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-4502-reuse.json",
+        "sha256": "82055ddd31c2a7a92c546d112197e1569e5f7565f8f7290241659ad308d53d2a"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-4505-EARLY.json",
+      "sha256": "0daad6c31e680ce29631b4f1468434e5dd13db6992a6ac132750f684d2d7f495",
+      "bytes": 2032,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-4505-early-v2.json",
+        "sha256": "e5824b0fe0aebcd1c0f44656f27cba95bc040e9b0cd39fe6f5006f9060c699c2"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-ARSENAL.json",
+      "sha256": "4620a4e5fdb4961d4922aed71c1dc7ec9b9b8c00205c2ec683028c567206cdbe",
+      "bytes": 1942,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-arsenal-v2.json",
+        "sha256": "6a1be877f7d539c9e1ab63ddc911b29f64b8293e865fa9a1e3cb90baf19b0fcb"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-K4AMG-EARLY.json",
+      "sha256": "9141db12c7443aa307d48dbc5624de65a80e905faeae9aed3eab190d7a441d45",
+      "bytes": 2034,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-k4amg-early-v2.json",
+        "sha256": "b70b0fd078509fec46bbf28f1fb06e27cc879e3070dbbb02420e66945229085e"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-ODAZ885-EARLY.json",
+      "sha256": "9a902197fd2fa9019988b3e7f2171c8a89625cca83e793a6baf847e68d5a6bf4",
+      "bytes": 2127,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-odaz885-early-v3.json",
+        "sha256": "2d934b83ed798600634441aff902dc8486493f2c17cf6f622b1b284264c229f1"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/root-adoptions/NEXT2-SENAT-REUSE.json",
+      "sha256": "e34706dbd834ae1a14120a8574aafc54e6a7b2f157879cf5d512726c4abc5e1b",
+      "bytes": 2721,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-adoption-senat-reuse.json",
+        "sha256": "531df78f60b4b560a05133e55e9e87b14bd175180c1f221aee8ed57364694143"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/01.json",
+      "sha256": "d9a835819a099e0bcb16940a50a486e7fdfe52f55bf49952eb68807e56e5f6de",
+      "bytes": 858,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4502-REUSE.json",
+        "sha256": "d9a835819a099e0bcb16940a50a486e7fdfe52f55bf49952eb68807e56e5f6de"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/02.json",
+      "sha256": "0933dab1848d342dae41f905533580025e1bff9863f0007cdb0517b6f6490097",
+      "bytes": 858,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4505-EARLY-9aebb6c1-6774-45ef-adba-3c11c512454c.json",
+        "sha256": "0933dab1848d342dae41f905533580025e1bff9863f0007cdb0517b6f6490097"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/03.json",
+      "sha256": "6d4b780f6bf01d634d05cdeeefa3c51b911e4004e0f86b416b3dd45bf17c8a43",
+      "bytes": 858,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4505-EARLY-c4022f04-4976-4bd0-9970-dd38c4aca83b.json",
+        "sha256": "6d4b780f6bf01d634d05cdeeefa3c51b911e4004e0f86b416b3dd45bf17c8a43"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/04.json",
+      "sha256": "a84aa8cf9457291c055486071a684341a136f146d69dc30fb493a088a67a0761",
+      "bytes": 855,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-ARSENAL-043c7f55-ffc5-4893-8f3a-4f916cfc9d72.json",
+        "sha256": "a84aa8cf9457291c055486071a684341a136f146d69dc30fb493a088a67a0761"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/05.json",
+      "sha256": "795931589175a8fdc8d477bbb3bbae7349694e8f55179bd5bfff5fbb5649dadf",
+      "bytes": 859,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-K4AMG-EARLY-c83fed9b-2c7c-46cd-aa3b-201cbb450244.json",
+        "sha256": "795931589175a8fdc8d477bbb3bbae7349694e8f55179bd5bfff5fbb5649dadf"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/06.json",
+      "sha256": "cf61361eb66311ec42bea6d1a4a9afdc0be297902357b4f11820f6c4819f40c8",
+      "bytes": 861,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-ODAZ885-EARLY-d787eae9-4580-44aa-83e6-6405e0a24a93.json",
+        "sha256": "cf61361eb66311ec42bea6d1a4a9afdc0be297902357b4f11820f6c4819f40c8"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/owner-receipts/07.json",
+      "sha256": "23ed3eec523348eadbef3ce49751544a1e92f0268f1d00419a3d09bd7b7acb70",
+      "bytes": 859,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-SENAT-REUSE.json",
+        "sha256": "23ed3eec523348eadbef3ce49751544a1e92f0268f1d00419a3d09bd7b7acb70"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/01-receipt.json",
+      "sha256": "7e8fcc91ea3b4cd7d7bf8b49a6012655a1f0462ba2369576090a80f5f34bb820",
+      "bytes": 3097,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v1-generation-receipt.json",
+        "sha256": "cadaf87d71c4f90078da1a7e5c814e86f7a7544a1cb60634f95d5aea359ec541"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/01-arguments.json",
+      "sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce",
+      "bytes": 3032,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v1.arguments.json",
+        "sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/01-precall.json",
+      "sha256": "24d68ba37ca600879694c2a26c321edfba3895b31a81f5fb4d5e69a8ff02032f",
+      "bytes": 1852,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v1.precall.json",
+        "sha256": "a3d185d7988911cdc485a2c854d93136444b45db719e1c5a1c3590abe2c0d0ab"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/01-root-go.json",
+      "sha256": "48c3b1e78b6d373066daeb99bfeaaad2c9869a4e280599fece3638373c77ef4c",
+      "bytes": 1315,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-arsenal-v1.json",
+        "sha256": "efd9a6aaec30b66e20092d1984073b7892c98ae9b90d8855b3fd9fd3bc546ab7"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/02-receipt.json",
+      "sha256": "14db28896a3764d8f2e59fcbbb834e88059f589b488d198411ba5dffd98fe200",
+      "bytes": 2918,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v2-generation-receipt.json",
+        "sha256": "d3c04b8a164bc7312a0dc834ad357f6e0895fa1252720b3cafed74e16c8ddac4"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/02-arguments.json",
+      "sha256": "7a80669335552b217cd14ce7cb892afc16c7225ba03aa30b97e0236a3114f3cc",
+      "bytes": 2356,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+        "sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/02-precall.json",
+      "sha256": "f74b6a34079689baedbb1f98811c248ca38e50324215084daee2bf3a56b56a29",
+      "bytes": 1230,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v2.precall.json",
+        "sha256": "e56b79597c8a9bf64351ba7c0b250610302ef4418213cc462abaeecc458406ad"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/02-root-go.json",
+      "sha256": "12a99d2fca8ccfc5f653c65a0aa01a9b1d5626cdbdb49b977090c8d938e42207",
+      "bytes": 808,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-arsenal-v2.json",
+        "sha256": "30db2937b1e398f9cab1cc3091f89b657e52bd1371d22d5fe2cecf20d6e74e32"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/03-receipt.json",
+      "sha256": "51b14b0bc13ea0c9257aa52b7e9e579e073d3d2730c16acd1453a8961ad8b6fa",
+      "bytes": 2721,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v1.receipt.json",
+        "sha256": "65d4415f0755c954795da41eeeda038afb79b2e42f5137e366d9013163625cff"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/03-arguments.json",
+      "sha256": "a75a90eade8cfcd8254fbc1d22acb217879e2953654b54e48fe1c59d0484c49b",
+      "bytes": 3107,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v1.arguments.json",
+        "sha256": "a75a90eade8cfcd8254fbc1d22acb217879e2953654b54e48fe1c59d0484c49b"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/03-precall.json",
+      "sha256": "db3db89f0c07b1593c1199c07f18c57ac5511527cbee7f272c89aa57592e7d16",
+      "bytes": 995,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v1.precall-seal.json",
+        "sha256": "4ec29894c87d33f733f5b4c1291cf690a6aec552a1f36a56bff4a2c7b065cde7"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/03-root-go.json",
+      "sha256": "c43892a8b74bcadb4491b14881675ff35f4300563fbea94ed012245968780292",
+      "bytes": 2142,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+        "sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/04-receipt.json",
+      "sha256": "0ef30eb6bbb16afa6644341e6e08ad0c62fe30f5aeb2ba7a46003cc7ddab87cf",
+      "bytes": 2756,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v1.receipt.json",
+        "sha256": "9f772b711edd8aff2fa338151adc07f0412a48bd955b70a3ce8495b33a9b525e"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/04-arguments.json",
+      "sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04",
+      "bytes": 3563,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v1.arguments.json",
+        "sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/04-precall.json",
+      "sha256": "78e224e92d98cf69883d964fa89debdc4616fa0e3a306192a3705336b017caec",
+      "bytes": 953,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v1.precall-seal.json",
+        "sha256": "836e4dd4b3eeecadd86114f6bc842e0016dbc8f3192daf87c1ac16f7642f43dc"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/04-root-go.json",
+      "sha256": "c43892a8b74bcadb4491b14881675ff35f4300563fbea94ed012245968780292",
+      "bytes": 2142,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+        "sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/05-receipt.json",
+      "sha256": "8609c33245fabce64cbad0f593af3c27e9af28fa47d0164ac83aed7404a1a49b",
+      "bytes": 2652,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v1.receipt.json",
+        "sha256": "36005810db9c211af38d0ebeb5c48f12887ab212088724ae141fad0ca5feb53f"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/05-arguments.json",
+      "sha256": "327d2307f6fa3b5340f4e818daf61c2cd9d17a5fc640ddac351b47733907f0bf",
+      "bytes": 3277,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v1.arguments.json",
+        "sha256": "327d2307f6fa3b5340f4e818daf61c2cd9d17a5fc640ddac351b47733907f0bf"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/05-precall.json",
+      "sha256": "74d46d7f521fb44c7507d737b07171defdec9280027ccbe37ad82adea9d186ff",
+      "bytes": 957,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v1.precall-seal.json",
+        "sha256": "2f0d9361629219b7dedee1a1389567db0f711cd5f74dc23a18409a343087c09f"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/05-root-go.json",
+      "sha256": "c43892a8b74bcadb4491b14881675ff35f4300563fbea94ed012245968780292",
+      "bytes": 2142,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+        "sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/06-receipt.json",
+      "sha256": "1b290ecaaf8b00108f8b9fee7739d2f96474e57871f38ce31bcf3fb0103a3d76",
+      "bytes": 2947,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v2.receipt.json",
+        "sha256": "d92f40605ab51590a0e6fa65ece6b3baca1ff14a6150f171860d1c068ae85a23"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/06-arguments.json",
+      "sha256": "e3406fb824362ff439b93819166ff9a208355ce67959eecf47c8ceb699994aca",
+      "bytes": 2155,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v2.arguments.json",
+        "sha256": "d5c18d1fed2aa828bd6617ca53136f3ee5e2d0874c5599108943e29861b6792b"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/06-precall.json",
+      "sha256": "b14ce04ca826c497d25a5d00cd190a926f205cf6899db004b015ed7c33d56163",
+      "bytes": 1468,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v2.precall-seal.json",
+        "sha256": "6b95c2e92e1ac01a746fd2940752a2817f663fd85b040b804c9e49a0ccb48adb"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/06-root-go.json",
+      "sha256": "0770d238f88c50d4f01aa9a51c60e910272cb9814d6c5af62b153950e9db3b55",
+      "bytes": 1996,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+        "sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/07-receipt.json",
+      "sha256": "4c1eb2b2d9eb6032866e55b30520177941d62282b49efde62218f8b16d0fd78e",
+      "bytes": 2919,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v2.receipt.json",
+        "sha256": "83233dbfebef1354e5de06f3a5dcca2d22ddd75b0a39bb1c91a223010e0d9e65"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/07-arguments.json",
+      "sha256": "b3570a5946d7f3274af04b7d5a221f1fb4a6c3659511686a401293eb0d452bbc",
+      "bytes": 1970,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+        "sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/07-precall.json",
+      "sha256": "d3b9b36edbadc51203a48718c05013749a466a668441bbf14dc65f9208fc4251",
+      "bytes": 1428,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v2.precall-seal.json",
+        "sha256": "773d79afa64a5e699f5c9845a298d93c2983a7c535c3a03d98274282d509fbfb"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/07-root-go.json",
+      "sha256": "0770d238f88c50d4f01aa9a51c60e910272cb9814d6c5af62b153950e9db3b55",
+      "bytes": 1996,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+        "sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/08-receipt.json",
+      "sha256": "d5a75ac9a5f7746977576879a0933a54a3c0f8d980f64449787aa05ff4235958",
+      "bytes": 3021,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v2.receipt.json",
+        "sha256": "84ddb279cfb668ead8ae821dc9c606263c9c685b8c66a164fd351677d8065e2d"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/08-arguments.json",
+      "sha256": "7c123183640b526be80aa26d8b06a968682b1ca29da6ed26d884f158a3ae4ca7",
+      "bytes": 1938,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v2.arguments.json",
+        "sha256": "1d266cff3d8958badfb5c4d6a8ddd6f168cf5c1c3972bee65f9fe24c47ef77f3"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/08-precall.json",
+      "sha256": "1cfd5e7ed688a8f2c4d2dd8ade5115aedf86f6e970f01555ca698b709842c2cc",
+      "bytes": 1436,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v2.precall-seal.json",
+        "sha256": "ca4e69620678a9bdc01e79108e9c1b1f225c0cdc498135c4606937ba4e98bfac"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/08-root-go.json",
+      "sha256": "0770d238f88c50d4f01aa9a51c60e910272cb9814d6c5af62b153950e9db3b55",
+      "bytes": 1996,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+        "sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/09-receipt.json",
+      "sha256": "0b94246ab73b7bc6fa4b021e43d4d7c13899f1f8a84be08b0a0ed62c8ba732b3",
+      "bytes": 2939,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v3.receipt.json",
+        "sha256": "0f753a2912e1bb854c056949a5a0be625a510c9c0a1fa4743e94095f5f69f62d"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/09-arguments.json",
+      "sha256": "95f74bf69389ca0ddd6da47d23cca6d1ba27224be94c06df09d9c6138a40a8a3",
+      "bytes": 1462,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v3.arguments.json",
+        "sha256": "6800c05f1dad09cdded16c312387548adbe3394905c48dc2ed9f31356d13ef59"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/09-precall.json",
+      "sha256": "54508618b91f728cf9853e8d3ccbedc3694fba710e9e2e572f1e6c11cab9cabc",
+      "bytes": 1332,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v3.precall-seal.json",
+        "sha256": "3cf30291d2b05b3bd3ff933f71538356cf5e10fd50557db7d43c64353aa742dc"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/generation/09-root-go.json",
+      "sha256": "f2934b3fee7785fab128b0ecc2c99501f0a6f847daa6aacb104854090ac15311",
+      "bytes": 820,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-go-odaz885-v3.json",
+        "sha256": "432d14317e1d4a1eda9f7ddc9bfecf1ec3d53832172950f2f25d0085abe7784a"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/source-facts/root-aurus-body-facts.json",
+      "sha256": "ec2a5877032d967d616d7b1035783ce9a4a5b7452ac5b4aa5358335e69e03b70",
+      "bytes": 4934,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-aurus-body-facts.json",
+        "sha256": "3aa80f6f0cb434e27bbf93674ec67bcd452c8f5dd7499528eadc7093ef2f0f31"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/source-facts/elektro4-body-factual-dossier-v1.json",
+      "sha256": "ea15b5afa021d0a7a3f8dac40a4cbdc8d339d5afa47416e21bd82d0580272d79",
+      "bytes": 21236,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/elektro4-body-factual-dossier-v1.json",
+        "sha256": "27f027c8a6b5c2c1ba0af5bbe37cf65b8cbf34dc2b08c48d20d563ed608d1a7f"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/source-facts/elektro-cross-target-body-extension-v1.json",
+      "sha256": "193aaa01ef42f7408e9729dc0010972984e12006522cce69a657511298e6adbc",
+      "bytes": 17531,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/truck-facts/elektro-cross-target-body-extension-v1.json",
+        "sha256": "5f7ba4ae4597d1101f7e67e126bf84b92340c97d13775248c0bd911909d635b4"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/selection-history/manufacturer-and-series-coverage.json",
+      "sha256": "9096250d3bd82b41f3483652a39daf3a63324e5acf315458d86db4079b8f1c4e",
+      "bytes": 13155,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/manufacturer-and-series-coverage.json",
+        "sha256": "901fbe0bb67c2e1a73f6d944974c6213a1e8ba1954e30ce44503ca0c6b79ce77"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/selection-history/wave-p-reconciliation.json",
+      "sha256": "1652842282ebedc70cc7d81fa6b6da30603bcc9db740587b0147505629289412",
+      "bytes": 1227,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/wave-p-reconciliation.json",
+        "sha256": "fa3866474ada4c72a2a5bfadf9d299bd6216ec55fec3240c7b24516a54d931c9"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/selection-history/global-candidate-body-group-map.json",
+      "sha256": "0c35c5c2b516acfeae25c080213a237b92e43f146ce76a3ae70e3e0b0234edfe",
+      "bytes": 33699,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/global-candidate-body-group-map.json",
+        "sha256": "a5d765980c608ec10e9768ee76172970503c9c4ddcd005b252984c8a4afe4b09"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/selection-history/selection-recommendation.json",
+      "sha256": "342165f9bd054569f1b47aa0f60f6d87db856919137928d557e67d1e4706cc08",
+      "bytes": 6613,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/selection-recommendation.json",
+        "sha256": "b8624eda850f0307255438ef34f4bb962ecdc546a02eae6822c781e26b60c656"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/source-facts/root-detail-list-alias-schema.json",
+      "sha256": "40b2cdf0bb5233c7646c397095d1739bc0e2a9fc4f2d0807fa08cd753020b403",
+      "bytes": 1529,
+      "derived": true,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/root-detail-list-alias-schema-v1.json",
+        "sha256": "9a8897c8fa62ba23371bccd16587c5bba94af9e5fac14db9054d2a392ef3ac2a"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/source-facts/actual-detail-gallery-schema-diagnostic.json",
+      "sha256": "07e6be32f8f3468021ceb7dfd5a8c7fd55f4c5c9403765e9e58df2a53fe7e407",
+      "bytes": 14122,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/detail-gallery-failure-diagnostic-v1.json",
+        "sha256": "07e6be32f8f3468021ceb7dfd5a8c7fd55f4c5c9403765e9e58df2a53fe7e407"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/runtime/verify-final-runtime.py",
+      "sha256": "7a72b51fff63cdb51095978aefb29525831f1277f5ec226af0fbac061545169a",
+      "bytes": 32423,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/verify-final-actual-v3.py",
+        "sha256": "7a72b51fff63cdb51095978aefb29525831f1277f5ec226af0fbac061545169a"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/runtime/public-get-helper.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+        "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/runtime/catalogue-illustration-visual-standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+        "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/runtime/build-text-evidence.py",
+      "sha256": "6736cf9df1c8fcef9bc2a97142d0b9baaed94fcd4ee54772834e3a1d191563ac",
+      "bytes": 26231,
+      "derived": false,
+      "original": {
+        "path_label": "REPO/work/next-two-images-20261129/selection-audit/build-text-evidence-root-v3.py",
+        "sha256": "6736cf9df1c8fcef9bc2a97142d0b9baaed94fcd4ee54772834e3a1d191563ac"
+      }
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/counts.json",
+      "sha256": "b9ad44e3c5b8599abd9da9d6300fee983e39100e1d9acac96e38b886d996a04f",
+      "bytes": 293,
+      "derived": false
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-29-TECHNOPARK-ELEKTROPRIBOR-IMAGES.md",
+      "sha256": "0a7108a1909a82ccd3fb6f2f1babd47b473546af8eddaa59c3d2ee4560af8285",
+      "bytes": 7415,
+      "derived": true
+    },
+    {
+      "path": "docs/renovation-2026/evidence/TECHNOPARK-ELEKTROPRIBOR-IMAGES-20261129/README.md",
+      "sha256": "66afc9847ef89233ccbc20ddefa37bee5e27cf64ae058e6c420a0f2a0a61f2d0",
+      "bytes": 669,
+      "derived": true
+    }
+  ],
+  "original_input_pins": [
+    {
+      "path_label": "EXTERNAL_FILE/9c878b3eb0d5/exec-99bf72fd-5f53-40b5-99d5-432ac13bc489.png",
+      "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+      "bytes": 1434385
+    },
+    {
+      "path_label": "EXTERNAL_FILE/99823d7ca471/exec-bd52a717-156b-4f7a-9cad-b94ee1f20bcb.png",
+      "sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+      "bytes": 1597627
+    },
+    {
+      "path_label": "EXTERNAL_FILE/cac8ea02e5b8/exec-02d74011-8ced-4ca6-8603-533ce503c76e.png",
+      "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+      "bytes": 1499216
+    },
+    {
+      "path_label": "EXTERNAL_FILE/7459f5c271f4/exec-15d81dda-9aa8-486e-b268-6603463123aa.png",
+      "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+      "bytes": 1650542
+    },
+    {
+      "path_label": "EXTERNAL_FILE/f132d20c4543/exec-24b2df89-e8cd-48d7-92b2-a377bb2e2455.png",
+      "sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+      "bytes": 1348409
+    },
+    {
+      "path_label": "EXTERNAL_FILE/270e9d91771a/exec-2b0135bd-90d1-42f7-94b3-46ae5cc84e6a.png",
+      "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+      "bytes": 1615616
+    },
+    {
+      "path_label": "EXTERNAL_FILE/3173229112b4/exec-7061a057-db29-4644-862b-f70bf8e1ff1b.png",
+      "sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+      "bytes": 1478166
+    },
+    {
+      "path_label": "EXTERNAL_FILE/017286fd809c/exec-cb9a14a5-2786-49fd-8721-4fe21b034d09.png",
+      "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+      "bytes": 1536396
+    },
+    {
+      "path_label": "EXTERNAL_FILE/eb9cb959d770/exec-cd0bff0a-39f6-41aa-97df-3e07a1b44f48.png",
+      "sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+      "bytes": 1665263
+    },
+    {
+      "path_label": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+      "sha256": "e06a357e4600b8276ae388496a64b162d527c3f1d61ec88328f729974194a907",
+      "bytes": 73717
+    },
+    {
+      "path_label": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/root/masters/2-master-v1.png",
+      "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "bytes": 886182
+    },
+    {
+      "path_label": "REPO/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png",
+      "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+      "bytes": 1566753
+    },
+    {
+      "path_label": "REPO/backend/src/scale_model_collection/api/catalogue.py",
+      "sha256": "e0c7b38429898044549f6e61690eae3b92fdff44346e4899f3a77c91899111a2",
+      "bytes": 62693
+    },
+    {
+      "path_label": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947
+    },
+    {
+      "path_label": "REPO/docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "ce2a3222c0a7e05777d7cdeb7e6d5ca6eeb7e5babc6d40b7e9158092685a5e7c",
+      "bytes": 11601
+    },
+    {
+      "path_label": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/complete-ledger-after-final-verification.json",
+      "sha256": "21caeb7151e0acd6591ede1e41ef7f182b7b733b9627564eba10842f26c067e6",
+      "bytes": 27283
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/detail-gallery-failure-diagnostic-v1.json",
+      "sha256": "07e6be32f8f3468021ceb7dfd5a8c7fd55f4c5c9403765e9e58df2a53fe7e407",
+      "bytes": 14122
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/final-bound-inputs-v3.json",
+      "sha256": "973ac92ce6f4fb5bcc71389fe2dfa93fa604c72b54c75b0943b5324b0f0c3278",
+      "bytes": 5960
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/final-public-verification-actual.json",
+      "sha256": "640fa5afee435774927ec5a8dc4c08df89fd804379dd8baf92a24e449c78f7f3",
+      "bytes": 9455777
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/frozen-ledger-before-final-verification.json",
+      "sha256": "d04fce21d32b89a4a023d30c7e51227533d569d86f199bd3816065315d96e60c",
+      "bytes": 26901
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v1.arguments.json",
+      "sha256": "a75a90eade8cfcd8254fbc1d22acb217879e2953654b54e48fe1c59d0484c49b",
+      "bytes": 3107
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v2.arguments.json",
+      "sha256": "d5c18d1fed2aa828bd6617ca53136f3ee5e2d0874c5599108943e29861b6792b",
+      "bytes": 2198
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v1.arguments.json",
+      "sha256": "432d2680f30238644d0411d306c81e9f275f65918870cd6f7b80bec2b2dae1ce",
+      "bytes": 3032
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+      "sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221",
+      "bytes": 2399
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v1.arguments.json",
+      "sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04",
+      "bytes": 3563
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+      "sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6",
+      "bytes": 2013
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v1.arguments.json",
+      "sha256": "327d2307f6fa3b5340f4e818daf61c2cd9d17a5fc640ddac351b47733907f0bf",
+      "bytes": 3277
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v2.arguments.json",
+      "sha256": "1d266cff3d8958badfb5c4d6a8ddd6f168cf5c1c3972bee65f9fe24c47ef77f3",
+      "bytes": 1981
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v3.arguments.json",
+      "sha256": "6800c05f1dad09cdded16c312387548adbe3394905c48dc2ed9f31356d13ef59",
+      "bytes": 1505
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/independent-selection/senat-root-decision-bound-reuse-proposal-v1.json",
+      "sha256": "4361c96ef551152fc8b369533e62a049802af8468c91bb81c161ac59622e394c",
+      "bytes": 6703
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4502-REUSE.json",
+      "sha256": "d9a835819a099e0bcb16940a50a486e7fdfe52f55bf49952eb68807e56e5f6de",
+      "bytes": 858
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4505-EARLY-9aebb6c1-6774-45ef-adba-3c11c512454c.json",
+      "sha256": "0933dab1848d342dae41f905533580025e1bff9863f0007cdb0517b6f6490097",
+      "bytes": 858
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-4505-EARLY-c4022f04-4976-4bd0-9970-dd38c4aca83b.json",
+      "sha256": "6d4b780f6bf01d634d05cdeeefa3c51b911e4004e0f86b416b3dd45bf17c8a43",
+      "bytes": 858
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-ARSENAL-043c7f55-ffc5-4893-8f3a-4f916cfc9d72.json",
+      "sha256": "a84aa8cf9457291c055486071a684341a136f146d69dc30fb493a088a67a0761",
+      "bytes": 855
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-K4AMG-EARLY-c83fed9b-2c7c-46cd-aa3b-201cbb450244.json",
+      "sha256": "795931589175a8fdc8d477bbb3bbae7349694e8f55179bd5bfff5fbb5649dadf",
+      "bytes": 859
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-ODAZ885-EARLY-d787eae9-4580-44aa-83e6-6405e0a24a93.json",
+      "sha256": "cf61361eb66311ec42bea6d1a4a9afdc0be297902357b4f11820f6c4819f40c8",
+      "bytes": 861
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/owner-publication-receipts/NEXT2-SENAT-REUSE.json",
+      "sha256": "23ed3eec523348eadbef3ce49751544a1e92f0268f1d00419a3d09bd7b7acb70",
+      "bytes": 859
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-4502-reuse.json",
+      "sha256": "82055ddd31c2a7a92c546d112197e1569e5f7565f8f7290241659ad308d53d2a",
+      "bytes": 2938
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-4505-early-v2.json",
+      "sha256": "e5824b0fe0aebcd1c0f44656f27cba95bc040e9b0cd39fe6f5006f9060c699c2",
+      "bytes": 2215
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-arsenal-v2.json",
+      "sha256": "6a1be877f7d539c9e1ab63ddc911b29f64b8293e865fa9a1e3cb90baf19b0fcb",
+      "bytes": 2125
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-k4amg-early-v2.json",
+      "sha256": "b70b0fd078509fec46bbf28f1fb06e27cc879e3070dbbb02420e66945229085e",
+      "bytes": 2217
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-odaz885-early-v3.json",
+      "sha256": "2d934b83ed798600634441aff902dc8486493f2c17cf6f622b1b284264c229f1",
+      "bytes": 2310
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-adoption-senat-reuse.json",
+      "sha256": "531df78f60b4b560a05133e55e9e87b14bd175180c1f221aee8ed57364694143",
+      "bytes": 2850
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-aurus-body-facts.json",
+      "sha256": "3aa80f6f0cb434e27bbf93674ec67bcd452c8f5dd7499528eadc7093ef2f0f31",
+      "bytes": 5407
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-blocked-native-shas.json",
+      "sha256": "20cd86c129269d8a65320dbceff94d34c8cfffeb25e7eb78afb9bd9319a537a3",
+      "bytes": 2123
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-detail-list-alias-schema-v1.json",
+      "sha256": "9a8897c8fa62ba23371bccd16587c5bba94af9e5fac14db9054d2a392ef3ac2a",
+      "bytes": 1615
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-go-arsenal-v1.json",
+      "sha256": "efd9a6aaec30b66e20092d1984073b7892c98ae9b90d8855b3fd9fd3bc546ab7",
+      "bytes": 1358
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-go-arsenal-v2.json",
+      "sha256": "30db2937b1e398f9cab1cc3091f89b657e52bd1371d22d5fe2cecf20d6e74e32",
+      "bytes": 851
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-go-odaz885-v3.json",
+      "sha256": "432d14317e1d4a1eda9f7ddc9bfecf1ec3d53832172950f2f25d0085abe7784a",
+      "bytes": 863
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+      "sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+      "bytes": 2271
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+      "sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852",
+      "bytes": 2125
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-positive-target-plan.json",
+      "sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+      "bytes": 3736
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/root-work-contract.json",
+      "sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+      "bytes": 2579
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/build-text-evidence-root-v3.py",
+      "sha256": "6736cf9df1c8fcef9bc2a97142d0b9baaed94fcd4ee54772834e3a1d191563ac",
+      "bytes": 26231
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v1.png",
+      "sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+      "bytes": 1597627
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v2.png",
+      "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+      "bytes": 1434385
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v1-generation-receipt.json",
+      "sha256": "cadaf87d71c4f90078da1a7e5c814e86f7a7544a1cb60634f95d5aea359ec541",
+      "bytes": 3323
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v2-generation-receipt.json",
+      "sha256": "d3c04b8a164bc7312a0dc834ad357f6e0895fa1252720b3cafed74e16c8ddac4",
+      "bytes": 3144
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v1.precall.json",
+      "sha256": "a3d185d7988911cdc485a2c854d93136444b45db719e1c5a1c3590abe2c0d0ab",
+      "bytes": 2110
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v2.precall.json",
+      "sha256": "e56b79597c8a9bf64351ba7c0b250610302ef4418213cc462abaeecc458406ad",
+      "bytes": 1402
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/global-candidate-body-group-map.json",
+      "sha256": "a5d765980c608ec10e9768ee76172970503c9c4ddcd005b252984c8a4afe4b09",
+      "bytes": 33742
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/manufacturer-and-series-coverage.json",
+      "sha256": "901fbe0bb67c2e1a73f6d944974c6213a1e8ba1954e30ce44503ca0c6b79ce77",
+      "bytes": 13198
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/selection-recommendation.json",
+      "sha256": "b8624eda850f0307255438ef34f4bb962ecdc546a02eae6822c781e26b60c656",
+      "bytes": 6914
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/selection-audit/wave-p-reconciliation.json",
+      "sha256": "fa3866474ada4c72a2a5bfadf9d299bd6216ec55fec3240c7b24516a54d931c9",
+      "bytes": 1442
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/start-public-baseline-actual.json",
+      "sha256": "5c9818615d29aef736eaf72181e776415b3c8bbc39ec0fb598c09c10f5c2d9f8",
+      "bytes": 9390752
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/elektro-cross-target-body-extension-v1.json",
+      "sha256": "5f7ba4ae4597d1101f7e67e126bf84b92340c97d13775248c0bd911909d635b4",
+      "bytes": 18563
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/elektro4-body-factual-dossier-v1.json",
+      "sha256": "27f027c8a6b5c2c1ba0af5bbe37cf65b8cbf34dc2b08c48d20d563ed608d1a7f",
+      "bytes": 22053
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v1.precall-seal.json",
+      "sha256": "4ec29894c87d33f733f5b4c1291cf690a6aec552a1f36a56bff4a2c7b065cde7",
+      "bytes": 1081
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-4505-EARLY-v2.precall-seal.json",
+      "sha256": "6b95c2e92e1ac01a746fd2940752a2817f663fd85b040b804c9e49a0ccb48adb",
+      "bytes": 1640
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v1.precall-seal.json",
+      "sha256": "836e4dd4b3eeecadd86114f6bc842e0016dbc8f3192daf87c1ac16f7642f43dc",
+      "bytes": 1039
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v2.precall-seal.json",
+      "sha256": "773d79afa64a5e699f5c9845a298d93c2983a7c535c3a03d98274282d509fbfb",
+      "bytes": 1600
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v1.precall-seal.json",
+      "sha256": "2f0d9361629219b7dedee1a1389567db0f711cd5f74dc23a18409a343087c09f",
+      "bytes": 1043
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v2.precall-seal.json",
+      "sha256": "ca4e69620678a9bdc01e79108e9c1b1f225c0cdc498135c4606937ba4e98bfac",
+      "bytes": 1608
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-ODAZ885-EARLY-v3.precall-seal.json",
+      "sha256": "3cf30291d2b05b3bd3ff933f71538356cf5e10fd50557db7d43c64353aa742dc",
+      "bytes": 1504
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v1.png",
+      "sha256": "b3ad00ded06e0f986ff470422fe2a8c1de257fe3c010dc5ee1aed32bb33606fd",
+      "bytes": 1665263
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v2.png",
+      "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+      "bytes": 1536396
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v1.png",
+      "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+      "bytes": 1650542
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v2.png",
+      "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+      "bytes": 1499216
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v1.png",
+      "sha256": "9850d5b4ff875a4157fb0504fd84e5e96fc07bd0368a08f31a7eb2fb76754b70",
+      "bytes": 1478166
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v2.png",
+      "sha256": "b349574a6a0a8e316b1a19515b6ead676a312bee82d712836fba76ae0c3862a8",
+      "bytes": 1348409
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v3.png",
+      "sha256": "476a847f9da38931b539dc369cafbb0074487804736103eb372efddc6a9d3614",
+      "bytes": 1615616
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v1.receipt.json",
+      "sha256": "65d4415f0755c954795da41eeeda038afb79b2e42f5137e366d9013163625cff",
+      "bytes": 2947
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v2.receipt.json",
+      "sha256": "d92f40605ab51590a0e6fa65ece6b3baca1ff14a6150f171860d1c068ae85a23",
+      "bytes": 3216
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v1.receipt.json",
+      "sha256": "9f772b711edd8aff2fa338151adc07f0412a48bd955b70a3ce8495b33a9b525e",
+      "bytes": 2982
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-K4AMG-EARLY-v2.receipt.json",
+      "sha256": "83233dbfebef1354e5de06f3a5dcca2d22ddd75b0a39bb1c91a223010e0d9e65",
+      "bytes": 3188
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v1.receipt.json",
+      "sha256": "36005810db9c211af38d0ebeb5c48f12887ab212088724ae141fad0ca5feb53f",
+      "bytes": 2878
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v2.receipt.json",
+      "sha256": "84ddb279cfb668ead8ae821dc9c606263c9c685b8c66a164fd351677d8065e2d",
+      "bytes": 3290
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-ODAZ885-EARLY-v3.receipt.json",
+      "sha256": "0f753a2912e1bb854c056949a5a0be625a510c9c0a1fa4743e94095f5f69f62d",
+      "bytes": 3208
+    },
+    {
+      "path_label": "REPO/work/next-two-images-20261129/verify-final-actual-v3.py",
+      "sha256": "7a72b51fff63cdb51095978aefb29525831f1277f5ec226af0fbac061545169a",
+      "bytes": 32423
+    },
+    {
+      "path_label": "REPO/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+      "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee",
+      "bytes": 113398
+    },
+    {
+      "path_label": "REPO/work/ultra-models-images-20261128/qa/independent-ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.json",
+      "sha256": "f5a18b79b33493de8442db552197388a1c77d950d3ea36d6e769788275f46d30",
+      "bytes": 3365
+    },
+    {
+      "path_label": "REPO/work/ultra-models-images-20261128/root-next14-native-and-cross-acceptance.json",
+      "sha256": "953f5220a15dd149e11c6310d20c34c02b246b88545bbbf29101da682e5dbf79",
+      "bytes": 24886
+    },
+    {
+      "path_label": "REPO/work/ultra-models-images-20261128/truck-generation/masters/ULTRA-TRUCK-MMZ4502-EARLY-RIBBED-v2.png",
+      "sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+      "bytes": 1602529
+    }
+  ],
+  "frozen_ledger_sha256": "d04fce21d32b89a4a023d30c7e51227533d569d86f199bd3816065315d96e60c",
+  "complete_ledger_sha256": "21caeb7151e0acd6591ede1e41ef7f182b7b733b9627564eba10842f26c067e6",
+  "binding_sha256": "973ac92ce6f4fb5bcc71389fe2dfa93fa604c72b54c75b0943b5324b0f0c3278",
+  "full_NET_sha256": "640fa5afee435774927ec5a8dc4c08df89fd804379dd8baf92a24e449c78f7f3",
+  "runtime_code_sha256": "7a72b51fff63cdb51095978aefb29525831f1277f5ec226af0fbac061545169a",
+  "curator_code_sha256": "6736cf9df1c8fcef9bc2a97142d0b9baaed94fcd4ee54772834e3a1d191563ac",
+  "no_raw_census_HTML_photos_or_secrets": true,
+  "path_labels_are_documentary_not_replay_paths": true
+}

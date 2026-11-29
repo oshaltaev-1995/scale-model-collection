@@ -1,0 +1,75 @@
+{
+  "schema": "NEXT_TWO_BUILTIN_GENERATION_RECEIPT",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA",
+  "completed_at_utc": "2026-11-29T03:31:03.534890+00:00",
+  "tool": "image_gen.imagegen",
+  "group_id": "NEXT2-ARSENAL",
+  "candidate_ids": [],
+  "target_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+  ],
+  "call_count_this_receipt": 1,
+  "call_kind": "ROOT_AUTHORIZED_PRECISE_OBJECT_CORRECTION",
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+  "arguments_sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/selection-audit/generation/sealed/NEXT2-ARSENAL-v2.precall.json",
+  "precall_seal_sha256": "e56b79597c8a9bf64351ba7c0b250610302ef4418213cc462abaeecc458406ad",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-arsenal-v2.json",
+  "rootGO_sha256": "30db2937b1e398f9cab1cc3091f89b657e52bd1371d22d5fe2cecf20d6e74e32",
+  "root_work_contract_sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed",
+  "native_original_path": "EXTERNAL_FILE/9c878b3eb0d5/exec-99bf72fd-5f53-40b5-99d5-432ac13bc489.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v2.png",
+  "original_sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+  "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "conditioning_mode": "OWN_V1_PRECISE_CORRECTION",
+  "own_edit_target_sha256": "2e88cea01dcd13cbf711724271a620a375f0942a24bf94840ab0ce582d80c19b",
+  "foreign_conditioning_pixels": 0,
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.19,
+    "border_p95_delta": 4,
+    "corner_patch_spread": 0.32,
+    "background_compliant": true,
+    "subject_bbox": [
+      216,
+      264,
+      1328,
+      816
+    ],
+    "subject_width_ratio": 0.724,
+    "subject_height_ratio": 0.5391,
+    "margins": [
+      0.1406,
+      0.2578,
+      0.1354,
+      0.2031
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "exact_native_file_read": {
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "opaque": true,
+    "EXIF_present": false,
+    "XMP_present": false
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_acceptance_claim": false,
+  "automatic_corrections": 0,
+  "producer_observations": [
+    "Slimwidefrontlamps with singleprojector+thinLEDlines and blackmesh lowercorners visibly rendered.",
+    "Wholelongvan/twobeacons/rails/windowlayout retained and camera pulledback; finalgeometry/framingacceptance belongs to root."
+  ]
+}

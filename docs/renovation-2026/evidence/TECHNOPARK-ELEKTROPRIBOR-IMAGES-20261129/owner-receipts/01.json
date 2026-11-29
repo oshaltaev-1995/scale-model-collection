@@ -1,0 +1,17 @@
+{
+  "group_id": "NEXT2-4502-REUSE",
+  "item_id": "7e8238b8-4b8f-4a43-86d6-1c7494e52d64",
+  "media_id": "4e3d81b1-7e07-5139-94f3-968b31e1a30e",
+  "original_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+  "actual_owner_original_sha256": "59e34c7ae49d8824e26bedbf7adb6150efef114f8aa8c4ef7cc40381a2370577",
+  "actual_owner_original_sha_verified": true,
+  "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+  "image_kind": "illustration",
+  "granularity": "base_vehicle",
+  "selection_fingerprint": "556287920d8b420d2c7f54f91273148d8e5bafefa97bf881217a8e65ce788122",
+  "publication_fingerprint": "d50fbedbf305abada7eb0aa7e2ca4fb6b208e454e103e39bd5e621b2fbb2f838",
+  "at_utc": "2026-11-29T03:28:30.764812+00:00",
+  "production_method": "ordinary authenticated Owner UI",
+  "actual_technical_codes_read": true,
+  "card_fields_edited": false
+}

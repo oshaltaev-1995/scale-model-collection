@@ -1,0 +1,19 @@
+{
+  "schema": "NEXT_TWO_IMAGES_HISTORICAL_WAVE_RECONCILIATION",
+  "source_pins": {
+    "REPO/work/wave-p/ranked-queue.json": "f86356be7d229f089daae07caa15de21cac19f6ffe11cc8c81571e99b8bdaac6",
+    "REPO/work/wave-p/wave-summary.json": "c6d57617c1d4b5c1410902091ac822d7fd3aefa845c85137dee48e5af1a622d1",
+    "REPO/work/wave-p/approval-ready.tsv": "e14734de45cd5790535009406bb3851cfeba5221535fd17d025d96a369813308",
+    "REPO/work/wave-p/workload.json": "e144573b702c0b85bf6bcf9ce32e7b670f3fe832d8a7c1b9228e573bf575da88"
+  },
+  "historical_queue_count": 30,
+  "queue_keys_equal_approved_30": true,
+  "historical_catalogue_items": 990,
+  "historical_coverage_after": 530,
+  "current_catalogue_items": 4045,
+  "current_coverage": 1491,
+  "conclusion": "WaveP rankedqueue is a completed30-prototype historicalwave, not current remainingmanufacturer ranking. Its530/990coverage and next30-wave recommendation must not replace actual1491/4045state. Preserved originals can still be donor leads after exact provenance/bodyreview.",
+  "contemporary_manufacturer_selection_authority": "REPO/work/next-two-images-20261129/selection-audit/manufacturer-and-series-coverage.json",
+  "historical_queue_reexecuted": false,
+  "HTTP_calls": 0
+}

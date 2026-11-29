@@ -1,0 +1,34 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:32:22.260686+00:00",
+  "group_id": "NEXT2-ARSENAL",
+  "asset_kind": "new_generation",
+  "target_ids": [
+    "043c7f55-ffc5-4893-8f3a-4f916cfc9d72"
+  ],
+  "native_path": "REPO/work/next-two-images-20261129/selection-audit/generation/masters/NEXT2-ARSENAL-v2.png",
+  "native_original_path": "EXTERNAL_FILE/9c878b3eb0d5/exec-99bf72fd-5f53-40b5-99d5-432ac13bc489.png",
+  "sha256": "d6e2f8bd188c6ffeed10d249ff123d9e0e18fe8e6b0b67780fcdacd2d499c3c8",
+  "produced_receipt": {
+    "path": "REPO/work/next-two-images-20261129/selection-audit/generation/receipts/NEXT2-ARSENAL-v2-generation-receipt.json",
+    "sha256": "d3c04b8a164bc7312a0dc834ad357f6e0895fa1252720b3cafed74e16c8ddac4"
+  },
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ARSENAL-v2.arguments.json",
+  "arguments_sha256": "102524505ede0acf9ef2326c6da88e7d4da0f8dd73946cca4a42047022682221",
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "manual_visual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true
+  },
+  "factual_scope": "DocumentedfirstgenArsenallongtallescortminivan/2smallunlitbeacons/silverroofrails/runningboards/slidingdoorsandventpanes. Correctedshallowrectangularsingleprojectorfrontlamps/thinLEDs/blackmeshcornerintakes;noSenat/Komendant/otherminivansubstitution. Fullsizebasebodyonly,noexacttoySKU/scale/year/castingpromise.",
+  "advisory_framing_exception": "Canonicalnative72.40percentwidth/53.91height numericframingPASS,wholebeacons/rails/wheels/overhangsvisible. No externalpixeltransforms.",
+  "new_pixel_transforms": []
+}

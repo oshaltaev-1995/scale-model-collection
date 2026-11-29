@@ -1,0 +1,379 @@
+{
+  "schema": "ELEKTROPRIBOR_CURRENT_CROSS_TARGET_BODY_EXTENSION_V1",
+  "status": "FINITE_FACTUAL_EXTENSION_WITH_SEPARATE_ROOT_SCOPE_ADOPTION",
+  "at_utc": "2026-11-29T03:35:46.795289+00:00",
+  "root_work_contract": {
+    "path": "REPO/work/next-two-images-20261129/root-work-contract.json",
+    "sha256": "e8c1bc06d16f2849b07084a68b1a7376639f707eff80e7dcd4f0337cbbcd39ed"
+  },
+  "root_positive_target_plan": {
+    "path": "REPO/work/next-two-images-20261129/root-positive-target-plan.json",
+    "sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314"
+  },
+  "immutable_core_dossier": {
+    "path": "REPO/work/next-two-images-20261129/truck-facts/elektro4-body-factual-dossier-v1.json",
+    "sha256": "27f027c8a6b5c2c1ba0af5bbe37cf65b8cbf34dc2b08c48d20d563ed608d1a7f"
+  },
+  "core_selected_factual_photos": [
+    {
+      "candidate_id": "ELP-4505",
+      "actual_target_uuid": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO01.native",
+          "sha256": "cb0526bdd46f5359e0a8a52bd834a63b10e579634abc0b1eed15a20345597f0e",
+          "bytes": 95946,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_FRONT_BODY",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO04.native",
+          "sha256": "aa5f9e98dfae643bdaceb9a977d05e09b9a2f099a6d2fbe0f69703c96f6bd912",
+          "bytes": 93358,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_RIGHTSIDE_BED_AND_SPARE",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/ELP-4505-Pikabu-PHOTO09.native",
+          "sha256": "0c6cc09eb46c2028ddcf45c687fd66ac7a78bfc8027960b1c21d377a6d95b322",
+          "bytes": 111491,
+          "format": "JPEG",
+          "dimensions": [
+            700,
+            525
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_RAISED_BODY_REAR_CAB_WALL_TRANSIENT",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ELP-odaz885",
+      "actual_target_uuid": "d787eae9-4580-44aa-83e6-6405e0a24a93",
+      "photos": [
+        {
+          "path": "REPO/work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/ELP-odaz885-ModelLux-actual.native",
+          "sha256": "96bb8c4d222d8ff4fcfdd9d971fc11a889843b8f1eb9c8a1f8d1b5634c789cd2",
+          "bytes": 41362,
+          "format": "WEBP",
+          "dimensions": [
+            1024,
+            682
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_CONNECTED_COMBINATION",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        },
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/Odaz885-Modelist-photo.native",
+          "sha256": "739f882592be7bbe19d2c98e0bcc000b100416b9e3da6e2e545508437c3a5647",
+          "bytes": 240296,
+          "format": "JPEG",
+          "dimensions": [
+            1995,
+            1180
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_PUBLISHED_MAGAZINE_PHOTO_NOT_FULLSIZE",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ]
+    },
+    {
+      "candidate_id": "ELP-k4amg",
+      "actual_target_uuid": "c83fed9b-2c7c-46cd-aa3b-201cbb450244",
+      "photos": [
+        {
+          "path": "REPO/work/five-new-datasets-20261128/elektropribor-review/source-photo-facts-only/ELP-k4amg-Violity-actual.native",
+          "sha256": "5b4f54e804a071f4c392b9c3ae6f5f3f1c5c96e9bc68ab623304bfc726eb5069",
+          "bytes": 60633,
+          "format": "JPEG",
+          "dimensions": [
+            1024,
+            538
+          ],
+          "producer_individual_FULL_viewed": true,
+          "role": "ACTUAL_MINIATURE_CONNECTED_TWIN_SILO_TRAILER",
+          "facts_only": true,
+          "generator_conditioning_authorized": false,
+          "public_asset_upload_authorized": false,
+          "limits": []
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "comparison_id": "SSM1259_TO_ELP4505",
+      "source_target_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "core_target_id": "9aebb6c1-6774-45ef-adba-3c11c512454c",
+      "source_maker": "Start Scale Models",
+      "source_code_as_reported": "SSM1259",
+      "decision": "ROOT_ADOPTED_QUALIFIED_BASE_VEHICLE_CROSS",
+      "root_decision": {
+        "path": "REPO/work/next-two-images-20261129/root-positive-target-plan.json",
+        "sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+        "pointer": "/root_FULL_cross_facts"
+      },
+      "source_page": {
+        "path": "REPO/work/next-two-images-20261129/truck-facts/SSM1259-current-producer.html",
+        "sha256": "ae4c9ae190b19d624d3a1a30a23533ad9d1b39c1170823094c6dc4b945bbb1c4",
+        "url": "https://startscalemodels.eu/models/ssm1259-zil-mmz-4505-dump-truck-green-grey/"
+      },
+      "photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/SSM1259-producer-observed-photo04.native",
+          "sha256": "74b3959c5a126fa08ef86e448fa6ae7a6f46a8d28caca4f257d170ca100d0250",
+          "bytes": 154086,
+          "format": "JPEG",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "source_url": "https://startscalemodels.eu/wp-content/uploads/2018/08/12594.jpeg",
+          "role": "PRIMARY_PRODUCER_ACTUAL_MINIATURE_RIGHT_SIDE_AND_FRONT",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        }
+      ],
+      "visible_facts": [
+        "EARLY cab fascia: large round main headlamps above small round parking/indicator lamps, broad horizontal graded grille.",
+        "Two axles; short 4x2 dumptruck; low trough-shaped bed, sloping/rounded lower transitions, one long side stiffener, high front bulkhead with wide cab shield/visor.",
+        "Passenger/right-side spare immediately behind cab, visible in official right-side angle; do not transfer it to driver/left merely for visibility."
+      ],
+      "limits": [
+        "Colour waived by ROOT, not bed/front/spare architecture. Fine hinges/ribs/wheels/casting finish remain qualified base_vehicle depiction, not identical miniature execution or source article claim."
+      ]
+    },
+    {
+      "comparison_id": "MODIMIO_LG024_TO_ELP4505",
+      "source_target_id": "556e3aa7-e521-475e-9951-bc655541e3ce",
+      "source_maker": "Modimio",
+      "source_code_as_reported": "LG024",
+      "decision": "ROOT_EXCLUDED_LATE_CAB_FRONT",
+      "photos": [
+        {
+          "path": "REPO/work/modimio-pilot-20261127/source-photo-facts-only/LG024-official-model.native",
+          "sha256": "d3bda1d028c41ca514a041fb6bd38757a87c95919b56d280f1a894f4c37e96cf",
+          "bytes": 18744,
+          "format": "JPEG",
+          "dimensions": [
+            573,
+            430
+          ],
+          "source_url": "https://gruzoviki.modimio.ru/upload/icms/images/574x430/catalog_gallery/catalog_gallery_2819.jpg?1fffc5a5b82c85846ba5dacdf9c3670b",
+          "role": "ACTUAL_MINIATURE_LATE_FRONT_COUNTEREXAMPLE",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        }
+      ],
+      "source_page": {
+        "path": "REPO/work/modimio-pilot-20261127/official-live/trucks-home-detail.html",
+        "sha256": "ee5f3fe0745096e3153f2fa9f49a5166a521e7419600920b8565ae5122f0c8ed",
+        "url": "https://gruzoviki.modimio.ru/"
+      },
+      "visible_facts": [
+        "LATE front architecture: main round headlamps low, small rectangular indicator/parking units above.",
+        "4505 low trough bed resemblance does not remove whole-vehicle front incompatibility."
+      ],
+      "limits": [
+        "573x430 actual body; not high-resolution detail proof. No late edition generation authorized in this pair."
+      ]
+    },
+    {
+      "comparison_id": "SSM7035_TO_ELP_K4AMG",
+      "source_target_id": "f2a4bfc3-3eea-4f83-8b7e-35e6e0ae76e8",
+      "source_maker": "Start Scale Models",
+      "source_code_as_reported": "SSM7035",
+      "decision": "ROOT_EXCLUDED_WHOLE_VEHICLE_LATE_FRONT_TRAILER_CONTEXT_ONLY",
+      "source_page": {
+        "path": "REPO/work/next-two-images-20261129/truck-facts/SSM7035-current-producer.html",
+        "sha256": "c27531a7b790d6c7f54ec1ec5790d5fee70c368d2dcf2b1792efb9ce07150975",
+        "url": "https://startscalemodels.eu/models/ssm7035-zil-130v1-tractor-truck-with-semitrailer-k4-amg-for-flour-transport/"
+      },
+      "photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/SSM7035-current-producer-first.native",
+          "sha256": "bede41c2da2e77054580e0264fdc061a5e7811571580775e44ef868baaf373cb",
+          "bytes": 149563,
+          "format": "JPEG",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "source_url": "https://startscalemodels.eu/wp-content/uploads/2017/02/70351.jpeg",
+          "role": "PRIMARY_PRODUCER_WHOLE_ACTUAL_MINIATURE_LATE_FRONT",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        }
+      ],
+      "visible_facts": [
+        "Three axles total: two tractor, single semitrailer axle. Two upright rounded vessels with conical lower hoppers and two upper hatches; upper rail and central ladder.",
+        "LATE tractor front has low main headlamps and upper small markers. The 130V1 title alone does not override observed fascia.",
+        "Left-side central ladder and visible lower pipes belong to this later miniature execution; they do not establish the same side/pipework for the ELP source photographed from the opposite side."
+      ],
+      "limits": [
+        "Useful trailer geometry context only; no whole early illustration crossbinding. No hidden pipework or ladder duplication inference."
+      ]
+    },
+    {
+      "comparison_id": "AIST102132_TO_ELP_K4AMG",
+      "source_target_id": "2acf5c78-b120-411b-92c7-ee644c751f7b",
+      "source_maker": "AIST",
+      "source_candidate_id": "AIST-C-ED03176B19C6",
+      "source_code_as_reported": "102132",
+      "decision": "ROOT_EXCLUDED_WHOLE_VEHICLE_LATE_FRONT_TRAILER_CONTEXT_ONLY",
+      "source_url": "https://ritmonexx.ru/product/zil-130v1-s-polupricepom-mukovozom-k4-amg-43171",
+      "saved_individual_HTML_sha256": "b62e772fc8eee4c39c41e230126f59e416e0a90595319886ff4688e0c346c30f",
+      "photos": [
+        {
+          "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/a44e152483fb2d1b-selected-1.native",
+          "sha256": "cc59078797a90d3467e02eca63d42e5f9ae390f065ce2ca6cacd3a6b72fb98ab",
+          "bytes": 33010,
+          "format": "JPEG",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_url": "https://ritmonexx.ru/product/zil-130v1-s-polupricepom-mukovozom-k4-amg-43171",
+          "role": "RETAILER_ACTUAL_MINIATURE_LEFT_FRONT",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        },
+        {
+          "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/a44e152483fb2d1b-selected-2.native",
+          "sha256": "63c4f78370ca9718936c2bda83cb61b62cb5db89be37349f1cc531f4b5ec74d8",
+          "bytes": 32661,
+          "format": "JPEG",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_url": "https://ritmonexx.ru/product/zil-130v1-s-polupricepom-mukovozom-k4-amg-43171",
+          "role": "RETAILER_ACTUAL_MINIATURE_OPPOSITE_SIDE",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        }
+      ],
+      "visible_facts": [
+        "Three axles, twin upright conical-bottom silos, two lids, upper rail and central ladder.",
+        "LATE cab fascia main lamps low/small parking units above; whole early ELP illustration cannot serve this target."
+      ],
+      "limits": [
+        "Retail code recorded as reported only, no public SKU/metadata mutation. Later trailer pipe/ladder details do not license unseen ELP equipment."
+      ]
+    },
+    {
+      "comparison_id": "SSM7001_TO_ELP_ODAZ885",
+      "source_target_id": "83da6a98-4dff-40d3-ab20-a9f0f0d9cca3",
+      "source_maker": "Start Scale Models",
+      "source_code_as_reported": "SSM7001",
+      "decision": "ROOT_EXCLUDED_WHOLE_VEHICLE_LATE_FRONT_TRAILER_CONTEXT_ONLY",
+      "source_page": {
+        "path": "REPO/work/next-two-images-20261129/truck-facts/SSM7001-current-producer.html",
+        "sha256": "ed977417cfe8b46b79657554c21060bc2fd3308765fc72efe708be7a51238f9d",
+        "url": "https://startscalemodels.eu/models/ssm7001-zil-130v1-with-semitrailer-odaz-885/"
+      },
+      "photos": [
+        {
+          "path": "REPO/work/next-two-images-20261129/truck-facts/SSM7001-current-producer-first.native",
+          "sha256": "c811433a3c9a6c06f4c683e896ac25bcc9b123785ed4039c52f2cb9ded341ffa",
+          "bytes": 75847,
+          "format": "JPEG",
+          "dimensions": [
+            800,
+            600
+          ],
+          "source_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/70011.jpeg",
+          "role": "PRIMARY_PRODUCER_WHOLE_ACTUAL_MINIATURE_LATE_FRONT",
+          "producer_individual_FULL_viewed": true,
+          "facts_only": true,
+          "generator_conditioning_authorized": false
+        }
+      ],
+      "visible_facts": [
+        "Three axles: two tractor plus one trailer axle near rear. Long open low semitrailer with two hinged sideboard sections/centrepost, horizontal panel ribs, no canopy.",
+        "LATE tractor front main headlamps below small upper marker units.",
+        "Yellow triangular roadtrain roof sign visible here, not established for the core ELP miniature; do not silently import it into the early illustration."
+      ],
+      "limits": [
+        "Trailer geometry context only, no whole-vehicle crossbinding or roof-equipment waiver."
+      ]
+    }
+  ],
+  "early_front_boundary": "Main round headlamps HIGH and small marker lamps BELOW. Late front with low main headlamps and upper markers is NOT compatible, irrespective of shared ZIL130V1 merchant titles.",
+  "ROOT_prompt_authority": {
+    "path": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+    "sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+    "mode": "FRESH_TEXT_ONLY",
+    "arguments": [
+      {
+        "group_id": "NEXT2-4505-EARLY",
+        "target_ids": [
+          "9aebb6c1-6774-45ef-adba-3c11c512454c",
+          "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+        ],
+        "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v1.arguments.json",
+        "arguments_sha256": "a75a90eade8cfcd8254fbc1d22acb217879e2953654b54e48fe1c59d0484c49b"
+      },
+      {
+        "group_id": "NEXT2-K4AMG-EARLY",
+        "target_ids": [
+          "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+        ],
+        "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v1.arguments.json",
+        "arguments_sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04"
+      },
+      {
+        "group_id": "NEXT2-ODAZ885-EARLY",
+        "target_ids": [
+          "d787eae9-4580-44aa-83e6-6405e0a24a93"
+        ],
+        "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-ODAZ885-EARLY-v1.arguments.json",
+        "arguments_sha256": "327d2307f6fa3b5340f4e818daf61c2cd9d17a5fc640ddac351b47733907f0bf"
+      }
+    ]
+  },
+  "coverage_limits": [
+    "No new full-size prototype exterior photograph verified in this finite pass; current producer photographs are primary evidence of miniature bodies, not OEM dimensional drawings.",
+    "One FULL-rendered period technical page confirms twin-vessel K4-AMG equipment context but names later ZIL441510/OdAZ9957, not authority to substitute for early ZIL130V1.",
+    "Only ROOT adopts compatibility/output/publication. Actual output acceptance is separate from source body adoption.",
+    "All third-party photo pixels remain facts only; zero source-photo conditioning or public uploads.",
+    "4502 surviving original-body evidence remains thumbnail-only and immutable V1; ROOT separately accepted an owned early4502 base_vehicle reuse with explicit fine-geometry limits."
+  ],
+  "generation_authority_added_by_this_dossier": 0,
+  "metadata_mutations": 0
+}

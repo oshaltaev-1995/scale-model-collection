@@ -1,0 +1,63 @@
+{
+  "schema": "NEXT2_TRUCK_CORRECTIVE_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:38:54.686956+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "EDIT_OWN_PREVIOUS_SAME_SUBJECT_ONLY",
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "target_ids": [
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v2.arguments.json",
+  "arguments_sha256": "30a9a64f395cd183ba0a38cf6f93e9f3f2120516c441e5702af04620e0dfacc6",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v2.precall-seal.json",
+  "precall_seal_sha256": "773d79afa64a5e699f5c9845a298d93c2983a7c535c3a03d98274282d509fbfb",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v2.json",
+  "rootGO_sha256": "4e96aa39471f2bc81bba1b58b4b6a99901c960fe4cf9e4a098836c8f5b7f6852",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/cac8ea02e5b8/exec-02d74011-8ced-4ca6-8603-533ce503c76e.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v2.png",
+  "original_sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+  "sha256": "6deb97797d769e4c7848f67b61f8bf6addd6d263ee0387fa4cce473873f049c3",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [
+    {
+      "path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v1.png",
+      "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+      "role": "OWN_PREVIOUS_SAME_SUBJECT_EDIT_TARGET_ONLY"
+    }
+  ],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.12,
+    "border_p95_delta": 4,
+    "corner_patch_spread": 0.86,
+    "background_compliant": true,
+    "subject_bbox": [
+      224,
+      248,
+      1328,
+      776
+    ],
+    "subject_width_ratio": 0.7188,
+    "subject_height_ratio": 0.5156,
+    "margins": [
+      0.1458,
+      0.2422,
+      0.1354,
+      0.2422
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed v2 actual output: near-side ladder removed, twin separate upright vessels/conical hoppers/two lids/upper rail/three total axles/earlyfront retained. Whole connected combination and equipment visible with wider balanced margins. Lower pneumatic hardware remains generic unmeasured engineering, not exact unseen factory proof. ROOT final QA required.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

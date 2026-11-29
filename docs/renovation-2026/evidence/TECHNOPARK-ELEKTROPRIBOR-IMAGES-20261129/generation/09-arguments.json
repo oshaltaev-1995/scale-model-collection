@@ -1,0 +1,7 @@
+{
+  "prompt": "Use case: precise-object-edit. ONLY input is our OWN prior ZIL130V1+ODAZ885 illustration. Change ONLY the CAB ROOF: completely REMOVE the TWO small protruding rounded knobs/fixtures on the blue cabroof. The documented early130cab has a clean plain pressed-metal roof here; no raisedmarkerlight/extra beacons/airhorns/knobs. Restore smooth continuous blue sheetmetal with atmost subtle FLUSH pressedseams, no new roofequipment. Preserve EVERYTHING ELSE pixelcomposition-wise asclosely asgenerationallows: exactsame earlyZILfront/highroundheadlamps+lowambermarkers/gradedwhitegrille, mirrors/clearwindshield, bluepaint, emptyopenlowflatbedsemi withTWOsidepanelsper side/centrepost/horizontalribs, ONE traileraxle andtwo tractoraxles/dualtyres, mechanicallyconnectedfifthwheel, fullyRETRACTEDlandinglegs highunderframe. Samebodydimensions/wheelbase, sameheadlamp-heightdriver-sidefront3quarter/noseLEFTrearRIGHT, sameWHOLEvehicle/framing/margins, no scalechange. NativeopaquePNG1536x1024, uniformflatwarmivory#F3EAD8/neutralarchivallight/onesoftcontactshadow. No scenery/text/people/watermark/foreignpixels, no externalcrop/resize/pad/mirror/recolour. Standard catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+  "referenced_image_paths": [
+    "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-ODAZ885-EARLY-v2.png"
+  ],
+  "transparent_background": false
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "NEXT2_TRUCK_INITIAL_GENERATION_RECEIPT_V1",
+  "at_utc": "2026-11-29T03:34:31.208311+00:00",
+  "tool": "image_gen.imagegen",
+  "generation_mode": "FRESH_TEXT_ONLY",
+  "group_id": "NEXT2-K4AMG-EARLY",
+  "target_ids": [
+    "c83fed9b-2c7c-46cd-aa3b-201cbb450244"
+  ],
+  "call_count_this_receipt": 1,
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-K4AMG-EARLY-v1.arguments.json",
+  "arguments_sha256": "4bd879e2d871d41e946bddbebc054a9f2fe136602f40f522fe9bfdc0e80b5b04",
+  "precall_seal_path": "REPO/work/next-two-images-20261129/truck-facts/generation/arguments/NEXT2-K4AMG-EARLY-v1.precall-seal.json",
+  "precall_seal_sha256": "836e4dd4b3eeecadd86114f6bc842e0016dbc8f3192daf87c1ac16f7642f43dc",
+  "rootGO_ref": "REPO/work/next-two-images-20261129/root-go-three-trucks-v1.json",
+  "rootGO_sha256": "bbddc189482832b171f49ca72c071157a5fc4f925982062f8d24935dbdf8e512",
+  "root_positive_plan_sha256": "3aa31f8ce9f66a79f68c7f4d248d44257996454c52c3b2f5e9454d3b66be7314",
+  "native_original_path": "EXTERNAL_FILE/7459f5c271f4/exec-15d81dda-9aa8-486e-b268-6603463123aa.png",
+  "workspace_master_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-K4AMG-EARLY-v1.png",
+  "original_sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+  "sha256": "12f51488818b1ba1f9b7db39d237b4d17b82c31d2a31670f692ed00bcbf660aa",
+  "byte_identical_copy": true,
+  "pixel_transforms": [],
+  "foreign_conditioning_pixels": 0,
+  "conditioning_images": [],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 2.96,
+    "border_p95_delta": 4,
+    "corner_patch_spread": 0.29,
+    "background_compliant": true,
+    "subject_bbox": [
+      64,
+      192,
+      1464,
+      856
+    ],
+    "subject_width_ratio": 0.9115,
+    "subject_height_ratio": 0.6484,
+    "margins": [
+      0.0417,
+      0.1875,
+      0.0469,
+      0.1641
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "producer_FULL_viewed_actual_output": true,
+  "producer_observation": "FULL viewed actual output: complete connected three-axle tractor plus two separate upright conical-bottom hoppers/two top lids. Cab has early high-main/low-marker lamp arrangement. Oversized frame and visible near-side central ladder conflict with requested far-side ladder/mostly hidden rendering; ROOT factual and framing review required. Unseen pipework remains generic, not original-factory proof.",
+  "status": "GENERATED_PENDING_ROOT_AND_INDEPENDENT_QA"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:39:57.116482+00:00",
+  "group_id": "NEXT2-4505-EARLY",
+  "asset_kind": "new_generation",
+  "target_ids": [
+    "9aebb6c1-6774-45ef-adba-3c11c512454c",
+    "c4022f04-4976-4bd0-9970-dd38c4aca83b"
+  ],
+  "native_path": "REPO/work/next-two-images-20261129/truck-facts/generation/masters/NEXT2-4505-EARLY-v2.png",
+  "native_original_path": "EXTERNAL_FILE/017286fd809c/exec-cb9a14a5-2786-49fd-8721-4fe21b034d09.png",
+  "sha256": "f907712e8b1b9d2cd84d9357b367e874ccd9f75c40e6aa2f08d23e1e8752cd13",
+  "produced_receipt": {
+    "path": "REPO/work/next-two-images-20261129/truck-facts/generation/receipts/NEXT2-4505-EARLY-v2.receipt.json",
+    "sha256": "d92f40605ab51590a0e6fa65ece6b3baca1ff14a6150f171860d1c068ae85a23"
+  },
+  "arguments_path": "REPO/work/next-two-images-20261129/generation/arguments/NEXT2-4505-EARLY-v2.arguments.json",
+  "arguments_sha256": "d5c18d1fed2aa828bd6617ca53136f3ee5e2d0874c5599108943e29861b6792b",
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "manual_visual_assessment": {
+    "orientation": "compliant",
+    "camera_at_headlamp_height": true,
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "calibrated_against_late_v2_r4": true
+  },
+  "factual_scope": "EarlyZIL130cabheadlampHIGH/markerBELOW/gradedgrille,short2axle4x2,LOW4505troughbedwithflatupperwall/onehorizontalbead/slopinglowerpanel,widefrontvisor/tailgateears,bodydownemptytailgateclosed;rightsparefar-side. RootFULLcoreEPphotographsandSSM1259producerphoto confirmsbothpositiveUUIDs. DifferentlateModimiofront/UAMZexcluded;ordinarycolouronlywaived,noexactcasting/yearclaim.",
+  "advisory_framing_exception": "68.75percentW/54.69percentH canonicalframingPASS;wholebody/roofvisor/wheels/mirrorsvisible,balancedmargins,trueproportions.",
+  "new_pixel_transforms": []
+}

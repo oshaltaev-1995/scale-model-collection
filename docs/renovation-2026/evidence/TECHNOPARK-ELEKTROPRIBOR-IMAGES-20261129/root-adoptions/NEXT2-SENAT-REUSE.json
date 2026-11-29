@@ -1,0 +1,45 @@
+{
+  "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+  "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+  "at_utc": "2026-11-29T03:23:39.492305+00:00",
+  "group_id": "NEXT2-SENAT-REUSE",
+  "asset_kind": "existing_registered_original",
+  "target_ids": [
+    "f632f813-0e4c-4219-b165-f916f8f49230"
+  ],
+  "native_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/root/masters/2-master-v1.png",
+  "sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+  "source_public_item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+  "source_public_media_id": "1be393be-2b25-51d3-916f-104e812d97e4",
+  "source_proof": {
+    "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/current-qa/guest-final-39.json",
+    "sha256": "e06a357e4600b8276ae388496a64b162d527c3f1d61ec88328f729974194a907",
+    "pointer": "/rows/1/publication",
+    "literal_fields": {
+      "item_id": "e501b72d-4794-4718-8e8a-eb89ec16bd02",
+      "series_id": "e852564d-fb53-4e64-a41c-43e808315426",
+      "event_type": "published",
+      "verified_at": "2026-11-16T22:48:52.683702+00:00",
+      "current_step": "completed",
+      "event_number": 1,
+      "issue_number": "2",
+      "quick_status": "published",
+      "master_sha256": "5d8bf21b31c19803febf613981acc478729f889369662be8a49f93557e8ec9d4",
+      "processing_status": "approved",
+      "prototype_granularity": "exact_modification",
+      "published_event_media_id": "1be393be-2b25-51d3-916f-104e812d97e4"
+    }
+  },
+  "source_proposal": {
+    "path": "REPO/work/next-two-images-20261129/independent-selection/senat-root-decision-bound-reuse-proposal-v1.json",
+    "sha256": "4361c96ef551152fc8b369533e62a049802af8468c91bb81c161ac59622e394c"
+  },
+  "root_FULL_viewed": true,
+  "factual_identity_accepted": true,
+  "visual_standard_accepted": true,
+  "scope_limit": "Photographed specimen has roof beacons. The firsthand article explicitly describes differing beacon/electronic variants; the existing target card is genericSenat with no SKU/service identity. ROOT separately adopts generic base_vehicle illustration without beacons, not a statement that ordinary colour waiver removes emergency hardware or that a specific service casting is matched.",
+  "historical_processing_limit": "Current registered5d8 PNG was historically proportionally reframed/background-processed from an owned generated illustration; retained technical evidence explicitly records it. It is NOT relabelled an untouched builtin native output. Proposed reuse uploads exactly those current registered original bytes with zero NEW pixel transforms.",
+  "new_pixel_transforms": [],
+  "new_generation_calls": 0,
+  "production_method": "ordinary authenticated Owner UI only"
+}

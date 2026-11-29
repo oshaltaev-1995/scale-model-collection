@@ -1,0 +1,13 @@
+{
+  "core_cards": 7,
+  "core_before_gaps": 6,
+  "core_after_gaps": 0,
+  "new_bindings": 7,
+  "additional_SSM1259_binding": 1,
+  "accepted_assets": 6,
+  "new_generated_assets": 4,
+  "reused_registered_originals": 2,
+  "actual_generation_calls": 9,
+  "site_items": 4045,
+  "site_images": 1498
+}

@@ -1,0 +1,2913 @@
+[
+  {
+    "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+    "kind": "new_generation",
+    "native_sha256": "23d970088c15e3725dbd09a04b63f2d328a5da026dc2eb743642d17d6ad4e1fc",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2.png",
+    "target_ids": [
+      "2174aec4-23fa-4a82-bd91-02563b0aba59"
+    ],
+    "target_names": [
+      "5846 (ЕА-17), экскаватор в военном исполнении"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.753652+00:00",
+      "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "2174aec4-23fa-4a82-bd91-02563b0aba59"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-f3713ccd-be0f-4b97-ba69-e84d65650b0d.png",
+      "sha256": "23d970088c15e3725dbd09a04b63f2d328a5da026dc2eb743642d17d6ad4e1fc",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2.receipt.json",
+        "sha256": "413b6a04ed76d50fb36fc6889fdf105fa02a4ba819b70ae18e5a5f25755f82ef"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2.arguments.json",
+      "arguments_sha256": "9bda632e33f87432e8f72169fa864b7883aea046b6df15b9d633fab9eabbffa7",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Threeaxle Ural truck-mounted EA17 excavator, separate LEFT compact rounded/curved-front operatorcab, boom and bucket foldedFORWARD over truckroof, rear uppercounterweight. Compact source-specific configuration accepted; exact hidden support/casting unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W65.62/H65.62; complete folded apparatus and natural truckheight.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.74,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.49,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        176,
+        1256,
+        848
+      ],
+      "subject_width_ratio": 0.6562,
+      "subject_height_ratio": 0.6562,
+      "margins": [
+        0.1615,
+        0.1719,
+        0.1823,
+        0.1719
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+    "kind": "new_generation",
+    "native_sha256": "9922bc68e99de40a34b6a48a7d7bb0b84987c4a503ff94f4520997591460187a",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2.png",
+    "target_ids": [
+      "ac0b5c28-dc20-4f25-aae7-8b88010e4e04"
+    ],
+    "target_names": [
+      "ЭО-3322, экскаватор"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.681786+00:00",
+      "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "ac0b5c28-dc20-4f25-aae7-8b88010e4e04"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-ed14b968-f509-4524-9c22-12ac01c8b2a8.png",
+      "sha256": "9922bc68e99de40a34b6a48a7d7bb0b84987c4a503ff94f4520997591460187a",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2.receipt.json",
+        "sha256": "42030881b03e1446fbdd833d638b42a52e40cf7884a31936d94696fe679d277f"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2.arguments.json",
+      "arguments_sha256": "5bbcce1d413d789b1659561f9126a1c63e5297a1e784c4d0336f59dc545b3f41",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. TWOaxle wheeled excavator with separate LEFT whiteglazedcab, orange rotating upperbody/enginecounterweight, articulated hydraulicboom and ONEbucket, no truck cab/tracks. Exact hidden tyres/hydraulics/casting unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W64.58 only0.42pp below65 advisory accepted to keep whole raisedboom at naturalH74.22, balanced margins and no clipping.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.27,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.73,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        136,
+        1248,
+        896
+      ],
+      "subject_width_ratio": 0.6458,
+      "subject_height_ratio": 0.7422,
+      "margins": [
+        0.1667,
+        0.1328,
+        0.1875,
+        0.125
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "kind": "new_generation",
+    "native_sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-GAZ33081-CANVAS-v2.png",
+    "target_ids": [
+      "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "e520f499-4861-4b2b-add3-77978d2680da"
+    ],
+    "target_names": [
+      "ГАЗ-33081 «Садко», грузовик с тентом, хаки",
+      "ГАЗ-33081, бортовой грузовик 4×4 с тентом"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.334404+00:00",
+      "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-GAZ33081-CANVAS-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-71dc63c8-8ace-49b3-86f7-f82d79b4221c.png",
+      "sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-GAZ33081-CANVAS-v2.receipt.json",
+        "sha256": "2891c875d2f9bb7b368e109ca9ec8d5ce348a9f4cf79855ebe880db17ac84cdf"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-GAZ33081-CANVAS-v2.arguments.json",
+      "arguments_sha256": "7a77695923839afa5a75321f3810306f448022a7385191677031341c8df0fc74",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: TWO-axle bonneted Sadko, squared cab and meshfront, fully opaque windowless shouldered canvas on low dropsides, long cabin-hugging LEFT intake ending near roofline. ROOT actual four saved core photos and SSM1156 photo FULL viewed. Exact bend/hidden fittings/casting not claimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width64.58%, only0.42pp below65 advisory accepted with balanced margins; natural truck height54.69%, no clipping/distortion.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": {
+      "schema": "ROOT_POSITIVE_SCOPE_ADOPTION",
+      "status": "ROOT_ACCEPTED_ADDITIONAL_BASE_VEHICLE_TARGET",
+      "at_utc": "2026-11-29T20:57:54.556971+00:00",
+      "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+      "native_sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+      "sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+      "target_ids": [
+        "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+        "e520f499-4861-4b2b-add3-77978d2680da"
+      ],
+      "initial_target_ids": [
+        "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc"
+      ],
+      "additional_target_ids": [
+        "e520f499-4861-4b2b-add3-77978d2680da"
+      ],
+      "ROOT_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "factual_scope": [
+        "ROOT FULL actual SSM1156 miniature, four saved core photos and accepted NEW Sadkov2: TWO axles, squared cab/bonnet, full opaque windowless canvas, LEFT external cabin-hugging intake rising to near roofline. Broad base_vehicle compatible; exact pipe bend/hardware/casting/year unclaimed. Ordinary paint ignored. Declined older6c910 native not used."
+      ],
+      "source_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside9-first-FULL-physical-review-and-Sadko-intake-addendum-v1.json",
+        "sha256": "f765f8800f8a6b9b02f5f0b0de01ecacc94b656b1a2c2a29b2a662cdbca69169"
+      },
+      "source_refs": [
+        {
+          "path": "<REPO>/work/ssm-pilot-20261127/source-photo-facts-only/SSM1156-official-photo.jpeg",
+          "sha256": "77702ffca3a71286ea4d31a810c6c3109b011574a8a23615fa3cc8b5ba9d810f"
+        }
+      ],
+      "outside_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside9-first-FULL-physical-review-and-Sadko-intake-addendum-v1.json",
+        "sha256": "f765f8800f8a6b9b02f5f0b0de01ecacc94b656b1a2c2a29b2a662cdbca69169"
+      },
+      "outside_candidate_scope": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside-all121-candidate-ids-v1.json",
+        "sha256": "20a50ddf39dfd0aa186203147d1545819b3b034935c93d19fc0b0d34b8e2ec18"
+      },
+      "outside_before_detail": {
+        "path": "<REPO>/work/minigrad-images-20261129/outside-candidate-detail-baseline-actual.json",
+        "sha256": "54914993602c6f36307bba0ae7f7068036b1696e3eaf0a2917c81211625de37c"
+      },
+      "initial_native_adoption": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-GAZ33081-CANVAS-v2.json",
+        "sha256": "be4e596867d3331dc0f92f11aa011776bf5722296926a368b348d18ede24c906"
+      },
+      "generation_calls": 0,
+      "new_pixel_transforms": []
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.19,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.34,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        248,
+        1264,
+        808
+      ],
+      "subject_width_ratio": 0.6458,
+      "subject_height_ratio": 0.5469,
+      "margins": [
+        0.1771,
+        0.2422,
+        0.1771,
+        0.2109
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+    "kind": "new_generation",
+    "native_sha256": "87397eb7b2a7c23dbe288850fead9b86bb61b5bc5e4152135309e3d84a8fac71",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2.png",
+    "target_ids": [
+      "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6"
+    ],
+    "target_names": [
+      "К-700, бульдозер Д-661"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.318365+00:00",
+      "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-18fd2515-6bee-4675-bbbd-7398090733d4.png",
+      "sha256": "87397eb7b2a7c23dbe288850fead9b86bb61b5bc5e4152135309e3d84a8fac71",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2.receipt.json",
+        "sha256": "e72afeb8d811202abb869adcf82e5cf9a088ec5e0978bc4e58c618edaecf0837"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2.arguments.json",
+      "arguments_sha256": "67c7c6fb90bb1f14f69e1ba81d05a1185e8dac7361359c7ab695b9de94b98732",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Articulated four-wheel K700, verticalgrille/two pipes, dark blade at CAB/REAR end, no roofbeacon. Fine roof lifting eyes/hidden blade-face/casting not exact. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W68.75/H50; complete equipment naturalheight accepted.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.32,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.71,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        264,
+        1312,
+        776
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.5,
+      "margins": [
+        0.1667,
+        0.2578,
+        0.1458,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+    "kind": "new_generation",
+    "native_sha256": "dddfb33a4448328810d56d621e4ab0951e2a2259fbae9d8b16ed6c5ab2879f42",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2.png",
+    "target_ids": [
+      "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7"
+    ],
+    "target_names": [
+      "К-700 со снегоочистителем ДЭ-214"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.182493+00:00",
+      "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-1c5d9373-22a7-474f-b52d-ec3b42af36b8.png",
+      "sha256": "dddfb33a4448328810d56d621e4ab0951e2a2259fbae9d8b16ed6c5ab2879f42",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2.receipt.json",
+        "sha256": "ea82c6d184243ed743147794a58e9d9978d3d5f7a209e1972f6b86d01eb07231"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2.arguments.json",
+      "arguments_sha256": "ebe4f5a479fccc0c1614ae088e6ea6247ed7c0ed008ba7d5b7d088be1e18e731",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: Bare K700 engine nose at LEFT, CAB-end curved snow blade at RIGHT rear, articulated four wheels/two axles, vertical grille, upright pipes, raised AMBER roofbeacon. Fine roof lifting eyes/casting unclaimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width69.79%, natural full-equipment height51.56%; complete balanced framing.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.51,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.55,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        248,
+        1296,
+        776
+      ],
+      "subject_width_ratio": 0.6979,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1458,
+        0.2422,
+        0.1562,
+        0.2422
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+    "kind": "new_generation",
+    "native_sha256": "d2d3d82f42eacfdb22e7b18e4ea31e1c91b6fb01cb1dfd485d5f14c57fe0a18b",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2.png",
+    "target_ids": [
+      "8438d184-a46e-409f-8724-6f3117821c73"
+    ],
+    "target_names": [
+      "К-700, бульдозер с отвалом со стороны капота"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.466231+00:00",
+      "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "8438d184-a46e-409f-8724-6f3117821c73"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-ffa1e333-1ec5-4a83-8c49-fbc900a43179.png",
+      "sha256": "d2d3d82f42eacfdb22e7b18e4ea31e1c91b6fb01cb1dfd485d5f14c57fe0a18b",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2.receipt.json",
+        "sha256": "0a1603e29a1d87b90e3d3e296aae0e4e6afd8b8a3ed6bc97b1601daeec9475ec"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2.arguments.json",
+      "arguments_sha256": "6378443a39df08f326afad242b964d91379255d2fb6bfc3177eb876748b64dc0",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. K700 FOURwheels/TWOaxles, blade at ENGINE/FRONT end LEFT, bare rearlinkageRIGHT, orangecab/bonnet and two round roofworklamps plus amberbeacon. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W72.40/H58.59; full blade/linkage visible at genuineproportions.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.68,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.8,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        208,
+        1336,
+        808
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5859,
+      "margins": [
+        0.1458,
+        0.2031,
+        0.1302,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+    "kind": "new_generation",
+    "native_sha256": "e931d6005244a39084bd4ad49d8514f9601c3fdf8056fcdc7d8a7be687f8135e",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-PN835-PLOUGH-v2.png",
+    "target_ids": [
+      "aca2569b-4089-4bc1-ba4e-0b48f1cd888c"
+    ],
+    "target_names": [
+      "К-700 с плугом ПН-8-35"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.609957+00:00",
+      "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "aca2569b-4089-4bc1-ba4e-0b48f1cd888c"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-PN835-PLOUGH-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-34bdf413-4252-4695-960f-a525c87cfd63.png",
+      "sha256": "e931d6005244a39084bd4ad49d8514f9601c3fdf8056fcdc7d8a7be687f8135e",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-PN835-PLOUGH-v2.receipt.json",
+        "sha256": "bbc5ee4887e69a83c90d9ffad1bef8cafee9a1ee2b3b3a536d82c223db92d3c7"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K700-PN835-PLOUGH-v2.arguments.json",
+      "arguments_sha256": "fd2e88988a507c93f3162dfb70ca6e425829d28e94fbf3f7251f3be66162396b",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Whole fourwheel K700 plus EIGHT dark mouldboards now hanging BELOW the raised red transportbeam on downwardstandards, complete rear mount. No unsupported supportwheel. Exact plough internals/bolts unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W70.31/H46.09; whole long raised-implement combination naturalheight accepted.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.22,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.64,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        328,
+        1328,
+        800
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.4609,
+      "margins": [
+        0.1615,
+        0.3203,
+        0.1354,
+        0.2188
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+    "kind": "new_generation",
+    "native_sha256": "e4381b4d7455f048b9aaf36c67329125ab9564fea6c176247e27c6f5c0c67e2b",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-TRACTOR-v2.png",
+    "target_ids": [
+      "206d2e64-76d0-4dce-9573-6606ea308431"
+    ],
+    "target_names": [
+      "К-700 «Кировец», трактор"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:30:43.135919+00:00",
+      "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "206d2e64-76d0-4dce-9573-6606ea308431"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-TRACTOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-b0732663-e5d2-4766-b2c4-7d8cd5d15818.png",
+      "sha256": "e4381b4d7455f048b9aaf36c67329125ab9564fea6c176247e27c6f5c0c67e2b",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-TRACTOR-v2.receipt.json",
+        "sha256": "ca203f716e7e36dcfb04b4254bf96688252463bb78ab83fea3955bf74ef42677"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-v1-three-tractors.json",
+        "sha256": "e3566406763c6cbb2013daf66ea8ba84a958e3da4b3451a94cc798c699a67744"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K700-TRACTOR-v2.arguments.json",
+      "arguments_sha256": "f99e1a9fe68e33d2988900f55f320cdb871e5eacf469f168c2319bf90bd0dae2",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL native and both miniature sources: bare articulated K700, four equal large wheels/two axles, vertical grille and round main lamps, rear linkage without tool, exhaust and intake. Removed large roof grabs; remaining tiny far-edge roof loop treated as unclaimed minor hardware, not a new functional accessory. Exact casting/year/hardware not asserted.",
+      "advisory_framing_exception": "Measured width73.96%, advisory over73 by0.96pp manually accepted: complete balanced tractor with breathing room, natural height67.19%; no clipping/distortion. Passenger-car target height does not apply to this tractor.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.55,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.68,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        160,
+        1344,
+        848
+      ],
+      "subject_width_ratio": 0.7396,
+      "subject_height_ratio": 0.6719,
+      "margins": [
+        0.1354,
+        0.1562,
+        0.125,
+        0.1719
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+    "kind": "new_generation",
+    "native_sha256": "52865ba124b4fb559ea75fa2ba0ce6e2566ea491ba3b38ec328ddfe73017955f",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TOWED-GRADER-v2.png",
+    "target_ids": [
+      "bcf47f89-d00b-43ff-ae4c-2a090d22b524"
+    ],
+    "target_names": [
+      "К-701 с прицепным грейдером"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.537230+00:00",
+      "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "bcf47f89-d00b-43ff-ae4c-2a090d22b524"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TOWED-GRADER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-39041cf9-b4bc-4dd7-b049-b1a95e1dfcf3.png",
+      "sha256": "52865ba124b4fb559ea75fa2ba0ce6e2566ea491ba3b38ec328ddfe73017955f",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TOWED-GRADER-v2.receipt.json",
+        "sha256": "5383e5f41c06e42b9fafdcac49c9ad47d88fa610bb1b7921f38ee1246f12e750"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K701-TOWED-GRADER-v2.arguments.json",
+      "arguments_sha256": "d83144e17e4de6fe3fb7e366d67194637fa60e88b7e3d5ff69763b756625a56f",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Whole K701 FOURwheel/TWOaxle tractor with two stacked frontpanels plus complete trailing grader/frame/mouldboard and two actuatorposts. Unsupported rear support tandem removed; ONE near small supportwheel visible, far wheel occluded. Exact hidden mechanisms unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W69.79/H41.41; naturally low long wholetrain accepted, no shortening or independentpartsizing.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.37,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.49,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        304,
+        1304,
+        728
+      ],
+      "subject_width_ratio": 0.6979,
+      "subject_height_ratio": 0.4141,
+      "margins": [
+        0.151,
+        0.2969,
+        0.151,
+        0.2891
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "kind": "new_generation",
+    "native_sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TRACTOR-v3.png",
+    "target_ids": [
+      "e81c9a69-4540-44ad-b127-94516ba9a988",
+      "9d100b54-f911-4b3d-8fe1-925b307fc47e"
+    ],
+    "target_names": [
+      "К-701, трактор, жёлтый",
+      "К-701 «Кировец», колёсный трактор"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:34:56.408935+00:00",
+      "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "e81c9a69-4540-44ad-b127-94516ba9a988"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TRACTOR-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-b49ed392-6094-4772-b875-6e96ac8465e8.png",
+      "sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v3.receipt.json",
+        "sha256": "d7558a36af9759bb81762ba002c69752423638cba65ec4b192a757b7efe2ec26"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-v1-three-tractors.json",
+        "sha256": "e3566406763c6cbb2013daf66ea8ba84a958e3da4b3451a94cc798c699a67744"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-K701-TRACTOR-v3.arguments.json",
+      "arguments_sha256": "6a28a5403960c06aafb03632398e5aef680ad364f03c214982b3a6a8629011f8",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL native and actual model source: bare articulated K701 four equal wheels/two axles, two stacked horizontal front grille panels, round low main lamps, single enclosed cab and upright intake/exhaust, plain roof, bare rear linkage without implement. Nose LEFT/vehicle LEFT front three-quarter, full-size restored materials. Exact casting/linkage details unclaimed.",
+      "advisory_framing_exception": "Natural tractor height64.84%, width71.88% within65–73, balanced complete pose. Passenger-car height target advisory does not apply.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": {
+      "schema": "ROOT_POSITIVE_SCOPE_ADOPTION",
+      "status": "ROOT_ACCEPTED_ADDITIONAL_BASE_VEHICLE_TARGET",
+      "at_utc": "2026-11-29T20:35:52.294014+00:00",
+      "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+      "native_sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+      "sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+      "target_ids": [
+        "e81c9a69-4540-44ad-b127-94516ba9a988",
+        "9d100b54-f911-4b3d-8fe1-925b307fc47e"
+      ],
+      "initial_target_ids": [
+        "e81c9a69-4540-44ad-b127-94516ba9a988"
+      ],
+      "additional_target_ids": [
+        "9d100b54-f911-4b3d-8fe1-925b307fc47e"
+      ],
+      "ROOT_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "factual_scope": [
+        "ROOT FULL AIST617EAE actual miniature and accepted K701v3: four equal large wheels/two axles, articulated bare tractor, long squared flat hood with two stacked horizontal dark front panels, high glazed cab, upright exhaust/intake and rear linkage without implement. Same visible base_vehicle, ordinary paint ignored; fine glazing/casting/hinges/year/index identity unclaimed."
+      ],
+      "source_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside-K701-FULL-physical-review-v1.json",
+        "sha256": "7388aee42094bc46ecc9811cea13b4086b24d97b8c45360fdbad6a5e78a2b17c"
+      },
+      "source_refs": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0010-MC-angle01-bffdc9523d02.native",
+          "sha256": "22b928fc5896f073e2f2a981a1c06ed5a31439dfb596669eb97b8137cd18c846"
+        },
+        {
+          "path": "<REPO>/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-617EAE938644.jpg",
+          "sha256": "8104ab2a4c7433f2a1a156d3071b4b409a94ddb54a8d47de64ee03ad7c823794"
+        }
+      ],
+      "outside_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside-K701-FULL-physical-review-v1.json",
+        "sha256": "7388aee42094bc46ecc9811cea13b4086b24d97b8c45360fdbad6a5e78a2b17c"
+      },
+      "outside_candidate_scope": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside-all121-candidate-ids-v1.json",
+        "sha256": "20a50ddf39dfd0aa186203147d1545819b3b034935c93d19fc0b0d34b8e2ec18"
+      },
+      "outside_before_detail": {
+        "path": "<REPO>/work/minigrad-images-20261129/outside-candidate-detail-baseline-actual.json",
+        "sha256": "54914993602c6f36307bba0ae7f7068036b1696e3eaf0a2917c81211625de37c"
+      },
+      "initial_native_adoption": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-K701-TRACTOR-v3.json",
+        "sha256": "30f0d46146820220901e94cfe259e218f8978654ea8913b8eb018f26c221d8a8"
+      },
+      "generation_calls": 0,
+      "new_pixel_transforms": []
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.52,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 2.23,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        184,
+        1320,
+        848
+      ],
+      "subject_width_ratio": 0.7188,
+      "subject_height_ratio": 0.6484,
+      "margins": [
+        0.1406,
+        0.1797,
+        0.1406,
+        0.1719
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "kind": "new_generation",
+    "native_sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.png",
+    "target_ids": [
+      "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a"
+    ],
+    "target_names": [
+      "КамАЗ-4326, автолестница АЛ-30-160"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T22:03:36.921253+00:00",
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-7e359c63-9b1e-46ec-aaa7-df5e6c473eab.png",
+      "sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.receipt.json",
+        "sha256": "e9222e39b43f39222262e7a8b9ad2c747d9e29534738277faf0e93ad74296661"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.arguments.json",
+      "arguments_sha256": "e1f286dd07b54d5baeede68e06ff02f690572d7132c378166c0eac1b35915deb",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL allactualsourceframes and successiveownnatives: TWOaxle compactcabover Kamaz4326, whole stowedlattice ladder, OPENLOWcarrierdeck with rearturntable/operatorseat/exposedchassis. Forward and rear near-side retracted striped JACKPOSTS and compactfootpads restored, not extended to ground. No invented tallshutterboxes or rear tandem. Fine farmechanisms/laddercounts unclaimed. CorrectLEFTfront3quarter/noseLEFT and cleanfullsize cataloguefinish accepted.",
+      "advisory_framing_exception": "W66.67/H57.03; natural complete laddertruck framing accepted.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.28,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.97,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        224,
+        1280,
+        808
+      ],
+      "subject_width_ratio": 0.6667,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1667,
+        0.2188,
+        0.1667,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "kind": "new_generation",
+    "native_sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.png",
+    "target_ids": [
+      "94c2dfab-c800-47c6-8c4c-c5ea4b28a429"
+    ],
+    "target_names": [
+      "Кировец-9450, трактор"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:51:33.445087+00:00",
+      "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "94c2dfab-c800-47c6-8c4c-c5ea4b28a429"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-133fde4f-fffb-4003-aab6-877b1c8560ad.png",
+      "sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.receipt.json",
+        "sha256": "36a84552f98aaec556b8426329a1befaa3025bc1011c9d03bf6d0fcd05604092"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.arguments.json",
+      "arguments_sha256": "339c589e4ca346c38eeec26f2435d3090d7d8956a7632159593483a36ddd3931",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL both actual miniature views+ownv1/v2: bare modern articulated9450 tractor, four equal large wheels/two axles, sloping vented red bonnet/grey front, high wraparound cab and bare rear linkage. No nearLEFT mirrored sourceRIGHT exhaust tower, no tool. Fine front lamp/glass/roof/casting detail unclaimed.",
+      "advisory_framing_exception": "Width65.62% within65–73, natural tractor height57.81%, complete balanced silhouette.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.94,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.41,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        224,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6562,
+      "subject_height_ratio": 0.5781,
+      "margins": [
+        0.1771,
+        0.2188,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+    "kind": "new_generation",
+    "native_sha256": "79de54f13509b6961254e837fa5d3877cc111b0beecea7852813bcf5c9e9a4d1",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.png",
+    "target_ids": [
+      "959458a6-f181-4eff-906f-d1cb1dc2b8b1"
+    ],
+    "target_names": [
+      "МАЗ-525, самосвал, хаки"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:36:55.524608+00:00",
+      "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "959458a6-f181-4eff-906f-d1cb1dc2b8b1"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-4bf2feb2-7866-4f66-9b58-e54f5291a300.png",
+      "sha256": "79de54f13509b6961254e837fa5d3877cc111b0beecea7852813bcf5c9e9a4d1",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.receipt.json",
+        "sha256": "60afc077cdea06d9d631cc3783faf5d4cdeaaa9bd3cfb09a5e4200ae886f076a"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.arguments.json",
+      "arguments_sha256": "05132fab97601640c875e7b800df97980e0b17037ef95e7d0f7b7f9bf52c97e9",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniature source and ownv1/v2: TWO-axle large-wheel MAZ525, tall narrow vertical frontgrille, deep angular vertical-ribbed open dump and flatovercabshield. NearLEFT incorrectly mirrored canister removed; sourceRIGHTfitting naturallyhidden. Original actual successful bytes retained after producerturn interruption; no extra toolcall. CorrectLEFTfront3quarter/noseLEFT, restrained full-size catalogue style.",
+      "advisory_framing_exception": "Natural quarrytruck framing, whole body balanced with clear margins; canonical measurement retained literally.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.16,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.83,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        240,
+        1288,
+        840
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.5859,
+      "margins": [
+        0.1667,
+        0.2344,
+        0.1615,
+        0.1797
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "kind": "new_generation",
+    "native_sha256": "6119eeb98b004941c53f1aabc2cc68e3c8240b182b79e70645663d95f78ce20d",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ7910-FLATBED-v3.png",
+    "target_ids": [
+      "b86f72b0-fe0c-47df-84e4-6da4d90bddb7"
+    ],
+    "target_names": [
+      "МАЗ-7910, бортовой грузовик, хаки"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:34:56.475702+00:00",
+      "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "b86f72b0-fe0c-47df-84e4-6da4d90bddb7"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ7910-FLATBED-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-f4e6e504-dfdc-46cf-9fac-b1800e8423fd.png",
+      "sha256": "6119eeb98b004941c53f1aabc2cc68e3c8240b182b79e70645663d95f78ce20d",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v3.receipt.json",
+        "sha256": "7855de3a69363ef849c12b621ac84e01af899bcf85920cf0d36a7d54e8c9f0e7"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-v2-maz7910-flatbed.json",
+        "sha256": "199cb60fde100665d104e8b23ad41f185e8e12640e04301588aafdeac8edff8d"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-MAZ7910-FLATBED-v3.arguments.json",
+      "arguments_sha256": "2f1c5887470eafe328b03535ecb01869d259a3a7b2587f1efa6195e45d2ce191",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL native and both actual miniature photos: MAZ7910 four axles 2+2 with long gap, single raised vehicle LEFT cab, wide low hood across centre/right, horizontal spare behind cab, empty low dropside platform and roof searchlight. No twin high cab pods, crane/pipe load/extra axle. Broad visible configuration accepted; exact grille moulding and hidden detail unclaimed.",
+      "advisory_framing_exception": "Long low four-axle carrier natural height39.84% explicitly accepted; canonical passenger_car_target=fail retained literally. Width70.31% within65–73, complete balanced vehicle without stretching/clipping.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.08,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.69,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        320,
+        1304,
+        728
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.3984,
+      "margins": [
+        0.1458,
+        0.3125,
+        0.151,
+        0.2891
+      ],
+      "passenger_car_target": "fail",
+      "clipping": "pass",
+      "problems": [
+        "subject scale has excessive whitespace or exceeds the safe canvas area"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "kind": "new_generation",
+    "native_sha256": "5ed3e2062dd29c9bd1377dcadf1a370d51960f7284dc4c53e5de1ac088b4ff0e",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3.png",
+    "target_ids": [
+      "19e0a12a-9378-4760-94a2-5419d0077c03"
+    ],
+    "target_names": [
+      "МАЗ-7910, трубовоз, бежевый"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T22:03:36.989855+00:00",
+      "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "19e0a12a-9378-4760-94a2-5419d0077c03"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-c77a1ff9-b50e-4e30-bcc3-ab92c2e63e2e.png",
+      "sha256": "5ed3e2062dd29c9bd1377dcadf1a370d51960f7284dc4c53e5de1ac088b4ff0e",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3.receipt.json",
+        "sha256": "3dd211a5deeceeb448b91e17960a350a108742764cc5e25536b194aaafa1b41d"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3.arguments.json",
+      "arguments_sha256": "4e67566cd16c55e92068cdfc15dd69f2f2930b11f946d81956dee0ca138b59c2",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL allactualsourceframes and successiveownnatives: FOURaxles2+2 with longcentralgap, ONEraisedLEFTcab and wideLOWhood, corrected vertical-frontvent/radiatorslots with darkcentralhorizontalbars, tallsolidheadboard, OPENflatpipedeck carrying THREEhollowpipes intriangularstack. No twinpods/ordinarydropsidebed/trailer. Fine grille/casting/retainergeometry unclaimed. CorrectLEFTfront3quarter/noseLEFT and cleanfullsize cataloguefinish accepted.",
+      "advisory_framing_exception": "W68.75/H36.72; longLOWloadedcarrier height accepted literally without passenger-car stretching, completepipes andwheelbase.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.35,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.91,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        360,
+        1304,
+        736
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.3672,
+      "margins": [
+        0.1615,
+        0.3516,
+        0.151,
+        0.2812
+      ],
+      "passenger_car_target": "fail",
+      "clipping": "pass",
+      "problems": [
+        "subject scale has excessive whitespace or exceeds the safe canvas area"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+    "kind": "new_generation",
+    "native_sha256": "f01018ef44b13631329dc537aef19d2614406388314376b35ccec893638d55db",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2.png",
+    "target_ids": [
+      "55016575-90db-4621-9d3a-e818b60ff1d0"
+    ],
+    "target_names": [
+      "Studebaker US6, самосвал"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.997278+00:00",
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "55016575-90db-4621-9d3a-e818b60ff1d0"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-a1ec1123-f6b2-4729-91d0-d28dc3d3f36d.png",
+      "sha256": "f01018ef44b13631329dc537aef19d2614406388314376b35ccec893638d55db",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2.receipt.json",
+        "sha256": "59a874914d5f5e0bcfc6a95898abaef27e87ca26690a9f97850560c711311409"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2.arguments.json",
+      "arguments_sha256": "c9fcda65470d4245dfa7edbeba18fd2e899594ea45f0f02b9382ace57ed54707",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Threeaxle US6 closedSTEELcab with splitfrontglass/guardedroundmains, highsolidsided dump with verticalposts, protectiveheadboard and uprightspare, loweredemptybody. No open/tropicalcab or tanker. Fine casting/hiddenmechanisms unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W67.19/H53.12; complete balanced naturaltruck silhouette.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.6,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.56,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        248,
+        1288,
+        792
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.5312,
+      "margins": [
+        0.1667,
+        0.2422,
+        0.1615,
+        0.2266
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+    "kind": "new_generation",
+    "native_sha256": "3723f0652a99fb8bc772a6758fa25274d424ae5cad4ec4b8ad27ec83a53699a1",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2.png",
+    "target_ids": [
+      "06acffcf-b63e-44c1-8a77-b3eeaa8cf283"
+    ],
+    "target_names": [
+      "Studebaker US6 ТЗ-200, топливозаправщик"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:36:55.602545+00:00",
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "06acffcf-b63e-44c1-8a77-b3eeaa8cf283"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-a59d1dca-68ac-4110-b211-2fc4f2f15c0e.png",
+      "sha256": "3723f0652a99fb8bc772a6758fa25274d424ae5cad4ec4b8ad27ec83a53699a1",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2.receipt.json",
+        "sha256": "ed5330388d2f662b829dbfb16a088b50f053bc3be685316768700c3a4a8e1b88"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2.arguments.json",
+      "arguments_sha256": "993db4fcd949085f06aa9547fed6e0fbd5fbb1a44400e0fda64d8bbbe49aee70",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniature source and ownv1/v2: Closed steelcab THREEaxle US6 with large roundedtank, full LEFT climbingladder/topfillers/side tube/lowrearservicebox and horizontalspare. No substitution with U5 split tank or open/tropicalcab. CorrectLEFTfront3quarter/noseLEFT, restrained full-size catalogue style.",
+      "advisory_framing_exception": "W69.27/H48.44; natural full tankerheight accepted, complete tank/ladder visible.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.9,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.85,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        296,
+        1304,
+        792
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.4844,
+      "margins": [
+        0.1562,
+        0.2891,
+        0.151,
+        0.2266
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+    "kind": "new_generation",
+    "native_sha256": "9c629b945ec0a927a4bcfa56abd53d4eaa6dfa571396d51b7a30208752e91e74",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2.png",
+    "target_ids": [
+      "adfbe0c5-101e-42bc-ad07-1b451c91ad3c"
+    ],
+    "target_names": [
+      "Т-100МГП, трактор с отвалом и рыхлителем"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:30:43.069647+00:00",
+      "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "adfbe0c5-101e-42bc-ad07-1b451c91ad3c"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-fa8768f5-b84b-4ce3-98d3-b9ca277d2499.png",
+      "sha256": "9c629b945ec0a927a4bcfa56abd53d4eaa6dfa571396d51b7a30208752e91e74",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2.receipt.json",
+        "sha256": "68116fb9d17bfcf4157b5b2c43096e43760b475ea9ed296bdd3795f5e2ede1e2"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-v1-three-tractors.json",
+        "sha256": "e3566406763c6cbb2013daf66ea8ba84a958e3da4b3451a94cc798c699a67744"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2.arguments.json",
+      "arguments_sha256": "2677efb7a9dfba84457346d22cb4ec0636c08e7f0a6a29b331859d9cf5b9b974",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL native and two source photos: full-size T100MGP two-track bulldozer, front curved blade AND rear three-tooth ripper, perforated tall grille, glazed rear cab. Vehicle LEFT front three-quarter, nose LEFT. Fine door pane/hinge/roller casting details unclaimed.",
+      "advisory_framing_exception": "Natural tracked bulldozer height 62.5% accepted; measured width71.88% within65–73. No clipping or distortion.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.42,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.64,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        208,
+        1328,
+        848
+      ],
+      "subject_width_ratio": 0.7188,
+      "subject_height_ratio": 0.625,
+      "margins": [
+        0.1458,
+        0.2031,
+        0.1354,
+        0.1719
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+    "kind": "new_generation",
+    "native_sha256": "0101e45e83462a85edde32225679a15dee03eec238c8b88eeabbf119ccfa3f91",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2.png",
+    "target_ids": [
+      "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d"
+    ],
+    "target_names": [
+      "Т-125 с плугом ПН-5-35"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.266816+00:00",
+      "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-cbafd5ca-d864-49c4-9712-59bf90fd942e.png",
+      "sha256": "0101e45e83462a85edde32225679a15dee03eec238c8b88eeabbf119ccfa3f91",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2.receipt.json",
+        "sha256": "6d9e40dc0938c8c323dc787b96b373cf7d4170e5e9a158bdd9fc5ee7ee5bac6d"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2.arguments.json",
+      "arguments_sha256": "534777a2cc80400301a0d507c6aeec557556219dfd5ce5a2d84f541290bd1088",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: Whole articulated four-wheel T125 tractor plus exactly FIVE curved trailing plough mouldboards and small supportwheel, long complete frame on RIGHT. Genuine combination maintained, minor cab/hinge casting unclaimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width69.27% within65–73; natural low whole-train height46.09% accepted, no stretching of tractor or implement.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.52,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.64,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        296,
+        1296,
+        768
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.4609,
+      "margins": [
+        0.151,
+        0.2891,
+        0.1562,
+        0.25
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+    "kind": "new_generation",
+    "native_sha256": "09f8c08696b0f74f904ac7c3618a5728c6e59bf9f5e241d8d44d7242ed2957cb",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T150K-TRACTOR-v2.png",
+    "target_ids": [
+      "3240647e-c820-4399-9e0b-57064a6c5e74"
+    ],
+    "target_names": [
+      "Т-150К, трактор"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.393657+00:00",
+      "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "3240647e-c820-4399-9e0b-57064a6c5e74"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T150K-TRACTOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-427e0dee-1944-4480-a10e-199215e5f6f1.png",
+      "sha256": "09f8c08696b0f74f904ac7c3618a5728c6e59bf9f5e241d8d44d7242ed2957cb",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T150K-TRACTOR-v2.receipt.json",
+        "sha256": "613e232691f167ddd0af2a9eb58f33aa53f3af15bced6131a26d010ca6640e27"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-T150K-TRACTOR-v2.arguments.json",
+      "arguments_sha256": "33d84a5b254b8ee25d94edaf5fab81e20b6eccd0044060833f5f27d224e41bec",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Bare compact T150K, FOUR wheels/TWO axles, blue shortbonnet, grey angular multipanecab, rectangularmeshfront, two pipes and bare rearlinkage without tool. Fine pipe routing/casting unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W70.83/H64.06; natural tractorheight, balanced full subject.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.15,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.97,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        200,
+        1336,
+        856
+      ],
+      "subject_width_ratio": 0.7083,
+      "subject_height_ratio": 0.6406,
+      "margins": [
+        0.1615,
+        0.1953,
+        0.1302,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T170G-BLADE",
+    "kind": "new_generation",
+    "native_sha256": "6e0edd090eaf1bae5091a9f72087473e8e8c7a6bed073074775772bb1f4f58c4",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-T170G-BLADE-v2.png",
+    "target_ids": [
+      "3cf2149b-e66f-4964-ad78-36a661247bc0"
+    ],
+    "target_names": [
+      "Т-170Г, бульдозер"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:51:33.302501+00:00",
+      "group_id": "MINIGRAD-IMG-T170G-BLADE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "3cf2149b-e66f-4964-ad78-36a661247bc0"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-T170G-BLADE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-c3087f1c-cbfc-448b-9af4-d444a6df5004.png",
+      "sha256": "6e0edd090eaf1bae5091a9f72087473e8e8c7a6bed073074775772bb1f4f58c4",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-T170G-BLADE-v2.receipt.json",
+        "sha256": "3f2b08dab8df930bda4123ebf23372826e6ea0a773da444a002d3a72d0b205d4"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-T170G-BLADE-v2.arguments.json",
+      "arguments_sha256": "af824b1cb94c16c60a615ca015a89aedcbb5aa8c372232e14f1b50fc47d8c20f",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL source+ownv1/v2: two crawler tracks, cream squared multi-pane cab, horizontal front grille, front curved blade with side pusharms and lift rams, plain rear without ripper. Major source configuration preserved, hidden controls/roller/casting detail unclaimed.",
+      "advisory_framing_exception": "Width67.19% within65–73, natural height59.38%, balanced full subject.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.4,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.69,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        208,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.5938,
+      "margins": [
+        0.1615,
+        0.2031,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+    "kind": "new_generation",
+    "native_sha256": "bd0202b51a752fafe9250092bb0aed738ed9ddb85385d140a38e8abc49bf7d45",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T180-DZ24A-BLADE-v2.png",
+    "target_ids": [
+      "7cd31e73-4511-447b-83f5-aa0268fb8713"
+    ],
+    "target_names": [
+      "Т-180, бульдозер ДЗ-24А"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.826237+00:00",
+      "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "7cd31e73-4511-447b-83f5-aa0268fb8713"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T180-DZ24A-BLADE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-e186a1fb-2edd-4e34-9de0-a8a6a32d01d3.png",
+      "sha256": "bd0202b51a752fafe9250092bb0aed738ed9ddb85385d140a38e8abc49bf7d45",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T180-DZ24A-BLADE-v2.receipt.json",
+        "sha256": "ed83a42e44b50e2183bc8056753b0b5487d0492fbc6d5f090c131090b945c2c5"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-T180-DZ24A-BLADE-v2.arguments.json",
+      "arguments_sha256": "bdea904694753c179045fb413a6d5dc97cbe6b2fb6b1fb41e6971477213edfe0",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Two-track T180 with longbluebonnet/yellowuppercab, broadfrontblade, long LOWdarkpusharms and corrected long slim BLUE upperbonnet rods to frontyoke/downlinks instead of large directfront rams. No rear ripper. Source fine hoodvent aperture pattern differs from representative native and is explicitly not an exact panel/casting claim. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W70.31/H67.19; full blade/tracks/upperrods preserved, naturalheight accepted.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.46,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.54,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        168,
+        1312,
+        856
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.6719,
+      "margins": [
+        0.151,
+        0.1641,
+        0.1458,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+    "kind": "new_generation",
+    "native_sha256": "49e6989e1828fd7c984f32598cb8094fcafb50cfba30aee4ced2d7228ca3fb56",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2.png",
+    "target_ids": [
+      "f69e26f5-616e-44f5-a710-44d466fd20f8"
+    ],
+    "target_names": [
+      "ТО-16 на базе Т-130, трубоукладчик"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:51:33.375906+00:00",
+      "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "f69e26f5-616e-44f5-a710-44d466fd20f8"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-7768fba3-abf2-4d05-a77e-5b7d117025ed.png",
+      "sha256": "49e6989e1828fd7c984f32598cb8094fcafb50cfba30aee4ced2d7228ca3fb56",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2.receipt.json",
+        "sha256": "1218eee86d1957a7102c018f21bd5346e570ff0e33db360c7dcf6f7cbef36117"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-offroad13-v1.json",
+        "sha256": "7a7f0d139d7984414abe7bc20a371a494a0c4cd7f1d0f335d7c2c425486f607e"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2.arguments.json",
+      "arguments_sha256": "b5eae7c1f922c0daf1a616a74318e74f51304a7421b15bd0413c5282687ffd77",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL both source angles+ownv1/v2: two-track pipelayer, tall TWO-leg LEFT near-side boom with pulley blocks and ONE hook/no load, separate farRIGHT counterweight/lift support, squared cab and plain front without blade/ripper. Source asymmetry and complete rig preserved. Exact cable reeving/hidden machinery unclaimed.",
+      "advisory_framing_exception": "Tall natural pipelayer width55.21% below ordinary65–73 advisory accepted to fit entire raised boom/hook at natural height80.47%. No independent stretching or shortened boom; generous top/bottom margins, clipping pass.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.24,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.51,
+      "background_compliant": true,
+      "subject_bbox": [
+        336,
+        96,
+        1184,
+        920
+      ],
+      "subject_width_ratio": 0.5521,
+      "subject_height_ratio": 0.8047,
+      "margins": [
+        0.2188,
+        0.0938,
+        0.2292,
+        0.1016
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "kind": "new_generation",
+    "native_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.png",
+    "target_ids": [
+      "d446709e-518b-422b-be9c-5ff07445393e"
+    ],
+    "target_names": [
+      "УАЗ-452В, пожарный автомобиль"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.403370+00:00",
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "d446709e-518b-422b-be9c-5ff07445393e"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-8c149855-0906-49dd-858a-1ae068c481c8.png",
+      "sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.receipt.json",
+        "sha256": "1a43a3c197b4027904eab6c740b973bc4a37c220fbe7d901fc5df72fad22f072"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.arguments.json",
+      "arguments_sha256": "735f8e3b27ebe2a606b03c9805132ae350adf786c63837152224917525dec652",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: Glazed closed two-axle UAZ van, roof lengthwise cylinder/rail, ONE forward monitor with feedhose and bluebeacon. Wrong LEFT ladder and paired tall flank doors removed; proper stock continuous glazed LEFT flank. Actual RIGHT rear-door ladder/rear doors naturally occluded in this LEFT view, hidden hardware unclaimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width66.67% within65–73; natural roof-equipped van height62.50% accepted, whole nozzle and cylinder visible.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.32,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.36,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        200,
+        1280,
+        840
+      ],
+      "subject_width_ratio": 0.6667,
+      "subject_height_ratio": 0.625,
+      "margins": [
+        0.1667,
+        0.1953,
+        0.1667,
+        0.1797
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+    "kind": "new_generation",
+    "native_sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.png",
+    "target_ids": [
+      "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34"
+    ],
+    "target_names": [
+      "Урал-4320, пожарная автолестница АЛ-30/40"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:25:56.898786+00:00",
+      "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-6bfe7262-d5f0-44bd-b823-72893c6cf86e.png",
+      "sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.receipt.json",
+        "sha256": "676483f55a7a07568c65978718995d539ebca61dffe1a2361a7db112be87a5ca"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.arguments.json",
+      "arguments_sha256": "e4569ddf5f2df5e2dba2e232427065ce7f677a23f5f3ed56a10070ec0513ccab",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL original miniature source and ownv1/v2. Threeaxle Ural laddertruck, compact extendedcrew cab with ONE rearcrew sidewindow, complete stowedlattice ladder and tip, OPENLOWrearplatform/exposedchassis/turntable/spare/stabilizers. Invented closedshutterboxes and nearLEFT mirroredaircleaner removed; actual RIGHTaircleaner naturallyhidden. Exact hidden gear/spare handedness unclaimed. Correct vehicleLEFTfront3quarter noseLEFT, restrained full-size catalogue style accepted.",
+      "advisory_framing_exception": "W72.40/H52.34; natural long laddertruck framing accepted.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.18,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.49,
+      "background_compliant": true,
+      "subject_bbox": [
+        192,
+        272,
+        1304,
+        808
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5234,
+      "margins": [
+        0.125,
+        0.2656,
+        0.151,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "kind": "new_generation",
+    "native_sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.png",
+    "target_ids": [
+      "1efbae53-a269-4ca0-b63a-f6eb02e90e72"
+    ],
+    "target_names": [
+      "Урал-4320, самосвал"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:54:57.238362+00:00",
+      "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "1efbae53-a269-4ca0-b63a-f6eb02e90e72"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-b2d8f937-dc19-42e6-bf01-f7df28a281d0.png",
+      "sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.receipt.json",
+        "sha256": "8fe9cd1d61faa25a387eb6c5c54dfa36d1770c152f00460395c4a4fe4121583d"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.arguments.json",
+      "arguments_sha256": "a6999d55983436d9193169c0b4d039eecc5233f5867cce609014072485634461",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniaturephotos and successive ownnatives: Threeaxle earlierUral dump, TWOlongHORIZONTALside ribs on angularloweredemptybody/flatprotectiveshield, roundwingMAINs and farRIGHTbonnetaircleaner. Source classiccab/front geometryaccepted; softercab/fendercurves alone do not prove anothergeneration. Finecasting/panelcounts/hydraulics unclaimed. CorrectLEFTfront3quarter/noseLEFT/cleanfullsizecataloguestyle.",
+      "advisory_framing_exception": "W69.27/H53.12; naturaltruckheight, complete dump/shield and balancedmargins.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 0.94,
+      "border_p95_delta": 1,
+      "corner_patch_spread": 0.36,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        256,
+        1296,
+        800
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.5312,
+      "margins": [
+        0.151,
+        0.25,
+        0.1562,
+        0.2188
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "kind": "new_generation",
+    "native_sha256": "7d8aec5182dce298f14ba54ca7cf84144ac0c77b8e5d66599e3fe85dcc6f779b",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3.png",
+    "target_ids": [
+      "6674b0f8-131c-4547-ab71-6fb597ec9c86"
+    ],
+    "target_names": [
+      "Урал-43204-31, трубовоз с прицепом-роспуском, оранжевый"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:54:57.026198+00:00",
+      "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "6674b0f8-131c-4547-ab71-6fb597ec9c86"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-1fa85b55-becd-4698-bea3-a33f7f8b9eda.png",
+      "sha256": "7d8aec5182dce298f14ba54ca7cf84144ac0c77b8e5d66599e3fe85dcc6f779b",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3.receipt.json",
+        "sha256": "ac4f98725cd602c1d7c03bf3851699f6b5d76f5853399551a58433edc2c9f394"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3.arguments.json",
+      "arguments_sha256": "9a13e5223fc2b98e321f149612c88d86c23754d93c2c8824a1adeb659b22bcb9",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniaturephotos and successive ownnatives: Complete EMPTY Ural43204 carrier plus TWOaxle skeletalpoletrailer on LONGdrawbar, total3+2axles, source broadheadboard/spare/branchingcradles. Earlier wrongUS6 front corrected to bonnetedUral with wing-integrated roundMAINs and stockshortcab; no stalklamps/payload. Exact hidden fittings/cab casting unclaimed. CorrectLEFTfront3quarter/noseLEFT/cleanfullsizecataloguestyle.",
+      "advisory_framing_exception": "W67.19/H33.59; genuinely long LOWwholetrain naturalheight accepted despite literal passenger_car_target fail. No stretching/shortening or croppedtrailer.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.46,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.61,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        376,
+        1280,
+        720
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.3359,
+      "margins": [
+        0.1615,
+        0.3672,
+        0.1667,
+        0.2969
+      ],
+      "passenger_car_target": "fail",
+      "clipping": "pass",
+      "problems": [
+        "subject scale has excessive whitespace or exceeds the safe canvas area"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "kind": "new_generation",
+    "native_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.png",
+    "target_ids": [
+      "88a10edd-d43a-46ef-adf5-724c6f14ef1e"
+    ],
+    "target_names": [
+      "Урал-6361, бортовой грузовик"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:36:55.676890+00:00",
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "88a10edd-d43a-46ef-adf5-724c6f14ef1e"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-b4a559c7-703c-44e7-8dc6-60296d17a173.png",
+      "sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.receipt.json",
+        "sha256": "a3ab4df2a061663cde8df39b7aca523ca9894ca996ec34fe1b6113e90bbdd139"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.arguments.json",
+      "arguments_sha256": "0ffb3ae521e24fa4f09565d2e515b0d27487150e2b3497a8206179fc734bf5d4",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniature source and ownv1/v2: THREEaxle modernangular Ural6361, highslatted OPENbed, rectangularMAINs/roofhatch/rearwardsideglass/spare. Empty fullplatform, no canopy or dump. Fine lamp/slat/casting counts unclaimed. CorrectLEFTfront3quarter/noseLEFT, restrained full-size catalogue style.",
+      "advisory_framing_exception": "W67.19/H44.53; naturally long low rigidtruckheight accepted, genuine wheelbase and completebody.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.46,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.66,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        328,
+        1280,
+        784
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.4453,
+      "margins": [
+        0.1615,
+        0.3203,
+        0.1667,
+        0.2344
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+    "kind": "new_generation",
+    "native_sha256": "7eb3e5677ee244c191f3a4a956b6b5c8e64468650845a4b77e0588fb321bafa4",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2.png",
+    "target_ids": [
+      "342af8e7-9909-45fd-988f-050707b9326e"
+    ],
+    "target_names": [
+      "ЗИЛ-131, автоцистерна «Аэрофлот»"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:54:57.168688+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "342af8e7-9909-45fd-988f-050707b9326e"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-3104b0c9-cea8-4c81-96cf-9cc319975893.png",
+      "sha256": "7eb3e5677ee244c191f3a4a956b6b5c8e64468650845a4b77e0588fb321bafa4",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2.receipt.json",
+        "sha256": "34e68d7274eef6b87c335dac5af87c4a5abbd2d770e8d81e7b31820f6f35c30e"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2.arguments.json",
+      "arguments_sha256": "b080ddb1b40c15ab321fdd362fda8fcc8561ba9cbc463dc3c0211ad8da566758",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniaturephotos and successive ownnatives: Threeaxle shortcab131 tanker, physicalRAISEDroofsignboard with REDbeacon onit, cylindricaltank/filler/sidehardhousings/frontcabinet/extinguisher/spare, verifiedАЭРОФЛОТlabels. Distinct from ordinary bare-roof/no-beacon tank. Exactboard/cabinetproportions/casting unclaimed. CorrectLEFTfront3quarter/noseLEFT/cleanfullsizecataloguestyle.",
+      "advisory_framing_exception": "W68.75/H57.03; complete roofequipment and tanker at naturalbalancedscale.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.38,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.92,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        216,
+        1280,
+        800
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1458,
+        0.2109,
+        0.1667,
+        0.2188
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+    "kind": "new_generation",
+    "native_sha256": "84933f395fb01a76ab922e5b4de8ea971344db662f314811129fb4419b2b30fd",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2.png",
+    "target_ids": [
+      "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5"
+    ],
+    "target_names": [
+      "ЗИЛ-131 АР-1, рукавный автомобиль"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.487507+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-66159a70-ce1a-4f54-b7a0-3aa7b285bb9e.png",
+      "sha256": "84933f395fb01a76ab922e5b4de8ea971344db662f314811129fb4419b2b30fd",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2.receipt.json",
+        "sha256": "48168f93967f36826790ddd26cc7a704bcffdf4743a732b464dbd395e73f5238"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2.arguments.json",
+      "arguments_sha256": "d7b56f0cad13f532c03b98eacdde43a190d781bf8846c39b965e6907ce99a269",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: Short ordinary131cab, THREE axles, shouldered closed hosebox with blank solid LEFT panel/small lower forward cabinet, perimeter roofrail, ONE forward monitor, TWO bluebeacons and aerial. Added large paired LEFT doors removed; actual rear doors occluded, hidden hinges unclaimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width64.06%, only0.94pp below65 advisory manually accepted; balanced complete truck, natural height51.56%, no clipped antenna or stretched body.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.97,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.79,
+      "background_compliant": true,
+      "subject_bbox": [
+        264,
+        248,
+        1248,
+        776
+      ],
+      "subject_width_ratio": 0.6406,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1719,
+        0.2422,
+        0.1875,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "kind": "new_generation",
+    "native_sha256": "ce5043381ad6d9cdb7441824f9a0aae1777bedfe4307c5ab6d7aecf76404bab6",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3.png",
+    "target_ids": [
+      "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "fcdf831a-3aa4-4fa5-a60e-598a00543196"
+    ],
+    "target_names": [
+      "ЗИЛ-131, автоцистерна «Татнефтепродукт»",
+      "ЗИЛ-131, специальная цистерна"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T22:03:37.057937+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+        "fcdf831a-3aa4-4fa5-a60e-598a00543196"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-2ea8fdcd-883d-46e0-a4ce-63a143a24754.png",
+      "sha256": "ce5043381ad6d9cdb7441824f9a0aae1777bedfe4307c5ab6d7aecf76404bab6",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3.receipt.json",
+        "sha256": "06b18fcc98b2a70b244668244924376a40f577db2451424d759b55df971cf508"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3.arguments.json",
+      "arguments_sha256": "0c0fe0d83540985681ea17fb849549c61135203b9cbc1d5d0069e9faa421cc6e",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL allactualsourceframes and successiveownnatives: Qualified shared C42/C44 visiblebody: shortcabTHREEaxle131 cylindricaltank with upperfiller/frontcabinet/extinguisher/spare and TWOlongstraightstackedhard LEFT housings. Pressedcabroof with stockmarkers ONLY, NOraisedbeacon/signboard, no corrugatedflexhose. Ordinarybluewhite palette representative; exact hidden sidefittings/casting/operator/year unclaimed. CorrectLEFTfront3quarter/noseLEFT and cleanfullsize cataloguefinish accepted.",
+      "advisory_framing_exception": "W68.75/H50; natural tankerheight, completebody balancedmargins.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.9,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.45,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        264,
+        1288,
+        776
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.5,
+      "margins": [
+        0.151,
+        0.2578,
+        0.1615,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "kind": "new_generation",
+    "native_sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.png",
+    "target_ids": [
+      "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0"
+    ],
+    "target_names": [
+      "ЗИЛ-133-05А, седельный тягач"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T20:57:54.555207+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a21905-e33c-7dd0-b125-6685839614c4/exec-97badf2c-bf68-4c95-83c3-670074d302ee.png",
+      "sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.receipt.json",
+        "sha256": "fb8ccf12ac9d2f440f8fff0cdee6fcfbd785bbf35aab8481dd5e47d09e01a57d"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.arguments.json",
+      "arguments_sha256": "016f9e13e788d384504ae5672177984e677bce30353c448fb947b568e2b6fa78",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual source/nativev1/v2: Standalone THREE-axle late squared-bonnet ZIL13305A tractor, frontsingle+reartandem, raised fifthwheel/horizontalspare, rectangular low MAINlamps. No trailer/crewextension. Exact hidden rear-glass/hinge casting unclaimed. Vehicle LEFT front three-quarter/noseLEFT, clean full-size catalogue style.",
+      "advisory_framing_exception": "Width69.27% within65–73, natural tractor height51.56%, balanced complete subject.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.91,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.69,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        280,
+        1304,
+        808
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1562,
+        0.2734,
+        0.151,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "kind": "new_generation",
+    "native_sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.png",
+    "target_ids": [
+      "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "23187e39-8d74-4648-a442-dab9b815366b",
+      "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "06cab756-64f9-44bd-abe8-0d608e9d431c"
+    ],
+    "target_names": [
+      "ЗИЛ-133ГЯ, автокран КС-3575А",
+      "ЗИЛ-133ГЯ КС-3575А, автокран",
+      "ЗИЛ-133ГЯ КС-3575А, автокран",
+      "ЗИЛ-133ГЯ КС-3575А, автокран аварийной службы"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:54:57.098633+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "3a1c906b-98e7-434b-a5d2-fc6617dfaceb"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-3fa0f84d-c9fe-4293-8e8d-6272e88f804e.png",
+      "sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.receipt.json",
+        "sha256": "d8d1b6f5b8ebfa5a7b2807b5bbb019d952aeb15f3b901de58530a0222679e5e3"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.arguments.json",
+      "arguments_sha256": "c5fbbf28c3998b56127120c34b9cde8d9078b69a92f3569f87123b52ba3c7ed7",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniaturephotos and successive ownnatives: Threeaxle longbonnet ZIL133GYa/KS3575A, shortcab with stackedupper signals/lowerroundMAINs, rear glazedcranecab, complete telescopicBOXboom in travelpose and free suspendedhook. Corrected tallfrontA-frame CONTACTSboomunderside, no hookcontact. Broadconfiguration sameactualMiniGrad/SSM1108/1109/1110 photos. Exactsupportcolour/microreeving/castingyear unclaimed. CorrectLEFTfront3quarter/noseLEFT/cleanfullsizecataloguestyle.",
+      "advisory_framing_exception": "W63.54%, 1.46pp below ordinary65 advisory manually accepted: entire projectinghook and tallsupport have balanced clearspace, naturalH53.12. No distortedwheelbase/boom/clipping.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": {
+      "schema": "ROOT_POSITIVE_SCOPE_ADOPTION",
+      "status": "ROOT_ACCEPTED_ADDITIONAL_BASE_VEHICLE_TARGET",
+      "at_utc": "2026-11-29T21:54:57.240399+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+      "native_sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+      "sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+      "target_ids": [
+        "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+        "23187e39-8d74-4648-a442-dab9b815366b",
+        "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+        "06cab756-64f9-44bd-abe8-0d608e9d431c"
+      ],
+      "initial_target_ids": [
+        "3a1c906b-98e7-434b-a5d2-fc6617dfaceb"
+      ],
+      "additional_target_ids": [
+        "23187e39-8d74-4648-a442-dab9b815366b",
+        "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+        "06cab756-64f9-44bd-abe8-0d608e9d431c"
+      ],
+      "ROOT_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "factual_scope": [
+        "ROOT individually FULL all3SSM1108/1109/1110 miniature photos plus actualMiniGradphotos and acceptednativev2: THREEaxles/reartandem, longroundedbonnet/shortcab, frontstackedroundMAIN/slignal architecture, forwardstowedBOXtelescopicboom with tallfrontsupport, freehook and rear glazedcranecab/turntable. Qualified commonvisiblebase_vehicle, ordinarypaint/printing ignored. Exactcasting/reeving/supportpaint/hiddenmechanisms/year/SKU notclaimed."
+      ],
+      "source_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside9-first-FULL-physical-review-and-Sadko-intake-addendum-v1.json",
+        "sha256": "f765f8800f8a6b9b02f5f0b0de01ecacc94b656b1a2c2a29b2a662cdbca69169"
+      },
+      "source_refs": [
+        {
+          "path": "<REPO>/work/ssm-pilot-20261127/source-photo-facts-only/SSM1108-official-photo.jpeg",
+          "sha256": "cb4d2e1904bf90720471b2cea03a70c410301ca395a1ffaf587ec63ea1106e4a"
+        },
+        {
+          "path": "<REPO>/work/ssm-pilot-20261127/source-photo-facts-only/SSM1109-official-photo.jpeg",
+          "sha256": "f0ed6fabefd6a8e67af4831b5b77c0044668c8d957fca2d9d14bab2fc01cd012"
+        },
+        {
+          "path": "<REPO>/work/ssm-pilot-20261127/source-photo-facts-only/SSM1110-official-photo.jpeg",
+          "sha256": "93e9ae5d2f207dbae162dd4dd43c03b75245edfff376fda64e5525b7a3463086"
+        }
+      ],
+      "outside_review_ref": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside9-first-FULL-physical-review-and-Sadko-intake-addendum-v1.json",
+        "sha256": "f765f8800f8a6b9b02f5f0b0de01ecacc94b656b1a2c2a29b2a662cdbca69169"
+      },
+      "outside_candidate_scope": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/outside-all121-candidate-ids-v1.json",
+        "sha256": "20a50ddf39dfd0aa186203147d1545819b3b034935c93d19fc0b0d34b8e2ec18"
+      },
+      "outside_before_detail": {
+        "path": "<REPO>/work/minigrad-images-20261129/outside-candidate-detail-baseline-actual.json",
+        "sha256": "54914993602c6f36307bba0ae7f7068036b1696e3eaf0a2917c81211625de37c"
+      },
+      "initial_native_adoption": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.json",
+        "sha256": "ecbd89726b5d528a7f15063e46c6fa93594cd321de232fc839c4d5539c0692e7"
+      },
+      "generation_calls": 0,
+      "new_pixel_transforms": []
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.68,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.67,
+      "background_compliant": true,
+      "subject_bbox": [
+        280,
+        264,
+        1256,
+        808
+      ],
+      "subject_width_ratio": 0.6354,
+      "subject_height_ratio": 0.5312,
+      "margins": [
+        0.1823,
+        0.2578,
+        0.1823,
+        0.2109
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "kind": "new_generation",
+    "native_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+    "workspace_master": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.png",
+    "target_ids": [
+      "007f4b4b-583c-4c17-83b7-909b5dedefe6"
+    ],
+    "target_names": [
+      "ЗИЛ-5301 «Бычок», фургон, бежевый"
+    ],
+    "ROOT_FULL_adoption": {
+      "schema": "ROOT_IMAGE_ASSET_ADOPTION",
+      "status": "ROOT_ACCEPTED_FOR_IMAGE_PUBLICATION",
+      "at_utc": "2026-11-29T21:36:55.749235+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "asset_kind": "new_generation",
+      "target_ids": [
+        "007f4b4b-583c-4c17-83b7-909b5dedefe6"
+      ],
+      "native_path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.png",
+      "native_original_path": "<HOME>/.codex/generated_images/01a225a8-3a12-7372-a4a6-1e247604586c/exec-cf6208df-ae52-4d2c-9033-d804a54f7214.png",
+      "sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+      "produced_receipt": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.receipt.json",
+        "sha256": "f92cae7edc3839bf195afccdc21f34b628c088f29cad6548e535dae3a8193825"
+      },
+      "root_positive_group_plan": {
+        "path": "<REPO>/work/minigrad-images-20261129/root-positive-group-plan-road17-v1.json",
+        "sha256": "6ff2594e3e80da22472c1f8422ec886632c420893db2fb391d3026ef77df5438"
+      },
+      "arguments_path": "<REPO>/work/minigrad-images-20261129/generation/arguments/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.arguments.json",
+      "arguments_sha256": "fd91de3ae0ada22a186b415b4aababe9983a4d76e4bafaa1d1da546c81ca3e49",
+      "root_FULL_viewed": true,
+      "factual_identity_accepted": true,
+      "visual_standard_accepted": true,
+      "manual_visual_assessment": {
+        "orientation": "compliant",
+        "camera_at_headlamp_height": true,
+        "complete_vehicle_visible": true,
+        "balanced_framing": true,
+        "restrained_catalogue_lighting": true,
+        "uniform_studio_background": true,
+        "calibrated_against_late_v2_r4": true
+      },
+      "factual_scope": "ROOT FULL actual miniature source and ownv1/v2: TWOaxle shortbonnet Bychok, stockshortcab/rectangularMAINs, separate tall plain closed rectangularbox without refrigeration/windows/addeddoors. Exact small grille/panel/casting pattern unclaimed. CorrectLEFTfront3quarter/noseLEFT, restrained full-size catalogue style.",
+      "advisory_framing_exception": "W64.58 only0.42pp below65 advisory accepted, balanced completebox silhouette at naturalH60.16.",
+      "new_pixel_transforms": []
+    },
+    "scope_adoption": null,
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.57,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.78,
+      "background_compliant": true,
+      "subject_bbox": [
+        264,
+        216,
+        1256,
+        832
+      ],
+      "subject_width_ratio": 0.6458,
+      "subject_height_ratio": 0.6016,
+      "margins": [
+        0.1719,
+        0.2109,
+        0.1823,
+        0.1875
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  }
+]

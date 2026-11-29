@@ -1,0 +1,3103 @@
+{
+  "blocked": {
+    "schema": "ROOT_REJECTED_UNSELECTED_GENERATED_NATIVE_REGISTER",
+    "blocked_sha256s": [
+      "af5f8bd2222bb5bc745ab90e817203ca8a02546941154eede8c0c041c5affadc",
+      "89afb10ca06cbc422465b2fce59e8ea15dfd933daa6849bc7d19aeb11baf89bc",
+      "f1c43adfe1554043ff70bfba1bf3c4c5d9c4cd78ce7c5b0d9f3b910ae06345a8",
+      "3cbfe3389075f191bec97a31298e54e1750cf5c48a73ec06f93cd8d45d63ee9f",
+      "6f7ef261f39e14838c8bd5b414ba3659eeddf9a8e5548fd4c4bcd250552c8c8e",
+      "774084e7e89a7016a0f9c17867232567df1c0f779c5a8bece188a653e520cb8a",
+      "51233aa233071430c67fc8b3e8e2848e5eaa1786678d08aa16797565c165f0ec",
+      "4c54b1960ce2ec37b58ab35599137511b21a645014480946bfa3fc75304c7299",
+      "13042853a4074f4753f3f8cbf3b80549a5984f2381d5a2d1a3dc2e89ff1e4dbc",
+      "7d18fe49258447c33b90ef0de72d2e10fdb29b3c386d0b57d4ca6fd23ec6c552",
+      "a91632c5e995b3a82b594d7578701042e07bed80ee88c18c4ec536a7f85b3016",
+      "3085f90fc1c2a4e6ccd1f9f17de410e5952b5c5ee0f8d5c0b17dadfe924b6017",
+      "65e9e3859332b767df3b4719c609cea135a72210018d456de0d1f2c8225109e2",
+      "5f5ac1ef5472ae2ecb3d2dfe4bce654120dd773eddc095dedfa25a0cd06c70a4",
+      "fcbdfaaead66c97cd0d4c85df2727f4e0c148b6847f63ae6965d06ef7edbe567",
+      "14a55bc8ff82e9372eb8629d4cf41b69e07458be1c10182668e643c1618ca3b6",
+      "e9e31de75fd69cdefbd0a68e91d4057361a71da9d96cb9b0c78abfb643beb8d0",
+      "5d16e6238555f35dcf51b53d4fdc42b382e8fdf3f136a3bd9c8ae14d878ffb3b",
+      "837b1e07d3ec81c2a6202ec928ac9cb9efbf2fec38ddb7f23b0b4898cd9409b6",
+      "e2c72dc91a5e700ae1f7a2a6d815ce8858d88b714c2b4f038dc92319bbfbc73c",
+      "5c7c4c4ed2be7af1f4e6b31fe2bf4e66f99f0105a06d2cfbe370bf313c72a48e",
+      "3f0cfefec2a71e309ca2722fc7b3c7f30f3186a19455a5c5cd54c55778799f97",
+      "1cd7fc86556e416aafee290a09dcae55c44cecd971f32064f1bdadcbf030a7d0",
+      "ee6d72d0f34676c8a4d35c28759aba49b2f245ccb0f8a2964bd38ae5466c5fc5",
+      "5277ba4c9479e144ccd9d89f0e717a494b87e5e35039657c5ac61baa6bf568e0",
+      "f523188d6bc9ad12cd0d7fc6f36c667c345b3cd985b9ad1913c5436114ec5c5c",
+      "c77d14a40e8992ebf81f3fcdcd2b1883eee09fee1a1b2e63d99abeb6d6688deb",
+      "ed9c591e23ca1553da5e4f2c96064e3969d5fe0d9c96f1eb7294184cba939989",
+      "356bb20c9f3a9d82f117d3537d30d2a6c77f2bed2a0fc93215c1198bbb897dbc",
+      "ed15b5891154bad34fe776fea0f6e6a99472629abdd557e1379913504fcf673a",
+      "4b53eaa6c3afcdd6091fbf801ca042aa2b4d0536c8bc86130f6a6fa5704fea6c",
+      "82c14f50e3b52a354f0c6002fe41fb7fd9eeacbba7ac47a8674ab9e23ce2ff6f",
+      "d73b05247ea686b3249d890e19ced5b93b7de50688c9b15eabc43c301349ca2a",
+      "b3f745970a8702ee3d8d97e1b94f13d6999408337446cb0daedaaea4f21cb962",
+      "df984821c04f5c7b248d2b1be34fd0b350939cce9ec869a3bfe2b3ad265c38ca",
+      "ac12146f6b94dfb61f53111eebd0060d98cfc87b70e6ffded42a9aa53b68df34",
+      "c8288e851461a43bbdded7fced690ecd845a07b703f756de80b84fb583f26ee9",
+      "8b644122414445ce62c539ac4081457ef25daa15969c1f0efd472bb811159d20",
+      "9a07ab41eec3019477af17517780ab3a1110538491e13958a8555fdbd26f5650",
+      "248b563375a880d48d6bf3b6f4c6be875312dac6ef5f5b7f9167016fa83d3bb4"
+    ],
+    "rows": [
+      {
+        "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+        "sha256": "af5f8bd2222bb5bc745ab90e817203ca8a02546941154eede8c0c041c5affadc",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v1.receipt.json",
+          "sha256": "d1b368f70d4f6c351ff4b947e140371a5e7cb7628c2806fff31d970c67036e63"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:04:18.657864+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: single LEFT cab/low wide enginehood/horizontal spare/fouraxles2+2/low ribbed empty body accepted; width89.58% oversize. Camera pullback only, no prototype changes."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+        "sha256": "89afb10ca06cbc422465b2fce59e8ea15dfd933daa6849bc7d19aeb11baf89bc",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v1.receipt.json",
+          "sha256": "359df1177f8943344d032480c765f550502b0dc6ad1d472ae7e6e5b16c4c88e6"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:18:40.670943+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL factual broad tractor and attachment accepted, but width87.5–90.62% oversize; K701 rectangular rooflamps/vertical eye and K700 roof loops not supported by source, require removal as exact prompt."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+        "sha256": "f1c43adfe1554043ff70bfba1bf3c4c5d9c4cd78ce7c5b0d9f3b910ae06345a8",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v1.receipt.json",
+          "sha256": "c04db25727364abcfd1b8a6933045fd6e8fb56e3f86730cb6b7688993cd2cc8f"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:18:40.709175+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL factual broad tractor and attachment accepted, but width87.5–90.62% oversize; K701 rectangular rooflamps/vertical eye and K700 roof loops not supported by source, require removal as exact prompt."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+        "sha256": "3cbfe3389075f191bec97a31298e54e1750cf5c48a73ec06f93cd8d45d63ee9f",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-TRACTOR-v1.receipt.json",
+          "sha256": "f6c69b1b6a012822a4fa7291d2a7e19f2b6a6611d1e0b3f640549c4010130e68"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:18:40.748173+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL factual broad tractor and attachment accepted, but width87.5–90.62% oversize; K701 rectangular rooflamps/vertical eye and K700 roof loops not supported by source, require removal as exact prompt."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+        "sha256": "6f7ef261f39e14838c8bd5b414ba3659eeddf9a8e5548fd4c4bcd250552c8c8e",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v2.receipt.json",
+          "sha256": "810b6088db51b7d1ed86ee1210323bf783c750a7b578db301a11b873d258ab66"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:18:40.788065+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL same broad factual body accepted after camera correction; width75.52% still outside calibration, one additional7percent pullback only."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+        "sha256": "774084e7e89a7016a0f9c17867232567df1c0f779c5a8bece188a653e520cb8a",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v2.receipt.json",
+          "sha256": "5d411d20dbba4bc6c9490a1c7b5392041dc1206eba573e263233320b37b9aa16"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:30:43.174487+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: bare articulated K701 positive body and plain roof preserved, but measured width76.04% still oversized. One camera-only correction required."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-T170G-BLADE",
+        "sha256": "51233aa233071430c67fc8b3e8e2848e5eaa1786678d08aa16797565c165f0ec",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T170G-BLADE-v1.receipt.json",
+          "sha256": "1367dbaa04c5853d27e8bdf1bc2470cc2bdab5a22c674499311f6a5482cd6294"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.742059+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize86.98%; broad body accepted."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+        "sha256": "4c54b1960ce2ec37b58ab35599137511b21a645014480946bfa3fc75304c7299",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-TO16-T130-PIPELAYER-v1.receipt.json",
+          "sha256": "3e8bacc5f4ed17cf66e2cd540eaee67bd4b66895c7cb4f12c14a40f69945f8a2"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.789032+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Tall boom height93.75% and24px top margin unbalanced; broad source-supported asymmetric body accepted."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+        "sha256": "13042853a4074f4753f3f8cbf3b80549a5984f2381d5a2d1a3dc2e89ff1e4dbc",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v1.receipt.json",
+          "sha256": "2e9510cd6a61c94c23960174a103b992620196577c7d373cbbfca018a3fba3ea"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.829464+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize85.94%; broad modern articulated body accepted; fine grille/glass/casting unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+        "sha256": "7d18fe49258447c33b90ef0de72d2e10fdb29b3c386d0b57d4ca6fd23ec6c552",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v1.receipt.json",
+          "sha256": "7ee25bc26f473a0a7b05a46f63275f700bf942b959d31e2259cf89dbc63ee7cb"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.869306+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize91.15%; cab-end blade and amber roofbeacon accepted; small roof lifting eyes unclaimed fine hardware."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+        "sha256": "a91632c5e995b3a82b594d7578701042e07bed80ee88c18c4ec536a7f85b3016",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v1.receipt.json",
+          "sha256": "6ac60fdd6da4437b0d021edd4b13f13271542899001a18fe40f727339380e0f8"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.909291+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize87.5%; full five-body plough combination accepted; fine cab casting unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+        "sha256": "3085f90fc1c2a4e6ccd1f9f17de410e5952b5c5ee0f8d5c0b17dadfe924b6017",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-GAZ33081-CANVAS-v1.receipt.json",
+          "sha256": "c606b32bfa21f49f99c1a5ab47b52d56b2a04935e40961281ffadddd22b4d4d0"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.955402+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize84.90%; correct visible cab/2axles/canvas/LEFT intake accepted."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "sha256": "65e9e3859332b767df3b4719c609cea135a72210018d456de0d1f2c8225109e2",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v1.receipt.json",
+          "sha256": "3cc4de8f79391590a0e3563fd84592649b4002a425d642c672745eaf0758707f"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:14.995682+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: source RIGHT REAR-door ladder was incorrectly moved to LEFT side with invented paired side doors. Oversize85.42%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+        "sha256": "5f5ac1ef5472ae2ecb3d2dfe4bce654120dd773eddc095dedfa25a0cd06c70a4",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v1.receipt.json",
+          "sha256": "74d5dc8bc23ce7604696e4f321ad1e82c0a2c40141bc253340865f406bbfd374"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:15.035618+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: added large paired LEFT side doors contradict actual blank source side; rear doors were misplaced. Oversize89.06%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+        "sha256": "fcbdfaaead66c97cd0d4c85df2727f4e0c148b6847f63ae6965d06ef7edbe567",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v1.receipt.json",
+          "sha256": "ce1a4faf203ac810820807b3410cc0a581c7434ad7da4fb7497cb2cb3be8b2e7"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:43:15.074933+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "Oversize90.10%; source-supported three-axle short bare tractor accepted, exact rear glass/casting unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+        "sha256": "14a55bc8ff82e9372eb8629d4cf41b69e07458be1c10182668e643c1618ca3b6",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v1.receipt.json",
+          "sha256": "b48f09e8f0c7200e12aa3313120e9abe2642a00a993d119c4e9d41e4cd519522"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.320550+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: major cab-end blade configuration accepted; oversize90.62%. Fine lifting eyes/casting/hidden blade face unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+        "sha256": "e9e31de75fd69cdefbd0a68e91d4057361a71da9d96cb9b0c78abfb643beb8d0",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T150K-TRACTOR-v1.receipt.json",
+          "sha256": "9cd5bfc09da6d22755e77499948ddfd3ca021dbd49b6c1dcda7459fb712a7ac4"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.363921+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: source-supported broad bare four-wheel T150K accepted; oversize86.98%, fine cab/pipe casting unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+        "sha256": "5d16e6238555f35dcf51b53d4fdc42b382e8fdf3f136a3bd9c8ae14d878ffb3b",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v1.receipt.json",
+          "sha256": "443216b025544aa1663d880f32bf9a1e01852954aafdfd26f5fc081c58f75d8f"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.403897+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: engine-end blade/source roof lamps+beacon accepted; oversize91.15%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+        "sha256": "837b1e07d3ec81c2a6202ec928ac9cb9efbf2fec38ddb7f23b0b4898cd9409b6",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TOWED-GRADER-v1.receipt.json",
+          "sha256": "10341899a6b7ac0935898088b739731d8791c2a5d3157f1b017c2244245a0ccb"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.441941+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL native/source: generated tandem support at grader tail unsupported by actual single visible support wheel; source whole rear gear cannot expose such tandem. Oversize91.67%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+        "sha256": "e2c72dc91a5e700ae1f7a2a6d815ce8858d88b714c2b4f038dc92319bbfbc73c",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-PN835-PLOUGH-v1.receipt.json",
+          "sha256": "08f59e26fd898719eace239292b158b35ddfed6be22516790a58d88998480bec"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.481364+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL actual source/native: eight blades count correct but wrong ABOVE-beam orientation; actual hangs below/along raised beam. Oversize90.62%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+        "sha256": "5c7c4c4ed2be7af1f4e6b31fe2bf4e66f99f0105a06d2cfbe370bf313c72a48e",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v1.receipt.json",
+          "sha256": "7685022b7aa9bc832eca5df66e95327afcd28efad7a8fee7f1b1c26a9e0a750b"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.520618+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: broad wheeled EO3322/LEFTcab/boom configuration accepted, but width78.65% height89.84% too tight. Fine cab/glazing/casting unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+        "sha256": "3f0cfefec2a71e309ca2722fc7b3c7f30f3186a19455a5c5cd54c55778799f97",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v1.receipt.json",
+          "sha256": "33287be4e3b2576672be4e3481313d862c099b0230cc480f378f5b93b85a60df"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.562173+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: operatorcab became tall square EO-like box instead of source rounded curved front. Whole truck/folded boom positive; width81.25% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+        "sha256": "1cd7fc86556e416aafee290a09dcae55c44cecd971f32064f1bdadcbf030a7d0",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T180-DZ24A-BLADE-v1.receipt.json",
+          "sha256": "c5513ec8008bfdfac63fb9d9128d364e48f80a2d1eaff94f18f7864a1dff1fc4"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T20:52:29.627228+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: substituted large front direct rams for source long blue upper bonnet-side linkage. Oversize87.50%."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+        "sha256": "ee6d72d0f34676c8a4d35c28759aba49b2f245ccb0f8a2964bd38ae5466c5fc5",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL4320-CREW-LADDER-v1.receipt.json",
+          "sha256": "f1ad6095d32921e394fd82a0d6943e656a56a9b5f682d4a927adaaa8ef5c3c58"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.349839+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL native/source: extra rearcrew window division, mirrored aircleaner and invented closedside cabinets. Width90.62% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+        "sha256": "5277ba4c9479e144ccd9d89f0e717a494b87e5e35039657c5ac61baa6bf568e0",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v1.receipt.json",
+          "sha256": "6c6d467c24e3cd94e27349af43c139a5191cd4a916e63b5c6b23b640c611f798"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.393972+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: correct broad closed-steelcab US6 dump. Width90.62% oversized; fine casting/hardware unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+        "sha256": "f523188d6bc9ad12cd0d7fc6f36c667c345b3cd985b9ad1913c5436114ec5c5c",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v1.receipt.json",
+          "sha256": "2cf25a747d8cdb8ece0f1a7faafaefd624992f68f4f1e24cecac1e68ea137e2b"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.435580+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: tank/LEFTladder/three-axle US6 configuration accepted; width94.79% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+        "sha256": "c77d14a40e8992ebf81f3fcdcd2b1883eee09fee1a1b2e63d99abeb6d6688deb",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v1.receipt.json",
+          "sha256": "e4952f4134005d53adb44c55d2af41e61608d13c62d5abd1166a692629a8757d"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.473959+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: truck front was incorrectly US6-like instead of Ural43204; complete3+2axle unit retained. Width92.71% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "sha256": "ed9c591e23ca1553da5e4f2c96064e3969d5fe0d9c96f1eb7294184cba939989",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v1.receipt.json",
+          "sha256": "153d21129cde0f304d319ed44599eebb482816bc162236a5ba83a2b19296f505"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.513683+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: correct broad angular highslatted3axle body. Width93.75% oversized; fine slat/lamp/casting details unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "sha256": "356bb20c9f3a9d82f117d3537d30d2a6c77f2bed2a0fc93215c1198bbb897dbc",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v1.receipt.json",
+          "sha256": "449117ac46e8edd03c58e88f7e61e88c3f997cbfe7705c8e17416e11bb6329ae"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:10:13.552871+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL source/native: broad shortbonnet2axle plainbox configuration accepted. Width81.25% oversized; exact small grille/panel/casting counts unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+        "sha256": "ed15b5891154bad34fe776fea0f6e6a99472629abdd557e1379913504fcf673a",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v1.receipt.json",
+          "sha256": "d62d6a82184ae339085f50bdd65ca4fcffa6e2dbfe4d016e3a6a816bf08be000"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.069431+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: source was frontRIGHT, canister was mirrored to nearLEFT. Broad2axle dump accepted; width91.67% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+        "sha256": "4b53eaa6c3afcdd6091fbf801ca042aa2b4d0536c8bc86130f6a6fa5704fea6c",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v1.receipt.json",
+          "sha256": "e8daf6b335b28d731f9db2eac5b24460227c8822d12591230206381d5e8cb38c"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.112769+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: full-height closed side shutter body is unsupported by actual open lowdeck source. Width83.33% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+        "sha256": "82c14f50e3b52a354f0c6002fe41fb7fd9eeacbba7ac47a8674ab9e23ce2ff6f",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v1.receipt.json",
+          "sha256": "c06f84e95611a171febbbe1dd591398512cb36468f75c1477d1c00612a994a89"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.154302+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: short frontA-frame wrongly contacts hook, not boom; source tall supports boom. Width85.94% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+        "sha256": "d73b05247ea686b3249d890e19ced5b93b7de50688c9b15eabc43c301349ca2a",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v1.receipt.json",
+          "sha256": "42e5d24bc77e389b99c3fc2659ca3151b378dfd157e334538d852f3db541beba"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.194807+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: broad source-specific roofboard/redbeacon tanker configuration accepted; width92.19% oversized. Exact board/cabinet proportions/casting not asserted."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+        "sha256": "b3f745970a8702ee3d8d97e1b94f13d6999408337446cb0daedaaea4f21cb962",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v1.receipt.json",
+          "sha256": "f70ff6c8cf001ce39c6ccc750b37dba1df0928436c1703e23ff86f042a06c255"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.234088+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: completely blank frontal hoodface contradicts observed radiator/verticalslats. Broad singlecab/4axle/loadedpipebody accepted; width95.83% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+        "sha256": "df984821c04f5c7b248d2b1be34fd0b350939cce9ec869a3bfe2b3ad265c38ca",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v1.receipt.json",
+          "sha256": "adcabed40f8dc27709db0b4469a4cc217b9684b7fc6928229c5fe51a2eef1082"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.275303+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: source C44 positively shows TWO stacked rigid flank housings; shared qualified42/44 render currently hasone. Preserve hidden-side count uncertainty. Width91.67% oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+        "sha256": "ac12146f6b94dfb61f53111eebd0060d98cfc87b70e6ffded42a9aa53b68df34",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v1.receipt.json",
+          "sha256": "0a82608b9ee00584ad46801df1ec9830628ca9e8b744437f179902b6369f51f1"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:17:44.314845+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: source-supported3axle lowhorizontalrib dump/flatshield/faraircleaner accepted. Width84.90% oversized; fine cabcurve/casting/year unclaimed."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+        "sha256": "c8288e851461a43bbdded7fced690ecd845a07b703f756de80b84fb583f26ee9",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v2.receipt.json",
+          "sha256": "c7e2aa8cebcde6483a5baf5d99241d76a0ca2702da3dc84baf0c690edd1b2d8b"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:33:07.942175+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: corrected proper Ural front/fender MAINs and complete EMPTY3+2axle unit accepted, but width75% exceeds advisory. Camera-only7%smaller needed, no further body changes."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+        "sha256": "8b644122414445ce62c539ac4081457ef25daa15969c1f0efd472bb811159d20",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v2.receipt.json",
+          "sha256": "1e6ec5b384e29c757ab881294c2cbfccdd7af870eb9e1bf97b59746dac9a8c48"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:52:30.519577+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: closedboxes removed correctly but actual retracted stabilizers disappeared; missing functional equipment must restore."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+        "sha256": "9a07ab41eec3019477af17517780ab3a1110538491e13958a8555fdbd26f5650",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v2.receipt.json",
+          "sha256": "2e40a118fab6fd8ea3ca9372a70e36a22ec085f9b8f6e061adfeed0831e53027"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:52:30.561731+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: proper singlecab/ribbedfront/4axles/3pipes accepted, but width78.65% still oversized."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+        "sha256": "248b563375a880d48d6bf3b6f4c6be875312dac6ef5f5b7f9167016fa83d3bb4",
+        "receipt": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v2.receipt.json",
+          "sha256": "483413283b7f5f9ea6a4421d212476c62a93ceec8fd0f972090f048775dc3ef9"
+        },
+        "ROOT_FULL_viewed": true,
+        "at_utc": "2026-11-29T21:52:30.602121+00:00",
+        "decision": "REJECTED_DO_NOT_PUBLISH",
+        "reasons": [
+          "ROOT FULL: two stacked hardhousings/NOroofbeacon accepted, but width74.48% exceeds ordinaryband."
+        ]
+      }
+    ]
+  },
+  "all74_actual_native_inspections": [
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+      "sha256": "af5f8bd2222bb5bc745ab90e817203ca8a02546941154eede8c0c041c5affadc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.31,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.81,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          272,
+          1456,
+          792
+        ],
+        "subject_width_ratio": 0.8958,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.0521,
+          0.2656,
+          0.0521,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+      "sha256": "89afb10ca06cbc422465b2fce59e8ea15dfd933daa6849bc7d19aeb11baf89bc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.29,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          72,
+          128,
+          1464,
+          936
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.7891,
+        "margins": [
+          0.0469,
+          0.125,
+          0.0469,
+          0.0859
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+      "sha256": "f1c43adfe1554043ff70bfba1bf3c4c5d9c4cd78ce7c5b0d9f3b910ae06345a8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.93,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.26,
+        "background_compliant": true,
+        "subject_bbox": [
+          88,
+          112,
+          1432,
+          920
+        ],
+        "subject_width_ratio": 0.875,
+        "subject_height_ratio": 0.7891,
+        "margins": [
+          0.0573,
+          0.1094,
+          0.0677,
+          0.1016
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+      "sha256": "3cbfe3389075f191bec97a31298e54e1750cf5c48a73ec06f93cd8d45d63ee9f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.68,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.65,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          96,
+          1472,
+          936
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.8203,
+        "margins": [
+          0.0521,
+          0.0938,
+          0.0417,
+          0.0859
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+      "sha256": "6f7ef261f39e14838c8bd5b414ba3659eeddf9a8e5548fd4c4bcd250552c8c8e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.78,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          304,
+          1344,
+          736
+        ],
+        "subject_width_ratio": 0.7552,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1198,
+          0.2969,
+          0.125,
+          0.2812
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+      "sha256": "9c629b945ec0a927a4bcfa56abd53d4eaa6dfa571396d51b7a30208752e91e74",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.42,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          208,
+          1328,
+          848
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1458,
+          0.2031,
+          0.1354,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+      "sha256": "e4381b4d7455f048b9aaf36c67329125ab9564fea6c176247e27c6f5c0c67e2b",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.55,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.68,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          160,
+          1344,
+          848
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.6719,
+        "margins": [
+          0.1354,
+          0.1562,
+          0.125,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+      "sha256": "774084e7e89a7016a0f9c17867232567df1c0f779c5a8bece188a653e520cb8a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.23,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          168,
+          1352,
+          872
+        ],
+        "subject_width_ratio": 0.7604,
+        "subject_height_ratio": 0.6875,
+        "margins": [
+          0.1198,
+          0.1641,
+          0.1198,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+      "sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.52,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 2.23,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          184,
+          1320,
+          848
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.6484,
+        "margins": [
+          0.1406,
+          0.1797,
+          0.1406,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+      "sha256": "6119eeb98b004941c53f1aabc2cc68e3c8240b182b79e70645663d95f78ce20d",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.08,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          320,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.3984,
+        "margins": [
+          0.1458,
+          0.3125,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T170G-BLADE",
+      "sha256": "51233aa233071430c67fc8b3e8e2848e5eaa1786678d08aa16797565c165f0ec",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.99,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.55,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          128,
+          1416,
+          928
+        ],
+        "subject_width_ratio": 0.8698,
+        "subject_height_ratio": 0.7812,
+        "margins": [
+          0.0521,
+          0.125,
+          0.0781,
+          0.0938
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+      "sha256": "4c54b1960ce2ec37b58ab35599137511b21a645014480946bfa3fc75304c7299",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.94,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.76,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          24,
+          1248,
+          984
+        ],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.9375,
+        "margins": [
+          0.1719,
+          0.0234,
+          0.1875,
+          0.0391
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "sha256": "13042853a4074f4753f3f8cbf3b80549a5984f2381d5a2d1a3dc2e89ff1e4dbc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.03,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.17,
+        "background_compliant": true,
+        "subject_bbox": [
+          112,
+          136,
+          1432,
+          912
+        ],
+        "subject_width_ratio": 0.8594,
+        "subject_height_ratio": 0.7578,
+        "margins": [
+          0.0729,
+          0.1328,
+          0.0677,
+          0.1094
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+      "sha256": "7d18fe49258447c33b90ef0de72d2e10fdb29b3c386d0b57d4ca6fd23ec6c552",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.56,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.74,
+        "background_compliant": true,
+        "subject_bbox": [
+          64,
+          176,
+          1464,
+          864
+        ],
+        "subject_width_ratio": 0.9115,
+        "subject_height_ratio": 0.6719,
+        "margins": [
+          0.0417,
+          0.1719,
+          0.0469,
+          0.1562
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+      "sha256": "a91632c5e995b3a82b594d7578701042e07bed80ee88c18c4ec536a7f85b3016",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.89,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.39,
+        "background_compliant": true,
+        "subject_bbox": [
+          96,
+          232,
+          1440,
+          848
+        ],
+        "subject_width_ratio": 0.875,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.0625,
+          0.2266,
+          0.0625,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+      "sha256": "3085f90fc1c2a4e6ccd1f9f17de410e5952b5c5ee0f8d5c0b17dadfe924b6017",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.46,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.61,
+        "background_compliant": true,
+        "subject_bbox": [
+          112,
+          176,
+          1416,
+          904
+        ],
+        "subject_width_ratio": 0.849,
+        "subject_height_ratio": 0.7109,
+        "margins": [
+          0.0729,
+          0.1719,
+          0.0781,
+          0.1172
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "sha256": "65e9e3859332b767df3b4719c609cea135a72210018d456de0d1f2c8225109e2",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.11,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.59,
+        "background_compliant": true,
+        "subject_bbox": [
+          112,
+          120,
+          1424,
+          952
+        ],
+        "subject_width_ratio": 0.8542,
+        "subject_height_ratio": 0.8125,
+        "margins": [
+          0.0729,
+          0.1172,
+          0.0729,
+          0.0703
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+      "sha256": "5f5ac1ef5472ae2ecb3d2dfe4bce654120dd773eddc095dedfa25a0cd06c70a4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.2,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.47,
+        "background_compliant": true,
+        "subject_bbox": [
+          64,
+          168,
+          1432,
+          912
+        ],
+        "subject_width_ratio": 0.8906,
+        "subject_height_ratio": 0.7266,
+        "margins": [
+          0.0417,
+          0.1641,
+          0.0677,
+          0.1094
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "sha256": "fcbdfaaead66c97cd0d4c85df2727f4e0c148b6847f63ae6965d06ef7edbe567",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.67,
+        "border_p95_delta": 7,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          72,
+          208,
+          1456,
+          912
+        ],
+        "subject_width_ratio": 0.901,
+        "subject_height_ratio": 0.6875,
+        "margins": [
+          0.0469,
+          0.2031,
+          0.0521,
+          0.1094
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T170G-BLADE",
+      "sha256": "6e0edd090eaf1bae5091a9f72087473e8e8c7a6bed073074775772bb1f4f58c4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.4,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          208,
+          1280,
+          816
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5938,
+        "margins": [
+          0.1615,
+          0.2031,
+          0.1667,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+      "sha256": "49e6989e1828fd7c984f32598cb8094fcafb50cfba30aee4ced2d7228ca3fb56",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.24,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.51,
+        "background_compliant": true,
+        "subject_bbox": [
+          336,
+          96,
+          1184,
+          920
+        ],
+        "subject_width_ratio": 0.5521,
+        "subject_height_ratio": 0.8047,
+        "margins": [
+          0.2188,
+          0.0938,
+          0.2292,
+          0.1016
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.94,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          224,
+          1280,
+          816
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.5781,
+        "margins": [
+          0.1771,
+          0.2188,
+          0.1667,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+      "sha256": "14a55bc8ff82e9372eb8629d4cf41b69e07458be1c10182668e643c1618ca3b6",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.36,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.77,
+        "background_compliant": true,
+        "subject_bbox": [
+          88,
+          208,
+          1480,
+          872
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.6484,
+        "margins": [
+          0.0573,
+          0.2031,
+          0.0365,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+      "sha256": "e9e31de75fd69cdefbd0a68e91d4057361a71da9d96cb9b0c78abfb643beb8d0",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 5.6,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.6,
+        "background_compliant": true,
+        "subject_bbox": [
+          120,
+          128,
+          1456,
+          928
+        ],
+        "subject_width_ratio": 0.8698,
+        "subject_height_ratio": 0.7812,
+        "margins": [
+          0.0781,
+          0.125,
+          0.0521,
+          0.0938
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+      "sha256": "5d16e6238555f35dcf51b53d4fdc42b382e8fdf3f136a3bd9c8ae14d878ffb3b",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.52,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.3,
+        "background_compliant": true,
+        "subject_bbox": [
+          64,
+          136,
+          1464,
+          880
+        ],
+        "subject_width_ratio": 0.9115,
+        "subject_height_ratio": 0.7266,
+        "margins": [
+          0.0417,
+          0.1328,
+          0.0469,
+          0.1406
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+      "sha256": "837b1e07d3ec81c2a6202ec928ac9cb9efbf2fec38ddb7f23b0b4898cd9409b6",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 6.19,
+        "border_p95_delta": 7,
+        "corner_patch_spread": 0.53,
+        "background_compliant": true,
+        "subject_bbox": [
+          64,
+          248,
+          1472,
+          808
+        ],
+        "subject_width_ratio": 0.9167,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.0417,
+          0.2422,
+          0.0417,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+      "sha256": "e2c72dc91a5e700ae1f7a2a6d815ce8858d88b714c2b4f038dc92319bbfbc73c",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.23,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.28,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          184,
+          1472,
+          896
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.6953,
+        "margins": [
+          0.0521,
+          0.1797,
+          0.0417,
+          0.125
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+      "sha256": "5c7c4c4ed2be7af1f4e6b31fe2bf4e66f99f0105a06d2cfbe370bf313c72a48e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.74,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          136,
+          48,
+          1344,
+          968
+        ],
+        "subject_width_ratio": 0.7865,
+        "subject_height_ratio": 0.8984,
+        "margins": [
+          0.0885,
+          0.0469,
+          0.125,
+          0.0547
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+      "sha256": "3f0cfefec2a71e309ca2722fc7b3c7f30f3186a19455a5c5cd54c55778799f97",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 6.13,
+        "border_p95_delta": 7,
+        "corner_patch_spread": 0.53,
+        "background_compliant": true,
+        "subject_bbox": [
+          128,
+          96,
+          1376,
+          936
+        ],
+        "subject_width_ratio": 0.8125,
+        "subject_height_ratio": 0.8203,
+        "margins": [
+          0.0833,
+          0.0938,
+          0.1042,
+          0.0859
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+      "sha256": "1cd7fc86556e416aafee290a09dcae55c44cecd971f32064f1bdadcbf030a7d0",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.86,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.53,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          96,
+          1424,
+          936
+        ],
+        "subject_width_ratio": 0.875,
+        "subject_height_ratio": 0.8203,
+        "margins": [
+          0.0521,
+          0.0938,
+          0.0729,
+          0.0859
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+      "sha256": "dddfb33a4448328810d56d621e4ab0951e2a2259fbae9d8b16ed6c5ab2879f42",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.51,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.55,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          248,
+          1296,
+          776
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1458,
+          0.2422,
+          0.1562,
+          0.2422
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+      "sha256": "0101e45e83462a85edde32225679a15dee03eec238c8b88eeabbf119ccfa3f91",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.52,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          296,
+          1296,
+          768
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.151,
+          0.2891,
+          0.1562,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+      "sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.19,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.34,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          248,
+          1264,
+          808
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.1771,
+          0.2422,
+          0.1771,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.32,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          200,
+          1280,
+          840
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1667,
+          0.1953,
+          0.1667,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+      "sha256": "84933f395fb01a76ab922e5b4de8ea971344db662f314811129fb4419b2b30fd",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.97,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.79,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          248,
+          1248,
+          776
+        ],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1719,
+          0.2422,
+          0.1875,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.91,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.69,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          280,
+          1304,
+          808
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1562,
+          0.2734,
+          0.151,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+      "sha256": "ee6d72d0f34676c8a4d35c28759aba49b2f245ccb0f8a2964bd38ae5466c5fc5",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.08,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.61,
+        "background_compliant": true,
+        "subject_bbox": [
+          72,
+          232,
+          1464,
+          904
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.0469,
+          0.2266,
+          0.0469,
+          0.1172
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+      "sha256": "5277ba4c9479e144ccd9d89f0e717a494b87e5e35039657c5ac61baa6bf568e0",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.1,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.56,
+        "background_compliant": true,
+        "subject_bbox": [
+          72,
+          176,
+          1464,
+          904
+        ],
+        "subject_width_ratio": 0.9062,
+        "subject_height_ratio": 0.7109,
+        "margins": [
+          0.0469,
+          0.1719,
+          0.0469,
+          0.1172
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+      "sha256": "f523188d6bc9ad12cd0d7fc6f36c667c345b3cd985b9ad1913c5436114ec5c5c",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.89,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          40,
+          200,
+          1496,
+          872
+        ],
+        "subject_width_ratio": 0.9479,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.026,
+          0.1953,
+          0.026,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+      "sha256": "c77d14a40e8992ebf81f3fcdcd2b1883eee09fee1a1b2e63d99abeb6d6688deb",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.04,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.15,
+        "background_compliant": true,
+        "subject_bbox": [
+          48,
+          296,
+          1472,
+          792
+        ],
+        "subject_width_ratio": 0.9271,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.0312,
+          0.2891,
+          0.0417,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "sha256": "ed9c591e23ca1553da5e4f2c96064e3969d5fe0d9c96f1eb7294184cba939989",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.85,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.28,
+        "background_compliant": true,
+        "subject_bbox": [
+          40,
+          248,
+          1480,
+          888
+        ],
+        "subject_width_ratio": 0.9375,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.026,
+          0.2422,
+          0.0365,
+          0.1328
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "sha256": "356bb20c9f3a9d82f117d3537d30d2a6c77f2bed2a0fc93215c1198bbb897dbc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.12,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.3,
+        "background_compliant": true,
+        "subject_bbox": [
+          136,
+          152,
+          1384,
+          920
+        ],
+        "subject_width_ratio": 0.8125,
+        "subject_height_ratio": 0.75,
+        "margins": [
+          0.0885,
+          0.1484,
+          0.099,
+          0.1016
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+      "sha256": "ed15b5891154bad34fe776fea0f6e6a99472629abdd557e1379913504fcf673a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.25,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.4,
+        "background_compliant": true,
+        "subject_bbox": [
+          80,
+          144,
+          1488,
+          944
+        ],
+        "subject_width_ratio": 0.9167,
+        "subject_height_ratio": 0.7812,
+        "margins": [
+          0.0521,
+          0.1406,
+          0.0312,
+          0.0781
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "sha256": "4b53eaa6c3afcdd6091fbf801ca042aa2b4d0536c8bc86130f6a6fa5704fea6c",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.22,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.21,
+        "background_compliant": true,
+        "subject_bbox": [
+          120,
+          168,
+          1400,
+          912
+        ],
+        "subject_width_ratio": 0.8333,
+        "subject_height_ratio": 0.7266,
+        "margins": [
+          0.0781,
+          0.1641,
+          0.0885,
+          0.1094
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+      "sha256": "82c14f50e3b52a354f0c6002fe41fb7fd9eeacbba7ac47a8674ab9e23ce2ff6f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.97,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.43,
+        "background_compliant": true,
+        "subject_bbox": [
+          104,
+          168,
+          1424,
+          920
+        ],
+        "subject_width_ratio": 0.8594,
+        "subject_height_ratio": 0.7344,
+        "margins": [
+          0.0677,
+          0.1641,
+          0.0729,
+          0.1016
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+      "sha256": "d73b05247ea686b3249d890e19ced5b93b7de50688c9b15eabc43c301349ca2a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.35,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.63,
+        "background_compliant": true,
+        "subject_bbox": [
+          48,
+          128,
+          1464,
+          912
+        ],
+        "subject_width_ratio": 0.9219,
+        "subject_height_ratio": 0.7656,
+        "margins": [
+          0.0312,
+          0.125,
+          0.0469,
+          0.1094
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+      "sha256": "b3f745970a8702ee3d8d97e1b94f13d6999408337446cb0daedaaea4f21cb962",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.01,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          32,
+          280,
+          1504,
+          800
+        ],
+        "subject_width_ratio": 0.9583,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.0208,
+          0.2734,
+          0.0208,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+      "sha256": "df984821c04f5c7b248d2b1be34fd0b350939cce9ec869a3bfe2b3ad265c38ca",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.02,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.46,
+        "background_compliant": true,
+        "subject_bbox": [
+          56,
+          192,
+          1464,
+          896
+        ],
+        "subject_width_ratio": 0.9167,
+        "subject_height_ratio": 0.6875,
+        "margins": [
+          0.0365,
+          0.1875,
+          0.0469,
+          0.125
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "sha256": "ac12146f6b94dfb61f53111eebd0060d98cfc87b70e6ffded42a9aa53b68df34",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.54,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.77,
+        "background_compliant": true,
+        "subject_bbox": [
+          112,
+          208,
+          1416,
+          872
+        ],
+        "subject_width_ratio": 0.849,
+        "subject_height_ratio": 0.6484,
+        "margins": [
+          0.0729,
+          0.2031,
+          0.0781,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+      "sha256": "87397eb7b2a7c23dbe288850fead9b86bb61b5bc5e4152135309e3d84a8fac71",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.32,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.71,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          264,
+          1312,
+          776
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.1667,
+          0.2578,
+          0.1458,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+      "sha256": "09f8c08696b0f74f904ac7c3618a5728c6e59bf9f5e241d8d44d7242ed2957cb",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.15,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.97,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          200,
+          1336,
+          856
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.6406,
+        "margins": [
+          0.1615,
+          0.1953,
+          0.1302,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+      "sha256": "d2d3d82f42eacfdb22e7b18e4ea31e1c91b6fb01cb1dfd485d5f14c57fe0a18b",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.68,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.8,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          208,
+          1336,
+          808
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5859,
+        "margins": [
+          0.1458,
+          0.2031,
+          0.1302,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+      "sha256": "52865ba124b4fb559ea75fa2ba0ce6e2566ea491ba3b38ec328ddfe73017955f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.37,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          304,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.4141,
+        "margins": [
+          0.151,
+          0.2969,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+      "sha256": "e931d6005244a39084bd4ad49d8514f9601c3fdf8056fcdc7d8a7be687f8135e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.22,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          328,
+          1328,
+          800
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.4609,
+        "margins": [
+          0.1615,
+          0.3203,
+          0.1354,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+      "sha256": "9922bc68e99de40a34b6a48a7d7bb0b84987c4a503ff94f4520997591460187a",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.27,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.73,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          136,
+          1248,
+          896
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.7422,
+        "margins": [
+          0.1667,
+          0.1328,
+          0.1875,
+          0.125
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+      "sha256": "23d970088c15e3725dbd09a04b63f2d328a5da026dc2eb743642d17d6ad4e1fc",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.74,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          176,
+          1256,
+          848
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.1615,
+          0.1719,
+          0.1823,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+      "sha256": "bd0202b51a752fafe9250092bb0aed738ed9ddb85385d140a38e8abc49bf7d45",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.46,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          168,
+          1312,
+          856
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.6719,
+        "margins": [
+          0.151,
+          0.1641,
+          0.1458,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+      "sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.18,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          272,
+          1304,
+          808
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.125,
+          0.2656,
+          0.151,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+      "sha256": "f01018ef44b13631329dc537aef19d2614406388314376b35ccec893638d55db",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.6,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.56,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          248,
+          1288,
+          792
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1667,
+          0.2422,
+          0.1615,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+      "sha256": "c8288e851461a43bbdded7fced690ecd845a07b703f756de80b84fb583f26ee9",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.35,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.65,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          360,
+          1336,
+          744
+        ],
+        "subject_width_ratio": 0.75,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1198,
+          0.3516,
+          0.1302,
+          0.2734
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+      "sha256": "79de54f13509b6961254e837fa5d3877cc111b0beecea7852813bcf5c9e9a4d1",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.16,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.83,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          240,
+          1288,
+          840
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5859,
+        "margins": [
+          0.1667,
+          0.2344,
+          0.1615,
+          0.1797
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+      "sha256": "3723f0652a99fb8bc772a6758fa25274d424ae5cad4ec4b8ad27ec83a53699a1",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.9,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.85,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          296,
+          1304,
+          792
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1562,
+          0.2891,
+          0.151,
+          0.2266
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.46,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.66,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          328,
+          1280,
+          784
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.4453,
+        "margins": [
+          0.1615,
+          0.3203,
+          0.1667,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.57,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.78,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          216,
+          1256,
+          832
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1719,
+          0.2109,
+          0.1823,
+          0.1875
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "sha256": "8b644122414445ce62c539ac4081457ef25daa15969c1f0efd472bb811159d20",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.53,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.42,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          224,
+          1280,
+          808
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1667,
+          0.2188,
+          0.1667,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+      "sha256": "9a07ab41eec3019477af17517780ab3a1110538491e13958a8555fdbd26f5650",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.35,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.44,
+        "background_compliant": true,
+        "subject_bbox": [
+          168,
+          344,
+          1376,
+          776
+        ],
+        "subject_width_ratio": 0.7865,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1094,
+          0.3359,
+          0.1042,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+      "sha256": "248b563375a880d48d6bf3b6f4c6be875312dac6ef5f5b7f9167016fa83d3bb4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.65,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.45,
+        "background_compliant": true,
+        "subject_bbox": [
+          184,
+          240,
+          1328,
+          800
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.1198,
+          0.2344,
+          0.1354,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+      "sha256": "7d8aec5182dce298f14ba54ca7cf84144ac0c77b8e5d66599e3fe85dcc6f779b",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.46,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.61,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          376,
+          1280,
+          720
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.3359,
+        "margins": [
+          0.1615,
+          0.3672,
+          0.1667,
+          0.2969
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+      "sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.68,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.67,
+        "background_compliant": true,
+        "subject_bbox": [
+          280,
+          264,
+          1256,
+          808
+        ],
+        "subject_width_ratio": 0.6354,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1823,
+          0.2578,
+          0.1823,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+      "sha256": "7eb3e5677ee244c191f3a4a956b6b5c8e64468650845a4b77e0588fb321bafa4",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.38,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.92,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          216,
+          1280,
+          800
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1458,
+          0.2109,
+          0.1667,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.94,
+        "border_p95_delta": 1,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          256,
+          1296,
+          800
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.151,
+          0.25,
+          0.1562,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.28,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.97,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          224,
+          1280,
+          808
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1667,
+          0.2188,
+          0.1667,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+      "sha256": "5ed3e2062dd29c9bd1377dcadf1a370d51960f7284dc4c53e5de1ac088b4ff0e",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.35,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.91,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          360,
+          1304,
+          736
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1615,
+          0.3516,
+          0.151,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+      "sha256": "ce5043381ad6d9cdb7441824f9a0aae1777bedfe4307c5ab6d7aecf76404bab6",
+      "technical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.9,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.45,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          264,
+          1288,
+          776
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.151,
+          0.2578,
+          0.1615,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    }
+  ]
+}

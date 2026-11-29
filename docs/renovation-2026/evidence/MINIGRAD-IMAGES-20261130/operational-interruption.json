@@ -1,0 +1,83 @@
+{
+  "actual_one_successful_call": {
+    "schema": "ROOT_ACTUAL_C_CHILD_TURN_INTERRUPTION_AUDIT_V1",
+    "at_utc": "2026-11-29T21:33:07.439Z",
+    "source": "Actual mcp__codex_app.read_thread response, exact named failed child turn and bounded recent task tail",
+    "thread_id": "01a21910-a6f1-7242-a5c4-8f577c3f5ad6",
+    "thread_status": {
+      "type": "systemError"
+    },
+    "turn": {
+      "id": "01a22904-083d-71e3-aa4d-73703649ff6e",
+      "status": "failed",
+      "error": {
+        "message": "{\"detail\":\"Bad Request\"}",
+        "additionalDetails": null
+      },
+      "startedAt": 1795984459,
+      "completedAt": 1795987510
+    },
+    "exact_GO": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2",
+    "actual_image_generation_items": [
+      {
+        "type": "imageGeneration",
+        "id": "exec-4bf2feb2-7866-4f66-9b58-e54f5291a300",
+        "status": "completed",
+        "revisedPrompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY the external cylindrical bonnet-side fitting: move it from visible nearLEFT to vehicle RIGHT/FAR bonnet flank as in the actual source. Leave the visible LEFT bonnet flank plain with ordinary ventilation; do not mirror the sourceRIGHT fitting. Preserve two axles/large wheels, MAZ525 bonnet/cab/deep angular vertical-rib dump and flat overcabshield. Camera-only reduce whole truck24percent, target width69–71percent.",
+        "savedPath": "<HOME>/.codex/generated_images/01a21910-a6f1-7242-a5c4-8f577c3f5ad6/exec-4bf2feb2-7866-4f66-9b58-e54f5291a300.png"
+      }
+    ],
+    "last_actual_item": {
+      "type": "imageView",
+      "id": "exec-4758958a-581d-4668-87a1-9ddc67b6c248",
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.png"
+    },
+    "subsequent_audit_turn_failed_before_any_items": {
+      "id": "01a22934-667d-7ca2-a670-8d97f364c71d",
+      "items": [],
+      "error": "Bad Request"
+    },
+    "actual_GO_rows_consumed": [
+      0
+    ],
+    "remaining_unconsumed_GO_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "finding": "ONE successful MAZ525v2 image generation then actual native capture and imageView. Producer turn failed before final receipt. Next audit turn failed with zero items; child is errored, no live job. Do not re-call row0. Rows1..6 have no invocation in this exact post-GO actual tail; reassign only these remaining existing grants. No image-generation tool failure/retry occurred.",
+    "raw_private_history_saved": false
+  },
+  "same_unconsumed_grants_reassigned": {
+    "schema": "ROOT_EXISTING_UNCONSUMED_GO_EXECUTOR_ASSIGNMENT_V1",
+    "at_utc": "2026-11-29T21:33:53.920087+00:00",
+    "actual_interrupted_call_audit": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-C-interrupted-road7-actual-call-audit-v1.json",
+      "sha256": "af0a31336011cc0a5e0ced10f786055ab1f60d30101fa26b28dab2224088b198"
+    },
+    "existing_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "already_consumed_indices_do_not_repeat": [
+      0
+    ],
+    "assigned_unconsumed_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "assigned_executor": "/root/bus_recovery",
+    "previous_executor": "/root/site_webp_backup_audit",
+    "new_generation_grants": 0,
+    "automatic_retries_authorized": false,
+    "scope": "Only6 previously unconsumed existing row grants. MAZ525v2 successful bytes/capture retained, ROOT completes missing documentary receipt; never regenerate it. No futurecall from errored original executor."
+  },
+  "note": "One existing successful image result received a missing documentary receipt after child turn interruption. No generation tool retry or published replacement."
+}

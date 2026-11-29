@@ -1,0 +1,3842 @@
+[
+  {
+    "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "locale": "ru",
+    "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+    "gallery": {
+      "label": "Gallery 007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:08:56.727525+00:00",
+      "status": 200,
+      "bytes": 19578,
+      "content_type": "image/webp",
+      "sha256": "ddadbefd2fe6ff61be09a10dba68595bd6dbcbe5ff5a264eaa865508acb29dab",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6d203bf9ca999094b102030f3c153cc0a773a09ade58079ce6f001546c470375"
+    },
+    "detail": {
+      "label": "Detail 007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:08:57.960198+00:00",
+      "status": 200,
+      "bytes": 41332,
+      "content_type": "image/webp",
+      "sha256": "d7b1f882000b740658b951775154fd1ecab8a5578283799301d803bec02f7f37",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "89a82c2cebfcd2d84a7f0a7d907d324ab3c4de7752524d02d6a82dd5bca26712"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "locale": "en",
+    "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+    "gallery": {
+      "label": "Gallery 007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:08:56.837441+00:00",
+      "status": 200,
+      "bytes": 19578,
+      "content_type": "image/webp",
+      "sha256": "ddadbefd2fe6ff61be09a10dba68595bd6dbcbe5ff5a264eaa865508acb29dab",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6d203bf9ca999094b102030f3c153cc0a773a09ade58079ce6f001546c470375"
+    },
+    "detail": {
+      "label": "Detail 007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:08:58.132551+00:00",
+      "status": 200,
+      "bytes": 41332,
+      "content_type": "image/webp",
+      "sha256": "d7b1f882000b740658b951775154fd1ecab8a5578283799301d803bec02f7f37",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "89a82c2cebfcd2d84a7f0a7d907d324ab3c4de7752524d02d6a82dd5bca26712"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+    "locale": "ru",
+    "media_id": "7899cbf1-2a8e-563e-91eb-c58f0fa6b75e",
+    "gallery": {
+      "label": "Gallery 06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:08:58.962303+00:00",
+      "status": 200,
+      "bytes": 22340,
+      "content_type": "image/webp",
+      "sha256": "0d824953b63ffd6b4d13cee5719229bbc6f5805462afd6c3fe0a630d6d447f20",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "625bea70965c2c666e3a96ce7476697832498d112e4d0bf2d183ec814b91bdc9"
+    },
+    "detail": {
+      "label": "Detail 06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:08:59.862637+00:00",
+      "status": 200,
+      "bytes": 45270,
+      "content_type": "image/webp",
+      "sha256": "cd3debd2d1ded4d8aa5689711f5f504f5097a8e94d7181d304a707e7f831e4cf",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7e57d0c99ab88d3fe8756f85cb8b286138b7d50a9d3c9f83af406cfdb3491885"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+    "locale": "en",
+    "media_id": "7899cbf1-2a8e-563e-91eb-c58f0fa6b75e",
+    "gallery": {
+      "label": "Gallery 06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:08:59.076202+00:00",
+      "status": 200,
+      "bytes": 22340,
+      "content_type": "image/webp",
+      "sha256": "0d824953b63ffd6b4d13cee5719229bbc6f5805462afd6c3fe0a630d6d447f20",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "625bea70965c2c666e3a96ce7476697832498d112e4d0bf2d183ec814b91bdc9"
+    },
+    "detail": {
+      "label": "Detail 06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:08:59.968228+00:00",
+      "status": 200,
+      "bytes": 45270,
+      "content_type": "image/webp",
+      "sha256": "cd3debd2d1ded4d8aa5689711f5f504f5097a8e94d7181d304a707e7f831e4cf",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7e57d0c99ab88d3fe8756f85cb8b286138b7d50a9d3c9f83af406cfdb3491885"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "06cab756-64f9-44bd-abe8-0d608e9d431c",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "ru",
+    "media_id": "cf313ad5-d89d-5854-9ca0-2dded9f1ec79",
+    "gallery": {
+      "label": "Gallery 06cab756-64f9-44bd-abe8-0d608e9d431c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:00.909544+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 06cab756-64f9-44bd-abe8-0d608e9d431c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:01.922873+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "06cab756-64f9-44bd-abe8-0d608e9d431c",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "en",
+    "media_id": "cf313ad5-d89d-5854-9ca0-2dded9f1ec79",
+    "gallery": {
+      "label": "Gallery 06cab756-64f9-44bd-abe8-0d608e9d431c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:00.907908+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 06cab756-64f9-44bd-abe8-0d608e9d431c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:01.926032+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+    "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+    "locale": "ru",
+    "media_id": "a41ee5ba-6b39-552a-963f-aa4651a75ddf",
+    "gallery": {
+      "label": "Gallery 0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:02.840249+00:00",
+      "status": 200,
+      "bytes": 25602,
+      "content_type": "image/webp",
+      "sha256": "fd3a60fb67d7f7a85176f78b96675c27614ed70f8549771f3c4c5c99fc22e69a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "5ef57047e83b969ebdad6cfc8283854a69295e9d81b5843c89d81b359850c441"
+    },
+    "detail": {
+      "label": "Detail 0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:03.865895+00:00",
+      "status": 200,
+      "bytes": 52432,
+      "content_type": "image/webp",
+      "sha256": "63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "73112a3bb036bc176c0f7899c6d92911c8b817b24f6a2b04fa1bd4de102526ab"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+    "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+    "locale": "en",
+    "media_id": "a41ee5ba-6b39-552a-963f-aa4651a75ddf",
+    "gallery": {
+      "label": "Gallery 0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:02.841392+00:00",
+      "status": 200,
+      "bytes": 25602,
+      "content_type": "image/webp",
+      "sha256": "fd3a60fb67d7f7a85176f78b96675c27614ed70f8549771f3c4c5c99fc22e69a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "5ef57047e83b969ebdad6cfc8283854a69295e9d81b5843c89d81b359850c441"
+    },
+    "detail": {
+      "label": "Detail 0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:03.772847+00:00",
+      "status": 200,
+      "bytes": 52432,
+      "content_type": "image/webp",
+      "sha256": "63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "73112a3bb036bc176c0f7899c6d92911c8b817b24f6a2b04fa1bd4de102526ab"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "locale": "ru",
+    "media_id": "d93265f3-ea21-5afc-b718-2786d241dd8e",
+    "gallery": {
+      "label": "Gallery 19e0a12a-9378-4760-94a2-5419d0077c03",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:04.646203+00:00",
+      "status": 200,
+      "bytes": 20108,
+      "content_type": "image/webp",
+      "sha256": "211038b232af452d58da1d59cb255c17f9ffe1a6da905646331095908f0e203b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "ef03c6ffe948649ab302a0c78e7353f6a0dcdb6cbd9571cb709bafa2e2e306c9"
+    },
+    "detail": {
+      "label": "Detail 19e0a12a-9378-4760-94a2-5419d0077c03",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:05.604101+00:00",
+      "status": 200,
+      "bytes": 41138,
+      "content_type": "image/webp",
+      "sha256": "369eb14b3f7ea8b59259bce3d60dc4cf11ba46e9291bc4dfe4ca4cf51bd31b83",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "75f1fe404a3fae977b63a702797658cb2aeba8b1819a37915f0ae3a07f2b3469"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "locale": "en",
+    "media_id": "d93265f3-ea21-5afc-b718-2786d241dd8e",
+    "gallery": {
+      "label": "Gallery 19e0a12a-9378-4760-94a2-5419d0077c03",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:04.777429+00:00",
+      "status": 200,
+      "bytes": 20108,
+      "content_type": "image/webp",
+      "sha256": "211038b232af452d58da1d59cb255c17f9ffe1a6da905646331095908f0e203b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "ef03c6ffe948649ab302a0c78e7353f6a0dcdb6cbd9571cb709bafa2e2e306c9"
+    },
+    "detail": {
+      "label": "Detail 19e0a12a-9378-4760-94a2-5419d0077c03",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:05.597327+00:00",
+      "status": 200,
+      "bytes": 41138,
+      "content_type": "image/webp",
+      "sha256": "369eb14b3f7ea8b59259bce3d60dc4cf11ba46e9291bc4dfe4ca4cf51bd31b83",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "75f1fe404a3fae977b63a702797658cb2aeba8b1819a37915f0ae3a07f2b3469"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "locale": "ru",
+    "media_id": "83d9cfe3-fa08-597b-981f-4350fe01b254",
+    "gallery": {
+      "label": "Gallery 1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:06.566993+00:00",
+      "status": 200,
+      "bytes": 28210,
+      "content_type": "image/webp",
+      "sha256": "6b257b42ca0984c71aaf43bdf84385dba8ca30d0dd87e8eec24abe88b8748bd6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "2476f5ce2859557b3c0859e19daeae0dae210c6a07bfadf4c5b47a5b62c15cb3"
+    },
+    "detail": {
+      "label": "Detail 1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:07.682254+00:00",
+      "status": 200,
+      "bytes": 57508,
+      "content_type": "image/webp",
+      "sha256": "ac9e4a0f9cead732dc577b2737b045200758478c2f77c39443557904a9d34cde",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "71b6cba8b297747dff66080440dae617616cd9a58c37fdbe9ded94e03fff0ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "locale": "en",
+    "media_id": "83d9cfe3-fa08-597b-981f-4350fe01b254",
+    "gallery": {
+      "label": "Gallery 1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:06.566892+00:00",
+      "status": 200,
+      "bytes": 28210,
+      "content_type": "image/webp",
+      "sha256": "6b257b42ca0984c71aaf43bdf84385dba8ca30d0dd87e8eec24abe88b8748bd6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "2476f5ce2859557b3c0859e19daeae0dae210c6a07bfadf4c5b47a5b62c15cb3"
+    },
+    "detail": {
+      "label": "Detail 1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:07.684663+00:00",
+      "status": 200,
+      "bytes": 57508,
+      "content_type": "image/webp",
+      "sha256": "ac9e4a0f9cead732dc577b2737b045200758478c2f77c39443557904a9d34cde",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "71b6cba8b297747dff66080440dae617616cd9a58c37fdbe9ded94e03fff0ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "206d2e64-76d0-4dce-9573-6606ea308431",
+    "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+    "locale": "ru",
+    "media_id": "5a0f1763-1dde-5881-a14c-ee3878ad0546",
+    "gallery": {
+      "label": "Gallery 206d2e64-76d0-4dce-9573-6606ea308431",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:08.658316+00:00",
+      "status": 200,
+      "bytes": 35302,
+      "content_type": "image/webp",
+      "sha256": "ffa86c9432e9c5274e973bbf2d77566c0bf7d8aa9094aeec03d362739ddc1042",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6eabaf489eae4787c432cc2f2e9c10228d69d8c9dac47c3b545854fb2a506f6d"
+    },
+    "detail": {
+      "label": "Detail 206d2e64-76d0-4dce-9573-6606ea308431",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:09.608105+00:00",
+      "status": 200,
+      "bytes": 70912,
+      "content_type": "image/webp",
+      "sha256": "219ce7b888e58bf6300efdf991b3ecfd4db1d2308e772f4ee76e89bf7ec76fea",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "443093d4f95c45383068d74a60192ea721dab8ebfa3bed3baa98e2f1e5819533"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "206d2e64-76d0-4dce-9573-6606ea308431",
+    "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+    "locale": "en",
+    "media_id": "5a0f1763-1dde-5881-a14c-ee3878ad0546",
+    "gallery": {
+      "label": "Gallery 206d2e64-76d0-4dce-9573-6606ea308431",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:08.601212+00:00",
+      "status": 200,
+      "bytes": 35302,
+      "content_type": "image/webp",
+      "sha256": "ffa86c9432e9c5274e973bbf2d77566c0bf7d8aa9094aeec03d362739ddc1042",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6eabaf489eae4787c432cc2f2e9c10228d69d8c9dac47c3b545854fb2a506f6d"
+    },
+    "detail": {
+      "label": "Detail 206d2e64-76d0-4dce-9573-6606ea308431",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:09.605976+00:00",
+      "status": 200,
+      "bytes": 70912,
+      "content_type": "image/webp",
+      "sha256": "219ce7b888e58bf6300efdf991b3ecfd4db1d2308e772f4ee76e89bf7ec76fea",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "443093d4f95c45383068d74a60192ea721dab8ebfa3bed3baa98e2f1e5819533"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+    "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+    "locale": "ru",
+    "media_id": "b8d1caf3-0e9c-510b-979f-5b7aa394b903",
+    "gallery": {
+      "label": "Gallery 2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:10.461584+00:00",
+      "status": 200,
+      "bytes": 37498,
+      "content_type": "image/webp",
+      "sha256": "e36139f24f2d7577d7c5aec6c252ef52b1789916ca4a6b4f29eb6b413bfc509f",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9997ce1976291f2507a96a2d8da9e3d8de005161e5da64b622792e3e0f33a8f2"
+    },
+    "detail": {
+      "label": "Detail 2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:11.732647+00:00",
+      "status": 200,
+      "bytes": 78530,
+      "content_type": "image/webp",
+      "sha256": "ecef6a7405cd5f0c42702abe2d6086aebeb09674adaefcb748af1566bf90b71c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1baa908a8b5a4ab06f2d43a9268ccc2ca6df6925190b61e72e9d4948f5ea4310"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+    "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+    "locale": "en",
+    "media_id": "b8d1caf3-0e9c-510b-979f-5b7aa394b903",
+    "gallery": {
+      "label": "Gallery 2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:10.711635+00:00",
+      "status": 200,
+      "bytes": 37498,
+      "content_type": "image/webp",
+      "sha256": "e36139f24f2d7577d7c5aec6c252ef52b1789916ca4a6b4f29eb6b413bfc509f",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9997ce1976291f2507a96a2d8da9e3d8de005161e5da64b622792e3e0f33a8f2"
+    },
+    "detail": {
+      "label": "Detail 2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:12.067406+00:00",
+      "status": 200,
+      "bytes": 78530,
+      "content_type": "image/webp",
+      "sha256": "ecef6a7405cd5f0c42702abe2d6086aebeb09674adaefcb748af1566bf90b71c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1baa908a8b5a4ab06f2d43a9268ccc2ca6df6925190b61e72e9d4948f5ea4310"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "23187e39-8d74-4648-a442-dab9b815366b",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "ru",
+    "media_id": "cc8ccad4-bbdf-5187-ac0e-c38ccd69ed36",
+    "gallery": {
+      "label": "Gallery 23187e39-8d74-4648-a442-dab9b815366b",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:12.804712+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 23187e39-8d74-4648-a442-dab9b815366b",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:13.645180+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "23187e39-8d74-4648-a442-dab9b815366b",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "en",
+    "media_id": "cc8ccad4-bbdf-5187-ac0e-c38ccd69ed36",
+    "gallery": {
+      "label": "Gallery 23187e39-8d74-4648-a442-dab9b815366b",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:13.080496+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 23187e39-8d74-4648-a442-dab9b815366b",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:13.927048+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "locale": "ru",
+    "media_id": "c72b2caf-1ab5-5127-a4a3-22875b53e22f",
+    "gallery": {
+      "label": "Gallery 30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:14.414595+00:00",
+      "status": 200,
+      "bytes": 28960,
+      "content_type": "image/webp",
+      "sha256": "015961e1c0a3f805a0fa349afeacf8ece592c72198cc5eb67f9b834b762e365e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "da70c3f0b85b020e631874f9ba1f10d3ff492a7c869164fb9a0cf0fe5894e96a"
+    },
+    "detail": {
+      "label": "Detail 30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:15.316043+00:00",
+      "status": 200,
+      "bytes": 58698,
+      "content_type": "image/webp",
+      "sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7de67555ba394be59b6edf6c3ce72503f71769406a688e0d47f8ff79be341ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "locale": "en",
+    "media_id": "c72b2caf-1ab5-5127-a4a3-22875b53e22f",
+    "gallery": {
+      "label": "Gallery 30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:14.636420+00:00",
+      "status": 200,
+      "bytes": 28960,
+      "content_type": "image/webp",
+      "sha256": "015961e1c0a3f805a0fa349afeacf8ece592c72198cc5eb67f9b834b762e365e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "da70c3f0b85b020e631874f9ba1f10d3ff492a7c869164fb9a0cf0fe5894e96a"
+    },
+    "detail": {
+      "label": "Detail 30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:15.517304+00:00",
+      "status": 200,
+      "bytes": 58698,
+      "content_type": "image/webp",
+      "sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7de67555ba394be59b6edf6c3ce72503f71769406a688e0d47f8ff79be341ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+    "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+    "locale": "ru",
+    "media_id": "3650be24-e48b-5b43-b7ed-e15a78a84bfc",
+    "gallery": {
+      "label": "Gallery 31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:16.117772+00:00",
+      "status": 200,
+      "bytes": 28634,
+      "content_type": "image/webp",
+      "sha256": "65b4babb6d2115ebada38ff9505675ded8530b42db638953b789a2a0ecb2e4fe",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7300d1ddfce83f9ca8aa33ab55c39dc4fa3261967d9dd7231426d375314ca85c"
+    },
+    "detail": {
+      "label": "Detail 31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:16.894992+00:00",
+      "status": 200,
+      "bytes": 57888,
+      "content_type": "image/webp",
+      "sha256": "8244437858b1f08843b964dc3109e52b50c279d03530f6d2f6d5e3acfbefccc4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "f3a7bea307335849c1589b0c77f16b95c0522d217fbd1031691429573c4605c0"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+    "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+    "locale": "en",
+    "media_id": "3650be24-e48b-5b43-b7ed-e15a78a84bfc",
+    "gallery": {
+      "label": "Gallery 31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:16.274604+00:00",
+      "status": 200,
+      "bytes": 28634,
+      "content_type": "image/webp",
+      "sha256": "65b4babb6d2115ebada38ff9505675ded8530b42db638953b789a2a0ecb2e4fe",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7300d1ddfce83f9ca8aa33ab55c39dc4fa3261967d9dd7231426d375314ca85c"
+    },
+    "detail": {
+      "label": "Detail 31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:17.040365+00:00",
+      "status": 200,
+      "bytes": 57888,
+      "content_type": "image/webp",
+      "sha256": "8244437858b1f08843b964dc3109e52b50c279d03530f6d2f6d5e3acfbefccc4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "f3a7bea307335849c1589b0c77f16b95c0522d217fbd1031691429573c4605c0"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3240647e-c820-4399-9e0b-57064a6c5e74",
+    "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+    "locale": "ru",
+    "media_id": "fec43afa-4433-5f75-9d2d-4369921e0a91",
+    "gallery": {
+      "label": "Gallery 3240647e-c820-4399-9e0b-57064a6c5e74",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:17.662862+00:00",
+      "status": 200,
+      "bytes": 33336,
+      "content_type": "image/webp",
+      "sha256": "505917e6d1786827da901b5bd4a5d12e9e7494ef042705d4f635495eee036d37",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "09e384de846a2051d9b8044d0d3d8021a008b03ad8f20653822ae142002c091a"
+    },
+    "detail": {
+      "label": "Detail 3240647e-c820-4399-9e0b-57064a6c5e74",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:18.496546+00:00",
+      "status": 200,
+      "bytes": 70366,
+      "content_type": "image/webp",
+      "sha256": "f18d1b3e50aeff9deb0686a890f4847a33f285fdc45259134584d5e3f713f6f4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "90c7a0490664a4e27169040b36ad2b3018ba32e31099a047122c503cb580479c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3240647e-c820-4399-9e0b-57064a6c5e74",
+    "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+    "locale": "en",
+    "media_id": "fec43afa-4433-5f75-9d2d-4369921e0a91",
+    "gallery": {
+      "label": "Gallery 3240647e-c820-4399-9e0b-57064a6c5e74",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:17.823636+00:00",
+      "status": 200,
+      "bytes": 33336,
+      "content_type": "image/webp",
+      "sha256": "505917e6d1786827da901b5bd4a5d12e9e7494ef042705d4f635495eee036d37",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "09e384de846a2051d9b8044d0d3d8021a008b03ad8f20653822ae142002c091a"
+    },
+    "detail": {
+      "label": "Detail 3240647e-c820-4399-9e0b-57064a6c5e74",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:18.663075+00:00",
+      "status": 200,
+      "bytes": 70366,
+      "content_type": "image/webp",
+      "sha256": "f18d1b3e50aeff9deb0686a890f4847a33f285fdc45259134584d5e3f713f6f4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "90c7a0490664a4e27169040b36ad2b3018ba32e31099a047122c503cb580479c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "342af8e7-9909-45fd-988f-050707b9326e",
+    "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+    "locale": "ru",
+    "media_id": "64b8ae7c-991d-539c-a577-ea9ddb5f5641",
+    "gallery": {
+      "label": "Gallery 342af8e7-9909-45fd-988f-050707b9326e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:19.305514+00:00",
+      "status": 200,
+      "bytes": 33040,
+      "content_type": "image/webp",
+      "sha256": "2acc2099b732c0cd45f6c4c45881aadbab77a0dfb56747e5456baeecf826bd89",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "e414c9785fe49c1b825cd18fcbbb66648626312e16a04caba9756f55dfc4edc7"
+    },
+    "detail": {
+      "label": "Detail 342af8e7-9909-45fd-988f-050707b9326e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:20.183655+00:00",
+      "status": 200,
+      "bytes": 66882,
+      "content_type": "image/webp",
+      "sha256": "97b6ae991989e04e036bd234e30e42fd31418ebd36ae621bd78256158ee321f6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6f245fa2757591031ead20567fe6aa7872c18db946d6fb30a071e5c2d6269b19"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "342af8e7-9909-45fd-988f-050707b9326e",
+    "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+    "locale": "en",
+    "media_id": "64b8ae7c-991d-539c-a577-ea9ddb5f5641",
+    "gallery": {
+      "label": "Gallery 342af8e7-9909-45fd-988f-050707b9326e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:19.426168+00:00",
+      "status": 200,
+      "bytes": 33040,
+      "content_type": "image/webp",
+      "sha256": "2acc2099b732c0cd45f6c4c45881aadbab77a0dfb56747e5456baeecf826bd89",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "e414c9785fe49c1b825cd18fcbbb66648626312e16a04caba9756f55dfc4edc7"
+    },
+    "detail": {
+      "label": "Detail 342af8e7-9909-45fd-988f-050707b9326e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:20.301794+00:00",
+      "status": 200,
+      "bytes": 66882,
+      "content_type": "image/webp",
+      "sha256": "97b6ae991989e04e036bd234e30e42fd31418ebd36ae621bd78256158ee321f6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6f245fa2757591031ead20567fe6aa7872c18db946d6fb30a071e5c2d6269b19"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "ru",
+    "media_id": "47b3d392-f8c0-5ba3-bf0d-3b84abb1c855",
+    "gallery": {
+      "label": "Gallery 3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:20.971368+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:21.947165+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "en",
+    "media_id": "47b3d392-f8c0-5ba3-bf0d-3b84abb1c855",
+    "gallery": {
+      "label": "Gallery 3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:21.259363+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:22.169723+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+    "group_id": "MINIGRAD-IMG-T170G-BLADE",
+    "locale": "ru",
+    "media_id": "e9f473e0-84a6-5fab-9c90-36d574c8ea83",
+    "gallery": {
+      "label": "Gallery 3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:22.806246+00:00",
+      "status": 200,
+      "bytes": 28268,
+      "content_type": "image/webp",
+      "sha256": "e0759aade775f711e755398c580de563398a9e8229b755331388c772108fd12c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "f20eb99c68633136ca44f8a8ab2958342b5ef0faaed6043abbf74f4dd6316a7d"
+    },
+    "detail": {
+      "label": "Detail 3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:23.688673+00:00",
+      "status": 200,
+      "bytes": 56200,
+      "content_type": "image/webp",
+      "sha256": "fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "42ba6ebf0314ba667b54060e4fc9ea4806bd0eeec82124d55fc6e63c27d3a181"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+    "group_id": "MINIGRAD-IMG-T170G-BLADE",
+    "locale": "en",
+    "media_id": "e9f473e0-84a6-5fab-9c90-36d574c8ea83",
+    "gallery": {
+      "label": "Gallery 3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:23.166690+00:00",
+      "status": 200,
+      "bytes": 28268,
+      "content_type": "image/webp",
+      "sha256": "e0759aade775f711e755398c580de563398a9e8229b755331388c772108fd12c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "f20eb99c68633136ca44f8a8ab2958342b5ef0faaed6043abbf74f4dd6316a7d"
+    },
+    "detail": {
+      "label": "Detail 3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:23.973655+00:00",
+      "status": 200,
+      "bytes": 56200,
+      "content_type": "image/webp",
+      "sha256": "fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "42ba6ebf0314ba667b54060e4fc9ea4806bd0eeec82124d55fc6e63c27d3a181"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "ru",
+    "media_id": "90758e50-4233-5217-a07b-6476b86119f9",
+    "gallery": {
+      "label": "Gallery 4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:24.577329+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:25.690647+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "locale": "en",
+    "media_id": "90758e50-4233-5217-a07b-6476b86119f9",
+    "gallery": {
+      "label": "Gallery 4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:24.816618+00:00",
+      "status": 200,
+      "bytes": 31828,
+      "content_type": "image/webp",
+      "sha256": "d93c9f3f649873297a3410440a87c9620c3fc516544a0bfd52679b5aea358aa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "47fa2ea5b7430803f8800119b2d35d224363562b3cca4306a901ffeb4b41549d"
+    },
+    "detail": {
+      "label": "Detail 4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:25.954187+00:00",
+      "status": 200,
+      "bytes": 64268,
+      "content_type": "image/webp",
+      "sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "65c7b5bc08d7eb199478e1416429ec346aaf5ae4b9de7db031c4c55d6e636f61"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+    "locale": "ru",
+    "media_id": "9e0f0358-b886-5a04-bdf8-223eb871d6ea",
+    "gallery": {
+      "label": "Gallery 55016575-90db-4621-9d3a-e818b60ff1d0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:26.547893+00:00",
+      "status": 200,
+      "bytes": 23930,
+      "content_type": "image/webp",
+      "sha256": "fbc9139af174dc4b86a012ef83c62b10543ba32bfbd0fb77f4972cb7e86ebc9c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "4d96f57cb229021b3363317537bcb5b96c5add45833bfe30fa49ee1914f39a7a"
+    },
+    "detail": {
+      "label": "Detail 55016575-90db-4621-9d3a-e818b60ff1d0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:27.260854+00:00",
+      "status": 200,
+      "bytes": 48312,
+      "content_type": "image/webp",
+      "sha256": "9fa08baa487031687d3a95491391f4e328ea99dc348d26e03dc389dd514669f7",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "e85288c16b5ae6e74ae0046283e6bb78835278b09f1f4ed9e755a151c5ab63f1"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+    "locale": "en",
+    "media_id": "9e0f0358-b886-5a04-bdf8-223eb871d6ea",
+    "gallery": {
+      "label": "Gallery 55016575-90db-4621-9d3a-e818b60ff1d0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:26.696127+00:00",
+      "status": 200,
+      "bytes": 23930,
+      "content_type": "image/webp",
+      "sha256": "fbc9139af174dc4b86a012ef83c62b10543ba32bfbd0fb77f4972cb7e86ebc9c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "4d96f57cb229021b3363317537bcb5b96c5add45833bfe30fa49ee1914f39a7a"
+    },
+    "detail": {
+      "label": "Detail 55016575-90db-4621-9d3a-e818b60ff1d0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:27.437779+00:00",
+      "status": 200,
+      "bytes": 48312,
+      "content_type": "image/webp",
+      "sha256": "9fa08baa487031687d3a95491391f4e328ea99dc348d26e03dc389dd514669f7",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "e85288c16b5ae6e74ae0046283e6bb78835278b09f1f4ed9e755a151c5ab63f1"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "locale": "ru",
+    "media_id": "10250849-0f5e-5acf-bafe-d8c6ba128f87",
+    "gallery": {
+      "label": "Gallery 6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:28.023397+00:00",
+      "status": 200,
+      "bytes": 19932,
+      "content_type": "image/webp",
+      "sha256": "b443b2d149d504178e794c103dce50c65b8b8b7f88e9acbb0cf14859cf7b029d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "8395cfeb3d4d9b853090c91b83772548dbf754511142d7a48ed28bf6f8397323"
+    },
+    "detail": {
+      "label": "Detail 6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:28.808802+00:00",
+      "status": 200,
+      "bytes": 41112,
+      "content_type": "image/webp",
+      "sha256": "67c92bdab6844da9ae957d6dda49cd7cd62caced632aa105c08eece729a1d165",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "8d9b4b932b8979b73830dce1675b0c0d29c2a67dc99ab58f6aac38993961fa40"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "locale": "en",
+    "media_id": "10250849-0f5e-5acf-bafe-d8c6ba128f87",
+    "gallery": {
+      "label": "Gallery 6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:28.219395+00:00",
+      "status": 200,
+      "bytes": 19932,
+      "content_type": "image/webp",
+      "sha256": "b443b2d149d504178e794c103dce50c65b8b8b7f88e9acbb0cf14859cf7b029d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "8395cfeb3d4d9b853090c91b83772548dbf754511142d7a48ed28bf6f8397323"
+    },
+    "detail": {
+      "label": "Detail 6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:28.917404+00:00",
+      "status": 200,
+      "bytes": 41112,
+      "content_type": "image/webp",
+      "sha256": "67c92bdab6844da9ae957d6dda49cd7cd62caced632aa105c08eece729a1d165",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "8d9b4b932b8979b73830dce1675b0c0d29c2a67dc99ab58f6aac38993961fa40"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "locale": "ru",
+    "media_id": "a1f7de98-789a-5aa6-90be-2c61f58db4ee",
+    "gallery": {
+      "label": "Gallery 6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:29.792169+00:00",
+      "status": 200,
+      "bytes": 23584,
+      "content_type": "image/webp",
+      "sha256": "d6e7d27742f01fefc81c74bc31f0684816ef909eea05319ac52456ee4910aeb4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "752b7e11d77d9c15ca17df9c403ca88679777962ef2782c6f18203b6dca64036"
+    },
+    "detail": {
+      "label": "Detail 6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:30.689658+00:00",
+      "status": 200,
+      "bytes": 48228,
+      "content_type": "image/webp",
+      "sha256": "d536e98de4b950b2f19d2872451d328bccc500f83921c5261da6466ef72567da",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "a168a2cf1a0d917d2faeea0da58e3e63b8a8fab260b200b5602020d9f5dc528d"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "locale": "en",
+    "media_id": "a1f7de98-789a-5aa6-90be-2c61f58db4ee",
+    "gallery": {
+      "label": "Gallery 6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:29.785629+00:00",
+      "status": 200,
+      "bytes": 23584,
+      "content_type": "image/webp",
+      "sha256": "d6e7d27742f01fefc81c74bc31f0684816ef909eea05319ac52456ee4910aeb4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "752b7e11d77d9c15ca17df9c403ca88679777962ef2782c6f18203b6dca64036"
+    },
+    "detail": {
+      "label": "Detail 6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:30.687864+00:00",
+      "status": 200,
+      "bytes": 48228,
+      "content_type": "image/webp",
+      "sha256": "d536e98de4b950b2f19d2872451d328bccc500f83921c5261da6466ef72567da",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "a168a2cf1a0d917d2faeea0da58e3e63b8a8fab260b200b5602020d9f5dc528d"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "7cd31e73-4511-447b-83f5-aa0268fb8713",
+    "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+    "locale": "ru",
+    "media_id": "d758cfe7-cb67-5cf3-958b-11a611c90d19",
+    "gallery": {
+      "label": "Gallery 7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:31.634791+00:00",
+      "status": 200,
+      "bytes": 32798,
+      "content_type": "image/webp",
+      "sha256": "e6faaeded28188fc4504ea68208f1260cd89bcf3b873a6035c1b1073feafeaf4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "25f0cff5a1c29cf680e6f566700825860b516e84e4a7d394718e1594485f642c"
+    },
+    "detail": {
+      "label": "Detail 7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:32.646319+00:00",
+      "status": 200,
+      "bytes": 65718,
+      "content_type": "image/webp",
+      "sha256": "f98321d826ab0f514b17cbd36dd28c816485d93a4ec7128f752761e4521e77f9",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c310925acc8de1a350e3509d2afd62cbae310e45530235e4a4ade9c46e20ad3b"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "7cd31e73-4511-447b-83f5-aa0268fb8713",
+    "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+    "locale": "en",
+    "media_id": "d758cfe7-cb67-5cf3-958b-11a611c90d19",
+    "gallery": {
+      "label": "Gallery 7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:31.669018+00:00",
+      "status": 200,
+      "bytes": 32798,
+      "content_type": "image/webp",
+      "sha256": "e6faaeded28188fc4504ea68208f1260cd89bcf3b873a6035c1b1073feafeaf4",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "25f0cff5a1c29cf680e6f566700825860b516e84e4a7d394718e1594485f642c"
+    },
+    "detail": {
+      "label": "Detail 7cd31e73-4511-447b-83f5-aa0268fb8713",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:32.648509+00:00",
+      "status": 200,
+      "bytes": 65718,
+      "content_type": "image/webp",
+      "sha256": "f98321d826ab0f514b17cbd36dd28c816485d93a4ec7128f752761e4521e77f9",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c310925acc8de1a350e3509d2afd62cbae310e45530235e4a4ade9c46e20ad3b"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "8438d184-a46e-409f-8724-6f3117821c73",
+    "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+    "locale": "ru",
+    "media_id": "41dc7d86-cf5e-57d9-b65c-ff1d95a26e1c",
+    "gallery": {
+      "label": "Gallery 8438d184-a46e-409f-8724-6f3117821c73",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:33.672971+00:00",
+      "status": 200,
+      "bytes": 32712,
+      "content_type": "image/webp",
+      "sha256": "8766878f7877a5c339bdd90ce40681b2192d875a9d9c1b23665f310b7ebda1f3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "066798c5b779d945823e2ddc43db5b4ee7646eabafc8b368cd48dd480321e90d"
+    },
+    "detail": {
+      "label": "Detail 8438d184-a46e-409f-8724-6f3117821c73",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:34.572957+00:00",
+      "status": 200,
+      "bytes": 64710,
+      "content_type": "image/webp",
+      "sha256": "01489032f52a4f63abe690fc656956b6f131edaca07bd53cc4e95a49880a7fa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "99aa8ef8e09f2c82fbd59ef40c77e4ec6050d066cad4945d0410b44246600bd3"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "8438d184-a46e-409f-8724-6f3117821c73",
+    "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+    "locale": "en",
+    "media_id": "41dc7d86-cf5e-57d9-b65c-ff1d95a26e1c",
+    "gallery": {
+      "label": "Gallery 8438d184-a46e-409f-8724-6f3117821c73",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:33.731119+00:00",
+      "status": 200,
+      "bytes": 32712,
+      "content_type": "image/webp",
+      "sha256": "8766878f7877a5c339bdd90ce40681b2192d875a9d9c1b23665f310b7ebda1f3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "066798c5b779d945823e2ddc43db5b4ee7646eabafc8b368cd48dd480321e90d"
+    },
+    "detail": {
+      "label": "Detail 8438d184-a46e-409f-8724-6f3117821c73",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:34.599110+00:00",
+      "status": 200,
+      "bytes": 64710,
+      "content_type": "image/webp",
+      "sha256": "01489032f52a4f63abe690fc656956b6f131edaca07bd53cc4e95a49880a7fa3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "99aa8ef8e09f2c82fbd59ef40c77e4ec6050d066cad4945d0410b44246600bd3"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "locale": "ru",
+    "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+    "gallery": {
+      "label": "Gallery 88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:35.534526+00:00",
+      "status": 200,
+      "bytes": 23180,
+      "content_type": "image/webp",
+      "sha256": "35e00667ecf8db77a725bc242512859d44aa03cf80200b35481b8abbe6fdc23d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "dd153866588d422c7a58f14712bbee9061acb2aba942ee720a2bdea67e2eb37a"
+    },
+    "detail": {
+      "label": "Detail 88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:36.458299+00:00",
+      "status": 200,
+      "bytes": 47062,
+      "content_type": "image/webp",
+      "sha256": "cb40b0fc79771fd095082ae3ec564eca96edded52ae29baec60d64bd74cd6390",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9356817e3da55bf5b6a13967ce87971bc3181ff1be6381d4890a5b1835b6f174"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "locale": "en",
+    "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+    "gallery": {
+      "label": "Gallery 88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:35.534746+00:00",
+      "status": 200,
+      "bytes": 23180,
+      "content_type": "image/webp",
+      "sha256": "35e00667ecf8db77a725bc242512859d44aa03cf80200b35481b8abbe6fdc23d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "dd153866588d422c7a58f14712bbee9061acb2aba942ee720a2bdea67e2eb37a"
+    },
+    "detail": {
+      "label": "Detail 88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:36.380112+00:00",
+      "status": 200,
+      "bytes": 47062,
+      "content_type": "image/webp",
+      "sha256": "cb40b0fc79771fd095082ae3ec564eca96edded52ae29baec60d64bd74cd6390",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9356817e3da55bf5b6a13967ce87971bc3181ff1be6381d4890a5b1835b6f174"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "locale": "ru",
+    "media_id": "1f388b40-a1be-56bc-ab06-db6d63226c0c",
+    "gallery": {
+      "label": "Gallery 94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:37.196694+00:00",
+      "status": 200,
+      "bytes": 28340,
+      "content_type": "image/webp",
+      "sha256": "73099e129e49514b9eb9d28733693b9114e5b8c4edfbbc6a54a32c109b9789a8",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "ec1c187378aff44fd091f710987ecf0e02e0e1bbc16251d2953d02ae0f98b672"
+    },
+    "detail": {
+      "label": "Detail 94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:38.181771+00:00",
+      "status": 200,
+      "bytes": 57212,
+      "content_type": "image/webp",
+      "sha256": "fdfda8c4aecc8ddea8a3ca43ebda47b97d80bf7e75399cf396548c3f2f31c58a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "454a5059ab6c3197062811e6471d8173b6313361182fc109d8dd9ea7fbecc538"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "locale": "en",
+    "media_id": "1f388b40-a1be-56bc-ab06-db6d63226c0c",
+    "gallery": {
+      "label": "Gallery 94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:37.229384+00:00",
+      "status": 200,
+      "bytes": 28340,
+      "content_type": "image/webp",
+      "sha256": "73099e129e49514b9eb9d28733693b9114e5b8c4edfbbc6a54a32c109b9789a8",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "ec1c187378aff44fd091f710987ecf0e02e0e1bbc16251d2953d02ae0f98b672"
+    },
+    "detail": {
+      "label": "Detail 94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:38.185258+00:00",
+      "status": 200,
+      "bytes": 57212,
+      "content_type": "image/webp",
+      "sha256": "fdfda8c4aecc8ddea8a3ca43ebda47b97d80bf7e75399cf396548c3f2f31c58a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "454a5059ab6c3197062811e6471d8173b6313361182fc109d8dd9ea7fbecc538"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+    "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+    "locale": "ru",
+    "media_id": "045007c6-ee63-54e1-8b2a-e9a72491b877",
+    "gallery": {
+      "label": "Gallery 959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:39.149128+00:00",
+      "status": 200,
+      "bytes": 21868,
+      "content_type": "image/webp",
+      "sha256": "95fb7c461ccf9b5ba04cbc04317854f574f62a7a39e52f4d9b1c0f3fc1485dcc",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "cf0d7df25a52b61fbce69a713199f7666a116cc74d9c2697718348b204e023b0"
+    },
+    "detail": {
+      "label": "Detail 959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:39.897274+00:00",
+      "status": 200,
+      "bytes": 44150,
+      "content_type": "image/webp",
+      "sha256": "2890f06830fdc05ce4dffc3d2a30517518d16ac5519917a7cfc225bdf2676f80",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9fc7b79231e87dd79a13b7086e73911c4d098b2a6d623b593b86dc266d02718e"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+    "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+    "locale": "en",
+    "media_id": "045007c6-ee63-54e1-8b2a-e9a72491b877",
+    "gallery": {
+      "label": "Gallery 959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:39.181035+00:00",
+      "status": 200,
+      "bytes": 21868,
+      "content_type": "image/webp",
+      "sha256": "95fb7c461ccf9b5ba04cbc04317854f574f62a7a39e52f4d9b1c0f3fc1485dcc",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "cf0d7df25a52b61fbce69a713199f7666a116cc74d9c2697718348b204e023b0"
+    },
+    "detail": {
+      "label": "Detail 959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:39.944180+00:00",
+      "status": 200,
+      "bytes": 44150,
+      "content_type": "image/webp",
+      "sha256": "2890f06830fdc05ce4dffc3d2a30517518d16ac5519917a7cfc225bdf2676f80",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9fc7b79231e87dd79a13b7086e73911c4d098b2a6d623b593b86dc266d02718e"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "9d100b54-f911-4b3d-8fe1-925b307fc47e",
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "locale": "ru",
+    "media_id": "116e7204-8252-597d-aeff-cdca77b7095e",
+    "gallery": {
+      "label": "Gallery 9d100b54-f911-4b3d-8fe1-925b307fc47e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:41.017673+00:00",
+      "status": 200,
+      "bytes": 34168,
+      "content_type": "image/webp",
+      "sha256": "c3b54fc6152feb7fc101cce78c659aeefd6b5eca7da99b6090bb4ad25f770c1b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86dda4324478f5efa1c3577ae0de9c088440a1a6c46b98dedd96dc73e145203b"
+    },
+    "detail": {
+      "label": "Detail 9d100b54-f911-4b3d-8fe1-925b307fc47e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:41.787697+00:00",
+      "status": 200,
+      "bytes": 67632,
+      "content_type": "image/webp",
+      "sha256": "22f1eb18b504dae856ee0176bb201663914f7dc415e5864d8fc17405eb05567e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c14d1f925fdd62fc73187c3dbca58032fdfe23b43c9a64615923977b7d5e2cc6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "9d100b54-f911-4b3d-8fe1-925b307fc47e",
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "locale": "en",
+    "media_id": "116e7204-8252-597d-aeff-cdca77b7095e",
+    "gallery": {
+      "label": "Gallery 9d100b54-f911-4b3d-8fe1-925b307fc47e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:40.827454+00:00",
+      "status": 200,
+      "bytes": 34168,
+      "content_type": "image/webp",
+      "sha256": "c3b54fc6152feb7fc101cce78c659aeefd6b5eca7da99b6090bb4ad25f770c1b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86dda4324478f5efa1c3577ae0de9c088440a1a6c46b98dedd96dc73e145203b"
+    },
+    "detail": {
+      "label": "Detail 9d100b54-f911-4b3d-8fe1-925b307fc47e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:41.769158+00:00",
+      "status": 200,
+      "bytes": 67632,
+      "content_type": "image/webp",
+      "sha256": "22f1eb18b504dae856ee0176bb201663914f7dc415e5864d8fc17405eb05567e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c14d1f925fdd62fc73187c3dbca58032fdfe23b43c9a64615923977b7d5e2cc6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "locale": "ru",
+    "media_id": "8c9ffe8c-e27c-55d4-9078-5968fa1e2784",
+    "gallery": {
+      "label": "Gallery 9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:42.735568+00:00",
+      "status": 200,
+      "bytes": 22542,
+      "content_type": "image/webp",
+      "sha256": "0525318be65603965a9cd230911f5a764808ac8757fc8534c995a20b4429f5d3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "eaa7507471e05152debe082e9c95f59fbcf2d419fa329128879b696d28914c93"
+    },
+    "detail": {
+      "label": "Detail 9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:43.651505+00:00",
+      "status": 200,
+      "bytes": 46326,
+      "content_type": "image/webp",
+      "sha256": "11d672b962020d2b17829d6185c89a88ca36c63319ed98e714ebb6eb70a72308",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "521c85a55497f45736fbaddfe5075d11102d0d9af99450c94dd116aeef5f80e9"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "locale": "en",
+    "media_id": "8c9ffe8c-e27c-55d4-9078-5968fa1e2784",
+    "gallery": {
+      "label": "Gallery 9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:42.735671+00:00",
+      "status": 200,
+      "bytes": 22542,
+      "content_type": "image/webp",
+      "sha256": "0525318be65603965a9cd230911f5a764808ac8757fc8534c995a20b4429f5d3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "eaa7507471e05152debe082e9c95f59fbcf2d419fa329128879b696d28914c93"
+    },
+    "detail": {
+      "label": "Detail 9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:43.661233+00:00",
+      "status": 200,
+      "bytes": 46326,
+      "content_type": "image/webp",
+      "sha256": "11d672b962020d2b17829d6185c89a88ca36c63319ed98e714ebb6eb70a72308",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "521c85a55497f45736fbaddfe5075d11102d0d9af99450c94dd116aeef5f80e9"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+    "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+    "locale": "ru",
+    "media_id": "c154770b-30f3-5f53-8f62-8fe423b31b65",
+    "gallery": {
+      "label": "Gallery ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:44.617602+00:00",
+      "status": 200,
+      "bytes": 36356,
+      "content_type": "image/webp",
+      "sha256": "d01b3133d44cdab143a2d66f81efcfe12304a180fd45b194e18721d20e5826cb",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "2195418a0abae94a47849e6e7c6dbd6fd6327d873078d7b60e4623a8000ec28d"
+    },
+    "detail": {
+      "label": "Detail ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:45.810195+00:00",
+      "status": 200,
+      "bytes": 73962,
+      "content_type": "image/webp",
+      "sha256": "e73796ac9974dd04ae06cfa30ac908b6dc04c859ba4f9f659420644db59e1a81",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "139822fd14ccbda95e01dcc2cf6f58390086de938f73a2cada8cc4f522c45842"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+    "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+    "locale": "en",
+    "media_id": "c154770b-30f3-5f53-8f62-8fe423b31b65",
+    "gallery": {
+      "label": "Gallery ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:44.602162+00:00",
+      "status": 200,
+      "bytes": 36356,
+      "content_type": "image/webp",
+      "sha256": "d01b3133d44cdab143a2d66f81efcfe12304a180fd45b194e18721d20e5826cb",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "2195418a0abae94a47849e6e7c6dbd6fd6327d873078d7b60e4623a8000ec28d"
+    },
+    "detail": {
+      "label": "Detail ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:45.383499+00:00",
+      "status": 200,
+      "bytes": 73962,
+      "content_type": "image/webp",
+      "sha256": "e73796ac9974dd04ae06cfa30ac908b6dc04c859ba4f9f659420644db59e1a81",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "139822fd14ccbda95e01dcc2cf6f58390086de938f73a2cada8cc4f522c45842"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+    "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+    "locale": "ru",
+    "media_id": "dd0217b5-828f-5580-b200-3fbb6f728477",
+    "gallery": {
+      "label": "Gallery aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:46.404445+00:00",
+      "status": 200,
+      "bytes": 27460,
+      "content_type": "image/webp",
+      "sha256": "67ba7b1034ec3e229c9f9dc0f059826b528c8c60bf31a09e9e5c4e747eb45293",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7ab938c9e4bf8b0bff601ad720af0e7a9302442fdcf0ec04fd92810d8d450c58"
+    },
+    "detail": {
+      "label": "Detail aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:47.350219+00:00",
+      "status": 200,
+      "bytes": 56074,
+      "content_type": "image/webp",
+      "sha256": "e14c0fbaa6887a978692ba68c0f6e56d94b5784045b5a27bdca77e4c94130558",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "29675ff2a708e9ebd387f37b66409512a49c3e21db9226589f68086d9c23407c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+    "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+    "locale": "en",
+    "media_id": "dd0217b5-828f-5580-b200-3fbb6f728477",
+    "gallery": {
+      "label": "Gallery aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:46.703504+00:00",
+      "status": 200,
+      "bytes": 27460,
+      "content_type": "image/webp",
+      "sha256": "67ba7b1034ec3e229c9f9dc0f059826b528c8c60bf31a09e9e5c4e747eb45293",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7ab938c9e4bf8b0bff601ad720af0e7a9302442fdcf0ec04fd92810d8d450c58"
+    },
+    "detail": {
+      "label": "Detail aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:47.707859+00:00",
+      "status": 200,
+      "bytes": 56074,
+      "content_type": "image/webp",
+      "sha256": "e14c0fbaa6887a978692ba68c0f6e56d94b5784045b5a27bdca77e4c94130558",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "29675ff2a708e9ebd387f37b66409512a49c3e21db9226589f68086d9c23407c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+    "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+    "locale": "ru",
+    "media_id": "65dc7f19-f09a-58d5-a4b2-ac7039124f1b",
+    "gallery": {
+      "label": "Gallery adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:48.226332+00:00",
+      "status": 200,
+      "bytes": 31686,
+      "content_type": "image/webp",
+      "sha256": "93ec31b11df37320b90963f5ece06e5a70809742b89b369d1ae67a55b56884f5",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "88b6e47484f2b5ca4c0906c40215c8eb41c93b4efdbbed296460bd9da4e79c3b"
+    },
+    "detail": {
+      "label": "Detail adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:49.259724+00:00",
+      "status": 200,
+      "bytes": 66398,
+      "content_type": "image/webp",
+      "sha256": "8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86ba9d03a8a0eeafe057b7e3b4a7fc5d5713ded86e0e3e7fcca541310aa3a13e"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+    "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+    "locale": "en",
+    "media_id": "65dc7f19-f09a-58d5-a4b2-ac7039124f1b",
+    "gallery": {
+      "label": "Gallery adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:48.724476+00:00",
+      "status": 200,
+      "bytes": 31686,
+      "content_type": "image/webp",
+      "sha256": "93ec31b11df37320b90963f5ece06e5a70809742b89b369d1ae67a55b56884f5",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "88b6e47484f2b5ca4c0906c40215c8eb41c93b4efdbbed296460bd9da4e79c3b"
+    },
+    "detail": {
+      "label": "Detail adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:49.725867+00:00",
+      "status": 200,
+      "bytes": 66398,
+      "content_type": "image/webp",
+      "sha256": "8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86ba9d03a8a0eeafe057b7e3b4a7fc5d5713ded86e0e3e7fcca541310aa3a13e"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+    "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+    "locale": "ru",
+    "media_id": "07fc5180-ab03-56df-b6a5-42c9f2249e32",
+    "gallery": {
+      "label": "Gallery ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:50.692410+00:00",
+      "status": 200,
+      "bytes": 29472,
+      "content_type": "image/webp",
+      "sha256": "b9b8cfa384f05b668e4248819e95eeb2181a3b46168e546a54f433cf98ecdb9a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c499f2e1780d212a55d5d58b44dcdcf4c76b5060d2937d0d92af7284ac7aa3cf"
+    },
+    "detail": {
+      "label": "Detail ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:51.857606+00:00",
+      "status": 200,
+      "bytes": 59388,
+      "content_type": "image/webp",
+      "sha256": "68d787345ee125fe0cec53b59d5fa61ea2d4ad11d79230f9ac2826a1d51e9f9d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1f8212a31662ae7533cce80e6f202533885c0a59bf10b71f20b5269c579f0d72"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+    "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+    "locale": "en",
+    "media_id": "07fc5180-ab03-56df-b6a5-42c9f2249e32",
+    "gallery": {
+      "label": "Gallery ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:50.804008+00:00",
+      "status": 200,
+      "bytes": 29472,
+      "content_type": "image/webp",
+      "sha256": "b9b8cfa384f05b668e4248819e95eeb2181a3b46168e546a54f433cf98ecdb9a",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c499f2e1780d212a55d5d58b44dcdcf4c76b5060d2937d0d92af7284ac7aa3cf"
+    },
+    "detail": {
+      "label": "Detail ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:52.000495+00:00",
+      "status": 200,
+      "bytes": 59388,
+      "content_type": "image/webp",
+      "sha256": "68d787345ee125fe0cec53b59d5fa61ea2d4ad11d79230f9ac2826a1d51e9f9d",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1f8212a31662ae7533cce80e6f202533885c0a59bf10b71f20b5269c579f0d72"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "locale": "ru",
+    "media_id": "cccaf0c4-8cea-56f0-93ff-ac811912a432",
+    "gallery": {
+      "label": "Gallery b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:52.759711+00:00",
+      "status": 200,
+      "bytes": 19124,
+      "content_type": "image/webp",
+      "sha256": "355fa41c234a6b5b8192b4b34c223c5413ed8c8b669ed57adc0775041ee8d116",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "72d4eb433efb8b194e472e19861a5dffe5896331352ee8917d16aef0ab2c8351"
+    },
+    "detail": {
+      "label": "Detail b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:53.628617+00:00",
+      "status": 200,
+      "bytes": 38588,
+      "content_type": "image/webp",
+      "sha256": "d3cfae21c78b570560e698f798f7cb7f52e4daa892b323f24b23a5401316568c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9eac87ebf5f0f1bf7d5b1ed87a083ca5eb59a3d7227fea87483342db4f6fd02c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "locale": "en",
+    "media_id": "cccaf0c4-8cea-56f0-93ff-ac811912a432",
+    "gallery": {
+      "label": "Gallery b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:52.860673+00:00",
+      "status": 200,
+      "bytes": 19124,
+      "content_type": "image/webp",
+      "sha256": "355fa41c234a6b5b8192b4b34c223c5413ed8c8b669ed57adc0775041ee8d116",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "72d4eb433efb8b194e472e19861a5dffe5896331352ee8917d16aef0ab2c8351"
+    },
+    "detail": {
+      "label": "Detail b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:53.722267+00:00",
+      "status": 200,
+      "bytes": 38588,
+      "content_type": "image/webp",
+      "sha256": "d3cfae21c78b570560e698f798f7cb7f52e4daa892b323f24b23a5401316568c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "9eac87ebf5f0f1bf7d5b1ed87a083ca5eb59a3d7227fea87483342db4f6fd02c"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+    "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+    "locale": "ru",
+    "media_id": "19769f4b-d46e-5e8c-adad-63eb2eda7c10",
+    "gallery": {
+      "label": "Gallery bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:54.628269+00:00",
+      "status": 200,
+      "bytes": 24630,
+      "content_type": "image/webp",
+      "sha256": "2b6c819dac55cb87f077999da1f6c92bc602af2ccb0481958a2eb9ef27362b29",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "77e8b4c31d15c3439575d3b1fc03823b3fc5f68772a9b1516c4abd9da5bca637"
+    },
+    "detail": {
+      "label": "Detail bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:55.561947+00:00",
+      "status": 200,
+      "bytes": 50458,
+      "content_type": "image/webp",
+      "sha256": "f2ece940e9d01f4236a68d5a90c722b30a9ff4394f99926eb54e00855bb5f894",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "53c07c6edb51be8e5e40b1963cbe6885912db2a57ce49783cc04e77e76cc03c6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+    "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+    "locale": "en",
+    "media_id": "19769f4b-d46e-5e8c-adad-63eb2eda7c10",
+    "gallery": {
+      "label": "Gallery bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:54.638918+00:00",
+      "status": 200,
+      "bytes": 24630,
+      "content_type": "image/webp",
+      "sha256": "2b6c819dac55cb87f077999da1f6c92bc602af2ccb0481958a2eb9ef27362b29",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "77e8b4c31d15c3439575d3b1fc03823b3fc5f68772a9b1516c4abd9da5bca637"
+    },
+    "detail": {
+      "label": "Detail bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:55.563395+00:00",
+      "status": 200,
+      "bytes": 50458,
+      "content_type": "image/webp",
+      "sha256": "f2ece940e9d01f4236a68d5a90c722b30a9ff4394f99926eb54e00855bb5f894",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "53c07c6edb51be8e5e40b1963cbe6885912db2a57ce49783cc04e77e76cc03c6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "locale": "ru",
+    "media_id": "6cfdf68a-c053-59ca-aed7-471b19775f5b",
+    "gallery": {
+      "label": "Gallery cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:56.492470+00:00",
+      "status": 200,
+      "bytes": 38230,
+      "content_type": "image/webp",
+      "sha256": "80527e01adac2ed38a8fa82259f62b71a05db3e0c09e16ced689d4d4d84397b0",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "09999a153f45ca3ea8aa26c047583af512b0ea382f03bc9fbec2497b81592e84"
+    },
+    "detail": {
+      "label": "Detail cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:57.541805+00:00",
+      "status": 200,
+      "bytes": 77122,
+      "content_type": "image/webp",
+      "sha256": "09cd204a6bbee373e463a6192b485acae623808caaa33127ac6bb64ecac14c98",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "bdb12151734f66c9d1a7685cb4a871fb31ea4cf13c7814d6df8f9ce39b508967"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "locale": "en",
+    "media_id": "6cfdf68a-c053-59ca-aed7-471b19775f5b",
+    "gallery": {
+      "label": "Gallery cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:56.800523+00:00",
+      "status": 200,
+      "bytes": 38230,
+      "content_type": "image/webp",
+      "sha256": "80527e01adac2ed38a8fa82259f62b71a05db3e0c09e16ced689d4d4d84397b0",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "09999a153f45ca3ea8aa26c047583af512b0ea382f03bc9fbec2497b81592e84"
+    },
+    "detail": {
+      "label": "Detail cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:57.896084+00:00",
+      "status": 200,
+      "bytes": 77122,
+      "content_type": "image/webp",
+      "sha256": "09cd204a6bbee373e463a6192b485acae623808caaa33127ac6bb64ecac14c98",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "bdb12151734f66c9d1a7685cb4a871fb31ea4cf13c7814d6df8f9ce39b508967"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "locale": "ru",
+    "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+    "gallery": {
+      "label": "Gallery d446709e-518b-422b-be9c-5ff07445393e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:58.560654+00:00",
+      "status": 200,
+      "bytes": 30464,
+      "content_type": "image/webp",
+      "sha256": "04f42d6d8b598504d1b5e0443340fe19c67142e705534e5c3092416026d12260",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "df4777711f0dd557b50f043025e26f07a2856c50a16db7ec6ec28350f8535971"
+    },
+    "detail": {
+      "label": "Detail d446709e-518b-422b-be9c-5ff07445393e",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:09:59.577622+00:00",
+      "status": 200,
+      "bytes": 60938,
+      "content_type": "image/webp",
+      "sha256": "0bcd914ef2bd14624675c2330dea31aee1b2a3011734903a3ae5223b5a3ff0a7",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c466eb0db36ae8c2e5eec4bfc1ccc3f35a77152049f14403639b2ed41ede1ab2"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "locale": "en",
+    "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+    "gallery": {
+      "label": "Gallery d446709e-518b-422b-be9c-5ff07445393e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:58.841014+00:00",
+      "status": 200,
+      "bytes": 30464,
+      "content_type": "image/webp",
+      "sha256": "04f42d6d8b598504d1b5e0443340fe19c67142e705534e5c3092416026d12260",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "df4777711f0dd557b50f043025e26f07a2856c50a16db7ec6ec28350f8535971"
+    },
+    "detail": {
+      "label": "Detail d446709e-518b-422b-be9c-5ff07445393e",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:09:59.924148+00:00",
+      "status": 200,
+      "bytes": 60938,
+      "content_type": "image/webp",
+      "sha256": "0bcd914ef2bd14624675c2330dea31aee1b2a3011734903a3ae5223b5a3ff0a7",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c466eb0db36ae8c2e5eec4bfc1ccc3f35a77152049f14403639b2ed41ede1ab2"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+    "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+    "locale": "ru",
+    "media_id": "f232410f-691e-51f1-ba01-fa18ca1cf14a",
+    "gallery": {
+      "label": "Gallery df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:00.552184+00:00",
+      "status": 200,
+      "bytes": 44660,
+      "content_type": "image/webp",
+      "sha256": "00ef6bf43e85b5950746fbe06b58fd13ba9bf1aad51936950d3b6004f9d7717c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "285d7a8e93a6eefca062644867fac48f2695870128b6c83f4c7a614f177d42b6"
+    },
+    "detail": {
+      "label": "Detail df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:02.234369+00:00",
+      "status": 200,
+      "bytes": 95868,
+      "content_type": "image/webp",
+      "sha256": "1d71c19af644263493fe21747ab0ee6fc99cd70e8e365c9e2a28ece59a2e4dc8",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1690338d42879901e86ec9290cffdf850d5db0325647fb7a7669942867cc7907"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+    "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+    "locale": "en",
+    "media_id": "f232410f-691e-51f1-ba01-fa18ca1cf14a",
+    "gallery": {
+      "label": "Gallery df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:00.907339+00:00",
+      "status": 200,
+      "bytes": 44660,
+      "content_type": "image/webp",
+      "sha256": "00ef6bf43e85b5950746fbe06b58fd13ba9bf1aad51936950d3b6004f9d7717c",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "285d7a8e93a6eefca062644867fac48f2695870128b6c83f4c7a614f177d42b6"
+    },
+    "detail": {
+      "label": "Detail df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:02.045637+00:00",
+      "status": 200,
+      "bytes": 95868,
+      "content_type": "image/webp",
+      "sha256": "1d71c19af644263493fe21747ab0ee6fc99cd70e8e365c9e2a28ece59a2e4dc8",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "1690338d42879901e86ec9290cffdf850d5db0325647fb7a7669942867cc7907"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "e520f499-4861-4b2b-add3-77978d2680da",
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "locale": "ru",
+    "media_id": "eb9460a1-b16e-5499-9cb6-f7375a5892e7",
+    "gallery": {
+      "label": "Gallery e520f499-4861-4b2b-add3-77978d2680da",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:03.180953+00:00",
+      "status": 200,
+      "bytes": 22542,
+      "content_type": "image/webp",
+      "sha256": "0525318be65603965a9cd230911f5a764808ac8757fc8534c995a20b4429f5d3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "eaa7507471e05152debe082e9c95f59fbcf2d419fa329128879b696d28914c93"
+    },
+    "detail": {
+      "label": "Detail e520f499-4861-4b2b-add3-77978d2680da",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:04.101653+00:00",
+      "status": 200,
+      "bytes": 46326,
+      "content_type": "image/webp",
+      "sha256": "11d672b962020d2b17829d6185c89a88ca36c63319ed98e714ebb6eb70a72308",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "521c85a55497f45736fbaddfe5075d11102d0d9af99450c94dd116aeef5f80e9"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "e520f499-4861-4b2b-add3-77978d2680da",
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "locale": "en",
+    "media_id": "eb9460a1-b16e-5499-9cb6-f7375a5892e7",
+    "gallery": {
+      "label": "Gallery e520f499-4861-4b2b-add3-77978d2680da",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:03.230962+00:00",
+      "status": 200,
+      "bytes": 22542,
+      "content_type": "image/webp",
+      "sha256": "0525318be65603965a9cd230911f5a764808ac8757fc8534c995a20b4429f5d3",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "eaa7507471e05152debe082e9c95f59fbcf2d419fa329128879b696d28914c93"
+    },
+    "detail": {
+      "label": "Detail e520f499-4861-4b2b-add3-77978d2680da",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:04.130303+00:00",
+      "status": 200,
+      "bytes": 46326,
+      "content_type": "image/webp",
+      "sha256": "11d672b962020d2b17829d6185c89a88ca36c63319ed98e714ebb6eb70a72308",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "521c85a55497f45736fbaddfe5075d11102d0d9af99450c94dd116aeef5f80e9"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "e81c9a69-4540-44ad-b127-94516ba9a988",
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "locale": "ru",
+    "media_id": "637b9d04-264c-51ef-8889-b11c89af9347",
+    "gallery": {
+      "label": "Gallery e81c9a69-4540-44ad-b127-94516ba9a988",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:05.174805+00:00",
+      "status": 200,
+      "bytes": 34168,
+      "content_type": "image/webp",
+      "sha256": "c3b54fc6152feb7fc101cce78c659aeefd6b5eca7da99b6090bb4ad25f770c1b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86dda4324478f5efa1c3577ae0de9c088440a1a6c46b98dedd96dc73e145203b"
+    },
+    "detail": {
+      "label": "Detail e81c9a69-4540-44ad-b127-94516ba9a988",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:06.203008+00:00",
+      "status": 200,
+      "bytes": 67632,
+      "content_type": "image/webp",
+      "sha256": "22f1eb18b504dae856ee0176bb201663914f7dc415e5864d8fc17405eb05567e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c14d1f925fdd62fc73187c3dbca58032fdfe23b43c9a64615923977b7d5e2cc6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "e81c9a69-4540-44ad-b127-94516ba9a988",
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "locale": "en",
+    "media_id": "637b9d04-264c-51ef-8889-b11c89af9347",
+    "gallery": {
+      "label": "Gallery e81c9a69-4540-44ad-b127-94516ba9a988",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:05.082694+00:00",
+      "status": 200,
+      "bytes": 34168,
+      "content_type": "image/webp",
+      "sha256": "c3b54fc6152feb7fc101cce78c659aeefd6b5eca7da99b6090bb4ad25f770c1b",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "86dda4324478f5efa1c3577ae0de9c088440a1a6c46b98dedd96dc73e145203b"
+    },
+    "detail": {
+      "label": "Detail e81c9a69-4540-44ad-b127-94516ba9a988",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:06.116485+00:00",
+      "status": 200,
+      "bytes": 67632,
+      "content_type": "image/webp",
+      "sha256": "22f1eb18b504dae856ee0176bb201663914f7dc415e5864d8fc17405eb05567e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "c14d1f925fdd62fc73187c3dbca58032fdfe23b43c9a64615923977b7d5e2cc6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+    "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+    "locale": "ru",
+    "media_id": "29bb1396-088d-52bf-a38c-6d7d5921188f",
+    "gallery": {
+      "label": "Gallery f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:07.118407+00:00",
+      "status": 200,
+      "bytes": 32486,
+      "content_type": "image/webp",
+      "sha256": "094aa1456fa0d883b1549212c818bd469a5d9e0b04c549e9a31f385bc39cda80",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "054e37ce8542799035b75af0521bf808c991f5fd09a029cd18f9466259eb71ef"
+    },
+    "detail": {
+      "label": "Detail f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:08.109583+00:00",
+      "status": 200,
+      "bytes": 66098,
+      "content_type": "image/webp",
+      "sha256": "6740ea6e4882e63c07ca942647bd074d570b705aa0a3a7ef6c047d14dccae1cd",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6db4a3637140061a25feacea9a9a03acf557b866469ffadc8de9d802500dc411"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+    "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+    "locale": "en",
+    "media_id": "29bb1396-088d-52bf-a38c-6d7d5921188f",
+    "gallery": {
+      "label": "Gallery f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:07.145501+00:00",
+      "status": 200,
+      "bytes": 32486,
+      "content_type": "image/webp",
+      "sha256": "094aa1456fa0d883b1549212c818bd469a5d9e0b04c549e9a31f385bc39cda80",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "054e37ce8542799035b75af0521bf808c991f5fd09a029cd18f9466259eb71ef"
+    },
+    "detail": {
+      "label": "Detail f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:08.123638+00:00",
+      "status": 200,
+      "bytes": 66098,
+      "content_type": "image/webp",
+      "sha256": "6740ea6e4882e63c07ca942647bd074d570b705aa0a3a7ef6c047d14dccae1cd",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "6db4a3637140061a25feacea9a9a03acf557b866469ffadc8de9d802500dc411"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+    "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+    "locale": "ru",
+    "media_id": "7ec96382-7102-501c-9050-8b2fb8392889",
+    "gallery": {
+      "label": "Gallery f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:09.096161+00:00",
+      "status": 200,
+      "bytes": 28596,
+      "content_type": "image/webp",
+      "sha256": "cef8e20d7d03ddd2899e7e96ab27d8e59d538733d3e1e065ff138e8a039a68d6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "0cc93058b7f806062ae260ac73388a2e12bdd81667d74d8dd72f43b41057b6ff"
+    },
+    "detail": {
+      "label": "Detail f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:10.694172+00:00",
+      "status": 200,
+      "bytes": 57786,
+      "content_type": "image/webp",
+      "sha256": "aec77908ae83e848a386300bf165e6d58aef535707533609c673af22ad28ab78",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "206688164401de08107e96e1b649b3ab0b78647c8d7968b314d779cd7343b1e7"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+    "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+    "locale": "en",
+    "media_id": "7ec96382-7102-501c-9050-8b2fb8392889",
+    "gallery": {
+      "label": "Gallery f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:09.139490+00:00",
+      "status": 200,
+      "bytes": 28596,
+      "content_type": "image/webp",
+      "sha256": "cef8e20d7d03ddd2899e7e96ab27d8e59d538733d3e1e065ff138e8a039a68d6",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "0cc93058b7f806062ae260ac73388a2e12bdd81667d74d8dd72f43b41057b6ff"
+    },
+    "detail": {
+      "label": "Detail f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:10.784858+00:00",
+      "status": 200,
+      "bytes": 57786,
+      "content_type": "image/webp",
+      "sha256": "aec77908ae83e848a386300bf165e6d58aef535707533609c673af22ad28ab78",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "206688164401de08107e96e1b649b3ab0b78647c8d7968b314d779cd7343b1e7"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "locale": "ru",
+    "media_id": "29f1a2b8-ad02-5ee5-b2cc-c9a031a1e3c7",
+    "gallery": {
+      "label": "Gallery fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:11.772776+00:00",
+      "status": 200,
+      "bytes": 28960,
+      "content_type": "image/webp",
+      "sha256": "015961e1c0a3f805a0fa349afeacf8ece592c72198cc5eb67f9b834b762e365e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "da70c3f0b85b020e631874f9ba1f10d3ff492a7c869164fb9a0cf0fe5894e96a"
+    },
+    "detail": {
+      "label": "Detail fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "locale": "ru",
+      "at_utc": "2026-11-29T22:10:12.628314+00:00",
+      "status": 200,
+      "bytes": 58698,
+      "content_type": "image/webp",
+      "sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7de67555ba394be59b6edf6c3ce72503f71769406a688e0d47f8ff79be341ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  },
+  {
+    "item_id": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "locale": "en",
+    "media_id": "29f1a2b8-ad02-5ee5-b2cc-c9a031a1e3c7",
+    "gallery": {
+      "label": "Gallery fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:11.930038+00:00",
+      "status": 200,
+      "bytes": 28960,
+      "content_type": "image/webp",
+      "sha256": "015961e1c0a3f805a0fa349afeacf8ece592c72198cc5eb67f9b834b762e365e",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        960,
+        640
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "da70c3f0b85b020e631874f9ba1f10d3ff492a7c869164fb9a0cf0fe5894e96a"
+    },
+    "detail": {
+      "label": "Detail fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "locale": "en",
+      "at_utc": "2026-11-29T22:10:13.448168+00:00",
+      "status": 200,
+      "bytes": 58698,
+      "content_type": "image/webp",
+      "sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "authenticated": false,
+      "decoded_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "no_exif": true,
+      "no_xmp": true,
+      "decoded_pixel_sha256": "7de67555ba394be59b6edf6c3ce72503f71769406a688e0d47f8ff79be341ff6"
+    },
+    "list_aliases_observed": [],
+    "detail_aliases_before": [],
+    "detail_aliases_observed": [],
+    "prepublication_detail_fields_aliases_timestamps_exact": true
+  }
+]

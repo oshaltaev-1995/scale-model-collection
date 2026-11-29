@@ -1,0 +1,257 @@
+{
+  "schema": "MINIGRAD_IMAGE_FINAL_PUBLIC_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "total_current_items": 4045,
+  "core_card_count": 38,
+  "core_final_image_count": 38,
+  "core_final_image_gaps": [],
+  "new_primary_media_bindings": 40,
+  "baseline_primary_media": 1784,
+  "final_primary_media": 1824,
+  "accepted_asset_groups": 34,
+  "accepted_new_generation_groups": 34,
+  "accepted_existing_original_groups": 0,
+  "actual_generation_call_count": 74,
+  "actual_initial_call_count": 34,
+  "actual_corrective_call_count": 40,
+  "nonselected_successful_outputs_explicitly_ROOT_blocked": 40,
+  "unobserved_failed_tool_schema_accepted": false,
+  "old1784_primary_bindings_exact_RU_EN": true,
+  "preexisting_baseline_primary_images_replaced": 0,
+  "within_batch_corrective_UI_publications": 0,
+  "unique_final_new_primary_targets": 40,
+  "total_actual_media_UI_publications": 40,
+  "actual_Owner_capture_provenance": {
+    "capture_file_count": 12,
+    "captured_record_count_including_retained_overlap": 40,
+    "distinct_actual_Owner_tuples": 40,
+    "all_current_tuples_covered": true,
+    "bounded_actual_output_record_checks": [
+      {
+        "capture_sha256": "a4d46e3fb9b6b4568d45b0da9b6d60a3058b41bde8d85fa18e1bc1de47068b78",
+        "source_record_sha256": "1d25c3dda0ced09aa708b90d4dfdb0b0d4dfc3e3f9099e6533774b5540ba1ad0",
+        "source_byte_offset": 1564245927,
+        "actual_tool_call_id": "call_d7502118fc6843549b341c9eaf1079b8",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 2
+      },
+      {
+        "capture_sha256": "6d1b876e7b437afd8e494ea737475bb66bf37d832b70d9432a0175fa96413c0b",
+        "source_record_sha256": "76354630c1b3faf4ff60259f0ac9123e6639557912bd65bc4a496a8c4d5a5e91",
+        "source_byte_offset": 1564329093,
+        "actual_tool_call_id": "call_db57b4d9f0694062818d72be40df35ed",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 3
+      },
+      {
+        "capture_sha256": "9ef747122a6df728a08b5c354161525d81c0d623d5ea196ab7cce21952585b26",
+        "source_record_sha256": "a4ed50c1d3bb01af6a72eb385badfc9006ecd4b3b4c4018780787a7de635246b",
+        "source_byte_offset": 1634097954,
+        "actual_tool_call_id": "call_3713f85a788040a1b64b3bf2acc1c07e",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 3
+      },
+      {
+        "capture_sha256": "2a83bde79f2dcdeba3549658095497d921c86e7e9817702dcdbc0f7c7e202533",
+        "source_record_sha256": "ac17183f08c678c94fb7803e40dfaac490c0c6dffde0e5ed4e93644aca64adfd",
+        "source_byte_offset": 1634174984,
+        "actual_tool_call_id": "call_f9a5e844ee4d44dfa216401f9db9c527",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      },
+      {
+        "capture_sha256": "212baebdda0e0e0ab2ada82ca11024b5390c7be9baa81652bbcc528c93367e7c",
+        "source_record_sha256": "c0e96914d49387c79e292ab52de5eaebd08b7c236962005a8f9f10c3b0252784",
+        "source_byte_offset": 1634259450,
+        "actual_tool_call_id": "call_440c9fcaccd34710960dcbfc883af9ff",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 3
+      },
+      {
+        "capture_sha256": "ccb70f27045605da3e0609c6c6d7edebe73732a5ff47d8559d0c44a214f0b3b9",
+        "source_record_sha256": "ce52bdb480c1d4e82bc6e72b90854928b3ffe6cbcdefb32b6f7b69374b1b5cbf",
+        "source_byte_offset": 1679902627,
+        "actual_tool_call_id": "call_7b69487ed4c7410fa1db7618d8a5f18f",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      },
+      {
+        "capture_sha256": "eea316706c9923d3dc8e46c9fdbb47d7fd754ddc0147f9240fc3b90ce9815949",
+        "source_record_sha256": "86e80340cc3a02595286458d97778c84f1d3bd8a645480cf78148d0a31d9e24a",
+        "source_byte_offset": 1679985957,
+        "actual_tool_call_id": "call_c6135dd505f9403c8866b2591413cee3",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      },
+      {
+        "capture_sha256": "83387162e5658620f5575ae97c5d75ba74c37d1ecba5c083aacf43b8730916d8",
+        "source_record_sha256": "e33feeb7e1dbdbf266e889711182a1961d17a5f221c71165bfb270bca90ddf2a",
+        "source_byte_offset": 1680064091,
+        "actual_tool_call_id": "call_4659653a99ab4e989ef7c7d36de4e03f",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      },
+      {
+        "capture_sha256": "49ea47059aad019176ccf305015482e61215773cf7b86569cea606a792cff262",
+        "source_record_sha256": "2e4e6bc04dda830e28404ae89054879ef97abef0a4fe41e1493a6bea2e4b09cb",
+        "source_byte_offset": 1680135103,
+        "actual_tool_call_id": "call_b1c5a40299e944f79bb64648744877b6",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 2
+      },
+      {
+        "capture_sha256": "edbba61448ae0998bc59cfdf86df7223bb26e3686b198a0a1e946cee14623521",
+        "source_record_sha256": "11ed067661952dd81759ae144795e481807454c29e4fa662fbbf1f54e96f4a77",
+        "source_byte_offset": 1693840627,
+        "actual_tool_call_id": "call_0d15f752b546404ba81ff5acc6b00a94",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      },
+      {
+        "capture_sha256": "5b5e904f6e59cd6e49114bdfc8af389cd16070b796d1b79f2e5b8f516b7d373f",
+        "source_record_sha256": "6a921ba9c927033d4844e9b0cfbec28765b58c3af22cd90209766934454e77f0",
+        "source_byte_offset": 1693911636,
+        "actual_tool_call_id": "call_07c637592a974473a1e1bd1dd8269a96",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 3
+      },
+      {
+        "capture_sha256": "ab8110313b2362c6138dc5bb71354dbd7f5af7d6049d8ea751e236933655da0d",
+        "source_record_sha256": "1ddd40a6f002c38ee1e222575cb13e0c2ed0e08361be1421fb98e4d7ea050074",
+        "source_byte_offset": 1700238379,
+        "actual_tool_call_id": "call_0c82a2124f314a30b2b544608cbcf4b7",
+        "exact_record_SHA_and_actual_marker_checked": true,
+        "actual_marker_rows": 4
+      }
+    ],
+    "whole_private_session_replay_claim": false,
+    "duplicate_chronological_capture_rows_are_not_additional_UI_publications": true
+  },
+  "source121_outcome_counts": {
+    "outside_candidate_card_UUIDs": 121,
+    "core_gap_configurations_screened": 35,
+    "individual_actual_miniature_body_review_candidates": 24,
+    "insufficient_package_only_candidate": 1,
+    "metadata_only_configuration_exclusions": 96,
+    "effective_proposal_classes": {
+      "EXCLUDED_METADATA_DIFFERENT_LISTED_CONFIGURATION": 96,
+      "PROVED_VISIBLE_BODY_OR_EQUIPMENT_DIFFERENCE": 18,
+      "INSUFFICIENT_CONFIGURATION_EVIDENCE": 2,
+      "QUALIFIED_SAME_VISIBLE_BODY_PROPOSAL": 5
+    },
+    "proof_grades": {
+      "METADATA_ONLY_NO_FULL_BODY_CLAIM": 96,
+      "INDIVIDUAL_FULL_ACTUAL_MINIATURE_BODY": 24,
+      "BOUNDED_PACKAGE_COVER_NOT_PRECISE_ACTUAL_BODY_PROOF": 1
+    },
+    "ROOT_accepted_native_bindings_asserted": 0
+  },
+  "qualified_outside_body_proposal_count": 5,
+  "final_accepted_outside_target_count": 5,
+  "mutation_scope_qualification": "Only baseline-empty adopted targets receive new primary images. All1784 preexisting primaries and all card fields/timestamps preserved; no within-batch replacement authority is implied.",
+  "all_UUIDs_and_list_projection_fields_timestamps_preserved": true,
+  "all_target_and_protected_core_prepublication_detail_fields_aliases_timestamps_preserved": true,
+  "detail_aliases_pre_batch_preservation_claim": true,
+  "public_field_preservation_scope": "ALL4045_BASELINE_RUEN_LIST_PROJECTION_FIELDS_TIMESTAMPS_AND_OLD1784_PRIMARIES;TARGETS_PLUS3_PROTECTED_CORE_RUEN_BEFORE_DETAIL_FIELDS_ALIASES_TIMESTAMPS",
+  "all_4045_prepublication_DETAIL_projection_preservation_claim": false,
+  "shared_asset_decoded_body_identity_checked": true,
+  "distinct_groups_decoded_body_uniqueness_checked": true,
+  "existing_original_lineage_checks": [],
+  "new_binding_targets": [
+    "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+    "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+    "06cab756-64f9-44bd-abe8-0d608e9d431c",
+    "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+    "19e0a12a-9378-4760-94a2-5419d0077c03",
+    "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+    "206d2e64-76d0-4dce-9573-6606ea308431",
+    "2174aec4-23fa-4a82-bd91-02563b0aba59",
+    "23187e39-8d74-4648-a442-dab9b815366b",
+    "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+    "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+    "3240647e-c820-4399-9e0b-57064a6c5e74",
+    "342af8e7-9909-45fd-988f-050707b9326e",
+    "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+    "3cf2149b-e66f-4964-ad78-36a661247bc0",
+    "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+    "55016575-90db-4621-9d3a-e818b60ff1d0",
+    "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+    "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+    "7cd31e73-4511-447b-83f5-aa0268fb8713",
+    "8438d184-a46e-409f-8724-6f3117821c73",
+    "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+    "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+    "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+    "9d100b54-f911-4b3d-8fe1-925b307fc47e",
+    "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+    "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+    "aca2569b-4089-4bc1-ba4e-0b48f1cd888c",
+    "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+    "ae5cd0da-4c7d-4d9c-a6bf-2f8fb36b24b7",
+    "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+    "bcf47f89-d00b-43ff-ae4c-2a090d22b524",
+    "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+    "d446709e-518b-422b-be9c-5ff07445393e",
+    "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+    "e520f499-4861-4b2b-add3-77978d2680da",
+    "e81c9a69-4540-44ad-b127-94516ba9a988",
+    "f69e26f5-616e-44f5-a710-44d466fd20f8",
+    "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+    "fcdf831a-3aa4-4fa5-a60e-598a00543196"
+  ],
+  "extra_cross_targets": [
+    "06cab756-64f9-44bd-abe8-0d608e9d431c",
+    "23187e39-8d74-4648-a442-dab9b815366b",
+    "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+    "9d100b54-f911-4b3d-8fe1-925b307fc47e",
+    "e520f499-4861-4b2b-add3-77978d2680da"
+  ],
+  "protected_core_detail_checks": [
+    {
+      "item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "locale": "ru",
+      "prepublication_detail_projection_exact": true
+    },
+    {
+      "item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "locale": "en",
+      "prepublication_detail_projection_exact": true
+    },
+    {
+      "item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "locale": "ru",
+      "prepublication_detail_projection_exact": true
+    },
+    {
+      "item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "locale": "en",
+      "prepublication_detail_projection_exact": true
+    },
+    {
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "locale": "ru",
+      "prepublication_detail_projection_exact": true
+    },
+    {
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "locale": "en",
+      "prepublication_detail_projection_exact": true
+    }
+  ],
+  "transport_recoveries": [],
+  "JSON_GET_count": 266,
+  "decoded_WebP_body_GET_count": 160,
+  "total_successful_GET_count": 426,
+  "timestamp_changes_count": 0,
+  "original_byte_identity_scope": "LOCAL_CURRENT_ORIGINAL_AND_ACTUAL_OWNER_SHA_NOT_PUBLIC_ORIGINAL_DOWNLOAD",
+  "production_mutations": false,
+  "atomic_database_snapshot_claim": false,
+  "started_at_utc": "2026-11-29T22:07:46.999004+00:00",
+  "completed_at_utc": "2026-11-29T22:10:14.750233+00:00",
+  "baseline_sha256": "902aca1f983ade6c899d3252a8435234156c31acc3ef7c3bb8260fc7942e7f59",
+  "binding_sha256": "239d229b799acc4625a284c4c6afc6305f3b32b84a529758b9874d2cc57066c9",
+  "frozen_ledger_sha256": "8971a85fca81fc597fbebd1f3c25be806404f84b63b8e3b549d25a658c18db59",
+  "verification_code_sha256": "b5e2fafc4e5495df572e3ebac1e84c2a3e5ec1957a62efbb0d6f85ad07db7f68",
+  "actual_final_proof_sha256": "e224dfb83da964966f353a8570335360c3600a042722a418e199968bd192ed23",
+  "scope_note": "Bounded documentary extract, no raw census, private history, binary image or signed URL. Actual final proof remains in ignored work directory."
+}

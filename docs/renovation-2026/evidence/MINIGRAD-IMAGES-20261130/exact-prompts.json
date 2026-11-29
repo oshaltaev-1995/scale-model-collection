@@ -1,0 +1,1830 @@
+[
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "selected": false,
+    "output_sha256": "af5f8bd2222bb5bc745ab90e817203ca8a02546941154eede8c0c041c5affadc",
+    "arguments_sha256": "9aac22f8e16f7e22bc6be03b68080650eb47c15ab585d77df311a9562b6dc8e2",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle for the OMA VERSTAS catalogue, not a diecast toy or a miniature. Subject: MAZ-7910-type FOUR-AXLE heavy OPEN flatbed truck represented by the documented miniature. Exactly FOUR axles in TWO front plus TWO rear pairs, with the long central chassis gap. The front architecture is distinctive: ONE raised driver cabin at the vehicle LEFT front only. In this driver-LEFT three-quarter view the near driver cabin is on IMAGE RIGHT. A broad LOW engine hood fills the front centre and vehicle RIGHT / IMAGE LEFT; it is NOT a second cabin. Do not create two independent tall cab pods, a central deep channel between twin cabs, or a MAZ-7310 front. Preserve the single cab forward glazing and small side/rear panes without inventing additional doors or a second driving compartment. A modest short roof searchlight is visible on the single cab; no flashing beacon. One spare tyre lies HORIZONTALLY on the low deck directly behind the cab/engine hood. Behind that deck is a LONG EMPTY open platform with LOW horizontally ribbed dropsides and low rear tailgate. NO high slatted upper extensions, canopy, pipe load, high pipe-carrier headboard, tanker or trailer. Keep real heavy-truck proportions, stock wheels and plausible clean metal, glass and rubber. Plain muted olive is an ordinary illustrative palette, not an exact release-colour claim. Do not reproduce casting seams, toy defects, exaggerated knobs or guessed tiny grille-hole/rib counts. ONE absolute composition target: the COMPLETE truck including all mirrors, lamps, spare, wheels and bed occupies about 69–71 percent of the 1536px canvas width, with balanced empty margins approximately 225–240px each. Driver-side LEFT front three-quarter, nose LEFT and rear RIGHT, camera near headlamp height with modest perspective. Preserve its genuinely long LOW silhouette; do not stretch its height to a passenger-car target, shorten the bed or alter the wheelbase. Native opaque PNG exactly 1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting and one soft contact shadow. Clean restored full-size finish: no rust, scuffs, brown dirt, weathering, HDR, toy gloss, scenery, horizon, floor texture, gradients, plinth, people, watermark or invented readable model numbers. This is a FRESH TEXT-ONLY initial proposal with ZERO conditioning images and ZERO foreign pixels. No external resize, crop, pad, mirror or recolour. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v1.receipt.json",
+      "sha256": "d1b368f70d4f6c351ff4b947e140371a5e7cb7628c2806fff31d970c67036e63"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-maz7910-flatbed-initial-v1.json",
+      "sha256": "3be1cfb731592a0a934e070f012398abc2dea42aa5eead4b7a93dde9ff32ea08"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ7910-FLATBED-v1.actual-precall-seal.json",
+      "sha256": "58f530ab0050c55ceb6f6635fe4ee8cdc23493f33374090f85154d6dbf2f3fe9"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+    "selected": false,
+    "output_sha256": "89afb10ca06cbc422465b2fce59e8ea15dfd933daa6849bc7d19aeb11baf89bc",
+    "arguments_sha256": "b868698d89ef53afc732ca56a1debc72ed75a2b1b9690a4145fb7d5c76d47e6a",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE real FULL-SIZE vehicle, with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT, engine/radiator nose LEFT and rear RIGHT. Centre the COMPLETE vehicle including every attachment, wheel, track, mirror, pipe and projection at about69–71 percent of the canvas WIDTH with generous balanced margins. Preserve true length/wheelbase and natural noncar height, no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne T-100MGP-type tracked tractor with BOTH a FRONT BULLDOZER BLADE and a REAR THREE-TOOTH RIPPER. Two crawler tracks, angular enclosed grey cab behind a long bonnet, broad perforated front radiator panel. Wide curved black front blade with bolted lower cutting edge, side push arms and ordinary hydraulic lifting cylinders. Rear ripper frame carries exactly THREE downward-curved teeth; all three remain part of this single complete machine and may be naturally partly occluded from the front-left camera. Retain upright black exhaust beside bonnet, small capped roof fitting, raised round front bonnet lamps and modest rear cab work lamps. Grey tractor and dark blade. Do not omit rear ripper or substitute blade-only T-170, wheeled tractor or crane.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs or toy casting texture. No readable model-index text, numberplate, advertising, watermark, packaging, display stand, extra vehicle or unobserved accessory. Ordinary paint is representative; exact factory casting/year/SKU and hidden mechanism are not claimed. External photos supplied textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v1.receipt.json",
+      "sha256": "359df1177f8943344d032480c765f550502b0dc6ad1d472ae7e6e5b16c4c88e6"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-initial-v1.json",
+      "sha256": "4b912d88410c76cc5ab16a1490175c24355023de3d412633b430d297a37d9516"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v1-precall-seal.json",
+      "sha256": "9c8f6456e15bf876c518169ca6b44fe678d0cb577c5f64ceb130feabb0ca4e85"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "selected": false,
+    "output_sha256": "f1c43adfe1554043ff70bfba1bf3c4c5d9c4cd78ce7c5b0d9f3b910ae06345a8",
+    "arguments_sha256": "5631023e15f4acf181d4f78106d76c7b05a56b1d1ca3ec7ae660e370426724ef",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE real FULL-SIZE vehicle, with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT, engine/radiator nose LEFT and rear RIGHT. Centre the COMPLETE vehicle including every attachment, wheel, track, mirror, pipe and projection at about69–71 percent of the canvas WIDTH with generous balanced margins. Preserve true length/wheelbase and natural noncar height, no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne bare K-701-type articulated agricultural tractor with exactly FOUR large equal-size deep-tread wheels on TWO axles and a visible central articulated connection. Squared glazed yellow cab, long low flat-topped rectangular engine bonnet. The FRONT radiator face has TWO wide dark HORIZONTAL rectangular grille areas stacked ONE ABOVE THE OTHER, separated by a solid painted horizontal band; retain this front instead of the tall narrow vertical-bar K-700 grille. Two upright engine pipes of different heights immediately ahead of the cab, curved fenders, access steps and bare rear lifting/linkage arms. Yellow paint. NO attached working implement: no blade, plough, snowplough, towed grader, trailer or extra vehicle. Do not copy a box or infer hidden-side fine hardware from packaging.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs or toy casting texture. No readable model-index text, numberplate, advertising, watermark, packaging, display stand, extra vehicle or unobserved accessory. Ordinary paint is representative; exact factory casting/year/SKU and hidden mechanism are not claimed. External photos supplied textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v1.receipt.json",
+      "sha256": "c04db25727364abcfd1b8a6933045fd6e8fb56e3f86730cb6b7688993cd2cc8f"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-initial-v1.json",
+      "sha256": "4b912d88410c76cc5ab16a1490175c24355023de3d412633b430d297a37d9516"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K701-TRACTOR-v1-precall-seal.json",
+      "sha256": "a66a2aaadf60d3ffea9482d8b12476e29b49d7bd3af2901264ed5b00a9192298"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+    "selected": false,
+    "output_sha256": "3cbfe3389075f191bec97a31298e54e1750cf5c48a73ec06f93cd8d45d63ee9f",
+    "arguments_sha256": "d577f6d087bf9614590729fb028eaf0389551541398421f992eb3f0e4a93380d",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE real FULL-SIZE vehicle, with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT, engine/radiator nose LEFT and rear RIGHT. Centre the COMPLETE vehicle including every attachment, wheel, track, mirror, pipe and projection at about69–71 percent of the canvas WIDTH with generous balanced margins. Preserve true length/wheelbase and natural noncar height, no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne bare K-700 Kirovets-type articulated agricultural tractor with exactly FOUR large equal-size deep-tread wheels on TWO axles, central articulation and bare rear linkage. Enclosed squared yellow cab and long slightly tapering bonnet. FRONT radiator face has a tall rectangular grille with narrow VERTICAL openings and TWO ROUND main lamps at its outer front corners. Preserve this front instead of the flat two-horizontal-dark-panel K-701 face. Two upright engine pipes immediately ahead of the cab, curved fenders and ordinary access steps. Yellow paint. NO attached blade, snowplough, agricultural plough, grader or trailer. Rear link arms are not a separate attached implement; do not add one.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs or toy casting texture. No readable model-index text, numberplate, advertising, watermark, packaging, display stand, extra vehicle or unobserved accessory. Ordinary paint is representative; exact factory casting/year/SKU and hidden mechanism are not claimed. External photos supplied textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-TRACTOR-v1.receipt.json",
+      "sha256": "f6c69b1b6a012822a4fa7291d2a7e19f2b6a6611d1e0b3f640549c4010130e68"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-initial-v1.json",
+      "sha256": "4b912d88410c76cc5ab16a1490175c24355023de3d412633b430d297a37d9516"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-TRACTOR-v1-precall-seal.json",
+      "sha256": "934cfae3916a42457cc3290c59570ec81e2d5e748e6c1e63b02c9d7a12eefecb"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "selected": false,
+    "output_sha256": "6f7ef261f39e14838c8bd5b414ba3659eeddf9a8e5548fd4c4bcd250552c8c8e",
+    "arguments_sha256": "1078b03812afd4be43b4d61157a8d3a1fc3125f828c938eef16ad7f8d7f1f2b0",
+    "literal_prompt": "Edit ONLY this previous own same-group native MAZ7910 single-left-cab flatbed. CAMERA PULLBACK ONLY: make the complete vehicle uniformly22 percent SMALLER relative to the input, preserving all proportions, details, pose and height relationship. Target full truck width69–71 percent of1536px canvas with about225px clear margins on both sides. Preserve exactly ONE raised near LEFT cab at IMAGE RIGHT, LOW broad hood filling IMAGE LEFT/middle, horizontal spare behind cab, exactly FOUR road axles2front+2rear separated by long chassis gap and long LOW EMPTY ribbed dropside bed. Do not add secondcab, pipe load or canopy. Preserve LEFTfront3quarter/noseLEFT/headlampheight, fullbodyclean smooth paint, opaquePNG1536x1024 uniform#F3EAD8 background, restrained light/softfloor shadow; no wear/text/index/numberplates. No external transforms, no stretching.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ7910-FLATBED-v1.png",
+        "sha256": "af5f8bd2222bb5bc745ab90e817203ca8a02546941154eede8c0c041c5affadc"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v2.receipt.json",
+      "sha256": "810b6088db51b7d1ed86ee1210323bf783c750a7b578db301a11b873d258ab66"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-maz7910-camera-only-v2.json",
+      "sha256": "ff359eaa3008ece1fd5ccf7cc02a9025352758d65347f59fd73add19a4dcda5f"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ7910-FLATBED-v2.actual-precall-seal.json",
+      "sha256": "69c7b7f4213dd0798be2118ebad6fc75bb2fe519735aaadf2d1b165851aad7a0"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T100MGP-BLADE-RIPPER",
+    "selected": true,
+    "output_sha256": "9c629b945ec0a927a4bcfa56abd53d4eaa6dfa571396d51b7a30208752e91e74",
+    "arguments_sha256": "2677efb7a9dfba84457346d22cb4ec0636c08e7f0a6a29b331859d9cf5b9b974",
+    "literal_prompt": "Edit ONLY this previous own same-group native. Make COMPLETE machine uniformly 23 percent SMALLER relative to this input by camera pullback, preserving all physical proportions, no stretching. Target complete object width69–71 percent of1536px canvas with225–240px side margins. Keep LEFT front three-quarter, engine/radiator noseLEFT rearRIGHT, headlampheight camera. Preserve TWO crawler tracks, broad perforated radiator, squared sloping-glazed grey cab, front curved blade and THREE rear ripper teeth, exhaust/roofcap/lamps; no structural change. Whole vehicle and attachments fully visible. Clean smooth fullsize catalogue finish, opaque nativePNG1536x1024 uniform flat#F3EAD8 backdrop, restrained studio light/soft contact shadow. No dirt/rust/scuffs/text/index/numberplates/watermark. No external pixel transforms.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v1.png",
+        "sha256": "89afb10ca06cbc422465b2fce59e8ea15dfd933daa6849bc7d19aeb11baf89bc"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2.receipt.json",
+      "sha256": "68116fb9d17bfcf4157b5b2c43096e43760b475ea9ed296bdd3795f5e2ede1e2"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-own-v2.json",
+      "sha256": "bcc76f1b2a2db83517e0165c6d70364c52916b7effbda2e04f766f01844e680e"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T100MGP-BLADE-RIPPER-v2-precall-seal.json",
+      "sha256": "7b31290fd8143f222232bab5047e756aece170b92574d1216db8ab50017c6adf"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-TRACTOR",
+    "selected": true,
+    "output_sha256": "e4381b4d7455f048b9aaf36c67329125ab9564fea6c176247e27c6f5c0c67e2b",
+    "arguments_sha256": "f99e1a9fe68e33d2988900f55f320cdb871e5eacf469f168c2319bf90bd0dae2",
+    "literal_prompt": "Edit ONLY this previous own same-group native. Make COMPLETE machine uniformly 23 percent SMALLER relative to this input by camera pullback, preserving all physical proportions, no stretching. Target complete object width69–71 percent of1536px canvas with225–240px side margins. Keep LEFT front three-quarter, engine/radiator noseLEFT rearRIGHT, headlampheight camera. Preserve FOUR equal big tyres/TWO axles, central articulation, tall vertical grille and TWO round front corner lamps, two pipes and bare rear linkage. Remove the invented raised curved grab/hoisting loops on cab roof; plain yellow cab roof, no new lights or implements. Whole vehicle and attachments fully visible. Clean smooth fullsize catalogue finish, opaque nativePNG1536x1024 uniform flat#F3EAD8 backdrop, restrained studio light/soft contact shadow. No dirt/rust/scuffs/text/index/numberplates/watermark. No external pixel transforms.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-TRACTOR-v1.png",
+        "sha256": "3cbfe3389075f191bec97a31298e54e1750cf5c48a73ec06f93cd8d45d63ee9f"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-TRACTOR-v2.receipt.json",
+      "sha256": "ca203f716e7e36dcfb04b4254bf96688252463bb78ab83fea3955bf74ef42677"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-own-v2.json",
+      "sha256": "bcc76f1b2a2db83517e0165c6d70364c52916b7effbda2e04f766f01844e680e"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-TRACTOR-v2-precall-seal.json",
+      "sha256": "c99c41a05a825a1384350068efee9cd816ca68c5f4cfc67e8ad9589e9a578c92"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "selected": false,
+    "output_sha256": "774084e7e89a7016a0f9c17867232567df1c0f779c5a8bece188a653e520cb8a",
+    "arguments_sha256": "84d9a00bef6d2487bfc17bc6a9bd85f528397bea936f0fe5bb36ed9d3eb76c37",
+    "literal_prompt": "Edit ONLY this previous own same-group native. Make COMPLETE machine uniformly 20 percent SMALLER relative to this input by camera pullback, preserving all physical proportions, no stretching. Target complete object width69–71 percent of1536px canvas with225–240px side margins. Keep LEFT front three-quarter, engine/radiator noseLEFT rearRIGHT, headlampheight camera. Preserve FOUR equal big tyres/TWO axles, central articulation, TWO horizontal dark grille rectangles stacked above/below painted band, bare rear linkage and two pipes. Remove the TWO rectangular work lamps above FRONT cab roof and the single vertical lifting eye at centre roof; make that small roof edge plain yellow, no extra roof lights/hoisting eyes. Whole vehicle and attachments fully visible. Clean smooth fullsize catalogue finish, opaque nativePNG1536x1024 uniform flat#F3EAD8 backdrop, restrained studio light/soft contact shadow. No dirt/rust/scuffs/text/index/numberplates/watermark. No external pixel transforms.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TRACTOR-v1.png",
+        "sha256": "f1c43adfe1554043ff70bfba1bf3c4c5d9c4cd78ce7c5b0d9f3b910ae06345a8"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v2.receipt.json",
+      "sha256": "5d411d20dbba4bc6c9490a1c7b5392041dc1206eba573e263233320b37b9aa16"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-first-three-tractors-own-v2.json",
+      "sha256": "bcc76f1b2a2db83517e0165c6d70364c52916b7effbda2e04f766f01844e680e"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K701-TRACTOR-v2-precall-seal.json",
+      "sha256": "b8bab16e8ce9c1aef4eadf4597dd135a7f5032655f7ee4f92512117bf6e029be"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TRACTOR",
+    "selected": true,
+    "output_sha256": "ac0f0bd56357a50d13ea51a8bb202a3aebf4df38cf903f8d4d57875fd1ea5366",
+    "arguments_sha256": "6a28a5403960c06aafb03632398e5aef680ad364f03c214982b3a6a8629011f8",
+    "literal_prompt": "Use case: precise-object-edit. Input image is ONLY the immediately preceding own generated K701 v2 native. Change ONLY camera distance: render the complete unchanged tractor about 8 percent smaller, targeting vehicle width69–71 percent of the 1536x1024 opaque canvas. Preserve exact pose, bare articulated four-wheel/two-axle tractor, two stacked horizontal black front grille panels, round main lamps, bonnet, plain cab roof without added lamps/eyes, exhaust/intake, rear linkage without implement, colour, full-size restrained catalogue rendering, LEFT front three-quarter nose LEFT rear RIGHT at headlamp height. Uniform warm studio background #F3EAD8 with subtle contact shadow, no clipping/text/watermark. Do not redesign or add anything. Return native opaque PNG1536x1024.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TRACTOR-v2.png",
+        "sha256": "774084e7e89a7016a0f9c17867232567df1c0f779c5a8bece188a653e520cb8a"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TRACTOR-v3.receipt.json",
+      "sha256": "d7558a36af9759bb81762ba002c69752423638cba65ec4b192a757b7efe2ec26"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-k701-camera-only-v3.json",
+      "sha256": "bd8b00ee492c0eda4a6d682dd130da377b5a38d0abcb956c36ddc5ecf8ad2943"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K701-TRACTOR-v3-precall-seal.json",
+      "sha256": "f10b68c4ee428c85c76f1990a7948b81b02bc71bb063c77ae4e598a8325dc0b2"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-FLATBED",
+    "selected": true,
+    "output_sha256": "6119eeb98b004941c53f1aabc2cc68e3c8240b182b79e70645663d95f78ce20d",
+    "arguments_sha256": "2f1c5887470eafe328b03535ecb01869d259a3a7b2587f1efa6195e45d2ce191",
+    "literal_prompt": "Edit ONLY this own previous MAZ7910 singleLEFTcab OPEN flatbed native. CAMERA ONLY: reduce uniformly by7 percent relative to this image, centred, complete vehicle width69–71 percent, retaining natural long LOW height. Preserve exactly one nearLEFTcab atIMAGE RIGHT/low broad enginehood fillingIMAGE LEFT+middle/horizontal spare/FOURaxles2+2 and longLOWemptyribbedbed. Preserve every other body detail, noseLEFT/LEFTfront3q/headlampheight, cleanpaint and lighting. Opaque nativePNG1536x1024 flat#F3EAD8 background/softshadow, no text/wear/crop/stretch/extraequipment.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ7910-FLATBED-v2.png",
+        "sha256": "6f7ef261f39e14838c8bd5b414ba3659eeddf9a8e5548fd4c4bcd250552c8c8e"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-FLATBED-v3.receipt.json",
+      "sha256": "7855de3a69363ef849c12b621ac84e01af899bcf85920cf0d36a7d54e8c9f0e7"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-maz7910-camera-only-v3.json",
+      "sha256": "2ec49734abfb4d4ccd9a16a7836c7492a7f58eb532cc5e5334330baf7027c6ce"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ7910-FLATBED-v3.actual-precall-seal.json",
+      "sha256": "e6025da4219387090b66b1c76b92cfe1db4220c7e9b8031ac000d6734215297b"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T170G-BLADE",
+    "selected": false,
+    "output_sha256": "51233aa233071430c67fc8b3e8e2848e5eaa1786678d08aa16797565c165f0ec",
+    "arguments_sha256": "6d700f1954b850a47bda419285a6365e57d024d1830faf2a045c70172211465d",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne T170G-family tracked bulldozer: exactly TWO crawler tracks, enclosed cream squared cab and long bonnet with broad HORIZONTAL front radiator slats. One large curved black blade at ENGINE/FRONT end, long side push arms and dark hydraulic lift cylinders. Raised longitudinal strips on cab roof, black capped engine inlet and slim upright exhaust ahead of cab. Rear behind cab is a plain rectangular housing with bare track ends. NO rear toothed ripper; do not copy the three-tine T100 configuration.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T170G-BLADE-v1.receipt.json",
+      "sha256": "1367dbaa04c5853d27e8bdf1bc2470cc2bdab5a22c674499311f6a5482cd6294"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T170G-BLADE-v1-precall-seal.json",
+      "sha256": "fab3ef20dc2e94fb0eb0d9fd641c0b1f8fd578c19d0d800c7cfe7344f5c01340"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+    "selected": false,
+    "output_sha256": "4c54b1960ce2ec37b58ab35599137511b21a645014480946bfa3fc75304c7299",
+    "arguments_sha256": "8551045c0da90f52ec0d981033778f48c1b1aa7bfcb4f86eaa46da6ff7055085",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne TO16/T130-family crawler PIPELAYER, exactly TWO tracks, squared cab and horizontal-slatted bonnet front. A tall TWO-leg triangular side boom belongs on VEHICLE LEFT, therefore the near side in this view. Rig the actual upper fixed pulley block and lower hanging block ending in exactly ONE hook; NO suspended pipe or load. Opposite VEHICLE RIGHT has projecting rounded counterweight and tall rectangular support/lift frame. Preserve this asymmetric layout, do not mirror or put both structures on one side. Capped black inlet and upright exhaust ahead of cab. NO bulldozer blade or rear ripper. Keep COMPLETE raised boom, rigging, counterweight and hook at natural proportions; if the tall observed geometry prevents width69–71%, reduce overall subject uniformly to fit canvas with generous margins rather than clip or shorten equipment. Width band is advisory for this tall configuration; no independent reshaping.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-TO16-T130-PIPELAYER-v1.receipt.json",
+      "sha256": "3e8bacc5f4ed17cf66e2cd540eaee67bd4b66895c7cb4f12c14a40f69945f8a2"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-TO16-T130-PIPELAYER-v1-precall-seal.json",
+      "sha256": "7cb5d1415bf59074805ecf86a13ef2777f585206a620dfe0e43d7320539600b5"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "selected": false,
+    "output_sha256": "13042853a4074f4753f3f8cbf3b80549a5984f2381d5a2d1a3dc2e89ff1e4dbc",
+    "arguments_sha256": "531e50d4eaaee83f2d97574bf920846282a986db536337e97dbb227350fd6840",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne bare modern Kirovets9450-family articulated agricultural tractor, exactly FOUR large equal-size treaded wheels on TWO axles. Red sloping bonnet has long recessed horizontal side ventilation channels and broad grey rounded front nose/grille panel. Tall cab with broad wraparound dark glass/black pillars, red roof and ordinary small roof worklamps; curved red fenders, grey hubs and front bumper platforms. Actual source exposes exhaust tower/steps on VEHICLE RIGHT (far side in required LEFT view); do not mirror that tower onto near LEFT. Reconstruct unobserved LEFT fine access details conservatively without claiming exact hidden hardware. Bare rear linkage, NO blade/plough/grader/trailer.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v1.receipt.json",
+      "sha256": "2e9510cd6a61c94c23960174a103b992620196577c7d373cbbfca018a3fba3ea"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v1-precall-seal.json",
+      "sha256": "c44ae73b09f9f8bb7dabef3e34458b8240b5dbb9c8819f2da7f712691ea11671"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+    "selected": false,
+    "output_sha256": "7d18fe49258447c33b90ef0de72d2e10fdb29b3c386d0b57d4ca6fd23ec6c552",
+    "arguments_sha256": "721f48d44e0fddb8e4e8fab658dbb0327a970e65f797ead1c10abccc75cb0eee",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne K700-family articulated four-wheel tractor with CAB-END SNOW-CLEARING BLADE. Exactly FOUR equal large wheels on TWO axles, long yellow bonnet with tall vertical front grille, enclosed yellow cab and upright engine pipes. One small AMBER beacon rises above the cab roof as physically observed. Wide tall curved snow mouldboard with side/wing structure mounts at CAB/REAR END, opposite engine/radiator nose, on long arms beside rear wheel region. Thus radiator nose is LEFT and complete blade extends at RIGHT tail; do not move blade in front of radiator. NO rotary auger, snow blower or discharge chute. Keep entire blade and mounting as one vehicle.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v1.receipt.json",
+      "sha256": "7ee25bc26f473a0a7b05a46f63275f700bf942b959d31e2259cf89dbc63ee7cb"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v1-precall-seal.json",
+      "sha256": "b87adbac590377717e5e36569534ee6a2d951f9bdf8d4d433c8327bcb4163199"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+    "selected": false,
+    "output_sha256": "a91632c5e995b3a82b594d7578701042e07bed80ee88c18c4ec536a7f85b3016",
+    "arguments_sha256": "1fc3437a5233e4fb6b965ab2dc0740b8c80ae52b9093fee5ed6ad24d1fd8501e",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne complete T125-family articulated FOUR-wheel agricultural tractor with attached PN535-type trailing plough. Short yellow bonnet and compact enclosed yellow cab, dark blue chassis/fenders, two axles. Distinct compact squared tractor proportions rather than K700 long bonnet or T150K cab. Long blue-green plough frame attaches at CAB/REAR end, RIGHT of tractor in required orientation, with exactly FIVE visible curved mouldboard bodies, a small support wheel and three-point mount. Keep tractor, mounting frame and entire five-body plough together; no separate implement and no extra vehicle.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v1.receipt.json",
+      "sha256": "6ac60fdd6da4437b0d021edd4b13f13271542899001a18fe40f727339380e0f8"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v1-precall-seal.json",
+      "sha256": "d6a8d71551bfacf6ae9a206e6e6275b233d631e155f46141ce18f6d85df96a8e"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "selected": false,
+    "output_sha256": "3085f90fc1c2a4e6ccd1f9f17de410e5952b5c5ee0f8d5c0b17dadfe924b6017",
+    "arguments_sha256": "0e3de7d72ec57f4fcc8f058cd3d88f7a18a3789f2527b0e84b7d067be6168cdc",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: GAZ-33081 Sadko TWO-AXLE bonneted truck with a full WINDOWLESS opaque cargo canvas on low dropsides. Upright compact squared cab, angular bonnet, square dark MESH radiator face and round main lamps on the wings. Preserve the source intake routed close along the rear of the vehicle LEFT bonnet/A-pillar, with the short top ending near/below the cab roofline; do NOT add a conspicuous tall free-standing snorkel above the roof. Full shouldered gently arched canvas, rear closed, no side or rear cargo windows, no crew-cab extension. Stock road/offroad truck tyres rather than exaggerated expedition tyres. Plain muted olive. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-GAZ33081-CANVAS-v1.receipt.json",
+      "sha256": "c606b32bfa21f49f99c1a5ab47b52d56b2a04935e40961281ffadddd22b4d4d0"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-GAZ33081-CANVAS-v1.actual-precall-seal.json",
+      "sha256": "c7a930172ce531c9e1833c6b3f0d02f047a10cc2dedc9ff265d0b69bbed1185f"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "selected": false,
+    "output_sha256": "65e9e3859332b767df3b4719c609cea135a72210018d456de0d1f2c8225109e2",
+    "arguments_sha256": "8c9a0a30a9c1d910df5e870764d4c1424d0daea6413f8ea58b613103f01a14a8",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: UAZ-452V TWO-AXLE full-length GLAZED closed fire van, not a short-cab UAZ452D pickup. Compact rounded cab-forward nose, broad divided front glass, two round main lamps and low rectangular grille. Preserve the continuous van roof, normal side glazing and paired rear doors with TWO rear windows. A LARGE HORIZONTAL CYLINDRICAL vessel lies lengthwise on a supported roof rack with low perimeter railing. ONE forward slender water-monitor nozzle sits on the roof equipment pedestal, connected by a looped feed hose; this is one water monitor, not twin weapons. Small BLUE beacon forward on roof and an external rear ladder on the vehicle RIGHT rear door. Plain clean red with modest white front-door panels; no invented fire-station numbers. Do not remove the cylinder/rail/monitor or replace the van with a separate fire-deck pickup. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v1.receipt.json",
+      "sha256": "3cc4de8f79391590a0e3563fd84592649b4002a425d642c672745eaf0758707f"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v1.actual-precall-seal.json",
+      "sha256": "8bdad5ed96989110fd3670278ed10d47194e830f65a5f2953ad599c38afecbf8"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+    "selected": false,
+    "output_sha256": "5f5ac1ef5472ae2ecb3d2dfe4bce654120dd773eddc095dedfa25a0cd06c70a4",
+    "arguments_sha256": "f172d78853dcae272ef0d1876f5c897ecef0c71882627dfdf3c16acce5a7d639",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-131 AR-1 THREE-AXLE hose/fire vehicle: one front axle and rear tandem. SHORT ordinary bonneted 131 cab, split front glass, rounded bonnet, tall vertical-slot grille, round main lamps in protective wing guards. A tall enclosed hose-equipment box stands behind the cab, with sloping upper shoulders, a broad SOLID opaque visible LEFT side panel, small lower forward cabinet and paired large rear doors. Low perimeter roof rail. ONE forward body-mounted water monitor immediately behind/above the cab, slender aerial and TWO BLUE beacons on the cab roof. Clean red with restrained white door panels. No extra side windows in the main box, no long crew cab, cylindrical tanker or ladder truck; do not copy the two-window LOMO AR2 box. Keep the monitor mechanically plausible, not a double cannon. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v1.receipt.json",
+      "sha256": "74d5dc8bc23ce7604696e4f321ad1e82c0a2c40141bc253340865f406bbfd374"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v1.actual-precall-seal.json",
+      "sha256": "9639486715392db55f6dcdb7cd2b7c71db21189055b18c90942577505e3e359a"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "selected": false,
+    "output_sha256": "fcbdfaaead66c97cd0d4c85df2727f4e0c148b6847f63ae6965d06ef7edbe567",
+    "arguments_sha256": "f1a0d5b3b7d2d789385fc0a74b4db24c25c7f9871405218c5593e06c1a3ad801",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-133-05A standalone THREE-AXLE fifth-wheel tractor, exactly ONE front axle plus TWO rear tandem axles, no semitrailer. Later SQUARED bonnet and cab with broad rectangular front windshield, small horizontally slotted rectangular radiator and rectangular MAIN lamps low in the bumper. Black low hood-top intake. Exposed short rear chassis with raised fifth-wheel coupling and a spare tyre laid HORIZONTALLY on the frame immediately behind the cab. Ribbed vertical cab BACK wall with a small rear window; do not move that rear glass onto the cab side or add a crew extension. Clean plain ivory-white cab/dark chassis. This is NOT a two-axle tractor and not a rounded ZIL131. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v1.receipt.json",
+      "sha256": "ce1a4faf203ac810820807b3410cc0a581c7434ad7da4fb7497cb2cb3be8b2e7"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v1.actual-precall-seal.json",
+      "sha256": "58be4487ac4db3ad86a9e79f680f2a41136f11086f777d43f226cd9ac21c1610"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T170G-BLADE",
+    "selected": true,
+    "output_sha256": "6e0edd090eaf1bae5091a9f72087473e8e8c7a6bed073074775772bb1f4f58c4",
+    "arguments_sha256": "af824b1cb94c16c60a615ca015a89aedcbb5aa8c372232e14f1b50fc47d8c20f",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: render whole unchanged bulldozer20 percent smaller, target width69–71 percent, preserve two tracks, front blade, horizontal grille, cream cab and plain rear without ripper.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T170G-BLADE-v1.png",
+        "sha256": "51233aa233071430c67fc8b3e8e2848e5eaa1786678d08aa16797565c165f0ec"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-T170G-BLADE-v2.receipt.json",
+      "sha256": "3f2b08dab8df930bda4123ebf23372826e6ea0a773da444a002d3a72d0b205d4"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad5-own-v2.json",
+      "sha256": "35a95ca9eaf4046e476d623f12c274702d5f09c157853af1573c463ce3c0354d"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-T170G-BLADE-v2-precall-seal.json",
+      "sha256": "7723d49165a17ac97aed5516ee8aee6d9d459b29606acd3ec78bd4d6938cc42f"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-TO16-T130-PIPELAYER",
+    "selected": true,
+    "output_sha256": "49e6989e1828fd7c984f32598cb8094fcafb50cfba30aee4ced2d7228ca3fb56",
+    "arguments_sha256": "b5eae7c1f922c0daf1a616a74318e74f51304a7421b15bd0413c5282687ffd77",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: render the ENTIRE unchanged tall pipelayer13 percent smaller, target full height80–83 percent. Keep the tall TWO-leg LEFT boom and its ONE hook, far RIGHT counterweight/frame, two tracks and cab at exact natural proportions. Accept naturally narrower total width, do not enlarge/shorten boom or shift equipment. Balanced top and bottom breathing room, no clipping.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-TO16-T130-PIPELAYER-v1.png",
+        "sha256": "4c54b1960ce2ec37b58ab35599137511b21a645014480946bfa3fc75304c7299"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2.receipt.json",
+      "sha256": "1218eee86d1957a7102c018f21bd5346e570ff0e33db360c7dcf6f7cbef36117"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad5-own-v2.json",
+      "sha256": "35a95ca9eaf4046e476d623f12c274702d5f09c157853af1573c463ce3c0354d"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-TO16-T130-PIPELAYER-v2-precall-seal.json",
+      "sha256": "0aeefd3429783f8fbbbbdf4fbd7bd6b4ebd11524ee435ada450d923abc4f7e55"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "selected": true,
+    "output_sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c",
+    "arguments_sha256": "339c589e4ca346c38eeec26f2435d3090d7d8956a7632159593483a36ddd3931",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: entire unchanged bare articulated red/grey9450 tractor19 percent smaller, target width69–71percent. Preserve four equal wheels/two axles, wraparound cab, sloping side-vented bonnet and bare rear linkage.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v1.png",
+        "sha256": "13042853a4074f4753f3f8cbf3b80549a5984f2381d5a2d1a3dc2e89ff1e4dbc"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.receipt.json",
+      "sha256": "36a84552f98aaec556b8426329a1befaa3025bc1011c9d03bf6d0fcd05604092"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad5-own-v2.json",
+      "sha256": "35a95ca9eaf4046e476d623f12c274702d5f09c157853af1573c463ce3c0354d"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2-precall-seal.json",
+      "sha256": "ee86e51e772098ecb32f8d12a612a47a851b386d85c8f31a72114a21465165eb"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+    "selected": false,
+    "output_sha256": "14a55bc8ff82e9372eb8629d4cf41b69e07458be1c10182668e643c1618ca3b6",
+    "arguments_sha256": "d54046a1bdd86ae43931c0bc56af7db371e47589c9d368cd08b9fe0a10223484",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne K700-family articulated four-wheel bulldozer tractor with CAB-END broad dark blade. Exactly FOUR equal large wheels on TWO axles, long bonnet with tall vertical front grille and two round outer front main lamps, squared orange cab, two upright engine pipes and curved fenders. Broad dark blade sits at CAB/REAR END opposite radiator nose, on a long dark mounting frame beside rear wheel/fender region. Radiator nose LEFT, blade at RIGHT tail. Keep source-supported general mouldboard form; exact hidden working-face curvature/hydraulics unclaimed. NO front engine-end blade, no rotary snow blower or attached agricultural plough.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v1.receipt.json",
+      "sha256": "b48f09e8f0c7200e12aa3313120e9abe2642a00a993d119c4e9d41e4cd519522"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v1-precall-seal.json",
+      "sha256": "d2f96e354a221dcca191f5b019340e69fba80b9750c546a8f15e628ba4be8411"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+    "selected": false,
+    "output_sha256": "e9e31de75fd69cdefbd0a68e91d4057361a71da9d96cb9b0c78abfb643beb8d0",
+    "arguments_sha256": "a053af12034c930a28a964757ec99b53f6e179bd6a7585f70472f56077b82c42",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne bare T150K-family articulated agricultural tractor, exactly FOUR large wheels on TWO axles. Blue short squared bonnet and chassis, grey angular enclosed multi-pane cab, angular fenders and access steps. Broad rectangular light-grey mesh radiator panel at engine nose, upright exhaust and capped curved air inlet ahead of cab, ordinary round lamps/worklamps near bonnet/cab-roof corners. Preserve compact T150K proportions, not K700 long vertical-bar grille. Bare rear three-point arms only, NO blade/plough/grader/trailer. Unexposed LEFT fine pipe routing is conservative generic reconstruction; do not invent a second large tower.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T150K-TRACTOR-v1.receipt.json",
+      "sha256": "9cd5bfc09da6d22755e77499948ddfd3ca021dbd49b6c1dcda7459fb712a7ac4"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T150K-TRACTOR-v1-precall-seal.json",
+      "sha256": "5b15f1076b208a13ef6719c45c1acb89678a4a29ce53c59af73adaf4b4a3bb6e"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+    "selected": false,
+    "output_sha256": "5d16e6238555f35dcf51b53d4fdc42b382e8fdf3f136a3bd9c8ae14d878ffb3b",
+    "arguments_sha256": "6e7b8d9f2966ed25e07078358c70d00fb4e6de9ce0ae397549f1d8fec9e866ac",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne K700-family articulated four-wheel bulldozer with blade at ENGINE/RADIATOR END. Exactly FOUR equal large wheels on TWO axles, orange long bonnet with vertical radiator grille and round main lamps at outer front corners, squared cab, chrome upright exhaust and capped inlet. Actual cab roof has round worklamps and one amber beacon. One wide curved yellow bulldozer blade with dark cutting edge mounts ahead of engine/radiator, LEFT nose of required view, with two visible low push arms/hydraulic rams. Bare rear three-point linkage at opposite cab end RIGHT. This engine-end placement is essential; do not put blade behind cab or add a second blade.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v1.receipt.json",
+      "sha256": "443216b025544aa1663d880f32bf9a1e01852954aafdfd26f5fc081c58f75d8f"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v1-precall-seal.json",
+      "sha256": "461ea2b4b687f194e41ffe32d75b483e0bc88a40548b4869d7490210d0b883d0"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+    "selected": false,
+    "output_sha256": "837b1e07d3ec81c2a6202ec928ac9cb9efbf2fec38ddb7f23b0b4898cd9409b6",
+    "arguments_sha256": "9e57a2659bef39f188cda0a4d448e2fd5181d091bfbf59fca3f9f3134a8bfa33",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne COMPLETE K701-family articulated tractor with attached long towed GRADER. Tractor has exactly FOUR equal large treaded wheels on TWO axles, squared yellow cab, long bonnet and TWO stacked horizontal dark rectangular radiator panels separated by solid paint. Attached grading unit trails behind CAB/REAR end, RIGHT in required orientation: long yellow frame with broad low transverse/oblique mouldboard and dark lower cutting edge, two visible upright actuator posts, exposed dark hydraulic hoses and small trailing support-wheel assembly. Preserve whole tractor, tow connection, entire grader frame/blade and trailing gear at natural train length. Exact occluded wheel count/internal hydraulics unclaimed. NO agricultural plough, no loose standalone grader, no extra tractor.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TOWED-GRADER-v1.receipt.json",
+      "sha256": "10341899a6b7ac0935898088b739731d8791c2a5d3157f1b017c2244245a0ccb"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K701-TOWED-GRADER-v1-precall-seal.json",
+      "sha256": "043327815bd2c853ceecb77aacc388bdc7e5af9ae90960871b5b8a469ceb77fc"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+    "selected": false,
+    "output_sha256": "e2c72dc91a5e700ae1f7a2a6d815ce8858d88b714c2b4f038dc92319bbfbc73c",
+    "arguments_sha256": "5823ad323e2a1204e98b40130bb07cafb6931e09f34caf2eac73c4e6e0eb4f05",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne COMPLETE K700-family articulated four-wheel tractor with attached PN8-35-type EIGHT-BODY plough. Exactly FOUR equal large tyres on TWO axles, yellow squared cab and long bonnet with vertical radiator openings, upright exhaust and round low outer front lamps. At CAB/REAR END opposite engine nose, long red multi-bar plough frame rises diagonally UP and BACK in raised transport pose, carrying exactly EIGHT distinct dark mouldboard bodies. Engine nose LEFT, full raised plough trails RIGHT, preserving natural length/height and complete rear mounting. NO extra support wheel asserted when hidden, no second implement, no bare-tractor substitution and do not flatten raised frame to ground.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-PN835-PLOUGH-v1.receipt.json",
+      "sha256": "08f59e26fd898719eace239292b158b35ddfed6be22516790a58d88998480bec"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-PN835-PLOUGH-v1-precall-seal.json",
+      "sha256": "539bd44142b7ca4d3bb4b40f85f1db8315d7eb0b08ccd9fc8cea14330e54a2d2"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+    "selected": false,
+    "output_sha256": "5c7c4c4ed2be7af1f4e6b31fe2bf4e66f99f0105a06d2cfbe370bf313c72a48e",
+    "arguments_sha256": "e0496b28adc41d33db7cd8280f7269445473e397d18677757f88fc597619e408",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne EO3322-family wheeled HYDRAULIC EXCAVATOR. Black TWO-AXLE wheeled undercarriage, orange rotating upper body, white/light-grey angular glazed operator cab on VEHICLE LEFT of the digging boom (near LEFT cab in this view), orange rear engine/counterweight box with horizontal louvres and small raised louvred engine cover/exhaust. Articulated orange boom and dipper with exposed hydraulic cylinders/dark hoses and ONE toothed digging bucket. Use compact raised-bucket plain-studio pose with complete boom/bucket visible; black stabilizers/chassis blade folded compactly. Preserve real wheeled excavator proportions. Exact hidden tyre pairing and mechanisms unclaimed. NO truck driving cab, crawler tracks, crane hook, soil pile or construction scene.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v1.receipt.json",
+      "sha256": "7685022b7aa9bc832eca5df66e95327afcd28efad7a8fee7f1b1c26a9e0a750b"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v1-precall-seal.json",
+      "sha256": "cdcda8bca5658d24d9ad9900fa7627aac657d0a4b042b547d24ac4cb18992f29"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+    "selected": false,
+    "output_sha256": "3f0cfefec2a71e309ca2722fc7b3c7f30f3186a19455a5c5cd54c55778799f97",
+    "arguments_sha256": "d0472b6eec79746a2eea16601b7c8751632d88f11d0c7feaf2bff58c59d85cfb",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne complete military-green 5846/EA17-family TRUCK-MOUNTED HYDRAULIC EXCAVATOR in compact TRAVEL pose. Bonneted Ural-family truck driving cab with long bonnet, tall vertical radiator grille, round low main lamps and black front bumper; THREE axles/six wheel positions with rear tandem. Rear mounted excavator has separate glazed operator cab on VEHICLE LEFT, ordinary small worklamps, rear engine/counterweight housing with upper louvres. Articulated hydraulic digging boom is folded FORWARD over truck cab with nested digging attachment, preserving the actual compact silhouette; NO hanging crane hook/cable, no loose or extended excavator bucket ahead of bumper. Entire truck and excavator are ONE subject, no second vehicle. Unexposed stabilizer/underside mechanism is unclaimed.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v1.receipt.json",
+      "sha256": "33287be4e3b2576672be4e3481313d862c099b0230cc480f378f5b93b85a60df"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v1-precall-seal.json",
+      "sha256": "fd171bc8e09b8b2e3141ecfb1a7a5d65291081220fa5ce28bf9a8317271e00b0"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+    "selected": false,
+    "output_sha256": "1cd7fc86556e416aafee290a09dcae55c44cecd971f32064f1bdadcbf030a7d0",
+    "arguments_sha256": "40a41a2a8001d54c6c1d0f39a0efcbeba5b4f952dc315ac4b33fabda6c1cf993",
+    "literal_prompt": "Use case: product-mockup. Asset: OMA VERSTAS catalogue prototype illustration. Create exactly ONE complete real FULL-SIZE vehicle/configuration with believable painted metal, rubber and glass. Native opaque PNG exactly1536x1024, 3:2 landscape. Flat uniform museum-ivory #F3EAD8 background and floor, no horizon or texture. Camera near headlamp height, front three-quarter from VEHICLE LEFT; ENGINE/RADIATOR nose LEFT and rear or trailing equipment RIGHT. Centre the COMPLETE subject including all attachments, wheels, tracks, pipes and projections at about69–71 percent of canvas WIDTH, with generous balanced margins. Preserve true length/wheelbase and natural noncar height; no independent part scaling. Restrained archival studio lighting and one soft contact shadow.\n\nOne T180/DZ24A-family tracked bulldozer, exactly TWO crawler tracks. Long blue louvred bonnet/chassis, squared enclosed cab with yellow roof/upper window surround and blue lower panels, two round upper-front cab worklamps. One wide dark curved FRONT/engine-end bulldozer blade has tall side cheeks and riveted lower cutting edge, long dark low push frame and blue lifting linkage above tracks beside bonnet. Tall slim metallic exhaust and short capped bonnet inlets, deep vertical front radiator behind blade supports. Preserve complete blade and tracks. Plain rear with NO added three-tine ripper or separate implement; no toy metallic-track finish.\n\nClean restored full-size catalogue finish, smooth intact paint and realistic materials; no rust, dirt, chips, scuffs, toy casting texture, readable model-index text, advertising, numberplate, watermark, packaging, display stand or invented accessories. Paint is representative. Exact factory casting/year/SKU and hidden mechanisms are not claimed. External photos provided textual facts ONLY; this fresh TEXT_ONLY proposal uses ZERO conditioning images. No external crop, resize, mirror, padding or recolouring. Canonical catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T180-DZ24A-BLADE-v1.receipt.json",
+      "sha256": "c5513ec8008bfdfac63fb9d9128d364e48f80a2d1eaff94f18f7864a1dff1fc4"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad13-initial-v1.json",
+      "sha256": "5a362479fa9ae1dc00c14139690d2ca55032fbd11259dcc9223986b18c6705a9"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T180-DZ24A-BLADE-v1-precall-seal.json",
+      "sha256": "e8344f29c5bc11633c13aebadb00bed60cac1fac48db5e487f526f6ef6c486ac"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE",
+    "selected": true,
+    "output_sha256": "dddfb33a4448328810d56d621e4ab0951e2a2259fbae9d8b16ed6c5ab2879f42",
+    "arguments_sha256": "ebe4f5a479fccc0c1614ae088e6ea6247ed7c0ed008ba7d5b7d088be1e18e731",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: entire unchanged four-wheel tractor plus CAB/REAR-end snow blade23 percent smaller, target full width69–71percent. Preserve raised AMBER roofbeacon, vertical grille/two pipes, bare engine nose at LEFT and whole blade at RIGHT tail.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v1.png",
+        "sha256": "7d18fe49258447c33b90ef0de72d2e10fdb29b3c386d0b57d4ca6fd23ec6c552"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2.receipt.json",
+      "sha256": "ea82c6d184243ed743147794a58e9d9978d3d5f7a209e1972f6b86d01eb07231"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad5-own-v2.json",
+      "sha256": "35a95ca9eaf4046e476d623f12c274702d5f09c157853af1573c463ce3c0354d"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-K700-DE214-CAB-END-SNOW-BLADE-v2-precall-seal.json",
+      "sha256": "c4b5d51ab08eb5b564923207740884a5a8d8cde6b993b0d0cfb4d50681e4c518"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH",
+    "selected": true,
+    "output_sha256": "0101e45e83462a85edde32225679a15dee03eec238c8b88eeabbf119ccfa3f91",
+    "arguments_sha256": "534777a2cc80400301a0d507c6aeec557556219dfd5ce5a2d84f541290bd1088",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: whole unchanged T125 tractor and five-body plough20percent smaller, target COMPLETE train width69–71percent. Preserve four tractor wheels/two axles, FIVE distinct curved plough mouldboards, small support wheel and full trailing frame on RIGHT; no missing implement or independent part scaling.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v1.png",
+        "sha256": "a91632c5e995b3a82b594d7578701042e07bed80ee88c18c4ec536a7f85b3016"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2.receipt.json",
+      "sha256": "6d9e40dc0938c8c323dc787b96b373cf7d4170e5e9a158bdd9fc5ee7ee5bac6d"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad5-own-v2.json",
+      "sha256": "35a95ca9eaf4046e476d623f12c274702d5f09c157853af1573c463ce3c0354d"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-T125-TRAILING-PN535-PLOUGH-v2-precall-seal.json",
+      "sha256": "f73bcdefbbdd836be5b0aa759aaacf319072d3937e6eb87abcd59e0e218213c6"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-GAZ33081-CANVAS",
+    "selected": true,
+    "output_sha256": "db71ee244bca7bd41b5f8131f35c32ac2a95ea9dc8024eb06b537cda573b0db7",
+    "arguments_sha256": "7a77695923839afa5a75321f3810306f448022a7385191677031341c8df0fc74",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: entire unchanged Sadko truck18percent smaller, target width69–71percent. Preserve TWO axles, square mesh grille, stock cab and compact LEFT cabin-hugging intake ending near roofline, fully opaque windowless canvas and all genuine proportions.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-GAZ33081-CANVAS-v1.png",
+        "sha256": "3085f90fc1c2a4e6ccd1f9f17de410e5952b5c5ee0f8d5c0b17dadfe924b6017"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-GAZ33081-CANVAS-v2.receipt.json",
+      "sha256": "2891c875d2f9bb7b368e109ca9ec8d5ce348a9f4cf79855ebe880db17ac84cdf"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road4-own-v2.json",
+      "sha256": "635ea18d027e89a5bf7193db8d9c63f56c7d6b3fa8ce76b86eda551ba163b906"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-GAZ33081-CANVAS-v2-precall-seal.json",
+      "sha256": "6db6ab6cd833bafa708c917869412d61a9617c9ed63875745d7b0521cd5f21af"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "selected": true,
+    "output_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+    "arguments_sha256": "735f8e3b27ebe2a606b03c9805132ae350adf786c63837152224917525dec652",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Correct ONLY the wrongly invented rear-half LEFT flank: REMOVE the tall ladder from the visible LEFT SIDE and REMOVE the paired cargo-door seams/handles/hinges from that LEFT flank. Restore normal continuous stock GLAZED UAZ left van flank with side panels/windows; actual paired rear doors belong on the REAR plane. The single ladder belongs on vehicle RIGHT REAR door and may be naturally occluded in this LEFT view, do not force it into view. Preserve roof cylinder/low rail/ONE forward monitor and blue beacon, full two-axle UAZ body. Also camera-only reduce the entire subject18percent, target full width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v1.png",
+        "sha256": "65e9e3859332b767df3b4719c609cea135a72210018d456de0d1f2c8225109e2"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.receipt.json",
+      "sha256": "1a43a3c197b4027904eab6c740b973bc4a37c220fbe7d901fc5df72fad22f072"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road4-own-v2.json",
+      "sha256": "635ea18d027e89a5bf7193db8d9c63f56c7d6b3fa8ce76b86eda551ba163b906"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2-precall-seal.json",
+      "sha256": "27256299d0320c27fdc4bfe60bcf99f89cbf02ba0eaaba8970294d82a95300e4"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX",
+    "selected": true,
+    "output_sha256": "84933f395fb01a76ab922e5b4de8ea971344db662f314811129fb4419b2b30fd",
+    "arguments_sha256": "d7b56f0cad13f532c03b98eacdde43a190d781bf8846c39b965e6907ce99a269",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Correct ONLY the rearward LEFT equipment-box side: REMOVE the added large paired tall side-door seams/handles/hinges. Restore one broad SOLID blank opaque LEFT side panel, keeping the small lower FORWARD cabinet. Actual paired full-height doors are on the REAR plane and may be occluded. Preserve short131 cab, three axles, shouldered box, perimeter roofrail, ONE forward monitor, two bluebeacons and aerial. Also camera-only reduce the ENTIRE unchanged truck22percent, target full width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v1.png",
+        "sha256": "5f5ac1ef5472ae2ecb3d2dfe4bce654120dd773eddc095dedfa25a0cd06c70a4"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2.receipt.json",
+      "sha256": "48168f93967f36826790ddd26cc7a704bcffdf4743a732b464dbd395e73f5238"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road4-own-v2.json",
+      "sha256": "635ea18d027e89a5bf7193db8d9c63f56c7d6b3fa8ce76b86eda551ba163b906"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-ZIL131-AR1-HOSE-BOX-v2-precall-seal.json",
+      "sha256": "d28501dd0ee930c383c1e4f081ac1124669756623349f6f088be093d68f66715"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "selected": true,
+    "output_sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a",
+    "arguments_sha256": "016f9e13e788d384504ae5672177984e677bce30353c448fb947b568e2b6fa78",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY the supplied immediately previous own same-group generated native. Native opaque PNG exactly1536x1024, uniform #F3EAD8, LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, restrained full-size clean catalogue finish and subtle contact shadow. Preserve genuine proportions and the complete subject with all equipment. No external transforms, text, watermark or new accessories. Change ONLY camera distance: complete unchanged standalone three-axle tractor22percent smaller, target width69–71percent. Preserve front single/rear tandem, squared late cab/bonnet, bumper rectangular MAINs, rear fifthwheel and horizontal spare; no trailer.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v1.png",
+        "sha256": "fcbdfaaead66c97cd0d4c85df2727f4e0c148b6847f63ae6965d06ef7edbe567"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/receipts/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.receipt.json",
+      "sha256": "fb8ccf12ac9d2f440f8fff0cdee6fcfbd785bbf35aab8481dd5e47d09e01a57d"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road4-own-v2.json",
+      "sha256": "635ea18d027e89a5bf7193db8d9c63f56c7d6b3fa8ce76b86eda551ba163b906"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/precall-seals/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2-precall-seal.json",
+      "sha256": "4a025841dbefc207bdc3e4865a7e23a2927db997d78a62a73a70bd96e23360af"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+    "selected": false,
+    "output_sha256": "ee6d72d0f34676c8a4d35c28759aba49b2f245ccb0f8a2964bd38ae5466c5fc5",
+    "arguments_sha256": "003668ced4c127c177b070ee26faaaf3df3e80c3a9b05ba73b28b463be1d172b",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: Ural-4320 THREE-AXLE fire ladder truck with a clearly EXTENDED CREW CAB: extra rear side glazing behind the normal front door, not the short ordinary cab. Earlier rounded Ural bonnet, split front windshield, wing main lamps, stock external bonnet aircleaner. Complete low rear equipment deck and turntable, long NESTED LATTICE ladder stowed horizontally above the cab and projecting ahead of the bonnet in road pose. Keep the entire ladder tip and rear apparatus inside the frame. Visible upright spare at the rear/base assembly, modest warning lamp fittings and extinguishers. Normal retracted travel-position supports; no invented basket or extra axle. Clean red/white fire finish. Preserve the long apparatus proportions without artificially increasing body height; exact ladder-section, hidden door and support counts are not specified. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL4320-CREW-LADDER-v1.receipt.json",
+      "sha256": "f1ad6095d32921e394fd82a0d6943e656a56a9b5f682d4a927adaaa8ef5c3c58"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-URAL4320-CREW-LADDER-v1.actual-precall-seal.json",
+      "sha256": "6134dcb3ea093f9e64d2bac33758a29d4403afc50020b850a39b69528f09c792"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+    "selected": false,
+    "output_sha256": "5277ba4c9479e144ccd9d89f0e717a494b87e5e35039657c5ac61baa6bf568e0",
+    "arguments_sha256": "55f49e35dd243129bfaa2408917164693bef48ae6e708ffdd4008cf09f234fbc",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: Studebaker US6 THREE-AXLE wartime-style dump truck with rear tandem. Narrow bonnet and CLOSED steel cab, split upright front windshield, tall vertical radiator grille and round main lamps in protective side cages. High RECTANGULAR OPEN dump body with upright side reinforcing posts, raised protective forward headboard and an upright spare behind the cab. Dump body lowered, empty and in normal road pose. Keep solid deep side walls rather than high slatted flatbed rails or a rounded modern quarry bowl. Plain muted military olive; clean restored full-size finish. No anti-aircraft gun, tropical/open cab, tanker, canvas, modern broad cab or speculative rear fittings. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v1.receipt.json",
+      "sha256": "6c6d467c24e3cd94e27349af43c139a5191cd4a916e63b5c6b23b640c611f798"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v1.actual-precall-seal.json",
+      "sha256": "d984d4f105896358fc2518e4edad3aaf379d0265df699d3c68de2abfbb9bafb6"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+    "selected": false,
+    "output_sha256": "f523188d6bc9ad12cd0d7fc6f36c667c345b3cd985b9ad1913c5436114ec5c5c",
+    "arguments_sha256": "86409ac5211d48af6bfca297be7cdb683fcd24f9fa22094e68ea4f37dee4d342",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: Studebaker US6 TZ-200-type THREE-AXLE tanker with rear tandem, narrow wartime bonnet and CLOSED steel cab, split upright windshield, tall vertical radiator and guarded round main lamps. Large horizontal rounded tank behind cab. Prominent top filler/access fittings, a FULL-HEIGHT vehicle LEFT-side ladder climbing to the tank top with gently curved upper handrails, a long low side tube and a rectangular low/rear service compartment. A spare tyre lies horizontally on the frame behind the cab. Clean muted olive truck with restrained neutral metal fittings, no invented numbers/capacity markings. Preserve the specific tank/ladder equipment; do not substitute a US6 open flatbed, dump, low rectangular pump body or modern tank appliance. No forced exact hidden filler or rear-fitting count. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v1.receipt.json",
+      "sha256": "2cf25a747d8cdb8ece0f1a7faafaefd624992f68f4f1e24cecac1e68ea137e2b"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v1.actual-precall-seal.json",
+      "sha256": "fdc8916ca55e963fb2170187e95a865bc739d2d42e0a5e45a4f0b436c51907b6"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "selected": false,
+    "output_sha256": "c77d14a40e8992ebf81f3fcdcd2b1883eee09fee1a1b2e63d99abeb6d6688deb",
+    "arguments_sha256": "a6b74702be220c904aa7aa5fc992315198d6882fa3e34248350f789c8032e804",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: COMPLETE EMPTY Ural-43204-type pipe-carrier ROADTRAIN: THREE-AXLE short-cab bonneted Ural front unit plus a TWO-AXLE skeletal pole trailer on a LONG connecting drawbar, five road axles overall. Earlier rounded bonnet/split windshield/round wing lamps. Short front carrier deck, broad SOLID rectangular protection headboard behind cab and upright spare, exposed forward load cradle. The rear pole trailer carries raised inclined branching/Y-shaped load cradle supports, not a normal box trailer or semitrailer. NO pipes loaded. Both front truck and entire drawbar/pole trailer must be shown as one continuous complete combination; do not crop the rear trailer or invent logs. Clean orange carrier with dark chassis. Do not replace the source broad headboard with two separated tall sloping logging gate plates. Preserve naturally long low roadtrain proportions, not a shortened truck. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v1.receipt.json",
+      "sha256": "e4952f4134005d53adb44c55d2af41e61608d13c62d5abd1166a692629a8757d"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v1.actual-precall-seal.json",
+      "sha256": "5e3df5a780c793e5dd07a7be738525684cb1d32b7f681aa4faca92b30422dc52"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "selected": false,
+    "output_sha256": "ed9c591e23ca1553da5e4f2c96064e3969d5fe0d9c96f1eb7294184cba939989",
+    "arguments_sha256": "31e27628b235a2aec9e497c1bd8104ba683e4c8241b5ae2ea05393d6ba709924",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: Ural-6361 THREE-AXLE long flatbed truck with rear tandem and the NEWER ANGULAR high cab/bonnet, not an earlier rounded Ural4320 front. Tall rectangular vertical-slot radiator/front and rectangular main-lamp architecture, broad divided front glass, extra rearward side glazing beyond the front door and one plain rectangular roof hatch. Upright spare behind cab. Long empty OPEN cargo platform with low ribbed dropsides and HIGH SLATTED upper side extensions. Clean muted olive, dark stock chassis/tyres. Keep the full slatted platform, no canvas, crane or dump. Do not reproduce loose miniature mirrors lying on the ground, toy seams, rough cast knobs or unknown fine grille/slat counts. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v1.receipt.json",
+      "sha256": "153d21129cde0f304d319ed44599eebb482816bc162236a5ba83a2b19296f505"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v1.actual-precall-seal.json",
+      "sha256": "da267c2be45bdb5bb73f71b371f92099fb02dd2e7833f660551dc27433aaf660"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "selected": false,
+    "output_sha256": "356bb20c9f3a9d82f117d3537d30d2a6c77f2bed2a0fc93215c1198bbb897dbc",
+    "arguments_sha256": "461bed3f178cf35af39d565763077b9e6e09e549d26e0444bc8e23c4319bac14",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-5301 Bychok TWO-AXLE medium truck: compact later bonneted cab, broad front windshield, short rounded-angular bonnet, small horizontal grille and rectangular main lamps. A separate TALL PLAIN RECTANGULAR CLOSED cargo box rises above the cab roof; solid smooth visible LEFT side and ordinary flat box roof. Long clear two-axle wheelbase, normal stock wheels. Clean beige cab with plain light-grey/ivory cargo box. No side cargo windows, canvas, refrigeration unit, tail lift, extra doors or invented logos; hidden rear-door hardware is not specified. Keep medium-truck size and proportions, not a ZIL131 military cab or a tall crew van. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v1.receipt.json",
+      "sha256": "449117ac46e8edd03c58e88f7e61e88c3f997cbfe7705c8e17416e11bb6329ae"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v1.actual-precall-seal.json",
+      "sha256": "9918e8137a8aff653c685e18b3f17830c472a7c458993ae835b73b71404cef28"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+    "selected": false,
+    "output_sha256": "ed15b5891154bad34fe776fea0f6e6a99472629abdd557e1379913504fcf673a",
+    "arguments_sha256": "ecc35ede11b91ba4b279187289eddcfeb4285b503faaed394e15d9077552a098",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: MAZ-525 heavy TWO-AXLE quarry dump truck with very large stock wheels, long boxy bonnet and compact enclosed cab. Upright narrow-slot radiator, round front-corner lamps behind small guards and the source's modest external cylindrical bonnet-side fitting. Deep LARGE ANGULAR OPEN rear-tip body with vertical side reinforcing posts and a broad FLAT overcab protective canopy. Empty body lowered in normal road pose. Clean muted olive with dark chassis, no weathering or invented quarry load. Exactly two road axles, not three-axle MAZ/Ural; no slatted flatbed, modern articulated quarry truck or smooth semicircular bowl. Do not force hidden hydraulic or tyre multiplicity details. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v1.receipt.json",
+      "sha256": "d62d6a82184ae339085f50bdd65ca4fcffa6e2dbfe4d016e3a6a816bf08be000"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v1.actual-precall-seal.json",
+      "sha256": "5e2223663538716f4bf1d219890bdd31296ab2d08b6fa8e9333f9472ac54311d"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "selected": false,
+    "output_sha256": "4b53eaa6c3afcdd6091fbf801ca042aa2b4d0536c8bc86130f6a6fa5704fea6c",
+    "arguments_sha256": "6b9788162f3564d000fc1516b16d358fcde69289c7a0bf3c35dbe6288b05af56",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: KamAZ-4326 TWO-AXLE fire ladder truck, no rear tandem. Compact cabover KamAZ with split front glass and rectangular MAIN lamp units low in the bumper. Complete rear equipment deck/turntable and long nested LATTICE ladder STOWED horizontally above the cab in normal road-travel pose. Keep whole ladder nose and rear deck inside frame. Base operator seat/control area, striped stabilizer fittings in retracted travel position and modest cab-roof warning beacons. Clean red with restrained white cab-door panels, neutral metal ladder. No aerial platform basket, extra axle, extended crew cab or fictional twin ladders. Raised ladder in a source photograph is a transient pose, not another body; use the documented stowed profile. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v1.receipt.json",
+      "sha256": "e8daf6b335b28d731f9db2eac5b24460227c8822d12591230206381d5e8cb38c"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v1.actual-precall-seal.json",
+      "sha256": "57a3ec372b8db930ddcb56612c50bcea1f50cffa293c5e593cb8c069e455231f"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "selected": false,
+    "output_sha256": "82c14f50e3b52a354f0c6002fe41fb7fd9eeacbba7ac47a8674ab9e23ce2ff6f",
+    "arguments_sha256": "0c220a05e1681a8fe91e29020dcdc171654f498fd51b7731daea445dc6974053",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-133GYa KS-3575A THREE-AXLE mobile crane, one front plus rear tandem. LONG rounded bonnet and short cab; vertical oval front lamp panels have ONE round MAIN lamp BELOW a smaller upper signal lamp on each side, with a pale horizontally slotted grille. Complete rotating rear superstructure with its own GLAZED crane-operator cabin and forward-pointing BOX-SECTION TELESCOPIC boom above the truck cab. Forward A-shaped travel support at the bumper; suspended pulley/hook assembly beneath the boom tip remains fully visible. Crane lowered/aligned fore-aft in normal travel pose, stabilizer fittings retracted. Clean pale-blue truck cab with yellow crane apparatus, dark chassis. No lattice fire ladder, hidden cable reeving/count claims, invented readable tonnage or technical labels. Keep the complete boom/hook inside the width target. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v1.receipt.json",
+      "sha256": "c06f84e95611a171febbbe1dd591398512cb36468f75c1477d1c00612a994a89"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v1.actual-precall-seal.json",
+      "sha256": "9f13874ae15c90f5de9f62e646529e7971b434f281241dfb15cfc749a9841545"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+    "selected": false,
+    "output_sha256": "d73b05247ea686b3249d890e19ced5b93b7de50688c9b15eabc43c301349ca2a",
+    "arguments_sha256": "8aadb250591115597570e55b6d3e97bc52dfe4f3f58b601d76866b79f1123c5e",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-131 THREE-AXLE Aeroflot fuel tanker with short rounded bonneted cab, split windshield, vertical-slot grille and guarded round wing main lamps. A physical RAISED rectangular signboard stands on supports above the cab roof with a small RED beacon atop the board; preserve this specific roof equipment. One large horizontal rounded cylindrical tank, prominent central filler neck and a smaller top fitting, hard lengthwise side tube housings, forward square cabinet/body box and small red extinguisher immediately behind the driver cab; upright spare behind cab where naturally visible. Clean ochre-orange airport-service finish. The verified board/tank label may read exactly «АЭРОФЛОТ»; no invented operator, station, registration or capacity numbers. No ordinary bare roof or simple amber beacon-only replacement, no modern pump module or speculative recovery hardware. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v1.receipt.json",
+      "sha256": "42e5d24bc77e389b99c3fc2659ca3151b378dfd157e334538d852f3db541beba"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v1.actual-precall-seal.json",
+      "sha256": "0193c746b4ee71de31bb9e1f9bb0eefb881362762144efaa42c6d369d22ff55a"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "selected": false,
+    "output_sha256": "b3f745970a8702ee3d8d97e1b94f13d6999408337446cb0daedaaea4f21cb962",
+    "arguments_sha256": "44ee1a673c1a0cdc0470829034286bed5b9a98132b68f2d031c0e1bf1bbd5805",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: MAZ-7910 FOUR-AXLE heavy pipe carrier, TWO front plus TWO rear axles with long central gap. Exactly ONE raised vehicle LEFT driver cabin (near, IMAGE RIGHT); broad LOW engine hood fills front centre and vehicle RIGHT/IMAGE LEFT, NOT a second high cab pod. Compact cab front/side glazing and modest short roof searchlight. Behind the hood/cab a TALL reinforced solid protection headboard fronts a flat OPEN pipe-carrying deck with retaining supports. A stacked bundle of LARGE STRAIGHT HOLLOW PIPES rests lengthwise on the deck, in the documented low triangular stack; do not force unseen pipe-end counts or add a trailer. No continuous low dropside walls of the empty flatbed version, no slatted upper rails, no twin MAZ7310 pods. Clean muted salmon-beige carrier, neutral pale-grey pipes/dark chassis; preserve its genuinely long low proportions and full load inside frame. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v1.receipt.json",
+      "sha256": "f70ff6c8cf001ce39c6ccc750b37dba1df0928436c1703e23ff86f042a06c255"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v1.actual-precall-seal.json",
+      "sha256": "cd0ea976a5e02f912720581bbc1c015fe3836c892440b99d08a3c621ec995272"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "selected": false,
+    "output_sha256": "df984821c04f5c7b248d2b1be34fd0b350939cce9ec869a3bfe2b3ad265c38ca",
+    "arguments_sha256": "42b5a7ee270034ece6dfa42e1170e435a288a339117e7acb42bbd75d21f87c3b",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: ZIL-131 THREE-AXLE short-cab cylindrical tanker, proposed common visible base-vehicle configuration. Rounded bonnet, split front windshield, tall vertical-slot grille and guarded round wing MAIN lamps; front single axle and rear tandem. The pressed-ribbed cab roof carries ONLY small normal stock marker lamps: NO beacon, raised signboard, aerial tower or roof-mounted service appliance. One large horizontal cylindrical tank with rounded ends, one prominent upper filler neck, small separate fitting/access step. HARD straight lengthwise cylindrical side-tube housings along tank flank, with a forward cabinet/body box and small red extinguisher immediately behind cab; these are not an exposed corrugated flexible hose. Upright spare behind cab only where naturally visible. Clean restrained blue/white service palette without operator text; ordinary paint does not create another body. No invented ladder, extra pump assembly or front recovery mechanism. Hidden-side hardware and precise casting/handle counts are not specified; retain this as a qualified visible-body illustration, not a claim of exact release identity. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v1.receipt.json",
+      "sha256": "adcabed40f8dc27709db0b4469a4cc217b9684b7fc6928229c5fe51a2eef1082"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v1.actual-precall-seal.json",
+      "sha256": "82857235cbb97adb9741432f3621a79ebf2c2362c351cc4b8af079a4accdd7ba"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "selected": false,
+    "output_sha256": "ac12146f6b94dfb61f53111eebd0060d98cfc87b70e6ffded42a9aa53b68df34",
+    "arguments_sha256": "150268eb8dd952238ef0a962637c4dca17ddd7b9869d9a794022cb471d2aad3d",
+    "literal_prompt": "Use case: product-mockup. Create ONE realistic FULL-SIZE vehicle/completed combination for the OMA VERSTAS catalogue, not a diecast toy or model photograph. Subject: Ural-4320 THREE-AXLE dump truck with rear tandem, EARLIER rounded bonnet/cab, divided front windshield and round wing main lamps. Preserve the source external aircleaner canister and short capped pipe on vehicle RIGHT side of bonnet, naturally on the FAR side / IMAGE LEFT in this driver-LEFT view; not a near-left fender snorkel. Empty angular rear-tip body lowered in road position, sloping lower trough and TWO LONG HORIZONTAL raised ribs on the side wall, plus a broad FLAT overcab protection shield. Do not replace these horizontal ribs with vertical quarry stiffeners or high agricultural sideboard extensions. Clean orange dump and cab/dark chassis. No loading, speculative hidden hydraulics, extra axle, tanker or canvas. Preserve the short rounded cab generation and normal wheelbase. Absolute composition: show the COMPLETE subject including all equipment, ladder/boom tips and any trailer within 69–71 percent of the 1536px canvas width, balanced clear side margins about225–240px. Driver-side LEFT front three-quarter, nose LEFT/rear RIGHT, camera near headlamp height, modest perspective. Keep each vehicle's genuine proportions and natural height: do not stretch a long train or ladder to a passenger-car height target, shorten wheelbase or crop equipment. Native opaque PNG exactly1536x1024. Uniform flat museum ivory #F3EAD8 background, restrained neutral archival studio lighting, one soft contact shadow. Clean restored full-size finish: no rust, paint chips, scuffs, brown dirt, artificial patina, casting seams, toy gloss, readable invented numbers, text other than explicitly verified subject text, watermark, people, scenery, plinth, horizon, textured floor or gradient. No speculative fine grille/panel/hidden-fitting counts. FRESH TEXT-ONLY initial: zero conditioning images, zero foreign pixels. No external resize, crop, pad, mirror or recolour. Catalogue-illustration-visual-standard-v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v1.receipt.json",
+      "sha256": "0a82608b9ee00584ad46801df1ec9830628ca9e8b744437f179902b6369f51f1"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road17-initial-v1.json",
+      "sha256": "fa99735a29e404ee6bc3bdc65d890cc1aaa0451bf9dd4d049d47dc36ec8ec990"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v1.actual-precall-seal.json",
+      "sha256": "6e67fbdf894b58ed6e9516cd701d3aee9a6b17947612c1af27b29e4adf81da0b"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-D661-CABEND-BLADE",
+    "selected": true,
+    "output_sha256": "87397eb7b2a7c23dbe288850fead9b86bb61b5bc5e4152135309e3d84a8fac71",
+    "arguments_sha256": "67c7c6fb90bb1f14f69e1ba81d05a1185e8dac7361359c7ab695b9de94b98732",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Change ONLY camera distance: entire unchanged K700 with CAB/REAR-end dark blade23percent smaller, target whole width69–71percent. Preserve four wheels/two axles, two pipes, vertical grille, NO roof beacon, blade at RIGHT tail and engine noseLEFT.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v1.png",
+        "sha256": "14a55bc8ff82e9372eb8629d4cf41b69e07458be1c10182668e643c1618ca3b6"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2.receipt.json",
+      "sha256": "e72afeb8d811202abb869adcf82e5cf9a088ec5e0978bc4e58c618edaecf0837"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-D661-CABEND-BLADE-v2-precall-seal.json",
+      "sha256": "c22d51b0cd2e3f68d6d92de4340b50e63ce91ac6932df301076a0a3089645ae4"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T150K-TRACTOR",
+    "selected": true,
+    "output_sha256": "09f8c08696b0f74f904ac7c3618a5728c6e59bf9f5e241d8d44d7242ed2957cb",
+    "arguments_sha256": "33d84a5b254b8ee25d94edaf5fab81e20b6eccd0044060833f5f27d224e41bec",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Change ONLY camera distance: whole unchanged bare articulated T150K blue/grey tractor20percent smaller, target width69–71percent. Preserve four equal wheels/two axles, rectangular light mesh radiator, compact bonnet/cab, two pipes, bare rear linkage without implement.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T150K-TRACTOR-v1.png",
+        "sha256": "e9e31de75fd69cdefbd0a68e91d4057361a71da9d96cb9b0c78abfb643beb8d0"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T150K-TRACTOR-v2.receipt.json",
+      "sha256": "613e232691f167ddd0af2a9eb58f33aa53f3af15bced6131a26d010ca6640e27"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T150K-TRACTOR-v2-precall-seal.json",
+      "sha256": "eee68ad10209e6b2f44822aa4e9e11885ed3ff60422a3bd067b1d03f43e3ab82"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-ENGINEEND-BLADE",
+    "selected": true,
+    "output_sha256": "d2d3d82f42eacfdb22e7b18e4ea31e1c91b6fb01cb1dfd485d5f14c57fe0a18b",
+    "arguments_sha256": "6378443a39df08f326afad242b964d91379255d2fb6bfc3177eb876748b64dc0",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Change ONLY camera distance: whole unchanged K700 and ENGINE/FRONT-end yellow blade23percent smaller, target full width69–71percent. Preserve orange cab/bonnet, front LEFT blade with low push arms, two round roofworklamps plus amberbeacon, bare rear linkageRIGHT.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v1.png",
+        "sha256": "5d16e6238555f35dcf51b53d4fdc42b382e8fdf3f136a3bd9c8ae14d878ffb3b"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2.receipt.json",
+      "sha256": "0a1603e29a1d87b90e3d3e296aae0e4e6afd8b8a3ed6bc97b1601daeec9475ec"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-ENGINEEND-BLADE-v2-precall-seal.json",
+      "sha256": "a7d9ea200c052085756eb861bf2e28465d6ba0afcc588581fc15d3e971769815"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K701-TOWED-GRADER",
+    "selected": true,
+    "output_sha256": "52865ba124b4fb559ea75fa2ba0ce6e2566ea491ba3b38ec328ddfe73017955f",
+    "arguments_sha256": "d83144e17e4de6fe3fb7e366d67194637fa60e88b7e3d5ff69763b756625a56f",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Correct only the unsupported TANDEM wheels at the grader tail: remove the extra longitudinal trailing axle/wheel pair. The compact grader has one transverse support axle at its rear, with ONE visible near-side small support wheel and its opposite wheel naturally occluded, not two near-side wheels in a row. Keep whole tractor/four equal wheels, two stacked dark grille panels, complete towed long grader frame/mouldboard and two actuator posts. Camera-only reduce complete train24percent, target whole width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K701-TOWED-GRADER-v1.png",
+        "sha256": "837b1e07d3ec81c2a6202ec928ac9cb9efbf2fec38ddb7f23b0b4898cd9409b6"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K701-TOWED-GRADER-v2.receipt.json",
+      "sha256": "5383e5f41c06e42b9fafdcac49c9ad47d88fa610bb1b7921f38ee1246f12e750"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K701-TOWED-GRADER-v2-precall-seal.json",
+      "sha256": "eccd9f812060dafc7f214c4798148cc32a9976101c3412643e905a3ed4203aca"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-K700-PN835-PLOUGH",
+    "selected": true,
+    "output_sha256": "e931d6005244a39084bd4ad49d8514f9601c3fdf8056fcdc7d8a7be687f8135e",
+    "arguments_sha256": "fd2e88988a507c93f3162dfb70ca6e425829d28e94fbf3f7251f3be66162396b",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Correct the plough assembly ONLY: the EIGHT dark curved mouldboard bodies must hang BELOW/along the red raised transport beam on downward standards, not stand ABOVE it like an upside-down row of paddles. Preserve exactly EIGHT visible mouldboards, the long red beam raised diagonally upward/back from rear cab-end and mechanically plausible rear mount; do not turn the entire implement into an inverted plough or add support wheels. Preserve K700 tractor, four wheels/two axles. Camera-only reduce whole tractor+implement23percent, target complete width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-K700-PN835-PLOUGH-v1.png",
+        "sha256": "e2c72dc91a5e700ae1f7a2a6d815ce8858d88b714c2b4f038dc92319bbfbc73c"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-K700-PN835-PLOUGH-v2.receipt.json",
+      "sha256": "bbc5ee4887e69a83c90d9ffad1bef8cafee9a1ee2b3b3a536d82c223db92d3c7"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-K700-PN835-PLOUGH-v2-precall-seal.json",
+      "sha256": "a1f8c5ed43e704d7ba869d93ccb4ec044cbd0b88aa3875fb7b934b1b49041a20"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR",
+    "selected": true,
+    "output_sha256": "9922bc68e99de40a34b6a48a7d7bb0b84987c4a503ff94f4520997591460187a",
+    "arguments_sha256": "5bbcce1d413d789b1659561f9126a1c63e5297a1e784c4d0336f59dc545b3f41",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Change ONLY camera distance: whole unchanged two-axle wheeled excavator about12percent smaller, target width69–71percent with natural full-boom height around78–80percent. Preserve LEFT white operatorcab, orange rotating body/long hydraulicboom/ONE bucket and wheeled black chassis; keep every projection complete, no truck cab/tracks.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v1.png",
+        "sha256": "5c7c4c4ed2be7af1f4e6b31fe2bf4e66f99f0105a06d2cfbe370bf313c72a48e"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2.receipt.json",
+      "sha256": "42030881b03e1446fbdd833d638b42a52e40cf7884a31936d94696fe679d277f"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-EO3322-WHEELED-EXCAVATOR-v2-precall-seal.json",
+      "sha256": "b8c18a7ae5dc2bb503121f1d1703c5cbec88dd8da0ffb4a841a835eefc603d38"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR",
+    "selected": true,
+    "output_sha256": "23d970088c15e3725dbd09a04b63f2d328a5da026dc2eb743642d17d6ad4e1fc",
+    "arguments_sha256": "9bda632e33f87432e8f72169fa864b7883aea046b6df15b9d633fab9eabbffa7",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Correct ONLY the EXCAVATOR operator cabin: replace the tall flat-faced squared tower with the compact EA17 cabin having a rounded curved upper-front roof/glass profile and broad continuous front curved glazing, with a narrow lower frame. Cabin remains on VEHICLE LEFT of upper machinery, separate from truck drivercab. Keep folded hydraulic boom nested FORWARD over the Ural truck roof, bucket tucked under boom, three truck axles and rear counterweight. Camera-only reduce COMPLETE combination14percent, target width69–71percent, natural height, no cropping.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v1.png",
+        "sha256": "3f0cfefec2a71e309ca2722fc7b3c7f30f3186a19455a5c5cd54c55778799f97"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2.receipt.json",
+      "sha256": "413b6a04ed76d50fb36fc6889fdf105fa02a4ba819b70ae18e5a5f25755f82ef"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-5846-EA17-TRUCK-EXCAVATOR-v2-precall-seal.json",
+      "sha256": "cae2a362c399e29e79bdfeaf64d502bb3953d030a674bf2540e9057dfba2277a"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-T180-DZ24A-BLADE",
+    "selected": true,
+    "output_sha256": "bd0202b51a752fafe9250092bb0aed738ed9ddb85385d140a38e8abc49bf7d45",
+    "arguments_sha256": "bdea904694753c179045fb413a6d5dc97cbe6b2fb6b1fb41e6971477213edfe0",
+    "literal_prompt": "Use case: precise-object-edit. ONLY the supplied immediately preceding own same-group native is the edit input. Output opaque native PNG1536x1024. Retain LEFT front three-quarter nose LEFT/rear RIGHT, headlamp-height camera, genuine complete proportions, uniform #F3EAD8 and restrained clean full-size catalogue lighting. No text/watermark/weathering/new accessories. Correct ONLY blade lifting architecture: REMOVE the two large direct diagonal FRONT hydraulic cylinders between the nose top and blade. Use the source-supported long slim BLUE lifting/linkage rods running along the upper sides of the bonnet from near cab toward front pivot/yoke beside radiator, connected down to the front blade mounts. Retain the long dark LOW pusharms beside tracks, two crawlertracks, long blue louvred bonnet, yellow-upper/blue-lower cab, two round upper cabworklamps and one broad curved dark front blade; no rear ripper. Camera-only reduce complete bulldozer20percent, target full width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-T180-DZ24A-BLADE-v1.png",
+        "sha256": "1cd7fc86556e416aafee290a09dcae55c44cecd971f32064f1bdadcbf030a7d0"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-T180-DZ24A-BLADE-v2.receipt.json",
+      "sha256": "ed83a42e44b50e2183bc8056753b0b5487d0492fbc6d5f090c131090b945c2c5"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-offroad8-own-v2.json",
+      "sha256": "e7fc3c048ad6cc3549ccdf591d05ca4db81687f7e7e50f89b089f939a3a79be4"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-T180-DZ24A-BLADE-v2-precall-seal.json",
+      "sha256": "ab9577f948408d7599c1aa8aecbe8afc8d34289f154666c99f70d4a49ff4224a"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+    "selected": true,
+    "output_sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed",
+    "arguments_sha256": "e4569ddf5f2df5e2dba2e232427065ce7f677a23f5f3ed56a10070ec0513ccab",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Correct only the following source-visible body errors. Crew extension behind the front door has ONE rectangular rear crew-side window, not the two divided rear windows now shown; keep a compact extended crewcab with that one rear window. Move the bonnet external aircleaner canister from visible LEFT wing to actual vehicle RIGHT/far side: remove nearLEFT canister, leave ordinary cleanLEFT bonnet flank. Remove the invented large enclosed rear side shutter cabinets: source has an OPEN LOW dark ladder platform/deck with exposed chassis, rear turntable, spare and stabilizers, not a tall closed equipment-box body. Preserve three axles/reartandem, full stowed lattice ladder and whole front ladder tip. Camera-only reduce complete combination23percent, target entire width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-URAL4320-CREW-LADDER-v1.png",
+        "sha256": "ee6d72d0f34676c8a4d35c28759aba49b2f245ccb0f8a2964bd38ae5466c5fc5"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.receipt.json",
+      "sha256": "676483f55a7a07568c65978718995d539ebca61dffe1a2361a7db112be87a5ca"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2-precall-seal.json",
+      "sha256": "50f40926872a1c470de931315c7ad6724a0fa94ed24c3ed59ea25a8d645b4941"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-DUMP",
+    "selected": true,
+    "output_sha256": "f01018ef44b13631329dc537aef19d2614406388314376b35ccec893638d55db",
+    "arguments_sha256": "c9fcda65470d4245dfa7edbeba18fd2e899594ea45f0f02b9382ace57ed54707",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Change ONLY camera distance: whole unchanged US6 closed steelcab three-axle dump23percent smaller, target width69–71percent. Preserve high straight-sided solid open dump with verticalposts, protective headboard/spare, rear tandem and guarded round lamps.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v1.png",
+        "sha256": "5277ba4c9479e144ccd9d89f0e717a494b87e5e35039657c5ac61baa6bf568e0"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2.receipt.json",
+      "sha256": "59a874914d5f5e0bcfc6a95898abaef27e87ca26690a9f97850560c711311409"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-STUDEBAKER-US6-DUMP-v2-precall-seal.json",
+      "sha256": "10b83b0dd4eebc5c2ddf7863a048a6645c3391f128ddf817f98f8dcdda23fbf7"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "selected": false,
+    "output_sha256": "c8288e851461a43bbdded7fced690ecd845a07b703f756de80b84fb583f26ee9",
+    "arguments_sha256": "4b27b0239c1bcd1ca2457246f1c4f3286f437c44c9c8cca7ca862d1233d61768",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Correct ONLY front truck CAB/BONNET/FENDERS to the earlier Ural4320/43204 family: broad long rounded-top Ural bonnet with tall vertical-slot radiator, squared compact short Ural cab and divided flat front windshield, stock rectangular side door/window, broad separate wing MAIN round lamps fitted into the front fender panels (NOT free-standing vintage lamps on stalks), Ural-shaped frontwheel fenders and black bumper. Remove the vintage US6-style bulbous cab/narrow bonnet and stalklamps; source is Ural. External aircleaner belongs on vehicle RIGHT/FAR bonnet side, not nearLEFT. Preserve THREE front truck axles and ENTIRE EMPTY TWO-axle skeletal pole trailer on long connecting drawbar, broad solid headboard/spare and source branchingload supports; five totalroad axles, no pipes. Camera-only reduce complete train25percent, target entire width69–71percent, never shorten the drawbar or crop trailer.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v1.png",
+        "sha256": "c77d14a40e8992ebf81f3fcdcd2b1883eee09fee1a1b2e63d99abeb6d6688deb"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v2.receipt.json",
+      "sha256": "c7e2aa8cebcde6483a5baf5d99241d76a0ca2702da3dc84baf0c690edd1b2d8b"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v2-precall-seal.json",
+      "sha256": "e9f305c785696e76b309c64b02e9496b2eb68e88e99c3dfda8e0dede1ad1abf3"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP",
+    "selected": true,
+    "output_sha256": "79de54f13509b6961254e837fa5d3877cc111b0beecea7852813bcf5c9e9a4d1",
+    "arguments_sha256": "05132fab97601640c875e7b800df97980e0b17037ef95e7d0f7b7f9bf52c97e9",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY the external cylindrical bonnet-side fitting: move it from visible nearLEFT to vehicle RIGHT/FAR bonnet flank as in the actual source. Leave the visible LEFT bonnet flank plain with ordinary ventilation; do not mirror the sourceRIGHT fitting. Preserve two axles/large wheels, MAZ525 bonnet/cab/deep angular vertical-rib dump and flat overcabshield. Camera-only reduce whole truck24percent, target width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v1.png",
+        "sha256": "ed15b5891154bad34fe776fea0f6e6a99472629abdd557e1379913504fcf673a"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/receipts/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.receipt.json",
+      "sha256": "60afc077cdea06d9d631cc3783faf5d4cdeaaa9bd3cfb09a5e4200ae886f076a"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/seals/MINIGRAD-IMG-MAZ525-TWO-AXLE-QUARRY-DUMP-v2.actual-precall-seal.json",
+      "sha256": "69ffff5c9d297636279bc962dc52e3eb1cc6594a356c095cab6ee1983cbeaaee"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER",
+    "selected": true,
+    "output_sha256": "3723f0652a99fb8bc772a6758fa25274d424ae5cad4ec4b8ad27ec83a53699a1",
+    "arguments_sha256": "993db4fcd949085f06aa9547fed6e0fbd5fbb1a44400e0fda64d8bbbe49aee70",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Change ONLY camera distance: entire unchanged US6 TZ200 tanker26percent smaller, target width69–71percent. Preserve three axles, closedsteelcab, full large rounded tank, LEFT climbing ladder, topfillers, side tube/lowrearbox and horizontal spare; no independentpartscaling.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v1.png",
+        "sha256": "f523188d6bc9ad12cd0d7fc6f36c667c345b3cd985b9ad1913c5436114ec5c5c"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2.receipt.json",
+      "sha256": "ed5330388d2f662b829dbfb16a088b50f053bc3be685316768700c3a4a8e1b88"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-STUDEBAKER-US6-TZ200-TANKER-v2-precall-seal.json",
+      "sha256": "fd7147a6feec90425e1c8f1079cce93331062e4fa0d9a04c187f8fe9fdb3ecf3"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "selected": true,
+    "output_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+    "arguments_sha256": "0ffb3ae521e24fa4f09565d2e515b0d27487150e2b3497a8206179fc734bf5d4",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Change ONLY camera distance: complete unchanged newer angular Ural6361 and long highSLATTED open platform25percent smaller, target width69–71percent. Preserve THREE axles/reartandem, lateangularcab/bonnet, rectangularMAINs, roofhatch, extra rearwardsideglazing and sparebehindcab. No canvas/dump/independent wheelbase changes.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v1.png",
+        "sha256": "ed9c591e23ca1553da5e4f2c96064e3969d5fe0d9c96f1eb7294184cba939989"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.receipt.json",
+      "sha256": "a3ab4df2a061663cde8df39b7aca523ca9894ca996ec34fe1b6113e90bbdd139"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2-precall-seal.json",
+      "sha256": "011ea42afe1f0a274369d0e063fc31da7ecaadae0417637c20899e586e5d057a"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "selected": true,
+    "output_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+    "arguments_sha256": "fd91de3ae0ada22a186b415b4aababe9983a4d76e4bafaa1d1da546c81ca3e49",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT at headlamp height, restrained clean full-size materials and contactshadow. Preserve actual complete equipment/proportions; no text/watermark/newaccessories. Change ONLY camera distance: complete unchanged shortbonnet TWO-axle Bychok truck14percent smaller, target width69–71percent. Preserve tall separate plainclosed rectangular box, stockshortcab and rectangularMAINs, no refrigeration/canvas/extra doors orbodychanges.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v1.png",
+        "sha256": "356bb20c9f3a9d82f117d3537d30d2a6c77f2bed2a0fc93215c1198bbb897dbc"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.receipt.json",
+      "sha256": "f92cae7edc3839bf195afccdc21f34b628c088f29cad6548e535dae3a8193825"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road6-own-v2.json",
+      "sha256": "c6efcd2d29a541f51fac304472c3d99b560d5b3cf5e510e02113ba7e30ca720b"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2-precall-seal.json",
+      "sha256": "982ab0ff3dd25769707c57fa80bdac3964747eb8afa8160db3558cc510b53b6d"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "selected": false,
+    "output_sha256": "8b644122414445ce62c539ac4081457ef25daa15969c1f0efd472bb811159d20",
+    "arguments_sha256": "7e67f093c8d99a2c4ff74dcf7d6e965411a235a1ddc322fb4e975c89eb19442b",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY the rear carrier: REMOVE the invented tall closed side equipment boxes/shutter cabinets around rear wheels. Source is an OPEN LOW dark flat ladder platform/deck with exposed chassis, rear turntable/operatorseat and retracted striped stabilizer posts, not a closed fire-engine equipmentbox. Preserve TWO axles/no rear tandem, compact cabover, entire nested stowed lattice ladder, operator controls/seat and rear turntable. Keep existing cab warningbeacons. Camera-only reduce whole combination16percent, target COMPLETE width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v1.png",
+        "sha256": "4b53eaa6c3afcdd6091fbf801ca042aa2b4d0536c8bc86130f6a6fa5704fea6c"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v2.receipt.json",
+      "sha256": "1e6ec5b384e29c757ab881294c2cbfccdd7af870eb9e1bf97b59746dac9a8c48"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v2-precall-seal.json",
+      "sha256": "a6d383d0266204fb6ef765402a0e6843e5e7f79dfdf099e574bc6ef4a366aca8"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "selected": false,
+    "output_sha256": "9a07ab41eec3019477af17517780ab3a1110538491e13958a8555fdbd26f5650",
+    "arguments_sha256": "3b11a51a7a1398d591c30ea227a94be67cb356440e1d0456157a55617bb5254a",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY the broad FRONT FACE below the bonnet: replace the blank sealed panels with the actual visible tall NARROW VERTICAL radiator/vent slots across the hood front, including a darker central inset front grille zone with a few horizontal protective bars. Retain the ONE raised LEFT cab at near/IMAGE RIGHT and LOWwidehoodcentre/farRIGHT at IMAGELEFT; never add second highcab. Keep FOUR axles2+2, tallsolidheadboard, open pipe deck and THREE large hollow pipes stacked low triangularly, no trailer/dropsides. Camera-only reduce ENTIRE loadedcarrier27percent, target fullwidth69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v1.png",
+        "sha256": "b3f745970a8702ee3d8d97e1b94f13d6999408337446cb0daedaaea4f21cb962"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v2.receipt.json",
+      "sha256": "2e40a118fab6fd8ea3ca9372a70e36a22ec085f9b8f6e061adfeed0831e53027"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v2-precall-seal.json",
+      "sha256": "bf4ed7838cc2a00aee2f5375fbb5b9c662058336e8c48fe144c47b53ba4b9740"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "selected": false,
+    "output_sha256": "248b563375a880d48d6bf3b6f4c6be875312dac6ef5f5b7f9167016fa83d3bb4",
+    "arguments_sha256": "43a5416e3da53aaf4153f947d82748f14ba97d55a92cfebe8af7d6d5a1867fa5",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY nearLEFT tank-side hard tube housings to TWO long straight cylindrical housings stacked horizontally one above the other, with ordinary endcaps/retaining bands. Do not use a flexible corrugated hose or add pump/ladder/roofequipment. Preserve short131cab, THREE axles, horizontal tank/filler, forward cabinet/extinguisher/spare, plain pressedcabroof with only stockmarkers and NO beacon/signboard. Shared representative blue/white nooperatorlabels. Camera-only reduce WHOLE truck24percent, target width69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v1.png",
+        "sha256": "df984821c04f5c7b248d2b1be34fd0b350939cce9ec869a3bfe2b3ad265c38ca"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v2.receipt.json",
+      "sha256": "483413283b7f5f9ea6a4421d212476c62a93ceec8fd0f972090f048775dc3ef9"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v2-precall-seal.json",
+      "sha256": "4865c1a71b97fc0a7c525ffeefce2d8354f29de2930cb28dc955a6610435dbe0"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN",
+    "selected": true,
+    "output_sha256": "7d8aec5182dce298f14ba54ca7cf84144ac0c77b8e5d66599e3fe85dcc6f779b",
+    "arguments_sha256": "9a13e5223fc2b98e321f149612c88d86c23754d93c2c8824a1adeb659b22bcb9",
+    "literal_prompt": "Use case: precise-object-edit. ONLY this immediately previous own Ural emptyroadtrainv2 input. Change ONLY camera distance: uniformly render entire unchanged truck+drawbar+poletrailer7percent smaller, target whole width69–71percent of opaque native1536x1024. Preserve corrected Ural bonnet/cab and fender-integrated roundMAINs, THREE truck axles plus TWO trailer axles, broadsolidheadboard/spare, all raisedloadsupports, full naturally long connectingdrawbar. No pipes/croppedtrailer/shortening/redesign. LEFT front3quarter/noseLEFT, headlampheightcamera, uniform #F3EAD8, full-size restrained studiofinish and softcontactshadow. No text/watermark/externaltransforms.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v2.png",
+        "sha256": "c8288e851461a43bbdded7fced690ecd845a07b703f756de80b84fb583f26ee9"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3.receipt.json",
+      "sha256": "ac4f98725cd602c1d7c03bf3851699f6b5d76f5853399551a58433edc2c9f394"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-ural-empty-train-camera-only-v3.json",
+      "sha256": "3377dc8f8844a88aca13cb119cca1e86dfd8e1b1aca931efe5bb10a503be1636"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-URAL43204-EMPTY-POLE-ROADTRAIN-v3-precall-seal.json",
+      "sha256": "535eee73fbddf561c5e71097d3228810bbfef60b1f8ac5eeb46941051ac5f860"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE",
+    "selected": true,
+    "output_sha256": "b092c12645c0b06cb4865418f23961eb513b60efe5a3993ff9e9dbdabb7e42c4",
+    "arguments_sha256": "c5fbbf28c3998b56127120c34b9cde8d9078b69a92f3569f87123b52ba3c7ed7",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Correct ONLY forward travel boom support: replace the short A-shaped bracket now meeting the hook with a TALL slender A-frame rising from front bumper all the way to the UNDERSIDE OF THE BOOM ahead of the cab, mechanically supporting the stowed boom. It must contact the boom, NOT hang from or hold the hook. The suspended pulley block/ONE hook hangs freely forward of this support with a visible airgap, no support attached to hook. Preserve whole THREE-axle longbonnet truck, glazed rear cranecab, forward telescopic BOXboom, retracted stabilizers. Camera-only reduce complete truck/boom/hook19percent, target overallwidth69–71percent.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v1.png",
+        "sha256": "82c14f50e3b52a354f0c6002fe41fb7fd9eeacbba7ac47a8674ab9e23ce2ff6f"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2.receipt.json",
+      "sha256": "d8d1b6f5b8ebfa5a7b2807b5bbb019d952aeb15f3b901de58530a0222679e5e3"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-ZIL133GYA-KS3575A-CRANE-v2-precall-seal.json",
+      "sha256": "7a81624287f0d6a7d79182533ff6f8dbdf3d004ccc941134d92c2f1af196fb8b"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER",
+    "selected": true,
+    "output_sha256": "7eb3e5677ee244c191f3a4a956b6b5c8e64468650845a4b77e0588fb321bafa4",
+    "arguments_sha256": "b080ddb1b40c15ab321fdd362fda8fcc8561ba9cbc463dc3c0211ad8da566758",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Change ONLY camera distance: whole unchanged Aeroflot131 tanker24percent smaller, target width69–71percent. Preserve THREE axles, shortcab, physical RAISED roof signboard and RED beacon atop it, cylindrical tank/filler/side hardhousings/front cabinet/spare. Keep verified АЭРОФЛОТ text; no other lettering.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v1.png",
+        "sha256": "d73b05247ea686b3249d890e19ced5b93b7de50688c9b15eabc43c301349ca2a"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2.receipt.json",
+      "sha256": "34e68d7274eef6b87c335dac5af87c4a5abbd2d770e8d81e7b31820f6f35c30e"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-ZIL131-AEROFLOT-ROOFBOARD-TANKER-v2-precall-seal.json",
+      "sha256": "10ba35d2600a4179f51ef9b4871e4f5ce308a0689c60cc87cb26dbdfae714801"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "selected": true,
+    "output_sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88",
+    "arguments_sha256": "a6999d55983436d9193169c0b4d039eecc5233f5867cce609014072485634461",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group generated native. Output opaque native PNG1536x1024, uniform #F3EAD8, LEFT frontthreequarter noseLEFT/rearRIGHT, headlamp-height camera, restrained full-size clean catalogue materials/light/contactshadow. Preserve complete genuine equipment/proportions, no speculative text/newaccessories or external transforms. Change ONLY camera distance: whole unchanged earlier rounded Ural THREE-axle dump18percent smaller, target width69–71percent. Preserve TWO long HORIZONTAL raised side ribs, empty angular low dump/flatshield, correct farRIGHT bonnetaircleaner, ordinaryshortcab and roundwingMAINs. No vertical agricultural extensions or different equipment.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/body-audit/generation/masters/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v1.png",
+        "sha256": "ac12146f6b94dfb61f53111eebd0060d98cfc87b70e6ffded42a9aa53b68df34"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.receipt.json",
+      "sha256": "8fe9cd1d61faa25a387eb6c5c54dfa36d1770c152f00460395c4a4fe4121583d"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-road7-own-v2.json",
+      "sha256": "6667609757513c3d65aa25a39dff15701f77687335ea77cf9d51f202b7539fd2"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2-precall-seal.json",
+      "sha256": "34bddc53550f2425b6a4633f5d5a099d38cc17544aa34e9a789f19c5c1af7602"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "selected": true,
+    "output_sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3",
+    "arguments_sha256": "e1f286dd07b54d5baeede68e06ff02f690572d7132c378166c0eac1b35915deb",
+    "literal_prompt": "Use case: precise-object-edit. ONLY supplied immediatelyprevious own same-group native. Opaque native PNG1536x1024, LEFT front3quarter noseLEFT/rearRIGHT at headlampheight, uniform #F3EAD8, restrained full-size clean archivalstudio finish. Preserve whole subject/proportions, no text/watermark/externaltransform. Restore ONLY the missing compact retracted outrigger JACK POSTS at the OPENLOW platform: one forward near-side vertical stabilizer immediately behind cab and one rear near-side vertical stabilizer at platform rear, with small retracted footpads/mounts below deck. Red posts with restrained diagonal lightstripes, mechanically attached; far-side counterparts may be naturallyoccluded. Do not add enclosedsideboxes/shutters or extend supports onto ground. Preserve correct TWOaxle truck, openLOWdeck/exposedchassis, turntable/operatorseat, whole stowed lattice ladder and warningbeacons. Keep CURRENT camera distance/scale/pose unchanged.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v2.png",
+        "sha256": "8b644122414445ce62c539ac4081457ef25daa15969c1f0efd472bb811159d20"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.receipt.json",
+      "sha256": "e9222e39b43f39222262e7a8b9ad2c747d9e29534738277faf0e93ad74296661"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-final-three-own-v3.json",
+      "sha256": "2e2fd73c0ef15e9507a62c86a3f475f57d02f2b830329673bb45994f01334faf"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3-precall-seal.json",
+      "sha256": "8d332094e12e9b39fd69e65757bf33ff3839f738a6aa311ddc4c716c9561de0e"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK",
+    "selected": true,
+    "output_sha256": "5ed3e2062dd29c9bd1377dcadf1a370d51960f7284dc4c53e5de1ac088b4ff0e",
+    "arguments_sha256": "4e67566cd16c55e92068cdfc15dd69f2f2930b11f946d81956dee0ca138b59c2",
+    "literal_prompt": "Use case: precise-object-edit. ONLY supplied immediatelyprevious own same-group native. Opaque native PNG1536x1024, LEFT front3quarter noseLEFT/rearRIGHT at headlampheight, uniform #F3EAD8, restrained full-size clean archivalstudio finish. Preserve whole subject/proportions, no text/watermark/externaltransform. Change ONLY camera distance: ENTIRE unchanged fouraxle singleLEFTcab loadedMAZ7910 about12percent smaller, target COMPLETE width69–71percent. Preserve corrected frontverticalslots/darkcentralgrillebars, broadLOWhood, tallheadboard and THREEhollowpipes on wholeopen deck. No secondpod, trailer/shortening/redesign.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v2.png",
+        "sha256": "9a07ab41eec3019477af17517780ab3a1110538491e13958a8555fdbd26f5650"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3.receipt.json",
+      "sha256": "3dd211a5deeceeb448b91e17960a350a108742764cc5e25536b194aaafa1b41d"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-final-three-own-v3.json",
+      "sha256": "2e2fd73c0ef15e9507a62c86a3f475f57d02f2b830329673bb45994f01334faf"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-MAZ7910-LOADED-PIPE-DECK-v3-precall-seal.json",
+      "sha256": "6f093d1fad6ccbba0715f273aab9972169c1ce4e4a70468a63bc296afd6f66e4"
+    },
+    "call_count": 1
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL131-TANK-NO-BEACON",
+    "selected": true,
+    "output_sha256": "ce5043381ad6d9cdb7441824f9a0aae1777bedfe4307c5ab6d7aecf76404bab6",
+    "arguments_sha256": "0c0fe0d83540985681ea17fb849549c61135203b9cbc1d5d0069e9faa421cc6e",
+    "literal_prompt": "Use case: precise-object-edit. ONLY supplied immediatelyprevious own same-group native. Opaque native PNG1536x1024, LEFT front3quarter noseLEFT/rearRIGHT at headlampheight, uniform #F3EAD8, restrained full-size clean archivalstudio finish. Preserve whole subject/proportions, no text/watermark/externaltransform. Change ONLY camera distance: ENTIRE unchanged131tank truck6percent smaller, target width69–71percent. Preserve THREEaxles, plainstockmarker roof NO beacon/signboard, tank/filler/frontcabinet/extinguisher/spare and TWO stacked long straight hard LEFT housings. No body/equipment changes.",
+    "transparent_background": false,
+    "own_conditioning_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v2.png",
+        "sha256": "248b563375a880d48d6bf3b6f4c6be875312dac6ef5f5b7f9167016fa83d3bb4"
+      }
+    ],
+    "actual_receipt": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/receipts/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3.receipt.json",
+      "sha256": "06b18fcc98b2a70b244668244924376a40f577db2451424d759b55df971cf508"
+    },
+    "actual_GO": {
+      "path": "<REPO>/work/minigrad-images-20261129/root-go-final-three-own-v3.json",
+      "sha256": "2e2fd73c0ef15e9507a62c86a3f475f57d02f2b830329673bb45994f01334faf"
+    },
+    "actual_preseal": {
+      "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/sealed/MINIGRAD-IMG-ZIL131-TANK-NO-BEACON-v3-precall-seal.json",
+      "sha256": "3e248c6cc6d84c4211b3e19ed3bd4392bc2510377fe0e77d53976af2ecb406cb"
+    },
+    "call_count": 1
+  }
+]

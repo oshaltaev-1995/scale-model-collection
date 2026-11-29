@@ -1,0 +1,56 @@
+{
+  "schema": "MINIGRAD_BOUNDED_TEXT_PACKET_CHECKSUMS_V1",
+  "at_utc": "2026-11-29T22:16:21.244533+00:00",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 2472,
+      "sha256": "39349f73ac00ab2945b67b9be708684cea6521920bb3f100e70089577ecdf5aa"
+    },
+    {
+      "file": "bindings.json",
+      "bytes": 41634,
+      "sha256": "d8d114a600940cc9574db80b44abbdade0388aefa8bd0a271298bf680dfe4d33"
+    },
+    {
+      "file": "exact-prompts.json",
+      "bytes": 195166,
+      "sha256": "fb1dcc501aed001e6d36566a140b80d06feace77c544adeb49aaa3687936f4a6"
+    },
+    {
+      "file": "factory-contract-and-input-pins.json",
+      "bytes": 144647,
+      "sha256": "c124ec5a710b3e2fac1e2ca7b74a7abe26da995c79e5c86e367c9e2012992cf1"
+    },
+    {
+      "file": "masters.json",
+      "bytes": 135737,
+      "sha256": "0d5c602fe7f413e485acdde5d4ac8e3d04bde7d9cb59ed3000a932a64df0f93b"
+    },
+    {
+      "file": "operational-interruption.json",
+      "bytes": 4230,
+      "sha256": "660920c306ab0f47d390632dccc06af418fa5dbc50d07b851a7a978028208576"
+    },
+    {
+      "file": "publication-body-checks.json",
+      "bytes": 125865,
+      "sha256": "548fad3e0711c637403e75982dd106c8ab8bbfa5eaabd1e89932da5b9718d9fe"
+    },
+    {
+      "file": "rejected-and-technical.json",
+      "bytes": 102905,
+      "sha256": "1d22252839db8276e7fc9b07097f8caab3f24a5326b242e416984b60dad06487"
+    },
+    {
+      "file": "source-review.json",
+      "bytes": 306666,
+      "sha256": "5f3c6ab78f448d59de4873469abf2fab5567189e60d8e47b09921a82a563c825"
+    },
+    {
+      "file": "verification-summary.json",
+      "bytes": 12053,
+      "sha256": "c238ccbfd7b5f8bf1a2ecb207b75e36507ecf8bdcbc9dab3cc477df55f7f157a"
+    }
+  ]
+}

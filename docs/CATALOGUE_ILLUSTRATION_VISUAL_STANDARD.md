@@ -90,6 +90,23 @@ The [MiniGrad correction record](renovation-2026/reports/2026-11-30-MINIGRAD-THR
 identifies three withdrawn masters and their reviewed replacements; it supersedes their old subject
 approvals while retaining the original evidence.
 
+### Actual reference inputs and generation mode
+
+For the Owner's reference-redraw workflow, use reviewed vehicle/model images as actual geometry
+inputs to the generator, then create the new catalogue illustration under the canonical camera,
+background and framing contract. Record each dispatched input's path, SHA and role. Viewing a
+photograph and translating it into a prompt is `research_grounded_text_only`, not visual
+conditioning. Editing only an earlier generated image does not establish that the real prototype
+photographs were supplied. A style anchor is not a substitute for geometry references.
+
+Do not impose zero external image inputs as a blanket batch default. Qualify usable inputs under
+the applicable source/rights rules and the Owner's instructions. If a particular reference cannot
+be supplied, seek a suitable alternative or report an unresolved input gap; do not silently replace
+the requested workflow with text-only generation. Any text-only exception must be explicit in the
+job scope before generation and clearly identified in its report. The
+[reference-input audit](renovation-2026/reports/2026-11-30-FACTORY-REFERENCE-INPUT-AUDIT.md)
+records the earlier mismatch between the expected workflow and actual dispatched arguments.
+
 ## Reusable generation instruction block
 
 The application appends the following versioned block to every active V2, R4 and research-grounded

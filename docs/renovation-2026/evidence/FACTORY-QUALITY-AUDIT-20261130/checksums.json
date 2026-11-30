@@ -1,0 +1,45 @@
+{
+  "schema": "FACTORY_QUALITY_BOUNDED_PACKET_CHECKSUMS_V1",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 4323,
+      "sha256": "406319df0d2b794a70155cbfbbd2014a2e59e85d6dd8a892209613dfdc462417"
+    },
+    {
+      "file": "campaigns.json",
+      "bytes": 13636,
+      "sha256": "4da6f1a1d068b96893f155cf3b5e81c383d32c6d9c33736e8c8267412d8584ea"
+    },
+    {
+      "file": "confirmed-issues.json",
+      "bytes": 19518,
+      "sha256": "be76f4bbd193446748d91ab79562b1aa57872d62c8fc30cdf2b2e31ed59db85f"
+    },
+    {
+      "file": "historical-comparison.json",
+      "bytes": 71343,
+      "sha256": "8427f294b6d30ec5b04f5711f2359e1e6edca1ab4c5e0d9bda7212b4c0bc2578"
+    },
+    {
+      "file": "input-pins.json",
+      "bytes": 4858,
+      "sha256": "5ec4e84a1d7b00d0a1274e173791363deb448572ced1542e83b407212de46ffc"
+    },
+    {
+      "file": "review-queue.json",
+      "bytes": 972057,
+      "sha256": "a0935bf51180faeccdf8a63d5e19ef3be3eada54a26856c337897ba0ec7c8e52"
+    },
+    {
+      "file": "sample-observations.json",
+      "bytes": 70805,
+      "sha256": "6a7cbd4d121c486b1cd1d517430ee21438f4bf2e336b4913d23efeda079bdb75"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 1967,
+      "sha256": "4e1c62d080d83687a9fe87b85b2fc68ab0b8ffa735e5492f1e1ccec8befe3e52"
+    }
+  ]
+}

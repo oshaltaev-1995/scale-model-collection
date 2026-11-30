@@ -1,0 +1,323 @@
+{
+  "count": 8,
+  "rows": [
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+      "native": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-CREW-LADDER-v2.png",
+        "sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed"
+      },
+      "severity": "high",
+      "independent_verdict": "CONFIRMED_VISIBLE_CREW_DOOR_TOPOLOGY_MISMATCH",
+      "native_observed": [
+        "The near/LEFT extended cab has two independently outlined side doors: front driver door plus a separate rear passenger door below the rear crew window, with its own conspicuous horizontal handle and lower/full-height boundary."
+      ],
+      "source_observed": [
+        "Angle02 exposes the LEFT crew side. One front cab door is defined; the rear crew window sits in a continuous red rear-cab panel. The panel below it carries small fittings/markings rather than the native rear-door outline and handle.",
+        "Angle01 shows the opposite flank and corroborates the extended rear-window cab form; it does not justify adding a rear passenger door."
+      ],
+      "conclusion": "Confirmed body-opening/topology discrepancy, beyond ordinary paint or miniature casting texture. A plausible alternative four-door full-size crew cab is not evidence that this photographed target has that cab.",
+      "required_features": [
+        "Keep the extended crew cab and rear crew window, but continuous rear side panel below/around it without a separate rear-entry handle/perimeter; preserve front cab door, three axles and ladder configuration."
+      ],
+      "limits": [
+        "Exact hidden crew access/internal arrangement not established; no full-vehicle fidelity claim from this bounded check."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0021-MC-angle01-e852fdc83f04.native",
+          "sha256": "4607d869e2d0b5e0caa35bd079285d50dcb86be46635d44ada73e578aea4f7ca",
+          "dimensions": [
+            640,
+            361
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        },
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0021-MC-angle02-79681cc516cb.native",
+          "sha256": "0664f0b5c0aecf48072d3af4fd7cd4b992cd26b2cb0be1c62a32a597d375ded6",
+          "dimensions": [
+            640,
+            280
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        }
+      ],
+      "evidence_grade": "ROOT_FULL_PLUS_INDEPENDENT_FULL",
+      "scope": "Visible discrepancy for the photographed configuration; all shared targets need separate configuration qualification."
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "native": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-v2.png",
+        "sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a"
+      },
+      "severity": "high",
+      "independent_verdict": "CONFIRMED_VISIBLE_FRONT_GRILLE_ARCHITECTURE_MISMATCH",
+      "native_observed": [
+        "The front panel contains FOUR vertical banks of horizontal openings, divided by THREE substantial body-colour uprights."
+      ],
+      "source_observed": [
+        "Angle01 clearly shows TWO banks of horizontal slots with ONE central upright/bridge. Angle02 is rear-facing and does not change that front evidence."
+      ],
+      "conclusion": "This is a different front grille division/layout, not merely an uncertain count of fine horizontal slots. Rear tandem/fifth wheel and broad cab identity do not resolve it.",
+      "required_features": [
+        "Restore two broad grille banks separated by one central upright; retain low rectangular bumper MAIN lamps, bonnet-top intake, three axles and fifth wheel."
+      ],
+      "limits": [
+        "No factory year, exact model-generation substitute or exact slot metrology inferred."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0016-MC-angle01-9b31b4b59a8e.native",
+          "sha256": "5da615e7f50076cfbbcbb674e835c8ce5e073a73bff8236832a41ac8418db107",
+          "dimensions": [
+            700,
+            525
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        },
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0016-MC-angle02-15035b634f7b.native",
+          "sha256": "29a313286627f13d60e84651d0a3656c58b95d9e49bd83427d930deab1833b51",
+          "dimensions": [
+            700,
+            525
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        }
+      ],
+      "evidence_grade": "ROOT_FULL_PLUS_INDEPENDENT_FULL",
+      "scope": "Visible discrepancy for the photographed configuration; all shared targets need separate configuration qualification."
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "native": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-v3.png",
+        "sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3"
+      },
+      "severity": "medium",
+      "independent_verdict": "CONFIRMED_VISIBLE_SERVICE_BEACON_LENS_COLOUR_MISMATCH",
+      "native_observed": [
+        "Both raised cab-roof warning beacon lenses are amber/orange."
+      ],
+      "source_observed": [
+        "PHOTO01 shows blue cab-roof beacon lenses; elevated PHOTO02 also independently shows blue lenses. These are not an orange body reflection."
+      ],
+      "conclusion": "The physical beacon presence is correct, but its visible warning-equipment lens colour is not. This should be handled as service-equipment fidelity, not ordinary truck paint-colour waiver. No legal classification of the beacon is asserted.",
+      "required_features": [
+        "Match the photographed blue beacon lenses while retaining their placement and the accepted two-axle ladder truck body."
+      ],
+      "limits": [
+        "Fine ladder-section/pulley/control detail not reviewed; no general cab/front approval from this check."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/hold-research/MIN-C0035-13c5740-PHOTO01.native",
+          "sha256": "4654a09e760821ac1e4631422c7e52a90b9d12eccca0f9ff31023abfdb7430ca",
+          "dimensions": [
+            640,
+            352
+          ],
+          "miniature_model_evidence_eligible": true
+        },
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/hold-research/MIN-C0035-13c5740-PHOTO02.native",
+          "sha256": "6cdca16f4d6a5714340be0633f7032628ceb184a200711415333751a010026ed",
+          "dimensions": [
+            640,
+            960
+          ],
+          "miniature_model_evidence_eligible": true
+        }
+      ],
+      "evidence_grade": "ROOT_FULL_PLUS_INDEPENDENT_FULL",
+      "scope": "Visible discrepancy for the photographed configuration; all shared targets need separate configuration qualification."
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "native": {
+        "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-KIROVETS9450-TRACTOR-v2.png",
+        "sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c"
+      },
+      "severity": "high",
+      "independent_verdict": "CONFIRMED_UNSUPPORTED_HOOD_FRONT_AND_LIGHT_ARCHITECTURE",
+      "native_observed": [
+        "A tall perforated/mesh-like front grille extends down between two conspicuous low paired headlamp clusters in shaped dark corner housings.",
+        "The cab roof has raised paired square-ish light pods."
+      ],
+      "source_observed": [
+        "Angle01 clearly exposes a largely blank flat grey hood-front plate, with a small centre emblem; it lacks the native low paired headlamp-cluster architecture.",
+        "Both source views show the simpler box-like bonnet/front relationship and small round roof work lights rather than the native styled light pods."
+      ],
+      "conclusion": "Confirmed unsupported fascia/lighting architecture. I support correction of the depicted front, but do NOT infer which later tractor model or historical generation supplied the render design; that identity is not established by these photos.",
+      "required_features": [
+        "Use the photographed flat grey front panel and restrained lower red edge rather than mesh plus low paired clusters; preserve the articulated four-wheel tractor configuration and source roof round-light character."
+      ],
+      "limits": [
+        "Source exposes the opposite flank from the canonical native, so exhaust/intake side placement and hidden controls are not absence-based defects here."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0019-MC-angle01-2f24514ae39e.native",
+          "sha256": "807a4ba6dc138be7c072dd4b3620a5d021f5cb8628e5dd14e9f6fe823e802642",
+          "dimensions": [
+            640,
+            476
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        },
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0019-MC-angle02-5bdf86cafcde.native",
+          "sha256": "284839b8a4abcc8307785e8b538acc9c5c95e93d0c1d8803667741c12f7f56d1",
+          "dimensions": [
+            640,
+            408
+          ],
+          "miniature_model_evidence_eligible": "not_explicitly_flagged"
+        }
+      ],
+      "evidence_grade": "ROOT_FULL_PLUS_INDEPENDENT_FULL",
+      "scope": "Visible discrepancy for the photographed configuration; all shared targets need separate configuration qualification."
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "native": {
+        "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-v2.png",
+        "sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88"
+      },
+      "severity": "high",
+      "independent_verdict": "CONFIRMED_QUALIFIED_EXCESS_FORWARD_CAB_GUARD_EXTENT",
+      "native_observed": [
+        "The dump-body overhead guard covers essentially the full cab roof and extends in front of the upper windscreen/leading roof station, creating a long forward canopy over the cab."
+      ],
+      "source_observed": [
+        "The guard on the actual model is a much shorter plate reaching over the REAR portion of the cab roof; the cab front roof and windscreen station remain ahead of its leading edge.",
+        "The same source/native pair agrees on the broad three-axle bonneted truck and two long horizontal dump-side ribs; those matching features do not establish the guard extent."
+      ],
+      "conclusion": "I confirm the direction of the mismatch from which longitudinal cab station lies under the guard, with a qualification: source is a higher-angle single photo and this is not a metric overhang measurement. Camera differences prevent exact dimensions, but do not plausibly turn the short rear-roof plate into the native full-roof/front-projecting canopy.",
+      "required_features": [
+        "Reduce the forward guard projection so its leading edge stays over the rear roof portion rather than ahead of the windscreen; retain the two horizontal bed ribs and three-axle configuration."
+      ],
+      "limits": [
+        "Only one saved source angle; exact guard length/clearance, possible operating positions and all cab details are not proved. No new cab-generation error is inferred."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/minigrad-pilot-20261127/hold-research/MIN-C0045-7d90a8c-PHOTO01.native",
+          "sha256": "8acaadd4098d5458acb48cf80a0586ce553aee29c0672f993fd8bf4b4931683d",
+          "dimensions": [
+            1836,
+            1180
+          ],
+          "miniature_model_evidence_eligible": true
+        }
+      ],
+      "evidence_grade": "ROOT_FULL_PLUS_INDEPENDENT_FULL",
+      "scope": "Visible discrepancy for the photographed configuration; all shared targets need separate configuration qualification."
+    },
+    {
+      "group_id": "ELECON-IMG-URAL55571-DUMP",
+      "native": {
+        "path": "<REPO>/work/elecon-images-20261129/body-audit/generation/masters/ELECON-IMG-URAL55571-DUMP-v2.png",
+        "sha256": "2c82331a60755ef6148b5c083aa7262d9de8677f29c56420be35a2ecd9e8fafc"
+      },
+      "severity": "material_visible_configuration",
+      "independent_findings": [
+        "The native canopy is enlarged into a long awning projecting far forward over most of the bonnet. In both saved miniature views its forward edge is around the cab/windscreen zone, with most of the bonnet uncovered.",
+        "This changes the silhouette and physical clearance of the protective body equipment; it is not ordinary colour or a fine rib/casting difference."
+      ],
+      "ROOT_confirmation": "Both miniature photos place the guard front edge at or around the cabin/windscreen region; selected native projects it far forward above much of the bonnet. This is a substantial longitudinal guard/vehicle configuration mismatch, not ordinary colour.",
+      "limits": [
+        "No exact pixel-derived real-world dimension ratio claimed; different camera heights preclude millimetre measurement. Hood/wing minor outline differences are secondary to the large canopy reach."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-80731-1.native",
+          "expected_sha256": "40b8f61a2e12a0bc8256e0739da22fd56345133db079216dcf4adda0dd6296f9",
+          "actual_sha256": "40b8f61a2e12a0bc8256e0739da22fd56345133db079216dcf4adda0dd6296f9",
+          "exists": true,
+          "expected_matches": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea.jpg",
+          "expected_sha256": "4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea",
+          "actual_sha256": "4698de9850988c9c0e3049d1b39a43748ae597e20b0d85a203d0a0d4753cecea",
+          "exists": true,
+          "expected_matches": true
+        }
+      ],
+      "evidence_grade": "INDEPENDENT_FULL_PLUS_ROOT_FULL",
+      "scope": "Photographed configuration only. Mapped releases are review targets, not all asserted defective."
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-FIRE",
+      "native": {
+        "path": "<REPO>/work/elecon-images-20261129/scope-audit/generation/masters/ELECON-IMG-ZIL131-FIRE-v3.png",
+        "sha256": "1dc5988e5510a2a43df954367ec100a2326e9fa71778f2d6564ae948904835d7"
+      },
+      "severity": "material_visible_configuration",
+      "independent_findings": [
+        "Native visibly adds TWO blue roof beacons. Both exact Elecon miniature frames show ONE visible blue beacon on the cab roof, with the large source exposing the roof and its opposite front area.",
+        "An extra emergency beacon is additional visible service equipment, not an ordinary paint difference. At minimum the second beacon lacks positive support for the principal Elecon target."
+      ],
+      "ROOT_confirmation": "Both actual source frames show one blue roof beacon on the photographed Elecon fire vehicle, while the native visibly has two. Added service equipment is unsupported for this pictured target. Full compatibility of all nine mapped releases has not been checked; do not call all nine definitely wrong.",
+      "limits": [
+        "A hidden fixture cannot be excluded absolutely from a single oblique image; verdict concerns the unsupported extra visible beacon against both available exact target frames. No exact nozzle/valve/casting metrology."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/retail-facts-only/product-photos/homerailway-78746-1.native",
+          "expected_sha256": "cded17d4a62c7b4b2a53ad09374fcb94f55ff045a834906da840022ab2519401",
+          "actual_sha256": "cded17d4a62c7b4b2a53ad09374fcb94f55ff045a834906da840022ab2519401",
+          "exists": true,
+          "expected_matches": true
+        },
+        {
+          "path": "<REPO>/work/elecon-arek-pilot-20261127/gallery-physical-review/native-photos/1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e.jpg",
+          "expected_sha256": "1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e",
+          "actual_sha256": "1648163e277ddf874030e92a3e6476371108441fb30f81e2a9e196441a1f992e",
+          "exists": true,
+          "expected_matches": true
+        }
+      ],
+      "evidence_grade": "INDEPENDENT_FULL_PLUS_ROOT_FULL",
+      "scope": "Photographed configuration only. Mapped releases are review targets, not all asserted defective."
+    },
+    {
+      "group_id": "NEXT4-ZIU9",
+      "native": {
+        "path": "<REPO>/work/next-four-images-20261129/finoko-audit/generation/masters/NEXT4-ZIU9-v3.png",
+        "sha256": "491d062fac9442b8eb81504e780d422bcb809643a7210b8b67614693f1bf3eff"
+      },
+      "severity": "material_visible_configuration",
+      "independent_findings": [
+        "In the clearest Finoko source, front rectangular amber indicators sit distinctly ABOVE the round main lamps. The native moves the near rectangular amber unit BESIDE the main headlamp on essentially the same low row.",
+        "This is a defining relative lamp layout, not ordinary paint. The SSM frame is much more oblique and weaker for exact vertical placement but does not resolve the mismatch."
+      ],
+      "ROOT_confirmation": "The Finoko photographed front places the rectangular amber turn signal ABOVE the round main headlamp, near the lower windscreen line; selected native places amber and clear signal blocks BESIDE the round main on the same low row. This is a front-lighting topology mismatch for that pictured configuration. Other shared releases need their own checks.",
+      "limits": [
+        "LEFT window integer is not established by these RIGHT-side source frames; roof-box fine form differs between makers and is not silently accepted as exact."
+      ],
+      "source_photos": [
+        {
+          "path": "<REPO>/work/ssm-pilot-20261127/conflict-retail-evidence/products/SSM4001-actual-photo.jpg",
+          "expected_sha256": "0436fb5316249e8a07970d5e4bf271212ad93c79988769190eaab0aac5cd6e2d",
+          "actual_sha256": "0436fb5316249e8a07970d5e4bf271212ad93c79988769190eaab0aac5cd6e2d",
+          "exists": true,
+          "expected_matches": true
+        },
+        {
+          "path": "<REPO>/work/five-new-datasets-20261128/finoko-review/source-photo-facts-only/RIT-OBS-1219-PHOTO02.native",
+          "expected_sha256": "4f2cb8c496bd17567c239d787c82295013fb982483ff48a4ecf05acf30f2c750",
+          "actual_sha256": "4f2cb8c496bd17567c239d787c82295013fb982483ff48a4ecf05acf30f2c750",
+          "exists": true,
+          "expected_matches": true
+        }
+      ],
+      "evidence_grade": "INDEPENDENT_FULL_PLUS_ROOT_FULL",
+      "scope": "Photographed configuration only. Mapped releases are review targets, not all asserted defective."
+    }
+  ],
+  "all_mapped_cards_defective_claim": false
+}

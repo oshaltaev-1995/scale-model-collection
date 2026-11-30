@@ -1,0 +1,78 @@
+{
+  "root_input_pins": {
+    "<REPO>/work/factory-quality-audit-20261130/input-inventory/final-inventory-manifest-v2.json": "eeb157d521c3b29c424d2c654cfcc50120ce6ea26dbac6b212520b38f0da31d2",
+    "<REPO>/work/factory-quality-audit-20261130/input-inventory/campaign-summary-v4.json": "156436b3f1396d79344e9e66211ac0da08de5aaeb20bbfe04a2ab80f9718478e",
+    "<REPO>/work/factory-quality-audit-20261130/input-inventory/new-generation-current-review-queue-v2.json": "d28a766e692b737664680e6e8416df8edd13de3f1e783ff77ae8b2157f3640a0",
+    "<REPO>/work/factory-quality-audit-20261130/input-inventory/file-and-source-link-integrity-v2.json": "6177b3a059278ed4447c38e7d29dd58cf22ffd43a8c52cad22acc73dc088db47",
+    "<REPO>/work/factory-quality-audit-20261130/root-minigrad-visual/ROOT-FULL-eight-group-findings-v1.json": "dda5934d2173206555a430f3c64f2d06886ed1e16bd114085b4658bdfd004a7c",
+    "<REPO>/work/factory-quality-audit-20261130/peer-minigrad/independent-five-root-findings-FULL-review-v1.json": "597a1810b81127b96bd6eea64e460ac4c1d1f98efbe3f930eb1174f7a14a22d6",
+    "<REPO>/work/factory-quality-audit-20261130/recent-visual/12group-independent-FULL-observations-v1.json": "d1e099f999390a0432cc3c17091283e431b16850d86dde8dec1e4cb17c5faa64",
+    "<REPO>/work/factory-quality-audit-20261130/ROOT-confirmed-three-recent-candidates-v1.json": "0ef3d792545552d4bde986ec41078a84a30c257aa256c9f00902d03c0c298196",
+    "<REPO>/work/factory-quality-audit-20261130/historical-baseline/historical-NAP-ALSSSR-input-mode-and-FULL-sample-v1.json": "f871a8e1e9d6386d18daf275e273f15ac2451978f54469ce83fa499018a7c7ae",
+    "<REPO>/work/minigrad-corrections-20261130/production-mutation-ledger-frozen-final.json": "e4f316347435d5df552a47c735c50dea6a414fe15adffa6776e4ffda03f1aff5"
+  },
+  "inventory_manifest": {
+    "schema": "POST_20261126_INPUT_INVENTORY_FINAL_FILE_MANIFEST_V2",
+    "at_utc": "2026-11-30T09:11:33.044532+00:00",
+    "supersedes": "final-inventory-manifest-v1.json (Ultra actual_arguments_sha256 key correctly acknowledged; counts and input origins unchanged)",
+    "files": [
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/campaign-summary-v4.json",
+        "sha256": "156436b3f1396d79344e9e66211ac0da08de5aaeb20bbfe04a2ab80f9718478e",
+        "bytes": 14702
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/all-recorded-call-inputs-v4.json",
+        "sha256": "9af76ad81a1d485640c611c214e3b2e91a460222ab939ca66a8e53de232e230c",
+        "bytes": 1036049
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/selected-master-history-v4.json",
+        "sha256": "d17b1eb2e16e910ab7a5ee112054565ecafc9d04bcea50fff1a9fa959fdbd365",
+        "bytes": 1374804
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/current-master-review-queue-v4.json",
+        "sha256": "97ab8b8fb123236442d04eceb4deb9039a7e41b9086f162e1d7387e5418da34c",
+        "bytes": 1359954
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/unique-current-master-review-queue-v4.json",
+        "sha256": "b7411cbd5f38b400992fb9bc12475754f51b2e15f492fe00f37184978ef0a13f",
+        "bytes": 536308
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/reuse-only-pilot-ledger-screen-v4.json",
+        "sha256": "27602ced51aa5872c60c4b2dfb498f1f69c1d2335b601e7cf3439887cc40655b",
+        "bytes": 13987
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/new-generation-current-review-queue-v2.json",
+        "sha256": "d28a766e692b737664680e6e8416df8edd13de3f1e783ff77ae8b2157f3640a0",
+        "bytes": 1331729
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/generation-output-selection-status-v1.json",
+        "sha256": "774afb23b4b52c4f0674ed7de2105148403e91a7fd584069799dddd536685fef",
+        "bytes": 460938
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/file-and-source-link-integrity-v2.json",
+        "sha256": "6177b3a059278ed4447c38e7d29dd58cf22ffd43a8c52cad22acc73dc088db47",
+        "bytes": 966
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/README-final-inventory-v2.md",
+        "sha256": "dfb70f8a1a34ecbbfd16c61cd3375ce0179a5bb045eccd2a3864887a50e14f82",
+        "bytes": 5802
+      },
+      {
+        "path": "<REPO>/work/factory-quality-audit-20261130/input-inventory/build-input-inventory-v4.py",
+        "sha256": "90044df3c4ee43f16115471bf0e9c4c0b91369d0ae61ba707e0ea86453dfd53b",
+        "bytes": 23440
+      }
+    ]
+  },
+  "retained_in_ignored_work": "work/factory-quality-audit-20261130",
+  "no_raw_private_history_or_binary_media_included": true
+}

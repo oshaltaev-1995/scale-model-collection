@@ -95,9 +95,10 @@ approvals while retaining the original evidence.
 For the Owner's reference-redraw workflow, use reviewed vehicle/model images as actual geometry
 inputs to the generator, then create the new catalogue illustration under the canonical camera,
 background and framing contract. Record each dispatched input's path, SHA and role. Viewing a
-photograph and translating it into a prompt is `research_grounded_text_only`, not visual
-conditioning. Editing only an earlier generated image does not establish that the real prototype
-photographs were supplied. A style anchor is not a substitute for geometry references.
+photograph and translating it into text does not constitute photo-conditioning. A call without any
+dispatched image inputs is `research_grounded_text_only`. Editing only an earlier generated image
+does not establish that the real prototype photographs were supplied. A style anchor is not a
+substitute for geometry references.
 
 Do not impose zero external image inputs as a blanket batch default. Qualify usable inputs under
 the applicable source/rights rules and the Owner's instructions. If a particular reference cannot
@@ -106,6 +107,10 @@ the requested workflow with text-only generation. Any text-only exception must b
 job scope before generation and clearly identified in its report. The
 [reference-input audit](renovation-2026/reports/2026-11-30-FACTORY-REFERENCE-INPUT-AUDIT.md)
 records the earlier mismatch between the expected workflow and actual dispatched arguments.
+The [quality revalidation queue](renovation-2026/reports/2026-11-30-FACTORY-QUALITY-REVALIDATION.md)
+records current masters with confirmed defects, unresolved references and outstanding individual
+checks. Consult its latest status before reuse; historical technical/publication PASS does not
+clear a flagged subject mismatch or all variants sharing that master.
 
 ## Reusable generation instruction block
 

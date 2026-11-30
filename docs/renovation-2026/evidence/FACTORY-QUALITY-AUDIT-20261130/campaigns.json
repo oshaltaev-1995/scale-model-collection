@@ -1,0 +1,275 @@
+{
+  "schema": "POST_20261126_MODEL_IMAGE_CAMPAIGN_INPUT_INVENTORY_V4",
+  "at_utc": "2026-11-30T09:11:10.248238+00:00",
+  "scope": "Nine model generation campaigns in work after Nov26, including Dvigatel GAZ60 factory subcampaign; zero-generation import pilots listed separately. No raw private history, network, UI, generation or project script execution.",
+  "campaigns": [
+    {
+      "batch": "dvigatel-pilot-20261126",
+      "ledger": {
+        "path": "<REPO>/work/dvigatel-pilot-20261126/production-mutation-ledger.json",
+        "sha256": "687b6faf56e2e961492cfdac42d9d7009a407214dbf5d36aaecbb6bce3a9ee92"
+      },
+      "proof_pinned_frozen_ledger": null,
+      "final_actual_proof": {
+        "path": "<REPO>/work/dvigatel-pilot-20261126/final-public-verification.json",
+        "sha256": "1e23f2a02d2fd79a5a3be58ffd5c7bd9063242f7df5efa68fc81d858c4bbc2fd"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 1,
+      "selected_reused_registered_masters": 3,
+      "public_bindings_at_batch_close": 4,
+      "actual_call_receipts": 3,
+      "actual_input_mode_counts": {
+        "OWN_REGISTERED_INPUTS_ONLY": 3
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 1,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation.",
+      "legacy_reuse_limit": "Three additional published reuse rows retain SHA/current IDs in the ledger; source native paths are not in those literal operations and are not added to the new-master review queue."
+    },
+    {
+      "batch": "progress-rm-images-20261128",
+      "ledger": {
+        "path": "<REPO>/work/progress-rm-images-20261128/production-mutation-ledger.json",
+        "sha256": "b806a1a4e404f251ee7e5b9da5fa25e33c4b4d0e168ab26ec36312ef600cb3aa"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/progress-rm-images-20261128/production-mutation-ledger-frozen.json",
+        "sha256": "fca45cf97de618553790c849b62f054f68d412c621626b89f2cc8120db32fba6"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/progress-rm-images-20261128/final-public-verification-actual.json",
+        "sha256": "05121d4e934214b33ad3c73c01cf4da3ea2df769aa8f6cf495c15c74d45c58cb"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 12,
+      "selected_reused_registered_masters": 1,
+      "public_bindings_at_batch_close": 15,
+      "actual_call_receipts": 23,
+      "actual_input_mode_counts": {
+        "OWN_REGISTERED_INPUTS_ONLY": 23
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 12,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "ultra-models-images-20261128",
+      "ledger": {
+        "path": "<REPO>/work/ultra-models-images-20261128/production-mutation-ledger.json",
+        "sha256": "e21ab9666ba0dbc3479f7d62db7c4c0129e0f9692d32e6bd1e86714fe4e6fb86"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/ultra-models-images-20261128/production-mutation-ledger-frozen.json",
+        "sha256": "c3ef70f6da1207eecf0088d26aaafcad4a3b2d994c12a68ff1abe8f638644dee"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/ultra-models-images-20261128/final-public-verification-actual.json",
+        "sha256": "a7ffd899736e962e9fe4097e0dd9066fd6415e657f9706902b352cb14ae69f42"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 19,
+      "selected_reused_registered_masters": 0,
+      "public_bindings_at_batch_close": 42,
+      "actual_call_receipts": 37,
+      "actual_input_mode_counts": {
+        "OWN_REGISTERED_INPUTS_ONLY": 37
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 19,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "soviet-remakes-images-20261128",
+      "ledger": {
+        "path": "<REPO>/work/soviet-remakes-images-20261128/production-mutation-ledger.json",
+        "sha256": "e976e87e62aba45e9a7bf60fe0e4c8f54bf47849c26fa3f017115ce8bb30edea"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/soviet-remakes-images-20261128/frozen-ledger-before-final-verification.json",
+        "sha256": "0d792a62127bad228f88d4bd06077d4337558c8d083a998a2f041f89e0c384fc"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/soviet-remakes-images-20261128/final-public-verification-actual.json",
+        "sha256": "96ca1f668f68ed5db7bba249ad07d1b00a029eed9d840b933717775553eff919"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 49,
+      "selected_reused_registered_masters": 0,
+      "public_bindings_at_batch_close": 49,
+      "actual_call_receipts": 83,
+      "actual_input_mode_counts": {
+        "OWN_REGISTERED_INPUTS_ONLY": 83
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 49,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "next-two-images-20261129",
+      "ledger": {
+        "path": "<REPO>/work/next-two-images-20261129/production-mutation-ledger.json",
+        "sha256": "21caeb7151e0acd6591ede1e41ef7f182b7b733b9627564eba10842f26c067e6"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/next-two-images-20261129/frozen-ledger-before-final-verification.json",
+        "sha256": "d04fce21d32b89a4a023d30c7e51227533d569d86f199bd3816065315d96e60c"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/next-two-images-20261129/final-public-verification-actual.json",
+        "sha256": "640fa5afee435774927ec5a8dc4c08df89fd804379dd8baf92a24e449c78f7f3"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 4,
+      "selected_reused_registered_masters": 2,
+      "public_bindings_at_batch_close": 7,
+      "actual_call_receipts": 9,
+      "actual_input_mode_counts": {
+        "ZERO_INPUT_TEXT_ONLY": 4,
+        "OWN_REGISTERED_INPUTS_ONLY": 5
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 4,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "next-four-images-20261129",
+      "ledger": {
+        "path": "<REPO>/work/next-four-images-20261129/production-mutation-ledger.json",
+        "sha256": "3c4dde03005e5edefd42be27fe7dd4fa542d0093ea4609b434ccc365c9e56177"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/next-four-images-20261129/production-mutation-ledger-final-frozen-v2.json",
+        "sha256": "913f096f889b59be8f7f206349fcf36286f67d84c1a28c7c942a66c00ccbed5a"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/next-four-images-20261129/final-public-verification-actual.json",
+        "sha256": "538ddd2e130ef766eaf82c1e813fd34c4e55e24c07c66e86b111198906373c4f"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 54,
+      "selected_reused_registered_masters": 0,
+      "public_bindings_at_batch_close": 210,
+      "actual_call_receipts": 115,
+      "actual_input_mode_counts": {
+        "ZERO_INPUT_TEXT_ONLY": 54,
+        "OWN_REGISTERED_INPUTS_ONLY": 61
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 54,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "elecon-images-20261129",
+      "ledger": {
+        "path": "<REPO>/work/elecon-images-20261129/production-mutation-ledger.json",
+        "sha256": "8a0c47623a81d10813b60a61b3ae3adb67c7b6e62ebe121007eff690449d92c6"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/elecon-images-20261129/production-mutation-ledger-at-final-verification.json",
+        "sha256": "9410810ecc8bb830cac328999fef2ad6d0961e7d8f07426010e49bf67e90f660"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/elecon-images-20261129/final-public-verification-actual.json",
+        "sha256": "9b3be2df6c856c767160af7be5a832940cb9d4e274e712f9d7dd1468454351fb"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 54,
+      "selected_reused_registered_masters": 2,
+      "public_bindings_at_batch_close": 76,
+      "actual_call_receipts": 130,
+      "actual_input_mode_counts": {
+        "ZERO_INPUT_TEXT_ONLY": 54,
+        "OWN_REGISTERED_INPUTS_ONLY": 76
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 54,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "minigrad-images-20261129",
+      "ledger": {
+        "path": "<REPO>/work/minigrad-images-20261129/production-mutation-ledger.json",
+        "sha256": "024f600a7dd45385de58c05522cdcf4c233bf415e2f41198e5af0093223e85ea"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/minigrad-images-20261129/production-mutation-ledger-frozen-final.json",
+        "sha256": "8971a85fca81fc597fbebd1f3c25be806404f84b63b8e3b549d25a658c18db59"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/minigrad-images-20261129/final-public-verification-actual.json",
+        "sha256": "e224dfb83da964966f353a8570335360c3600a042722a418e199968bd192ed23"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 34,
+      "selected_reused_registered_masters": 0,
+      "public_bindings_at_batch_close": 40,
+      "actual_call_receipts": 74,
+      "actual_input_mode_counts": {
+        "ZERO_INPUT_TEXT_ONLY": 34,
+        "OWN_REGISTERED_INPUTS_ONLY": 40
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 31,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    },
+    {
+      "batch": "minigrad-corrections-20261130",
+      "ledger": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/production-mutation-ledger.json",
+        "sha256": "bac3391dd6352b03008b037968fe34e4c0b33f9e44a0a99e756560d73007cc41"
+      },
+      "proof_pinned_frozen_ledger": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/production-mutation-ledger-frozen-final.json",
+        "sha256": "e4f316347435d5df552a47c735c50dea6a414fe15adffa6776e4ffda03f1aff5"
+      },
+      "final_actual_proof": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/final-public-verification-actual.json",
+        "sha256": "2d782e2e3e14b374ff7bab579310208abb3a38a3a5194325609529ae982fb32e"
+      },
+      "final_proof_status": "PASS_PUBLIC_SCOPE",
+      "selected_new_masters_at_batch_close": 3,
+      "selected_reused_registered_masters": 0,
+      "public_bindings_at_batch_close": 3,
+      "actual_call_receipts": 7,
+      "actual_input_mode_counts": {
+        "ZERO_INPUT_TEXT_ONLY": 3,
+        "OWN_REGISTERED_INPUTS_ONLY": 4
+      },
+      "actual_external_prototype_photo_conditioning_calls": 0,
+      "unresolved_actual_argument_or_origin_calls": 0,
+      "current_new_master_rows_after_later_corrections": 3,
+      "proof_scope": "Inventory of existing final proof and ledger bytes, not independent new production observation."
+    }
+  ],
+  "totals": {
+    "campaigns": 9,
+    "recorded_calls": 481,
+    "selected_new_rows_at_batch_close": 230,
+    "later_withdrawn_old_master_rows": 3,
+    "current_new_master_rows": 227,
+    "current_rows_including_five_directly_inventoried_registered_reuse_records": 232,
+    "current_unique_master_SHA_including_directly_inventoried_reuse": 231,
+    "current_distinct_target_ids_in_review_queue": 440,
+    "all_recorded_calls_input_modes": {
+      "OWN_REGISTERED_INPUTS_ONLY": 332,
+      "ZERO_INPUT_TEXT_ONLY": 149
+    }
+  },
+  "issues": [],
+  "limitations": [
+    "TEXT_ONLY or own-image input mode does not establish visual inaccuracy or quality.",
+    "External source photographs read as factual evidence are distinct from images passed to imagegen.",
+    "No direct tool-dispatch history was read; exact saved argument objects and receipt pins are the evidence grade.",
+    "Only explicit latest correction campaign is used to withdraw the old three MiniGrad masters.",
+    "Dvigatel has three additional legacy reuse publications whose native paths are not in its literal media operations; they are excluded from the new-master queue, not assumed absent from production."
+  ]
+}

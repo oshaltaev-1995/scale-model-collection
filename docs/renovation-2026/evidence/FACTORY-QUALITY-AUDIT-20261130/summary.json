@@ -1,0 +1,42 @@
+{
+  "schema": "FACTORY_POST_HANDOFF_QUALITY_REVALIDATION_SUMMARY_V1",
+  "at_utc": "2026-11-30T09:21:52.689842+00:00",
+  "current_new_masters": 227,
+  "distinct_current_card_bindings": 433,
+  "campaigns": 9,
+  "recorded_generation_calls": 481,
+  "zero_image_input_calls": 149,
+  "own_registered_input_calls": 332,
+  "external_prototype_photo_input_calls": 0,
+  "argument_evidence_grades": {
+    "RECEIPT_INLINE_ACTUAL_ARGUMENTS_EQUALS_SEALED_FILE": 3,
+    "SEALED_ASSET_ID_MATCH_NOT_RECEIPT_ARGUMENT_PIN": 3,
+    "PINNED_RECEIPT_AND_ARGUMENT_BYTES": 475
+  },
+  "linked_source_files_rehashed": 630,
+  "selected_new_master_history": 230,
+  "old_Mini_masters_superseded_by_known_repairs": 3,
+  "current_review_status_counts": {
+    "AWAITING_INDIVIDUAL_REVIEW": 204,
+    "SAMPLE_MAJOR_FEATURES_MATCHED": 8,
+    "REFERENCE_CLARIFICATION_REQUIRED": 4,
+    "CORRECTION_REQUIRED": 8,
+    "CURRENT_CORRECTION_REVIEWED": 3
+  },
+  "new_quality_sample_masters": 20,
+  "sample_not_random": true,
+  "estimated_population_defect_rate": null,
+  "confirmed_issue_master_count": 8,
+  "issue_master_mapped_card_review_scope": 18,
+  "all18_cards_asserted_defective": false,
+  "previous_repaired_incidents_not_counted_again": 3,
+  "model_regression_or_exact_switch_date_established": false,
+  "original_creation_mode_of_all_own_artwork_known": false,
+  "reference_workflow_status": "DOCUMENTED; actual first restored photo-conditioned call not performed or validated by this audit",
+  "all_corresponding_release_configurations_reviewed": false,
+  "new_image_generation_calls_this_audit": 0,
+  "new_HTTP_requests_this_audit": 0,
+  "production_mutations_this_audit": 0,
+  "token_refund_or_monetary_reimbursement_claim": false,
+  "scope": "Complete local current-master/input inventory of nine saved campaigns plus purposive factual visual checks, not full227-image or full433-card visual acceptance. Current linkage uses latest saved public proof2d782…, not a fresh production census."
+}

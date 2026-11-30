@@ -1,0 +1,1295 @@
+{
+  "schema": "HISTORICAL_FACTORY_NAP_AL_BASELINE_BOUNDED_AUDIT_V1",
+  "created_at_utc": "2026-11-30T09:11:45.797246+00:00",
+  "status": "READ_ONLY_SAMPLE_COMPLETE_WITH_AL_DISPATCH_GAP",
+  "scope": {
+    "NAP": "Five mechanical5 published Nov22 subjects; all11 sealed calls, including2 zero-explicit-image and9 own-input calls. Not all NAP campaigns.",
+    "AL_SSSR": "Five successful historical subjects 2,7,9,36,55 across Nov11–15; records of originals within those campaigns and later corrections distinguished. Exact tool dispatch unavailable for these five.",
+    "FULL_visual_pairs": 4,
+    "no_network_no_generation_no_UI_no_Git_no_shared_mutations": true
+  },
+  "critical_conclusions": [
+    "NAP sampled actual sealed arguments demonstrate text/own-image workflow already Nov22; owner photographs were facts/QA references, not conditioning inputs.",
+    "AL records substantiate own-render editing and one specifically reported own+CC0-photograph correction. Exact reference-path/num_last dispatch cannot be recovered from reviewed files, so neither a universal photo-conditioned past nor universal absence is proved.",
+    "Initial means first call in this sampled campaign, not necessarily first-ever creation of preexisting OMA artwork.",
+    "No exact transition date, model/backend regression, causal photo-input quality effect, or entire-series quality rate can be established by this sample.",
+    "Old successful selected outputs may include substantive rejection/correction and local raster normalization; do not compare a rejected raw to a selected final as equal stages."
+  ],
+  "NAP": [
+    {
+      "code": "H0121",
+      "target_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+      "scope": "Nov22 closeout only, not first-ever creation for all cases",
+      "historical_disposition": "PUBLISHED",
+      "historical_binding": {
+        "item_id": "2dcdd3d1-cd17-46cf-ae8b-93c6ecfa3cbe",
+        "media_id": "ddca7f5c-3a74-5230-a409-5daa44b09548",
+        "master_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8"
+      },
+      "final_native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-2.png",
+        "exists": true,
+        "sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+        "bytes": 1445547,
+        "recorded_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+        "actual_matches_recorded": true
+      },
+      "source_photographs": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-10.jpg",
+          "exists": true,
+          "sha256": "5e6ea2263f4a5addde3e29a4c5864f29bb90d2fd2c7f2c109202e6fd50246261",
+          "bytes": 204697,
+          "recorded_sha256": "5e6ea2263f4a5addde3e29a4c5864f29bb90d2fd2c7f2c109202e6fd50246261",
+          "actual_matches_recorded": true,
+          "role": "FACTS_AND_QA_ONLY_NOT_TOOL_INPUT"
+        }
+      ],
+      "calls": [
+        {
+          "label": "H0121-nov22-1",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0121-nov22-1-tool-args.json",
+            "exists": true,
+            "sha256": "220bf2ae2d27fd1d27337810a8070195916b55c962a57c8f468f12c281029913",
+            "bytes": 3966
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0121-nov22-1-precall.json",
+            "exists": true,
+            "sha256": "d6980b009b274a95b2d1f3c9f6572e639364afa590d1a0d633df4b081edde16b",
+            "bytes": 1454
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H0121-nov22-1-native-receipt.json",
+            "exists": true,
+            "sha256": "1d892f314143641f13b6cb27d71d3c198649f4ddadf00b6dcb5bf4a5283fdc5a",
+            "bytes": 1966
+          },
+          "literal_tool_fields_except_prompt": {
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "98ed25c45a69bdef2056fbb21b830c72a4be3003d154196a6f1f9586727175c2",
+          "mode": "ZERO_EXPLICIT_IMAGE_INPUT",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-1.png",
+            "exists": true,
+            "sha256": "73dbbb853f454300566b57728cbf410a62705c8bb7c9d1b0285128de104b86d1",
+            "bytes": 1841960,
+            "recorded_sha256": "73dbbb853f454300566b57728cbf410a62705c8bb7c9d1b0285128de104b86d1",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-9b181c8a-3f9f-45fd-b7c4-effa928c1a68.png",
+            "exists": false,
+            "recorded_sha256": "73dbbb853f454300566b57728cbf410a62705c8bb7c9d1b0285128de104b86d1",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "HOLD",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H0121-nov22-2",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0121-nov22-2-tool-args.json",
+            "exists": true,
+            "sha256": "e40f59beb5a7cfca39b739f0689b0799d4f6344cb6afd43c4a11ec2a5300c651",
+            "bytes": 2807
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0121-nov22-2-precall.json",
+            "exists": true,
+            "sha256": "56df034daa2504a1b46a19f6f86271157dd0c3001b925f8334f6b73f6a2b664d",
+            "bytes": 2119
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H0121-nov22-2-native-receipt.json",
+            "exists": true,
+            "sha256": "782b401d2ed929a300ad5686b76f047295c552e46622537dd9531a19d80d354f",
+            "bytes": 1990
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-1.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "0b4218385df3d230a67ae3b295288f993e23663a846461437db6e732660de3de",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-1.png",
+              "exists": true,
+              "sha256": "73dbbb853f454300566b57728cbf410a62705c8bb7c9d1b0285128de104b86d1",
+              "bytes": 1841960,
+              "recorded_sha256": "73dbbb853f454300566b57728cbf410a62705c8bb7c9d1b0285128de104b86d1",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_EXACT_UUID_EDIT_TARGET",
+              "prior_native_receipt": {
+                "file": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H0121-nov22-1-native-receipt.json",
+                "sha256": "1d892f314143641f13b6cb27d71d3c198649f4ddadf00b6dcb5bf4a5283fdc5a"
+              },
+              "viewed_before_call": true
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-2.png",
+            "exists": true,
+            "sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+            "bytes": 1445547,
+            "recorded_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-4848f989-b9b8-4ef1-9351-087c7546b305.png",
+            "exists": false,
+            "recorded_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        }
+      ]
+    },
+    {
+      "code": "H0122",
+      "target_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "scope": "Nov22 closeout only, not first-ever creation for all cases",
+      "historical_disposition": "PUBLISHED",
+      "historical_binding": {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+        "master_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d"
+      },
+      "final_native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0122-nov22-2.png",
+        "exists": true,
+        "sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+        "bytes": 1416899,
+        "recorded_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+        "actual_matches_recorded": true
+      },
+      "source_photographs": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-09.jpg",
+          "exists": true,
+          "sha256": "a7aab1ceaac85d6be2a9f5b16e860041d90ccccaa9cfe520d7d194e1db885e59",
+          "bytes": 198449,
+          "recorded_sha256": "a7aab1ceaac85d6be2a9f5b16e860041d90ccccaa9cfe520d7d194e1db885e59",
+          "actual_matches_recorded": true,
+          "role": "FACTS_AND_QA_ONLY_NOT_TOOL_INPUT"
+        }
+      ],
+      "calls": [
+        {
+          "label": "H0122-nov22-1",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0122-nov22-1-tool-args.json",
+            "exists": true,
+            "sha256": "85892d51b6cc61c6e663525152de3dfbf2c447612ad8ab49952793eecfe7bde6",
+            "bytes": 2614
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0122-nov22-1-precall.json",
+            "exists": true,
+            "sha256": "95bd8217a90de3bc2281962d66e27855dd2652e51c49bd5aeac4ca968b0a1cf3",
+            "bytes": 2347
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H0122-nov22-1-native-receipt.json",
+            "exists": true,
+            "sha256": "cec28bd5c6ca0904fedc8da3b93dda7d9aad0faed23591daba88b8b9e702361a",
+            "bytes": 2038
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-2.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "416b3b4bb83b47bc41ee29811ad92ff5e652c7c04447534371c58808b379dfa4",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-2.png",
+              "exists": true,
+              "sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+              "bytes": 1445547,
+              "recorded_sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0122-nov22-1.png",
+            "exists": true,
+            "sha256": "95f90b1fd32c8ee8f60766c8fc9a7d7b30336b65cbef8d1a0406f9f6874e77a0",
+            "bytes": 1434886,
+            "recorded_sha256": "95f90b1fd32c8ee8f60766c8fc9a7d7b30336b65cbef8d1a0406f9f6874e77a0",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-6e2fc2e1-7f3b-4177-a87f-0dab3b847a4d.png",
+            "exists": false,
+            "recorded_sha256": "95f90b1fd32c8ee8f60766c8fc9a7d7b30336b65cbef8d1a0406f9f6874e77a0",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H0122-nov22-2",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0122-nov22-2-tool-args.json",
+            "exists": true,
+            "sha256": "be6ed9f0d0673fb2043d85b4347a3a2f6631c4d2129a9ce19c63450689edcbbd",
+            "bytes": 2939
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H0122-nov22-2-precall.json",
+            "exists": true,
+            "sha256": "81a2df7fda89025c40d20d35a37cf59d9df0ef6943a973f9c5c21ce463afc6a3",
+            "bytes": 2332
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H0122-nov22-2-native-receipt.json",
+            "exists": true,
+            "sha256": "b3162d6de51316aa87a0cff503b1e7f342667f002ef4bb9d2b6c145f624b10fa",
+            "bytes": 1995
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0122-nov22-1.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "8d3150251a1016746b7cfa9d61012d5a9f3188df9737bfc985d70dc3052d4a4f",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0122-nov22-1.png",
+              "exists": true,
+              "sha256": "95f90b1fd32c8ee8f60766c8fc9a7d7b30336b65cbef8d1a0406f9f6874e77a0",
+              "bytes": 1434886,
+              "recorded_sha256": "95f90b1fd32c8ee8f60766c8fc9a7d7b30336b65cbef8d1a0406f9f6874e77a0",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0122-nov22-2.png",
+            "exists": true,
+            "sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+            "bytes": 1416899,
+            "recorded_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-5386eb6f-fd09-4f4c-902c-ae886b86fc52.png",
+            "exists": false,
+            "recorded_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        }
+      ]
+    },
+    {
+      "code": "H553B",
+      "target_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+      "scope": "Nov22 closeout only, not first-ever creation for all cases",
+      "historical_disposition": "PUBLISHED",
+      "historical_binding": {
+        "item_id": "25a2efaa-b218-457e-a5e6-80e10c346acf",
+        "media_id": "4adc36c1-ce4d-5ace-b8eb-c3d9938a5219",
+        "master_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230"
+      },
+      "final_native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H553B-nov22-2.png",
+        "exists": true,
+        "sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+        "bytes": 1560767,
+        "recorded_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+        "actual_matches_recorded": true
+      },
+      "source_photographs": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-13.jpg",
+          "exists": true,
+          "sha256": "b21d3c243491aabafe837c6c58caf0623724c147c3675ad62f582c9b727a5669",
+          "bytes": 202092,
+          "recorded_sha256": "b21d3c243491aabafe837c6c58caf0623724c147c3675ad62f582c9b727a5669",
+          "actual_matches_recorded": true,
+          "role": "FACTS_AND_QA_ONLY_NOT_TOOL_INPUT"
+        }
+      ],
+      "calls": [
+        {
+          "label": "H553B-nov22-1",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H553B-nov22-1-tool-args.json",
+            "exists": true,
+            "sha256": "2dcea04164bea09f219142a16a9952f3204f433bcc24d4744c48c4a53bd8d197",
+            "bytes": 2664
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H553B-nov22-1-precall.json",
+            "exists": true,
+            "sha256": "f4aef0ad76dfb70ad3010d0c9ea5b22a7bb1d1e2681032860108718d536622f2",
+            "bytes": 2306
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H553B-nov22-1-native-receipt.json",
+            "exists": true,
+            "sha256": "2038aa448ada5d17ea79adff37b0bac71215bc34a11d9b5708d05100eaa0927d",
+            "bytes": 1967
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-101-150-20261118/masters/NAP-H553A-v2.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "4e487a94401e550b8e9b4a1712ef68e8e9bb455fb27bc29a1a1a24cd3e5b6b2c",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-101-150-20261118/masters/NAP-H553A-v2.png",
+              "exists": true,
+              "sha256": "fe7d96bd5f3b9c26cca470fa38163c17ef48b20d81a21c63aecdbf4bf4e3bd85",
+              "bytes": 1567404,
+              "recorded_sha256": "fe7d96bd5f3b9c26cca470fa38163c17ef48b20d81a21c63aecdbf4bf4e3bd85",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H553B-nov22-1.png",
+            "exists": true,
+            "sha256": "d4aac247442cabe08616bf202e00f0d5941f76821e1bddb9dba0f943f2f2201f",
+            "bytes": 1594270,
+            "recorded_sha256": "d4aac247442cabe08616bf202e00f0d5941f76821e1bddb9dba0f943f2f2201f",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-63a92325-7cf7-40c1-bc68-194b19140af9.png",
+            "exists": false,
+            "recorded_sha256": "d4aac247442cabe08616bf202e00f0d5941f76821e1bddb9dba0f943f2f2201f",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H553B-nov22-2",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H553B-nov22-2-tool-args.json",
+            "exists": true,
+            "sha256": "6b215ec4d54ff52d637cda4f4cc71e7d36411104efc4ea2ce0178c99b2b99ba0",
+            "bytes": 2345
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H553B-nov22-2-precall.json",
+            "exists": true,
+            "sha256": "f5aec4231db5e32f7345a2a276df6789a84e3699750c494ddcf0060dec9197a3",
+            "bytes": 2328
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H553B-nov22-2-native-receipt.json",
+            "exists": true,
+            "sha256": "379e115e71d0043177c5f6cd29562dadd647147784a848d1f87d4915c99b31cf",
+            "bytes": 1886
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H553B-nov22-1.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "cb26f66000aa2541cce2fe893d675c71c8041780a4a62bcf2a23c37960c5ea2a",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H553B-nov22-1.png",
+              "exists": true,
+              "sha256": "d4aac247442cabe08616bf202e00f0d5941f76821e1bddb9dba0f943f2f2201f",
+              "bytes": 1594270,
+              "recorded_sha256": "d4aac247442cabe08616bf202e00f0d5941f76821e1bddb9dba0f943f2f2201f",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H553B-nov22-2.png",
+            "exists": true,
+            "sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+            "bytes": 1560767,
+            "recorded_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-702d2dd3-ec27-4ce6-8ab0-c7236379a479.png",
+            "exists": false,
+            "recorded_sha256": "da640e7a54913f549ba53cc9265ce2843925c8e0b81649d8b1be5b91497cb230",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        }
+      ]
+    },
+    {
+      "code": "H717-DIS",
+      "target_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+      "scope": "Nov22 closeout only, not first-ever creation for all cases",
+      "historical_disposition": "PUBLISHED",
+      "historical_binding": {
+        "item_id": "d427db8f-80ac-4594-9565-f47eb2b4ead0",
+        "media_id": "8edd6bcf-4751-561a-9028-34ee4b7dbd49",
+        "master_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac"
+      },
+      "final_native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H717-DIS-nov22-2.png",
+        "exists": true,
+        "sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+        "bytes": 1433011,
+        "recorded_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+        "actual_matches_recorded": true
+      },
+      "source_photographs": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-16.jpeg",
+          "exists": true,
+          "sha256": "9add33ce7bc62ad38c4194f3a924142305e4125275c0823edb1e225dcf6983e2",
+          "bytes": 63079,
+          "recorded_sha256": "9add33ce7bc62ad38c4194f3a924142305e4125275c0823edb1e225dcf6983e2",
+          "actual_matches_recorded": true,
+          "role": "FACTS_AND_QA_ONLY_NOT_TOOL_INPUT"
+        }
+      ],
+      "calls": [
+        {
+          "label": "H717-DIS-nov22-1",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H717-DIS-nov22-1-tool-args.json",
+            "exists": true,
+            "sha256": "36df76ff56b9d7715f510923d661d620ee08e138ce5d151c76b7e6d6cff0d19b",
+            "bytes": 2518
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H717-DIS-nov22-1-precall.json",
+            "exists": true,
+            "sha256": "7e5f89d7fb0202d75d4ada17baac0d8ccccd4dbcb87dde2c5c5a2db35b7d25e6",
+            "bytes": 2328
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H717-DIS-nov22-1-native-receipt.json",
+            "exists": true,
+            "sha256": "7670cfe626beecff6b3230995ffd0841b2b16aaa0b420543784e2c328dee76f2",
+            "bytes": 2039
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave1-root/masters/NAP-H717-v2.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "d1d1affb4cb15d3537ba84084f245ff3f6508c6082882647f3fdd1f138886f7d",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave1-root/masters/NAP-H717-v2.png",
+              "exists": true,
+              "sha256": "98814f227ea4bdcab5a40243d7b5c69f6a08dba0c715be2ef53d36033d957df2",
+              "bytes": 1728324,
+              "recorded_sha256": "98814f227ea4bdcab5a40243d7b5c69f6a08dba0c715be2ef53d36033d957df2",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H717-DIS-nov22-1.png",
+            "exists": true,
+            "sha256": "4433e8f36d72cfb62d13de04bee9e3c263b86e4dc5d10e1e988fea3864c96e28",
+            "bytes": 1445955,
+            "recorded_sha256": "4433e8f36d72cfb62d13de04bee9e3c263b86e4dc5d10e1e988fea3864c96e28",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-1f9950b9-e849-4976-b40f-b9c6e73e97dc.png",
+            "exists": false,
+            "recorded_sha256": "4433e8f36d72cfb62d13de04bee9e3c263b86e4dc5d10e1e988fea3864c96e28",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H717-DIS-nov22-2",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H717-DIS-nov22-2-tool-args.json",
+            "exists": true,
+            "sha256": "ad2bf6829f53bb1fd8b2a5dd6e63656d1952cb06d5cfa8a43192c9495b838a9c",
+            "bytes": 2966
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H717-DIS-nov22-2-precall.json",
+            "exists": true,
+            "sha256": "f4c22d6e57098b87b32f1c4061379468cd40a99369e5bce4603aeb7edc0b88fe",
+            "bytes": 2343
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H717-DIS-nov22-2-native-receipt.json",
+            "exists": true,
+            "sha256": "b8ce629f72bb2452bc20fa1a6594d345417e652289c8d52734b7f66c3bae1123",
+            "bytes": 1974
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H717-DIS-nov22-1.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "b15a0a7679f0d327ef92bca3eabd64d9816450ff21a35e76db5ff753f1f5ed12",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H717-DIS-nov22-1.png",
+              "exists": true,
+              "sha256": "4433e8f36d72cfb62d13de04bee9e3c263b86e4dc5d10e1e988fea3864c96e28",
+              "bytes": 1445955,
+              "recorded_sha256": "4433e8f36d72cfb62d13de04bee9e3c263b86e4dc5d10e1e988fea3864c96e28",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H717-DIS-nov22-2.png",
+            "exists": true,
+            "sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+            "bytes": 1433011,
+            "recorded_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-038d38c2-8ec4-4021-97ed-ef05c2783912.png",
+            "exists": false,
+            "recorded_sha256": "97e2f453921b1943f4523c59f13be5457bc8ad6850020d35aa1201418fbe13ac",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        }
+      ]
+    },
+    {
+      "code": "H745",
+      "target_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+      "scope": "Nov22 closeout only, not first-ever creation for all cases",
+      "historical_disposition": "PUBLISHED",
+      "historical_binding": {
+        "item_id": "1291529d-2dbf-478f-aa81-e5dc450d249d",
+        "media_id": "c394c4f4-3246-5a8e-8d8c-a172a0132284",
+        "master_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158"
+      },
+      "final_native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-3.png",
+        "exists": true,
+        "sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+        "bytes": 1710218,
+        "recorded_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+        "actual_matches_recorded": true
+      },
+      "source_photographs": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-01.jpeg",
+          "exists": true,
+          "sha256": "90c6d9461ff9aa09382b0ed6daa46b228a11573aaf2a330e41f7110b8c7994ec",
+          "bytes": 20422,
+          "recorded_sha256": "90c6d9461ff9aa09382b0ed6daa46b228a11573aaf2a330e41f7110b8c7994ec",
+          "actual_matches_recorded": true,
+          "role": "FACTS_AND_QA_ONLY_NOT_TOOL_INPUT"
+        }
+      ],
+      "calls": [
+        {
+          "label": "H745-nov22-1",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-1-tool-args.json",
+            "exists": true,
+            "sha256": "5606fca9df0b2f9066c811c005ec469a41bf5be29a7cf6e66d271f10d97693f2",
+            "bytes": 3890
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-1-precall.json",
+            "exists": true,
+            "sha256": "49ffbdd0b6a6541743ff99ebfcf2222064c441c47fcc13b0bae2f858b0aaa96f",
+            "bytes": 1451
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H745-nov22-1-native-receipt.json",
+            "exists": true,
+            "sha256": "82e6bdc07ffbf8604477d97c8193f2fb2909b45f5a554191184a94a5e017a540",
+            "bytes": 1990
+          },
+          "literal_tool_fields_except_prompt": {
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "04c4f8dcf0151646f8eef0bfa05f702d6a94a0e970dc43236729a150ece3adba",
+          "mode": "ZERO_EXPLICIT_IMAGE_INPUT",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-1.png",
+            "exists": true,
+            "sha256": "434ca067494aed71c0b109d72838a12ddf2cf226fc77014e5bad399e574b95cb",
+            "bytes": 1842464,
+            "recorded_sha256": "434ca067494aed71c0b109d72838a12ddf2cf226fc77014e5bad399e574b95cb",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-a61a81d1-1903-455c-9652-ead46365f60f.png",
+            "exists": false,
+            "recorded_sha256": "434ca067494aed71c0b109d72838a12ddf2cf226fc77014e5bad399e574b95cb",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "HOLD",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H745-nov22-2",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-2-tool-args.json",
+            "exists": true,
+            "sha256": "0cf8d99d52d8add149106071f90acc969c2a3189ab21ddb7a4241a556830013e",
+            "bytes": 3162
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-2-precall.json",
+            "exists": true,
+            "sha256": "fb61b8444719e131563382b34566778150ada82262521e3867fe18dcf80b8e24",
+            "bytes": 2020
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H745-nov22-2-native-receipt.json",
+            "exists": true,
+            "sha256": "36c787e806c3e2cd2e0b105ccda1d3a2143b1505b7142c84b73d8f047f37a239",
+            "bytes": 2097
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-1.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "09c62c369be2312b0b7c529912647fb2de4704bd5352e0845a009dd7db3aa892",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-1.png",
+              "exists": true,
+              "sha256": "434ca067494aed71c0b109d72838a12ddf2cf226fc77014e5bad399e574b95cb",
+              "bytes": 1842464,
+              "recorded_sha256": "434ca067494aed71c0b109d72838a12ddf2cf226fc77014e5bad399e574b95cb",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-2.png",
+            "exists": true,
+            "sha256": "24f114ae034336ce3198a9abfa6ff20a763f9f5e154019c68a235798abf953fc",
+            "bytes": 1386145,
+            "recorded_sha256": "24f114ae034336ce3198a9abfa6ff20a763f9f5e154019c68a235798abf953fc",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-4d92b3a9-e6f7-4ee8-9897-e8a18e37c1da.png",
+            "exists": false,
+            "recorded_sha256": "24f114ae034336ce3198a9abfa6ff20a763f9f5e154019c68a235798abf953fc",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "HOLD_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        },
+        {
+          "label": "H745-nov22-3",
+          "evidence_grade": "SEALED_LITERAL_ARGUMENTS_PLUS_NATIVE_RECEIPT",
+          "arguments": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-3-tool-args.json",
+            "exists": true,
+            "sha256": "94966bb74e0ac74a09a95ad780afa5653c8a4b3f999a227df2f7e03ba3b1da04",
+            "bytes": 3098
+          },
+          "precall": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/sealed/H745-nov22-3-precall.json",
+            "exists": true,
+            "sha256": "447585bfb013763d3dea7f317daad58e64353da6ca02c709aff4b0f508f6dfb6",
+            "bytes": 2053
+          },
+          "receipt": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/qa/H745-nov22-3-native-receipt.json",
+            "exists": true,
+            "sha256": "4f5fc532951ef8cedadc52eb7877fb8066bbe3887c6626ecee6d4f72c09b1a74",
+            "bytes": 2104
+          },
+          "literal_tool_fields_except_prompt": {
+            "referenced_image_paths": [
+              "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-2.png"
+            ],
+            "transparent_background": false
+          },
+          "literal_prompt_sha256_utf8": "50f3c2f1f165f00b2bebdd55b1e7009216412b2266fb433bf5dbc2e8cb58ef25",
+          "mode": "OWN_GENERATED_INPUT_ONLY",
+          "num_last_images_to_include": "ABSENT_FROM_LITERAL_ARGS",
+          "owner_photograph_tool_input": false,
+          "separate_style_anchor_tool_input": false,
+          "conditioning_inputs": [
+            {
+              "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-2.png",
+              "exists": true,
+              "sha256": "24f114ae034336ce3198a9abfa6ff20a763f9f5e154019c68a235798abf953fc",
+              "bytes": 1386145,
+              "recorded_sha256": "24f114ae034336ce3198a9abfa6ff20a763f9f5e154019c68a235798abf953fc",
+              "actual_matches_recorded": true,
+              "role": "OWN_GENERATED_AS_RECORDED",
+              "prior_native_receipt": null,
+              "viewed_before_call": null
+            }
+          ],
+          "master": {
+            "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-3.png",
+            "exists": true,
+            "sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+            "bytes": 1710218,
+            "recorded_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+            "actual_matches_recorded": true
+          },
+          "original_generated_cache": {
+            "path": "<HOME>/.codex/generated_images/01a202d6-3761-7c42-9dba-3f89d28a6180/exec-de8c5eec-62b6-48d4-bc50-962c600a5981.png",
+            "exists": false,
+            "recorded_sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+            "actual_matches_recorded": null
+          },
+          "producer_verdict_at_time": "PRODUCER_PASS_PENDING_INDEPENDENT_REVIEW",
+          "checks": {
+            "args_match_preseal": true,
+            "preseal_matches_receipt": true,
+            "workspace_master_matches_receipt": true,
+            "all_existing_inputs_match_preseal": true
+          }
+        }
+      ]
+    }
+  ],
+  "AL_SSSR": [
+    {
+      "issue": 2,
+      "name": "ГАЗ-M20B \"Победа\" (1955 -1958)",
+      "target_id": "91a327a2-d435-4042-9913-04a36ade3cfe",
+      "evidence_grade": "RECORDED_RENDER_PROVENANCE_NOT_SERIALIZED_TOOL_ARGS",
+      "provenance_record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/logs/render-provenance.json",
+        "exists": true,
+        "sha256": "80c1a035a2607741c6e2d663e3d53445b8ba36cc3f4f04b50782ad21515a0b99",
+        "bytes": 4412,
+        "json_pointer": "/calls/0"
+      },
+      "literal_record": {
+        "issue": 2,
+        "attempt": 1,
+        "instruction_summary": "Бежевая закрытая «Победа» третьей серии, штатная оптика и бамперы.",
+        "input_media_id": "50262766-a71e-59d6-b626-7c2fbf8dbfce",
+        "input_sha256": "60f90185ed270ed2ed59825a999f4d8db2f379d6ba5b53a4108db624ad0232ed",
+        "raw": "masters/02-pobeda-beige-imagegen-1.png",
+        "raw_sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922"
+      },
+      "recorded_mode": "Редактирование существующего растра ОМА. Сторонние снимки использовались для сверки фактов.",
+      "recorded_input_asset": {
+        "path": "<REPO>/backend/work/legacy-revalidation/gaz-m20-pobeda-issues-2-23-original.png",
+        "exists": true,
+        "sha256": "60f90185ed270ed2ed59825a999f4d8db2f379d6ba5b53a4108db624ad0232ed",
+        "bytes": 1529315,
+        "recorded_sha256": "60f90185ed270ed2ed59825a999f4d8db2f379d6ba5b53a4108db624ad0232ed",
+        "actual_matches_recorded": true,
+        "role": "EXISTING_OMA_ARTWORK"
+      },
+      "raw_result": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/02-pobeda-beige-imagegen-1.png",
+        "exists": true,
+        "sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+        "bytes": 1387966,
+        "recorded_sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922",
+        "actual_matches_recorded": true
+      },
+      "publication": {
+        "status": "published_verified",
+        "media_id": "a88c7e50-5ef6-52c8-bd01-f24cf25135b7",
+        "selected_master_sha256": "b4d7bc386e05ee411f4a7c7a4e58c0686665db97e0dd65d39ff53ecb9d436922"
+      },
+      "actual_dispatch_arguments_available": false,
+      "num_last_images_to_include": "UNRESOLVED",
+      "additional_photo_or_style_input": "NOT_ESTABLISHED_BY_LITERAL_CALL; prose reports factual photos only",
+      "origin_of_preexisting_artwork": "NOT_RECONSTRUCTED_BY_THIS_SAMPLE",
+      "normalization_note": "Published master differs from raw native for issue7; do not call normalized file generator native."
+    },
+    {
+      "issue": 7,
+      "name": "ВАЗ-2103 \"Жигули\" (1972-1984)",
+      "target_id": "080f2fba-3a64-4ae9-8210-8c5447576be2",
+      "evidence_grade": "RECORDED_RENDER_PROVENANCE_NOT_SERIALIZED_TOOL_ARGS",
+      "provenance_record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/logs/render-provenance.json",
+        "exists": true,
+        "sha256": "80c1a035a2607741c6e2d663e3d53445b8ba36cc3f4f04b50782ad21515a0b99",
+        "bytes": 4412,
+        "json_pointer": "/calls/2"
+      },
+      "literal_record": {
+        "issue": 7,
+        "attempt": 1,
+        "instruction_summary": "Ранний ярко-зелёный ВАЗ‑2103, четыре фары, штатный хром и колёса.",
+        "input_media_id": "33709715-4f3b-5fa4-a011-9753877e5b48",
+        "input_sha256": "70c5ecee69f3474bea1b0f7bde9af9ffeb31f35800aadd714929a85b4680c564",
+        "raw": "masters/07-vaz-2103-green-imagegen-1.png",
+        "raw_sha256": "7a8ed2fdb86d4a9d21a9cc6a96030fe91195442dadbfa3adfcf95b58e57a48f2"
+      },
+      "recorded_mode": "Редактирование существующего растра ОМА. Сторонние снимки использовались для сверки фактов.",
+      "recorded_input_asset": {
+        "path": "<REPO>/backend/work/legacy-revalidation/vaz-2103-autolegends-7-original.png",
+        "exists": true,
+        "sha256": "70c5ecee69f3474bea1b0f7bde9af9ffeb31f35800aadd714929a85b4680c564",
+        "bytes": 2292454,
+        "recorded_sha256": "70c5ecee69f3474bea1b0f7bde9af9ffeb31f35800aadd714929a85b4680c564",
+        "actual_matches_recorded": true,
+        "role": "EXISTING_OMA_ARTWORK"
+      },
+      "raw_result": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/07-vaz-2103-green-imagegen-1.png",
+        "exists": true,
+        "sha256": "7a8ed2fdb86d4a9d21a9cc6a96030fe91195442dadbfa3adfcf95b58e57a48f2",
+        "bytes": 1462016,
+        "recorded_sha256": "7a8ed2fdb86d4a9d21a9cc6a96030fe91195442dadbfa3adfcf95b58e57a48f2",
+        "actual_matches_recorded": true
+      },
+      "publication": {
+        "status": "published_verified",
+        "media_id": "94f41115-99d8-58da-b446-ae079b18034b",
+        "selected_master_sha256": "6cd2dc55d79f2539ce5911a7673ccae28b822f1fec5138399e5e6bb8d6db677a"
+      },
+      "actual_dispatch_arguments_available": false,
+      "num_last_images_to_include": "UNRESOLVED",
+      "additional_photo_or_style_input": "NOT_ESTABLISHED_BY_LITERAL_CALL; prose reports factual photos only",
+      "origin_of_preexisting_artwork": "NOT_RECONSTRUCTED_BY_THIS_SAMPLE",
+      "normalization_note": "Published master differs from raw native for issue7; do not call normalized file generator native."
+    },
+    {
+      "issue": 9,
+      "name": "ГАЗ-24 \"Волга\" (1970 -1984)",
+      "target_id": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+      "evidence_grade": "LITERAL_PROMPTS_AND_INPUT_OUTPUT_LINEAGE_NOT_SERIALIZED_TOOL_ARGS",
+      "provenance_record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/logs/render-provenance.json",
+        "exists": true,
+        "sha256": "0d587da99db7684244062f012462fda80937eae2864c73d28085ccfc3e098602",
+        "bytes": 31455,
+        "json_pointer": "/rows/2"
+      },
+      "literal_attempt_records": [
+        {
+          "attempt": 1,
+          "input_file": "09-volga-white-imagegen-1.png",
+          "input_sha256": "d054b3a6dde94fc25984663d34697363cf8f40df04947056b849fed525b98c80",
+          "output": "masters/render-09-01.png",
+          "output_sha256": "1f010fb7546b6b071c858830d8f0325d2eef37f633b69c75517696f0d1eae865",
+          "prompt": "Use case: precise-object-edit. Edit the supplied original OMA illustration as the exact input. Keep the existing genuine front-left three-quarter viewpoint, driver side visible, nose pointing left, full vehicle including both bumpers, mirrors and equipment. Preserve the same historically plausible paint, sheet-metal proportions, camera near headlamp height, faithful period body surfaces and restrained studio light. Opaque 1536×1024 PNG, uniform warm ivory #F3EAD8 with only a soft natural ground contact shadow, no frame, horizon, scenery, text overlays or watermark. Ordinary framing about 69% width, keep the complete car. Do not mirror or crop. Empty plate mount. Edit only the nose hardware to early 1970–1973 standard GAZ-24 Volga. Keep the existing tall vertical chrome grille and its two large round main headlights, white closed four-door body and pose. Below the grille use a smooth unpierced painted panel, slim central chrome molding, and exactly one small restrained rectangular factory parking/turn combination unit immediately below each headlamp at the corner. Remove the two large auxiliary square/fog lamps, smaller extra duplicate rectangular lamps, and every horizontal open intake slot under the grille. Use one plain continuous polished chrome bumper with chrome ends and NO full-length black rubber strip, NO bumper overriders. Keep the rest of the car unchanged.",
+          "verdict": "superseded_locally"
+        },
+        {
+          "attempt": 2,
+          "input_file": "render-09-01.png",
+          "input_sha256": "1f010fb7546b6b071c858830d8f0325d2eef37f633b69c75517696f0d1eae865",
+          "output": "masters/render-09-02.png",
+          "output_sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+          "prompt": "Precise-object-edit using only the supplied existing OMA original as the edit target. Keep its unchanged composition, front-left eye-level full-vehicle viewpoint, paint and size. Opaque 1536×1024 PNG, visually uniform warm ivory #F3EAD8, soft original contact shadow, no frame, no cropped parts, no letters outside small true vehicle trim. Change only the listed equipment. No new inventions, no mirrored raster. Correct small stock-production trim of the white first-series 1970–1973 GAZ-24. Keep the now-corrected nose pixel-faithful: only two round headlights, narrow vertical grille, one small rectangular combination light under each headlamp, plain body panel and slim all-chrome bumper. On the visible LEFT flank REMOVE the tiny ROUND amber front-fender repeater immediately in front of the chrome Volga script and REMOVE the small rectangular amber SIDE marker on the left rear quarter, replacing each with matching smooth white body sheet metal. Keep actual tail lights only on the rear plane, invisible from this angle. Keep the same real front chrome, existing left period mirror, script, body, grille, lights, windows and wheel geometry.",
+          "verdict": "used"
+        }
+      ],
+      "recorded_mode": "Адресное редактирование собственных растров ОМА. Внешние фотографии использованы только для проверки фактов.",
+      "attempt_result_pins": [
+        {
+          "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/masters/render-09-01.png",
+          "exists": true,
+          "sha256": "1f010fb7546b6b071c858830d8f0325d2eef37f633b69c75517696f0d1eae865",
+          "bytes": 1458083,
+          "recorded_sha256": "1f010fb7546b6b071c858830d8f0325d2eef37f633b69c75517696f0d1eae865",
+          "actual_matches_recorded": true
+        },
+        {
+          "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/masters/render-09-02.png",
+          "exists": true,
+          "sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+          "bytes": 1417178,
+          "recorded_sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+          "actual_matches_recorded": true
+        }
+      ],
+      "selected_result": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/masters/render-09-02.png",
+        "exists": true,
+        "sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+        "bytes": 1417178,
+        "recorded_sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+        "actual_matches_recorded": true
+      },
+      "historical_publication": {
+        "status": "published_verified",
+        "media_id": "133b8c76-df72-5a6c-ba4e-454d82f0d4fc"
+      },
+      "preceding_Nov11_raw": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/09-volga-white-imagegen-1.png",
+        "exists": true,
+        "sha256": "d054b3a6dde94fc25984663d34697363cf8f40df04947056b849fed525b98c80",
+        "bytes": 1517466,
+        "recorded_sha256": "d054b3a6dde94fc25984663d34697363cf8f40df04947056b849fed525b98c80",
+        "actual_matches_recorded": true
+      },
+      "preceding_Nov11_disposition": {
+        "status": "placeholder",
+        "finding": "Белый вариант сохраняет лишние пары прямоугольных фонарей, четыре прорези и толстую чёрную полосу на бампере. Красный источник имеет ту же неверную геометрию."
+      },
+      "actual_dispatch_arguments_available": false,
+      "num_last_images_to_include": "UNRESOLVED",
+      "first_ever_generation": "NOT_IN_SAMPLE",
+      "photo_tool_input": "Not established; recorded own-image editing, foreign photos fact-check only."
+    },
+    {
+      "issue": 36,
+      "name": "ЗАЗ-966",
+      "target_id": "5d900c93-7b55-454d-adb0-21f6188f25b5",
+      "evidence_grade": "REPORTED_PHOTO_CONDITIONED_EDIT_WITH_LITERAL_TWO_IMAGE_PROMPT; ACTUAL_DISPATCH_UNRESOLVED",
+      "record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/logs/zaz-final-render.json",
+        "exists": true,
+        "sha256": "2710bef63fba81dc0a908df0d25237861765b3da7d09e8cc294a1025ba460b5c",
+        "bytes": 1414
+      },
+      "literal_record": {
+        "issue": 36,
+        "attempt": "final geometry adjustment",
+        "input_archival_source": "https://commons.wikimedia.org/wiki/File:Aanstaande_donderdag_begint_58e_RAI_tentoonstelling_van_personenauto%27s,_Bestanddeelnr_922-0917.jpg",
+        "license": "CC0 1.0",
+        "reference_sha256": "cda609047b1df83374dc35721e523d9ef23b8cba1aa721c8af9252efa935921e",
+        "prompt": "Edit Image 1, the OMA blue early ZAZ-966 render. Image 2 is the documentary CC0 exact 1969 car, verify the position of the entire front decorative grille and integration at its outer ends. Keep Image 1 shape, pose, entire body, bumper, ears, lamps, paint, framing, soft shadow, background. Correct exactly the height of the decorative grille and its two small rectangular end lenses. Move that entire unit UP 45 pixels, narrow ends so the lens assembly fits INBOARD of each large round lamp, not directly below either. In the edited image the center line of the grille/end units should align at y=560–572 (same horizontal visual band as center-lower half of the round headlamps rather than below their lowest edge). The exact vintage glyph here is two round outer lamps IN THE SAME visual band as a thin strip between them, not floating above a separate low grille. Fill previous lower grille area with smooth uniform blue body sheet metal. Keep the same chrome connected curved bumper and all other features exactly. No added chrome, detail or plate."
+      },
+      "reported_roles": {
+        "Image1": "OWN_BLUE_EARLY_ZAZ966_RENDER",
+        "Image2": "DOCUMENTARY_CC0_1969_REAL_VEHICLE_PHOTOGRAPH"
+      },
+      "exact_photo_original_available_locally_in_reviewed_campaign": false,
+      "photo_sha256_recorded_not_rehashed": "cda609047b1df83374dc35721e523d9ef23b8cba1aa721c8af9252efa935921e",
+      "report_support": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/report.md",
+        "exists": true,
+        "sha256": "7549910ea96c6aeac365b02e1a9936e1074a7a3b43e557d9044d222b1f023f17",
+        "bytes": 10623,
+        "line": 23
+      },
+      "initial_exploratory_record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/logs/first-exploratory-prompts.json",
+        "exists": true,
+        "sha256": "598bda6baea8dee97acb88c4f57c59adcc7a882e94d2a5f2b5ec6951f8b8bcbb",
+        "bytes": 3313,
+        "json_pointer": "/36"
+      },
+      "initial_recorded_mode": "text-only exploratory, according to record notes; no literal tool args",
+      "selected_render": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/renders/issue-36-selected.png",
+        "exists": true,
+        "sha256": "c4138090692541cef55e6522bc1c927d3a715be5926e495d401f653d06ae31ae",
+        "bytes": 1741669
+      },
+      "later_published_master": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-CORRECTION-20261114/masters/issue-36-v3.png",
+        "exists": true,
+        "sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+        "bytes": 693320,
+        "recorded_sha256": "b78d808dd4e0c1bf331a46448c79eadc24c4cc8976802b75ea04cd23d5092ef8",
+        "actual_matches_recorded": true
+      },
+      "publication_media_id": "91609b2f-0daa-5cc6-af2b-89c308a51a59",
+      "transforms": "Published v3 includes documented local proportional/background work; not byte-identical native claim.",
+      "actual_dispatch_arguments_available": false,
+      "num_last_images_to_include": "UNRESOLVED",
+      "conclusion": "Do not deny actual photo conditioning: contemporary report explicitly says photo provided. Do not claim recovered dispatch parameters: exact tool JSON/call witness absent."
+    },
+    {
+      "issue": 55,
+      "name": "ВАЗ-1111 \"Ока\" (1988-2011)",
+      "target_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "evidence_grade": "HASHED_RENDER_LINEAGE_AND_LITERAL_PROMPT_NOT_SERIALIZED_TOOL_ARGS",
+      "record": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/sources/render-lineage.json",
+        "exists": true,
+        "sha256": "0f521981f972e42eaaa07c8d54a628087ccfb3f1f4227282f8094d3dcb6d30d5",
+        "bytes": 12390,
+        "json_pointer": "/0"
+      },
+      "literal_lineage": {
+        "issue": 55,
+        "attempt": 1,
+        "renderer": "ImageGen (built-in)",
+        "rgba_deliverable": false,
+        "sha256": "0993c99bf4f0701e20ff0e4851ff8a33468ef8c381f8f19396fafc831878d667",
+        "prompt": "sources/render-prompt-55-v1.txt",
+        "prompt_sha256": "b32e853331bd4ecd9d7c63f2a9be2de7eabd32cb8360b75a35db585f2ac6ace5",
+        "vetted_input": {
+          "bound_media_id": "a6a60343-0a45-5f32-9f4b-73715f205e46",
+          "original_sha256": "379177e1db0f3da4ecd79dc2e1a615083cf8b50cff39e213d7c6a05d704be039"
+        },
+        "third_party_raster_input": false
+      },
+      "literal_prompt": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/sources/render-prompt-55-v1.txt",
+        "exists": true,
+        "sha256": "b32e853331bd4ecd9d7c63f2a9be2de7eabd32cb8360b75a35db585f2ac6ace5",
+        "bytes": 1075,
+        "recorded_sha256": "b32e853331bd4ecd9d7c63f2a9be2de7eabd32cb8360b75a35db585f2ac6ace5",
+        "actual_matches_recorded": true
+      },
+      "raw_result": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/renders/issue-55-render1.png",
+        "exists": true,
+        "sha256": "0993c99bf4f0701e20ff0e4851ff8a33468ef8c381f8f19396fafc831878d667",
+        "bytes": 1817757,
+        "recorded_sha256": "0993c99bf4f0701e20ff0e4851ff8a33468ef8c381f8f19396fafc831878d667",
+        "actual_matches_recorded": true
+      },
+      "published_result": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/masters/normalized-55-0993c99bf4f0-edit1.png",
+        "exists": true,
+        "sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+        "bytes": 813952,
+        "recorded_sha256": "4c43a315c66c228d07f2b770cd21dbccfb22f96804068df04246efebb5cc6727",
+        "actual_matches_recorded": true
+      },
+      "historical_status": "PUBLISHED_VERIFIED",
+      "recorded_mode": "own existing vetted media input; third_party_raster_input=false in record",
+      "actual_dispatch_arguments_available": false,
+      "num_last_images_to_include": "UNRESOLVED",
+      "preexisting_original_mode": "NOT_IN_SAMPLE"
+    }
+  ],
+  "FULL_visual_comparisons": [
+    {
+      "series": "NAP",
+      "case": "H0121",
+      "native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H0121-nov22-2.png",
+        "exists": true,
+        "sha256": "836a897669af3f0f906301bd2263d465bb800aca4463feb005e413f86dbacdb8",
+        "bytes": 1445547
+      },
+      "actual_factual_reference": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-10.jpg",
+        "exists": true,
+        "sha256": "5e6ea2263f4a5addde3e29a4c5864f29bb90d2fd2c7f2c109202e6fd50246261",
+        "bytes": 204697
+      },
+      "FULL_viewed_in_this_audit": true,
+      "observations": [
+        "Two-axle low bonneted cab, projecting coal-body canopy, high ribbed hopper, blue hubs and two rows of three grille meshes broadly agree.",
+        "Different rendered camera/proportions and fine underbody details are reconstruction; photograph is miniature, output depicts full-size prototype."
+      ],
+      "limit": "Broad subject/configuration agreement, not every rib/dimension certified; photo was not an image-tool input in sealed call."
+    },
+    {
+      "series": "NAP",
+      "case": "H745",
+      "native": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/mechanical5/masters/NAP-H745-nov22-3.png",
+        "exists": true,
+        "sha256": "08ae4658b3f3136e0b6ddfc7e3e1434f9cc63fe789507571323b72b8983f3158",
+        "bytes": 1710218
+      },
+      "actual_factual_reference": {
+        "path": "<REPO>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/owner-references/ref-01.jpeg",
+        "exists": true,
+        "sha256": "90c6d9461ff9aa09382b0ed6daa46b228a11573aaf2a330e41f7110b8c7994ec",
+        "bytes": 20422
+      },
+      "FULL_viewed_in_this_audit": true,
+      "observations": [
+        "Both show bonneted three-axle vehicle with beige rear excavator, forward folded boom and raised dark bucket above cab, front hanging dark lines.",
+        "Native adds pronounced bucket wear and more realistic engineering detail; small 596x335 miniature photograph cannot independently certify fine linkage."
+      ],
+      "limit": "Historical chassis-name residual 260 versus6322 retained. Attractive render is not exact engineering proof."
+    },
+    {
+      "series": "AL СССР",
+      "case": "7 VAZ2103",
+      "native": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/masters/07-vaz-2103-green-imagegen-1.png",
+        "exists": true,
+        "sha256": "7a8ed2fdb86d4a9d21a9cc6a96030fe91195442dadbfa3adfcf95b58e57a48f2",
+        "bytes": 1462016
+      },
+      "actual_factual_reference": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/local-reference-check/vaz2103-mini-1.jpg",
+        "exists": true,
+        "sha256": "2abd09793374a3cfc3027e8cb1ffa56a91becbf0a21cf1d0207c5e4c7b489387",
+        "bytes": 46984
+      },
+      "FULL_viewed_in_this_audit": true,
+      "observations": [
+        "Green four-door sedan, FOUR round main lamps, chrome lattice grille/side trim, front quarterlight and period hubcaps agree broadly.",
+        "Source is high-camera miniature photo, native uses lower full-size viewpoint; detail and stance are reconstructed."
+      ],
+      "limit": "Literal dispatched photo argument not available. Published master was subsequently normalized, distinct SHA."
+    },
+    {
+      "series": "AL СССР",
+      "case": "9 GAZ24 selected correction",
+      "native": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/masters/render-09-02.png",
+        "exists": true,
+        "sha256": "f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2",
+        "bytes": 1417178
+      },
+      "actual_factual_reference": {
+        "path": "<REPO>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/local-reference-check/gaz24-exact-mini-1.jpg",
+        "exists": true,
+        "sha256": "8c6f5ce7f72fec45dc3a76fc2c81d924a251a7abba26c89a870e87fe7d97976f",
+        "bytes": 175430
+      },
+      "FULL_viewed_in_this_audit": true,
+      "observations": [
+        "Selected correction has two round mains, one small rectangular combined lamp under each, simple chrome bumper and four-door body matching broad source.",
+        "Earlier Nov11 native d054b3 has additional inner rectangular lamps, lower slots/strip and side markers. Old manifest explicitly held it; selected Nov12 correction removes those features."
+      ],
+      "limit": "Source shows opposite flank and miniature; hidden left-side exactness not established. This is evidence of old reject-and-correct discipline, not universal old-image perfection."
+    }
+  ],
+  "independent_integrity_issues": [],
+  "archive_gap": "No literal AL tool-call witness located in reviewed bounded campaign files. Parent confirms no known path and encrypted large history is not to be fetched/unpacked for this audit. No large private JSONL was read.",
+  "supplemental_NAP_Nov17": {
+    "record": {
+      "path": "<REPO>/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/local-corrections01-24-call-prompts.json",
+      "exists": true,
+      "sha256": "845a2489f3090ee4b20de997c3055ebc08dcdf82978b3115fb3e8763d49bb055",
+      "bytes": 21948
+    },
+    "finding": "Record labels actual_tool_prompt and inputs_from_actual_persistent_call_metadata; some input fields null (unknown, not zero). MAZ500A export-v4 has own-v3 path; MAZ500 green-v1 uses own generated candidate. Not elevated to independent literal tool dispatch.",
+    "sample_boundary": "Supplement only, no campaign-wide counts asserted."
+  },
+  "recommended_quality_recheck": [
+    "Prioritize actual subject identity against source BEFORE style/framing: cab/bonnet, lamp layout, axles/body/equipment/complete train and handedness.",
+    "Track source-photo conditioning versus factual-only source use and own-image corrections explicitly for each actual invocation.",
+    "Do not let geometry-preserving edits preserve unverified original geometry; compare selected final to exact source separately from native/canvas provenance."
+  ]
+}
